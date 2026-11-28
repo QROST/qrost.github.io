@@ -196,11 +196,12 @@ class ReviewRelationTests(unittest.TestCase):
             )
         self.assertEqual(ctx.exception.reason, "backing claim evidence is not reviewable")
 
-    def test_promotes_all_four_relation_types(self) -> None:
+    def test_promotes_all_five_relation_types(self) -> None:
         for rtype in (
             "student_of_recorded",
             "documented_influence",
             "worked_at_practice",
+            "worked_for",
             "cofounded_with",
         ):
             relation = _relation(
@@ -218,6 +219,64 @@ class ReviewRelationTests(unittest.TestCase):
                 reviewed_at="2026-08-09",
             )
             self.assertEqual(status, "verified", msg=f"failed for {rtype}")
+
+    def test_promotes_verbatim_biographical_excerpt(self) -> None:
+        # The editorial-biographical-research packs evidence employment edges
+        # with a verbatim quote from a registered independent publisher.
+        self.claims["claim-r1"]["evidence"] = [
+            {
+                "extraction_method": "human_excerpt",
+                "support": "explicit",
+                "url": "https://www.pritzkerprize.com/laureates/2008",
+                "source_record_sha256": "a" * 64,
+                "snapshot_id": "editorial-research-2026-11-21-22cd369e63a0",
+                "source_id": "editorial-biographical-research",
+            }
+        ]
+        relation = _relation("relation-r1", relation_type="worked_for")
+        status, _ = review_relation(
+            relation,
+            entities_by_id=self.entities,
+            claims_by_id=self.claims,
+            reviewer_id="reviewer-agentic-cursor",
+            reviewed_at="2026-11-28",
+        )
+        self.assertEqual(status, "verified")
+        self.assertEqual(relation["confidence"], PROMOTED_CONFIDENCE)
+        self.assertEqual(
+            self.claims["claim-r1"]["verification_status"], "verified"
+        )
+
+    def test_rejects_excerpt_without_provenance(self) -> None:
+        for row in (
+            {"extraction_method": "human_excerpt", "support": "explicit"},
+            {
+                "extraction_method": "human_excerpt",
+                "support": "explicit",
+                "url": "https://www.pritzkerprize.com/laureates/2008",
+            },
+            {
+                "extraction_method": "human_excerpt",
+                "support": "explicit",
+                "source_record_sha256": "a" * 64,
+            },
+            {"extraction_method": "llm_candidate", "support": "explicit"},
+            {"extraction_method": "inferred", "support": "explicit"},
+        ):
+            with self.subTest(row=row):
+                self.claims["claim-r1"]["evidence"] = [dict(row)]
+                relation = _relation("relation-r1", relation_type="worked_for")
+                with self.assertRaises(ReviewFailure) as ctx:
+                    review_relation(
+                        relation,
+                        entities_by_id=self.entities,
+                        claims_by_id=self.claims,
+                        reviewer_id="reviewer-agentic-cursor",
+                        reviewed_at="2026-11-28",
+                    )
+                self.assertEqual(
+                    ctx.exception.reason, "backing claim evidence is not reviewable"
+                )
 
     def test_idempotent_second_run_skips(self) -> None:
         relation = _relation("relation-r1")

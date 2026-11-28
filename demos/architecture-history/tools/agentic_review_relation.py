@@ -45,6 +45,7 @@ PROMOTABLE_RELATION_TYPES = frozenset(
         "student_of_recorded",
         "documented_influence",
         "worked_at_practice",
+        "worked_for",
         "cofounded_with",
     }
 )
@@ -67,18 +68,30 @@ def _endpoint_verified(entities_by_id: dict[str, dict], endpoint_id: str) -> boo
 
 
 def _evidence_reviewable(evidence: list[dict]) -> bool:
-    """Every evidence row must be structured_mapping + explicit support.
+    """Every evidence row must be an explicitly extracted, sourced statement.
 
-    This mirrors the `reviewable_evidence` gate used by the person/work/practice
-    reviewers: we only promote relations whose backing Wikidata statement was
-    extracted as an explicit, structured mapping (not inferred or scraped).
+    Two evidence kinds qualify, mirroring what the catalog accepts:
+    - ``structured_mapping`` with explicit or likely support: the pinned
+      Wikidata statement the importer recorded; and
+    - ``human_excerpt`` with explicit support plus a source URL and a pinned
+      record hash: a verbatim quotation from a registered independent
+      publisher (the editorial-biographical-research packs; approved as
+      employment-relation evidence).
+    Inferred, OCR and LLM-drafted rows never qualify.
     """
     if not evidence:
         return False
     for row in evidence:
-        if row.get("extraction_method") != "structured_mapping":
-            return False
-        if row.get("support") not in {"explicit", "likely"}:
+        method = row.get("extraction_method")
+        if method == "structured_mapping":
+            if row.get("support") not in {"explicit", "likely"}:
+                return False
+        elif method == "human_excerpt":
+            if row.get("support") != "explicit":
+                return False
+            if not row.get("url") or not row.get("source_record_sha256"):
+                return False
+        else:
             return False
     return True
 

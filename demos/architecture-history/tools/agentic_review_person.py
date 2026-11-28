@@ -582,15 +582,31 @@ def review_person(
     return "verified", claims_added
 
 
-def select_people(catalog: dict, *, entity_id: str | None, limit: int | None) -> list[dict]:
+def select_people(
+    catalog: dict,
+    *,
+    entity_id: str | None,
+    entity_ids_file: Path | None,
+    limit: int | None,
+) -> list[dict]:
     people_by_id = {person["id"]: person for person in catalog["people"]}
     if entity_id is not None:
         person = people_by_id.get(entity_id)
         if person is None:
             raise SystemExit(f"unknown person entity_id: {entity_id!r}")
         return [person]
+    if entity_ids_file is not None:
+        wanted = [
+            row.strip()
+            for row in entity_ids_file.read_text(encoding="utf-8").splitlines()
+            if row.strip() and not row.startswith("#")
+        ]
+        missing = [row for row in wanted if row not in people_by_id]
+        if missing:
+            raise SystemExit(f"unknown person entity ids: {missing[:5]!r}")
+        return [people_by_id[row] for row in wanted]
     if limit is None:
-        raise SystemExit("provide --entity-id or --limit")
+        raise SystemExit("provide --entity-id, --entity-ids-file or --limit")
     candidates = [
         person
         for person in catalog["people"]
@@ -611,7 +627,15 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--entity-id", help="Single person entity id to review")
-    target.add_argument("--limit", type=int, help="Review next N candidate people with name_zh")
+    target.add_argument(
+        "--entity-ids-file",
+        type=Path,
+        help="File of person entity ids (one per line) to review; people "
+        "without a Chinese name are reviewed with name_zh_status=missing",
+    )
+    target.add_argument(
+        "--limit", type=int, help="Review next N candidate people with name_zh"
+    )
     parser.add_argument(
         "--reviewer-id",
         default="reviewer-agentic-cursor",
@@ -659,7 +683,12 @@ def main() -> int:
     builder = CatalogBuilder(snapshot, config, authority_snapshots)
     name_zh_seeds = load_name_zh_seeds()
 
-    people = select_people(catalog, entity_id=args.entity_id, limit=args.limit)
+    people = select_people(
+        catalog,
+        entity_id=args.entity_id,
+        entity_ids_file=args.entity_ids_file,
+        limit=args.limit,
+    )
     claims_by_id = {claim["id"]: claim for claim in catalog["claims"]}
 
     results: list[dict[str, Any]] = []
