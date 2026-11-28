@@ -17192,8 +17192,8 @@
    ]
   },
   {
-   "expected_country_qid": "Q34266",
-   "expected_country_code": "RU",
+   "expected_country_qid": "Q36",
+   "expected_country_code": "PL",
    "label_hint_en": "Alexander Nevsky Cathedral",
    "qid": "Q2091893",
    "region": "europe",
@@ -23285,7 +23285,7 @@
    ]
   },
   {
-   "expected_country_qid": "Q15180",
+   "expected_country_qid": "Q159",
    "expected_country_code": "RU",
    "label_hint_en": "Narkomtiazhprom",
    "qid": "Q3336106",
@@ -41396,16 +41396,6 @@
    ]
   },
   {
-   "expected_country_qid": "Q34266",
-   "expected_country_code": "RU",
-   "label_hint_en": "Cathedral of Saint Gregory the Illuminator, Rostov-on-Don",
-   "qid": "Q16699026",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q51221"
-   ]
-  },
-  {
    "expected_country_qid": "Q928",
    "expected_country_code": "PH",
    "label_hint_en": "Gaiety Theater",
@@ -54692,7 +54682,7 @@
    ]
   },
   {
-   "expected_country_qid": "Q34266",
+   "expected_country_qid": "Q159",
    "expected_country_code": "RU",
    "label_hint_en": "Pavilion Nerostankino",
    "qid": "Q61983195",
@@ -66799,16 +66789,6 @@
    ]
   },
   {
-   "expected_country_qid": "Q34266",
-   "expected_country_code": "RU",
-   "label_hint_en": "Laspi resort",
-   "qid": "Q126915102",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q1377708"
-   ]
-  },
-  {
    "expected_country_qid": "Q79",
    "expected_country_code": "EG",
    "label_hint_en": "St George's Orthodox Church, Heliopolis",
@@ -67317,16 +67297,6 @@
    "region": "east_asia",
    "risk_tags": [
     "hero_works_q11427356"
-   ]
-  },
-  {
-   "expected_country_qid": "Q34266",
-   "expected_country_code": "RU",
-   "label_hint_en": "Sporting-Palace",
-   "qid": "Q130634427",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q51145"
    ]
   },
   {
