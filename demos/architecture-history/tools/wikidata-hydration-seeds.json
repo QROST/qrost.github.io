@@ -42272,16 +42272,6 @@
   {
    "expected_country_qid": "Q33",
    "expected_country_code": "FI",
-   "label_hint_en": "Saint Nicholas Church, Suistamo",
-   "qid": "Q17384095",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q77103"
-   ]
-  },
-  {
-   "expected_country_qid": "Q33",
-   "expected_country_code": "FI",
    "label_hint_en": "Tehtaanmäki",
    "qid": "Q17384309",
    "region": "europe",
