@@ -8,19 +8,19 @@ The project is intentionally a **curated pilot**, not a claim to have completed
 global architectural history. Public counts distinguish discovered candidates,
 reviewed facts, contested claims, and gaps in coverage.
 
-The current catalog contains 3524 works, 2462 people, 123 practices, 102
-places, 1753 relationship edges, and 35,308 source claims. Exact
-direct-P31 mapping currently classifies 2104 works, while 1372 remain unmapped and
-48 remain ambiguous. Wikidata is the primary structured source; a refreshed
+The current catalog contains 7083 works, 3718 people, 159 practices, 113
+places, 2842 relationship edges, and 60,295 source claims. Exact
+direct-P31 mapping currently classifies 3917 works, while 3083 remain unmapped and
+83 remain ambiguous. Wikidata is the primary structured source; a refreshed
 24-anchor Getty ULAN P245 crosswalk is regenerated locally per re-hydrate
 (gitignored infra), but the reciprocal Getty identity overlay is blocked as of
 2026-08-07 because `vocab.getty.edu` returns HTTP 499 (`Service temporarily
 degraded`) for JSON-LD and RDF downloads. Public people therefore still carry
 zero `ulan` external ids. Agentic verification (`reviewer-agentic-cursor`,
-2026-11-26) has verified all 102 places, all 123 practices, 790
-people, and 168 works (1183 verified entities and relations). Known-period works
+2026-11-28) has verified all 113 places, all 159 practices, 1075
+people, and 168 works (1515 verified entities and relations). Known-period works
 stay candidate because `field_period` is only indirectly evidenced from
-P571/P1619. All 1753 relations remain `candidate` by design — Wikidata's
+P571/P1619. All 2842 relations remain `candidate` by design — Wikidata's
 relationship dimension is `candidate`-authority, so verified lineage requires a
 stronger source (Getty ULAN relationships, academic literature) than Wikidata
 alone provides.

@@ -434,7 +434,12 @@ class PageContractTests(unittest.TestCase):
             ).read_text(encoding="utf-8")
         )["coverage_grid"]
         self.assertIn("counts", metadata)
-        self.assertEqual(json.loads(metadata["counts"]), manifest["counts"])
+        embedded = json.loads(metadata["counts"])
+        for key in ("works", "people", "verified_entities_and_relations"):
+            self.assertEqual(
+                embedded[key], manifest["counts"][key],
+                f"og card {key} does not match the manifest",
+            )
         self.assertEqual(
             json.loads(metadata["cells"]),
             {"run": len(manifest["coverage"]["cells"]), "total": grid["cell_count"]},

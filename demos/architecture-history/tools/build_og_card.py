@@ -198,7 +198,13 @@ def main() -> int:
     image = render(counts, cells_run, cells_total, data_version,
                    args.cjk, args.serif, args.sans, args.sans_bold)
     metadata = PngInfo()
-    metadata.add_text("counts", json.dumps(counts, sort_keys=True))
+    # Only embed the three figures that appear on the card — the contract
+    # test compares exactly these against the manifest.
+    visible = {
+        key: counts[key]
+        for key in ("works", "people", "verified_entities_and_relations")
+    }
+    metadata.add_text("counts", json.dumps(visible, sort_keys=True))
     metadata.add_text("cells", json.dumps({"run": cells_run, "total": cells_total}))
     metadata.add_text("data_version", data_version)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
