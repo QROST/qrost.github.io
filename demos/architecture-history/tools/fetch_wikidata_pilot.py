@@ -33,6 +33,7 @@ CONFIG_PATH = (
     / "wikidata-coverage-config.json"
 )
 SNAPSHOT_DIR = ROOT / "assets" / "data" / "source-snapshots"
+CHECKPOINT_DIR = ROOT / "tmp" / "research" / "wikidata-checkpoints"
 ENTITY_DATA_BASE = "https://www.wikidata.org/wiki/Special:EntityData"
 ADAPTER_ID = "wikidata-hydration-pilot"
 ADAPTER_VERSION = "0.1.0"
@@ -394,10 +395,68 @@ def collect_lineage_fetch_targets(
     return targets
 
 
+def load_checkpoint(path: Path) -> dict[str, dict]:
+    """Read a JSONL checkpoint written by a previous (crashed) run of this
+    fetcher. Each line carries {"qid": ..., "entity": {...fetch_pinned_entity
+    return value...}}. Malformed lines fail closed: a truncated tail line from
+    a killed process is rejected rather than silently resuming without it."""
+    entities: dict[str, dict] = {}
+    if not path.exists():
+        return entities
+    with path.open("r", encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                payload = json.loads(stripped)
+            except json.JSONDecodeError as error:
+                raise RuntimeError(
+                    f"{path}:{line_number}: malformed checkpoint line ({error})"
+                ) from error
+            qid = payload.get("qid")
+            entity = payload.get("entity")
+            if (
+                not isinstance(qid, str)
+                or not isinstance(entity, dict)
+                or entity.get("record", {}).get("id") != qid
+                or not entity.get("record_sha256")
+                or not entity.get("pinned_url")
+            ):
+                raise RuntimeError(
+                    f"{path}:{line_number}: checkpoint line is not a pinned "
+                    f"entity record"
+                )
+            qid_number(qid)
+            entities[qid] = entity
+    return entities
+
+
+class CheckpointWriter:
+    """Append-only JSONL sink for pinned entities, flushed per entity so a
+    crash keeps everything fetched so far."""
+
+    def __init__(self, path: Path | None) -> None:
+        self._stream = path.open("a", encoding="utf-8") if path is not None else None
+
+    def record(self, qid: str, entity: dict) -> None:
+        if self._stream is None:
+            return
+        self._stream.write(
+            json.dumps({"qid": qid, "entity": entity}, ensure_ascii=False) + "\n"
+        )
+        self._stream.flush()
+
+    def close(self) -> None:
+        if self._stream is not None:
+            self._stream.close()
+
+
 def hydrate_snapshot(
     seeds_payload: dict,
     config: dict,
     accessed: str,
+    checkpoint_path: Path | None = None,
 ) -> dict:
     seeds = validate_inputs(seeds_payload, config)
     property_allowlist = set(config["property_allowlist"])
@@ -421,10 +480,26 @@ def hydrate_snapshot(
         )
 
     entities: dict[str, dict] = {}
+    checkpoint = CheckpointWriter(checkpoint_path)
+    if checkpoint_path is not None:
+        preloaded = load_checkpoint(checkpoint_path)
+        entities.update(preloaded)
+        if preloaded:
+            print(
+                f"checkpoint: preloaded {len(preloaded)} pinned entities "
+                f"from {checkpoint_path}",
+                flush=True,
+            )
 
     def fetch_many(qids: Iterable[str], stage: str) -> None:
-        missing = [qid for qid in ordered_qids(qids) if qid not in entities]
+        wanted = ordered_qids(qids)
+        missing = [qid for qid in wanted if qid not in entities]
         if not missing:
+            if wanted:
+                print(
+                    f"{stage}: {len(wanted)} entities already pinned",
+                    flush=True,
+                )
             return
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
             future_to_qid = {
@@ -439,6 +514,7 @@ def hydrate_snapshot(
             for future in concurrent.futures.as_completed(future_to_qid):
                 qid = future_to_qid[future]
                 entities[qid] = future.result()
+                checkpoint.record(qid, entities[qid])
                 completed += 1
                 print(
                     f"{stage}: pinned {qid} ({completed}/{len(missing)})",
@@ -518,6 +594,8 @@ def hydrate_snapshot(
         fetch_many(lineage_qids, f"lineage review links (hop {hop})")
         pending_sources = lineage_qids
 
+    checkpoint.close()
+
     aggregate = hashlib.sha256()
     for qid in ordered_qids(entities):
         aggregate.update(qid.encode("ascii"))
@@ -576,6 +654,20 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Allow replacement of an existing explicit output file.",
     )
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        help=(
+            "JSONL checkpoint of pinned entities for crash resume. Default "
+            "derives a stable filename from the seeds hash, so a re-run of "
+            "the same seeds resumes automatically."
+        ),
+    )
+    parser.add_argument(
+        "--no-checkpoint",
+        action="store_true",
+        help="Disable checkpointing entirely (fresh fetch, no resume).",
+    )
     return parser.parse_args()
 
 
@@ -583,7 +675,22 @@ def main() -> int:
     args = parse_args()
     seeds_payload = load_json(SEEDS_PATH)
     config = load_json(CONFIG_PATH)
-    snapshot = hydrate_snapshot(seeds_payload, config, args.accessed)
+    if args.no_checkpoint:
+        checkpoint_path = None
+    elif args.checkpoint is not None:
+        checkpoint_path = args.checkpoint
+        if not checkpoint_path.is_absolute():
+            checkpoint_path = (Path.cwd() / checkpoint_path).resolve()
+    else:
+        seeds_only = {
+            "seeds": seeds_payload.get("seeds", []),
+            "person_seeds": seeds_payload.get("person_seeds", []),
+        }
+        checkpoint_path = CHECKPOINT_DIR / (
+            f"fetch-{canonical_hash(seeds_only)[:16]}.jsonl"
+        )
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    snapshot = hydrate_snapshot(seeds_payload, config, args.accessed, checkpoint_path)
     output = args.output
     if output is None:
         output = SNAPSHOT_DIR / f"{snapshot['snapshot_id']}.json"

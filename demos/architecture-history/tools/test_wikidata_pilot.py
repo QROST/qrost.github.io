@@ -1704,5 +1704,83 @@ class LineageMeshFixtureTests(unittest.TestCase):
         )
 
 
+class CheckpointResumeTests(unittest.TestCase):
+    """The fetcher must survive a mid-run crash: pinned entities written to
+    a JSONL checkpoint reload exactly, and malformed checkpoints fail closed
+    instead of silently resuming without them."""
+
+    @staticmethod
+    def _entity(qid: str) -> dict:
+        return {
+            "content_type": "application/json",
+            "lastrevid": 42,
+            "pinned_url": f"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json?revision=42",
+            "record": {"id": qid, "lastrevid": 42, "labels": {}},
+            "record_sha256": "a" * 64,
+            "retrieved_at": "2026-11-29T00:00:00Z",
+        }
+
+    def test_round_trip(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "checkpoint.jsonl"
+            writer = fetcher.CheckpointWriter(path)
+            writer.record("Q1", self._entity("Q1"))
+            writer.record("Q2", self._entity("Q2"))
+            writer.close()
+            # Appending via a second writer mimics a resumed process.
+            writer_two = fetcher.CheckpointWriter(path)
+            writer_two.record("Q3", self._entity("Q3"))
+            writer_two.close()
+
+            loaded = fetcher.load_checkpoint(path)
+            self.assertEqual(set(loaded), {"Q1", "Q2", "Q3"})
+            for qid in ("Q1", "Q2", "Q3"):
+                self.assertEqual(loaded[qid], self._entity(qid))
+
+    def test_missing_file_loads_empty(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(fetcher.load_checkpoint(Path(tmp) / "absent.jsonl"), {})
+
+    def _assert_malformed(self, line: str, fragment: str):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "checkpoint.jsonl"
+            path.write_text(self._entity_record_line("Q1") + line, encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, fragment):
+                fetcher.load_checkpoint(path)
+
+    @staticmethod
+    def _entity_record_line(qid: str) -> str:
+        import json as _json
+
+        return _json.dumps({"qid": qid, "entity": CheckpointResumeTests._entity(qid)}) + "\n"
+
+    def test_truncated_tail_line_fails_closed(self):
+        import json as _json
+
+        line = _json.dumps({"qid": "Q2", "entity": self._entity("Q2")})
+        self._assert_malformed(line[: len(line) // 2], "malformed checkpoint line")
+
+    def test_record_id_mismatch_fails_closed(self):
+        import json as _json
+
+        entity = self._entity("Q1")
+        line = _json.dumps({"qid": "Q9", "entity": entity})
+        self._assert_malformed(line, "not a pinned entity record")
+
+    def test_line_without_hash_fails_closed(self):
+        import json as _json
+
+        entity = self._entity("Q1")
+        entity.pop("record_sha256")
+        line = _json.dumps({"qid": "Q1", "entity": entity})
+        self._assert_malformed(line, "not a pinned entity record")
+
+
 if __name__ == "__main__":
     unittest.main()
