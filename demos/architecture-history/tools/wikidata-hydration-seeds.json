@@ -74729,7 +74729,347 @@
   {
    "qid": "Q106967259",
    "label_hint_en": "Murray Fraser"
+  },
+  {
+   "qid": "Q1041712",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q11887879",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1380862",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1393663",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q15488682",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q15514116",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q15968783",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q16003728",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q160252",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1648890",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1676363",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q17198962",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1820811",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q18810690",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q188929",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1929336",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q1985476",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q20965506",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q21344834",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q2295334",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q240526",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q2601234",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q275013",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q31475",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q3161333",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q3184327",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q328252",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q3304994",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q330856",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q355090",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q3658496",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q3750942",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4167330",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4470020",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4575925",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q481474",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4867132",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4888580",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q4963456",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5079002",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5145589",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q522371",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5344370",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5346311",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q538999",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5393109",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5393617",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5418896",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5486156",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q552784",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5536105",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5538851",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5539780",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5539913",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5622190",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q567735",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q57106",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5729524",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q60239",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6130289",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6221392",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6235258",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6525756",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6790415",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7167608",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7167651",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7493124",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q750098",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7660146",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q77231",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7789267",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7790135",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7790487",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7790625",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q7793744",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q8007402",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q8012420",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q8019436",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q851345",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q966448",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q982624",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q17466738",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q5076912",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q6969466",
+   "label_hint_en": ""
+  },
+  {
+   "qid": "Q8004151",
+   "label_hint_en": ""
   }
  ],
- "person_seeds_basis": "canon blocked from work-seeding by missing Wikidata P84 anchors, plus explicitly curated theorists, historians, critics, engineer-builders, and cell-verification roster intake (region x period canonical completeness pass, 2026-08)"
+ "person_seeds_basis": "canon blocked from work-seeding by missing Wikidata P84 anchors, plus explicitly curated theorists, historians, critics, engineer-builders, and cell-verification roster intake (region x period canonical completeness pass, 2026-08); M1 awards canon intake (RIBA Royal Gold + AIA Gold, 2026-11-29)"
 }
