@@ -426,7 +426,7 @@ def hydrate_snapshot(
         missing = [qid for qid in ordered_qids(qids) if qid not in entities]
         if not missing:
             return
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
             future_to_qid = {
                 executor.submit(
                     fetch_pinned_entity,
