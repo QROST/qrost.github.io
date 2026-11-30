@@ -13,6 +13,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import sys
 import tempfile
 import time
 import urllib.error
@@ -134,11 +135,25 @@ def request_bytes(
                 if retry_after and retry_after.isdigit()
                 else 2 ** attempt
             )
-            time.sleep(min(delay, 30))
-        except (TimeoutError, urllib.error.URLError, ConnectionError, http.client.IncompleteRead, http.client.HTTPException):
+            wait = min(delay, 30)
+            print(
+                f"retry {attempt + 1}/{attempts - 1}: HTTP {error.code}; "
+                f"waiting {wait}s",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(wait)
+        except (TimeoutError, urllib.error.URLError, ConnectionError, http.client.IncompleteRead, http.client.HTTPException) as error:
             if attempt + 1 == attempts:
                 raise
-            time.sleep(min(2 ** attempt, 20))
+            wait = min(2 ** attempt, 20)
+            print(
+                f"retry {attempt + 1}/{attempts - 1}: {type(error).__name__}: "
+                f"{error}; waiting {wait}s",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(wait)
     raise RuntimeError("unreachable request retry state")
 
 
@@ -395,6 +410,30 @@ def collect_lineage_fetch_targets(
     return targets
 
 
+def run_queue(
+    executor: concurrent.futures.ThreadPoolExecutor,
+    qids: list[str],
+    job,
+    on_result,
+) -> None:
+    """Run ``job(qid)`` for every qid through ``executor``, reporting each
+    result to ``on_result(qid, result)`` in completion order.
+
+    Every job is submitted up front. On the first failure the jobs that have
+    not started are cancelled before the exception propagates: otherwise the
+    executor's context exit joins a worker that silently drains the whole
+    queue and discards every result — hours of lost work behind a traceback
+    that only prints once the queue is empty."""
+    future_to_qid = {executor.submit(job, qid): qid for qid in qids}
+    try:
+        for future in concurrent.futures.as_completed(future_to_qid):
+            qid = future_to_qid[future]
+            on_result(qid, future.result())
+    except BaseException:
+        executor.shutdown(wait=False, cancel_futures=True)
+        raise
+
+
 def load_checkpoint(path: Path) -> dict[str, dict]:
     """Read a JSONL checkpoint written by a previous (crashed) run of this
     fetcher. Each line carries {"qid": ..., "entity": {...fetch_pinned_entity
@@ -501,25 +540,25 @@ def hydrate_snapshot(
                     flush=True,
                 )
             return
+        completed = 0
+
+        def on_result(qid: str, entity: dict) -> None:
+            nonlocal completed
+            entities[qid] = entity
+            checkpoint.record(qid, entity)
+            completed += 1
+            print(
+                f"{stage}: pinned {qid} ({completed}/{len(missing)})",
+                flush=True,
+            )
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-            future_to_qid = {
-                executor.submit(
-                    fetch_pinned_entity,
-                    qid,
-                    property_allowlist,
-                ): qid
-                for qid in missing
-            }
-            completed = 0
-            for future in concurrent.futures.as_completed(future_to_qid):
-                qid = future_to_qid[future]
-                entities[qid] = future.result()
-                checkpoint.record(qid, entities[qid])
-                completed += 1
-                print(
-                    f"{stage}: pinned {qid} ({completed}/{len(missing)})",
-                    flush=True,
-                )
+            run_queue(
+                executor,
+                missing,
+                lambda qid: fetch_pinned_entity(qid, property_allowlist),
+                on_result,
+            )
 
     seed_qids = [seed["qid"] for seed in seeds]
     fetch_many(seed_qids, "seed works")

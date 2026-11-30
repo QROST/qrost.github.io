@@ -1781,6 +1781,55 @@ class CheckpointResumeTests(unittest.TestCase):
         line = _json.dumps({"qid": "Q1", "entity": entity})
         self._assert_malformed(line, "not a pinned entity record")
 
+    def test_first_failure_cancels_the_queue_instead_of_draining_it(self):
+        import concurrent.futures
+        import threading
+        import time
+
+        # The whole batch is submitted up front (one checkpoint line per
+        # entity). When one job fails, the jobs that have not started must be
+        # cancelled; a drained queue discards hours of pinned entities behind
+        # a traceback that only prints once the queue is empty.
+        lock = threading.Lock()
+        ran: list[str] = []
+
+        def job(qid: str) -> str:
+            with lock:
+                ran.append(qid)
+            time.sleep(0.05)
+            if qid == "Q2":
+                raise RuntimeError("boom")
+            return qid
+
+        results: dict[str, str] = {}
+        qids = [f"Q{number}" for number in range(1, 61)]
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        started = time.monotonic()
+        try:
+            with self.assertRaisesRegex(RuntimeError, "boom"):
+                fetcher.run_queue(
+                    executor, qids, job, lambda qid, value: results.setdefault(qid, value)
+                )
+            with executor:  # context exit must not wait for a drain
+                pass
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
+        elapsed = time.monotonic() - started
+
+        self.assertEqual(results, {"Q1": "Q1"})
+        with lock:
+            started_jobs = len(ran)
+        self.assertLessEqual(started_jobs, 3)
+        self.assertLess(elapsed, 1.0)  # a full drain would take 60 x 0.05s
+
+    def test_run_queue_reports_every_result_in_completion_order(self):
+        import concurrent.futures
+
+        results: list[str] = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+            fetcher.run_queue(executor, ["Q1", "Q2", "Q3"], lambda qid: qid.lower(), lambda qid, value: results.append(value))
+        self.assertEqual(results, ["q1", "q2", "q3"])
+
 
 if __name__ == "__main__":
     unittest.main()
