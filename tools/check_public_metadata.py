@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SOCIAL_PROPERTIES = (
     "og:type", "og:site_name", "og:title", "og:description", "og:url",
     "og:image", "og:image:width", "og:image:height",
@@ -34,25 +35,40 @@ class HeadParser(HTMLParser):
         self.anchors: list[str] = []
         self.anchor_attrs: list[dict[str, str]] = []
         self.titles: list[str] = []
+        self._in_head = False
+        self._head_finished = False
         self._in_title = False
         self._title_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key.lower(): (value or "") for key, value in attrs}
         tag = tag.lower()
-        if tag == "meta":
-            self.meta.append(values)
-        elif tag == "link":
-            self.links.append(values)
-        elif tag == "a" and values.get("href"):
+        if tag == "a" and values.get("href"):
             self.anchors.append(values["href"])
             self.anchor_attrs.append(values)
-        elif tag == "title":
-            self._in_title = True
-            self._title_parts = []
+        if tag == "head" and not self._head_finished:
+            self._in_head = True
+        elif tag == "body":
+            self._finish_head()
+        elif self._in_head:
+            if tag == "meta":
+                self.meta.append(values)
+            elif tag == "link":
+                self.links.append(values)
+            elif tag == "title":
+                self._in_title = True
+                self._title_parts = []
+
+    def _finish_head(self) -> None:
+        self._in_head = False
+        self._head_finished = True
+        self._in_title = False
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "title" and self._in_title:
+        tag = tag.lower()
+        if tag == "head":
+            self._finish_head()
+        elif tag == "title" and self._in_title:
             self.titles.append("".join(self._title_parts).strip())
             self._in_title = False
 
@@ -64,7 +80,7 @@ class HeadParser(HTMLParser):
 def only(values: list[str], label: str, page: str, errors: list[str]) -> str | None:
     values = [value.strip() for value in values if value.strip()]
     if len(values) != 1:
-        errors.append(f"{page}: expected one non-empty {label}, found {len(values)}")
+        errors.append(f"{page}: expected one non-empty {label} in <head>, found {len(values)}")
         return None
     return values[0]
 
@@ -78,10 +94,40 @@ def canonical_values(parser: HeadParser) -> list[str]:
     return [item.get("href", "") for item in parser.links if "canonical" in item.get("rel", "").lower().split()]
 
 
+def png_size(data: bytes) -> tuple[int, int]:
+    """检查 PNG 必要分块和边界，不校验 CRC 或解码像素。"""
+    offset = len(PNG_SIGNATURE)
+    size = None
+    has_idat = False
+    while offset < len(data):
+        if len(data) - offset < 12:
+            raise ValueError("truncated PNG chunk")
+        length, kind = struct.unpack_from(">I4s", data, offset)
+        end = offset + 12 + length
+        if end > len(data):
+            raise ValueError("truncated PNG chunk")
+        if size is None:
+            if kind != b"IHDR" or length != 13:
+                raise ValueError("PNG missing its initial IHDR or has an invalid IHDR")
+            size = struct.unpack_from(">II", data, offset + 8)
+        elif kind == b"IHDR":
+            raise ValueError("PNG has a duplicate IHDR")
+        elif kind == b"IDAT" and length:
+            has_idat = True
+        elif kind == b"IEND":
+            if length or end != len(data):
+                raise ValueError("PNG has an invalid IEND")
+            if not has_idat:
+                raise ValueError("PNG missing IDAT data")
+            return size
+        offset = end
+    raise ValueError("PNG missing IEND")
+
+
 def image_size(path: Path) -> tuple[int, int]:
     data = path.read_bytes()
-    if data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) >= 24:
-        return struct.unpack(">II", data[16:24])
+    if data.startswith(PNG_SIGNATURE):
+        return png_size(data)
     if data[:6] in {b"GIF87a", b"GIF89a"} and len(data) >= 10:
         return struct.unpack("<HH", data[6:10])
     if data.startswith(b"\xff\xd8"):

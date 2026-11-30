@@ -99,6 +99,20 @@ class MetadataMutationTests(unittest.TestCase):
         (self.root / "index.html").write_text(page, encoding="utf-8")
         self.assertTrue(any("twitter:image" in error for error in self.errors()))
 
+    def test_body_metadata_does_not_count(self) -> None:
+        path = self.root / "index.html"
+        page = html()
+        for label, tag in (
+            ("title", "<title>Fixture page</title>"),
+            ("canonical link", f'<link rel="canonical" href="{ORIGIN}">'),
+            ("description meta", '<meta name="description" content="Fixture description">'),
+            ("og:title", '<meta property="og:title" content="Fixture page">'),
+        ):
+            with self.subTest(label=label):
+                moved = page.replace(tag, "", 1).replace("<body>", f"<body>{tag}", 1)
+                path.write_text(moved, encoding="utf-8")
+                self.assertIn(f"index.html: expected one non-empty {label} in <head>, found 0", self.errors())
+
     def test_unlisted_html_is_detected(self) -> None:
         (self.root / "stray.html").write_text("<!doctype html><title>Stray</title>", encoding="utf-8")
         self.assertTrue(any("tracked HTML decisions drifted" in error for error in self.errors()))
@@ -137,9 +151,11 @@ class MetadataMutationTests(unittest.TestCase):
     def test_home_catalog_rejects_unexpected_and_duplicate_cards(self) -> None:
         parser = checker.HeadParser()
         parser.feed(
+            '<html><head><title>Fixture page</title></head><body>'
             '<a class="card-link" href="demos/one/index.html">one</a>'
             '<a class="card-link" href="demos/one/index.html">duplicate</a>'
             '<a class="card-link" href="demos/typo/index.html">typo</a>'
+            '</body></html>'
         )
         errors: list[str] = []
         checker.validate_home_catalog(parser, {"demos/one/index.html"}, set(), errors)
@@ -167,6 +183,22 @@ class MetadataMutationTests(unittest.TestCase):
         inventory["pages"][0]["kind"] = "demmo"
         path.write_text(json.dumps(inventory), encoding="utf-8")
         self.assertTrue(any("kind must be one of" in error for error in self.errors()))
+
+    def test_incomplete_png_is_detected(self) -> None:
+        path = self.root / "assets/og.png"
+        image = path.read_bytes()
+        header_end = 8 + 12 + 13
+        for label, contents, diagnostic in (
+            ("only the first 24 bytes", image[:24], "truncated PNG"),
+            ("missing IHDR", image[:8] + image[header_end:], "PNG missing its initial IHDR"),
+            ("missing IDAT", image[:header_end] + image[-12:], "PNG missing IDAT"),
+            ("missing IEND", image[:-12], "PNG missing IEND"),
+            ("truncated last chunk", image[:-1], "truncated PNG"),
+        ):
+            with self.subTest(label=label):
+                path.write_bytes(contents)
+                errors = self.errors()
+                self.assertTrue(any(f"social image {diagnostic}" in error for error in errors), errors)
 
     def test_small_social_image_is_detected(self) -> None:
         (self.root / "assets/og.png").write_bytes(png(300, 200))
