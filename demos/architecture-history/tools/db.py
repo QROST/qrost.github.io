@@ -96,7 +96,8 @@ def catalog_payload() -> tuple[dict[str, list[dict]], dict[str, str]]:
         ("relations", "relations.json"),
     ):
         path = DATA / filename
-        payload[key] = load_json(path)[key] if path.exists() else []
+        # 缺少必需的公开表时拒绝导入，不能把缺文件当作空表。
+        payload[key] = load_json(path)[key]
     payload["claims"] = claims_shards.read_shards(DATA)
     return payload, {}
 
@@ -224,13 +225,16 @@ def _migrate_schema(conn: sqlite3.Connection) -> None:
 
 
 def init_schema(conn: sqlite3.Connection) -> None:
+    """在调用方事务中创建或迁移表结构。"""
     _migrate_schema(conn)
-    conn.executescript(SCHEMA)
+    # 逐条执行固定 DDL，避免 executescript() 隐式提交当前事务。
+    for statement in SCHEMA.split(";"):
+        if statement.strip():
+            conn.execute(statement)
     conn.execute(
         "INSERT OR REPLACE INTO schema_meta(key, value) VALUES (?, ?)",
         ("schema_version", SCHEMA_VERSION),
     )
-    conn.commit()
 
 
 def _scalar(entity: dict, key: str) -> Any:
@@ -238,6 +242,7 @@ def _scalar(entity: dict, key: str) -> Any:
     return value if isinstance(value, (str, int, float)) or value is None else None
 
 
+# 加载函数只替换对应表的数据，由 cmd_import 统一提交。
 def load_entities(conn: sqlite3.Connection, payload: dict[str, list[dict]]) -> int:
     conn.execute("DELETE FROM entities")
     rows = []
@@ -268,7 +273,6 @@ def load_entities(conn: sqlite3.Connection, payload: dict[str, list[dict]]) -> i
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         rows,
     )
-    conn.commit()
     return len(rows)
 
 
@@ -298,7 +302,6 @@ def load_relations(conn: sqlite3.Connection, relations: list[dict]) -> int:
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         rows,
     )
-    conn.commit()
     return len(rows)
 
 
@@ -355,7 +358,6 @@ def load_claims(conn: sqlite3.Connection, claims: list[dict]) -> int:
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             evidence_rows,
         )
-    conn.commit()
     return len(claim_rows)
 
 
@@ -382,7 +384,6 @@ def load_work_credits(conn: sqlite3.Connection, works: list[dict]) -> int:
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
         rows,
     )
-    conn.commit()
     return len(rows)
 
 
@@ -422,34 +423,34 @@ def register_source_snapshots(conn: sqlite3.Connection) -> int:
             "INSERT OR REPLACE INTO source_snapshots(path, sha256, size_bytes, registered_at) VALUES (?, ?, ?, ?)",
             rows,
         )
-    conn.commit()
     return len(rows)
 
 
 def _store_shard_meta(conn: sqlite3.Connection, meta: dict[str, str]) -> None:
-    """Persist shard provenance so ``db.py export`` can rebuild a valid shard.
-
-    Mirrors the top-level keys a Wikidata-hydration shard carries
-    (generated_from / source_id / transformer_*); validate.py requires these
-    on every full catalog shard.
-    """
-    for key, value in meta.items():
-        conn.execute(
-            "INSERT OR REPLACE INTO schema_meta(key, value) VALUES (?, ?)",
-            (f"source_{key}", value),
-        )
-    conn.commit()
+    """用本次导入的分片来源信息替换旧值，保留其他 schema_meta 项。"""
+    # 公开 JSON 回退没有分片来源信息，不能沿用旧分片的来源。
+    conn.executemany(
+        "DELETE FROM schema_meta WHERE key = ?",
+        ((f"source_{key}",) for key in SHARD_META_KEYS if key not in meta),
+    )
+    conn.executemany(
+        "INSERT OR REPLACE INTO schema_meta(key, value) VALUES (?, ?)",
+        ((f"source_{key}", meta[key]) for key in SHARD_META_KEYS if key in meta),
+    )
 
 
 def cmd_import(conn: sqlite3.Connection) -> int:
     payload, shard_meta = catalog_payload()
-    init_schema(conn)
-    n_entities = load_entities(conn, payload)
-    n_relations = load_relations(conn, payload["relations"])
-    n_claims = load_claims(conn, payload["claims"])
-    n_credits = load_work_credits(conn, payload["works"])
-    n_snapshots = register_source_snapshots(conn)
-    _store_shard_meta(conn, shard_meta)
+    # 在执行 DDL 前显式开启事务，让表结构、图谱数据和来源记录一起提交。
+    conn.execute("BEGIN IMMEDIATE")
+    with conn:
+        init_schema(conn)
+        n_entities = load_entities(conn, payload)
+        n_relations = load_relations(conn, payload["relations"])
+        n_claims = load_claims(conn, payload["claims"])
+        n_credits = load_work_credits(conn, payload["works"])
+        n_snapshots = register_source_snapshots(conn)
+        _store_shard_meta(conn, shard_meta)
     print(
         f"Imported: {n_entities} entities, {n_relations} relations, "
         f"{n_claims} claims, {n_credits} work credits, {n_snapshots} local snapshots."

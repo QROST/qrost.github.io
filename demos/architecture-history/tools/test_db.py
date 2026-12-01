@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
-"""Unit tests for the SQLite authority store (db.py).
-
-Covers the schema-integrity guarantees required for lossless SQLite→shard
-export: the payload columns on entities/claims/relations, the explicit
-``ord`` on work_credits, the shard-metadata roundtrip, and a full
-import→export→re-import cycle on synthetic fixtures proving no information
-is lost. These tests use an in-memory temp DB; they do not touch the real
-45MB store.
-"""
+"""用合成数据和临时文件库验证无损导出、版本迁移和原子导入。"""
 
 from __future__ import annotations
 
 import importlib.util
 import json
 import os
+import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-ROOT = TOOLS.parent
 
 # Load db.py as a sibling module.
 spec = importlib.util.spec_from_file_location("db_mod", TOOLS / "db.py")
@@ -30,15 +24,34 @@ sys.path.insert(0, str(TOOLS))
 spec.loader.exec_module(db)
 
 
-def _connect_temp() -> "sqlite3.Connection":
-    """Open a fresh in-file temp DB so init_schema migration logic is exercised."""
-    import sqlite3
+V1_SCHEMA = """
+CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE entities (
+    id TEXT PRIMARY KEY, entity_type TEXT NOT NULL,
+    verification_status TEXT, confidence REAL, region TEXT,
+    period TEXT, name_en TEXT, name_zh TEXT, name_native TEXT,
+    last_verified TEXT, source_table TEXT NOT NULL, payload TEXT NOT NULL
+);
+CREATE TABLE relations (
+    id TEXT PRIMARY KEY, from_id TEXT NOT NULL, to_id TEXT NOT NULL,
+    relation_type TEXT NOT NULL, verification_status TEXT,
+    confidence REAL, claim_id TEXT, last_verified TEXT,
+    context TEXT NOT NULL, rejection_reasons TEXT NOT NULL
+);
+CREATE TABLE work_credits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, work_id TEXT NOT NULL,
+    claim_id TEXT, entity_id TEXT, entity_type TEXT,
+    role TEXT, credit_status TEXT, phase TEXT
+);
+INSERT INTO schema_meta(key,value) VALUES ('schema_version','1');
+"""
 
-    tmpdir = tempfile.mkdtemp(prefix="archhist-db-test-")
-    db_path = Path(tmpdir) / "test.db"
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    return conn
+
+def _connect_temp(test: unittest.TestCase) -> sqlite3.Connection:
+    """创建临时文件库，并在测试结束后清理。"""
+    tmpdir = tempfile.TemporaryDirectory(prefix="archhist-db-test-")
+    test.addCleanup(tmpdir.cleanup)
+    return db.connect(Path(tmpdir.name) / "test.db")
 
 
 def _sample_payload() -> tuple[dict, dict]:
@@ -182,7 +195,7 @@ class SchemaIntegrityTests(unittest.TestCase):
     """The payload/ord columns required for lossless export must exist after init."""
 
     def test_relations_has_payload_column(self):
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             cols = {row["name"] for row in conn.execute("PRAGMA table_info(relations)")}
@@ -191,7 +204,7 @@ class SchemaIntegrityTests(unittest.TestCase):
             conn.close()
 
     def test_work_credits_has_ord_column(self):
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             cols = {row["name"] for row in conn.execute("PRAGMA table_info(work_credits)")}
@@ -200,7 +213,7 @@ class SchemaIntegrityTests(unittest.TestCase):
             conn.close()
 
     def test_schema_version_is_current(self):
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             row = conn.execute(
@@ -213,35 +226,12 @@ class SchemaIntegrityTests(unittest.TestCase):
 
     def test_migration_adds_columns_to_v1_store(self):
         """A v1 store (no payload/ord columns) must migrate cleanly."""
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
-            # Simulate a v1 store: create tables WITHOUT the new columns.
-            conn.executescript(
-                """
-                CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-                CREATE TABLE entities (
-                    id TEXT PRIMARY KEY, entity_type TEXT NOT NULL,
-                    verification_status TEXT, confidence REAL, region TEXT,
-                    period TEXT, name_en TEXT, name_zh TEXT, name_native TEXT,
-                    last_verified TEXT, source_table TEXT NOT NULL, payload TEXT NOT NULL
-                );
-                CREATE TABLE relations (
-                    id TEXT PRIMARY KEY, from_id TEXT NOT NULL, to_id TEXT NOT NULL,
-                    relation_type TEXT NOT NULL, verification_status TEXT,
-                    confidence REAL, claim_id TEXT, last_verified TEXT,
-                    context TEXT NOT NULL, rejection_reasons TEXT NOT NULL
-                );
-                CREATE TABLE work_credits (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT, work_id TEXT NOT NULL,
-                    claim_id TEXT, entity_id TEXT, entity_type TEXT,
-                    role TEXT, credit_status TEXT, phase TEXT
-                );
-                INSERT INTO schema_meta(key,value) VALUES ('schema_version','1');
-                """
-            )
-            conn.commit()
-            # init_schema should migrate (add payload + ord) without error.
-            db.init_schema(conn)
+            conn.executescript(V1_SCHEMA)
+            with conn:
+                conn.execute("BEGIN")
+                db.init_schema(conn)
             rel_cols = {r["name"] for r in conn.execute("PRAGMA table_info(relations)")}
             credit_cols = {r["name"] for r in conn.execute("PRAGMA table_info(work_credits)")}
             self.assertIn("payload", rel_cols)
@@ -259,7 +249,7 @@ class RoundtripLosslessTests(unittest.TestCase):
 
     def test_roundtrip_preserves_all_arrays(self):
         arrays, meta = _sample_payload()
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             db.load_entities(conn, arrays)
@@ -278,7 +268,7 @@ class RoundtripLosslessTests(unittest.TestCase):
 
     def test_roundtrip_preserves_shard_metadata(self):
         arrays, meta = _sample_payload()
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             db.load_entities(conn, arrays)
@@ -292,7 +282,7 @@ class RoundtripLosslessTests(unittest.TestCase):
     def test_relations_payload_carries_all_fields(self):
         """The relations payload column must hold the full dict, not just scalars."""
         arrays, _ = _sample_payload()
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             db.load_relations(conn, arrays["relations"])
@@ -309,7 +299,7 @@ class RoundtripLosslessTests(unittest.TestCase):
     def test_work_credits_preserve_order(self):
         """The ord column must preserve the original credits[] sequence."""
         arrays, _ = _sample_payload()
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             db.load_work_credits(conn, arrays["works"])
@@ -328,7 +318,7 @@ class RoundtripLosslessTests(unittest.TestCase):
     def test_export_shard_is_deterministic(self):
         """Two exports of the same store must produce byte-identical output."""
         arrays, meta = _sample_payload()
-        conn = _connect_temp()
+        conn = _connect_temp(self)
         try:
             db.init_schema(conn)
             db.load_entities(conn, arrays)
@@ -349,6 +339,125 @@ class RoundtripLosslessTests(unittest.TestCase):
                 path2.unlink(missing_ok=True)
         finally:
             conn.close()
+
+
+class AtomicImportTests(unittest.TestCase):
+    def setUp(self):
+        tmpdir = tempfile.TemporaryDirectory(prefix="archhist-import-test-")
+        self.addCleanup(tmpdir.cleanup)
+        self.root = Path(tmpdir.name)
+        self.data = self.root / "assets" / "data"
+        self.shard = self.data / "catalog" / "wikidata-hydration.json"
+        self.snapshots = self.data / "source-snapshots"
+        self.db_path = self.root / "data" / "architecture-history.db"
+
+    def _import(self, *, success=True) -> subprocess.CompletedProcess[str]:
+        result = subprocess.run(
+            [sys.executable, "-B", str(TOOLS / "db.py"), "import"],
+            cwd=self.root,
+            env={**os.environ, "ARCH_HISTORY_ROOT": str(self.root)},
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        return result
+
+    def _store_dump(self) -> list[str]:
+        with closing(db.connect(self.db_path)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            return list(conn.iterdump())
+
+    def test_final_metadata_error_rolls_back_every_table_and_allows_retry(self):
+        arrays, meta = _sample_payload()
+        snapshot = self.snapshots / "test-1.json"
+        db.write_json(snapshot, {"snapshot_id": meta["generated_from"]})
+        db.write_json(self.shard, {**arrays, **meta})
+        self._import()
+        before = self._store_dump()
+
+        arrays["people"][0]["name_en"] = "Updated Architect"
+        arrays["relations"][0]["verification_status"] = "verified"
+        arrays["claims"][0]["evidence"][0]["locator"] = "updated-locator"
+        arrays["works"][0]["credits"][0]["phase"] = "construction"
+        meta["generated_from"] = "wikidata-hydration-test-2"
+        snapshot.unlink()
+        new_snapshot = self.snapshots / "test-2.json"
+        db.write_json(new_snapshot, {"snapshot_id": meta["generated_from"]})
+        db.write_json(self.shard, {**arrays, **meta, "generator": None})
+
+        result = self._import(success=False)
+        self.assertIn("NOT NULL constraint failed: schema_meta.value", result.stderr)
+        self.assertEqual(self._store_dump(), before)
+
+        db.write_json(self.shard, {**arrays, **meta})
+        self._import()
+        with closing(db.connect(self.db_path)) as conn:
+            exported = self.root / "export.json"
+            db.export_catalog_shard(conn, exported)
+            self.assertEqual(db.load_json(exported), {**arrays, **meta})
+            paths = {row[0] for row in conn.execute("SELECT path FROM source_snapshots")}
+            self.assertEqual(
+                paths,
+                {p.relative_to(self.root).as_posix() for p in (new_snapshot, self.shard)},
+            )
+
+    def test_snapshot_read_error_rolls_back_v1_schema_migration(self):
+        with closing(db.connect(self.db_path)) as conn:
+            conn.executescript(V1_SCHEMA)
+        before = self._store_dump()
+
+        arrays, meta = _sample_payload()
+        db.write_json(self.shard, {**arrays, **meta})
+        (self.snapshots / "snapshot-directory.json").mkdir(parents=True)
+        result = self._import(success=False)
+        self.assertIn("snapshot-directory.json", result.stderr)
+        self.assertEqual(self._store_dump(), before)
+
+    def _write_projected_json(self, arrays):
+        for key in (*db.ENTITY_SOURCE_TABLES, "relations"):
+            db.write_json(self.data / f"{key}.json", {key: arrays[key]})
+        db.claims_shards.write_shards(self.data, arrays["claims"])
+
+    def test_missing_projected_base_table_does_not_change_store(self):
+        arrays, meta = _sample_payload()
+        db.write_json(self.shard, {**arrays, **meta})
+        self._import()
+        before = self._store_dump()
+        self.shard.unlink()
+        self._write_projected_json(arrays)
+
+        for key in (*db.ENTITY_SOURCE_TABLES, "relations"):
+            with self.subTest(table=key):
+                path = self.data / f"{key}.json"
+                path.unlink()
+                try:
+                    result = self._import(success=False)
+                    self.assertIn("FileNotFoundError", result.stderr)
+                    self.assertIn(str(path), result.stderr)
+                    self.assertEqual(self._store_dump(), before)
+                finally:
+                    db.write_json(path, {key: arrays[key]})
+
+    def test_projected_json_import_clears_old_shard_provenance(self):
+        arrays, meta = _sample_payload()
+        db.write_json(self.shard, {**arrays, **meta})
+        self._import()
+        with closing(db.connect(self.db_path)) as conn, conn:
+            conn.execute("INSERT INTO schema_meta VALUES ('source_other', 'keep')")
+
+        self.shard.unlink()
+        self._write_projected_json(arrays)
+        self._import()
+
+        with closing(db.connect(self.db_path)) as conn:
+            self.assertEqual(db.build_shard_payload(conn), arrays)
+            self.assertEqual(
+                dict(conn.execute("SELECT key, value FROM schema_meta")),
+                {"schema_version": db.SCHEMA_VERSION, "source_other": "keep"},
+            )
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM source_snapshots").fetchone()[0], 0)
 
 
 if __name__ == "__main__":
