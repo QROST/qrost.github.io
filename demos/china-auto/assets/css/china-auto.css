@@ -324,6 +324,7 @@ html.dark .search-pop { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
 }
 .search-pop-item:hover, .search-pop-item[aria-selected="true"] { background: var(--accent-soft); }
 .search-pop-empty { padding: 0.7rem 0.8rem; font-size: 0.8rem; color: var(--text-faint); }
+.search-pop-empty:empty { clip-path: inset(50%); pointer-events: none; }
 @media (max-width: 900px) {
   .auto-nav {
     padding-top: 0.4rem; padding-bottom: 0.4rem;

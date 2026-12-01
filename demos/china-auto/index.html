@@ -30,13 +30,13 @@
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     })();
-    window.CHINA_AUTO_DATA_VERSION = '62547054f2';
+    window.CHINA_AUTO_DATA_VERSION = '0dc25fdfa1';
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=62547054f2" />
-  <link rel="stylesheet" href="assets/css/china-auto.css?v=62547054f2" />
+  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=0dc25fdfa1" />
+  <link rel="stylesheet" href="assets/css/china-auto.css?v=0dc25fdfa1" />
   <style>
     #theme-toggle .sun-icon,
     #theme-toggle .moon-icon { transition: opacity 0.25s, transform 0.3s; }
@@ -66,11 +66,12 @@
         <a href="#methodology" class="nav-link" data-i18n="navMethodology">方法</a>
       </div>
       <div class="search-wrap auto-nav-search">
-        <input id="global-search" type="search" class="search-input" data-i18n-placeholder="globalSearch"
+        <input id="global-search" type="search" role="combobox" class="search-input" data-i18n-placeholder="globalSearch"
           placeholder="搜索城市或企业（拼音 / 首字母 / 简写）…" autocomplete="off" spellcheck="false"
-          aria-label="Search cities and companies" data-i18n-aria-label="globalSearch" aria-autocomplete="list"
+          aria-label="搜索城市或企业" data-i18n-aria-label="globalSearch" aria-autocomplete="list"
           aria-controls="search-results" aria-expanded="false" />
-        <div id="search-results" class="search-pop hidden" role="listbox" aria-live="polite"></div>
+        <div id="search-results" class="search-pop hidden" role="listbox" tabindex="-1" aria-label="搜索建议" data-i18n-aria-label="searchSuggestions"></div>
+        <div id="search-status" class="search-pop search-pop-empty" role="status"></div>
       </div>
       <div class="auto-nav-controls">
         <button id="lang-toggle" type="button" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all text-xs font-semibold shrink-0" title="English" aria-label="Switch language">EN</button>
@@ -267,14 +268,14 @@
     </div>
   </div>
 
-  <script src="assets/data/china-geo.js?v=62547054f2"></script>
+  <script src="assets/data/china-geo.js?v=0dc25fdfa1"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.CHINA_AUTO_ECHARTS_FAILED=true"></script>
-  <script src="assets/js/i18n.js?v=62547054f2"></script>
-  <script src="assets/js/data-loader.js?v=62547054f2"></script>
-  <script src="assets/js/search.js?v=62547054f2"></script>
-  <script src="assets/js/touch-gate.js?v=62547054f2"></script>
-  <script src="assets/js/charts.js?v=62547054f2"></script>
-  <script src="assets/js/map.js?v=62547054f2"></script>
-  <script src="assets/js/app.js?v=62547054f2"></script>
+  <script src="assets/js/i18n.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/data-loader.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/search.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/touch-gate.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/charts.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/map.js?v=0dc25fdfa1"></script>
+  <script src="assets/js/app.js?v=0dc25fdfa1"></script>
 </body>
 </html>

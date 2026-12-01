@@ -842,9 +842,8 @@
     })[0] || null;
   }
 
-  function showModal(id) {
-    var alreadyOpen = visibleDialog();
-    if (!alreadyOpen) dialogReturnFocus = document.activeElement;
+  function showModal(id, trigger) {
+    if (!visibleDialog()) dialogReturnFocus = trigger || document.activeElement;
     ['city-modal', 'org-modal'].forEach(function (modalId) {
       var modal = $(modalId);
       var on = modalId === id;
@@ -874,7 +873,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  function openCityModal(id) {
+  function openCityModal(id, trigger) {
     var city = D.getCity(id); if (!city) return;
     openCityId = id;
     openOrgId = null;
@@ -891,7 +890,7 @@
     }).join('');
     $('city-modal-body').setAttribute('aria-labelledby', 'city-' + cityModalTab);
     renderCityModalBody(city);
-    showModal('city-modal');
+    showModal('city-modal', trigger);
   }
 
   function renderCityModalBody(city) {
@@ -983,7 +982,7 @@
     $('city-modal-body').innerHTML = body;
   }
 
-  function openOrgModal(id) {
+  function openOrgModal(id, trigger) {
     var o = D.getOrg(id); if (!o) return;
     openOrgId = id;
     $('org-modal-head').innerHTML = '<h3 id="org-modal-title" class="text-lg font-semibold">' + esc(I18N.name(o)) + '</h3>' +
@@ -1055,7 +1054,7 @@
     }
     body += sourcesHtml(o.source_ids);
     $('org-modal-body').innerHTML = body;
-    showModal('org-modal');
+    showModal('org-modal', trigger);
   }
 
   function closeModals(restoreFocus) {
@@ -1067,7 +1066,10 @@
     openCityId = null;
     openOrgId = null;
     if (restoreFocus !== false && dialogReturnFocus && document.contains(dialogReturnFocus)) {
+      // Returning from a result must not reopen the suggestions.
+      restoringSearchFocus = dialogReturnFocus === $('global-search');
       try { dialogReturnFocus.focus(); } catch (e) {}
+      restoringSearchFocus = false;
     }
     dialogReturnFocus = null;
   }
@@ -1092,6 +1094,13 @@
 
   var searchHits = [];
   var searchSel = -1;
+  var searchComposing = false;
+  var restoringSearchFocus = false;
+
+  function searchImeKey(e) {
+    // Some browsers dispatch the commit key after compositionend, with keyCode 229.
+    return e.isComposing || e.keyCode === 229 || searchComposing;
+  }
 
   function collectSearch(q) {
     var hits = [];
@@ -1122,23 +1131,37 @@
     var box = $('search-results'), inp = $('global-search');
     box.classList.add('hidden');
     box.innerHTML = '';
-    if (inp) inp.setAttribute('aria-expanded', 'false');
+    inp.setAttribute('aria-expanded', 'false');
+    inp.removeAttribute('aria-activedescendant');
+    $('search-status').textContent = '';
     searchHits = [];
     searchSel = -1;
   }
 
-  function renderSearchPop(q) {
+  function selectSearchHit(i) {
+    var box = $('search-results'), options = box.querySelectorAll('[role="option"]');
+    searchSel = i;
+    options.forEach(function (option, index) {
+      option.setAttribute('aria-selected', index === i ? 'true' : 'false');
+    });
+    var active = options[i];
+    $('global-search').setAttribute('aria-activedescendant', active.id);
+    var top = active.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientTop;
+    if (top < 0) box.scrollTop += top;
+    else if (top + active.offsetHeight > box.clientHeight) {
+      box.scrollTop += top + active.offsetHeight - box.clientHeight;
+    }
+  }
+
+  function renderSearchPop(q, fromEnd) {
     var box = $('search-results'), inp = $('global-search');
+    hideSearchPop();
+    if (!S.fold(q)) return;
     searchHits = collectSearch(q);
-    if (!S.fold(q)) { hideSearchPop(); return; }
-    inp.setAttribute('aria-expanded', 'true');
-    box.classList.remove('hidden');
     if (!searchHits.length) {
-      box.innerHTML = '<div class="search-pop-empty">' + I18N.t('searchNoResult') + '</div>';
-      searchSel = -1;
+      $('search-status').textContent = I18N.t('searchNoResult');
       return;
     }
-    if (searchSel < 0 || searchSel >= searchHits.length) searchSel = 0;
     var html = '', last = '';
     searchHits.forEach(function (h, i) {
       var group = h.kind === 'city' ? I18N.t('searchCities')
@@ -1146,19 +1169,28 @@
         : h.orgType === 'university' ? I18N.t('searchUnis')
         : h.orgType === 'media_company' ? I18N.t('searchMedia')
         : I18N.t('searchOrgs');
-      if (group !== last) { html += '<div class="search-pop-group">' + esc(group) + '</div>'; last = group; }
-      html += '<button type="button" class="search-pop-item" role="option" data-i="' + i + '" data-candidate="' + (h.confidence <= 0.5 ? 'true' : 'false') + '" aria-selected="' + (i === searchSel) + '">' +
+      if (group !== last) {
+        if (last) html += '</div>';
+        html += '<div role="group" aria-label="' + esc(group) + '"><div class="search-pop-group" aria-hidden="true">' + esc(group) + '</div>';
+        last = group;
+      }
+      html += '<button type="button" tabindex="-1" class="search-pop-item" role="option" id="search-option-' + i + '" data-i="' + i + '" data-candidate="' + (h.confidence <= 0.5 ? 'true' : 'false') + '">' +
         esc(h.label) + (h.sub ? ' <span class="text-faint text-xs">' + esc(h.sub) + '</span>' : '') +
         (h.confidence <= 0.5 ? ' ' + confBadge(h.confidence) : '') + '</button>';
     });
-    box.innerHTML = html;
+    box.innerHTML = html + '</div>';
+    box.classList.remove('hidden');
+    box.scrollTop = 0;
+    inp.setAttribute('aria-expanded', 'true');
+    selectSearchHit(fromEnd ? searchHits.length - 1 : 0);
   }
 
   function activateSearchHit(i) {
-    var h = searchHits[i]; if (!h) return;
+    var h = searchHits[i]; if (!h || searchComposing) return;
+    var trigger = $('global-search');
     hideSearchPop();
-    if (h.kind === 'city') { cityModalTab = 'tabOverview'; openCityModal(h.id); }
-    else openOrgModal(h.id);
+    if (h.kind === 'city') { cityModalTab = 'tabOverview'; openCityModal(h.id, trigger); }
+    else openOrgModal(h.id, trigger);
   }
 
   function selectCityTabButton(button) {
@@ -1196,40 +1228,68 @@
       $(m[0]).addEventListener('click', function (e) { if (e.target === this) closeModals(); });
     });
     document.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || searchImeKey(e)) return;
       trapDialogFocus(e);
-      if (e.key === 'Escape') {
-        hideSearchPop();
-        if (visibleDialog()) { e.preventDefault(); closeModals(); }
-      }
+      var dialog = visibleDialog();
+      if (e.key === 'Escape' && dialog) { e.preventDefault(); closeModals(); }
       var tag = (e.target && e.target.tagName) || '';
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      if (e.key === '/' && !dialog && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
         e.preventDefault();
         $('global-search').focus();
       }
     });
 
-    $('global-search').addEventListener('input', function (e) { renderSearchPop(e.target.value); });
-    $('global-search').addEventListener('focus', function (e) { if (e.target.value) renderSearchPop(e.target.value); });
-    $('global-search').addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (!searchHits.length) { searchSel = 0; renderSearchPop(e.target.value); return; }
-        searchSel = Math.min(searchHits.length - 1, searchSel + 1);
-        renderSearchPop(e.target.value);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        searchSel = Math.max(0, searchSel - 1);
-        renderSearchPop(e.target.value);
-      } else if (e.key === 'Enter') {
-        if (searchHits.length) { e.preventDefault(); activateSearchHit(searchSel < 0 ? 0 : searchSel); }
-      } else if (e.key === 'Escape') {
-        hideSearchPop(); e.target.blur();
+    var search = $('global-search'), results = $('search-results');
+    function reopenSearch() {
+      if (!restoringSearchFocus && !searchComposing && !searchHits.length && !$('search-status').textContent) {
+        renderSearchPop(search.value);
+      }
+    }
+    search.addEventListener('focus', reopenSearch);
+    search.addEventListener('click', reopenSearch);
+    search.closest('.search-wrap').addEventListener('focusout', function (e) {
+      if (!this.contains(e.relatedTarget)) {
+        searchComposing = false;
+        hideSearchPop();
       }
     });
-    $('search-results').addEventListener('mousedown', function (e) {
-      var btn = e.target.closest('[data-i]'); if (!btn) return;
-      e.preventDefault();
-      activateSearchHit(parseInt(btn.getAttribute('data-i'), 10));
+    search.addEventListener('compositionstart', function () {
+      searchComposing = true;
+      hideSearchPop();
+    });
+    search.addEventListener('compositionend', function () {
+      searchComposing = false;
+      if (document.activeElement === search) renderSearchPop(search.value);
+    });
+    search.addEventListener('input', function (e) {
+      if (!searchComposing && !e.isComposing) renderSearchPop(search.value);
+    });
+    search.addEventListener('keydown', function (e) {
+      if (searchImeKey(e) || visibleDialog()) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !S.fold(search.value)) return;
+        var up = e.key === 'ArrowUp';
+        if (!searchHits.length) {
+          renderSearchPop(search.value, up);
+          if (!searchHits.length) return;
+        } else {
+          selectSearchHit(Math.max(0, Math.min(searchHits.length - 1, searchSel + (up ? -1 : 1))));
+        }
+        e.preventDefault();
+      } else if (e.key === 'Enter' && searchSel >= 0) {
+        e.preventDefault();
+        activateSearchHit(searchSel);
+      } else if (e.key === 'Escape' && (searchHits.length || $('search-status').textContent)) {
+        e.preventDefault();
+        hideSearchPop();
+      }
+    });
+    results.addEventListener('mousedown', function (e) {
+      if (e.target.closest('[data-i]')) e.preventDefault();
+    });
+    results.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-i]');
+      if (btn) activateSearchHit(parseInt(btn.getAttribute('data-i'), 10));
     });
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.search-wrap')) hideSearchPop();

@@ -26,6 +26,9 @@ async function exercise(failure) {
     };
   }
   const get = id => elements[id] ||= element(id);
+  const searchWrap = element('search-wrap');
+  searchWrap.contains = node => [searchWrap, get('global-search'), get('search-results'), get('search-status')].includes(node);
+  get('global-search').closest = selector => selector === '.search-wrap' ? searchWrap : null;
   const document = {
     readyState: 'loading', documentElement: element('root'), body: element('body'),
     getElementById: get, querySelectorAll: () => [], addEventListener() {}, contains: () => true,
