@@ -136,7 +136,7 @@
     },
     footerStudio: { en: 'Studio site', zh: '工作室网站' },
     footerCopyright: { en: '© 2026 CuriousArc LLC. All rights reserved.', zh: '© 2026 CuriousArc LLC. 保留所有权利。' },
-    langToggleAria: { en: 'Switch to 中文', zh: 'Switch to English' },
+    langToggleAria: { en: 'Switch to 中文', zh: '切换到英文（EN）' },
     themeToggleAriaDark: { en: 'Switch to dark mode', zh: '切换深色模式' },
     themeToggleAriaLight: { en: 'Switch to light mode', zh: '切换浅色模式' },
     themeToggleTitleDark: { en: 'Dark mode', zh: '深色模式' },
@@ -144,20 +144,19 @@
   };
 
   let lang = 'en';
+  let themeOverride = null;
+  const systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function t(key) {
     const bag = STR[key];
     return bag ? bag[lang] : key;
   }
 
-  function isDark() {
-    return document.documentElement.classList.contains('dark');
-  }
-
-  function applyThemeUi() {
+  function applyTheme() {
+    const dark = themeOverride === null ? Boolean(systemTheme && systemTheme.matches) : themeOverride === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
-    const dark = isDark();
     btn.setAttribute('aria-label', t(dark ? 'themeToggleAriaLight' : 'themeToggleAriaDark'));
     btn.setAttribute('title', t(dark ? 'themeToggleTitleLight' : 'themeToggleTitleDark'));
   }
@@ -187,7 +186,7 @@
       btn.setAttribute('aria-label', t('langToggleAria'));
       btn.setAttribute('title', lang === 'en' ? '中文' : 'English');
     }
-    applyThemeUi();
+    applyTheme();
   }
 
   function setLang(next) {
@@ -198,34 +197,31 @@
 
   function toggleLang() { setLang(lang === 'en' ? 'zh' : 'en'); }
 
-  function setTheme(dark) {
-    document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
-    applyThemeUi();
-  }
-
-  function toggleTheme() { setTheme(!isDark()); }
-
-  function wireThemeToggle() {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', toggleTheme);
-    try {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem(THEME_KEY)) setTheme(e.matches);
-      });
-    } catch (_) {}
+  function toggleTheme() {
+    themeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, themeOverride); } catch (_) {}
+    applyTheme();
   }
 
   try {
     const stored = localStorage.getItem(LANG_KEY);
     if (stored === 'en' || stored === 'zh') lang = stored;
   } catch (_) {}
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark') themeOverride = stored;
+  } catch (_) {}
 
   document.addEventListener('DOMContentLoaded', () => {
     apply();
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) langBtn.addEventListener('click', toggleLang);
-    wireThemeToggle();
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+    const onSystemChange = () => {
+      if (themeOverride === null) applyTheme();
+    };
+    if (systemTheme?.addEventListener) systemTheme.addEventListener('change', onSystemChange);
+    else if (systemTheme?.addListener) systemTheme.addListener(onSystemChange);
   });
 })();
