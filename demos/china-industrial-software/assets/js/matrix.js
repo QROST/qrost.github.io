@@ -369,6 +369,8 @@
     const thead = document.querySelector('.matrix-table thead');
     const tbody = document.getElementById('matrix-tbody');
     if (!thead || !tbody) return;
+    const focusedSortKey = thead.contains(document.activeElement)
+      && document.activeElement.closest('th[data-matrix-sort]')?.dataset.matrixSort;
 
     let list = applyFilters();
     const isEn = I18N().isEn && I18N().isEn();
@@ -414,24 +416,29 @@
     }).join('');
 
     // Row 2 — individual capability headers (in domain order).
-    const sortCls = (key) => `th-sort matrix-sort${state.sortKey === key ? (state.sortDir < 0 ? ' sort-desc' : ' sort-asc') : ''}`;
+    const sortState = (key) => state.sortKey === key
+      ? ` aria-sort="${state.sortDir < 0 ? 'descending' : 'ascending'}"` : '';
+    const sortButton = (label, title = '') => `<button type="button" class="sort-header-btn"${title ? ` title="${title}"` : ''}>${label}<span class="sort-indicator" aria-hidden="true"></span></button>`;
     const capSortHint = t('matrixSortCapTitle');
     const capHeaders = CAP_DOMAINS.map((dom) => dom.keys.map((key) => {
       const cap = keyToCap[key];
       if (!cap) return '';
       const label = isEn ? cap.en : cap.zh;
       const alt = isEn ? cap.zh : cap.en;
-      return `<th data-matrix-sort="${key}" class="${sortCls(key)} matrix-cap-sort px-1.5 py-2 text-center min-w-[64px] max-w-[88px] border-b border-slate-200 select-none align-bottom" title="${label} · ${alt} — ${capSortHint}"><span class="matrix-cap-label">${label}</span></th>`;
+      return `<th scope="col" data-matrix-sort="${key}"${sortState(key)} class="th-sort matrix-cap-sort text-center min-w-[64px] max-w-[88px] border-b border-slate-200 align-bottom">${sortButton(`<span class="matrix-cap-label">${label}</span>`, `${label} · ${alt} — ${capSortHint}`)}</th>`;
     }).join('')).join('');
     thead.innerHTML = `
       <tr>
-        <th rowspan="2" data-matrix-sort="name" class="matrix-sticky-col ${sortCls('name')} px-3 py-2 text-left w-[150px] min-w-[150px] border-b border-r border-slate-200 align-bottom">${isEn ? 'Product' : '产品'}</th>
-        <th rowspan="2" class="px-2 py-2 text-center w-[72px] min-w-[72px] border-b border-r border-slate-200 align-bottom">${isEn ? 'Category' : '品类'}</th>
-        <th rowspan="2" data-matrix-sort="coverage" class="${sortCls('coverage')} px-2 py-2 text-center w-[64px] min-w-[64px] border-b border-r border-slate-200 align-bottom" title="${t('matrixSortCoverageTitle')}">${isEn ? 'Cov.' : '覆盖'}</th>
+        <th scope="col" rowspan="2" data-matrix-sort="name"${sortState('name')} class="matrix-sticky-col th-sort text-left w-[150px] min-w-[150px] border-b border-r border-slate-200 align-bottom">${sortButton(isEn ? 'Product' : '产品')}</th>
+        <th scope="col" rowspan="2" class="px-2 py-2 text-center w-[72px] min-w-[72px] border-b border-r border-slate-200 align-bottom">${isEn ? 'Category' : '品类'}</th>
+        <th scope="col" rowspan="2" data-matrix-sort="coverage"${sortState('coverage')} class="th-sort text-center w-[64px] min-w-[64px] border-b border-r border-slate-200 align-bottom">${sortButton(isEn ? 'Cov.' : '覆盖', t('matrixSortCoverageTitle'))}</th>
         ${domainCells}
       </tr>
       <tr>${capHeaders}</tr>
     `;
+    if (focusedSortKey) {
+      thead.querySelector(`th[data-matrix-sort="${CSS.escape(focusedSortKey)}"] > button`)?.focus({ preventScroll: true });
+    }
 
     // Rows
     tbody.innerHTML = '';
@@ -510,9 +517,9 @@
     });
     // Sortable headers (thead is regenerated each render → delegate on the stable table).
     document.querySelector('.matrix-table')?.addEventListener('click', (e) => {
-      const th = e.target.closest('[data-matrix-sort]');
-      if (!th) return;
-      const key = th.dataset.matrixSort;
+      const btn = e.target.closest('th[data-matrix-sort] > button');
+      if (!btn) return;
+      const key = btn.parentElement.dataset.matrixSort;
       if (state.sortKey === key) state.sortDir *= -1;
       else {
         state.sortKey = key;

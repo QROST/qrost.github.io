@@ -268,13 +268,10 @@
     refreshCompare();
   }
 
-  // Reflect the active sort column/direction onto its header (CSS arrow affordance).
   function markSortHeaders(selector, attr, activeKey, dir) {
     document.querySelectorAll(selector).forEach((th) => {
-      th.classList.remove('sort-asc', 'sort-desc');
-      if (th.dataset[attr] === activeKey) {
-        th.classList.add(dir < 0 ? 'sort-desc' : 'sort-asc');
-      }
+      if (th.dataset[attr] === activeKey) th.setAttribute('aria-sort', dir < 0 ? 'descending' : 'ascending');
+      else th.removeAttribute('aria-sort');
     });
   }
 
@@ -1249,7 +1246,8 @@
     hideDialog(backdrop);
     modalKernelId = null;
     if (location.hash.startsWith('#kernel=')) {
-      history.replaceState(null, '', location.pathname + location.search);
+      const productHash = modalProductId && topDialog()?.id === 'product-modal' ? `#product=${modalProductId}` : '';
+      history.replaceState(null, '', location.pathname + location.search + productHash);
     }
   }
 
@@ -1461,9 +1459,9 @@
       state.filterKernel = e.target.value;
       renderCatalogTable();
     });
-    document.querySelectorAll('.kernels-table th[data-kernel-sort]').forEach((th) => {
-      th.addEventListener('click', () => {
-        const key = th.dataset.kernelSort;
+    document.querySelectorAll('.kernels-table th[data-kernel-sort] > button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.parentElement.dataset.kernelSort;
         if (state.kernelSortKey === key) state.kernelSortDir *= -1;
         else { state.kernelSortKey = key; state.kernelSortDir = 1; }
         renderKernelsTable();
@@ -1474,9 +1472,9 @@
       renderCatalogTable();
     });
     document.getElementById('catalog-clear-filters')?.addEventListener('click', clearCatalogFilters);
-    document.querySelectorAll('.catalog-table th[data-sort]').forEach((th) => {
-      th.addEventListener('click', () => {
-        const key = th.dataset.sort;
+    document.querySelectorAll('.catalog-table th[data-sort] > button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.parentElement.dataset.sort;
         if (state.sortKey === key) state.sortDir *= -1;
         else { state.sortKey = key; state.sortDir = 1; }
         renderCatalogTable();

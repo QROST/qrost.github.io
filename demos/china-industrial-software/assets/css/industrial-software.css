@@ -435,7 +435,6 @@ html.dark .hover\:text-slate-800:hover { color: var(--color-text-primary) !impor
 }
 
 .catalog-table th, .kernels-table th {
-    cursor: pointer;
     user-select: none;
     white-space: nowrap;
     transition: background-color 0.15s ease;
@@ -1567,31 +1566,33 @@ button.policy-gantt-label:focus-visible {
     background-color: var(--color-bg-muted);
 }
 
-/* 4. Sortable header affordance */
-.th-sort {
+/* 4. Sortable header buttons */
+.th-sort, .matrix-table thead th.th-sort {
+    padding: 0;
+}
+.sort-header-btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    text-align: inherit;
     cursor: pointer;
     user-select: none;
-    -webkit-user-select: none;
     white-space: nowrap;
 }
-.th-sort::after {
+.sort-header-btn:focus-visible {
+    outline-offset: -2px;
+}
+.sort-indicator::after {
     content: '⇅';
     opacity: 0.25;
     margin-left: 0.3em;
     font-size: 0.85em;
     color: var(--color-text-secondary);
 }
-.th-sort:hover::after { opacity: 0.55; }
-.th-sort.sort-asc::after {
-    content: '▲';
-    opacity: 0.9;
-    color: var(--color-text-secondary);
-}
-.th-sort.sort-desc::after {
-    content: '▼';
-    opacity: 0.9;
-    color: var(--color-text-secondary);
-}
+.sort-header-btn:is(:hover, :focus-visible) .sort-indicator::after { opacity: 0.55; }
+.th-sort[aria-sort] .sort-indicator::after { opacity: 0.9; }
+.th-sort[aria-sort="ascending"] .sort-indicator::after { content: '▲'; }
+.th-sort[aria-sort="descending"] .sort-indicator::after { content: '▼'; }
 
 /* 5. Clear-filters ghost control */
 .clear-filters-btn {
@@ -1705,16 +1706,21 @@ thead .matrix-sticky-col {
     line-height: 1.15;
     word-break: break-word;
 }
-.matrix-table th.th-sort.matrix-cap-sort::after {
+.matrix-table .sort-header-btn {
+    padding: 0.5rem 0.625rem;
+}
+.matrix-table .matrix-cap-sort > .sort-header-btn {
+    white-space: normal;
+}
+.matrix-cap-sort .sort-indicator::after {
     display: block;
     margin-left: 0;
     margin-top: 0.15em;
     font-size: 0.65rem;
     line-height: 1;
 }
-.matrix-table th.th-sort.matrix-cap-sort.sort-asc,
-.matrix-table th.th-sort.matrix-cap-sort.sort-desc {
-    background-color: #ecfdf5;
+.matrix-table th.matrix-cap-sort[aria-sort] {
+    background-color: var(--color-bg-accent-subtle);
 }
 
 /* Gap-analysis tab */

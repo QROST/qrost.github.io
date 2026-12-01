@@ -92,3 +92,102 @@ test('CIS: missing source pricing remains unknown without an invented score', as
   await expect(pricingCells(page)).toHaveText(['Unknown', 'Free']);
   await expect(page.locator('#compare-modal canvas')).toHaveCount(0);
 });
+
+test('CIS: closing a nested kernel restores its product deep link and focus', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/demos/china-industrial-software/?from=review');
+  const product = page.locator('#product-modal');
+  const kernel = page.locator('#kernel-modal');
+  const productButton = page.locator('#catalog-tbody').getByRole('button', { name: 'SOLIDWORKS', exact: true });
+  await productButton.press('Enter');
+  await expect(product).toBeVisible();
+  await expect(page.locator('#modal-close')).toBeFocused();
+  await expect(page).toHaveURL(/\?from=review#product=solidworks$/);
+
+  const kernelButton = product.getByRole('button', { name: /Parasolid/ });
+  await kernelButton.press('Enter');
+  await expect(kernel).toBeVisible();
+  await expect(page.locator('#kernel-modal-close')).toBeFocused();
+  await expect(page).toHaveURL(/\?from=review#kernel=parasolid$/);
+  await page.keyboard.press('Escape');
+  await expect(kernel).toBeHidden();
+  await expect(product).toBeVisible();
+  await expect(kernelButton).toBeFocused();
+  await expect(page).toHaveURL(/\?from=review#product=solidworks$/);
+
+  await page.reload();
+  await expect(product).toBeVisible();
+  await expect(page.locator('#modal-title')).toHaveText('SOLIDWORKS');
+  await expect(kernel).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(product).toBeHidden();
+  await expect(page).toHaveURL(/\?from=review$/);
+
+  await page.goto('/demos/china-industrial-software/?from=direct#kernel=parasolid');
+  await expect(kernel).toBeVisible();
+  await expect(page.locator('#kernel-modal-close')).toBeFocused();
+  await expect(product).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(kernel).toBeHidden();
+  await expect(page).toHaveURL(/\?from=direct$/);
+});
+
+test('CIS: keyboard sorts catalog, kernels and capability matrix without losing focus', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/demos/china-industrial-software/');
+  await expect.poll(() => page.evaluate(() => !!window.__industrialSoftwareTest)).toBe(true);
+
+  const catalog = page.locator('.catalog-table');
+  const catalogName = catalog.getByRole('columnheader', { name: '产品', exact: true });
+  const catalogSort = catalogName.getByRole('button', { name: '产品', exact: true });
+  const catalogRows = catalog.locator('tbody .catalog-open-detail');
+  await expect(catalogName).toHaveAttribute('aria-sort', 'ascending');
+  const firstName = await catalogRows.first().textContent();
+  const lastName = await catalogRows.last().textContent();
+  expect(firstName).not.toBe(lastName);
+  await catalogSort.press('Enter');
+  await expect(catalogName).toHaveAttribute('aria-sort', 'descending');
+  await expect(catalogRows.first()).toHaveText(lastName);
+  await expect(catalogSort).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(catalogRows.first()).toHaveText(firstName);
+  await expect(catalogName).toHaveAttribute('aria-sort', 'ascending');
+
+  const kernels = page.locator('.kernels-table');
+  const kernelCount = kernels.getByRole('columnheader', { name: '国产产品', exact: true });
+  const kernelSort = kernelCount.getByRole('button', { name: '国产产品', exact: true });
+  await kernelSort.press('Enter');
+  await expect(kernelCount).toHaveAttribute('aria-sort', 'ascending');
+  await expect(kernels.locator('th[aria-sort]')).toHaveCount(1);
+  const counts = () => kernels.locator('tbody td:nth-child(4)').evaluateAll(cells => cells.map(cell => Number(cell.textContent)));
+  const ascending = await counts();
+  expect(ascending[0]).toBeLessThan(ascending[ascending.length - 1]);
+  expect(ascending).toEqual([...ascending].sort((a, b) => a - b));
+  await page.keyboard.press('Space');
+  await expect(kernelCount).toHaveAttribute('aria-sort', 'descending');
+  expect(await counts()).toEqual([...ascending].reverse());
+  await expect(kernelSort).toBeFocused();
+
+  const matrix = page.locator('.matrix-table');
+  const capability = matrix.getByRole('columnheader', { name: '二维工程图', exact: true });
+  const capabilitySort = capability.getByRole('button', { name: '二维工程图', exact: true });
+  const firstDraftingCell = matrix.locator('tbody tr').first().locator('td').nth(3);
+  await expect(matrix.locator('th[aria-sort]')).toHaveCount(0);
+  await capabilitySort.press('Enter');
+  await expect(capability).toHaveAttribute('aria-sort', 'descending');
+  await expect(firstDraftingCell.locator('.matrix-check')).toBeVisible();
+  await expect(capabilitySort).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(capability).toHaveAttribute('aria-sort', 'ascending');
+  await expect(firstDraftingCell.locator('.matrix-none')).toBeVisible();
+  await expect(capabilitySort).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(matrix.getByRole('button', { name: '三维实体建模', exact: true })).toBeFocused();
+
+  await page.locator('#lang-toggle').click();
+  await expect(matrix.getByRole('columnheader', { name: '2D Drafting', exact: true })).toHaveAttribute('aria-sort', 'ascending');
+  await expect(catalog.getByRole('button', { name: 'Product', exact: true })).toBeVisible();
+  await expect(kernels.getByRole('button', { name: 'Domestic products', exact: true })).toBeVisible();
+  await page.locator('#catalog-compare-btn').click();
+  await expect(page.locator('#compare-modal-close')).toBeFocused();
+});
