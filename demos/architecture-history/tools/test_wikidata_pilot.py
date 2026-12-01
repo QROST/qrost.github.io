@@ -1739,6 +1739,125 @@ class CheckpointResumeTests(unittest.TestCase):
             for qid in ("Q1", "Q2", "Q3"):
                 self.assertEqual(loaded[qid], self._entity(qid))
 
+    def test_cached_lineage_frontier_resumes_without_widening_the_snapshot(self):
+        import tempfile
+        from unittest.mock import patch
+
+        regions = [f"region-{index}" for index in range(9)]
+        config = {
+            "coverage_grid": {
+                "regions": regions,
+                "periods": list(range(8)),
+                "cell_count": 72,
+            },
+            "country_region_authority": [
+                {"country_qid": "Q2", "iso2": "ZZ", "region": regions[0]},
+            ],
+            "property_allowlist": [
+                "P17", "P31", "P84", "P106", "P297", *fetcher.LINEAGE_REVIEW_PROPERTIES,
+            ],
+        }
+        seeds = {
+            "seed_version": 1,
+            "seeds": [
+                {
+                    "qid": "Q1",
+                    "expected_country_qid": "Q2",
+                    "expected_country_code": "ZZ",
+                    "region": regions[0],
+                },
+            ],
+            "person_seeds": [{"qid": "Q50", "label_hint_en": "Curated person"}],
+        }
+        records = {
+            "Q1": {
+                "id": "Q1",
+                "lastrevid": 1,
+                "labels": {"en": {"value": "Fixture work"}},
+                "claims": {
+                    "P17": [item_entity_statement("Q2")],
+                    "P84": [item_entity_statement("Q10")],
+                },
+            },
+            "Q2": {
+                "id": "Q2",
+                "lastrevid": 1,
+                "claims": {
+                    "P297": [
+                        {
+                            "rank": "normal",
+                            "mainsnak": {
+                                "snaktype": "value",
+                                "datavalue": {"value": "ZZ"},
+                            },
+                        },
+                    ],
+                },
+            },
+            "Q10": human_record(
+                "Q10",
+                label_en="Credited architect",
+                claims={
+                    "P802": [item_entity_statement("Q20"), item_entity_statement("Q50")],
+                    "P737": [item_entity_statement("Q20")],
+                },
+            ),
+            "Q20": human_record(
+                "Q20",
+                label_en="First hop",
+                claims={
+                    "P1066": [item_entity_statement("Q10")],
+                    "P737": [item_entity_statement("Q30")],
+                },
+            ),
+            "Q30": human_record(
+                "Q30",
+                label_en="Second hop",
+                claims={"P802": [item_entity_statement("Q40")]},
+            ),
+            "Q40": human_record("Q40", label_en="Beyond the hop limit"),
+            "Q50": human_record(
+                "Q50",
+                label_en="Curated person",
+                occupations=[policy.HISTORIAN_QID],
+                claims={"P802": [item_entity_statement("Q60")]},
+            ),
+            "Q60": human_record("Q60", label_en="Curated person's neighbor"),
+            "Q70": human_record("Q70", label_en="Unrelated cached person"),
+        }
+        wrappers = {qid: entity_wrapper(record) for qid, record in records.items()}
+        accessed = "2026-08-07"
+        cached_qids = ["Q1", "Q50", "Q2", "Q10", "Q20", "Q40", "Q70"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "checkpoint.jsonl"
+            writer = fetcher.CheckpointWriter(path)
+            try:
+                for qid in cached_qids:
+                    writer.record(qid, wrappers[qid])
+            finally:
+                writer.close()
+
+            with patch.object(
+                fetcher, "fetch_pinned_entity", side_effect=lambda qid, _: wrappers[qid]
+            ) as fetch:
+                fresh = fetcher.hydrate_snapshot(seeds, config, accessed)
+                self.assertEqual(
+                    [call.args[0] for call in fetch.call_args_list],
+                    ["Q1", "Q50", "Q2", "Q10", "Q20", "Q30"],
+                )
+                fetch.reset_mock()
+                resumed = fetcher.hydrate_snapshot(seeds, config, accessed, path)
+                self.assertEqual([call.args[0] for call in fetch.call_args_list], ["Q30"])
+
+            self.assertEqual(
+                [json.loads(line)["qid"] for line in path.read_text(encoding="utf-8").splitlines()],
+                [*cached_qids, "Q30"],
+            )
+
+        self.assertEqual(list(resumed["entities"]), ["Q1", "Q2", "Q10", "Q20", "Q30", "Q50"])
+        self.assertEqual(resumed, fresh)
+
     def test_missing_file_loads_empty(self):
         import tempfile
 
@@ -1821,6 +1940,22 @@ class CheckpointResumeTests(unittest.TestCase):
             started_jobs = len(ran)
         self.assertLessEqual(started_jobs, 3)
         self.assertLess(elapsed, 1.0)  # a full drain would take 60 x 0.05s
+
+    def test_submission_failure_cancels_the_queue(self):
+        import concurrent.futures
+        from unittest.mock import Mock
+
+        executor = Mock(spec=concurrent.futures.ThreadPoolExecutor)
+        executor.submit.side_effect = [
+            concurrent.futures.Future(),
+            RuntimeError("submit failed"),
+        ]
+        on_result = Mock()
+        with self.assertRaisesRegex(RuntimeError, "submit failed"):
+            fetcher.run_queue(executor, ["Q1", "Q2"], lambda qid: qid, on_result)
+
+        executor.shutdown.assert_called_once_with(wait=False, cancel_futures=True)
+        on_result.assert_not_called()
 
     def test_run_queue_reports_every_result_in_completion_order(self):
         import concurrent.futures

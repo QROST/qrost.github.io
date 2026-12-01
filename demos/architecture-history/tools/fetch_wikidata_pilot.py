@@ -19,6 +19,7 @@ import time
 import urllib.error
 import http.client
 import urllib.request
+from contextlib import closing
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -424,8 +425,8 @@ def run_queue(
     executor's context exit joins a worker that silently drains the whole
     queue and discards every result — hours of lost work behind a traceback
     that only prints once the queue is empty."""
-    future_to_qid = {executor.submit(job, qid): qid for qid in qids}
     try:
+        future_to_qid = {executor.submit(job, qid): qid for qid in qids}
         for future in concurrent.futures.as_completed(future_to_qid):
             qid = future_to_qid[future]
             on_result(qid, future.result())
@@ -518,122 +519,126 @@ def hydrate_snapshot(
             f"coverage config lacks required properties: {sorted(missing_properties)!r}"
         )
 
+    # 只有本次各阶段到达的实体才算已访问；断点缓存不决定遍历范围。
     entities: dict[str, dict] = {}
-    checkpoint = CheckpointWriter(checkpoint_path)
-    if checkpoint_path is not None:
-        preloaded = load_checkpoint(checkpoint_path)
-        entities.update(preloaded)
-        if preloaded:
-            print(
-                f"checkpoint: preloaded {len(preloaded)} pinned entities "
-                f"from {checkpoint_path}",
-                flush=True,
-            )
+    cached = load_checkpoint(checkpoint_path) if checkpoint_path is not None else {}
+    if cached:
+        print(
+            f"checkpoint: preloaded {len(cached)} pinned entities "
+            f"from {checkpoint_path}",
+            flush=True,
+        )
 
-    def fetch_many(qids: Iterable[str], stage: str) -> None:
-        wanted = ordered_qids(qids)
-        missing = [qid for qid in wanted if qid not in entities]
-        if not missing:
-            if wanted:
+    with closing(CheckpointWriter(checkpoint_path)) as checkpoint:
+        def fetch_many(qids: Iterable[str], stage: str) -> None:
+            wanted = ordered_qids(qids)
+            missing: list[str] = []
+            for qid in wanted:
+                if qid in entities:
+                    continue
+                if qid in cached:
+                    entities[qid] = cached[qid]
+                else:
+                    missing.append(qid)
+            if not missing:
+                if wanted:
+                    print(
+                        f"{stage}: {len(wanted)} entities already pinned",
+                        flush=True,
+                    )
+                return
+            completed = 0
+
+            def on_result(qid: str, entity: dict) -> None:
+                nonlocal completed
+                entities[qid] = entity
+                checkpoint.record(qid, entity)
+                completed += 1
                 print(
-                    f"{stage}: {len(wanted)} entities already pinned",
+                    f"{stage}: pinned {qid} ({completed}/{len(missing)})",
                     flush=True,
                 )
-            return
-        completed = 0
 
-        def on_result(qid: str, entity: dict) -> None:
-            nonlocal completed
-            entities[qid] = entity
-            checkpoint.record(qid, entity)
-            completed += 1
-            print(
-                f"{stage}: pinned {qid} ({completed}/{len(missing)})",
-                flush=True,
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+                run_queue(
+                    executor,
+                    missing,
+                    lambda qid: fetch_pinned_entity(qid, property_allowlist),
+                    on_result,
+                )
+
+        seed_qids = [seed["qid"] for seed in seeds]
+        fetch_many(seed_qids, "seed works")
+
+        for seed in seeds:
+            record = entities[seed["qid"]]["record"]
+            english_label = english_label_value(record)
+            if not english_label:
+                raise RuntimeError(f"{seed['qid']}: seed work lacks an English label")
+            countries = set(item_values(record, "P17"))
+            if seed["expected_country_qid"] not in countries:
+                raise RuntimeError(
+                    f"{seed['qid']}: expected P17 {seed['expected_country_qid']} "
+                    f"is absent; observed {sorted(countries)!r}"
+                )
+
+        person_seeds = validate_person_seeds(seeds_payload)
+        person_seed_qids = [seed["qid"] for seed in person_seeds]
+        fetch_many(person_seed_qids, "seed people")
+
+        for seed in person_seeds:
+            record = entities[seed["qid"]]["record"]
+            english_label = english_label_value(record)
+            if not english_label:
+                raise RuntimeError(f"{seed['qid']}: seed person lacks an English label")
+            instances = set(item_values(record, "P31"))
+            if PERSON_QID not in instances:
+                raise RuntimeError(
+                    f"{seed['qid']}: seed person is not an instance of {PERSON_QID}; "
+                    f"observed {sorted(instances)!r}"
+                )
+            # The person-seed list is itself the curation gate: theorists,
+            # historians, critics, and engineer-builders enter by explicit
+            # selection even without an architect occupation tag.
+            if not item_values(record, "P106"):
+                raise RuntimeError(
+                    f"{seed['qid']}: seed person lacks any known occupation (P106)"
+                )
+
+        related_qids: set[str] = set()
+        creator_qids: set[str] = set()
+        for qid in seed_qids:
+            record = entities[qid]["record"]
+            creator_qids.update(
+                value
+                for property_id in CREDIT_PROPERTIES
+                for value in item_values(record, property_id)
             )
+            related_qids.update(item_values(record, "P17"))
+        fetch_many(related_qids | creator_qids, "work links")
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-            run_queue(
-                executor,
-                missing,
-                lambda qid: fetch_pinned_entity(qid, property_allowlist),
-                on_result,
-            )
+        for seed in seeds:
+            country_record = entities[seed["expected_country_qid"]]["record"]
+            iso_codes = set(string_values_with_deprecated_fallback(country_record, "P297"))
+            if seed["expected_country_code"] not in iso_codes:
+                raise RuntimeError(
+                    f"{seed['expected_country_qid']}: expected ISO 3166-1 alpha-2 "
+                    f"{seed['expected_country_code']!r} is absent from P297; "
+                    f"observed {sorted(iso_codes)!r}"
+                )
 
-    seed_qids = [seed["qid"] for seed in seeds]
-    fetch_many(seed_qids, "seed works")
-
-    for seed in seeds:
-        record = entities[seed["qid"]]["record"]
-        english_label = english_label_value(record)
-        if not english_label:
-            raise RuntimeError(f"{seed['qid']}: seed work lacks an English label")
-        countries = set(item_values(record, "P17"))
-        if seed["expected_country_qid"] not in countries:
-            raise RuntimeError(
-                f"{seed['qid']}: expected P17 {seed['expected_country_qid']} "
-                f"is absent; observed {sorted(countries)!r}"
-            )
-
-    person_seeds = validate_person_seeds(seeds_payload)
-    person_seed_qids = [seed["qid"] for seed in person_seeds]
-    fetch_many(person_seed_qids, "seed people")
-
-    for seed in person_seeds:
-        record = entities[seed["qid"]]["record"]
-        english_label = english_label_value(record)
-        if not english_label:
-            raise RuntimeError(f"{seed['qid']}: seed person lacks an English label")
-        instances = set(item_values(record, "P31"))
-        if PERSON_QID not in instances:
-            raise RuntimeError(
-                f"{seed['qid']}: seed person is not an instance of {PERSON_QID}; "
-                f"observed {sorted(instances)!r}"
-            )
-        # The person-seed list is itself the curation gate: theorists,
-        # historians, critics, and engineer-builders enter by explicit
-        # selection even without an architect occupation tag.
-        if not item_values(record, "P106"):
-            raise RuntimeError(
-                f"{seed['qid']}: seed person lacks any known occupation (P106)"
-            )
-
-    related_qids: set[str] = set()
-    creator_qids: set[str] = set()
-    for qid in seed_qids:
-        record = entities[qid]["record"]
-        creator_qids.update(
-            value
-            for property_id in CREDIT_PROPERTIES
-            for value in item_values(record, property_id)
-        )
-        related_qids.update(item_values(record, "P17"))
-    fetch_many(related_qids | creator_qids, "work links")
-
-    for seed in seeds:
-        country_record = entities[seed["expected_country_qid"]]["record"]
-        iso_codes = set(string_values_with_deprecated_fallback(country_record, "P297"))
-        if seed["expected_country_code"] not in iso_codes:
-            raise RuntimeError(
-                f"{seed['expected_country_qid']}: expected ISO 3166-1 alpha-2 "
-                f"{seed['expected_country_code']!r} is absent from P297; "
-                f"observed {sorted(iso_codes)!r}"
-            )
-
-    lineage_seed_qids = [
-        qid
-        for qid in creator_qids
-        if PERSON_QID in set(item_values(entities[qid]["record"], "P31"))
-    ]
-    pending_sources = set(lineage_seed_qids)
-    for hop in range(LINEAGE_CLOSURE_MAX_HOPS + 1):
-        lineage_qids = collect_lineage_fetch_targets(entities, pending_sources)
-        if not lineage_qids:
-            break
-        fetch_many(lineage_qids, f"lineage review links (hop {hop})")
-        pending_sources = lineage_qids
-
-    checkpoint.close()
+        lineage_seed_qids = [
+            qid
+            for qid in creator_qids
+            if PERSON_QID in set(item_values(entities[qid]["record"], "P31"))
+        ]
+        pending_sources = set(lineage_seed_qids)
+        for hop in range(LINEAGE_CLOSURE_MAX_HOPS + 1):
+            lineage_qids = collect_lineage_fetch_targets(entities, pending_sources)
+            if not lineage_qids:
+                break
+            fetch_many(lineage_qids, f"lineage review links (hop {hop})")
+            pending_sources = lineage_qids
 
     aggregate = hashlib.sha256()
     for qid in ordered_qids(entities):
