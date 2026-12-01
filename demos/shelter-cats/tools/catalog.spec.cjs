@@ -30,6 +30,67 @@ test('every cached cat is reachable, language retains filters and modal colors r
   await expect(page.locator('#cat-modal')).toBeHidden();
 });
 
+test('deferred Near me results respect Reset, manual sorting and newer requests', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.shelterLocationRequests = [];
+    Object.defineProperty(navigator, 'geolocation', {
+      value: { getCurrentPosition: (success, failure) => window.shelterLocationRequests.push({ success, failure }) },
+    });
+  });
+  const alerts = [];
+  page.on('dialog', async dialog => {
+    alerts.push(dialog.message());
+    await dialog.dismiss();
+  });
+  const reply = (index, succeeded) => page.evaluate(({ index, succeeded }) => {
+    const request = window.shelterLocationRequests[index];
+    if (succeeded) request.success({ coords: { latitude: 0, longitude: index } });
+    else request.failure({ code: 1 });
+  }, { index, succeeded });
+
+  await page.goto(destination);
+  await expect(page.locator('.cat-card')).toHaveCount(48);
+  const sort = page.locator('#f-sort');
+  const near = page.locator('#btn-near');
+  const reset = page.locator('#btn-reset');
+
+  await near.click(); // 0
+  await reset.click();
+  await reply(0, true);
+  await expect(sort).toHaveValue('newest');
+  await expect(sort.locator('option[value="distance"]')).toHaveCount(0);
+  await expect(near).toHaveText('Near me');
+
+  await near.click(); // 1
+  await reset.click();
+  await near.click(); // 2
+  await page.locator('#lang-toggle').click();
+  await reply(1, false);
+  expect(alerts).toEqual([]);
+  await expect(near).toHaveText('…');
+
+  await sort.selectOption('name');
+  await reply(2, true);
+  await expect(sort).toHaveValue('name');
+  await expect(near).toHaveText('离我最近');
+  await page.locator('#lang-toggle').click();
+
+  await near.click(); // 3
+  await near.click(); // 4
+  await reply(4, true);
+  await reply(3, true);
+  await expect(sort).toHaveValue('distance');
+  await expect(near).toHaveClass(/\bactive\b/);
+  expect(await page.evaluate(() => window.SHELTERCATS_APP.state.me)).toEqual({ lat: 0, lng: 4 });
+
+  await reset.click();
+  await near.click(); // 5
+  await reply(5, false);
+  expect(alerts).toEqual(['Location permission denied.']);
+  await expect(sort).toHaveValue('newest');
+  await expect(near).toHaveText('Near me');
+});
+
 test('required header failure is recoverable without reloading the page', async ({ page }) => {
   let broken = true;
   await page.route('**/assets/data/shelters.json?*', route => broken ? route.fulfill({ status: 503, body: 'offline' }) : route.fallback());

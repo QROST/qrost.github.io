@@ -293,17 +293,30 @@
   }
 
   // ---------- near me ----------
+  var nearMeRequest = null;
+  function renderNearMeButton() {
+    var btn = $('btn-near');
+    btn.textContent = nearMeRequest ? '…' : (state.me ? '📍 ' : '') + I18N.t('nearMe');
+    btn.classList.toggle('active', !!state.me);
+  }
   function nearMe() {
     if (!navigator.geolocation) { alert(I18N.isEn() ? 'Geolocation not available' : '无法获取定位'); return; }
-    var btn = $('btn-near'); btn.textContent = '…';
+    // getCurrentPosition 无法取消；只有当前请求的回调可以生效。
+    var request = {};
+    nearMeRequest = request;
+    renderNearMeButton();
     navigator.geolocation.getCurrentPosition(function (pos) {
+      if (nearMeRequest !== request) return;
+      nearMeRequest = null;
       state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       state.sort = 'distance';
-      btn.textContent = '📍 ' + I18N.t('nearMe'); btn.classList.add('active');
+      renderNearMeButton();
       buildFilters(); renderMap(); renderGrid();
       try { if (MAP) MAP.focus(state.me.lng, state.me.lat, 3); } catch (_) {}
     }, function () {
-      btn.textContent = I18N.t('nearMe');
+      if (nearMeRequest !== request) return;
+      nearMeRequest = null;
+      renderNearMeButton();
       alert(I18N.isEn() ? 'Location permission denied.' : '定位权限被拒绝。');
     }, { timeout: 10000 });
   }
@@ -323,13 +336,19 @@
     [['f-region', 'region'], ['f-color', 'color'], ['f-pattern', 'pattern'], ['f-coat', 'coat'], ['f-age', 'age'], ['f-sex', 'sex']].forEach(function (p) {
       $(p[0]).addEventListener('change', function (e) { state.f[p[1]] = e.target.value; renderGrid(); });
     });
-    $('f-sort').addEventListener('change', function (e) { state.sort = e.target.value; renderGrid(); });
+    $('f-sort').addEventListener('change', function (e) {
+      nearMeRequest = null;
+      state.sort = e.target.value;
+      renderNearMeButton(); renderGrid();
+    });
     $('f-adopted').addEventListener('change', function (e) { state.f.includeAdopted = e.target.checked; renderGrid(); renderMap(); });
     $('btn-near').addEventListener('click', nearMe);
+    renderNearMeButton();
     $('btn-reset').addEventListener('click', function () {
+      nearMeRequest = null;
       state.f = { search: '', region: '', color: '', pattern: '', coat: '', age: '', sex: '', includeAdopted: false, shelter: '' };
       state.me = null; state.sort = 'newest';
-      $('btn-near').classList.remove('active'); $('btn-near').textContent = I18N.t('nearMe');
+      renderNearMeButton();
       $('f-search').value = ''; $('f-adopted').checked = false;
       buildFilters(); renderShelterPill(); renderMap(); renderGrid();
     });
@@ -344,7 +363,10 @@
       if (ready) renderMap();
     });
     $('lang-toggle').addEventListener('click', function () { I18N.toggleLang(); });
-    I18N.onChange(function () { if (ready) { buildFilters(); renderMeta(); renderShelterPill(); renderMap(); renderGrid(true); } });
+    I18N.onChange(function () {
+      renderNearMeButton();
+      if (ready) { buildFilters(); renderMeta(); renderShelterPill(); renderMap(); renderGrid(true); }
+    });
   }
 
   // ---------- boot ----------
