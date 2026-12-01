@@ -115,6 +115,13 @@ sandbox.QrostTouchGate = sandbox.window.QrostTouchGate;
 ['assets/data/listings.js', 'assets/data/china-geo.js', 'assets/data/enriched.js', 'assets/data/hazards.js', 'assets/data/field.js', 'assets/data/loc-pinyin.js', 'assets/data/geo-en.js', 'assets/js/i18n.js', 'assets/js/app.js'].forEach(run);
 const zhRe = /[\u4e00-\u9fff]/;
 
+function clickListingRow(id) {
+  const opener = el({ listingDetail: id });
+  const row = el({ open: id });
+  row.querySelector = (selector) => selector === 'button[data-listing-detail]' ? opener : null;
+  ids['table-body'].fire('click', { target: { closest: (selector) => selector === '[data-open]' ? row : null } });
+}
+
 function ensureGroupsOn() {
   ['live', 'infra', 'risk'].forEach((g) => {
     const btn = selCache['[data-group]'].find((b) => b.dataset.group === g);
@@ -512,7 +519,11 @@ setTimeout(() => {
     ['janTemp', 'histTempMax', 'histTempMin', 'hospitalKm', 'transitKm', 'seismic', 'hazard', 'tempRange', 'climateType', 'prov'].forEach((col) => ids['table-head'].fire('click', { target: { closest: () => ({ dataset: { col } }) } }));
     T('group+sorts', true);
   } catch (e) { T('group+sorts — ' + e.message, false); }
-  try { ids['table-body'].fire('click', { target: { closest: () => ({ dataset: { open: '65' } }) } }); selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click'); T('modal climate+hazard+供暖', /历史灾害概况/.test(ids['lm-risk']._html) && /冬季供暖/.test(ids['lm-risk']._html) && /年温差/.test(ids['lm-risk']._html)); } catch (e) { T('modal — ' + e.message, false); }
+  try {
+    clickListingRow('65');
+    selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
+    T('modal climate+hazard+供暖', /历史灾害概况/.test(ids['lm-risk']._html) && /冬季供暖/.test(ids['lm-risk']._html) && /年温差/.test(ids['lm-risk']._html));
+  } catch (e) { T('modal — ' + e.message, false); }
   try {
     ids['theme-toggle'].fire('click');
     ensureGroupsOn();
@@ -588,13 +599,13 @@ setTimeout(() => {
     T('en no km in table cells', !/\bkm\b/.test(ids['table-body']._html));
     T('en no mm in table cells', !/\bmm\b/.test(ids['table-body']._html));
     T('en no elev m suffix in table', !/\d[\d,]*m\b/.test(ids['table-body']._html));
-    ids['table-body'].fire('click', { target: { closest: () => ({ dataset: { open: '1' } }) } });
+    clickListingRow('1');
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
     T('en modal no zh', !zhRe.test(ids['lm-risk']._html));
     T('en modal heating', /Winter heating|Central heating|No heating/.test(ids['lm-risk']._html));
     T('en modal has °F', /°F/.test(ids['lm-risk']._html));
     w.__setLang('en');
-    ids['table-body'].fire('click', { target: { closest: () => ({ dataset: { open: '65' } }) } });
+    clickListingRow('65');
     T('lang change while modal open', !document.getElementById('listing-modal').classList.contains('hidden'));
     ids['lang-toggle'].fire('click');
     T('toggle back zh', w.__getLang() === 'zh');
@@ -619,7 +630,7 @@ setTimeout(() => {
         && w.HOUSING_I18N.displayProvince('香港') === 'Hong Kong'
         && w.HOUSING_I18N.displayProvince('台湾') === 'Taiwan';
     })());
-    ids['table-body'].fire('click', { target: { closest: () => ({ dataset: { open: '357' } }) } });
+    clickListingRow('357');
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
     T('tier1 HK modal en no zh', !zhRe.test(ids['lm-risk']._html || '') && /The Cullinan/.test(ids['lm-title'].textContent || ''));
     w.__setTier1On(false);

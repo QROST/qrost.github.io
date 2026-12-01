@@ -42,8 +42,7 @@ body.ui-hidden #home-link { opacity: 0; pointer-events: none; }
 
 /* 模式3 隐藏态：收起全部文字与按钮（沉浸纯画面）；左上角 hover/触控 浮现大标题 */
 body.ui-hidden #sub,
-body.ui-hidden #panel,
-body.ui-hidden #card { opacity: 0 !important; pointer-events: none !important; }
+body.ui-hidden #panel { opacity: 0 !important; pointer-events: none !important; }
 /* 但音频未开启时，#tip 的「点按开启声音」提示必须可见（否则首屏一片黑、用户不知要点） */
 body.ui-hidden:not(.audio-on) #tip { opacity: 0.4 !important; pointer-events: none !important; }
 body.ui-hidden:not(.audio-on) #tip button { pointer-events: auto !important; }
@@ -119,6 +118,9 @@ body.audio-on #enable:focus-visible { opacity: 1; }                     /* hover
   font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 #card.inspect.hidden { transform: translateY(12px) !important; }
+#scene:focus-visible { outline: 2px solid #b8f0ff; outline-offset: -3px; }
+.ins-close { margin: 0 0 8px; padding: 4px 9px; border: 1px solid #8196bb; border-radius: 6px; color: #e2efff; background: #151c32; font: inherit; cursor: pointer; }
+.ins-close:focus-visible { outline: 2px solid #b8f0ff; outline-offset: 2px; }
 /* 「此刻在演奏什么」诗句：斜体低亮小字，把这颗星的真实数据与正在发声的东西相连（非等宽 → 与上方参数区拉开质地差） */
 .ins-np {
   margin-top: 11px; padding-top: 9px;

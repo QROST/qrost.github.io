@@ -425,12 +425,13 @@
   const chartPrecipArr = (arr) => (arr || []).map((v) => (v == null ? v : chartPrecip(v)));
   const tempAxis = () => (I18N().tempAxisLabel ? I18N().tempAxisLabel() : '°C');
   const precipAxis = () => (I18N().precipAxisLabel ? I18N().precipAxisLabel() : 'mm');
+  const communityName = (d) => I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
   const cityLabel = (d) => {
     const parts = [];
     if (d.prov) parts.push(trProv(d.prov));
     const city = trCity(d.city).replace(/ City$/, '').replace(/市$/, '');
     if (city) parts.push(city);
-    const loc = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
+    const loc = communityName(d);
     if (loc) parts.push(loc);
     return parts.join(isEn() ? ', ' : ' · ');
   };
@@ -2020,6 +2021,15 @@
     return pill(fmtPct(d.yieldPct), lerpColor(frac), frac > 0.5 ? '#fff' : '#0f172a');
   }
 
+  function listingNameControl(d, layout = '') {
+    const name = escapeText(communityName(d));
+    const classes = `font-medium ${tcx().strong} ${layout}`;
+    if (!d.enr) return `<span class="${classes}">${name}</span>`;
+    const label = escapeText(t('listingDetails', { name: cityLabel(d) }));
+    return `<button type="button" data-listing-detail="${d.id}" aria-haspopup="dialog" aria-label="${label}"`
+      + ` class="${classes} text-left rounded underline decoration-dotted underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-400">${name}</button>`;
+  }
+
   // group: core/price always shown; live/infra/risk/invest are toggleable.
   const COLS = [
     { key: 'id', label: '#', group: 'core', num: true, get: (d) => d.id, cell: (d) => d.id, dir: 1 },
@@ -2027,8 +2037,7 @@
     { key: 'city', label: '城市', group: 'core', str: true, get: (d) => d.city, cell: (d) => trCity(d.city), dir: 1 },
     { key: 'dist', label: '区/镇', group: 'core', str: true, get: (d) => d.dist, cell: (d) => trDist(d.dist), dir: 1 },
     { key: 'loc', label: '小区/位置', group: 'core', str: true, get: (d) => d.loc,
-      cell: (d) => `<span class="font-medium ${tcx().strong}">${I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc}</span>`
-        + (worthBadge(d) ? ' ' + worthBadge(d) : ''), dir: 1 },
+      cell: (d) => [listingNameControl(d), worthBadge(d)].filter(Boolean).join(' '), dir: 1 },
     { key: 'builtAge', label: '房龄', group: 'core', get: (d) => nz(builtAgeOf(d), -999), cell: (d) => builtCell(d) },
     { key: 'priceWan', label: '总价', group: 'price', num: true, get: (d) => d.priceYuan / 10000, cell: (d) => fmtWanD(d) },
     { key: 'area', label: '面积㎡', group: 'price', num: true, get: (d) => d.area, cell: (d) => fmtArea(d.area) },
@@ -2133,19 +2142,25 @@
   // The wide 28-col table needs ~8 viewport-widths of horizontal scroll on a
   // phone (price/小区 invisible without it), so cards replace it below 640px.
   const isMobileTable = () => !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches);
+  function tableListingControl(id, compare = false) {
+    const mobile = isMobileTable();
+    const host = document.getElementById(mobile ? 'table-cards' : 'table-body');
+    const attr = mobile && compare ? 'data-cmpadd' : 'data-listing-detail';
+    return host?.querySelector(`button[${attr}="${id}"]`);
+  }
   function cardRow(d) {
     const x = tcx();
-    const name = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
     const sub = [trProv(d.prov), trCity(d.city), trDist(d.dist)].filter(Boolean).join(' · ');
     const strip = (d.daily && d.daily.comfortDays)
       ? miniDayStrip(d.daily.comfortDays, '#059669', t('comfortLabel') + ' ' + (comfortRangeOf(d) || t('monthNone')), '100%')
       : '';
     const comfortTxt = d.comfortDayCount != null ? `${t('comfortLabel')} ${d.comfortDayCount}${t('daySuffix')}` : '';
     const extremeTxt = d.extremeDayCount != null ? `${comfortTxt ? ' · ' : ''}${t('extremeLabel')} ${d.extremeDayCount}${t('daySuffix')}` : '';
-    const open = d.enr ? ` data-open="${d.id}" role="button" tabindex="0"` : '';
+    const compared = cmp.has(d.id);
+    const open = d.enr ? ` data-open="${d.id}"` : '';
     return `<div class="px-4 py-3${d.enr ? ' cursor-pointer active:bg-slate-50 dark:active:bg-slate-700/40' : ''}"${open}>
       <div class="flex items-baseline justify-between gap-2">
-        <span class="font-medium ${x.strong} truncate">${name}</span>
+        ${listingNameControl(d, 'truncate')}
         <span class="font-semibold tabular-nums ${x.strong} whitespace-nowrap">${fmtWanD(d)}</span>
       </div>
       <div class="mt-0.5 flex items-baseline justify-between gap-2 text-xs ${x.muted}">
@@ -2153,9 +2168,12 @@
         <span class="tabular-nums whitespace-nowrap">${fmtUnit(d.unitPrice)} · ${fmtArea(d.area)}</span>
       </div>
       <div class="mt-2 flex flex-wrap items-center gap-1.5">${climateCell(d)}${builtCell(d)}${heatingCell(d)}${worthBadge(d)}`
-      + (d.enr ? `<button data-cmpadd="${d.id}" class="ml-auto text-[0.65rem] font-medium px-1.5 py-0.5 rounded border transition-colors ${cmp.has(d.id)
-        ? 'bg-emerald-600 border-emerald-600 text-white'
-        : (x.muted + ' ' + (isDark() ? 'border-slate-600' : 'border-slate-200'))}">${cmp.has(d.id) ? t('cmpCardOn') : t('cmpCardAdd')}</button>` : '')
+      + (d.enr ? `<button type="button" data-cmpadd="${d.id}" aria-pressed="${compared}"`
+        + ` aria-label="${escapeText(t('cmpCardLabel', { name: cityLabel(d) }))}"`
+        + ` class="ml-auto text-[0.65rem] font-medium px-1.5 py-0.5 rounded border transition-colors ${compared
+          ? 'bg-emerald-600 border-emerald-600 text-white'
+          : (x.muted + ' ' + (isDark() ? 'border-slate-600' : 'border-slate-200'))}">`
+        + `<span aria-hidden="true">${compared ? '✓' : '＋'}</span> ${t('cmpCard')}</button>` : '')
       + `</div>
       ${(d.janTemp != null || d.julTemp != null || d.histTempMax != null || d.histTempMin != null)
         ? `<div class="mt-1.5 flex flex-wrap gap-1">${tempCell(d.janTemp)}${tempCell(d.julTemp)}${histTempCell(d.histTempMax, d.histTempMaxDate, d.histTempStation, histTempNoteDisplay(d), 'high', d.histTempLevel)}${histTempCell(d.histTempMin, d.histTempMinDate, d.histTempStation, histTempNoteDisplay(d), 'low', d.histTempLevel)}</div>`
@@ -2184,6 +2202,8 @@
   }
 
   function renderTable() {
+    const focused = document.activeElement?.dataset;
+    const focusedId = focused?.listingDetail || focused?.cmpadd;
     const cols = displayCols();
     const rows = tableView();
     const dk = isDark();
@@ -2220,6 +2240,10 @@
     syncSortSelect();
     styleFilterChips();  // theme & language both funnel through renderTable
     syncStickyColOffset();
+    if (focusedId) {
+      const replacement = tableListingControl(focusedId, !!focused.cmpadd) || document.getElementById('table-search');
+      replacement.focus({ preventScroll: true });
+    }
   }
 
   function updateProvFilter() {
@@ -2337,11 +2361,12 @@
     }));
     styleFilterChips();
 
+    const openTableListing = (e) => {
+      const row = e.target.closest('[data-open]');
+      if (row) openListing(+row.dataset.open, row.querySelector('button[data-listing-detail]'));
+    };
     document.getElementById('csv-export').addEventListener('click', exportCSV);
-    document.getElementById('table-body').addEventListener('click', (e) => {
-      const row = e.target.closest('tr[data-open]');
-      if (row) openListing(+row.dataset.open);
-    });
+    document.getElementById('table-body').addEventListener('click', openTableListing);
 
     const sortSel = document.getElementById('table-sort');
     if (sortSel) sortSel.addEventListener('change', () => {
@@ -2354,8 +2379,7 @@
     if (cardsHost) cardsHost.addEventListener('click', (e) => {
       const add = e.target.closest('[data-cmpadd]');
       if (add) { cmpToggle(+add.dataset.cmpadd); return; }
-      const card = e.target.closest('[data-open]');
-      if (card) openListing(+card.dataset.open);
+      openTableListing(e);
     });
     // re-render when crossing the table↔cards breakpoint
     if (window.matchMedia) {
@@ -2484,34 +2508,35 @@
   }
   let modalReturnFocus = null; // element to restore focus to when a dialog closes (a11y)
 
-  // ---- minimal a11y focus trap for #listing-modal / #cmp-modal dialogs ----
-  // Keeps Tab/Shift+Tab cycling within the open panel; does not change any
-  // existing open/close triggers (click/Escape wiring untouched).
+  function modalTabStops(panelEl) {
+    return [...panelEl.querySelectorAll('a[href], button, textarea, input, select, details > summary:first-of-type, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length &&
+        getComputedStyle(el).visibility === 'visible' &&
+        (!el.checkVisibility || el.checkVisibility()));
+  }
   function trapFocus(e, panelEl) {
     if (e.key !== 'Tab' || !panelEl) return;
-    const focusables = panelEl.querySelectorAll(
-      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    if (!focusables.length) return;
+    const focusables = modalTabStops(panelEl);
     const first = focusables[0], last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
+    const active = document.activeElement;
+    if (!panelEl.contains(active) || active === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first)?.focus();
     }
   }
   function focusModalPanel(panelEl) {
     if (!panelEl) return;
-    const focusable = panelEl.querySelector(
-      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    (focusable || panelEl).focus({ preventScroll: true });
+    (modalTabStops(panelEl)[0] || panelEl).focus({ preventScroll: true });
   }
   function restoreModalFocus() {
-    if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
-      try { modalReturnFocus.focus({ preventScroll: true }); } catch (e) {}
-    }
+    const trigger = modalReturnFocus;
     modalReturnFocus = null;
+    const id = trigger?.dataset?.listingDetail;
+    // Compare and FX updates rebuild the list while the dialog is open.
+    const target = id
+      ? tableListingControl(id) || document.getElementById('table-search')
+      : trigger;
+    target?.focus?.({ preventScroll: target === trigger });
   }
 
   // ===== Buying policy (national + city) ==================================
@@ -2891,7 +2916,7 @@
       + `<span class="ml-1 inline-block rounded px-1.5 py-0.5 text-xs ${tcx().badge}" title="${t('lmGeo')}">📍${trGeo(e.geoLabel) || '?'}</span>`;
   }
 
-  function openListing(id) {
+  function openListing(id, trigger = document.activeElement) {
     const d = DATA.find((x) => x.id === id);
     if (!d || !d.enr) return;
     lmEpoch += 1; // Discard queued startup/resize work from an earlier modal.
@@ -2913,9 +2938,7 @@
     updateCmpModalBtn();
     const shareBtn = document.getElementById('lm-share');
     if (shareBtn) shareBtn.textContent = t('lmShare');
-    // a11y: remember the trigger only if no other dialog transition is already tracking one
-    // (e.g. cmp-modal row click closes cmp then opens this — keep the original trigger).
-    if (!modalReturnFocus) modalReturnFocus = document.activeElement;
+    if (!modalReturnFocus) modalReturnFocus = trigger;
     document.getElementById('listing-modal').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     safeRun('focusModalPanel', () => focusModalPanel(document.getElementById('lm-panel')));

@@ -23,10 +23,10 @@
   <meta name="twitter:description" content="A generative-art data cosmos fusing housing, industrial-software, pharma, and shelter-cat data into a Three.js star field.">
   <meta name="twitter:image" content="https://qrost.github.io/demos/visual-page/assets/og-image.png">
 
-  <link rel="stylesheet" href="style.css?v=d67f514fd4" />
+  <link rel="stylesheet" href="style.css?v=2569bb32aa" />
 </head>
 <body>
-  <div id="scene"></div>
+  <div id="scene" tabindex="0" role="button" aria-label="Inspect a star near the center · 查看中央附近的星体"></div>
   <div id="vignette"></div>
   <div id="grain"></div>
 
@@ -39,13 +39,13 @@
 
   <div id="tip"><span id="tip-text"></span><button id="enable">Motion &amp; sound</button></div>
 
-  <div id="card" class="hidden"></div>
+  <div id="card" class="hidden" role="region" aria-label="Star details · 星体详情" inert></div>
   <div id="loading">Igniting the abyss…</div>
 
   <!-- Welcome gate: acknowledged click is also the user gesture that unlocks audio (mobile autoplay policy). -->
-  <div id="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="wg-title">
+  <div id="welcome-gate" data-entry-gate role="dialog" aria-modal="true" aria-labelledby="wg-title">
     <div class="wg-card">
-      <h2 id="wg-title">Data Abyss · 数渊</h2>
+      <h2 id="wg-title" tabindex="-1">Data Abyss · 数渊</h2>
       <p class="wg-en">A slowly breathing data cosmos. Best experienced with <strong>sound on</strong> — a generative lo-fi score is woven from the data you see.</p>
       <p class="wg-zh">一片缓缓呼吸的数据星海。建议<strong>开启声音</strong>——你会听到一首由眼前数据织成的生成式 lo-fi 配乐。</p>
       <p id="module-error" class="module-error" role="alert" hidden>3D engine failed to load. Check the network and reload. · 3D 引擎加载失败，请检查网络后刷新。</p>
@@ -97,6 +97,35 @@
        创建 + 静音解锁 + resume AudioContext，并把它挂到 window.__abyssAudio 供 app.js 晚到时直接
        复用。彻底消除冷网下"门已可点但 app.js（尤其 three.js 这个 import 大头）还没加载完、那一下
        确认点击手势被丢弃"的竞态——这个 script 标签本身几乎零体积、瞬间解析执行，不受 import 阻塞。 -->
+  <script id="entry-focus">
+    (function () {
+      var gate = document.querySelector('[data-entry-gate]');
+      var heading = gate.querySelector('h2');
+      var background = Array.from(document.body.children).filter(function (el) {
+        return el !== gate && el.tagName !== 'SCRIPT' && !el.inert;
+      });
+      background.forEach(function (el) { el.inert = true; });
+      function contain(event) { if (!gate.contains(event.target)) heading.focus(); }
+      function key(event) {
+        if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); return; }
+        if (event.key !== 'Tab') return;
+        var controls = Array.from(gate.querySelectorAll('a[href], button:not([disabled])'));
+        var index = controls.indexOf(document.activeElement);
+        event.preventDefault(); event.stopPropagation();
+        if (controls.length) controls[(index < 0 ? (event.shiftKey ? controls.length - 1 : 0) : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length)].focus();
+      }
+      document.addEventListener('focusin', contain);
+      document.addEventListener('keydown', key, true);
+      heading.focus();
+      gate.addEventListener('abyss-entry-dismissed', function () {
+        document.removeEventListener('focusin', contain);
+        document.removeEventListener('keydown', key, true);
+        gate.inert = true;
+        background.forEach(function (el) { el.inert = false; });
+        document.getElementById('scene').focus({ preventScroll: true });
+      }, { once: true });
+    })();
+  </script>
   <script>
     window.__abyssAudio = { ctx: null, entered: false };
     (function () {
@@ -121,7 +150,7 @@
             if (ctx.resume) { try { ctx.resume(); } catch (_) {} }
           }
         } catch (_) {}
-        if (gate) { gate.classList.add('gone'); setTimeout(function () { gate.remove(); }, 1000); }
+        if (gate) { gate.classList.add('gone'); gate.dispatchEvent(new Event('abyss-entry-dismissed')); setTimeout(function () { gate.remove(); }, 1000); }
         try { window.dispatchEvent(new CustomEvent('abyss-audio-entered')); } catch (_) {}   // 通知 app.js（若已加载完）
       }
       enterBtn.addEventListener('click', onEnter, { once: true });
@@ -129,7 +158,7 @@
   </script>
 
   <!-- Shared bundled FX only: do not call its live-rate or page-update fetchers. -->
-  <script src="../china-housing/assets/js/i18n.js?v=593774e1bf"></script>
+  <script src="../china-housing/assets/js/i18n.js?v=058da49ad1"></script>
 
   <!-- china-housing baked globals (classic scripts run before the module) -->
   <script src="../china-housing/assets/data/listings.js"></script>
@@ -148,6 +177,6 @@
     }
   }
   </script>
-  <script type="module" src="app.js?v=aeb6931785" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
+  <script type="module" src="app.js?v=0dbc80bb83" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
 </body>
 </html>

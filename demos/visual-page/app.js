@@ -1352,8 +1352,8 @@ addEventListener('deviceorientation', (e) => {
 // ---------- 声音 / 律动 双模式 ----------
 // 默认（进入页面）：自动播放由「视觉/SOM 涌现态」生成的音乐(sonifier)，不开麦克风 → 即「通过视觉生成音频」。
 // 按下方按钮 → 「俱乐部律动」模式：音乐停、打开麦克风，画面随环境声(uPulse)脉冲式加速；再按一次切回音乐。
-let analyser = null, micBuf = null, micStream = null;
-let clubMode = false, micActive = false, gyroAsked = false, audioKicked = false;
+let micCapture = null;                                     // 当前麦克风意图：等待授权时还没有 buf，接好分析图后才有
+let gyroAsked = false, audioKicked = false;
 
 // iOS Safari / Chrome@Android：AudioContext 必须「在用户手势的同步调用栈内」被创建 + 首次发声，
 // 仅 resume() 一个 boot 阶段无手势创建的 suspended ctx 在手机上几乎必然静音。
@@ -1369,8 +1369,14 @@ let clubMode = false, micActive = false, gyroAsked = false, audioKicked = false;
 //       类别顶回 ambient、反而打断上面的 playback。故它只在完全没有 audioSession 的老 iOS(<16.4) 兜底。
 const _isIosLike = /iP(hone|ad|od)/.test(navigator.platform) ||
   (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
-try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}   // boot 时先设一次
+syncAudioSessionType();                                    // boot：默认只播放
 let _silentEl = null, _silentUrl = null;
+function syncAudioSessionType() {                          // iOS：等待授权和采集时都需要 play-and-record
+  try {
+    if (navigator.audioSession) { navigator.audioSession.type = micCapture ? 'play-and-record' : 'playback'; return true; }
+  } catch (_) {}
+  return false;
+}
 function _makeDitherWavUrl(sr, frames) {                    // 极短 8-bit 单声道 dither WAV（127/129 交替）；仅老 iOS 兜底用
   const buf = new ArrayBuffer(44 + frames), dv = new DataView(buf); let p = 0;
   const u32 = (v) => { dv.setUint32(p, v, true); p += 4; }, u16 = (v) => { dv.setUint16(p, v, true); p += 2; };
@@ -1380,10 +1386,7 @@ function _makeDitherWavUrl(sr, frames) {                    // 极短 8-bit 单�
   return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
 }
 function promoteAudioSession() {                            // 每个手势里再设一次（会话类型可能被系统/其它音频重置）
-  try {
-    if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; }   // (A) iOS 17+：唯一可靠，成功即返回，绝不碰静音元素
-  } catch (_) {}
-  if (!_isIosLike || _silentEl) return;                    // (B) 仅无 audioSession 的老 iOS(<16.4) 才退回静音元素兜底
+  if (syncAudioSessionType() || micCapture || !_isIosLike || _silentEl) return;   // 仅无 audioSession 的老 iOS(<16.4) 播放音乐时用静音元素兜底
   try {
     _silentUrl = _makeDitherWavUrl(44100, 1024);
     const el = document.createElement('audio');
@@ -1427,7 +1430,7 @@ function startMusic() {                                   // 提升会话 → �
     promoteAudioSession();                                // ① 手势内最先：iOS 会话提升（越过静音开关）
     let ctx = ensureCtx();                                // ② 手势内建/取 ctx
     if (!ctx) return;
-    if (ctx.state === 'suspended' && (ctx._tries || 0) >= 2) {   // 前几次手势 resume 都没顶到 running（僵死）→ 本手势重建
+    if (!micCapture && ctx.state === 'suspended' && (ctx._tries || 0) >= 2) {   // 播放模式才替换僵死 ctx，避免拆掉正在等待/使用的麦克风图
       ctx = recreateCtx(); if (sonifier) sonifier.started = false;   // 强制在新 ctx 上重建音频图（旧 ctx 已 close，图已死）
       if (!ctx) return;
     }
@@ -1438,8 +1441,8 @@ function startMusic() {                                   // 提升会话 → �
       const p = ctx.resume(); if (p && p.then) p.then(onAudioStateChange, () => {});
     }
     sonifier.start(ctx, musicDNA || { climWarm });        // sonifier.start 幂等（内部 if(this.started) return）
+    sonifier.setMuted(!!micCapture);
     sonifier.enableFeltPianoSamples();                     // 首音后按需懒加载 72.9KiB felt 触键层；失败/未抽中 felt comp 都保持 procedural
-    if (!clubMode) sonifier.setMuted(false);
   } catch (_) {}
 }
 
@@ -1448,35 +1451,54 @@ async function requestGyro() {                           // 陀螺仪权限（iO
   try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (_) {}
 }
 
-async function enableMic() {                              // 仅律动模式按需打开麦克风；复用同一 AudioContext 作分析输入（不接 destination → 无回授/无回声）
-  if (analyser) { micActive = true; return; }
+function releaseMic(capture) {
+  for (const track of capture.stream?.getTracks() || []) { try { track.stop(); } catch (_) {} }
+  try { capture.source?.disconnect(); } catch (_) {}
+  try { capture.analyser?.disconnect(); } catch (_) {}
+}
+
+async function enableMic() {                              // 仅律动模式按需分析麦克风，不接 destination（无回授）
+  if (micCapture) return;
+  const capture = {};
+  micCapture = capture;
   try {
-    // iOS：我们平时把会话设成 'playback'（只输出、越过静音键），但那会挡掉 getUserMedia 录音 →
-    // 进 mic 模式前切到 'play-and-record'（既能录又能放）。律动模式音乐已静音，输出路由无所谓。
-    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (_) {}
+    sonifier.setMuted(true);
+    updateModeBtn();
+    syncAudioSessionType();
     const ctx = ensureCtx();
-    if (ctx) {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const an = ctx.createAnalyser(); an.fftSize = 256;
-      ctx.createMediaStreamSource(micStream).connect(an);
-      analyser = an; micBuf = new Uint8Array(an.frequencyBinCount); micActive = true;
-    }
-  } catch (_) {                                            // 麦克风被拒/不可用 → 律动模式失败，调用方回退音乐
-    micActive = false;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (__) {}   // 回退：恢复只输出会话
+    if (!ctx || ctx.state === 'closed') throw new Error('no audio context');
+    capture.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // getUserMedia 不能中止；晚到的请求只停自己的轨，不动当前模式或音频会话。
+    if (micCapture !== capture) { releaseMic(capture); return; }
+    if (ctx !== audioCtx || ctx.state === 'closed') throw new Error('audio context changed');
+    capture.analyser = ctx.createAnalyser();
+    capture.analyser.fftSize = 256;
+    capture.source = ctx.createMediaStreamSource(capture.stream);
+    capture.source.connect(capture.analyser);
+    capture.buf = new Uint8Array(capture.analyser.frequencyBinCount);
+  } catch (_) {
+    if (micCapture === capture) returnToMusic();           // 仅当前请求失败才回退
+    return;
   }
+  updateModeBtn();
 }
 
-function disableMic() {                                   // 回音乐模式：停采麦克风轨 → 关闭系统麦克风指示灯（隐私）；下次进律动再重新获取（权限已授，无需重弹）
-  micActive = false;
-  if (micStream) { try { micStream.getTracks().forEach((tr) => tr.stop()); } catch (_) {} micStream = null; }
-  analyser = null; micBuf = null;
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}   // iOS：回音乐模式恢复 'playback'（只输出 + 越过静音键）
+function returnToMusic() {
+  const capture = micCapture;
+  if (!capture) return;
+  micCapture = null;                                      // 先撤销意图，再释放已取得的资源
+  releaseMic(capture);
+  syncAudioSessionType();
+  sonifier.setMuted(false);
+  updateModeBtn();
 }
 
-function updateModeBtn() {                                // 按钮文案反映当前模式（默认=音乐）
+function updateModeBtn() {
   const btn = document.getElementById('enable');
-  if (btn) btn.textContent = sensorBtnLabel(clubMode);
+  if (!btn) return;
+  btn.textContent = micCapture && !micCapture.buf
+    ? (isZh() ? '正在请求麦克风 · 点按取消' : 'Requesting mic · tap to cancel')
+    : sensorBtnLabel(!!micCapture);
 }
 
 // 自动播放：浏览器 Autoplay Policy 硬约束 — 无 user gesture 时 AudioContext 必然 suspended、不出声。
@@ -1484,7 +1506,7 @@ function updateModeBtn() {                                // 按钮文案反映�
 // 首个 pointerdown/touchstart/click 的同步栈内 kickAudio() 解锁+起声。
 function refreshAudioState() {
   if (!audioCtx) return 'pending';
-  if (audioCtx.state === 'running') { if (!clubMode) sonifier.setMuted(false); return 'running'; }
+  if (audioCtx.state === 'running') { if (!micCapture) sonifier.setMuted(false); return 'running'; }
   if (audioCtx.state === 'closed') return 'denied';
   return 'pending';   // 'suspended'
 }
@@ -1510,15 +1532,18 @@ function kickAudio() {                                   // 首个手势内（�
 // iOS/WebKit 只把这些当作有效 user-activation；touchstart/pointerdown/mousedown 是手势"开始"，
 // 在 iOS 上不算激活——若在它们里 new AudioContext 会造出一个永久 suspended 的僵死 ctx，之后任何有效手势都救不回来（Mac Chrome 宽松故无此问题）。
 // audioKicked 幂等，running 后全部 no-op。
-['touchend', 'click', 'pointerup', 'keydown'].forEach((ev) => addEventListener(ev, kickAudio, { passive: true }));
+['touchend', 'click', 'pointerup', 'keydown'].forEach((ev) => addEventListener(ev, () => {
+  if (window.__abyssAudio?.entered) kickAudio();
+}, { passive: true }));
 // 页面从后台切回前台：移动端浏览器常把 AudioContext 自动 suspend；电话/Siri 会置 interrupted。回来后 resume；
 // iOS 上顺带补一次会话提升（静音元素可能在打断中被释放）。
 document.addEventListener('visibilitychange', () => {
   sonifier.setPageHidden(document.hidden);   // hidden 时不做可选采样 fetch/decode；回前台显式重臂
   if (document.hidden) return;
-  if (audioKicked) promoteAudioSession();   // 回前台重设 playback 会话类型（可能被系统/其它 app 重置回 ambient）
+  if (audioKicked || micCapture) promoteAudioSession();    // 回前台恢复当前会话类型，不打断合法的麦克风请求
   if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) { try { audioCtx.resume(); } catch (_) {} }
 });
+addEventListener('pagehide', returnToMusic);               // 离开或进往返缓存都停采；按权限弹窗切到后台不视为离开
 
 // 欢迎门：AudioContext 的创建/静音解锁/resume + 关门本身已经交给 index.html 里 #welcome-gate 标记后的
 // parse-time inline classic script（window.__abyssAudio）统一处理——它在「Enter」点击的用户手势同步栈内
@@ -1536,20 +1561,14 @@ if (window.__abyssAudio && window.__abyssAudio.entered) {
 }
 
 
-async function toggleMode() {                             // 下方按钮：音乐 ⇄ 俱乐部律动
+// 按钮显隐继续交给 CSS hover/focus，不以 JS 内联 opacity 覆盖。
+function toggleMode() {                                   // 下方按钮：音乐 ⇄ 俱乐部律动，申请权限期间再次按下也可取消
+  const wasRequested = !!micCapture;
+  if (wasRequested) returnToMusic();                      // 先停采，再在同一手势内恢复音乐
   startMusic();                                           // 先在手势同步上下文内解锁音频（须早于任何 await）
+  if (wasRequested) return;
   requestGyro();                                          // 陀螺权限（不 await，避免拖慢按钮反馈）
-  clubMode = !clubMode;
-  if (clubMode) {                                         // 进律动：音乐停、麦克风开 → 画面随环境声脉冲式加速（夜店等场景）
-    sonifier.setMuted(true);
-    await enableMic();
-    if (!analyser) { clubMode = false; sonifier.setMuted(false); }   // 麦克风被拒 → 退回音乐模式
-  } else {                                                // 回音乐：麦克风停采(脉冲自然衰减)、音乐恢复
-    disableMic();
-    sonifier.setMuted(false);
-  }
-  updateModeBtn();
-  // 按钮显隐由 CSS hover 接管（body.audio-on #enable）：点完鼠标仍悬停 → 保持可见，移开自然淡隐；不再用 JS 操作内联 opacity（会盖过 CSS）。
+  return enableMic();
 }
 document.getElementById('enable').addEventListener('click', toggleMode);
 updateModeBtn();
@@ -1629,8 +1648,10 @@ function openInspector(i) {
   }).filter((r) => r.val !== '' && r.val != null)   // 数据为空 → 整行隐藏（不显示「参数名 + 空」）
     .map((r) => `<div class="ir"><span class="ic">${r.lab}</span><span class="iv">${r.val}</span><span class="im">← ${r.src}</span></div>`).join('');
   const nm = (zh ? (m.nameZh || m.nameEn) : (m.nameEn || m.nameZh)) || '';
+  const focusClose = card.inert || card.contains(document.activeElement);
   card.classList.add('inspect');
   card.innerHTML =
+    `<button type="button" class="ins-close">${zh ? '关闭详情' : 'Close details'}</button>` +
     `<div class="ins-eq"><div class="ins-eqh">${A.n}<span class="ins-sys"> · sys ${s}</span>${dv ? ` · <b>${dv}</b> = ${prm[i].toFixed(2)}` : ''}</div>${odeHtml}</div>` +
     `<div class="ins-state">x <i data-l="x">·</i> y <i data-l="y">·</i> z <i data-l="z">·</i> <span class="ins-dt">Δt <i data-l="h">·</i></span></div>` +
     `<div class="ins-rows">${rows}</div>` +
@@ -1638,6 +1659,10 @@ function openInspector(i) {
     `<div class="ins-np"><span class="np-lab">${zh ? '正在播放' : 'now playing'}</span>${_narr.nowPlaying(m, i, zh)}</div>` +   // 一行「正在播放」诗句：数据行是冷的，这一句是暖的（梦呓气质，非工程语；同一颗星保持同句）
     `<div class="ins-meta"><span class="ins-name">${nm}</span></div>`;   // id 隐藏（多为名称 slug 的重述，冗余）；脚注仅留极淡名字
   card.classList.remove('hidden');
+  card.inert = false;
+  const close = card.querySelector('.ins-close');
+  close.addEventListener('click', () => closeInspector(true));
+  if (focusClose) close.focus({ preventScroll: true });
   _ins = { i, x: card.querySelector('[data-l=x]'), y: card.querySelector('[data-l=y]'), z: card.querySelector('[data-l=z]'), h: card.querySelector('[data-l=h]') };
   updateInspector();
 }
@@ -1655,8 +1680,18 @@ const card = document.getElementById('card'); const ndc = new THREE.Vector2();
 let downX = 0, downY = 0, cardMeta = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
 renderer.domElement.addEventListener('pointerup', (e) => {
-  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7 || !pointsObj) return;
-  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7) return;
+  pickStar((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+});
+const sceneControl = document.getElementById('scene');
+sceneControl.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  if (!e.repeat) pickStar(0, 0);
+});
+function pickStar(x, y) {
+  if (!pointsObj) return;
+  ndc.set(x, y);
   raycaster.setFromCamera(ndc, camera);
   // 跟手拾取：阈值内的候选里选「离点击射线最近」(distanceToRay 最小 ≈ 手指对准的那颗)，而非 three 默认的「离相机最近」——
   // 后者常选到没对准、只是恰好离镜头近的星。且**排除当前已选中项**：用户点击永远是为了「切换」，已选中的几何体不该
@@ -1673,12 +1708,25 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     const o = hit.index * 3; _starSmooth.set(posArr[o], posArr[o + 1], posArr[o + 2]);      // 锚定跟踪目标
     focusIdx = hit.index; focusActive = true;                                              // 锁定追踪（选中态即时切换，参与感来自即时反馈；镜头再缓入）
     openInspector(hit.index);                                                              // 详情：公式 + 实时参数 + 数据映射（名字降为角落小字）
-  } else {
-    cardMeta = null;
-    card.classList.add('hidden');
-    if (focusActive) beginFocusTransition();                                                // 点空白 → 缓入滑回正中心（仅在原本聚焦时）
-    focusActive = false;
-  }
+  } else closeInspector();
+}
+
+// 详情是非模态区域：保持场景可直接切换星体，只有入口门限制焦点。
+function closeInspector(restoreFocus = false) {
+  const focusInside = card.contains(document.activeElement);
+  cardMeta = null;
+  card.inert = true;
+  card.classList.add('hidden');
+  if (focusActive) beginFocusTransition();
+  focusActive = false;
+  focusIdx = -1;
+  _ins = null;
+  if (restoreFocus || focusInside) sceneControl.focus({ preventScroll: true });
+}
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented || card.inert) return;
+  e.preventDefault();
+  closeInspector();
 });
 
 // ---------- 标题 = 三模式循环 toggle：隐藏 → EN → 中文（首屏默认隐藏文字；左上角 hover/触控 浮现大标题，点击进入 EN）----------
@@ -1687,7 +1735,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   let uiMode = 0;                                                   // 0 HIDDEN · 1 EN · 2 ZH（默认 0 = 首屏纯画面）
   let hudT = null, peekT = null, peeking = false, lastPtr = 'mouse';
 
-  const applyLang = () => { applyUi({ clubMode }); if (focusActive && focusIdx >= 0) openInspector(focusIdx); };   // 切语言后重渲染（含模式感知按钮 + 详情面板）
+  const applyLang = () => { applyUi({ skipEnable: true }); updateModeBtn(); if (focusActive && focusIdx >= 0) openInspector(focusIdx); };   // 切语言后保留麦克风按钮的等待/启用/停用状态
   const showHud = () => {                                          // 静置淡隐：仅 EN/ZH 模式有效；隐藏模式由 CSS 接管标题浮现
     if (uiMode === 0) { hud.style.opacity = ''; tip.style.opacity = ''; clearTimeout(hudT); return; }
     hud.style.opacity = ''; tip.style.opacity = ''; clearTimeout(hudT);
@@ -1913,8 +1961,12 @@ const _narr = (() => {
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05); tElapsed += dt;
-  if (micActive && analyser) { analyser.getByteFrequencyData(micBuf); let s = 0; for (let i = 0; i < micBuf.length; i++) s += micBuf[i]; pulse = lerp(pulse, clamp(s / micBuf.length / 110, 0, 1), 0.2); }   // 律动模式：环境声 → 脉冲(加速整片宇宙)
-  else pulse *= 0.95;                                                                                                                                                                            // 音乐模式：无麦克风采集 → 脉冲自然衰减
+  if (micCapture?.buf) {
+    const { analyser, buf } = micCapture;
+    analyser.getByteFrequencyData(buf);
+    let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i];
+    pulse = lerp(pulse, clamp(sum / buf.length / 110, 0, 1), 0.2);   // 律动模式：环境声驱动脉冲
+  } else pulse *= 0.95;                                              // 未采集时自然衰减
   const visualTime = REDUCED_MOTION ? tElapsed * 0.05 : tElapsed;
   const visualPulse = REDUCED_MOTION ? 0 : pulse;
   U.uTime.value = visualTime; U.uPulse.value = visualPulse;

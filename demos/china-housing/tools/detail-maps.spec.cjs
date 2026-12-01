@@ -95,6 +95,71 @@ test('housing detail maps: imported offer and POI text remains literal, with web
   await expect(page.locator('#lm-near-map .leaflet-popup-content b')).toHaveCount(0);
 });
 
+for (const lang of ['zh', 'en']) {
+  test(`housing listing keyboard: ${lang}`, async ({ page }, testInfo) => {
+    await offline(page);
+    await page.addInitScript(lang => {
+      localStorage.setItem('housing-lang', lang);
+      localStorage.setItem('housing-theme', lang === 'en' ? 'dark' : 'light');
+      localStorage.setItem('housing-ui-prefs', JSON.stringify({ sortKey: 'id', sortDir: 1 }));
+    }, lang);
+    await page.goto('/demos/china-housing/');
+    const touch = testInfo.project.name === 'touch';
+    const row = page.locator(`${touch ? '#table-cards' : '#table-body'} [data-open="1"]`);
+    const details = row.getByRole('button', { name: lang === 'zh' ? /^查看房源详情：.+/ : /^View listing details: .+/ });
+    const dialog = page.getByRole('dialog');
+    const close = dialog.getByRole('button', { name: lang === 'zh' ? '关闭' : 'Close', exact: true });
+    await expect(details).toBeVisible();
+    await page.locator('#csv-export').focus();
+    await page.keyboard.press('Tab');
+    await expect(details).toBeFocused();
+    await expect(details).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press(touch ? 'Space' : 'Enter');
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/#l=1$/);
+    await expect(close).toHaveCount(1);
+    const modalCompare = page.locator('#lm-compare');
+    await expect(modalCompare).toBeFocused();
+    await expect(page.locator('#lm-sat-map .leaflet-map-pane')).toBeAttached();
+    await page.locator('[data-lm-tab="climate"]').click();
+    const content = page.locator('#lm-content');
+    await page.keyboard.press('Tab'); // Policy tab
+    await page.keyboard.press('Tab'); // Scrollable content
+    await expect(content).toBeFocused();
+    // The initialized but now hidden satellite pane must not receive the wrap.
+    await page.keyboard.press('Tab');
+    await expect(modalCompare).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(content).toBeFocused();
+    // Adding the listing to compare rebuilds the list and replaces the opener.
+    await modalCompare.press('Enter');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(details).toBeFocused();
+    await expect(page).not.toHaveURL(/#l=/);
+
+    if (touch) {
+      const compare = row.getByRole('button', { name: lang === 'zh' ? /^对比：/ : /^Compare: / });
+      await page.keyboard.press('Tab');
+      await expect(compare).toBeFocused();
+      await expect(compare).toHaveAttribute('aria-pressed', 'true');
+      await page.keyboard.press('Space');
+      await expect(compare).toHaveAttribute('aria-pressed', 'false');
+      await expect(compare).toBeFocused();
+      await expect(dialog).toBeHidden();
+      // Clicking the card outside its buttons remains a detail shortcut.
+      await row.locator('div').nth(1).click();
+    } else {
+      await page.locator('#table-head [data-col="prov"]').click();
+      await expect(page.locator('#table-head [data-col="prov"]')).toContainText('▲');
+      await row.locator('[data-col="prov"]').click();
+    }
+    await expect(page).toHaveURL(/#l=1$/);
+    await close.click();
+    await expect(details).toBeFocused();
+  });
+}
+
 for (const listing of [
   { id: 1, lang: 'zh', dark: false, hospital: '鹤岗市人民医院' },
   { id: 50, lang: 'en', dark: true, hospital: '肥城市人民医院' },
