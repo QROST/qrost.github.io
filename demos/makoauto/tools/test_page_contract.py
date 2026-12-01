@@ -2,6 +2,7 @@
 """Static contract for prototype indexing, theme bootstrap and shared cache tokens."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import re
 from pathlib import Path
@@ -14,12 +15,24 @@ def token(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--stamp", action="store_true", help="refresh the shared script tokens before checking")
+args = parser.parse_args()
 errors: list[str] = []
-expected_i18n = token(ROOT / "shared" / "i18n.js")
-expected_extended = token(ROOT / "shared" / "i18n-extended.js")
+script_tokens = {src: token(ROOT / src) for src in ("shared/i18n.js", "shared/i18n-extended.js")}
 
 for page in PAGES:
-    html = page.read_text(encoding="utf-8")
+    original = page.read_text(encoding="utf-8")
+    html = original
+    for src, expected in script_tokens.items():
+        pattern = rf'(\bsrc="{re.escape(src)})(?:\?v=([^"\s]*))?(")'
+        if args.stamp:
+            html = re.sub(pattern, rf'\g<1>?v={expected}\g<3>', html)
+        for match in re.finditer(pattern, html):
+            if match.group(2) != expected:
+                errors.append(f"{page.name}: stale {src} token {match.group(2)} (run with --stamp)")
+    if html != original:
+        page.write_text(html, encoding="utf-8")
     canonical = "https://qrost.github.io/demos/makoauto/" + ("" if page.name == "index.html" else page.name)
     if f'<link rel="canonical" href="{canonical}"' not in html:
         errors.append(f"{page.name}: missing canonical {canonical}")
@@ -34,13 +47,6 @@ for page in PAGES:
             errors.append("admin.html: expected noindex,nofollow")
     elif not robots or robots.group(1).replace(" ", "").lower() != "noindex,follow":
         errors.append(f"{page.name}: expected noindex,follow")
-
-    for match in re.finditer(r'shared/i18n\.js\?v=([^"\']+)', html):
-        if match.group(1) != expected_i18n:
-            errors.append(f"{page.name}: stale shared/i18n.js token {match.group(1)}")
-    for match in re.finditer(r'shared/i18n-extended\.js\?v=([^"\']+)', html):
-        if match.group(1) != expected_extended:
-            errors.append(f"{page.name}: stale shared/i18n-extended.js token {match.group(1)}")
 
 if len(PAGES) != 13:
     errors.append(f"expected 13 Makoauto pages, found {len(PAGES)}")

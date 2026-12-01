@@ -523,16 +523,24 @@ window.MakoautoLangs = [
   { code:'es', label:'ES' }, { code:'de', label:'DE' },
 ];
 
+// 存储不可读或不可写时，用户的手动选择仍在当前页生效。
+const pagePreferences = new Map();
+function readPreference(key) {
+  if (pagePreferences.has(key)) return pagePreferences.get(key);
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function writePreference(key, value) {
+  pagePreferences.set(key, value);
+  try { window.localStorage.setItem(key, value); } catch (_) {}
+}
+
 // ─── Theme (light / dark) ───────────────────────────────────────
-// Applied immediately on script parse so the FOUC is as short as possible.
-// The full no-flash story would require an inline <script> in <head> of every
-// page; since styles.css is in <head> and i18n.js loads at end of <body>, the
-// page paints once in light mode then flips. CSS transitions smooth this.
-window.getTheme = () => {
-  const saved = localStorage.getItem('pinned_theme');
-  if (saved === 'light' || saved === 'dark') return saved;
-  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-};
+const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function getThemeOverride() {
+  const saved = readPreference('pinned_theme');
+  return saved === 'light' || saved === 'dark' ? saved : null;
+}
+window.getTheme = () => getThemeOverride() || (themeMedia && themeMedia.matches ? 'dark' : 'light');
 window.applyTheme = () => {
   const t = window.getTheme();
   document.documentElement.setAttribute('data-theme', t);
@@ -551,23 +559,24 @@ window.applyTheme = () => {
 };
 window.setTheme = (t) => {
   if (t !== 'light' && t !== 'dark') return;
-  localStorage.setItem('pinned_theme', t);
+  writePreference('pinned_theme', t);
   window.applyTheme();
   window.dispatchEvent(new CustomEvent('pinned:themechange', { detail: { theme: t } }));
 };
 window.toggleTheme = () => window.setTheme(window.getTheme() === 'dark' ? 'light' : 'dark');
 // Apply right away so the rest of script-driven UI is already in the right theme.
-try { window.applyTheme(); } catch (_) {}
+window.applyTheme();
 // Follow OS preference changes when user hasn't manually overridden.
-try {
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener && mq.addEventListener('change', () => {
-    if (!localStorage.getItem('pinned_theme')) window.applyTheme();
-  });
-} catch (_) {}
+themeMedia?.addEventListener?.('change', () => {
+  if (!getThemeOverride()) window.applyTheme();
+});
 
-window.getLang = () => localStorage.getItem('pinned_lang') || 'en';
-window.setLang = (l) => { localStorage.setItem('pinned_lang', l); applyI18N(); window.dispatchEvent(new CustomEvent('pinned:langchange')); };
+window.getLang = () => readPreference('pinned_lang') || 'en';
+window.setLang = (l) => {
+  writePreference('pinned_lang', l);
+  window.applyI18N();
+  window.dispatchEvent(new CustomEvent('pinned:langchange'));
+};
 window.t = (key) => {
   const l = window.getLang();
   return (window.MakoautoI18N[l] && window.MakoautoI18N[l][key]) || window.MakoautoI18N.en[key] || key;
