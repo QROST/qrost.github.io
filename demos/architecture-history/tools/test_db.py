@@ -341,9 +341,9 @@ class RoundtripLosslessTests(unittest.TestCase):
             conn.close()
 
 
-class AtomicImportTests(unittest.TestCase):
+class _CliFixture(unittest.TestCase):
     def setUp(self):
-        tmpdir = tempfile.TemporaryDirectory(prefix="archhist-import-test-")
+        tmpdir = tempfile.TemporaryDirectory(prefix="archhist-cli-test-")
         self.addCleanup(tmpdir.cleanup)
         self.root = Path(tmpdir.name)
         self.data = self.root / "assets" / "data"
@@ -351,9 +351,9 @@ class AtomicImportTests(unittest.TestCase):
         self.snapshots = self.data / "source-snapshots"
         self.db_path = self.root / "data" / "architecture-history.db"
 
-    def _import(self, *, success=True) -> subprocess.CompletedProcess[str]:
-        result = subprocess.run(
-            [sys.executable, "-B", str(TOOLS / "db.py"), "import"],
+    def _cli(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "-B", str(TOOLS / "db.py"), *args],
             cwd=self.root,
             env={**os.environ, "ARCH_HISTORY_ROOT": str(self.root)},
             capture_output=True,
@@ -361,9 +361,14 @@ class AtomicImportTests(unittest.TestCase):
             timeout=30,
             check=False,
         )
+
+    def _import(self, *, success=True) -> subprocess.CompletedProcess[str]:
+        result = self._cli("import")
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         return result
 
+
+class AtomicImportTests(_CliFixture):
     def _store_dump(self) -> list[str]:
         with closing(db.connect(self.db_path)) as conn:
             self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
@@ -458,6 +463,82 @@ class AtomicImportTests(unittest.TestCase):
                 {"schema_version": db.SCHEMA_VERSION, "source_other": "keep"},
             )
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM source_snapshots").fetchone()[0], 0)
+
+
+class ExportBuildTests(_CliFixture):
+    def _prepare(self, *, provenance=True):
+        arrays, meta = _sample_payload()
+        payload = {**arrays, **(meta if provenance else {})}
+        db.write_json(self.shard, payload)
+        self._import()
+        arrays["people"][0]["name_en"] = "Updated Architect"
+        payload["people"] = arrays["people"]
+        with closing(db.connect(self.db_path)) as conn, conn:
+            db.load_entities(conn, arrays)
+        return payload
+
+    def _stub_build(self, exit_code):
+        script = self.root / "tools" / "build.py"
+        if not script.parent.exists():
+            script.parent.mkdir()
+        script.write_text(
+            "import json, os\n"
+            "from pathlib import Path\n"
+            "root = Path(os.environ['ARCH_HISTORY_ROOT'])\n"
+            "assert root == Path.cwd()\n"
+            "shard = root / 'assets/data/catalog/wikidata-hydration.json'\n"
+            "assert json.loads(shard.read_text())['people'][0]['name_en'] == 'Updated Architect'\n"
+            "print('canonical candidate read by build')\n"
+            f"raise SystemExit({exit_code})\n",
+            encoding="utf-8",
+        )
+
+    def test_custom_full_export_rejected_but_can_stage(self):
+        payload = self._prepare()
+        before = self.shard.read_bytes()
+        target = self.data / "catalog" / "custom.json"
+        result = self._cli("export", "--shard", str(target))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("--no-build", result.stderr)
+        self.assertFalse(target.exists())
+        self.assertEqual(self.shard.read_bytes(), before)
+        result = self._cli("export", "--no-build", "--shard", str(target))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(db.load_json(target), payload)
+        self.assertEqual(self.shard.read_bytes(), before)
+
+    def test_full_export_requires_provenance_but_draft_does_not(self):
+        payload = self._prepare(provenance=False)
+        before = self.shard.read_bytes()
+        result = self._cli("export")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("generated_from", result.stderr)
+        self.assertEqual(self.shard.read_bytes(), before)
+        result = self._cli("export", "--no-build")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(db.load_json(self.shard), payload)
+
+    def test_build_failure_restores_old_shard_or_removes_new_one(self):
+        payload = self._prepare()
+        before = self.shard.read_bytes()
+        self._stub_build(7)
+        result = self._cli("export")
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertIn("canonical candidate read by build", result.stdout)
+        self.assertEqual(self.shard.read_bytes(), before)
+
+        self.shard.unlink()
+        result = self._cli("export")
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertIn("canonical candidate read by build", result.stdout)
+        self.assertFalse(self.shard.exists())
+
+        self._stub_build(0)
+        rel_shard = self.shard.relative_to(self.root)
+        result = self._cli("export", "--shard", str(rel_shard))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("canonical candidate read by build", result.stdout)
+        self.assertEqual(db.load_json(self.shard), payload)
 
 
 if __name__ == "__main__":

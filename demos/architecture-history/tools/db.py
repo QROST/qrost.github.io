@@ -562,37 +562,65 @@ def build_shard_payload(conn: sqlite3.Connection) -> dict:
     return shard
 
 
+def _write_catalog_shard(path: Path, shard: dict) -> int:
+    write_json(path, shard)
+    return sum(len(shard[key]) for key in (*ENTITY_SOURCE_TABLES, "claims", "relations"))
+
+
 def export_catalog_shard(conn: sqlite3.Connection, path: Path = SHARD_PATH) -> int:
     """Write the SQLite store back to a catalog shard file (lossless)."""
-    shard = build_shard_payload(conn)
-    write_json(path, shard)
-    counts = {key: len(shard[key]) for key in ENTITY_SOURCE_TABLES}
-    counts["claims"] = len(shard["claims"])
-    counts["relations"] = len(shard["relations"])
-    return sum(counts.values())
+    return _write_catalog_shard(path, build_shard_payload(conn))
 
 
 def cmd_export(conn: sqlite3.Connection, shard_path: Path, run_build: bool) -> int:
-    """Export the SQLite store to the catalog shard, then optionally build.
+    """构建仅使用标准分片；失败时恢复该输入，公开输出由 build.py 负责。"""
+    if run_build and shard_path.absolute() != SHARD_PATH:
+        print("Custom shard paths require --no-build.", file=sys.stderr)
+        return 2
 
-    With ``run_build=True`` (default), after writing the shard it invokes
-    ``tools/build.py`` which regenerates the 8 public JSON tables + manifest
-    + loader constants + html tokens and runs the full validate/test gate.
-    """
-    n = export_catalog_shard(conn, shard_path)
-    rel = shard_path.relative_to(ROOT) if shard_path.is_relative_to(ROOT) else shard_path
-    print(f"Exported {n} records to shard: {rel}")
-    if run_build:
+    if not run_build:
+        n = export_catalog_shard(conn, shard_path)
+    else:
         import subprocess
 
-        print("Running build.py (shard → public JSON + manifest + validate gate)...")
-        result = subprocess.run(
-            [sys.executable, str(ROOT / "tools" / "build.py")],
-            cwd=ROOT,
-        )
-        if result.returncode != 0:
-            print(f"build.py failed (exit {result.returncode})", file=sys.stderr)
-            return result.returncode
+        shard = build_shard_payload(conn)
+        missing = [
+            key for key in SHARD_META_KEYS
+            if not isinstance(shard.get(key), str) or not shard[key].strip()
+        ]
+        if missing:
+            print(
+                f"Cannot build without shard provenance: {', '.join(missing)}. "
+                "Use --no-build to export a draft.",
+                file=sys.stderr,
+            )
+            return 2
+        if SHARD_PATH.is_symlink():
+            print("Cannot build with a symlink at the canonical shard path.", file=sys.stderr)
+            return 2
+        before = SHARD_PATH.read_bytes() if SHARD_PATH.exists() else None
+        n = _write_catalog_shard(SHARD_PATH, shard)
+        built = False
+        try:
+            print("Running build.py (shard → public JSON + manifest + validate gate)...")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "build.py")],
+                cwd=ROOT,
+                env={**os.environ, "ARCH_HISTORY_ROOT": str(ROOT)},
+            )
+            if result.returncode != 0:
+                print(f"build.py failed (exit {result.returncode})", file=sys.stderr)
+                return result.returncode
+            built = True
+        finally:
+            if not built:
+                if before is None:
+                    SHARD_PATH.unlink(missing_ok=True)
+                else:
+                    atomic_write_bytes(SHARD_PATH, before)
+
+    rel = shard_path.relative_to(ROOT) if shard_path.is_relative_to(ROOT) else shard_path
+    print(f"Exported {n} records to shard: {rel}")
     return 0
 
 
@@ -771,7 +799,7 @@ def main(argv: list[str] | None = None) -> int:
         "--shard",
         type=Path,
         default=SHARD_PATH,
-        help=f"shard output path (default: {SHARD_PATH.relative_to(ROOT)})",
+        help=f"shard output path; custom paths require --no-build (default: {SHARD_PATH.relative_to(ROOT)})",
     )
     ex.add_argument(
         "--no-build",
