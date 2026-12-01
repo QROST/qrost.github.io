@@ -112,12 +112,15 @@
       clearProductLoadError();
       productsLoadPromise = D.loadProducts().then(function () {
         buildIndexes(); fillSelects(); restoreFilterValues(); renderKpis(); renderMap(); renderCatalog(); renderProductViews();
-        if (openCompanyId) renderModalBodyFromOpen();
         clearProductLoadError();
+        renderOpenProductTab();
         return D.products;
       }).catch(function (error) {
-        productsLoadPromise = null; console.error(error); showProductLoadError(error); throw error;
+        productsLoadPromise = null; console.error(error); showProductLoadError(error);
+        renderOpenProductTab();
+        throw error;
       });
+      renderOpenProductTab();
     }
     return productsLoadPromise;
   }
@@ -387,9 +390,11 @@
   }
 
   // ---------- company modal ----------
-  var modalTab = 'tabSummary';
+  var modalTab = 'tabSummary', openCompanyId = null;
+  function isProductTab(t) { return ['tabPipeline', 'tabFocus', 'tabBench', 'tabMilestones'].indexOf(t) !== -1; }
   function openCompanyModal(id) {
     var c = D.getCompany(id); if (!c) return;
+    openCompanyId = id;
     $('company-modal-head').innerHTML =
       '<h3 class="text-xl font-semibold">' + esc(I18N.name(c)) + ' <span class="text-faint text-sm">' + esc(c.name_en !== I18N.name(c) ? c.name_en : '') + '</span></h3>' +
       '<div class="mt-1 flex flex-wrap items-center gap-2 text-sm">' + ctBadge(c) +
@@ -404,13 +409,29 @@
     }).join('');
     renderModalBody(c);
     showDialog('company-modal');
+    ensureProducts().catch(function () {});
   }
   function renderModalBody(c) {
     var b = $('company-modal-body'); var t = modalTab;
     var layer = { tabBench: 'pairs', tabMilestones: 'milestones', tabDeals: 'deals' }[t];
-    if (layer && D.layerErrors && D.layerErrors[layer]) { b.textContent = I18N.t('layerLoadError'); return; }
-    if (!D.productsLoaded && ['tabPipeline', 'tabFocus', 'tabBench', 'tabMilestones'].indexOf(t) !== -1) {
-      b.innerHTML = '<p class="loading">' + I18N.t('loading') + '</p>';
+    var layerFailed = layer && D.layerErrors && D.layerErrors[layer];
+    var needsProducts = !D.productsLoaded && isProductTab(t);
+    var retry = b.querySelector('[data-retry-products]');
+    if (!layerFailed && needsProducts && productLoadError) {
+      if (!retry) {
+        b.innerHTML = '<div class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4">' +
+          '<p role="alert" data-i18n="productLoadError">' + I18N.t('productLoadError') + '</p>' +
+          '<button type="button" class="btn-ghost mt-2" data-retry-products data-i18n="retry">' + I18N.t('retry') + '</button></div>';
+      }
+      return;
+    }
+    if (retry && document.activeElement === retry) {
+      // 移除重试按钮前，把键盘焦点还给当前选项卡。
+      $('company-modal-tabs').querySelector('.active').focus({ preventScroll: true });
+    }
+    if (layerFailed) { b.textContent = I18N.t('layerLoadError'); return; }
+    if (needsProducts) {
+      b.innerHTML = '<p class="loading" role="status">' + I18N.t('loading') + '</p>';
       return;
     }
     if (t === 'tabSummary') {
@@ -657,8 +678,7 @@
     policyParentReturnFocus = null;
     if (parentId && openCompanyId === parentId) {
       showDialog('company-modal', parentReturn);
-      // A lazy product completion can re-render the hidden company body while
-      // the policy dialog is open. Recover the matching replacement chip.
+      // 汇率刷新可能在政策弹窗打开时替换下层详情内容，需找回对应的政策入口。
       if (policyReturn && !policyReturn.isConnected && policyReturn.getAttribute) {
         var policyId = policyReturn.getAttribute('data-policy-link');
         if (policyId) policyReturn = Array.from($('company-modal').querySelectorAll('[data-policy-link]')).find(function (node) {
@@ -833,6 +853,7 @@
       renderModalBodyFromOpen();
     });
     $('company-modal-body').addEventListener('click', function (e) {
+      if (e.target.closest('[data-retry-products]')) { ensureProducts().catch(function () {}); return; }
       var b = e.target.closest('[data-add-compare]'); if (b) { toggleCompare(b.getAttribute('data-add-compare')); renderModalBodyFromOpen(); return; }
       var pl = e.target.closest('[data-policy-link]'); if (pl) { openPolicyModal(pl.getAttribute('data-policy-link')); return; }
       var link = e.target.closest('[data-company-link]'); if (link) { modalTab = 'tabSummary'; openCompanyModal(link.getAttribute('data-company-link')); }
@@ -865,14 +886,10 @@
 
     I18N.onChange(function () { if (!coreReady) { if (window.location.protocol === 'file:') $('core-load-error-text').textContent = I18N.t('errFileBody'); return; } fillSelects(); restoreFilterValues(); renderAll(); syncProductLoadError(); if (!$('company-modal').classList.contains('hidden')) renderModalBodyFromOpen(); });
   }
-  var openCompanyId = null;
   function renderModalBodyFromOpen() { if (openCompanyId) { var c = D.getCompany(openCompanyId); if (c) renderModalBody(c); } }
-  // wrap openCompanyModal to track current id
-  var _open = openCompanyModal;
-  openCompanyModal = function (id) {
-    openCompanyId = id; _open(id);
-    ensureProducts().then(function () { if (openCompanyId === id) renderModalBodyFromOpen(); }).catch(function () {});
-  };
+  function renderOpenProductTab() {
+    if (isProductTab(modalTab) && !$('company-modal').classList.contains('hidden')) renderModalBodyFromOpen();
+  }
 
   function restoreFilterValues() {
     $('map-filter-region').value = state.map.region; $('map-filter-modality').value = state.map.modality; $('map-filter-ta').value = state.map.ta;

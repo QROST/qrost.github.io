@@ -72,6 +72,64 @@ test('core failure is atomic and retryable; optional layer failure is local and 
   expect(errors).toEqual([]);
 });
 
+test('a failed product shard is retryable by keyboard in the open company detail', async ({ page }) => {
+  let releaseFailure, releaseSuccess, attempts = 0;
+  const fail = new Promise(resolve => { releaseFailure = resolve; });
+  const recover = new Promise(resolve => { releaseSuccess = resolve; });
+  await page.route('**/pharm-companies/assets/data/catalog/north_america.json*', async route => {
+    if (++attempts === 1) {
+      await fail;
+      return route.fulfill({ status: 503, json: {} });
+    }
+    await recover;
+    return route.continue();
+  });
+  const { errors } = await openAtlas(page, { failedFx: true });
+  await waitCatalog(page);
+  const company = page.locator('#catalog-body tr[data-company="abbvie"]');
+  await company.press('Enter');
+  const modal = page.locator('#company-modal');
+  const body = modal.locator('#company-modal-body');
+  const pipeline = modal.locator('[data-tab="tabPipeline"]');
+  await pipeline.press('Enter');
+  await expect(body.locator('.loading')).toHaveText('Loading…');
+  releaseFailure();
+  await expect(body.getByRole('alert')).toContainText('Product details did not finish loading');
+  await expect(page.locator('#product-load-error')).toBeVisible();
+  await expect(page.locator('#init-error')).toBeHidden();
+  expect(await page.evaluate(() => [PHARM_DATA.productsLoaded, PHARM_DATA.products.length])).toEqual([false, 0]);
+
+  await modal.locator('[data-tab="tabSummary"]').press('Enter');
+  await expect(body.locator('dl').first()).toBeVisible();
+  await expect(body.getByRole('alert')).toHaveCount(0);
+  await pipeline.press('Enter');
+  await modal.locator('[data-tab]').last().focus();
+  await page.keyboard.press('Tab');
+  const retry = body.getByRole('button', { name: 'Retry', exact: true });
+  await expect(retry).toBeFocused();
+  await page.evaluate(() => PHARM_I18N.setLang('zh'));
+  await expect(body.getByRole('alert')).toContainText('药物明细加载未完成');
+  await expect(body.getByRole('button', { name: '重试', exact: true })).toBeFocused();
+  await page.evaluate(() => PHARM_I18N.setLang('en'));
+  await expect(retry).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(body.getByRole('status')).toHaveText('Loading…');
+  await expect(retry).toHaveCount(0);
+  await expect(pipeline).toBeFocused();
+  releaseSuccess();
+  await expect(body.locator('tbody tr:first-child')).toBeVisible();
+  const [publishedCount, loadedCount] = await page.evaluate(() => [PHARM_DATA.manifest.total_products, PHARM_DATA.products.length]);
+  expect(loadedCount).toBe(publishedCount);
+  await expect(pipeline).toBeFocused();
+  await expect(page.locator('#product-load-error')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+  await expect(company).toBeFocused();
+  expect(attempts).toBe(2);
+  expect(errors).toEqual([]);
+});
+
 test('all companies are reachable through keyboard pagination; filters reset the page on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const { errors } = await openAtlas(page, { failedFx: true });
