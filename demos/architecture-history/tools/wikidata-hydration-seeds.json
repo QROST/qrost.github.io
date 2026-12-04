@@ -61976,26 +61976,6 @@
    ]
   },
   {
-   "expected_country_qid": "Q38",
-   "expected_country_code": "IT",
-   "label_hint_en": "Palazzo Malchiodi",
-   "qid": "Q110897321",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q110897323"
-   ]
-  },
-  {
-   "expected_country_qid": "Q38",
-   "expected_country_code": "IT",
-   "label_hint_en": "Palazzo Anelli",
-   "qid": "Q110897338",
-   "region": "europe",
-   "risk_tags": [
-    "hero_works_q110897323"
-   ]
-  },
-  {
    "expected_country_qid": "Q142",
    "expected_country_code": "FR",
    "label_hint_en": "Hôtel de Wailly",
@@ -74732,343 +74712,343 @@
   },
   {
    "qid": "Q1041712",
-   "label_hint_en": ""
+   "label_hint_en": "Luigi Canina"
   },
   {
    "qid": "Q11887879",
-   "label_hint_en": ""
+   "label_hint_en": "Philip Hardwick"
   },
   {
    "qid": "Q1380862",
-   "label_hint_en": ""
+   "label_hint_en": "Owen Jones"
   },
   {
    "qid": "Q1393663",
-   "label_hint_en": ""
+   "label_hint_en": "Peter Rice"
   },
   {
    "qid": "Q15488682",
-   "label_hint_en": ""
+   "label_hint_en": "John James Burnet"
   },
   {
    "qid": "Q15514116",
-   "label_hint_en": ""
+   "label_hint_en": "Albert Richardson"
   },
   {
    "qid": "Q15968783",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Reed Peers"
   },
   {
    "qid": "Q16003728",
-   "label_hint_en": ""
+   "label_hint_en": "Robert Schofield Morris"
   },
   {
    "qid": "Q160252",
-   "label_hint_en": ""
+   "label_hint_en": "Frederic Leighton"
   },
   {
    "qid": "Q1648890",
-   "label_hint_en": ""
+   "label_hint_en": "Josep Acebillo"
   },
   {
    "qid": "Q1676363",
-   "label_hint_en": ""
+   "label_hint_en": "John Murray Easton"
   },
   {
    "qid": "Q17198962",
-   "label_hint_en": ""
+   "label_hint_en": "H. de C. Hastings"
   },
   {
    "qid": "Q1820811",
-   "label_hint_en": ""
+   "label_hint_en": "Leslie Martin"
   },
   {
    "qid": "Q18810690",
-   "label_hint_en": ""
+   "label_hint_en": "Edwin Cooper"
   },
   {
    "qid": "Q188929",
-   "label_hint_en": ""
+   "label_hint_en": "Arthur Evans"
   },
   {
    "qid": "Q1929336",
-   "label_hint_en": ""
+   "label_hint_en": "Michael Scott"
   },
   {
    "qid": "Q1985476",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Thomas Newton"
   },
   {
    "qid": "Q20965506",
-   "label_hint_en": ""
+   "label_hint_en": "Arthur George Stephenson"
   },
   {
    "qid": "Q21344834",
-   "label_hint_en": ""
+   "label_hint_en": "Patty Hopkins"
   },
   {
    "qid": "Q2295334",
-   "label_hint_en": ""
+   "label_hint_en": "Patrick Abercrombie"
   },
   {
    "qid": "Q240526",
-   "label_hint_en": ""
+   "label_hint_en": "Lawrence Alma-Tadema"
   },
   {
    "qid": "Q2601234",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Voysey"
   },
   {
    "qid": "Q275013",
-   "label_hint_en": ""
+   "label_hint_en": "Austen Henry Layard"
   },
   {
    "qid": "Q31475",
-   "label_hint_en": ""
+   "label_hint_en": "Edmund Sharpe"
   },
   {
    "qid": "Q3161333",
-   "label_hint_en": ""
+   "label_hint_en": "James Pennethorne"
   },
   {
    "qid": "Q3184327",
-   "label_hint_en": ""
+   "label_hint_en": "Joseph-Louis Duc"
   },
   {
    "qid": "Q328252",
-   "label_hint_en": ""
+   "label_hint_en": "William Butterfield"
   },
   {
    "qid": "Q3304994",
-   "label_hint_en": ""
+   "label_hint_en": "Melchior de Vogüé"
   },
   {
    "qid": "Q330856",
-   "label_hint_en": ""
+   "label_hint_en": "Robert Rowand Anderson"
   },
   {
    "qid": "Q355090",
-   "label_hint_en": ""
+   "label_hint_en": "Ivar Tengbom"
   },
   {
    "qid": "Q3658496",
-   "label_hint_en": ""
+   "label_hint_en": "Robert Matthew"
   },
   {
    "qid": "Q3750942",
-   "label_hint_en": ""
+   "label_hint_en": "Francis Penrose"
   },
   {
    "qid": "Q4167330",
-   "label_hint_en": ""
+   "label_hint_en": "Philip Dowson"
   },
   {
    "qid": "Q4470020",
-   "label_hint_en": ""
+   "label_hint_en": "Robert Willis"
   },
   {
    "qid": "Q4575925",
-   "label_hint_en": ""
+   "label_hint_en": "Vincent Harris"
   },
   {
    "qid": "Q481474",
-   "label_hint_en": ""
+   "label_hint_en": "Rodolfo Lanciani"
   },
   {
    "qid": "Q4867132",
-   "label_hint_en": ""
+   "label_hint_en": "Basil Champneys"
   },
   {
    "qid": "Q4888580",
-   "label_hint_en": ""
+   "label_hint_en": "Benjamin Ferrey"
   },
   {
    "qid": "Q4963456",
-   "label_hint_en": ""
+   "label_hint_en": "Lesley Lokko"
   },
   {
    "qid": "Q5079002",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Herbert Reilly"
   },
   {
    "qid": "Q5145589",
-   "label_hint_en": ""
+   "label_hint_en": "Colin Stansfield Smith"
   },
   {
    "qid": "Q522371",
-   "label_hint_en": ""
+   "label_hint_en": "Félix Marie Charles Texier"
   },
   {
    "qid": "Q5344370",
-   "label_hint_en": ""
+   "label_hint_en": "Edward Maufe"
   },
   {
    "qid": "Q5346311",
-   "label_hint_en": ""
+   "label_hint_en": "Edwin Cooper"
   },
   {
    "qid": "Q538999",
-   "label_hint_en": ""
+   "label_hint_en": "Reginald Blomfield"
   },
   {
    "qid": "Q5393109",
-   "label_hint_en": ""
+   "label_hint_en": "Ernest George"
   },
   {
    "qid": "Q5393617",
-   "label_hint_en": ""
+   "label_hint_en": "Ernest Newton"
   },
   {
    "qid": "Q5418896",
-   "label_hint_en": ""
+   "label_hint_en": "Ewan Christian"
   },
   {
    "qid": "Q5486156",
-   "label_hint_en": ""
+   "label_hint_en": "Frank Darling"
   },
   {
    "qid": "Q552784",
-   "label_hint_en": ""
+   "label_hint_en": "John Summerson"
   },
   {
    "qid": "Q5536105",
-   "label_hint_en": ""
+   "label_hint_en": "George Aitchison"
   },
   {
    "qid": "Q5538851",
-   "label_hint_en": ""
+   "label_hint_en": "George Edmund Street"
   },
   {
    "qid": "Q5539780",
-   "label_hint_en": ""
+   "label_hint_en": "George Godwin"
   },
   {
    "qid": "Q5539913",
-   "label_hint_en": ""
+   "label_hint_en": "George Grey Wornum"
   },
   {
    "qid": "Q5622190",
-   "label_hint_en": ""
+   "label_hint_en": "Guy Dawber"
   },
   {
    "qid": "Q567735",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Robert Cockerell"
   },
   {
    "qid": "Q57106",
-   "label_hint_en": ""
+   "label_hint_en": "Heinrich Schliemann"
   },
   {
    "qid": "Q5729524",
-   "label_hint_en": ""
+   "label_hint_en": "Henry Vaughan Lanchester"
   },
   {
    "qid": "Q60239",
-   "label_hint_en": ""
+   "label_hint_en": "Wilhelm Dörpfeld"
   },
   {
    "qid": "Q6130289",
-   "label_hint_en": ""
+   "label_hint_en": "James Brooks"
   },
   {
    "qid": "Q6221392",
-   "label_hint_en": ""
+   "label_hint_en": "John Belcher"
   },
   {
    "qid": "Q6235258",
-   "label_hint_en": ""
+   "label_hint_en": "John Gibson"
   },
   {
    "qid": "Q6525756",
-   "label_hint_en": ""
+   "label_hint_en": "Leonard Stokes"
   },
   {
    "qid": "Q6790415",
-   "label_hint_en": ""
+   "label_hint_en": "Matthew Digby Wyatt"
   },
   {
    "qid": "Q7167608",
-   "label_hint_en": ""
+   "label_hint_en": "Percy Thomas"
   },
   {
    "qid": "Q7167651",
-   "label_hint_en": ""
+   "label_hint_en": "Percy Worthington"
   },
   {
    "qid": "Q7493124",
-   "label_hint_en": ""
+   "label_hint_en": "Sheila O'Donnell"
   },
   {
    "qid": "Q750098",
-   "label_hint_en": ""
+   "label_hint_en": "Aston Webb"
   },
   {
    "qid": "Q7660146",
-   "label_hint_en": ""
+   "label_hint_en": "Sydney Smirke"
   },
   {
    "qid": "Q77231",
-   "label_hint_en": ""
+   "label_hint_en": "Karl Richard Lepsius"
   },
   {
    "qid": "Q7789267",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas Edward Collcutt"
   },
   {
    "qid": "Q7790135",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas Graham Jackson"
   },
   {
    "qid": "Q7790487",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas Hastings"
   },
   {
    "qid": "Q7790625",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas Henry Wyatt"
   },
   {
    "qid": "Q7793744",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas S. Tait"
   },
   {
    "qid": "Q8007402",
-   "label_hint_en": ""
+   "label_hint_en": "William Curtis Green"
   },
   {
    "qid": "Q8012420",
-   "label_hint_en": ""
+   "label_hint_en": "William Holford, Baron Holford"
   },
   {
    "qid": "Q8019436",
-   "label_hint_en": ""
+   "label_hint_en": "William Tite"
   },
   {
    "qid": "Q851345",
-   "label_hint_en": ""
+   "label_hint_en": "Thomas Leverton Donaldson"
   },
   {
    "qid": "Q966448",
-   "label_hint_en": ""
+   "label_hint_en": "George Frederick Bodley"
   },
   {
    "qid": "Q982624",
-   "label_hint_en": ""
+   "label_hint_en": "Ferdinando Bonsignore"
   },
   {
    "qid": "Q17466738",
-   "label_hint_en": ""
+   "label_hint_en": "Evelyn Byrd Harrison"
   },
   {
    "qid": "Q5076912",
-   "label_hint_en": ""
+   "label_hint_en": "Charles Donagh Maginnis"
   },
   {
    "qid": "Q6969466",
-   "label_hint_en": ""
+   "label_hint_en": "Nathaniel A. Owings"
   },
   {
    "qid": "Q8004151",
-   "label_hint_en": ""
+   "label_hint_en": "William Adams Delano"
   }
  ],
  "person_seeds_basis": "canon blocked from work-seeding by missing Wikidata P84 anchors, plus explicitly curated theorists, historians, critics, engineer-builders, and cell-verification roster intake (region x period canonical completeness pass, 2026-08); M1 awards canon intake (RIBA Royal Gold + AIA Gold, 2026-11-29)"

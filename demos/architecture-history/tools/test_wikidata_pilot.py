@@ -105,7 +105,7 @@ EXPECTED_NEW_PERIOD_ASSIGNMENTS = {
     "work-wd-q917274": "1980_1999",
 }
 PRIOR_PERIOD_ASSIGNMENT_SHA256 = (
-    "a416a6842859b7487f4cff574cfa83961bc26fe817c2fe93da01646d0a489f0a"
+    "0baac958aa2d2a8a4460ee0c2695f25926e5dc8a5712a99c6bc89a1de78680df"
 )
 NEW_WORK_TYPE_AUTHORITY_QIDS = {
     "Q2977",
@@ -232,7 +232,7 @@ def minimal_lineage_snapshot(
             "seed": "fixture",
             "seed_sha256": "fixture",
         },
-        "snapshot_id": "wikidata-hydration-2026-11-28-6235d6329af8",
+        "snapshot_id": "wikidata-hydration-2026-11-30-ce519544a485",
         "source_id": "wikidata",
     }
 
@@ -990,7 +990,7 @@ class WikidataPilotTests(unittest.TestCase):
         }
         self.assertEqual(
             statuses,
-            {"mapped_exact": 3917, "unmapped": 3083, "ambiguous": 83},
+            {"mapped_exact": 3915, "unmapped": 3083, "ambiguous": 83},
         )
 
     def test_automatic_records_remain_candidates(self):
@@ -1159,25 +1159,25 @@ class WikidataPilotTests(unittest.TestCase):
             sort_keys=True,
             separators=(",", ":"),
         ).encode("utf-8")
-        self.assertEqual(len(prior_assignments), 4797)
+        self.assertEqual(len(prior_assignments), 4798)
         self.assertEqual(
             hashlib.sha256(prior_payload).hexdigest(),
             PRIOR_PERIOD_ASSIGNMENT_SHA256,
         )
         self.assertEqual(
             sum(period != "unknown" for period in assignments.values()),
-            4858,
+            4859,
         )
         self.assertEqual(
             sum(period == "unknown" for period in assignments.values()),
-            2225,
+            2222,
         )
         self.assertEqual(
             sum(
                 claim["predicate"] == "field_period"
                 for claim in self.catalog["claims"]
             ),
-            4858,
+            4859,
         )
 
     def test_raw_lineage_edges_never_become_mentorship(self):

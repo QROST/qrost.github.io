@@ -8,8 +8,7 @@ The project is intentionally a **curated pilot**, not a claim to have completed
 global architectural history. Public counts distinguish discovered candidates,
 reviewed facts, contested claims, and gaps in coverage.
 
-The current catalog contains 7083 works, 3718 people, 159 practices, 113
-places, 2842 relationship edges, and 60,295 source claims. Exact
+The current catalog contains 7081 works, 3804 people, 159 practices, 113 places, 2848 relationship edges, and 60748 source claims. Exact
 direct-P31 mapping currently classifies 3917 works, while 3083 remain unmapped and
 83 remain ambiguous. Wikidata is the primary structured source; a refreshed
 24-anchor Getty ULAN P245 crosswalk is regenerated locally per re-hydrate
