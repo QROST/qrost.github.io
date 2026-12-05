@@ -2,7 +2,7 @@
   "catalog_profile": {
     "evidence_by_source_family": {
       "editorial": 257,
-      "wikimedia": 63687
+      "wikimedia": 73966
     },
     "periods": {
       "1000_1499": {
@@ -31,7 +31,7 @@
       },
       "2000_present": {
         "verified_works": 0,
-        "works": 678
+        "works": 677
       },
       "before_1000": {
         "verified_works": 0,
@@ -44,84 +44,84 @@
     },
     "regions": {
       "africa": {
-        "entities": 196,
-        "verified_entities": 44,
+        "entities": 200,
+        "verified_entities": 46,
         "works": 137
       },
       "central_west_asia": {
-        "entities": 377,
-        "verified_entities": 48,
+        "entities": 402,
+        "verified_entities": 53,
         "works": 281
       },
       "east_asia": {
-        "entities": 675,
-        "verified_entities": 147,
+        "entities": 702,
+        "verified_entities": 167,
         "works": 543
       },
       "europe": {
-        "entities": 7168,
-        "verified_entities": 830,
-        "works": 4306
+        "entities": 9359,
+        "verified_entities": 1308,
+        "works": 4305
       },
       "latin_america_caribbean": {
-        "entities": 372,
-        "verified_entities": 63,
+        "entities": 428,
+        "verified_entities": 74,
         "works": 250
       },
       "north_america": {
-        "entities": 1384,
-        "verified_entities": 221,
+        "entities": 1689,
+        "verified_entities": 303,
         "works": 1042
       },
       "oceania": {
-        "entities": 272,
-        "verified_entities": 27,
+        "entities": 289,
+        "verified_entities": 30,
         "works": 198
       },
       "south_asia": {
-        "entities": 205,
+        "entities": 208,
         "verified_entities": 36,
         "works": 159
       },
       "southeast_asia": {
-        "entities": 204,
-        "verified_entities": 42,
+        "entities": 207,
+        "verified_entities": 43,
         "works": 165
       },
       "transregional": {
-        "entities": 117,
-        "verified_entities": 76,
+        "entities": 194,
+        "verified_entities": 99,
         "works": 0
       },
       "unknown": {
-        "entities": 261,
-        "verified_entities": 71,
+        "entities": 551,
+        "verified_entities": 137,
         "works": 0
       }
     },
     "verification": {
-      "candidate": 12476,
-      "verified": 1605
+      "candidate": 14963,
+      "verified": 2296
     },
     "work_type_mapping": {
       "ambiguous": 83,
-      "mapped_exact": 3915,
+      "mapped_exact": 3914,
       "unmapped": 3083
     }
   },
   "counts": {
-    "candidate_entities_and_relations": 12476,
-    "claims": 61463,
+    "candidate_entities_and_relations": 14963,
+    "claims": 71326,
     "contested_entities_and_relations": 0,
     "declined_entities_and_relations": 0,
-    "people": 3878,
+    "people": 6877,
     "places": 113,
     "practices": 159,
-    "relations": 2850,
+    "relations": 3030,
     "reviewers": 2,
     "sources": 13,
-    "verified_entities_and_relations": 1605,
-    "works": 7081
+    "verified_entities_and_relations": 2296,
+    "works": 7080
   },
   "coverage": {
     "cells": [
@@ -712,7 +712,7 @@
         "1919_1945": 746,
         "1946_1979": 958,
         "1980_1999": 555,
-        "2000_present": 678,
+        "2000_present": 677,
         "before_1000": 74,
         "unknown": 2186
       },
@@ -720,7 +720,7 @@
         "africa": 137,
         "central_west_asia": 281,
         "east_asia": 543,
-        "europe": 4306,
+        "europe": 4305,
         "latin_america_caribbean": 250,
         "north_america": 1042,
         "oceania": 198,
@@ -737,147 +737,147 @@
     "status": "partial"
   },
   "data_as_of": "2026-07-28",
-  "data_version": "f43c7edf8baa38d0991c484970ded3810a9316e7b935fa5568fa50735864a914",
+  "data_version": "1d27b4f63518c20731c30baab48d982aa60ed7ef874b129321cbdcd218f6dace",
   "files": {
     "catalog/wikidata-hydration.json": {
       "count": 1,
-      "sha256": "d7d25d7fd7bff4db7b9a25df97e992f5d1503db996313268898c4c4d679ebdd5"
+      "sha256": "ba18ae2ced05c81c8404991229ab28d5f722c02452683b48e64f3bf4f93fcdf2"
     },
     "claims/shard-00.json": {
-      "count": 1823,
-      "sha256": "b19e74a837c5579d161f2d115e555736bd55ed6a59da08c950fb7a22b2398fc4"
+      "count": 2043,
+      "sha256": "f295aa74985109903029164bc635a3c07af3db7ad680f3dbcb4ab24a4077ef87"
     },
     "claims/shard-01.json": {
-      "count": 1985,
-      "sha256": "d1624b4889327f5a3bf03c73c369c7aa1011db46e3808cc14a004421407bb69f"
+      "count": 2200,
+      "sha256": "41076771afbc8a813c38330f15af32f2ca3a1cf5ca5e2ea45b705c1d12ca3b2f"
     },
     "claims/shard-02.json": {
-      "count": 1998,
-      "sha256": "7de6062f6cf8abe8a575bbcc47ad5a6adcecf106556d5c51db75a282a4ed8758"
+      "count": 2308,
+      "sha256": "e7955f8a597bcf7045bd0c411a57521d9d5c11dbb690403524c4bd581f122bc9"
     },
     "claims/shard-03.json": {
-      "count": 1989,
-      "sha256": "4ecc0a2f0ecc27d1b1141eeff6f96dc8ebde1e39cdf75af373e3796826560a1f"
+      "count": 2322,
+      "sha256": "aa75a739af52e5e33f8cd0a6f44741d4a5c243c5afa0b6f21bcdf42c640e8f89"
     },
     "claims/shard-04.json": {
-      "count": 1735,
-      "sha256": "0c0300c0b324d31f4c0ad673a42a67795cca149024af05f124911eed5a5e1791"
+      "count": 2100,
+      "sha256": "8485ce36af21d032d746b9f705efc43e115ccaa9bebf3a4338372fd700fda4f7"
     },
     "claims/shard-05.json": {
-      "count": 2064,
-      "sha256": "b80693d22985dad64d884fe10d5dce807bf38d1d9fc99c685ea704d2c8d3b23a"
+      "count": 2395,
+      "sha256": "f69e5bc1990a98f90ab4edeeda894c6eb8825f730060ccad1e613c17cd098a33"
     },
     "claims/shard-06.json": {
-      "count": 2044,
-      "sha256": "919d83436a4a9aaba637c324aee360597e1395fa04d5c93c0e648190bd36f58f"
+      "count": 2287,
+      "sha256": "380ae784f9383d91b3200e27bccce27b9dcb410ddc64327c83fc67a4fbc07165"
     },
     "claims/shard-07.json": {
-      "count": 1908,
-      "sha256": "77ead3ac22dded6ebf9f8d5e2bada7f6e16df6162c4d97c95587b294c1ccbcf0"
+      "count": 2196,
+      "sha256": "d59418d513a5050ddfcf579a4aedc9e449b89fd077cc8c4018bdb98ee46270b4"
     },
     "claims/shard-08.json": {
-      "count": 2242,
-      "sha256": "13371a7a8edc1ee72bd8768ced95c6c433ccee11fbfc4e16c5931c263eee5441"
+      "count": 2613,
+      "sha256": "c131ad347ad57b770867c1016c1b6b4f10c13e27d5dcf53bd83a91498b0f96be"
     },
     "claims/shard-09.json": {
-      "count": 1839,
-      "sha256": "c1b36d066588a6a8d55e2cdbad83b5c2e44c4d3c0e08988297284f29becb6fc2"
+      "count": 2137,
+      "sha256": "2be47efb5654c324d3dacf97f90d3dfdd3667659d4d5ff72ae4ed7da643b7ca8"
     },
     "claims/shard-10.json": {
-      "count": 1901,
-      "sha256": "9b48d5f023ed9dfc7d26d543acad823d545ddfdde6775491209f348c29933b1e"
+      "count": 2230,
+      "sha256": "00738d2a414f9cd516e14a750f8184c1deb5442d6d066dc78e84e64fd319babb"
     },
     "claims/shard-11.json": {
-      "count": 1755,
-      "sha256": "9e2b50d80d95e7fdfa40d4bb4fba9b73d2d42f5f4da366ef913c49d8c27f6284"
+      "count": 2113,
+      "sha256": "00fca3c990e26ceab83b04a33cfeb405a6cb153c0f890713eb9b7b22f25c8df3"
     },
     "claims/shard-12.json": {
-      "count": 1768,
-      "sha256": "94eac0e3d030719c89771e97776ef9fe379f0fea03421c2e831c2b61044ad95d"
+      "count": 2044,
+      "sha256": "59138bd2a4e16df0ee470484ea28f5068a4bca1732f482dd63397f1595ec88e5"
     },
     "claims/shard-13.json": {
-      "count": 1995,
-      "sha256": "3f3b5c969b0afc12e0511781d4b93c81e108fcb1998fdb0fcb4f9d18b5e19ca9"
+      "count": 2343,
+      "sha256": "a0ee0f3509996e984a275173a5366d03cc4b86ec17158ff3235a2ecbdd32a031"
     },
     "claims/shard-14.json": {
-      "count": 1854,
-      "sha256": "e098e962d6bf41d126a42aa979ccece08aec5edad0f8fe09885b2ccc423cba75"
+      "count": 2209,
+      "sha256": "ed8b1660a8aa88e85e80aed56236aa047aedc6cd769f1e64f5024362fa1b3543"
     },
     "claims/shard-15.json": {
-      "count": 1786,
-      "sha256": "093f7cfcbdcbb11badef8e54c6b8914f4560b2cb9c0923c724da2009ee7c7535"
+      "count": 2042,
+      "sha256": "a79b19cc5bad1034cf2ca0a1a79f754df8aa32b13e019832d300c6da3c3b9718"
     },
     "claims/shard-16.json": {
-      "count": 1934,
-      "sha256": "0415376b1913f3a9eb6d5a9ca13703e629edc5e1f49f64562ef17224495758b3"
+      "count": 2225,
+      "sha256": "de16c3011359043ac69a1a47e6e5a12b77060ce46d282766c5b26fb7094688a1"
     },
     "claims/shard-17.json": {
-      "count": 1883,
-      "sha256": "54c3caaeb49ee0b4b3a8fb625c8843b2738563b3be8d501d40f0a072fb4cc295"
+      "count": 2220,
+      "sha256": "66f84d9f023096eb72b81b7cba6f3c9c79a1eb96ca5b1fb7e2b7698e883c5a6e"
     },
     "claims/shard-18.json": {
-      "count": 1983,
-      "sha256": "a5a2161eefd8cc3d619ccd1d0a929b9fcf6b3ad2bfa7c83bfb536bca6a5be69f"
+      "count": 2191,
+      "sha256": "a8ae180f9a936e2a1692e3c10a87e124b03864a95ac5ac0493659187f75be969"
     },
     "claims/shard-19.json": {
-      "count": 1988,
-      "sha256": "cc93a3eb9bcb41c2e39ce21e337e4c9ea63ad826a793c16b77061c1b2c3d1596"
+      "count": 2258,
+      "sha256": "cc3964fac971039d93d71cd512045559677f200a4132fa053c53c06464e33689"
     },
     "claims/shard-20.json": {
-      "count": 2043,
-      "sha256": "b7da92547d1f9b34cd97ad900d7a0fe57953df019c51ae7ad13a32f2e52297a2"
+      "count": 2380,
+      "sha256": "41a7c3873640f1db65f8b5dc3ee206cc1f24d94ba3cd8cc3c211acdc107e6845"
     },
     "claims/shard-21.json": {
-      "count": 1863,
-      "sha256": "e2a3fb6de7a1880e6ecbe86d15f727540437363a66a8aad779b9e479b94e2eed"
+      "count": 2179,
+      "sha256": "89ca44b98f88da24ba4f46fac599d1a2f6d245b39fb9bf7589ecf0521509c7d7"
     },
     "claims/shard-22.json": {
-      "count": 1716,
-      "sha256": "d07f076f09732a0259aaf5ad7ff429b27c721d2103293e1392a3d0febcea77ee"
+      "count": 2099,
+      "sha256": "2fcf0c3f0af5f6fe5d2d6180d81d8d69456486a7b6f5208d748022b7faa9a8f3"
     },
     "claims/shard-23.json": {
-      "count": 2008,
-      "sha256": "a30e990d3023e706f6dfa4d0d4a2dacc3a0512f808ffccb107b408e587a80d38"
+      "count": 2304,
+      "sha256": "2f41625e0df84292fa8c97abf4310fb389fa1f9024ed2811f6389ec8a018d2e3"
     },
     "claims/shard-24.json": {
-      "count": 1915,
-      "sha256": "ab0e0eaf2a7f84b8927c738c04a309cc9f03006e216d84b8a07f382ba6e729d1"
+      "count": 2224,
+      "sha256": "b8ad003a38fa659dd7ce3a3757fd7ed6572c35449127cc014a382f99f306acff"
     },
     "claims/shard-25.json": {
-      "count": 1882,
-      "sha256": "3fef55694a77fa84af30fcfee9032ed30c88664719978a58d262f66f0a6fd941"
+      "count": 2145,
+      "sha256": "10e7863bda4f4c65c31bbd6a91f955d1778ef6a197bfbe5556ba67cd47d97d7c"
     },
     "claims/shard-26.json": {
-      "count": 1790,
-      "sha256": "eb9d0d3355557a873857fdf26033756e1572562c2eda9569801a0ace0083c8fb"
+      "count": 2074,
+      "sha256": "67e1063bfd37f2e829b02355bc9302a8d82f96552e061fb614132382f6107db3"
     },
     "claims/shard-27.json": {
-      "count": 1917,
-      "sha256": "c8f20cc42e07ef03b77b3ca533f8a144f0eed0c412e8481e86a4614bd7b1edcf"
+      "count": 2223,
+      "sha256": "ba88fcedb6bdaa429f843209fc80bf23edbeb0446a9171e103973613edec6b5d"
     },
     "claims/shard-28.json": {
-      "count": 2015,
-      "sha256": "0ecf26a4b57005cf890baccb8a54a96f528433b6e914c99131f82c4b0e2b593d"
+      "count": 2315,
+      "sha256": "e385b249ad9f64e5b1869199b64ebadf57c9310b856ba0970b31a4105b2d315f"
     },
     "claims/shard-29.json": {
-      "count": 1792,
-      "sha256": "399e373f205fc9013ba925c85caf8ef226fd012cae931b5d52f88861ec4ad7f4"
+      "count": 2086,
+      "sha256": "e3742805ef5c91d5ad018652083d878baa531cea4aab37e073142de77abef8c2"
     },
     "claims/shard-30.json": {
-      "count": 1965,
-      "sha256": "e68f5b8ee36c339165fa2ea4017456fa1b77041b2ee6d427085c68068dea91c4"
+      "count": 2266,
+      "sha256": "cb94710abe4a24b06f1e48029965a09dbbe9031ab30b8c460a27363aba91f712"
     },
     "claims/shard-31.json": {
-      "count": 2083,
-      "sha256": "8f4cf916f66152b63e6220ad3b0b1069ed1cf32ff6e2ee8d66c28080f08130ae"
+      "count": 2555,
+      "sha256": "42f111956761d6e421017154a676931b98c3b7c85460bba3bcde021e21fc65f3"
     },
     "methodology/wikidata-coverage-config.json": {
       "count": 1,
-      "sha256": "faf457ac1abacef0f970bb9a2218bd8570bbbe14eb6e7bac87d61dc90639e0b9"
+      "sha256": "8b74b2753cb77ac6bb29a14cb90c991b6399fc36fa4f019b7427e0c49b2ba539"
     },
     "people.json": {
-      "count": 3878,
-      "sha256": "3c97e964653e9efe76d8b65b1a77651474e68769c6ea9f02c678df538fbb492b"
+      "count": 6877,
+      "sha256": "d89d3b5fad05fe4ca455904c00d144538c33942851e244ffdb8d836917b8d0cd"
     },
     "places.json": {
       "count": 113,
@@ -888,8 +888,8 @@
       "sha256": "b9a6ad2c09ac109f21b5c1ecea749065079b303e90998b417faa479022e0f1c1"
     },
     "relations.json": {
-      "count": 2850,
-      "sha256": "4a7dd47e1877e9b200fd2d3f50c18f64f4867010b1ea7f2124d3a12c0f05d29c"
+      "count": 3030,
+      "sha256": "edf440a743b32b0e3ed760e017464ed06b1ef05eddda85af655d8b9d0c452aab"
     },
     "reviewers.json": {
       "count": 2,
@@ -1079,17 +1079,21 @@
       "count": 1,
       "sha256": "a1bafb64e8aaf6a11db104cb3dc279f268d33c7cbe488a794e0de2d48c9bdc5a"
     },
+    "source-snapshots/wikidata-hydration-2026-12-04-170084792fca.json": {
+      "count": 1,
+      "sha256": "1d39bd76d236f6bfc965ee2829eab3ba95b2b5ff1f71027e95b91fd54f09afb2"
+    },
     "source-snapshots/wikidata-hydration-2026-12-04-944b40a6b533.json": {
       "count": 1,
       "sha256": "9475435b7d016af9c7c3aecb98c535db073847b89992a5d64a5d497e2ca336aa"
     },
-    "source-snapshots/wikidata-work-type-authority-2026-12-04-9c9d5e84df23.json": {
+    "source-snapshots/wikidata-work-type-authority-2026-12-04-77fa3fb8129a.json": {
       "count": 1,
-      "sha256": "243c2737d44bf5424559119425013f2d03ed8b73f4e9586f98cc8a910f5fc3bb"
+      "sha256": "fc2cc2b3b419cbd3edaeb1779c8bbb142bfbdf7982fdf7e62a0a619abc556859"
     },
     "works.json": {
-      "count": 7081,
-      "sha256": "7332ab484c6c729614f5330c943afab24d0124822f19f22b51b58c8865ed3c4c"
+      "count": 7080,
+      "sha256": "c6d0417bc751effff7b158d90a7bb1f754fc1127434ba3a89a04d160766a05a2"
     }
   },
   "hash_algorithm": "sha256",

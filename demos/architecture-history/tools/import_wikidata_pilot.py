@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import json
 import os
@@ -149,9 +150,19 @@ def time_value(record: dict, property_id: str) -> dict:
                 day = int(day_part)
             except ValueError:
                 return dict(UNKNOWN_DATE)
-            value_str = f"{year:04d}-{month:02d}-{day:02d}"
             earliest = year - abs(after)
             latest = year + abs(before)
+            if not 1 <= month <= 12:
+                return dict(UNKNOWN_DATE)
+            if day < 1 or day > calendar.monthrange(year, month)[1]:
+                # Upstream can carry impossible day-of-month values (seen
+                # live: "+1789-02-30"). Keep the knowable year+month and
+                # downgrade the precision to month rather than publishing
+                # an invalid date.
+                precision = "month"
+                value_str = f"{year:04d}-{month:02d}"
+            else:
+                value_str = f"{year:04d}-{month:02d}-{day:02d}"
         else:
             return dict(UNKNOWN_DATE)
         return {
