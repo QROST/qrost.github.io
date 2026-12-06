@@ -96,6 +96,37 @@ test('Chart CDN failure preserves numbers, inputs, language, and a later FX upda
   expect(pageErrors).toEqual([]);
 });
 
+test('Headcount uses positive safe integers and restores the last valid value on blur', async ({ page, hasTouch }) => {
+  const { pageErrors } = await openDashboard(page);
+  await expect(page.locator('#fx-status-chip')).toHaveText('Live rate');
+  const input = page.getByRole('spinbutton', { name: 'Headcount' });
+  const status = page.locator('#headcount-status');
+  const lang = page.locator('#lang-toggle');
+  await page.locator('#btn-rmb').click();
+  await input.fill('1e2');
+  await expect(page.locator('#hc-display')).toHaveText('100');
+  await expectTotal(page, 'Shanghai', '¥15,694,000');
+  for (const invalid of ['', '2.5', '0', '9007199254740992']) {
+    await input.fill(invalid);
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(status).toContainText('Costs still use the last valid headcount');
+    await expect(page.locator('#hc-display')).toHaveText('100');
+    await expectTotal(page, 'Shanghai', '¥15,694,000');
+  }
+  if (hasTouch) await lang.tap(); else await lang.click();
+  const zhInput = page.getByRole('spinbutton', { name: '人数' });
+  await expect(zhInput).toHaveValue('100');
+  await expect(status).toBeEmpty();
+  await zhInput.fill('0');
+  await expect(status).toContainText('仍按上一次有效人数计算');
+  await expectTotal(page, 'shanghai', '¥15,694,000', '上海');
+  await zhInput.fill('3');
+  await expect(zhInput).not.toHaveAttribute('aria-invalid');
+  await expect(status).toBeEmpty();
+  await expectTotal(page, 'shanghai', '¥470,820', '上海');
+  expect(pageErrors).toEqual([]);
+});
+
 test('Chart constructor failure and offline FX preserve fallback totals and fee rendering', async ({ page }) => {
   const { pageErrors, fxRequests } = await openDashboard(page, { charts: 'constructor-failure', rate: null });
   await expect(page.locator('#fx-status-chip')).toHaveText('Offline · fallback 7.2');

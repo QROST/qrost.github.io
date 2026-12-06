@@ -114,6 +114,7 @@
         'dash.usd': '美元 ($)',
         'dash.rmb': '人民币 (¥)',
         'dash.headcount': '人数',
+        'dash.headcount_invalid': '请输入正整数（不能超过 9007199254740991）。仍按上一次有效人数计算。',
         'dash.city_select': '聚焦城市',
         'dash.overhead': '间接成本（人均）',
         'dash.exclude': '不含',

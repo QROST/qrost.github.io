@@ -1115,11 +1115,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Headcount listener
             const hcInput = document.getElementById('headcount-input');
-            hcInput.addEventListener('input', (e) => {
-                let val = parseInt(e.target.value);
-                if (isNaN(val) || val < 1) val = 1;
-                state.headcount = val;
+            const hcStatus = document.getElementById('headcount-status');
+            function setHeadcountError(invalid) {
+                if (invalid) hcInput.setAttribute('aria-invalid', 'true');
+                else hcInput.removeAttribute('aria-invalid');
+                const message = invalid ? tr('dash.headcount_invalid',
+                    'Enter a positive whole number (up to 9007199254740991). Costs still use the last valid headcount.') : '';
+                if (hcStatus.textContent !== message) hcStatus.textContent = message;
+            }
+            hcInput.addEventListener('input', () => {
+                const value = hcInput.valueAsNumber;
+                const invalid = !Number.isSafeInteger(value) || value < 1;
+                setHeadcountError(invalid);
+                if (invalid || value === state.headcount) return;
+                state.headcount = value;
                 updateVisuals();
+            });
+            hcInput.addEventListener('blur', () => {
+                hcInput.value = String(state.headcount);
+                setHeadcountError(false);
             });
 
             // Event Listeners
@@ -1221,6 +1235,7 @@ document.addEventListener('DOMContentLoaded', () => {
             syncInternationalToggleUI();
 
             window.addEventListener('china-biz-lang-change', function (e) {
+                if (hcInput.hasAttribute('aria-invalid')) setHeadcountError(true);
                 const lang = e.detail && e.detail.lang;
                 if (lang === 'zh') state.currency = 'rmb';
                 else if (lang === 'en') state.currency = 'usd';

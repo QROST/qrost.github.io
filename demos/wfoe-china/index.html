@@ -40,7 +40,7 @@
          need to rapid-prototype new utility classes, temporarily re-add
          <script src="https://cdn.tailwindcss.com"></script> below this link,
          confirm the visual, then remove it again, then re-run npm run build. -->
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=ae7629760ef5">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=ba152eacdbce">
     <!-- Chart.js pinned to 4.4.7 (jsDelivr) with sha384 SRI; bump version + SRI together. -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
@@ -749,8 +749,9 @@
                     <div>
                         <label
                             class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" for="headcount-input" data-i18n="dash.headcount">Headcount</label>
-                        <input type="number" id="headcount-input" value="1" min="1" step="1"
+                        <input type="number" id="headcount-input" value="1" min="1" step="1" aria-describedby="headcount-status"
                             class="px-4 py-2 text-sm rounded-md border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-24">
+                        <p id="headcount-status" class="text-xs text-slate-500" role="status"></p>
                     </div>
                     <div>
                         <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" for="city-nav-select" data-i18n="dash.city_select">City focus</label>
@@ -889,8 +890,8 @@
     </footer>
 
     <script src="assets/js/steps-render.js?v=5fe0b0121907"></script>
-    <script src="assets/js/i18n-china-business.js?v=4d9c0510636e"></script>
-    <script src="assets/js/china-business.js?v=3aa769154e0d"></script>
+    <script src="assets/js/i18n-china-business.js?v=8cbc8b610e9d"></script>
+    <script src="assets/js/china-business.js?v=b32e2278309b"></script>
 </body>
 
 </html>
