@@ -3426,7 +3426,10 @@ def main() -> int:
                 f"{key}.json: public array does not equal ordered catalog merge"
             )
     # Claims are sharded; each shard must equal the re-partitioned merge, which
-    # also proves every claim sits in the bucket its subject hashes to.
+    # also proves every claim sits in the bucket its subject hashes to. The
+    # shard files store evidence rows slim (see claims_shards), so the
+    # comparison runs against the denormalized rows — the same expansion the
+    # loader applies; a slim row that does not reconstruct fails here.
     expected_shards = claims_shards.split(merged_catalog["claims"])
     shard_root = DATA
     for index, expected_rows in enumerate(expected_shards):
@@ -3434,7 +3437,13 @@ def main() -> int:
         if not shard_file.is_file():
             errors.append(f"{claims_shards.shard_relative_path(index)}: shard is missing")
             continue
-        if json.loads(shard_file.read_text(encoding="utf-8"))["claims"] != expected_rows:
+        payload = json.loads(shard_file.read_text(encoding="utf-8"))
+        shard_sources = payload.get("sources", {})
+        public_rows = [
+            claims_shards._denormalize_claim(claim, shard_sources)
+            for claim in payload["claims"]
+        ]
+        if public_rows != expected_rows:
             errors.append(
                 f"{claims_shards.shard_relative_path(index)}: public shard does not "
                 "equal the ordered catalog merge for its bucket"

@@ -82,7 +82,43 @@ function verifiedRows(manifest, filename, key, readBytes) {
   const payload = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   assert.ok(Array.isArray(payload?.[key]), `${filename}: expected ${key} array`);
   assert.equal(payload[key].length, expected.count, `${filename}: manifest count mismatch`);
-  return payload[key];
+  // Claims shards store evidence rows slim (see claims_shards.py); expand
+  // them with the same rules the loader uses so assertions see the full
+  // 16-key evidence shape.
+  const sources = payload.sources;
+  if (!sources) return payload[key];
+  return payload[key].map(claim => {
+    const evidence = claim?.evidence;
+    if (!Array.isArray(evidence) || !evidence.length ||
+        !evidence.every(row => row && typeof row === 'object' && typeof row.ref === 'string')) {
+      return claim;
+    }
+    return {
+      ...claim,
+      evidence: evidence.map(slim => {
+        const src = sources[slim.ref];
+        assert.ok(src, `${filename}: unknown source reference ${slim.ref}`);
+        return {
+          accessed: src.acc,
+          contributors: [],
+          extraction_method: slim.m !== undefined ? slim.m : 'structured_mapping',
+          language: slim.l !== undefined ? slim.l : null,
+          locator: slim.loc,
+          native_field_path: slim.path,
+          native_predicate: slim.pred,
+          native_record_id: src.rid,
+          qualifiers: slim.q !== undefined ? slim.q : [],
+          rank: slim.r !== undefined ? slim.r : 'normal',
+          references: slim.refs !== undefined ? slim.refs : [],
+          snapshot_id: src.snap,
+          source_id: src.src,
+          source_record_sha256: src.sha,
+          support: slim.sup !== undefined ? slim.sup : 'explicit',
+          url: src.u,
+        };
+      }),
+    };
+  });
 }
 
 function indexRows(rows, table) {

@@ -204,7 +204,10 @@ class PageContractTests(unittest.TestCase):
         self.assertIn("loadClaimsForSubject: loadClaimsForSubject", self.loader)
         for phrase in (
             "fetchJson(filename, expected)",
-            "assertArray(payload, 'claims', filename)",
+            "assertArray({ claims: expanded }, 'claims', filename)",
+            # Evidence rows are stored slim and expanded against the shard's
+            # sources table before the count check (see claims_shards.py).
+            "Unknown source reference in claims shard",
             "assertCount(",
             "claimsShardPromises.delete(index)",
             # The bucket function must stay byte-identical to

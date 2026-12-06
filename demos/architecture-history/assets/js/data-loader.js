@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  const DATA_VERSION = 'f7ff6b181215aa79a7a8269975ae2cdff3b7e6a8c783378c579ec66d1ccbdc4d';
-  const MANIFEST_SHA256 = '83a47c36433a246d3337eea75d712fab86e01ef44a3dd7b8495e38ace91e04d4';
+  const DATA_VERSION = '2f67c00786a5d3a7d6b3b4161478f590747769259489486126f3edafa6d4f2f7';
+  const MANIFEST_SHA256 = '7bc4e0dccb35343125cc12dd2c18cf452ab9904a59f741fa6927d02c39f7ce1b';
   const SCHEMA_ID = 'architecture-lineages';
   const SCHEMA_VERSION = '1.5.0';
   const MANIFEST_FILE = 'manifest.json';
@@ -72,6 +72,57 @@
     return records;
   }
 
+  // Claims shards store evidence rows slim: the six per-source fields live
+  // in a per-shard `sources` table keyed by a content hash, and fields equal
+  // to these defaults are omitted. Must stay identical to
+  // tools/claims_shards.py read_shards(): expand every slim row back to the
+  // full 16-key evidence shape so consumers see the same objects as before.
+  function expandClaimShard(payload) {
+    const sources = payload.sources || {};
+    const claims = payload.claims;
+    if (!Array.isArray(claims) || typeof sources !== 'object' || sources === null) {
+      throw new Error('Invalid claims shard payload');
+    }
+    return claims.map(function (claim) {
+      const evidence = claim && claim.evidence;
+      if (
+        !Array.isArray(evidence) ||
+        !evidence.length ||
+        !evidence.every(function (row) {
+          return row && typeof row === 'object' && typeof row.ref === 'string';
+        })
+      ) {
+        return claim;
+      }
+      const full = Object.assign({}, claim);
+      full.evidence = evidence.map(function (slim) {
+        const src = sources[slim.ref];
+        if (!src) {
+          throw new Error('Unknown source reference in claims shard');
+        }
+        return {
+          accessed: src.acc,
+          contributors: [],
+          extraction_method: slim.m !== undefined ? slim.m : 'structured_mapping',
+          language: slim.l !== undefined ? slim.l : null,
+          locator: slim.loc,
+          native_field_path: slim.path,
+          native_predicate: slim.pred,
+          native_record_id: src.rid,
+          qualifiers: slim.q !== undefined ? slim.q : [],
+          rank: slim.r !== undefined ? slim.r : 'normal',
+          references: slim.refs !== undefined ? slim.refs : [],
+          snapshot_id: src.snap,
+          source_id: src.src,
+          source_record_sha256: src.sha,
+          support: slim.sup !== undefined ? slim.sup : 'explicit',
+          url: src.u,
+        };
+      });
+      return full;
+    });
+  }
+
   // Must stay identical to tools/claims_shards.py: FNV-1a over the UTF-8
   // bytes of the subject id, mod the shard count.
   function claimsBucket(subjectId) {
@@ -99,8 +150,9 @@
       const expected = manifestCache.files && manifestCache.files[filename];
       if (!expected) throw new Error('Manifest does not declare ' + filename);
       const payload = await fetchJson(filename, expected);
+      const expanded = expandClaimShard(payload);
       return assertCount(
-        assertArray(payload, 'claims', filename),
+        assertArray({ claims: expanded }, 'claims', filename),
         manifestCache,
         filename
       );
