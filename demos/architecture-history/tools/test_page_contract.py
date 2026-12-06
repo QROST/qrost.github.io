@@ -175,7 +175,7 @@ class PageContractTests(unittest.TestCase):
     def test_loader_uses_public_arrays_not_private_or_snapshot_payloads(self) -> None:
         for filename in (
             "manifest.json",
-            "works.json",
+            "works",
             "people.json",
             "practices.json",
             "places.json",

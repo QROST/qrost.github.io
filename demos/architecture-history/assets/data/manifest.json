@@ -737,7 +737,7 @@
     "status": "partial"
   },
   "data_as_of": "2026-07-28",
-  "data_version": "2f67c00786a5d3a7d6b3b4161478f590747769259489486126f3edafa6d4f2f7",
+  "data_version": "86bfe793f364ba5ee464c55393439ccd3eab1667369dbed19b15718ba72451c3",
   "files": {
     "catalog/wikidata-hydration.json": {
       "count": 1,
@@ -1099,9 +1099,101 @@
       "count": 1,
       "sha256": "1449d1a858186f180490093e0fdc490717cb28e4d8ad78e3e45563a143c49ef7"
     },
-    "works.json": {
-      "count": 7080,
-      "sha256": "1582b03ac3edcffef146fa25f6b7bba696d5101c7160638d59be12fa14863c5b"
+    "works/shard-00.json": {
+      "count": 286,
+      "sha256": "2f1c57313d370fe78015bb6ad50e6b8881a297d37ffe8dabe2cf4b447f8c99bd"
+    },
+    "works/shard-01.json": {
+      "count": 277,
+      "sha256": "b1dbfc56096d4d087727b2637a36b2b5b9be9a18bb4244a40219436c0d6e73f1"
+    },
+    "works/shard-02.json": {
+      "count": 296,
+      "sha256": "7f2c699ac29ed5d4a728e6179ce4092cb5b2bc1c39f69a0c07bdf4fb723e2bcb"
+    },
+    "works/shard-03.json": {
+      "count": 286,
+      "sha256": "9bdfc10959575890ab11cd5f02f1420d7313f20bacd1205076d473807378261c"
+    },
+    "works/shard-04.json": {
+      "count": 304,
+      "sha256": "876cef84e2707e7ce4a4c414de21e3697499fe13685f3181e6590004eab28936"
+    },
+    "works/shard-05.json": {
+      "count": 321,
+      "sha256": "4ba3e08b72f8db0f231c2ef143c2a642cf1e183be91bfe7c46e41605a6f05cad"
+    },
+    "works/shard-06.json": {
+      "count": 268,
+      "sha256": "7be9ec80de1b96626d9d75ccc88c02e2b544aaf05267fee8ada2d29e017ee140"
+    },
+    "works/shard-07.json": {
+      "count": 295,
+      "sha256": "63fe9a63330c751d142e34f601c10704782bf0b8a75d07f5e415c7e5bcef8684"
+    },
+    "works/shard-08.json": {
+      "count": 305,
+      "sha256": "b661e0117add771d05d097465c4068418a9bdf47552cdc913b273aa40a04b735"
+    },
+    "works/shard-09.json": {
+      "count": 305,
+      "sha256": "209b7582c21270b5fbf8f6f4fd61d4673045ae02a3c282602a3607b1ebe0c951"
+    },
+    "works/shard-10.json": {
+      "count": 280,
+      "sha256": "3702fb7cd13d7ec0f6c08a9edb1cd21cc688c6546464726c948e731d3a4dab36"
+    },
+    "works/shard-11.json": {
+      "count": 300,
+      "sha256": "95aaddffb40090992e70b7644e88323e39b41184eb9e9bfde2e9910c1891df1f"
+    },
+    "works/shard-12.json": {
+      "count": 286,
+      "sha256": "e355f0aa5014a21f0b20894aff2ecac8cd251d1ea5985ac6b3c1268fd8651631"
+    },
+    "works/shard-13.json": {
+      "count": 293,
+      "sha256": "6a6426ae53f5d4e14de93a05dca7519e9061a3810ea00520fef64057e17fd2ff"
+    },
+    "works/shard-14.json": {
+      "count": 282,
+      "sha256": "465a19dcbe18f65950af37318b34c7aa0aa0f8cb4b0df5ed0f7605f9d74d1c71"
+    },
+    "works/shard-15.json": {
+      "count": 297,
+      "sha256": "edc71da2a9fcab923a701b205d24f688956be4f55790bceb36584b39a0b9cf59"
+    },
+    "works/shard-16.json": {
+      "count": 323,
+      "sha256": "a39d7f2983d6ff497bdbaed9f04474e645c6e2a3f26e9b30f838490fb428c397"
+    },
+    "works/shard-17.json": {
+      "count": 287,
+      "sha256": "0e461658871de772a2b97d1f730e0caa084f8bca4f306b3f439ca7ef8313c59d"
+    },
+    "works/shard-18.json": {
+      "count": 318,
+      "sha256": "d030f5cf9632473093d42ea90433c39485df7056966fd238e77801127488c39c"
+    },
+    "works/shard-19.json": {
+      "count": 317,
+      "sha256": "5717f5e7dd96bcebf1ff7b310cb954406ea8ec98b18034bd9700f817c83a18ba"
+    },
+    "works/shard-20.json": {
+      "count": 282,
+      "sha256": "8b055c8aaf5902ac2b925505e4c7de96a4c9e647c124cc4c7fb9f226a5540946"
+    },
+    "works/shard-21.json": {
+      "count": 282,
+      "sha256": "bc12dde47d5bc40ae7cda8e8d08cb3316cef90d4792952fa4ab7bd1088df62ea"
+    },
+    "works/shard-22.json": {
+      "count": 288,
+      "sha256": "5a305df225e3077a89e4e008363cba63385ebbb4d5d22d365aa5baf61aacfcf2"
+    },
+    "works/shard-23.json": {
+      "count": 302,
+      "sha256": "c1dab3be6d61b58321c7762b57895092f9d20ace82d8d2ca519365f5978cfe5a"
     }
   },
   "hash_algorithm": "sha256",

@@ -2,15 +2,16 @@
 (function () {
   'use strict';
 
-  const DATA_VERSION = '2f67c00786a5d3a7d6b3b4161478f590747769259489486126f3edafa6d4f2f7';
-  const MANIFEST_SHA256 = '7bc4e0dccb35343125cc12dd2c18cf452ab9904a59f741fa6927d02c39f7ce1b';
+  const DATA_VERSION = '86bfe793f364ba5ee464c55393439ccd3eab1667369dbed19b15718ba72451c3';
+  const MANIFEST_SHA256 = '2cd742d623d349f11d5d8b20c1174180bc55c388c7c1e92788ad23acd9a1ab1e';
   const SCHEMA_ID = 'architecture-lineages';
   const SCHEMA_VERSION = '1.5.0';
   const MANIFEST_FILE = 'manifest.json';
   const CLAIMS_SHARD_COUNT = 32;
   const CLAIMS_DIR = 'claims';
+  const WORK_SHARD_COUNT = 24;
+  const WORKS_DIR = 'works';
   const INITIAL_FILES = {
-    works: 'works.json',
     people: 'people.json',
     practices: 'practices.json',
     places: 'places.json',
@@ -180,6 +181,41 @@
     });
   }
 
+  // Works are sharded (see tools/work_shards.py — FNV-1a over the UTF-8
+  // bytes of the work id, 24 buckets): every bucket is fetched in parallel
+  // because the page filters and sorts the full in-memory work set.
+  function workShardFile(index) {
+    return WORKS_DIR + '/shard-' + String(index).padStart(2, '0') + '.json';
+  }
+
+  async function loadWorkShards(manifest) {
+    const buckets = [];
+    for (let index = 0; index < WORK_SHARD_COUNT; index++) {
+      const filename = workShardFile(index);
+      const expected = manifest.files && manifest.files[filename];
+      if (!expected) throw new Error('Manifest does not declare ' + filename);
+      buckets.push(fetchJson(filename, expected));
+    }
+    const payloads = await Promise.all(buckets);
+    const works = [];
+    let total = 0;
+    for (const payload of payloads) {
+      if (!payload || !Array.isArray(payload.works)) {
+        throw new Error('Invalid works shard payload');
+      }
+      works.push(...payload.works);
+      total += payload.works.length;
+    }
+    const expectedTotal = manifest.counts && manifest.counts.works;
+    if (typeof expectedTotal === 'number' && total !== expectedTotal) {
+      throw new Error(
+        'Manifest works count mismatch: expected ' + expectedTotal +
+        ', received ' + total
+      );
+    }
+    return works;
+  }
+
   async function load() {
     if (cache) return cache;
     const manifest = await fetchJson(MANIFEST_FILE, { sha256: MANIFEST_SHA256 });
@@ -200,14 +236,11 @@
       })
     );
     const raw = Object.assign({ manifest: manifest }, Object.fromEntries(entries));
+    raw.works = await loadWorkShards(manifest);
     const data = {
       manifest: raw.manifest,
       coverageConfig: raw.coverageConfig,
-      works: assertCount(
-        assertArray(raw.works, 'works', INITIAL_FILES.works),
-        manifest,
-        INITIAL_FILES.works
-      ),
+      works: raw.works,
       people: assertCount(
         assertArray(raw.people, 'people', INITIAL_FILES.people),
         manifest,

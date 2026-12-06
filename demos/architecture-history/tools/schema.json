@@ -6890,7 +6890,352 @@
     }
    }
   },
-  "works.json": {
+  "works/shard-00.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-01.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-02.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-03.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-04.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-05.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-06.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-07.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-08.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-09.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-10.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-11.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-12.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-13.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-14.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-15.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-16.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-17.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-18.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-19.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-20.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-21.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-22.json": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "works"
+   ],
+   "properties": {
+    "works": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/work"
+     }
+    }
+   }
+  },
+  "works/shard-23.json": {
    "type": "object",
    "additionalProperties": false,
    "required": [

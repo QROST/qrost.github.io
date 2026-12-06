@@ -43,6 +43,7 @@ FILE_KEYS = {
 }
 
 import claims_shards
+import work_shards
 
 
 def public_claims() -> list[dict]:
@@ -158,6 +159,8 @@ def load_json(path: Path):
 
 
 def records(filename: str) -> list[dict]:
+    if filename == "works.json":
+        return work_shards.read_work_shards(DATA)
     payload = load_json(DATA / filename)
     return payload[FILE_KEYS[filename]]
 
@@ -2427,7 +2430,9 @@ def record_count(path: Path) -> int:
 
 def expected_manifest(paths: list[Path]) -> dict:
     payloads = {
-        filename: load_json(DATA / filename)[key]
+        filename: work_shards.read_work_shards(DATA)
+        if filename == "works.json"
+        else load_json(DATA / filename)[key]
         for filename, key in FILE_KEYS.items()
         if filename != "claims.json"
     }
@@ -3420,6 +3425,21 @@ def main() -> int:
     }
     for key, expected_records in merged_catalog.items():
         if key == "claims":
+            continue
+        if key == "works":
+            expected_work_shards = work_shards.split(expected_records)
+            for index, expected_rows in enumerate(expected_work_shards):
+                shard_file = DATA / work_shards.shard_relative_path(index)
+                if not shard_file.is_file():
+                    errors.append(
+                        f"{work_shards.shard_relative_path(index)}: work shard is missing"
+                    )
+                    continue
+                if json.loads(shard_file.read_text(encoding="utf-8"))["works"] != expected_rows:
+                    errors.append(
+                        f"{work_shards.shard_relative_path(index)}: public work shard does "
+                        "not equal the ordered catalog merge for its bucket"
+                    )
             continue
         if public_graph_arrays[key] != expected_records:
             errors.append(
