@@ -228,16 +228,12 @@
     return list;
   }
 
-  function renderKpis(manifest, marketStats) {
+  function renderKpis(manifest) {
     const el = (id) => document.getElementById(id);
     const prods = CAT().allProducts || [];
     const liveL1 = computeLiveL1Counts(prods);
     if (manifest) manifest.live_l1_counts = liveL1;
 
-    if (el('kpi-market')) {
-      const m = marketStats.market_size_cny_billion || {};
-      el('kpi-market').textContent = m.range_high || m.value || '—';
-    }
     if (el('kpi-products')) el('kpi-products').textContent = prods.length || manifest?.total_products || 0;
     const dom = prods.filter((p) => p.origin === 'domestic').length;
     const jv = prods.filter((p) => p.origin === 'joint_venture').length;
@@ -1361,8 +1357,7 @@
 
   function updateVisuals() {
     const manifest = CAT().manifest;
-    const marketStats = CAT().marketStats || window.__marketStats;
-    renderKpis(manifest, marketStats || {});
+    renderKpis(manifest);
     if (window.__breakthroughs) {
       populateTimelineCategoryFilter(window.__breakthroughs);
       renderTimeline();
@@ -1551,9 +1546,7 @@
   }
 
   async function init() {
-    await CHARTS().loadEcharts();
     await CAT().initCore();
-    window.__marketStats = await CAT().loadMarketStats();
     window.__policies = await CAT().loadPolicies();
     window.__breakthroughs = await CAT().loadBreakthroughs();
     populateOriginFilterCounts();
@@ -1607,6 +1600,20 @@
         return filtered.length;
       },
     };
+
+    // The catalog and deep links are ready before the optional CDN request.
+    void initTaxonomyChart();
+  }
+
+  async function initTaxonomyChart() {
+    try {
+      await CHARTS().loadEcharts();
+      renderSunburstChart();
+    } catch (err) {
+      console.warn('Taxonomy chart unavailable:', err);
+      document.getElementById('taxonomy-chart-panel')?.classList.add('hidden');
+      document.getElementById('taxonomy-chart-unavailable')?.classList.remove('hidden');
+    }
   }
 
   window.INDUSTRIAL_APP = {
@@ -1619,11 +1626,7 @@
       console.error('Industrial software app init failed:', err);
       const note = document.getElementById('init-error');
       if (note) {
-        let message = 'Data load failed — use a local HTTP server (not file://).';
-        if (err && err.message && err.message.includes('ECharts library failed to load from CDN')) {
-          message = 'Chart library failed to load from CDN. Check your internet connection.';
-        }
-        note.textContent = message;
+        note.textContent = 'Data load failed — use a local HTTP server (not file://).';
         note.classList.remove('hidden');
       }
     });

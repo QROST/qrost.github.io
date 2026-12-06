@@ -35,9 +35,9 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=3f03e033e33b">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=b06bec325f2c">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/industrial-software.css?v=3f03e033e33b">
+    <link rel="stylesheet" href="assets/css/industrial-software.css?v=b06bec325f2c">
 </head>
 
 <body class="antialiased scroll-smooth">
@@ -110,12 +110,7 @@
         <section id="overview" class="mb-20">
             <h2 class="text-3xl font-bold text-slate-800 mb-2" data-i18n="secOverview">市场概览</h2>
             <p class="text-slate-500 mb-8 max-w-3xl" data-i18n="secOverviewDesc"></p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="kpi-card">
-                    <div class="text-xs text-slate-500 uppercase tracking-wide" data-i18n="kpiMarket">市场规模</div>
-                    <div id="kpi-market" class="text-3xl font-semibold text-slate-900 mt-1">—</div>
-                    <div class="text-xs text-slate-400 mt-1" data-i18n="kpiMarketSub">亿元</div>
-                </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div class="kpi-card">
                     <div class="text-xs text-slate-500 uppercase tracking-wide" data-i18n="kpiProducts">调研产品</div>
                     <div id="kpi-products" class="text-3xl font-semibold text-semantic-pass mt-1">—</div>
@@ -138,7 +133,8 @@
         <section id="taxonomy" class="mb-20">
             <h2 class="text-3xl font-bold text-slate-800 mb-2" data-i18n="secTaxonomy">品类结构</h2>
             <p class="text-slate-500 mb-8" data-i18n="secTaxonomyDesc"></p>
-            <div class="bg-white rounded-xl border border-slate-100 p-4 chart-box-tall">
+            <p id="taxonomy-chart-unavailable" role="status" class="hidden text-sm banner-warning rounded p-4" data-i18n="taxonomyChartUnavailable"></p>
+            <div id="taxonomy-chart-panel" class="bg-white rounded-xl border border-slate-100 p-4 chart-box-tall">
                 <div class="flex justify-end mb-1">
                     <button type="button" id="sunburst-reset" class="text-xs px-2.5 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors" data-i18n="sunburstReset">重置</button>
                 </div>
@@ -398,11 +394,11 @@
         </div>
     </div>
 
-    <script src="assets/js/i18n.js?v=3f03e033e33b"></script>
-    <script src="assets/js/catalog-loader.js?v=3f03e033e33b"></script>
-    <script src="assets/js/charts.js?v=3f03e033e33b"></script>
-    <script src="assets/js/compare.js?v=3f03e033e33b"></script>
-    <script src="assets/js/matrix.js?v=3f03e033e33b"></script>
-    <script src="assets/js/app.js?v=3f03e033e33b"></script>
+    <script src="assets/js/i18n.js?v=b06bec325f2c"></script>
+    <script src="assets/js/catalog-loader.js?v=b06bec325f2c"></script>
+    <script src="assets/js/charts.js?v=b06bec325f2c"></script>
+    <script src="assets/js/compare.js?v=b06bec325f2c"></script>
+    <script src="assets/js/matrix.js?v=b06bec325f2c"></script>
+    <script src="assets/js/app.js?v=b06bec325f2c"></script>
 </body>
 </html>

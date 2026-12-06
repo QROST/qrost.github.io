@@ -12,6 +12,54 @@ async function prepare(page) {
 const selectedHeaders = page => page.locator('#compare-table thead th[scope="col"]').filter({ hasText: /\S/ });
 const pricingCells = page => page.locator('#compare-table tr[data-field="pricing"] td');
 
+test('CIS: missing ECharts leaves both deep links and comparison usable', async ({ page }) => {
+  await prepare(page);
+  const cdn = 'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js';
+  const blocked = [];
+  await page.route(url => url.href === cdn, async route => {
+    blocked.push(route.request().url());
+    await route.abort('internetdisconnected');
+  });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/demos/china-industrial-software/#product=solidworks');
+  await expect(page.locator('#modal-title')).toHaveText('SOLIDWORKS');
+  await expect(page.locator('#product-modal')).toBeVisible();
+  await page.locator('#modal-compare-add').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#catalog-tbody tr[data-product-id="solidworks"]')).toBeAttached();
+  const notice = page.locator('#taxonomy-chart-unavailable');
+  await expect(notice).toHaveText('品类图暂不可用。仍可在产品目录中按品类筛选。');
+  await expect(notice).toBeVisible();
+  await expect(page.locator('#taxonomy-chart-panel')).toBeHidden();
+  await expect(page.locator('#init-error')).toBeHidden();
+  expect(blocked).toContain(cdn);
+
+  const overview = page.locator('#overview');
+  const checkOverview = async description => {
+    await expect(overview).toContainText(description);
+    await expect(overview).not.toContainText(/3[,.]?197|3[,.]?541/);
+    await expect(overview.locator('#kpi-market')).toHaveCount(0);
+  };
+  await checkOverview('市场规模估算的统计口径尚未核实');
+  const productCount = await overview.locator('#kpi-products').textContent();
+  expect(Number(productCount)).toBeGreaterThan(0);
+  await page.locator('#lang-toggle').click();
+  await checkOverview('Market size estimates are omitted because their reporting basis has not been verified.');
+  await expect(overview.locator('#kpi-products')).toHaveText(productCount);
+  await expect(notice).toHaveText('The category chart is unavailable. You can still filter by category in the product catalog.');
+  await page.locator('#catalog-compare-btn').click();
+  await page.locator('#compare-search').selectOption('revit');
+  await expect(selectedHeaders(page)).toHaveText(['SOLIDWORKS', 'Revit']);
+  await page.keyboard.press('Escape');
+
+  await page.goto('/demos/china-industrial-software/?direct=kernel#kernel=parasolid');
+  await expect(page.locator('#kernel-modal-title')).toContainText('Parasolid');
+  await expect(page.locator('#kernel-modal')).toBeVisible();
+  await expect(page.locator('#init-error')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
 test('CIS: source fields replace ratings while deep links, four slots and keyboard controls work', async ({ page }, testInfo) => {
   await prepare(page);
   const errors = [];
