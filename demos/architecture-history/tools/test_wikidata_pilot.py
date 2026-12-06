@@ -232,7 +232,7 @@ def minimal_lineage_snapshot(
             "seed": "fixture",
             "seed_sha256": "fixture",
         },
-        "snapshot_id": "wikidata-hydration-2026-12-05-f437c288d1d9",
+        "snapshot_id": "wikidata-hydration-2026-12-05-91f768953e0e",
         "source_id": "wikidata",
     }
 

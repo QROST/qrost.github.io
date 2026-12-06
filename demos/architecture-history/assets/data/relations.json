@@ -17425,6 +17425,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q1544-q98526229",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1907,
+        "institution_id": null,
+        "note_en": "Recorded edge: Tony Garnier → Lucien Seignol. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：托尼 加尼耶 → Lucien Seignol。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1544",
+      "id": "relation-wd-student-recorded-q1544-q98526229",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q98526229",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q15501541-q8001764",
       "confidence": 0.45,
       "context": {
@@ -36257,6 +36279,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q3140221-q97667405",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1879,
+        "institution_id": null,
+        "note_en": "Recorded edge: Honoré Daumet → Paul Marozeau. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：奥诺雷·多梅 → Paul Marozeau。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q3140221",
+      "id": "relation-wd-student-recorded-q3140221-q97667405",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q97667405",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q3140841-q1021574",
       "confidence": 0.45,
       "context": {
@@ -44353,6 +44397,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q3370660-q97667405",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1879,
+        "institution_id": null,
+        "note_en": "Recorded edge: Paul Blondel → Paul Marozeau. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：Paul Blondel → Paul Marozeau。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q3370660",
+      "id": "relation-wd-student-recorded-q3370660-q97667405",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q97667405",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q3370673-q3302316",
       "confidence": 0.45,
       "context": {
@@ -45560,6 +45626,28 @@
       ],
       "relation_type": "student_of_recorded",
       "to_id": "person-wd-q141000721",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-wd-student-recorded-q3384918-q97667405",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1879,
+        "institution_id": null,
+        "note_en": "Recorded edge: Pierre Esquié → Paul Marozeau. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：皮埃尔·埃斯基耶 → Paul Marozeau。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q3384918",
+      "id": "relation-wd-student-recorded-q3384918-q97667405",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q97667405",
       "verification_status": "candidate"
     },
     {
@@ -48621,6 +48709,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q41508-q63255748",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1913,
+        "institution_id": null,
+        "note_en": "Recorded edge: Ludwig Mies van der Rohe → A. James Speyer. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：路德維希·密斯·凡德羅 → A. James Speyer。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q41508",
+      "id": "relation-wd-student-recorded-q41508-q63255748",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q63255748",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q422668-q281577",
       "confidence": 0.45,
       "context": {
@@ -51107,6 +51217,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q5196764-q71440004",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1818,
+        "institution_id": null,
+        "note_en": "Recorded edge: Cuthbert Brodrick → Joseph Wright. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：Cuthbert Brodrick → Joseph Wright。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q5196764",
+      "id": "relation-wd-student-recorded-q5196764-q71440004",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q71440004",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q520461-q4307565",
       "confidence": 0.45,
       "context": {
@@ -51302,6 +51434,28 @@
       ],
       "relation_type": "student_of_recorded",
       "to_id": "person-wd-q1649669",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-wd-student-recorded-q5344055-q5546252",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1802,
+        "institution_id": null,
+        "note_en": "Recorded edge: Edward Lapidge → George Wightwick. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：Edward Lapidge → George Wightwick。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q5344055",
+      "id": "relation-wd-student-recorded-q5344055-q5546252",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q5546252",
       "verification_status": "candidate"
     },
     {
@@ -53329,6 +53483,28 @@
       "verification_status": "candidate"
     },
     {
+      "claim_id": "claim-relation-wd-student-recorded-q6224340-q96627444",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1861,
+        "institution_id": null,
+        "note_en": "Recorded edge: John C. Cochrane → Charles Hilpertshauser. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：John C. Cochrane → Charles Hilpertshauser。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q6224340",
+      "id": "relation-wd-student-recorded-q6224340-q96627444",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q96627444",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-wd-student-recorded-q6251206-q5730355",
       "confidence": 0.45,
       "context": {
@@ -53524,6 +53700,28 @@
       ],
       "relation_type": "student_of_recorded",
       "to_id": "person-wd-q50805176",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-wd-student-recorded-q63255748-q3492451",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1935,
+        "institution_id": null,
+        "note_en": "Recorded edge: A. James Speyer → Souzána Antonakáki. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：A. James Speyer → Souzána Antonakáki。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q63255748",
+      "id": "relation-wd-student-recorded-q63255748-q3492451",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q3492451",
       "verification_status": "candidate"
     },
     {
@@ -57286,6 +57484,28 @@
       ],
       "relation_type": "student_of_recorded",
       "to_id": "person-wd-q271676",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-wd-student-recorded-q828184-q5056214",
+      "confidence": 0.45,
+      "context": {
+        "date_end": null,
+        "date_start": 1880,
+        "institution_id": null,
+        "note_en": "Recorded edge: Bertie Crewe → Cecil Masey. Raw Wikidata P1066/P802 review edge; it does not by itself establish teacher, mentor, or apprenticeship.",
+        "note_zh": "待审记录边：Bertie Crewe → Cecil Masey。Wikidata P1066/P802 原始待审边；本身不能证明教师、导师或学徒关系。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q828184",
+      "id": "relation-wd-student-recorded-q828184-q5056214",
+      "last_verified": "2026-12-05",
+      "rejection_reasons": [
+        "Requires human classification and stronger relationship evidence."
+      ],
+      "relation_type": "student_of_recorded",
+      "to_id": "person-wd-q5056214",
       "verification_status": "candidate"
     },
     {
