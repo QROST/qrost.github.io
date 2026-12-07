@@ -460,8 +460,11 @@ def validate(root: Path = ROOT, inventory_path: Path | None = None, *, enforce_c
             and page.get("status") == "archive"
             and isinstance(page.get("path"), str)
         }
-        if len(current_demos) != 12:
-            errors.append(f"site-inventory.json: expected 12 current demos, found {len(current_demos)}")
+        expected_current_count = 11
+        if len(current_demos) != expected_current_count:
+            errors.append(
+                f"site-inventory.json: expected {expected_current_count} current demos, found {len(current_demos)}"
+            )
         if archives != {"demos/pebble-beach-2026/index.html"}:
             errors.append(f"site-inventory.json: archive set must be only Pebble Beach 2026, found {sorted(archives)}")
         home = parsers.get("index.html")

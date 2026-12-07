@@ -71,8 +71,7 @@ demos/architecture-history/assets/data/catalog/
 # architecture-tower-defense: local concept/research drafts, never deployed
 /demos/architecture-tower-defense/tmp/research/
 
-# makoauto: unused raw source-photo dump (site actually serves demos/makoauto/assets/legacy/photos/).
-# Purged from history 2026-07-02 — keep this guard so it can't silently regrow.
+# Makoauto is archived off-site. Keep local source photos out of version control.
 demos/makoauto/assets/photos/
 
 AGENTS.md

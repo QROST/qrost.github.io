@@ -106,14 +106,6 @@
       en: 'Four entity paths (mainland WFOE, domestic LLC, Sino-foreign JV, HK/Macau SAR) plus an interactive cost dashboard across major China hubs with optional global city benchmarks. Data as of 2024 Q4 · last reviewed 2026-06. Bilingual EN/中文.',
       zh: '四条设立路径（大陆 WFOE、内资 LLC、中外合资、港澳 SAR）及主要人才枢纽的城市级成本仪表盘（可选国际城市对标）。数据时点 2024 Q4 · 最近复核 2026-06。中英双语。',
     },
-    cardMakoTitle: {
-      en: 'Makoauto — custom plate frame',
-      zh: 'Makoauto — 定制车牌框',
-    },
-    cardMakoDesc: {
-      en: 'Multi-page prototype for a silicone U.S. license-plate frame — 32 pin slots, draggable metal letters/emoji/flags, optional AI car preview, cart, account and admin. Light/dark theme toggle.',
-      zh: '硅胶美式车牌框多页原型——32 字钉位、可拖拽金属字母/表情/旗帜、可选 AI 车辆预览、购物车、账户与管理后台。支持明暗主题切换。',
-    },
     cardSheltercatsTitle: {
       en: 'Shelter Cats — a world platform for adoption',
       zh: '全球收容所猫 — 领养统一平台',
