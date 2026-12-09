@@ -203,3 +203,40 @@ test('failed FX retains dated cache with explicit estimate labeling', async ({ p
   await expect(page.locator('#fx-note')).not.toContainText('Rates retrieved from provider');
   expect(errors).toEqual([]);
 });
+
+test('compare badge survives language switch and stays usable through add/clear', async ({ page }) => {
+  const { errors } = await openAtlas(page);
+  await waitCatalog(page);
+  const badge = page.locator('#compare-badge');
+  await expect(badge).toBeHidden();
+
+  const id = await page.locator('#catalog-body tr[data-company]').evaluateAll(rows => rows[0].dataset.company);
+  await page.locator('[data-company="' + id + '"]').click();
+  await page.locator('[data-tab="tabFocus"]').click();
+  await page.locator('[data-add-compare="' + id + '"]').click();
+  await expect(badge).toHaveText('1');
+  await expect(badge).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // This is the regression: translating navCompare used to write textContent on
+  // the button itself, deleting #compare-badge and making toggleCompare throw.
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('#compare-btn [data-i18n="navCompare"]')).toHaveText('对比');
+  await expect(badge).toHaveText('1');
+  await expect(badge).toBeVisible();
+
+  // Adding another company after the switch still updates the live badge.
+  const id2 = await page.locator('#catalog-body tr[data-company]').evaluateAll(rows => rows[1].dataset.company);
+  await page.locator('[data-company="' + id2 + '"]').click();
+  await page.locator('[data-tab="tabFocus"]').click();
+  await page.locator('[data-add-compare="' + id2 + '"]').click();
+  await expect(badge).toHaveText('2');
+  await page.keyboard.press('Escape');
+
+  await page.locator('#compare-btn').click();
+  await expect(page.locator('#compare-modal')).toBeVisible();
+  await page.locator('#compare-clear').click();
+  await expect(page.locator('#compare-modal')).toBeHidden();
+  await expect(badge).toBeHidden();
+  expect(errors).toEqual([]);
+});
