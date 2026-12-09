@@ -11,10 +11,11 @@
     entities: [],
     entitiesById: {},
     claimsById: {},
-    claimsStatus: 'idle',
-    claimsSubject: null,
-    claimsPromise: null,
-    claimsError: '',
+    // Claims are loaded per detail subject. A pending request for subject A must
+    // never block or leak into a later-opened subject B; track each subject's
+    // load state separately so late responses/rejections only affect their own
+    // detail and only repaint while that subject is still the active one.
+    claimsBySubject: {},
     relationsById: {},
     worksByContributor: {},
     worksByPlace: {},
@@ -836,8 +837,11 @@
   function claimsHtml(subject) {
     const claimIds = subject.claim_ids || [];
     if (!claimIds.length) return '';
-    if (state.claimsStatus !== 'loaded') {
-      const failed = state.claimsStatus === 'failed';
+    const subjectId = state.detailRelationId || state.detailEntityId;
+    const load = state.claimsBySubject[subjectId];
+    const status = load ? load.status : 'idle';
+    if (status !== 'loaded') {
+      const failed = status === 'failed';
       return '<section class="detail-section claims-load-state" role="' +
         (failed ? 'alert' : 'status') + '"><h3>' +
         escapeHtml(i18n.t('detailClaims')) + '</h3><p>' +
@@ -1069,29 +1073,35 @@
   function loadClaimsForDetail() {
     const subjectId = state.detailRelationId || state.detailEntityId;
     if (!subjectId) return;
-    if (state.claimsSubject === subjectId && state.claimsStatus === 'loaded') return;
-    if (state.claimsPromise) return;
-    state.claimsStatus = 'loading';
-    state.claimsError = '';
-    state.claimsSubject = subjectId;
+    let load = state.claimsBySubject[subjectId];
+    if (!load) {
+      load = { status: 'idle', promise: null, error: '' };
+      state.claimsBySubject[subjectId] = load;
+    }
+    // Already loaded or currently in flight for this exact subject: nothing to do.
+    // Crucially, another subject's pending request does not block this one.
+    if (load.status === 'loaded' || load.promise) return;
+    load.status = 'loading';
+    load.error = '';
     rerenderCurrentDetail();
     const request = loader.loadClaimsForSubject(subjectId);
-    state.claimsPromise = request;
+    load.promise = request;
     request.then(function (claims) {
-      if (state.claimsPromise !== request) return;
       claims.forEach(function (claim) {
         state.claimsById[claim.id] = claim;
       });
-      state.claimsStatus = 'loaded';
+      load.status = 'loaded';
     }).catch(function (error) {
-      if (state.claimsPromise !== request) return;
       console.error('Architecture claims failed:', error);
-      state.claimsStatus = 'failed';
-      state.claimsError = String(error && error.message || error);
+      load.status = 'failed';
+      load.error = String(error && error.message || error);
     }).finally(function () {
-      if (state.claimsPromise !== request) return;
-      state.claimsPromise = null;
-      rerenderCurrentDetail();
+      load.promise = null;
+      // Only repaint if this subject's detail is still the active one. A late
+      // response from a previously opened subject must not paint over subject B.
+      if ((state.detailRelationId || state.detailEntityId) === subjectId) {
+        rerenderCurrentDetail();
+      }
     });
   }
 
@@ -1314,7 +1324,11 @@
       const claimsRetry = event.target.closest('[data-retry-claims]');
       if (claimsRetry) {
         event.preventDefault();
-        state.claimsStatus = 'idle';
+        const subjectId = state.detailRelationId || state.detailEntityId;
+        const load = subjectId && state.claimsBySubject[subjectId];
+        // A retry only resets the active subject; in-flight requests for others
+        // stay untouched and keep their own state.
+        if (load) { load.status = 'idle'; load.error = ''; load.promise = null; }
         loadClaimsForDetail();
         return;
       }
