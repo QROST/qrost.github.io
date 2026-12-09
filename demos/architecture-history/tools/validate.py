@@ -358,6 +358,8 @@ def add_schema_errors(errors: list[str]) -> None:
             snapshot_schema = schema["$defs"]["wikidataSnapshot"]
         elif path.name.startswith("editorial-research-"):
             snapshot_schema = schema["$defs"]["editorialResearchSnapshot"]
+        elif path.name.startswith("editorial-mentorship-"):
+            snapshot_schema = schema["$defs"]["editorialMentorshipSnapshot"]
         else:
             errors.append(
                 f"{path.relative_to(DATA).as_posix()}: no source-specific "
@@ -2837,6 +2839,70 @@ def main() -> int:
                         f"{snapshot_id}: snapshot id does not bind the "
                         "authority seed and pinned revisions"
                     )
+        elif method == "pinned_mentorship_research":
+            if selection["per_cell"] is not None or selection["query_limit"] is not None:
+                errors.append(
+                    f"{snapshot_id}: mentorship research requires null query limits"
+                )
+            if snapshot["queries"]:
+                errors.append(
+                    f"{snapshot_id}: mentorship research cannot contain queries"
+                )
+            if snapshot.get("source_id") != "editorial-mentorship-research":
+                errors.append(
+                    f"{snapshot_id}: mentorship research source mismatch"
+                )
+            entries_canonical = json.dumps(
+                snapshot["entries"], ensure_ascii=False, sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+            expected_id = (
+                f"editorial-mentorship-{snapshot['accessed']}-"
+                f"{hashlib.sha256(entries_canonical).hexdigest()[:12]}"
+            )
+            if snapshot_id != expected_id:
+                errors.append(
+                    f"{snapshot_id}: snapshot id does not bind the entries hash"
+                )
+            seen_pairs = set()
+            for entry in snapshot["entries"]:
+                pair = (
+                    entry["teacher_qid"],
+                    entry["student_qid"],
+                    entry["relation_type"],
+                )
+                if entry["relation_type"] not in {
+                    "direct_mentor",
+                    "formal_teacher",
+                    "master_of_apprentice",
+                }:
+                    errors.append(
+                        f"{snapshot_id}: unsupported mentorship relation "
+                        f"type {entry['relation_type']!r}"
+                    )
+                if pair in seen_pairs:
+                    errors.append(
+                        f"{snapshot_id}: duplicate mentorship entry {pair!r}"
+                    )
+                seen_pairs.add(pair)
+                if entry["student_qid"] == entry["teacher_qid"]:
+                    errors.append(
+                        f"{snapshot_id}: self-mentorship entry {pair!r}"
+                    )
+                for citation in entry["citations"]:
+                    if not citation["url"].startswith("https://"):
+                        errors.append(
+                            f"{snapshot_id}: citation url must be https"
+                        )
+                record_id = (
+                    f"{entry['teacher_qid']}/{entry['student_qid']}"
+                )
+                snapshot_records[(snapshot_id, record_id)] = (
+                    "editorial-mentorship-research",
+                    canonical_hash(entry),
+                    entry["citations"][0]["url"],
+                )
+            continue
         elif method == "pinned_editorial_research":
             if selection["per_cell"] is not None or selection["query_limit"] is not None:
                 errors.append(

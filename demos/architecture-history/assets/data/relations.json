@@ -1,6 +1,446 @@
 {
   "relations": [
     {
+      "claim_id": "claim-relation-res-formal_teacher-q1187770-q11447206",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Tsumaki Yorinaka studied under Josiah Conder. Source quote: \"Early life and career[edit] Together with Katayama Tokuma, Tatsuno Kingo, Sone Tatsuzō and Satachi Shichijiro, one of a group of renowned architectural students at the Imperial College of Engineering, Tokyo, and a protege of British architect Josiah Conder.\" (Tsumaki Yorinaka).",
+        "note_zh": "有据师承边：Tsumaki Yorinaka 曾studied under Josiah Conder。来源引文：\"Early life and career[edit] Together with Katayama Tokuma, Tatsuno Kingo, Sone Tatsuzō and Satachi Shichijiro, one of a group of renowned architectural students at the Imperial College of Engineering, Tokyo, and a protege of British architect Josiah Conder.\"（Tsumaki Yorinaka）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1187770",
+      "id": "relation-res-formal_teacher-q1187770-q11447206",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q11447206",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q1187770-q1186865",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Tatsuno Kingo studied under Josiah Conder. Source quote: \"Education and early career[edit] Tatsuno studied architecture at the Imperial College of Engineering where he was a student of the influential British architect Josiah Conder, who was often called \"father of Japanese modern architecture\".\" (Tatsuno Kingo).",
+        "note_zh": "有据师承边：Tatsuno Kingo 曾studied under Josiah Conder。来源引文：\"Education and early career[edit] Tatsuno studied architecture at the Imperial College of Engineering where he was a student of the influential British architect Josiah Conder, who was often called \"father of Japanese modern architecture\".\"（Tatsuno Kingo）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1187770",
+      "id": "relation-res-formal_teacher-q1187770-q1186865",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q1186865",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q1270804-q526725",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Shigeru Ban studied under John Hejduk. Source quote: \"Later he went to Cooper Union's School of Architecture, where he studied under John Hejduk and graduated in 1984.\" (Shigeru Ban).",
+        "note_zh": "有据师承边：Shigeru Ban 曾studied under John Hejduk。来源引文：\"Later he went to Cooper Union's School of Architecture, where he studied under John Hejduk and graduated in 1984.\"（Shigeru Ban）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1270804",
+      "id": "relation-res-formal_teacher-q1270804-q526725",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q526725",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q1376819-q930",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Konstantin Melnikov studied under Ivan Zholtovskiy. Source quote: \"Later, he recalled Konstantin Korovin, Sergey Malyutin and Abram Arkhipov as his mentors in art; as for architecture, he gave his regards only to Ivan Zholtovsky, his professor in 1917–1918.\" (Konstantin Melnikov).",
+        "note_zh": "有据师承边：Konstantin Melnikov 曾studied under Ivan Zholtovskiy。来源引文：\"Later, he recalled Konstantin Korovin, Sergey Malyutin and Abram Arkhipov as his mentors in art; as for architecture, he gave his regards only to Ivan Zholtovsky, his professor in 1917–1918.\"（Konstantin Melnikov）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1376819",
+      "id": "relation-res-formal_teacher-q1376819-q930",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q930",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q1658487-q47780",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Zaha Hadid studied under Elia Zenghelis. Source quote: \"Her former professor Koolhaas described her at graduation as \"a planet in her own orbit.\" Zenghelis described her as the most outstanding pupil he ever taught.\" (Zaha Hadid).",
+        "note_zh": "有据师承边：Zaha Hadid 曾studied under Elia Zenghelis。来源引文：\"Her former professor Koolhaas described her at graduation as \"a planet in her own orbit.\" Zenghelis described her as the most outstanding pupil he ever taught.\"（Zaha Hadid）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q1658487",
+      "id": "relation-res-formal_teacher-q1658487-q47780",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q47780",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q232364-q47780",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Zaha Hadid studied under Rem Koolhaas. Source quote: \"Her former professor Koolhaas described her at graduation as \"a planet in her own orbit.\" Zenghelis described her as the most outstanding pupil he ever taught.\" (Zaha Hadid).",
+        "note_zh": "有据师承边：Zaha Hadid 曾studied under Rem Koolhaas。来源引文：\"Her former professor Koolhaas described her at graduation as \"a planet in her own orbit.\" Zenghelis described her as the most outstanding pupil he ever taught.\"（Zaha Hadid）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q232364",
+      "id": "relation-res-formal_teacher-q232364-q47780",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q47780",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q430136-q289220",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Étienne-Louis Boullée studied under Jacques-François Blondel. Source quote: \"1780 Born in Paris, he studied under Jacques-François Blondel, Jacques-Germain Soufflot, Germain Boffrand and Jean-Laurent Le Geay, from whom he learned the mainstream French Classical architecture in the 17th and 18th century and the Neoclassicism that evolved after the mid century.\" (Étienne-Louis Boullée).",
+        "note_zh": "有据师承边：Étienne-Louis Boullée 曾studied under Jacques-François Blondel。来源引文：\"1780 Born in Paris, he studied under Jacques-François Blondel, Jacques-Germain Soufflot, Germain Boffrand and Jean-Laurent Le Geay, from whom he learned the mainstream French Classical architecture in the 17th and 18th century and the Neoclassicism that evolved after the mid century.\"（Étienne-Louis Boullée）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q430136",
+      "id": "relation-res-formal_teacher-q430136-q289220",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q289220",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q57588-q85669",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Harry Seidler studied under Marcel Breuer. Source quote: \"Harry Seidler distanced himself from the description \"brutalist\" as he considered the UK brutalists to be unskilled copiers of his mentor Marcel Breuer's concrete architecture.\" (Harry Seidler).",
+        "note_zh": "有据师承边：Harry Seidler 曾studied under Marcel Breuer。来源引文：\"Harry Seidler distanced himself from the description \"brutalist\" as he considered the UK brutalists to be unskilled copiers of his mentor Marcel Breuer's concrete architecture.\"（Harry Seidler）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q57588",
+      "id": "relation-res-formal_teacher-q57588-q85669",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q85669",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q61071-q1277977",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Paul Rudolph studied under Walter Gropius. Source quote: \"Rudolph earned his bachelor's degree in architecture at Auburn University (then known as Alabama Polytechnic Institute) in 1940, and then moved to the Harvard Graduate School of Design to study with Bauhaus founder Walter Gropius.\" (Paul Rudolph (architect)).",
+        "note_zh": "有据师承边：Paul Rudolph 曾studied under Walter Gropius。来源引文：\"Rudolph earned his bachelor's degree in architecture at Auburn University (then known as Alabama Polytechnic Institute) in 1940, and then moved to the Harvard Graduate School of Design to study with Bauhaus founder Walter Gropius.\"（Paul Rudolph (architect)）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q61071",
+      "id": "relation-res-formal_teacher-q61071-q1277977",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q1277977",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q61071-q57588",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Marcel Breuer studied under Walter Gropius. Source quote: \"Breuer broke with his father-figure, Walter Gropius, in 1941 over a very minor issue but the major reason may have been to get himself out from under the better-known name that dominated their practice.\" (Marcel Breuer).",
+        "note_zh": "有据师承边：Marcel Breuer 曾studied under Walter Gropius。来源引文：\"Breuer broke with his father-figure, Walter Gropius, in 1941 over a very minor issue but the major reason may have been to get himself out from under the better-known name that dominated their practice.\"（Marcel Breuer）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q61071",
+      "id": "relation-res-formal_teacher-q61071-q57588",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q57588",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q61071-q85669",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Harry Seidler studied under Walter Gropius. Source quote: \"Architecture education[edit] Harry Seidler (right) with Walter Gropius in Sydney 1954 In England, he studied building and construction at Cambridgeshire Technical School.\" (Harry Seidler).",
+        "note_zh": "有据师承边：Harry Seidler 曾studied under Walter Gropius。来源引文：\"Architecture education[edit] Harry Seidler (right) with Walter Gropius in Sydney 1954 In England, he studied building and construction at Cambridgeshire Technical School.\"（Harry Seidler）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q61071",
+      "id": "relation-res-formal_teacher-q61071-q85669",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q85669",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q62973-q151759",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Karl Friedrich Schinkel studied under Friedrich Gilly. Source quote: \"He became a student of architect Friedrich Gilly (1772–1800) (the two became close friends) and his father, David Gilly, in Berlin.\" (Karl Friedrich Schinkel).",
+        "note_zh": "有据师承边：Karl Friedrich Schinkel 曾studied under Friedrich Gilly。来源引文：\"He became a student of architect Friedrich Gilly (1772–1800) (the two became close friends) and his father, David Gilly, in Berlin.\"（Karl Friedrich Schinkel）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q62973",
+      "id": "relation-res-formal_teacher-q62973-q151759",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q151759",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q674082-q210134",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Louis Kahn studied under Paul Philippe Cret. Source quote: \"There, he studied under Paul Philippe Cret in a version of the Beaux-Arts tradition, one that discouraged excessive ornamentation.\" (Louis Kahn).",
+        "note_zh": "有据师承边：Louis Kahn 曾studied under Paul Philippe Cret。来源引文：\"There, he studied under Paul Philippe Cret in a version of the Beaux-Arts tradition, one that discouraged excessive ornamentation.\"（Louis Kahn）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q674082",
+      "id": "relation-res-formal_teacher-q674082-q210134",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q210134",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q704356-q84507",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Johann Lukas von Hildebrandt studied under Carlo Fontana. Source quote: \"As a young man, he moved to Rome, where he studied architecture under Carlo Fontana and military engineering under Colonel Carlo Cerutti.\" (Johann Lukas von Hildebrandt).",
+        "note_zh": "有据师承边：Johann Lukas von Hildebrandt 曾studied under Carlo Fontana。来源引文：\"As a young man, he moved to Rome, where he studied architecture under Carlo Fontana and military engineering under Colonel Carlo Cerutti.\"（Johann Lukas von Hildebrandt）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q704356",
+      "id": "relation-res-formal_teacher-q704356-q84507",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q84507",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q76734-q65803",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Egon Eiermann studied under Hans Poelzig. Source quote: \"From 1925 to 1928, he was master student of Hans Poelzig.\" (Egon Eiermann).",
+        "note_zh": "有据师承边：Egon Eiermann 曾studied under Hans Poelzig。来源引文：\"From 1925 to 1928, he was master student of Hans Poelzig.\"（Egon Eiermann）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q76734",
+      "id": "relation-res-formal_teacher-q76734-q65803",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q65803",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-formal_teacher-q984344-q273572",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Arne Jacobsen studied under Kay Fisker. Source quote: \"After a spell as an apprentice mason, Jacobsen was admitted to the Architecture School at the Royal Danish Academy of Fine Arts where from 1924 to 1927 he studied under Kay Fisker and Kaj Gottlob, both leading architects and designers.\" (Arne Jacobsen).",
+        "note_zh": "有据师承边：Arne Jacobsen 曾studied under Kay Fisker。来源引文：\"After a spell as an apprentice mason, Jacobsen was admitted to the Architecture School at the Royal Danish Academy of Fine Arts where from 1924 to 1927 he studied under Kay Fisker and Kaj Gottlob, both leading architects and designers.\"（Arne Jacobsen）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q984344",
+      "id": "relation-res-formal_teacher-q984344-q273572",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "formal_teacher",
+      "to_id": "person-wd-q273572",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-master_of_apprentice-q243240-q1866958",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Lloyd Wright apprenticed with Louis Sullivan. Source quote: \"Raised in rural Wisconsin, Wright studied civil engineering at the University of Wisconsin and later apprenticed in Chicago, first briefly with Joseph Lyman Silsbee, and then with Louis Sullivan at Adler & Sullivan.\" (Frank Lloyd Wright).",
+        "note_zh": "有据师承边：Lloyd Wright 曾apprenticed with Louis Sullivan。来源引文：\"Raised in rural Wisconsin, Wright studied civil engineering at the University of Wisconsin and later apprenticed in Chicago, first briefly with Joseph Lyman Silsbee, and then with Louis Sullivan at Adler & Sullivan.\"（Frank Lloyd Wright）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q243240",
+      "id": "relation-res-master_of_apprentice-q243240-q1866958",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "master_of_apprentice",
+      "to_id": "person-wd-q1866958",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-master_of_apprentice-q4724-q388272",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Junzo Sakakura apprenticed with Le Corbusier. Source quote: \"After graduating from university he worked in Le Corbusier's atelier in Paris.\" (Junzo Sakakura).",
+        "note_zh": "有据师承边：Junzo Sakakura 曾apprenticed with Le Corbusier。来源引文：\"After graduating from university he worked in Le Corbusier's atelier in Paris.\"（Junzo Sakakura）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q4724",
+      "id": "relation-res-master_of_apprentice-q4724-q388272",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "master_of_apprentice",
+      "to_id": "person-wd-q388272",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-master_of_apprentice-q726082-q1132047",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: William Strickland apprenticed with Benjamin Henry Latrobe. Source quote: \"A student of Benjamin Latrobe and mentor to Thomas Ustick Walter, Strickland helped establish the Greek Revival movement in the United States.\" (William Strickland (architect)).",
+        "note_zh": "有据师承边：William Strickland 曾apprenticed with Benjamin Henry Latrobe。来源引文：\"A student of Benjamin Latrobe and mentor to Thomas Ustick Walter, Strickland helped establish the Greek Revival movement in the United States.\"（William Strickland (architect)）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q726082",
+      "id": "relation-res-master_of_apprentice-q726082-q1132047",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "master_of_apprentice",
+      "to_id": "person-wd-q1132047",
+      "verification_status": "candidate"
+    },
+    {
+      "claim_id": "claim-relation-res-master_of_apprentice-q726082-q956665",
+      "confidence": 0.5,
+      "context": {
+        "date_end": null,
+        "date_start": null,
+        "institution_id": null,
+        "note_en": "Documented mentorship edge: Robert Mills apprenticed with Benjamin Henry Latrobe. Source quote: \"In 1802, Mills moved to Philadelphia, where he became an associate and student of Benjamin Henry Latrobe.\" (Robert Mills (architect)).",
+        "note_zh": "有据师承边：Robert Mills 曾apprenticed with Benjamin Henry Latrobe。来源引文：\"In 1802, Mills moved to Philadelphia, where he became an associate and student of Benjamin Henry Latrobe.\"（Robert Mills (architect)）。",
+        "practice_id": null,
+        "work_id": null
+      },
+      "from_id": "person-wd-q726082",
+      "id": "relation-res-master_of_apprentice-q726082-q956665",
+      "last_verified": "2026-12-06",
+      "rejection_reasons": [
+        "Documented quote establishes the mentorship but not exact dates or studio context."
+      ],
+      "relation_type": "master_of_apprentice",
+      "to_id": "person-wd-q956665",
+      "verification_status": "candidate"
+    },
+    {
       "claim_id": "claim-relation-res-worked-at-practice-q10329451-q1208016",
       "confidence": 0.5,
       "context": {

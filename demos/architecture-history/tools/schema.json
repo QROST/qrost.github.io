@@ -3113,6 +3113,131 @@
      "type": "array"
     }
    }
+  },
+  "editorialMentorshipSnapshot": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "snapshot_id",
+    "source_id",
+    "adapter_id",
+    "adapter_version",
+    "accessed",
+    "license",
+    "selection",
+    "queries",
+    "entries"
+   ],
+   "properties": {
+    "snapshot_id": {
+     "$ref": "#/$defs/id"
+    },
+    "source_id": {
+     "$ref": "#/$defs/id"
+    },
+    "adapter_id": {
+     "type": "string"
+    },
+    "adapter_version": {
+     "type": "string"
+    },
+    "accessed": {
+     "$ref": "#/$defs/date"
+    },
+    "license": {
+     "type": "string"
+    },
+    "selection": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "method",
+      "notes_en",
+      "notes_zh"
+     ],
+     "properties": {
+      "method": {
+       "type": "string"
+      },
+      "notes_en": {
+       "type": "string"
+      },
+      "notes_zh": {
+       "type": "string"
+      },
+      "per_cell": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "query_limit": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     }
+    },
+    "queries": {
+     "type": "array"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "student_qid",
+       "teacher_qid",
+       "relation_type",
+       "citations"
+      ],
+      "properties": {
+       "student_qid": {
+        "type": "string",
+        "pattern": "^Q[1-9][0-9]*$"
+       },
+       "teacher_qid": {
+        "type": "string",
+        "pattern": "^Q[1-9][0-9]*$"
+       },
+       "relation_type": {
+        "enum": [
+         "direct_mentor",
+         "formal_teacher",
+         "master_of_apprentice"
+        ]
+       },
+       "citations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "url",
+          "title",
+          "quote_en"
+         ],
+         "properties": {
+          "url": {
+           "$ref": "#/$defs/url"
+          },
+          "title": {
+           "type": "string"
+          },
+          "quote_en": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "file_schemas": {
