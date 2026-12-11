@@ -123,8 +123,8 @@
       zh: '一只俯视角插画小猫会盯梢、潜行并追逐化作小老鼠的指针；安静时则会蹲坐、揣手、侧躺、打滚或蜷卧。外观面板带实时预览，可用花纹芯片、真实配色色卡、毛长与浅色斑区域自定义猫咪，分类沿用 Shelter Cats 受控词表。关节化四相步态 · 深色模式 · 中英切换。',
     },
     footerUpdated: {
-      en: 'Last updated 2026-09. Nothing here is financial, legal or tax advice.',
-      zh: '最后更新 2026-09。本站内容不构成财务、法律或税务建议。',
+      en: "Last updated 2026-12. Nothing here is financial, legal or tax advice.",
+      zh: "最后更新 2026-12。本站内容不构成财务、法律或税务建议。",
     },
     footerStudio: { en: 'Studio site', zh: '工作室网站' },
     footerCopyright: { en: '© 2026 CuriousArc LLC. All rights reserved.', zh: '© 2026 CuriousArc LLC. 保留所有权利。' },
@@ -135,7 +135,11 @@
     themeToggleTitleLight: { en: 'Light mode', zh: '浅色模式' },
   };
 
-  let lang = 'en';
+  // Default to the visitor's browser language; an explicit stored choice below
+  // always wins. Without this, Chinese visitors land on an English homepage
+  // while every demo they open defaults to Chinese.
+  let lang = typeof navigator !== 'undefined' && typeof navigator.language === 'string' &&
+    navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
   let themeOverride = null;
   const systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 

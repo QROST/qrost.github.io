@@ -71,9 +71,55 @@ def replace_once(pattern: str, replacement: str, text: str, label: str, flags: i
     return projected
 
 
+DATE_FIELDS = ("data_as_of", "last_verified", "generated_at", "build_time")
+DATE_RE = re.compile(r"^(\d{4})-(\d{2})(?:-\d{2})?")
+
+
+def latest_data_month(root: Path) -> str:
+    """Return YYYY-MM from the newest dated manifest field across published demos."""
+    dates: list[str] = []
+    for manifest in sorted((root / "demos").glob("*/assets/data/manifest.json")):
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        for field in DATE_FIELDS:
+            value = data.get(field)
+            if not isinstance(value, str):
+                continue
+            match = DATE_RE.match(value)
+            if not match:
+                continue
+            year, month = int(match.group(1)), int(match.group(2))
+            if 2000 <= year <= 2100 and 1 <= month <= 12:
+                dates.append(f"{year:04d}-{month:02d}")
+    if not dates:
+        raise ValueError("home summaries: no valid manifest date for footer update month")
+    return max(dates)
+
+
 def project(root: Path) -> dict[str, str]:
     projected = {name: (root / name).read_text(encoding="utf-8")
                  for name in ("index.html", "assets/js/home-i18n.js", "README.md")}
+    month = latest_data_month(root)
+    footer_en = f"Last updated {month}. Nothing here is financial, legal or tax advice."
+    footer_zh = f"最后更新 {month}。本站内容不构成财务、法律或税务建议。"
+    projected["assets/js/home-i18n.js"] = replace_once(
+        r"^    footerUpdated: \{\n.*?^    \},",
+        f"    footerUpdated: {{\n      en: {json.dumps(footer_en, ensure_ascii=False)},\n"
+        f"      zh: {json.dumps(footer_zh, ensure_ascii=False)},\n    }},",
+        projected["assets/js/home-i18n.js"], "i18n footerUpdated",
+        re.MULTILINE | re.DOTALL,
+    )
+    # The visible fallback text in index.html is replaced by i18n at runtime, but
+    # keep it in sync so a no-JS render never shows a stale month.
+    footer_pattern = r'(<p\b[^>]*\bdata-i18n="footerUpdated"[^>]*>).*?(</p>)'
+    footer_matches = list(re.finditer(footer_pattern, projected["index.html"], re.DOTALL))
+    if len(footer_matches) != 1:
+        raise ValueError(f"home summaries: expected one HTML footerUpdated, found {len(footer_matches)}")
+    footer_match = footer_matches[0]
+    projected["index.html"] = replace_once(
+        footer_pattern,
+        footer_match.group(1) + html.escape(footer_en, quote=False) + footer_match.group(2),
+        projected["index.html"], "HTML footerUpdated", re.DOTALL,
+    )
     for module, key, english, chinese, readme in summaries(root):
         pattern = rf'(<p\b[^>]*\bdata-i18n="{key}"[^>]*>).*?(</p>)'
         matches = list(re.finditer(pattern, projected["index.html"], re.DOTALL))

@@ -114,3 +114,47 @@ test('存储不可用时仍可跟随系统和在当前页切换主题', async ({
   await expect(root).toHaveClass(darkClass);
   await expect(theme).toHaveAccessibleName('Switch to light mode');
 });
+
+test.describe('首页按浏览器语言初始化', () => {
+  test.use({ locale: 'zh-CN' });
+
+  test('无存储偏好时中文访客落地中文首页', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('我在实践中记录。');
+    await expect(page.locator('#lang-toggle')).toHaveText('EN');
+  });
+
+  test('已存储的英文偏好优先于浏览器中文', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('qrost-home-lang', 'en'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build and write.');
+  });
+});
+
+test('页脚更新日期由各模块 manifest 构建期投影', async ({ page }) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..', '..');
+  const fields = ['data_as_of', 'last_verified', 'generated_at', 'build_time'];
+  const dates = [];
+  for (const entry of fs.readdirSync(path.join(root, 'demos'))) {
+    const manifestPath = path.join(root, 'demos', entry, 'assets', 'data', 'manifest.json');
+    if (!fs.existsSync(manifestPath)) continue;
+    const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    for (const field of fields) {
+      const m = typeof data[field] === 'string' && data[field].match(/^(\d{4})-(\d{2})/);
+      if (m && +m[1] >= 2000 && +m[1] <= 2100 && +m[2] >= 1 && +m[2] <= 12) {
+        dates.push(`${m[1]}-${m[2]}`);
+      }
+    }
+  }
+  const expected = dates.sort().at(-1);
+  expect(expected).toBeTruthy();
+
+  await page.goto('/');
+  await expect(page.locator('[data-i18n="footerUpdated"]')).toContainText(`Last updated ${expected}.`);
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('[data-i18n="footerUpdated"]')).toContainText(`最后更新 ${expected}。`);
+});
