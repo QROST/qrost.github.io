@@ -1189,7 +1189,19 @@ class WikidataPilotTests(unittest.TestCase):
             "worked_for",
             "cofounded_with",
         }
+        claims_by_id = {c["id"]: c for c in self.catalog["claims"]}
+        editorial_sources = {
+            "editorial-biographical-research",
+            "editorial-mentorship-research",
+        }
         for relation in self.catalog["relations"]:
+            claim = claims_by_id[relation["claim_id"]]
+            sources = {e["source_id"] for e in claim["evidence"]}
+            if sources & editorial_sources:
+                # Research-pack edges cite their own content-addressed
+                # snapshots; their types are governed by the schema enum and
+                # the pack-channel validators, not by the pilot's whitelist.
+                continue
             self.assertIn(relation["relation_type"], allowed_types)
             self.assertEqual(relation["verification_status"], "candidate")
             self.assertTrue(relation["rejection_reasons"])

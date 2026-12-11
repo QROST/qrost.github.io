@@ -1,7 +1,7 @@
 {
   "relations": [
     {
-      "claim_id": "claim-relation-res-formal_teacher-q1187770-q11447206",
+      "claim_id": "claim-relation-res-formal-teacher-q1187770-q11447206",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -13,7 +13,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q1187770",
-      "id": "relation-res-formal_teacher-q1187770-q11447206",
+      "id": "relation-res-formal-teacher-q1187770-q11447206",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -23,7 +23,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q1187770-q1186865",
+      "claim_id": "claim-relation-res-formal-teacher-q1187770-q1186865",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -35,7 +35,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q1187770",
-      "id": "relation-res-formal_teacher-q1187770-q1186865",
+      "id": "relation-res-formal-teacher-q1187770-q1186865",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -45,7 +45,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q1270804-q526725",
+      "claim_id": "claim-relation-res-formal-teacher-q1270804-q526725",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -57,7 +57,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q1270804",
-      "id": "relation-res-formal_teacher-q1270804-q526725",
+      "id": "relation-res-formal-teacher-q1270804-q526725",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -67,7 +67,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q1376819-q930",
+      "claim_id": "claim-relation-res-formal-teacher-q1376819-q930",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -79,7 +79,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q1376819",
-      "id": "relation-res-formal_teacher-q1376819-q930",
+      "id": "relation-res-formal-teacher-q1376819-q930",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -89,7 +89,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q1658487-q47780",
+      "claim_id": "claim-relation-res-formal-teacher-q1658487-q47780",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -101,7 +101,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q1658487",
-      "id": "relation-res-formal_teacher-q1658487-q47780",
+      "id": "relation-res-formal-teacher-q1658487-q47780",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -111,7 +111,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q232364-q47780",
+      "claim_id": "claim-relation-res-formal-teacher-q232364-q47780",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -123,7 +123,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q232364",
-      "id": "relation-res-formal_teacher-q232364-q47780",
+      "id": "relation-res-formal-teacher-q232364-q47780",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -133,7 +133,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q430136-q289220",
+      "claim_id": "claim-relation-res-formal-teacher-q430136-q289220",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -145,7 +145,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q430136",
-      "id": "relation-res-formal_teacher-q430136-q289220",
+      "id": "relation-res-formal-teacher-q430136-q289220",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -155,7 +155,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q57588-q85669",
+      "claim_id": "claim-relation-res-formal-teacher-q57588-q85669",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -167,7 +167,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q57588",
-      "id": "relation-res-formal_teacher-q57588-q85669",
+      "id": "relation-res-formal-teacher-q57588-q85669",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -177,7 +177,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q61071-q1277977",
+      "claim_id": "claim-relation-res-formal-teacher-q61071-q1277977",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -189,7 +189,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q61071",
-      "id": "relation-res-formal_teacher-q61071-q1277977",
+      "id": "relation-res-formal-teacher-q61071-q1277977",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -199,7 +199,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q61071-q57588",
+      "claim_id": "claim-relation-res-formal-teacher-q61071-q57588",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -211,7 +211,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q61071",
-      "id": "relation-res-formal_teacher-q61071-q57588",
+      "id": "relation-res-formal-teacher-q61071-q57588",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -221,7 +221,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q61071-q85669",
+      "claim_id": "claim-relation-res-formal-teacher-q61071-q85669",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -233,7 +233,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q61071",
-      "id": "relation-res-formal_teacher-q61071-q85669",
+      "id": "relation-res-formal-teacher-q61071-q85669",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -243,7 +243,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q62973-q151759",
+      "claim_id": "claim-relation-res-formal-teacher-q62973-q151759",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -255,7 +255,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q62973",
-      "id": "relation-res-formal_teacher-q62973-q151759",
+      "id": "relation-res-formal-teacher-q62973-q151759",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -265,7 +265,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q674082-q210134",
+      "claim_id": "claim-relation-res-formal-teacher-q674082-q210134",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -277,7 +277,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q674082",
-      "id": "relation-res-formal_teacher-q674082-q210134",
+      "id": "relation-res-formal-teacher-q674082-q210134",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -287,7 +287,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q704356-q84507",
+      "claim_id": "claim-relation-res-formal-teacher-q704356-q84507",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -299,7 +299,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q704356",
-      "id": "relation-res-formal_teacher-q704356-q84507",
+      "id": "relation-res-formal-teacher-q704356-q84507",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -309,7 +309,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q76734-q65803",
+      "claim_id": "claim-relation-res-formal-teacher-q76734-q65803",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -321,7 +321,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q76734",
-      "id": "relation-res-formal_teacher-q76734-q65803",
+      "id": "relation-res-formal-teacher-q76734-q65803",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -331,7 +331,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-formal_teacher-q984344-q273572",
+      "claim_id": "claim-relation-res-formal-teacher-q984344-q273572",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -343,7 +343,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q984344",
-      "id": "relation-res-formal_teacher-q984344-q273572",
+      "id": "relation-res-formal-teacher-q984344-q273572",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -353,7 +353,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-master_of_apprentice-q243240-q1866958",
+      "claim_id": "claim-relation-res-master-of-apprentice-q243240-q1866958",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -365,7 +365,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q243240",
-      "id": "relation-res-master_of_apprentice-q243240-q1866958",
+      "id": "relation-res-master-of-apprentice-q243240-q1866958",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -375,7 +375,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-master_of_apprentice-q4724-q388272",
+      "claim_id": "claim-relation-res-master-of-apprentice-q4724-q388272",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -387,7 +387,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q4724",
-      "id": "relation-res-master_of_apprentice-q4724-q388272",
+      "id": "relation-res-master-of-apprentice-q4724-q388272",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -397,7 +397,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-master_of_apprentice-q726082-q1132047",
+      "claim_id": "claim-relation-res-master-of-apprentice-q726082-q1132047",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -409,7 +409,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q726082",
-      "id": "relation-res-master_of_apprentice-q726082-q1132047",
+      "id": "relation-res-master-of-apprentice-q726082-q1132047",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
@@ -419,7 +419,7 @@
       "verification_status": "candidate"
     },
     {
-      "claim_id": "claim-relation-res-master_of_apprentice-q726082-q956665",
+      "claim_id": "claim-relation-res-master-of-apprentice-q726082-q956665",
       "confidence": 0.5,
       "context": {
         "date_end": null,
@@ -431,7 +431,7 @@
         "work_id": null
       },
       "from_id": "person-wd-q726082",
-      "id": "relation-res-master_of_apprentice-q726082-q956665",
+      "id": "relation-res-master-of-apprentice-q726082-q956665",
       "last_verified": "2026-12-06",
       "rejection_reasons": [
         "Documented quote establishes the mentorship but not exact dates or studio context."
