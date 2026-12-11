@@ -487,10 +487,10 @@
                   <p class="text-sm text-slate-700">${stillMissing}</p>
                 </div>` : ''}
               </div>
-              <footer class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-2">
+              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-2">
                 ${evidenceBadge(m.evidence_level)}
                 <span class="milestone-sources">${sources}</span>
-              </footer>
+              </div>
             </div>
           </details>
         </div>
