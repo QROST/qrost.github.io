@@ -104,7 +104,7 @@
 
         'costs.h2': '年度财务建模仪表盘',
         'costs.intro': '本交互表计算<strong>年度用工总成本</strong>。将底薪按12个月计，并按各地雇主法定缴费（大陆“五险一金”/港澳强积金等）测算24个城市。底薪参考2024–2025招聘与薪酬调研（如猎聘、前程无忧、i人事等）；写字楼租金采用中指、仲量联行、戴德梁行等机构公布的各地甲级/优质办公<strong>有效租金</strong>（多为2024年三、四季度），公用事业按气候与供暖分摊。均为<strong>规划用预估</strong>，非报价。可选<strong>人均模拟间接成本</strong>——租金、工位设备、公用事业与AEC软件（见下方方法）。<strong>点击任意城市条形</strong>查看细分。设立背景见<a href="#process" class="text-emerald-600 font-semibold underline underline-offset-2">设置第8–9步</a>。',
-        'costs.overhead_method': '<strong>间接成本模型（人均·年，预估）：</strong><strong>租金</strong>——甲级/优质办公有效租金（人民币/平方米/月）×约10平方米工位 ×12（按人数线性叠加，假设一人一工位；共享办公室实际更低）；特别行政区按核心写字楼人民币等价。<strong>硬件与家具</strong>——工程类工作站（含BIM用内存/显卡）、双显示器、桌椅按约3年摊销（约¥1.38万/年）。<strong>公用事业与物业</strong>——电费、集中供暖/供冷或空调、燃气及公区分摊（因城市气候而异）。<strong>软件</strong>——Autodesk <em>AEC Collection</em>年费（Revit、AutoCAD等；美国公开标价约每用户每年3,560–3,795美元，2025–2026）及<em>Rhino</em>商业许可（永久约995美元；按约3年摊销+维护估算）；美元标价按与图表相同的美元/人民币汇率折算（在线拉取成功则用实时汇率，若接口失败则按 2024 年均值兜底 7.2）。软件席位按<strong>约¥2.9万–3万/年</strong>建模（公开标价推导约¥2.97万）。经销商与谈判条款不同——数量级参考即可。',
+        'costs.overhead_method': '<strong>间接成本模型（人均·年，预估）：</strong><strong>租金</strong>——甲级/优质办公有效租金（人民币/平方米/月）×约10平方米工位 ×12（按人数线性叠加，假设一人一工位；共享办公室实际更低）；特别行政区按核心写字楼人民币等价。<strong>硬件与家具</strong>——工程类工作站（含BIM用内存/显卡）、双显示器、桌椅按约3年摊销（约¥1.38万/年）。<strong>公用事业与物业</strong>——电费、集中供暖/供冷或空调、燃气及公区分摊（因城市气候而异）。<strong>软件</strong>——Autodesk <em>AEC Collection</em>年费（Revit、AutoCAD等；美国公开标价约每用户每年3,560–3,795美元，2025–2026）及<em>Rhino</em>商业许可（永久约995美元；按约3年摊销+维护估算）；美元标价按与图表相同的美元/人民币汇率折算（在线拉取成功则用实时汇率，若接口失败则按离线汇率兜底 6.67）。软件席位按<strong>约¥2.9万–3万/年</strong>建模（公开标价推导约¥2.97万）。经销商与谈判条款不同——数量级参考即可。',
 
         'dash.role': '岗位',
         'dash.junior': '初级CAD',
@@ -143,7 +143,7 @@
         'method.sources_h': '数据来源',
         'method.sources_body': '底薪参考 <strong>2024–2025</strong> 招聘与薪酬调研（猎聘、前程无忧、i人事）；写字楼租金采用 <strong>中指院、JLL、戴德梁行、莱坊、高力国际</strong>等机构发布的甲级/优质办公有效租金（多为 2024 年三、四季度），公用事业按气候与供暖分摊。软件价格用 Autodesk AEC Collection 美国公开标价（约每用户每年 3,560–3,795 美元，2025–2026）与 Rhino 商业许可（约 995 美元永久授权）。所有数字均为<strong>规划用预估，非报价</strong>。',
         'method.modeling_h': '建模规则',
-        'method.modeling_body': '图表中薪酬、租金、缴费与间接成本均以<strong>人民币</strong>为底层；美元展示为人民币除以美元/人民币汇率（优先在线汇率；若接口失败则按 <strong>2024 年均值兜底 7.2</strong>）。香港、澳门薪酬与缴费为经复核的<strong>人民币规划等价</strong>（含强积金上限与澳门 FSS 定额），非实时港币/澳门元换算。',
+        'method.modeling_body': '图表中薪酬、租金、缴费与间接成本均以<strong>人民币</strong>为底层；美元展示为人民币除以美元/人民币汇率（优先在线汇率；若接口失败则按 <strong>离线汇率兜底 6.67</strong>）。香港、澳门薪酬与缴费为经复核的<strong>人民币规划等价</strong>（含强积金上限与澳门 FSS 定额），非实时港币/澳门元换算。',
         'method.timestamp_h': '最近复核',
         'method.timestamp_body': '<strong>数据时点 2024 年第四季度</strong>；最近复核 <strong>2026-04</strong>。法规引用（如 2024 年 7 月修订《公司法》）在对应步骤就地标注。',
         'method.ai_h': 'AI 协助说明',
@@ -151,10 +151,10 @@
 
         'chart.fx_line': '美元展示换算：1 美元 ≈ {rate} 人民币（{mode}）。',
         'chart.fx_mode_live': '在线汇率',
-        'chart.fx_mode_fallback': '2024 年均值兜底 7.2',
+        'chart.fx_mode_fallback': '离线兜底 6.67',
         'chart.fx_status_pending': '汇率获取中…',
         'chart.fx_status_live': '实时汇率',
-        'chart.fx_status_fallback': '离线 · 兜底 7.2',
+        'chart.fx_status_fallback': '离线 · 兜底 6.67',
         'chart.cdn_unavailable': '图表暂不可用。下方城市总额与费用明细仍随控件和汇率变化更新；刷新页面可重试图表。',
         'chart.city_totals': '各城市年度成本模型',
 
@@ -290,7 +290,7 @@
 
         's05.title': '书面委托<strong>企业登记代理服务机构</strong>（工商代办/咨询公司），约定服务范围：设立、刻章及可选的开户与记账。',
         's05.detail': '<ul class="list-disc pl-4 text-sm text-slate-600 space-y-1.5 mt-3"><li>法律并未要求外商投资企业<strong>必须</strong>聘请代理，但市监网上申报、材料模板与口径多依赖中文且因城市而异，<strong>境外投资者实务上几乎均委托</strong>本地机构办理。</li><li>典型服务：拟定章程与高管安排、向 AMR 递交设立登记、协调刻章；部分套餐含开户陪同或首年代账，须在合同中写明。</li><li>建议在<strong>寄出公证/海牙认证文件前</strong>取得书面报价；比较“仅设立”与“设立+银行+财税”全包价差。</li></ul>',
-        's05.fee_fx_note': '人民币为锚；美元由 ÷ 汇率得出。与下方财务区一致：当前约 <strong>1 USD ≈ {rate} CNY</strong>（在线成功则为实时汇率，若接口失败则按 2024 年均值兜底 7.2）。',
+        's05.fee_fx_note': '人民币为锚；美元由 ÷ 汇率得出。与下方财务区一致：当前约 <strong>1 USD ≈ {rate} CNY</strong>（在线成功则为实时汇率，若接口失败则按离线汇率兜底 6.67）。',
 
         's06.title': '在<strong>本国</strong>由公证机构对<strong>护照</strong>或母公司文件进行公证（例如<strong>美国护照</strong>持有人常见由美国公证员办理；具体以代理机构清单为准）。',
         's06.detail': '<p class="text-sm text-slate-600 mt-3">自然人投资者提交护照；法人股东提交主体资格文件——代理机构会列明清单。</p>',

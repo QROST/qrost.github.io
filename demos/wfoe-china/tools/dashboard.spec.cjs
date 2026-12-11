@@ -52,10 +52,10 @@ test('Chart CDN failure preserves numbers, inputs, language, and a later FX upda
   await expect(page.locator('[data-chart-unavailable]')).toHaveCount(2);
   await expect(page.locator('#macro-data-fallback tbody tr')).toHaveCount(24);
   await expect(page.locator('#fx-status-chip')).toHaveText('Checking FX…');
-  await expectTotal(page, 'Shanghai', '$21,797');
+  await expectTotal(page, 'Shanghai', '$23,529');
 
   await page.locator('#headcount-input').fill('3');
-  await expectTotal(page, 'Shanghai', '$65,392');
+  await expectTotal(page, 'Shanghai', '$70,587');
   releaseFx();
   await expect(page.locator('#fx-status-chip')).toHaveText('Live rate');
   await expectTotal(page, 'Shanghai', '$58,853');
@@ -129,18 +129,21 @@ test('Headcount uses positive safe integers and restores the last valid value on
 
 test('Chart constructor failure and offline FX preserve fallback totals and fee rendering', async ({ page }) => {
   const { pageErrors, fxRequests } = await openDashboard(page, { charts: 'constructor-failure', rate: null });
-  await expect(page.locator('#fx-status-chip')).toHaveText('Offline · fallback 7.2');
-  await expectTotal(page, 'Shanghai', '$21,797');
-  expect(fxRequests).toHaveLength(2);
+  await expect(page.locator('#fx-status-chip')).toHaveText('Offline · fallback 6.67');
+  await expectTotal(page, 'Shanghai', '$23,529');
+  // Only the surviving open.er-api.com source is requested; the retired
+  // exchangerate.host endpoint must no longer be called.
+  expect(fxRequests).toHaveLength(1);
+  expect(fxRequests[0]).toContain('open.er-api.com');
   await page.locator('#city-nav-select').selectOption('hongkong');
   await expect(page.locator('#sar-alert')).toBeVisible();
   // Junior pay is below this existing model's MPF ceiling; senior pay hits it.
-  await expectTotal(page, 'Hong Kong', '$31,500');
+  await expectTotal(page, 'Hong Kong', '$34,003');
   await page.locator('#btn-senior').click();
-  await expectTotal(page, 'Hong Kong', '$62,325');
+  await expectTotal(page, 'Hong Kong', '$67,278');
   await page.locator('#btn-junior').click();
   await page.locator('#city-nav-select').selectOption('macau');
-  await expectTotal(page, 'Macau', '$25,089');
+  await expectTotal(page, 'Macau', '$27,083');
   await expect(page.locator('[data-domestic-fee="d01"]')).not.toBeEmpty();
   await expect(page.locator('[data-jv-money="jv01"]')).not.toBeEmpty();
   expect(pageErrors).toEqual([]);

@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             /* Data setup: all mainland / dashboard economics are modeled in RMB first. USD = RMB ÷ USD/CNY (live API when
                available, else FALLBACK_USD_CNY). WFOE + domestic process “money” columns: RMB bands are fixed anchors;
                overseas-only costs (notary, wire) use planning RMB equivalents; USD shown as derived. */
-            const FALLBACK_USD_CNY = 7.2;
+            const FALLBACK_USD_CNY = 6.67;
             let exchangeRate = FALLBACK_USD_CNY;
             let exchangeRateIsLive = false;
             let exchangeRateFetchSettled = false; // true after first fetch attempt resolves either way
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const r = effectiveExchangeRate().toFixed(2);
                 const mode = exchangeRateIsLive
                     ? tr('chart.fx_mode_live', 'live')
-                    : tr('chart.fx_mode_fallback', '2024-avg fallback (7.2)');
+                    : tr('chart.fx_mode_fallback', 'offline fallback (6.67)');
                 let line = tr('chart.fx_line', 'USD column uses 1 USD ≈ {rate} CNY ({mode}).');
                 line = line.replace(/\{rate\}/g, r).replace(/\{mode\}/g, mode);
 
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     status = tr('chart.fx_status_live', 'Live rate');
                 } else {
                     statusClass = 'fx-fallback';
-                    status = tr('chart.fx_status_fallback', 'Offline · fallback 7.2');
+                    status = tr('chart.fx_status_fallback', 'Offline · fallback 6.67');
                 }
                 trigger.classList.add(statusClass);
 
@@ -113,14 +113,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     return null;
                 };
 
-                let v = await tryFetch('https://api.exchangerate.host/latest?base=USD&symbols=CNY', function (d) {
+                // exchangerate.host retired its free API (301 to a docs page without CORS);
+                // open.er-api.com is the single live source.
+                const v = await tryFetch('https://open.er-api.com/v6/latest/USD', function (d) {
                     return d.rates && typeof d.rates.CNY === 'number' ? d.rates.CNY : null;
                 });
-                if (v == null) {
-                    v = await tryFetch('https://open.er-api.com/v6/latest/USD', function (d) {
-                        return d.rates && typeof d.rates.CNY === 'number' ? d.rates.CNY : null;
-                    });
-                }
 
                 if (v != null) {
                     exchangeRate = v;
@@ -850,7 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const prPlus = f.prPlus;
                 const pgt = f.pgt;
                 const rateFmt = r.toFixed(2);
-                let fxNote = tr('s05.fee_fx_note', 'RMB is the planning anchor; USD = RMB ÷ rate. Same as Financials: <strong>1 USD ≈ {rate} CNY</strong> (live when the feed loads, otherwise a 2024-avg fallback of 7.2).');
+                let fxNote = tr('s05.fee_fx_note', 'RMB is the planning anchor; USD = RMB ÷ rate. Same as Financials: <strong>1 USD ≈ {rate} CNY</strong> (live when the feed loads, otherwise an offline fallback of 6.67).');
                 fxNote = fxNote.replace(/\{rate\}/g, rateFmt);
                 const foot = lang === 'zh' ? '' : '<span class="text-slate-500 text-xs block mt-1.5">' + fxNote + '</span>';
 
@@ -1038,7 +1035,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const prPlus = f.prPlus;
                 const pgt = f.pgt;
                 const rateFmt = r.toFixed(2);
-                let fxNote = tr('s05.fee_fx_note', 'RMB is the planning anchor; USD = RMB ÷ rate. Same as Financials: <strong>1 USD ≈ {rate} CNY</strong> (live when the feed loads, otherwise a 2024-avg fallback of 7.2).');
+                let fxNote = tr('s05.fee_fx_note', 'RMB is the planning anchor; USD = RMB ÷ rate. Same as Financials: <strong>1 USD ≈ {rate} CNY</strong> (live when the feed loads, otherwise an offline fallback of 6.67).');
                 fxNote = fxNote.replace(/\{rate\}/g, rateFmt);
                 const foot = lang === 'zh' ? '' : '<span class="text-slate-500 text-xs block mt-1.5">' + fxNote + '</span>';
 
