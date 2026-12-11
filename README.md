@@ -25,7 +25,7 @@
 
 - `site-inventory.json` is the tracked publication decision for every repository HTML file: current demo, frozen archive, supporting prototype page, test harness, app-support page, or internal-only reference.
 - The inventory records whether a page is published, indexable, canonical, eligible for the XML sitemap, and required to carry a full social-sharing card.
-- There are 12 current demo entry pages. `demos/pebble-beach-2026/` is the single frozen demo archive; the incomplete 2027 planning page remains `noindex,follow` until its year-specific facts are sufficiently complete.
+- There are 11 current demo entry pages. `demos/pebble-beach-2026/` is the single frozen demo archive; the incomplete 2027 planning page remains `noindex,follow` until its year-specific facts are sufficiently complete.
 - `sitemap.xml` contains only published, indexable inventory entries. `robots.txt` deliberately permits crawling so per-page `noindex` directives can be observed.
 - Briefs, summaries, and build notes written by qrost are never external evidence for research claims. Public research records must cite an independently published source with an explicit support scope.
 
