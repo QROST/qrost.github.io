@@ -15,7 +15,7 @@
         "wikidata": "Q1008"
       },
       "id": "place-wd-q1008",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ivory Coast",
@@ -39,7 +39,7 @@
         "wikidata": "Q1016"
       },
       "id": "place-wd-q1016",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Libya",
@@ -63,7 +63,7 @@
         "wikidata": "Q1020"
       },
       "id": "place-wd-q1020",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Malawi",
@@ -87,7 +87,7 @@
         "wikidata": "Q1028"
       },
       "id": "place-wd-q1028",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Morocco",
@@ -111,12 +111,60 @@
         "wikidata": "Q1029"
       },
       "id": "place-wd-q1029",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Mozambique",
       "name_native": null,
       "name_zh": "莫桑比克",
+      "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1030-name-en",
+        "claim-wd-q1030-name-zh",
+        "claim-wd-q1030-country-code",
+        "claim-wd-q1030-region",
+        "claim-wd-q1030-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "NA",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q1030"
+      },
+      "id": "place-wd-q1030",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Namibia",
+      "name_native": null,
+      "name_zh": "纳米比亚",
+      "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1032-name-en",
+        "claim-wd-q1032-name-zh",
+        "claim-wd-q1032-country-code",
+        "claim-wd-q1032-region",
+        "claim-wd-q1032-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "NE",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q1032"
+      },
+      "id": "place-wd-q1032",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Niger",
+      "name_native": null,
+      "name_zh": "尼日尔",
       "region": "africa",
       "verification_status": "verified"
     },
@@ -135,7 +183,7 @@
         "wikidata": "Q1033"
       },
       "id": "place-wd-q1033",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Nigeria",
@@ -159,7 +207,7 @@
         "wikidata": "Q1036"
       },
       "id": "place-wd-q1036",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Uganda",
@@ -183,12 +231,36 @@
         "wikidata": "Q1041"
       },
       "id": "place-wd-q1041",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Senegal",
       "name_native": null,
       "name_zh": "塞内加尔",
+      "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1049-name-en",
+        "claim-wd-q1049-name-zh",
+        "claim-wd-q1049-country-code",
+        "claim-wd-q1049-region",
+        "claim-wd-q1049-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "SD",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q1049"
+      },
+      "id": "place-wd-q1049",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Sudan",
+      "name_native": null,
+      "name_zh": "苏丹",
       "region": "africa",
       "verification_status": "verified"
     },
@@ -207,7 +279,7 @@
         "wikidata": "Q114"
       },
       "id": "place-wd-q114",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Kenya",
@@ -231,7 +303,7 @@
         "wikidata": "Q115"
       },
       "id": "place-wd-q115",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ethiopia",
@@ -255,13 +327,37 @@
         "wikidata": "Q117"
       },
       "id": "place-wd-q117",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ghana",
       "name_native": null,
       "name_zh": "加纳",
       "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1183-name-en",
+        "claim-wd-q1183-name-zh",
+        "claim-wd-q1183-country-code",
+        "claim-wd-q1183-region",
+        "claim-wd-q1183-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "PR",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q1183"
+      },
+      "id": "place-wd-q1183",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Puerto Rico",
+      "name_native": null,
+      "name_zh": "波多黎各",
+      "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
     {
@@ -279,7 +375,7 @@
         "wikidata": "Q1246"
       },
       "id": "place-wd-q1246",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Kosovo",
@@ -303,7 +399,7 @@
         "wikidata": "Q142"
       },
       "id": "place-wd-q142",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "France",
@@ -327,7 +423,7 @@
         "wikidata": "Q145"
       },
       "id": "place-wd-q145",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "United Kingdom",
@@ -351,7 +447,7 @@
         "wikidata": "Q148"
       },
       "id": "place-wd-q148",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "People's Republic of China",
@@ -375,7 +471,7 @@
         "wikidata": "Q155"
       },
       "id": "place-wd-q155",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Brazil",
@@ -399,7 +495,7 @@
         "wikidata": "Q159"
       },
       "id": "place-wd-q159",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Russia",
@@ -423,7 +519,7 @@
         "wikidata": "Q16"
       },
       "id": "place-wd-q16",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Canada",
@@ -447,7 +543,7 @@
         "wikidata": "Q17"
       },
       "id": "place-wd-q17",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Japan",
@@ -471,7 +567,7 @@
         "wikidata": "Q183"
       },
       "id": "place-wd-q183",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Germany",
@@ -495,7 +591,7 @@
         "wikidata": "Q184"
       },
       "id": "place-wd-q184",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Belarus",
@@ -519,7 +615,7 @@
         "wikidata": "Q189"
       },
       "id": "place-wd-q189",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Iceland",
@@ -543,7 +639,7 @@
         "wikidata": "Q191"
       },
       "id": "place-wd-q191",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Estonia",
@@ -567,12 +663,36 @@
         "wikidata": "Q20"
       },
       "id": "place-wd-q20",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Norway",
       "name_native": null,
       "name_zh": "挪威",
+      "region": "europe",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q211-name-en",
+        "claim-wd-q211-name-zh",
+        "claim-wd-q211-country-code",
+        "claim-wd-q211-region",
+        "claim-wd-q211-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "LV",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q211"
+      },
+      "id": "place-wd-q211",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Latvia",
+      "name_native": null,
+      "name_zh": "拉脱维亚",
       "region": "europe",
       "verification_status": "verified"
     },
@@ -591,7 +711,7 @@
         "wikidata": "Q212"
       },
       "id": "place-wd-q212",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ukraine",
@@ -615,7 +735,7 @@
         "wikidata": "Q213"
       },
       "id": "place-wd-q213",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Czech Republic",
@@ -639,7 +759,7 @@
         "wikidata": "Q214"
       },
       "id": "place-wd-q214",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Slovakia",
@@ -663,12 +783,36 @@
         "wikidata": "Q215"
       },
       "id": "place-wd-q215",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Slovenia",
       "name_native": null,
       "name_zh": "斯洛文尼亚",
+      "region": "europe",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q217-name-en",
+        "claim-wd-q217-name-zh",
+        "claim-wd-q217-country-code",
+        "claim-wd-q217-region",
+        "claim-wd-q217-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "MD",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q217"
+      },
+      "id": "place-wd-q217",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Moldova",
+      "name_native": null,
+      "name_zh": "摩尔多瓦",
       "region": "europe",
       "verification_status": "verified"
     },
@@ -687,7 +831,7 @@
         "wikidata": "Q218"
       },
       "id": "place-wd-q218",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Romania",
@@ -711,7 +855,7 @@
         "wikidata": "Q219"
       },
       "id": "place-wd-q219",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Bulgaria",
@@ -735,7 +879,7 @@
         "wikidata": "Q219060"
       },
       "id": "place-wd-q219060",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Palestine",
@@ -759,12 +903,36 @@
         "wikidata": "Q221"
       },
       "id": "place-wd-q221",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "North Macedonia",
       "name_native": null,
       "name_zh": "北马其顿",
+      "region": "europe",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q222-name-en",
+        "claim-wd-q222-name-zh",
+        "claim-wd-q222-country-code",
+        "claim-wd-q222-region",
+        "claim-wd-q222-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "AL",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q222"
+      },
+      "id": "place-wd-q222",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Albania",
+      "name_native": null,
+      "name_zh": "阿尔巴尼亚",
       "region": "europe",
       "verification_status": "verified"
     },
@@ -783,7 +951,7 @@
         "wikidata": "Q223"
       },
       "id": "place-wd-q223",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Greenland",
@@ -807,7 +975,7 @@
         "wikidata": "Q224"
       },
       "id": "place-wd-q224",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Croatia",
@@ -831,7 +999,7 @@
         "wikidata": "Q225"
       },
       "id": "place-wd-q225",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Bosnia and Herzegovina",
@@ -855,7 +1023,7 @@
         "wikidata": "Q227"
       },
       "id": "place-wd-q227",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Azerbaijan",
@@ -879,7 +1047,7 @@
         "wikidata": "Q228"
       },
       "id": "place-wd-q228",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Andorra",
@@ -903,7 +1071,7 @@
         "wikidata": "Q229"
       },
       "id": "place-wd-q229",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Cyprus",
@@ -927,7 +1095,7 @@
         "wikidata": "Q230"
       },
       "id": "place-wd-q230",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Georgia",
@@ -951,7 +1119,7 @@
         "wikidata": "Q232"
       },
       "id": "place-wd-q232",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Kazakhstan",
@@ -975,7 +1143,7 @@
         "wikidata": "Q233"
       },
       "id": "place-wd-q233",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Malta",
@@ -999,12 +1167,36 @@
         "wikidata": "Q235"
       },
       "id": "place-wd-q235",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Monaco",
       "name_native": null,
       "name_zh": "摩纳哥",
+      "region": "europe",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q236-name-en",
+        "claim-wd-q236-name-zh",
+        "claim-wd-q236-country-code",
+        "claim-wd-q236-region",
+        "claim-wd-q236-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "ME",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q236"
+      },
+      "id": "place-wd-q236",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Montenegro",
+      "name_native": null,
+      "name_zh": "黑山",
       "region": "europe",
       "verification_status": "verified"
     },
@@ -1023,7 +1215,7 @@
         "wikidata": "Q237"
       },
       "id": "place-wd-q237",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Vatican City",
@@ -1047,13 +1239,37 @@
         "wikidata": "Q238"
       },
       "id": "place-wd-q238",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "San Marino",
       "name_native": null,
       "name_zh": "圣马力诺",
       "region": "europe",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q241-name-en",
+        "claim-wd-q241-name-zh",
+        "claim-wd-q241-country-code",
+        "claim-wd-q241-region",
+        "claim-wd-q241-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "CU",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q241"
+      },
+      "id": "place-wd-q241",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Cuba",
+      "name_native": null,
+      "name_zh": "古巴",
+      "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
     {
@@ -1071,7 +1287,7 @@
         "wikidata": "Q252"
       },
       "id": "place-wd-q252",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Indonesia",
@@ -1095,7 +1311,7 @@
         "wikidata": "Q258"
       },
       "id": "place-wd-q258",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "South Africa",
@@ -1119,7 +1335,7 @@
         "wikidata": "Q262"
       },
       "id": "place-wd-q262",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Algeria",
@@ -1143,7 +1359,7 @@
         "wikidata": "Q265"
       },
       "id": "place-wd-q265",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Uzbekistan",
@@ -1167,7 +1383,7 @@
         "wikidata": "Q27"
       },
       "id": "place-wd-q27",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ireland",
@@ -1191,7 +1407,7 @@
         "wikidata": "Q28"
       },
       "id": "place-wd-q28",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Hungary",
@@ -1215,7 +1431,7 @@
         "wikidata": "Q29"
       },
       "id": "place-wd-q29",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Spain",
@@ -1239,7 +1455,7 @@
         "wikidata": "Q298"
       },
       "id": "place-wd-q298",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Chile",
@@ -1263,7 +1479,7 @@
         "wikidata": "Q30"
       },
       "id": "place-wd-q30",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "United States",
@@ -1287,7 +1503,7 @@
         "wikidata": "Q31"
       },
       "id": "place-wd-q31",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Belgium",
@@ -1311,7 +1527,7 @@
         "wikidata": "Q32"
       },
       "id": "place-wd-q32",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Luxembourg",
@@ -1335,7 +1551,7 @@
         "wikidata": "Q33"
       },
       "id": "place-wd-q33",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Finland",
@@ -1359,7 +1575,7 @@
         "wikidata": "Q334"
       },
       "id": "place-wd-q334",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Singapore",
@@ -1383,7 +1599,7 @@
         "wikidata": "Q34"
       },
       "id": "place-wd-q34",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Sweden",
@@ -1407,7 +1623,7 @@
         "wikidata": "Q347"
       },
       "id": "place-wd-q347",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Liechtenstein",
@@ -1431,7 +1647,7 @@
         "wikidata": "Q35"
       },
       "id": "place-wd-q35",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Denmark",
@@ -1455,7 +1671,7 @@
         "wikidata": "Q36"
       },
       "id": "place-wd-q36",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Poland",
@@ -1479,7 +1695,7 @@
         "wikidata": "Q37"
       },
       "id": "place-wd-q37",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Lithuania",
@@ -1503,7 +1719,7 @@
         "wikidata": "Q38"
       },
       "id": "place-wd-q38",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Italy",
@@ -1527,7 +1743,7 @@
         "wikidata": "Q39"
       },
       "id": "place-wd-q39",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Switzerland",
@@ -1551,7 +1767,7 @@
         "wikidata": "Q398"
       },
       "id": "place-wd-q398",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Bahrain",
@@ -1575,7 +1791,7 @@
         "wikidata": "Q399"
       },
       "id": "place-wd-q399",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Armenia",
@@ -1599,7 +1815,7 @@
         "wikidata": "Q40"
       },
       "id": "place-wd-q40",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Austria",
@@ -1623,7 +1839,7 @@
         "wikidata": "Q403"
       },
       "id": "place-wd-q403",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Serbia",
@@ -1647,7 +1863,7 @@
         "wikidata": "Q408"
       },
       "id": "place-wd-q408",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Australia",
@@ -1671,7 +1887,7 @@
         "wikidata": "Q41"
       },
       "id": "place-wd-q41",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Greece",
@@ -1695,7 +1911,7 @@
         "wikidata": "Q414"
       },
       "id": "place-wd-q414",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Argentina",
@@ -1719,7 +1935,7 @@
         "wikidata": "Q419"
       },
       "id": "place-wd-q419",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Peru",
@@ -1743,7 +1959,7 @@
         "wikidata": "Q424"
       },
       "id": "place-wd-q424",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Cambodia",
@@ -1767,7 +1983,7 @@
         "wikidata": "Q43"
       },
       "id": "place-wd-q43",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Turkey",
@@ -1791,7 +2007,7 @@
         "wikidata": "Q45"
       },
       "id": "place-wd-q45",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Portugal",
@@ -1815,7 +2031,7 @@
         "wikidata": "Q55"
       },
       "id": "place-wd-q55",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Netherlands",
@@ -1839,7 +2055,7 @@
         "wikidata": "Q664"
       },
       "id": "place-wd-q664",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "New Zealand",
@@ -1863,7 +2079,7 @@
         "wikidata": "Q668"
       },
       "id": "place-wd-q668",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "India",
@@ -1887,7 +2103,7 @@
         "wikidata": "Q717"
       },
       "id": "place-wd-q717",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Venezuela",
@@ -1911,7 +2127,7 @@
         "wikidata": "Q730"
       },
       "id": "place-wd-q730",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Suriname",
@@ -1935,7 +2151,7 @@
         "wikidata": "Q736"
       },
       "id": "place-wd-q736",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Ecuador",
@@ -1959,7 +2175,7 @@
         "wikidata": "Q739"
       },
       "id": "place-wd-q739",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Colombia",
@@ -1983,7 +2199,7 @@
         "wikidata": "Q77"
       },
       "id": "place-wd-q77",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Uruguay",
@@ -2007,12 +2223,36 @@
         "wikidata": "Q774"
       },
       "id": "place-wd-q774",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Guatemala",
       "name_native": null,
       "name_zh": "危地马拉",
+      "region": "latin_america_caribbean",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q786-name-en",
+        "claim-wd-q786-name-zh",
+        "claim-wd-q786-country-code",
+        "claim-wd-q786-region",
+        "claim-wd-q786-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "DO",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q786"
+      },
+      "id": "place-wd-q786",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Dominican Republic",
+      "name_native": null,
+      "name_zh": "多米尼加",
       "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
@@ -2031,13 +2271,37 @@
         "wikidata": "Q79"
       },
       "id": "place-wd-q79",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Egypt",
       "name_native": null,
       "name_zh": "埃及",
       "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q790-name-en",
+        "claim-wd-q790-name-zh",
+        "claim-wd-q790-country-code",
+        "claim-wd-q790-region",
+        "claim-wd-q790-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "HT",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q790"
+      },
+      "id": "place-wd-q790",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Haiti",
+      "name_native": null,
+      "name_zh": "海地",
+      "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
     {
@@ -2055,7 +2319,7 @@
         "wikidata": "Q794"
       },
       "id": "place-wd-q794",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Iran",
@@ -2079,7 +2343,7 @@
         "wikidata": "Q796"
       },
       "id": "place-wd-q796",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Iraq",
@@ -2103,7 +2367,7 @@
         "wikidata": "Q801"
       },
       "id": "place-wd-q801",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Israel",
@@ -2127,7 +2391,7 @@
         "wikidata": "Q810"
       },
       "id": "place-wd-q810",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Jordan",
@@ -2151,7 +2415,7 @@
         "wikidata": "Q817"
       },
       "id": "place-wd-q817",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Kuwait",
@@ -2175,7 +2439,7 @@
         "wikidata": "Q819"
       },
       "id": "place-wd-q819",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Laos",
@@ -2199,7 +2463,7 @@
         "wikidata": "Q822"
       },
       "id": "place-wd-q822",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Lebanon",
@@ -2223,7 +2487,7 @@
         "wikidata": "Q833"
       },
       "id": "place-wd-q833",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Malaysia",
@@ -2247,13 +2511,37 @@
         "wikidata": "Q836"
       },
       "id": "place-wd-q836",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Myanmar",
       "name_native": null,
       "name_zh": "缅甸",
       "region": "southeast_asia",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q837-name-en",
+        "claim-wd-q837-name-zh",
+        "claim-wd-q837-country-code",
+        "claim-wd-q837-region",
+        "claim-wd-q837-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "NP",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q837"
+      },
+      "id": "place-wd-q837",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Nepal",
+      "name_native": null,
+      "name_zh": "尼泊尔",
+      "region": "south_asia",
       "verification_status": "verified"
     },
     {
@@ -2271,7 +2559,7 @@
         "wikidata": "Q843"
       },
       "id": "place-wd-q843",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Pakistan",
@@ -2295,7 +2583,7 @@
         "wikidata": "Q846"
       },
       "id": "place-wd-q846",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Qatar",
@@ -2319,7 +2607,7 @@
         "wikidata": "Q851"
       },
       "id": "place-wd-q851",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Saudi Arabia",
@@ -2343,7 +2631,7 @@
         "wikidata": "Q854"
       },
       "id": "place-wd-q854",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Sri Lanka",
@@ -2367,7 +2655,7 @@
         "wikidata": "Q858"
       },
       "id": "place-wd-q858",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Syria",
@@ -2391,7 +2679,7 @@
         "wikidata": "Q8646"
       },
       "id": "place-wd-q8646",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Hong Kong",
@@ -2415,7 +2703,7 @@
         "wikidata": "Q865"
       },
       "id": "place-wd-q865",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Taiwan",
@@ -2439,13 +2727,37 @@
         "wikidata": "Q869"
       },
       "id": "place-wd-q869",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Thailand",
       "name_native": null,
       "name_zh": "泰国",
       "region": "southeast_asia",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q874-name-en",
+        "claim-wd-q874-name-zh",
+        "claim-wd-q874-country-code",
+        "claim-wd-q874-region",
+        "claim-wd-q874-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "TM",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q874"
+      },
+      "id": "place-wd-q874",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Turkmenistan",
+      "name_native": null,
+      "name_zh": "土库曼斯坦",
+      "region": "central_west_asia",
       "verification_status": "verified"
     },
     {
@@ -2463,7 +2775,7 @@
         "wikidata": "Q878"
       },
       "id": "place-wd-q878",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "United Arab Emirates",
@@ -2487,7 +2799,7 @@
         "wikidata": "Q881"
       },
       "id": "place-wd-q881",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Vietnam",
@@ -2511,7 +2823,7 @@
         "wikidata": "Q884"
       },
       "id": "place-wd-q884",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "South Korea",
@@ -2535,7 +2847,7 @@
         "wikidata": "Q889"
       },
       "id": "place-wd-q889",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Afghanistan",
@@ -2559,7 +2871,7 @@
         "wikidata": "Q902"
       },
       "id": "place-wd-q902",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Bangladesh",
@@ -2583,13 +2895,37 @@
         "wikidata": "Q912"
       },
       "id": "place-wd-q912",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Mali",
       "name_native": null,
       "name_zh": "马里",
       "region": "africa",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q921-name-en",
+        "claim-wd-q921-name-zh",
+        "claim-wd-q921-country-code",
+        "claim-wd-q921-region",
+        "claim-wd-q921-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "BN",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q921"
+      },
+      "id": "place-wd-q921",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Brunei",
+      "name_native": null,
+      "name_zh": "文莱",
+      "region": "southeast_asia",
       "verification_status": "verified"
     },
     {
@@ -2607,7 +2943,7 @@
         "wikidata": "Q928"
       },
       "id": "place-wd-q928",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Philippines",
@@ -2631,7 +2967,7 @@
         "wikidata": "Q948"
       },
       "id": "place-wd-q948",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Tunisia",
@@ -2655,7 +2991,7 @@
         "wikidata": "Q954"
       },
       "id": "place-wd-q954",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Zimbabwe",
@@ -2679,7 +3015,7 @@
         "wikidata": "Q96"
       },
       "id": "place-wd-q96",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Mexico",
@@ -2703,7 +3039,7 @@
         "wikidata": "Q986"
       },
       "id": "place-wd-q986",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "lat": null,
       "lng": null,
       "name_en": "Eritrea",

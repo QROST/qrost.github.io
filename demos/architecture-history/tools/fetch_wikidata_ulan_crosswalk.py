@@ -32,6 +32,7 @@ from fetch_wikidata_pilot import (
     qid_number,
     request_bytes,
 )
+import work_shards
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +41,6 @@ CATALOG_DIR = DATA / "catalog"
 SNAPSHOT_DIR = DATA / "source-snapshots"
 PEOPLE_PATH = DATA / "people.json"
 PRACTICES_PATH = DATA / "practices.json"
-WORKS_PATH = DATA / "works.json"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 PROPERTY_ID = "P245"
 ULAN_ID_PATTERN = re.compile(r"^500\d{6}$")
@@ -154,7 +154,8 @@ def normalized_work_witness(work: dict) -> dict:
 def derive_entity_seed() -> list[dict]:
     people = load_collection(PEOPLE_PATH, "people")
     practices = load_collection(PRACTICES_PATH, "practices")
-    works = load_collection(WORKS_PATH, "works")
+    # works.json was replaced by the works/ shard set (FNV-1a buckets).
+    works = work_shards.read_work_shards(DATA)
 
     entities: dict[str, dict] = {}
     qid_to_entity: dict[str, str] = {}

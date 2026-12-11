@@ -32,7 +32,7 @@
         "value": null
       },
       "id": "practice-wd-q100604548",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Renzo Piano Building Workshop",
       "name_native": null,
       "name_zh": null,
@@ -71,7 +71,7 @@
         "value": null
       },
       "id": "practice-wd-q102255990",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Celsing Arkitekter",
       "name_native": null,
       "name_zh": null,
@@ -111,7 +111,7 @@
         "value": null
       },
       "id": "practice-wd-q10322525",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "MMM Roberto",
       "name_native": null,
       "name_zh": null,
@@ -152,13 +152,53 @@
         "value": null
       },
       "id": "practice-wd-q1045365",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Carrère and Hastings",
       "name_native": null,
       "name_zh": "卡雷尔和黑斯廷斯建筑师事务所",
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "American architecture firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q104720818-country-codes",
+        "claim-wd-q104720818-external-ids",
+        "claim-wd-q104720818-name-en",
+        "claim-wd-q104720818-practice-type",
+        "claim-wd-q104720818-region",
+        "claim-wd-q104720818-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q104720818"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q104720818",
+      "last_verified": "2026-12-11",
+      "name_en": "Greene, LaRoche, and Dahl",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -193,7 +233,7 @@
         "value": null
       },
       "id": "practice-wd-q10522176",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "HPP Architekten",
       "name_native": null,
       "name_zh": "HPP建筑事务所",
@@ -229,7 +269,7 @@
         "value": null
       },
       "id": "practice-wd-q106490031",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "William Pereira & Associates",
       "name_native": null,
       "name_zh": null,
@@ -269,7 +309,7 @@
         "value": null
       },
       "id": "practice-wd-q106520535",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Bond Ryder & Associates",
       "name_native": null,
       "name_zh": null,
@@ -305,7 +345,7 @@
         "value": null
       },
       "id": "practice-wd-q106520604",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Marcel Breuer & Associates",
       "name_native": null,
       "name_zh": null,
@@ -341,7 +381,7 @@
         "value": null
       },
       "id": "practice-wd-q107004732",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "CO Architects",
       "name_native": null,
       "name_zh": null,
@@ -381,7 +421,7 @@
         "value": null
       },
       "id": "practice-wd-q107004999",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Johnson Burgee Architects",
       "name_native": null,
       "name_zh": null,
@@ -421,7 +461,7 @@
         "value": null
       },
       "id": "practice-wd-q107005355",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Taliesin Fellowship",
       "name_native": null,
       "name_zh": null,
@@ -460,7 +500,7 @@
         "value": null
       },
       "id": "practice-wd-q10728597",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Superintendent's office",
       "name_native": null,
       "name_zh": null,
@@ -502,7 +542,7 @@
         "value": null
       },
       "id": "practice-wd-q1082849",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Populous",
       "name_native": null,
       "name_zh": "Populous",
@@ -542,7 +582,7 @@
         "value": null
       },
       "id": "practice-wd-q108395615",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Brinkman & Van der Vlugt",
       "name_native": null,
       "name_zh": null,
@@ -578,7 +618,7 @@
         "value": null
       },
       "id": "practice-wd-q108454031",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Willem Van Tijen en Hugh Maaskant",
       "name_native": null,
       "name_zh": null,
@@ -617,13 +657,53 @@
         "value": null
       },
       "id": "practice-wd-q108916018",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Heatherwick Studio",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q110312836-country-codes",
+        "claim-wd-q110312836-external-ids",
+        "claim-wd-q110312836-name-en",
+        "claim-wd-q110312836-practice-type",
+        "claim-wd-q110312836-region",
+        "claim-wd-q110312836-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q110312836"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q110312836",
+      "last_verified": "2026-12-11",
+      "name_en": "Herts & Tallant",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -657,7 +737,7 @@
         "value": null
       },
       "id": "practice-wd-q111820094",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Suter + Suter",
       "name_native": null,
       "name_zh": null,
@@ -698,7 +778,7 @@
         "value": null
       },
       "id": "practice-wd-q11369636",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Kume Sekkei",
       "name_native": null,
       "name_zh": "久米设计",
@@ -737,7 +817,7 @@
         "value": null
       },
       "id": "practice-wd-q11424955",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Sakakura Associates Architects and Engineers",
       "name_native": null,
       "name_zh": null,
@@ -777,7 +857,7 @@
         "value": null
       },
       "id": "practice-wd-q114416096",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "3PO Architekten",
       "name_native": null,
       "name_zh": null,
@@ -818,7 +898,7 @@
         "value": null
       },
       "id": "practice-wd-q11509101",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Nihon Sekkei",
       "name_native": null,
       "name_zh": "日本设计",
@@ -857,7 +937,7 @@
         "value": null
       },
       "id": "practice-wd-q115406695",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Dorell Ghotmeh Tane / Architects",
       "name_native": null,
       "name_zh": null,
@@ -898,7 +978,7 @@
         "value": null
       },
       "id": "practice-wd-q11682592",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Hopkins Architects",
       "name_native": null,
       "name_zh": "霍普金斯建築師事務所",
@@ -940,7 +1020,7 @@
         "value": null
       },
       "id": "practice-wd-q11701698",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "RCR Arquitectes",
       "name_native": null,
       "name_zh": "RCR建筑",
@@ -980,7 +1060,7 @@
         "value": null
       },
       "id": "practice-wd-q117115854",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Toyo Ito & Associates, Architects",
       "name_native": null,
       "name_zh": null,
@@ -1019,8 +1099,83 @@
         "value": null
       },
       "id": "practice-wd-q11715055",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "JEMS Architekci",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q11897753-external-ids",
+        "claim-wd-q11897753-name-en",
+        "claim-wd-q11897753-practice-type",
+        "claim-wd-q11897753-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q11897753"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q11897753",
+      "last_verified": "2026-12-11",
+      "name_en": "Timo ja Tuomo Suomalainen",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "Finnish architect duo",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q11990749-country-codes",
+        "claim-wd-q11990749-external-ids",
+        "claim-wd-q11990749-name-en",
+        "claim-wd-q11990749-practice-type",
+        "claim-wd-q11990749-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "NO"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q11990749"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q11990749",
+      "last_verified": "2026-12-11",
+      "name_en": "NSB Arkitektkontor",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
@@ -1055,7 +1210,7 @@
         "value": null
       },
       "id": "practice-wd-q12071712",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Moore Yaski Sivan Architects",
       "name_native": null,
       "name_zh": null,
@@ -1097,7 +1252,7 @@
         "value": null
       },
       "id": "practice-wd-q1208016",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Foster and Partners",
       "name_native": null,
       "name_zh": "福斯特建築事務所",
@@ -1137,7 +1292,7 @@
         "value": null
       },
       "id": "practice-wd-q1223628",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Dietrich Untertrifaller Architekten",
       "name_native": null,
       "name_zh": null,
@@ -1178,13 +1333,53 @@
         "value": null
       },
       "id": "practice-wd-q1229307",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Dissing+Weitling",
       "name_native": null,
       "name_zh": "迪辛-威特灵",
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q123986387-country-codes",
+        "claim-wd-q123986387-external-ids",
+        "claim-wd-q123986387-name-en",
+        "claim-wd-q123986387-practice-type",
+        "claim-wd-q123986387-region",
+        "claim-wd-q123986387-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "NL"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q123986387"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q123986387",
+      "last_verified": "2026-12-11",
+      "name_en": "DSBV",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Dutch architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1218,7 +1413,7 @@
         "value": null
       },
       "id": "practice-wd-q124614868",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Kallmann, McKinnell and Knowles",
       "name_native": null,
       "name_zh": null,
@@ -1254,7 +1449,7 @@
         "value": null
       },
       "id": "practice-wd-q124675323",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Danielson Design Group",
       "name_native": null,
       "name_zh": null,
@@ -1289,7 +1484,7 @@
         "value": null
       },
       "id": "practice-wd-q12471469",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Algemeen Ingenieurs- en Architectenbureau (AIA)",
       "name_native": null,
       "name_zh": null,
@@ -1329,7 +1524,7 @@
         "value": null
       },
       "id": "practice-wd-q124740782",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Gregotti Associati",
       "name_native": null,
       "name_zh": null,
@@ -1369,7 +1564,7 @@
         "value": null
       },
       "id": "practice-wd-q125506154",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Tadao Ando Architects & Associates",
       "name_native": null,
       "name_zh": null,
@@ -1409,13 +1604,89 @@
         "value": null
       },
       "id": "practice-wd-q125661694",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Architectuurstudio Herman Hertzberger",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Dutch architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q125661882-country-codes",
+        "claim-wd-q125661882-external-ids",
+        "claim-wd-q125661882-name-en",
+        "claim-wd-q125661882-practice-type",
+        "claim-wd-q125661882-region",
+        "claim-wd-q125661882-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "NL"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q125661882"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q125661882",
+      "last_verified": "2026-12-11",
+      "name_en": "Koen van Velsen Architecten",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Dutch architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q126501006-external-ids",
+        "claim-wd-q126501006-name-en",
+        "claim-wd-q126501006-practice-type",
+        "claim-wd-q126501006-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q126501006"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q126501006",
+      "last_verified": "2026-12-11",
+      "name_en": "CBT Architects",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "American architecture firm based in Boston, Massachusetts",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1449,7 +1720,7 @@
         "value": null
       },
       "id": "practice-wd-q126983827",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Bak Gordon Architects",
       "name_native": null,
       "name_zh": null,
@@ -1489,7 +1760,7 @@
         "value": null
       },
       "id": "practice-wd-q127250544",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Quist Wintermans Architekten",
       "name_native": null,
       "name_zh": null,
@@ -1529,7 +1800,7 @@
         "value": null
       },
       "id": "practice-wd-q127869878",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Barbas Lopes Architects",
       "name_native": null,
       "name_zh": null,
@@ -1569,7 +1840,7 @@
         "value": null
       },
       "id": "practice-wd-q130139778",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Werner Sobek AG",
       "name_native": null,
       "name_zh": null,
@@ -1609,7 +1880,7 @@
         "value": null
       },
       "id": "practice-wd-q133459220",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Risco",
       "name_native": null,
       "name_zh": null,
@@ -1649,7 +1920,7 @@
         "value": null
       },
       "id": "practice-wd-q133730802",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Cesar Pelli & Associates",
       "name_native": null,
       "name_zh": null,
@@ -1689,7 +1960,7 @@
         "value": null
       },
       "id": "practice-wd-q134283229",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "CUBOID Architekti",
       "name_native": null,
       "name_zh": null,
@@ -1729,13 +2000,53 @@
         "value": null
       },
       "id": "practice-wd-q135236773",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Noero Wolff Architects",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "africa",
       "summary_en": "South African architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q13578754-country-codes",
+        "claim-wd-q13578754-external-ids",
+        "claim-wd-q13578754-name-en",
+        "claim-wd-q13578754-practice-type",
+        "claim-wd-q13578754-region",
+        "claim-wd-q13578754-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "NL"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q13578754"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q13578754",
+      "last_verified": "2026-12-11",
+      "name_en": "Erick van Egeraat associated architects",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Dutch architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1769,7 +2080,7 @@
         "value": null
       },
       "id": "practice-wd-q136719048",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Lafour & Wijk",
       "name_native": null,
       "name_zh": null,
@@ -1804,7 +2115,7 @@
         "value": null
       },
       "id": "practice-wd-q136719064",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Aldo van Eyck en Theo Bosch, architecten v.o.f. (1970-1979)",
       "name_native": null,
       "name_zh": null,
@@ -1839,13 +2150,93 @@
         "value": null
       },
       "id": "practice-wd-q136719153",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Werkplaats voor Publieke Werken",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "unknown",
       "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q137369060-country-codes",
+        "claim-wd-q137369060-external-ids",
+        "claim-wd-q137369060-name-en",
+        "claim-wd-q137369060-practice-type",
+        "claim-wd-q137369060-region",
+        "claim-wd-q137369060-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "GB"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q137369060"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q137369060",
+      "last_verified": "2026-12-11",
+      "name_en": "Goldie and Child",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "firm of Ecclesiastical architects",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q140502482-country-codes",
+        "claim-wd-q140502482-external-ids",
+        "claim-wd-q140502482-name-en",
+        "claim-wd-q140502482-practice-type",
+        "claim-wd-q140502482-region",
+        "claim-wd-q140502482-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "GB"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q140502482"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q140502482",
+      "last_verified": "2026-12-11",
+      "name_en": "Thomas H. Mawson & Son",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "British architectural and landscape architecture firm based in Lancaster and Windermere",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1879,13 +2270,92 @@
         "value": null
       },
       "id": "practice-wd-q141256426",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "APEX Project Bureau",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Moscow-based multidisciplinary architecture and engineering design firm founded in 2014",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q141301793-country-codes",
+        "claim-wd-q141301793-external-ids",
+        "claim-wd-q141301793-name-en",
+        "claim-wd-q141301793-practice-type",
+        "claim-wd-q141301793-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q141301793"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q141301793",
+      "last_verified": "2026-12-11",
+      "name_en": "Perry, Shaw and Hepburn",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q141388683-country-codes",
+        "claim-wd-q141388683-external-ids",
+        "claim-wd-q141388683-name-en",
+        "claim-wd-q141388683-practice-type",
+        "claim-wd-q141388683-region",
+        "claim-wd-q141388683-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "RU"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q141388683"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q141388683",
+      "last_verified": "2026-12-11",
+      "name_en": "Sergey Skuratov Architectural Bureau LLC",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "architectural firm in Moscow, Russia; legal entity incorporated in 2008",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1921,7 +2391,7 @@
         "value": null
       },
       "id": "practice-wd-q14634037",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Charles and Ray Eames",
       "name_native": null,
       "name_zh": "伊姆斯夫婦",
@@ -1962,13 +2432,54 @@
         "value": null
       },
       "id": "practice-wd-q1602991",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "HOK",
       "name_native": null,
       "name_zh": "HOK",
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "global design, architecture, engineering and planning firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1618868-country-codes",
+        "claim-wd-q1618868-external-ids",
+        "claim-wd-q1618868-name-en",
+        "claim-wd-q1618868-name-zh",
+        "claim-wd-q1618868-practice-type",
+        "claim-wd-q1618868-region",
+        "claim-wd-q1618868-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "DE"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q1618868"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q1618868",
+      "last_verified": "2026-12-11",
+      "name_en": "Hilmer & Sattler und Albrecht",
+      "name_native": null,
+      "name_zh": "希尔默与萨特勒及阿布雷希特",
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -2003,7 +2514,7 @@
         "value": null
       },
       "id": "practice-wd-q16951458",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Beyer Blinder Belle",
       "name_native": null,
       "name_zh": "拜尔·布莱德·贝勒事務所",
@@ -2043,7 +2554,7 @@
         "value": null
       },
       "id": "practice-wd-q16972153",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Campbell, Aldrich & Nulty",
       "name_native": null,
       "name_zh": null,
@@ -2083,7 +2594,7 @@
         "value": null
       },
       "id": "practice-wd-q17032916",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Shalom Baranes Associates",
       "name_native": null,
       "name_zh": null,
@@ -2123,7 +2634,7 @@
         "value": null
       },
       "id": "practice-wd-q17111789",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Patkau Architects",
       "name_native": null,
       "name_zh": null,
@@ -2160,7 +2671,7 @@
         "value": null
       },
       "id": "practice-wd-q17314169",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Farrells",
       "name_native": null,
       "name_zh": "Farrells",
@@ -2200,7 +2711,7 @@
         "value": null
       },
       "id": "practice-wd-q17985462",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Albert Kahn Associates",
       "name_native": null,
       "name_zh": null,
@@ -2240,7 +2751,7 @@
         "value": null
       },
       "id": "practice-wd-q17995421",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Lacaton & Vassal",
       "name_native": null,
       "name_zh": null,
@@ -2279,7 +2790,7 @@
         "value": null
       },
       "id": "practice-wd-q18672430",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Emery Roth & Sons",
       "name_native": null,
       "name_zh": null,
@@ -2319,7 +2830,7 @@
         "value": null
       },
       "id": "practice-wd-q18739419",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "CannonDesign",
       "name_native": null,
       "name_zh": null,
@@ -2359,7 +2870,7 @@
         "value": null
       },
       "id": "practice-wd-q1877438",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Lundt & Kallmorgen",
       "name_native": null,
       "name_zh": null,
@@ -2400,13 +2911,52 @@
         "value": null
       },
       "id": "practice-wd-q1915267",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "McKim, Mead & White",
       "name_native": null,
       "name_zh": "McKim, Mead, & White建筑事务所",
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "American architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q1947781-country-codes",
+        "claim-wd-q1947781-external-ids",
+        "claim-wd-q1947781-name-en",
+        "claim-wd-q1947781-practice-type",
+        "claim-wd-q1947781-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "CH"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q1947781"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q1947781",
+      "last_verified": "2026-12-11",
+      "name_en": "Morger & Degelo",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -2440,13 +2990,53 @@
         "value": null
       },
       "id": "practice-wd-q1948404",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Morphosis",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q19741818-country-codes",
+        "claim-wd-q19741818-external-ids",
+        "claim-wd-q19741818-name-en",
+        "claim-wd-q19741818-practice-type",
+        "claim-wd-q19741818-region",
+        "claim-wd-q19741818-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "RU"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q19741818"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q19741818",
+      "last_verified": "2026-12-11",
+      "name_en": "SPEECH architectural office",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Russian architectural practice",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -2482,7 +3072,7 @@
         "value": null
       },
       "id": "practice-wd-q2015762",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Office for Metropolitan Architecture",
       "name_native": null,
       "name_zh": "大都會建築事務所",
@@ -2522,7 +3112,7 @@
         "value": null
       },
       "id": "practice-wd-q2062078",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "UNStudio",
       "name_native": null,
       "name_zh": null,
@@ -2563,7 +3153,7 @@
         "value": null
       },
       "id": "practice-wd-q2074328",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Peter Chermayeff LLC",
       "name_native": null,
       "name_zh": "彼得·切尔马耶夫",
@@ -2605,7 +3195,7 @@
         "value": null
       },
       "id": "practice-wd-q212487",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Kohn Pedersen Fox",
       "name_native": null,
       "name_zh": "美國KPF建築師事務所",
@@ -2646,7 +3236,7 @@
         "value": null
       },
       "id": "practice-wd-q2481701",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "BIG",
       "name_native": null,
       "name_zh": "比亞克·英格爾斯集團",
@@ -2687,7 +3277,7 @@
         "value": null
       },
       "id": "practice-wd-q2563295",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Gesellius, Lindgren, and Saarinen",
       "name_native": null,
       "name_zh": null,
@@ -2727,7 +3317,7 @@
         "value": null
       },
       "id": "practice-wd-q26268266",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Andrault & Parat",
       "name_native": null,
       "name_zh": null,
@@ -2766,7 +3356,7 @@
         "value": null
       },
       "id": "practice-wd-q27972964",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Holzer Kobler Architekturen",
       "name_native": null,
       "name_zh": null,
@@ -2808,7 +3398,7 @@
         "value": null
       },
       "id": "practice-wd-q2804130",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Nikken Sekkei",
       "name_native": null,
       "name_zh": "日建设计",
@@ -2848,13 +3438,53 @@
         "value": null
       },
       "id": "practice-wd-q2828714",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Aires Mateus",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Portuguese architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q2844719-country-codes",
+        "claim-wd-q2844719-external-ids",
+        "claim-wd-q2844719-name-en",
+        "claim-wd-q2844719-practice-type",
+        "claim-wd-q2844719-region",
+        "claim-wd-q2844719-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "DK"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q2844719"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q2844719",
+      "last_verified": "2026-12-11",
+      "name_en": "3XN",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Architectural Practice",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -2884,7 +3514,7 @@
         "value": null
       },
       "id": "practice-wd-q2868839",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Atelier d'Art urbain",
       "name_native": null,
       "name_zh": null,
@@ -2924,7 +3554,7 @@
         "value": null
       },
       "id": "practice-wd-q2868841",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Atelier d'urbanisme et d'architecture",
       "name_native": null,
       "name_zh": null,
@@ -2964,7 +3594,7 @@
         "value": null
       },
       "id": "practice-wd-q2868849",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Atelier de Montrouge",
       "name_native": null,
       "name_zh": null,
@@ -3003,7 +3633,7 @@
         "value": null
       },
       "id": "practice-wd-q2879922",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Lagos y De la Torre Sánchez",
       "name_native": null,
       "name_zh": null,
@@ -3043,7 +3673,7 @@
         "value": null
       },
       "id": "practice-wd-q29109825",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Rietveld, Van Dillen & Van Tricht",
       "name_native": null,
       "name_zh": null,
@@ -3083,7 +3713,7 @@
         "value": null
       },
       "id": "practice-wd-q29561372",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Adamson Associates",
       "name_native": null,
       "name_zh": null,
@@ -3125,7 +3755,7 @@
         "value": null
       },
       "id": "practice-wd-q308776",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Herzog & de Meuron",
       "name_native": null,
       "name_zh": "赫尔佐格和德梅隆",
@@ -3166,7 +3796,7 @@
         "value": null
       },
       "id": "practice-wd-q3091301",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Future Systems",
       "name_native": null,
       "name_zh": "未来系统公司",
@@ -3208,7 +3838,7 @@
         "value": null
       },
       "id": "practice-wd-q30947660",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Beijing Institute of Architectural Design",
       "name_native": null,
       "name_zh": "北京市建筑设计研究院有限公司",
@@ -3249,13 +3879,54 @@
         "value": null
       },
       "id": "practice-wd-q3100834",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Gensler",
       "name_native": null,
       "name_zh": "Gensler建筑设计事务所",
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "American design and architecture firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q3113229-country-codes",
+        "claim-wd-q3113229-external-ids",
+        "claim-wd-q3113229-name-en",
+        "claim-wd-q3113229-name-zh",
+        "claim-wd-q3113229-practice-type",
+        "claim-wd-q3113229-region",
+        "claim-wd-q3113229-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q3113229"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q3113229",
+      "last_verified": "2026-12-11",
+      "name_en": "Graham, Anderson, Probst & White",
+      "name_native": null,
+      "name_zh": "格雷厄姆、安德森、普羅布斯特和懷特建築公司",
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "architectural firm based in Chicago",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -3289,13 +3960,53 @@
         "value": null
       },
       "id": "practice-wd-q320788",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "BBPR",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "architectural partnership in Milan. Italy",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q3210875-country-codes",
+        "claim-wd-q3210875-external-ids",
+        "claim-wd-q3210875-name-en",
+        "claim-wd-q3210875-practice-type",
+        "claim-wd-q3210875-region",
+        "claim-wd-q3210875-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "TR"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q3210875"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q3210875",
+      "last_verified": "2026-12-11",
+      "name_en": "Tabanlıoğlu Architects",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "central_west_asia",
+      "summary_en": "architectural firm based in Istanbul, Turkey",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -3330,7 +4041,7 @@
         "value": null
       },
       "id": "practice-wd-q325302",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Schlaich Bergermann Partner",
       "name_native": null,
       "name_zh": "施莱希-贝格曼合伙",
@@ -3370,7 +4081,7 @@
         "value": null
       },
       "id": "practice-wd-q3359732",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "PLOT",
       "name_native": null,
       "name_zh": null,
@@ -3412,7 +4123,7 @@
         "value": null
       },
       "id": "practice-wd-q3359930",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "P&T Architects & Engineers Ltd.",
       "name_native": null,
       "name_zh": "巴馬丹拿",
@@ -3453,7 +4164,7 @@
         "value": null
       },
       "id": "practice-wd-q3415248",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "RMJM",
       "name_native": null,
       "name_zh": "英国RMJM公司",
@@ -3493,7 +4204,7 @@
         "value": null
       },
       "id": "practice-wd-q3472105",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Van den Broek en Bakema",
       "name_native": null,
       "name_zh": null,
@@ -3534,7 +4245,7 @@
         "value": null
       },
       "id": "practice-wd-q3564873",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "WZMH Architects",
       "name_native": null,
       "name_zh": "WZMH建築師樓",
@@ -3576,7 +4287,7 @@
         "value": null
       },
       "id": "practice-wd-q3567818",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Warren and Wetmore",
       "name_native": null,
       "name_zh": "沃伦怀特茂公司",
@@ -3617,7 +4328,7 @@
         "value": null
       },
       "id": "practice-wd-q459464",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Skidmore, Owings and Merrill",
       "name_native": null,
       "name_zh": "SOM建築設計事務所",
@@ -3657,7 +4368,7 @@
         "value": null
       },
       "id": "practice-wd-q4635633",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "360 Architecture",
       "name_native": null,
       "name_zh": null,
@@ -3697,7 +4408,7 @@
         "value": null
       },
       "id": "practice-wd-q4683278",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Adler & Sullivan",
       "name_native": null,
       "name_zh": null,
@@ -3738,7 +4449,7 @@
         "value": null
       },
       "id": "practice-wd-q4685364",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Adrian Smith + Gordon Gill Architecture",
       "name_native": null,
       "name_zh": "艾德里安史密斯和戈登吉爾建築事務所",
@@ -3774,7 +4485,7 @@
         "value": null
       },
       "id": "practice-wd-q4739677",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "AL_A",
       "name_native": null,
       "name_zh": null,
@@ -3814,13 +4525,52 @@
         "value": null
       },
       "id": "practice-wd-q4836826",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "BVN Architecture",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "oceania",
       "summary_en": "Australian architecture firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q4850516-country-codes",
+        "claim-wd-q4850516-external-ids",
+        "claim-wd-q4850516-name-en",
+        "claim-wd-q4850516-practice-type",
+        "claim-wd-q4850516-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q4850516"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q4850516",
+      "last_verified": "2026-12-11",
+      "name_en": "Baldwin & Pennington",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -3854,7 +4604,7 @@
         "value": null
       },
       "id": "practice-wd-q4859579",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "BarberMcMurry",
       "name_native": null,
       "name_zh": null,
@@ -3895,7 +4645,7 @@
         "value": null
       },
       "id": "practice-wd-q4999763",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Burnham and Root",
       "name_native": null,
       "name_zh": "伯納姆和魯特建築工作室",
@@ -3935,7 +4685,7 @@
         "value": null
       },
       "id": "practice-wd-q50365458",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Dam & Partners Architecten",
       "name_native": null,
       "name_zh": null,
@@ -3971,7 +4721,7 @@
         "value": null
       },
       "id": "practice-wd-q5065687",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Cetra/Ruddy",
       "name_native": null,
       "name_zh": null,
@@ -4012,7 +4762,7 @@
         "value": null
       },
       "id": "practice-wd-q5069606",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Chamberlin, Powell and Bon",
       "name_native": null,
       "name_zh": "張伯倫、鮑威爾與本恩公司",
@@ -4053,7 +4803,7 @@
         "value": null
       },
       "id": "practice-wd-q511335",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Snøhetta",
       "name_native": null,
       "name_zh": "斯諾赫塔建築事務所",
@@ -4093,7 +4843,7 @@
         "value": null
       },
       "id": "practice-wd-q51137078",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "David Chipperfield Architects",
       "name_native": null,
       "name_zh": null,
@@ -4133,13 +4883,53 @@
         "value": null
       },
       "id": "practice-wd-q5167728",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Cooper Robertson",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "US-based architecture and urban design firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q5188433-country-codes",
+        "claim-wd-q5188433-external-ids",
+        "claim-wd-q5188433-name-en",
+        "claim-wd-q5188433-practice-type",
+        "claim-wd-q5188433-region",
+        "claim-wd-q5188433-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q5188433"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q5188433",
+      "last_verified": "2026-12-11",
+      "name_en": "Cross & Cross",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architecture firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -4174,12 +4964,48 @@
         "value": null
       },
       "id": "practice-wd-q5203610",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "D. H. Burnham & Company",
       "name_native": null,
       "name_zh": "D·H·伯納姆公司",
       "practice_type": "architecture_firm",
       "region": "north_america",
+      "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q5241844-external-ids",
+        "claim-wd-q5241844-name-en",
+        "claim-wd-q5241844-practice-type",
+        "claim-wd-q5241844-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q5241844"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q5241844",
+      "last_verified": "2026-12-11",
+      "name_en": "Davis Brody Bond",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
       "summary_en": "architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
@@ -4216,7 +5042,7 @@
         "value": null
       },
       "id": "practice-wd-q52848380",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "China Architecture Design & Research Group",
       "name_native": null,
       "name_zh": "中国建筑设计研究院",
@@ -4256,7 +5082,7 @@
         "value": null
       },
       "id": "practice-wd-q5323085",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "EHDD",
       "name_native": null,
       "name_zh": null,
@@ -4296,7 +5122,7 @@
         "value": null
       },
       "id": "practice-wd-q5338939",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Edmond and Corrigan",
       "name_native": null,
       "name_zh": null,
@@ -4333,7 +5159,7 @@
         "value": null
       },
       "id": "practice-wd-q5443251",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Fender Katsalidis Architects",
       "name_native": null,
       "name_zh": "芬德·卡特里迪斯",
@@ -4374,7 +5200,7 @@
         "value": null
       },
       "id": "practice-wd-q547644",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Alison and Peter Smithson",
       "name_native": null,
       "name_zh": "艾莉森和彼得史密森",
@@ -4410,7 +5236,7 @@
         "value": null
       },
       "id": "practice-wd-q55235474",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Coussée en Goris Architecten",
       "name_native": null,
       "name_zh": null,
@@ -4450,7 +5276,7 @@
         "value": null
       },
       "id": "practice-wd-q55551820",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Nyström-Petrelius-Penttilä",
       "name_native": null,
       "name_zh": null,
@@ -4491,7 +5317,7 @@
         "value": null
       },
       "id": "practice-wd-q5603899",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Greene and Greene",
       "name_native": null,
       "name_zh": "格林與格林",
@@ -4531,7 +5357,7 @@
         "value": null
       },
       "id": "practice-wd-q5618173",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Gummer and Ford",
       "name_native": null,
       "name_zh": null,
@@ -4571,7 +5397,7 @@
         "value": null
       },
       "id": "practice-wd-q5623357",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Gwathmey Siegel & Associates Architects",
       "name_native": null,
       "name_zh": null,
@@ -4579,6 +5405,85 @@
       "region": "north_america",
       "summary_en": "US-based architectural firm",
       "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q5647361-external-ids",
+        "claim-wd-q5647361-name-en",
+        "claim-wd-q5647361-name-zh",
+        "claim-wd-q5647361-practice-type",
+        "claim-wd-q5647361-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q5647361"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q5647361",
+      "last_verified": "2026-12-11",
+      "name_en": "Handel Architects",
+      "name_native": null,
+      "name_zh": "漢德建築公司",
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "American architecture firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q566384-country-codes",
+        "claim-wd-q566384-external-ids",
+        "claim-wd-q566384-name-en",
+        "claim-wd-q566384-name-zh",
+        "claim-wd-q566384-practice-type",
+        "claim-wd-q566384-region",
+        "claim-wd-q566384-summary-en",
+        "claim-wd-q566384-summary-zh"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "DE"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q566384"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q566384",
+      "last_verified": "2026-12-11",
+      "name_en": "Gerkan, Marg and Partners",
+      "name_native": null,
+      "name_zh": "冯·格康，玛格及合伙人建筑师事务所",
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "architectural firm",
+      "summary_zh": "设计单位",
       "verification_status": "verified"
     },
     {
@@ -4611,7 +5516,7 @@
         "value": null
       },
       "id": "practice-wd-q5665458",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Harrison & Abramovitz",
       "name_native": null,
       "name_zh": null,
@@ -4647,7 +5552,7 @@
         "value": null
       },
       "id": "practice-wd-q5714154",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Heneghan Peng",
       "name_native": null,
       "name_zh": null,
@@ -4687,7 +5592,7 @@
         "value": null
       },
       "id": "practice-wd-q5904082",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Hornblower & Marshall",
       "name_native": null,
       "name_zh": null,
@@ -4727,7 +5632,7 @@
         "value": null
       },
       "id": "practice-wd-q5926939",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Hubbell & Benes",
       "name_native": null,
       "name_zh": null,
@@ -4763,13 +5668,53 @@
         "value": null
       },
       "id": "practice-wd-q5964680",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Hönigsberg & Deutsch",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "unknown",
       "summary_en": "architecture studio in Zagreb",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q5982906-country-codes",
+        "claim-wd-q5982906-external-ids",
+        "claim-wd-q5982906-name-en",
+        "claim-wd-q5982906-practice-type",
+        "claim-wd-q5982906-region",
+        "claim-wd-q5982906-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "GB"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q5982906"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q5982906",
+      "last_verified": "2026-12-11",
+      "name_en": "SimpsonHaugh and Partners",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "English architecture practice",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -4803,7 +5748,7 @@
         "value": null
       },
       "id": "practice-wd-q6000974",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Rogers Stirk Harbour + Partners",
       "name_native": null,
       "name_zh": null,
@@ -4843,7 +5788,7 @@
         "value": null
       },
       "id": "practice-wd-q60292146",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Lawrence Halprin and Associates",
       "name_native": null,
       "name_zh": null,
@@ -4882,7 +5827,7 @@
         "value": null
       },
       "id": "practice-wd-q60832543",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Jacques and Michel André",
       "name_native": null,
       "name_zh": null,
@@ -4922,7 +5867,7 @@
         "value": null
       },
       "id": "practice-wd-q6138310",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Ricardo Bofill Taller de Arquitectura",
       "name_native": null,
       "name_zh": null,
@@ -4963,13 +5908,53 @@
         "value": null
       },
       "id": "practice-wd-q617190",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Shreve, Lamb & Harmon",
       "name_native": null,
       "name_zh": "施里夫、兰姆与哈蒙建筑公司",
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q628104-country-codes",
+        "claim-wd-q628104-external-ids",
+        "claim-wd-q628104-name-en",
+        "claim-wd-q628104-practice-type",
+        "claim-wd-q628104-region",
+        "claim-wd-q628104-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "AT"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q628104"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q628104",
+      "last_verified": "2026-12-11",
+      "name_en": "Arbeitsgruppe 4",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Austrian architect group",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -5003,7 +5988,7 @@
         "value": null
       },
       "id": "practice-wd-q634960",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Architecture-Studio",
       "name_native": null,
       "name_zh": null,
@@ -5044,7 +6029,7 @@
         "value": null
       },
       "id": "practice-wd-q6421014",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "KlingStubbins",
       "name_native": null,
       "name_zh": "克林斯塔賓斯",
@@ -5084,13 +6069,53 @@
         "value": null
       },
       "id": "practice-wd-q64691710",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Provencher Roy",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q6503765-country-codes",
+        "claim-wd-q6503765-external-ids",
+        "claim-wd-q6503765-name-en",
+        "claim-wd-q6503765-practice-type",
+        "claim-wd-q6503765-region",
+        "claim-wd-q6503765-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q6503765"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q6503765",
+      "last_verified": "2026-12-11",
+      "name_en": "Lawrence & Holford",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -5124,7 +6149,7 @@
         "value": null
       },
       "id": "practice-wd-q65581184",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Jasmax",
       "name_native": null,
       "name_zh": null,
@@ -5166,7 +6191,7 @@
         "value": null
       },
       "id": "practice-wd-q6623279",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "PCF Architects",
       "name_native": null,
       "name_zh": "贝-考伯-弗里德及合伙人建筑师事务所",
@@ -5205,7 +6230,7 @@
         "value": null
       },
       "id": "practice-wd-q67173626",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "VenhoevenCS",
       "name_native": null,
       "name_zh": null,
@@ -5245,7 +6270,7 @@
         "value": null
       },
       "id": "practice-wd-q6767030",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Mark Cavagnero Associates",
       "name_native": null,
       "name_zh": null,
@@ -5286,7 +6311,7 @@
         "value": null
       },
       "id": "practice-wd-q6804385",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Mecanoo",
       "name_native": null,
       "name_zh": "Mecanoo",
@@ -5326,7 +6351,7 @@
         "value": null
       },
       "id": "practice-wd-q6859288",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Miller and Pflueger",
       "name_native": null,
       "name_zh": null,
@@ -5367,7 +6392,7 @@
         "value": null
       },
       "id": "practice-wd-q694854",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Fellner & Helmer",
       "name_native": null,
       "name_zh": "費迪南德·費爾納",
@@ -5407,7 +6432,7 @@
         "value": null
       },
       "id": "practice-wd-q69570584",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Grafton Architects",
       "name_native": null,
       "name_zh": null,
@@ -5449,7 +6474,7 @@
         "value": null
       },
       "id": "practice-wd-q7306714",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Reed and Stem",
       "name_native": null,
       "name_zh": "Reed and Stem",
@@ -5491,7 +6516,7 @@
         "value": null
       },
       "id": "practice-wd-q737536",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "SANAA",
       "name_native": null,
       "name_zh": "SANAA",
@@ -5532,7 +6557,7 @@
         "value": null
       },
       "id": "practice-wd-q7494520",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Shepley, Rutan and Coolidge",
       "name_native": null,
       "name_zh": "雪普莉、穆坦和柯立芝设计公司",
@@ -5572,7 +6597,7 @@
         "value": null
       },
       "id": "practice-wd-q76167085",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "KCAP",
       "name_native": null,
       "name_zh": null,
@@ -5613,7 +6638,7 @@
         "value": null
       },
       "id": "practice-wd-q7628180",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Studio Gang",
       "name_native": null,
       "name_zh": "建筑设计",
@@ -5654,7 +6679,7 @@
         "value": null
       },
       "id": "practice-wd-q7691420",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Team 4",
       "name_native": null,
       "name_zh": "小组四",
@@ -5695,7 +6720,7 @@
         "value": null
       },
       "id": "practice-wd-q7812107",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Tod Williams Billie Tsien Architects",
       "name_native": null,
       "name_zh": "陶德·威廉斯·比利·簡建築事務所",
@@ -5736,7 +6761,7 @@
         "value": null
       },
       "id": "practice-wd-q7846674",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Trowbridge & Livingston",
       "name_native": null,
       "name_zh": "“特罗布里奇和利文斯顿”建筑师事务所",
@@ -5776,7 +6801,7 @@
         "value": null
       },
       "id": "practice-wd-q7970617",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Warren and Mahoney",
       "name_native": null,
       "name_zh": null,
@@ -5816,7 +6841,7 @@
         "value": null
       },
       "id": "practice-wd-q8064602",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "ZHA",
       "name_native": null,
       "name_zh": null,
@@ -5856,13 +6881,85 @@
         "value": null
       },
       "id": "practice-wd-q8066296",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Zantzinger, Borie & Medary",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "American architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q81390201-external-ids",
+        "claim-wd-q81390201-name-en",
+        "claim-wd-q81390201-practice-type",
+        "claim-wd-q81390201-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q81390201"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q81390201",
+      "last_verified": "2026-12-11",
+      "name_en": "Gebroeders Blomme",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q81397097-external-ids",
+        "claim-wd-q81397097-name-en",
+        "claim-wd-q81397097-practice-type",
+        "claim-wd-q81397097-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q81397097"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q81397097",
+      "last_verified": "2026-12-11",
+      "name_en": "Hertogs-De Ridder",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -5897,13 +6994,53 @@
         "value": null
       },
       "id": "practice-wd-q814536",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Behnisch & Partner",
       "name_native": null,
       "name_zh": "贝尼施与伙伴",
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "former architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q85209948-country-codes",
+        "claim-wd-q85209948-external-ids",
+        "claim-wd-q85209948-name-en",
+        "claim-wd-q85209948-practice-type",
+        "claim-wd-q85209948-region",
+        "claim-wd-q85209948-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "GB"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q85209948"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q85209948",
+      "last_verified": "2026-12-11",
+      "name_en": "Mather & Co",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "visitor attraction design consultancy",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -5938,7 +7075,7 @@
         "value": null
       },
       "id": "practice-wd-q867205",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Coop Himmelb(l)au",
       "name_native": null,
       "name_zh": "库柏·西梅布芬事务所",
@@ -5976,7 +7113,7 @@
         "value": null
       },
       "id": "practice-wd-q9026279",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "MAD Studio",
       "name_native": null,
       "name_zh": "MAD建筑事务所",
@@ -5984,6 +7121,43 @@
       "region": "unknown",
       "summary_en": "Chinese architecture studio",
       "summary_zh": "中国建筑事务所",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q905224-external-ids",
+        "claim-wd-q905224-name-en",
+        "claim-wd-q905224-name-zh",
+        "claim-wd-q905224-practice-type",
+        "claim-wd-q905224-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q905224"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q905224",
+      "last_verified": "2026-12-11",
+      "name_en": "B+H Architects",
+      "name_native": null,
+      "name_zh": "B+H建築師事務所",
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "Canadian architectural and engineering firm",
+      "summary_zh": "",
       "verification_status": "verified"
     },
     {
@@ -6016,7 +7190,7 @@
         "value": null
       },
       "id": "practice-wd-q92135147",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Barcode Architects",
       "name_native": null,
       "name_zh": null,
@@ -6056,7 +7230,7 @@
         "value": null
       },
       "id": "practice-wd-q932801",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "MVRDV",
       "name_native": null,
       "name_zh": null,
@@ -6092,7 +7266,7 @@
         "value": null
       },
       "id": "practice-wd-q944660",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "WOHA",
       "name_native": null,
       "name_zh": null,
@@ -6132,7 +7306,7 @@
         "value": null
       },
       "id": "practice-wd-q95996678",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Harboe Architects",
       "name_native": null,
       "name_zh": null,
@@ -6172,13 +7346,53 @@
         "value": null
       },
       "id": "practice-wd-q97573278",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Ende & Böckmann",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "German architectural partnership",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q98277862-country-codes",
+        "claim-wd-q98277862-external-ids",
+        "claim-wd-q98277862-name-en",
+        "claim-wd-q98277862-practice-type",
+        "claim-wd-q98277862-region",
+        "claim-wd-q98277862-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q98277862"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q98277862",
+      "last_verified": "2026-12-11",
+      "name_en": "Bakewell & Brown",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architectural partnership formed in 1905 by John Bakewell Jr and Arthur Brown Jr",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -6212,13 +7426,54 @@
         "value": null
       },
       "id": "practice-wd-q98384034",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Curjel & Moser",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Architecture company",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q984149-country-codes",
+        "claim-wd-q984149-external-ids",
+        "claim-wd-q984149-name-en",
+        "claim-wd-q984149-name-zh",
+        "claim-wd-q984149-practice-type",
+        "claim-wd-q984149-region",
+        "claim-wd-q984149-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q984149"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q984149",
+      "last_verified": "2026-12-11",
+      "name_en": "The Architects Collaborative",
+      "name_native": null,
+      "name_zh": "TAC建筑师事务所",
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -6252,13 +7507,53 @@
         "value": null
       },
       "id": "practice-wd-q98596429",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "Bijvoet & Duiker",
       "name_native": null,
       "name_zh": null,
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Dutch architectural partnership",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q98596632-country-codes",
+        "claim-wd-q98596632-external-ids",
+        "claim-wd-q98596632-name-en",
+        "claim-wd-q98596632-practice-type",
+        "claim-wd-q98596632-region",
+        "claim-wd-q98596632-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "CA"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q98596632"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q98596632",
+      "last_verified": "2026-12-11",
+      "name_en": "John B. Parkin Associates",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "Canadian architectural practice established in 1938 by John B(urnett) Parkin in Toronto",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -6288,7 +7583,7 @@
         "value": null
       },
       "id": "practice-wd-q99761764",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "MDW Architecture",
       "name_native": null,
       "name_zh": null,
@@ -6324,7 +7619,7 @@
         "value": null
       },
       "id": "practice-wd-q99761867",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "name_en": "SumProject architecture &  engineering",
       "name_native": null,
       "name_zh": null,
