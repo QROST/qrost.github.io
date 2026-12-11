@@ -15,7 +15,7 @@ for (const path of ['assets/data/listings.js', 'assets/data/enriched.js', 'asset
   vm.runInContext(await read(`china-housing/${path}`), source);
 }
 const real = source.window;
-const rates = { CNY: 1, USD: 7, TWD: 7 / 31, HKD: 7 / 7.82, AUD: 7 / 1.45 };
+const rates = { CNY: 1, USD: 6.67, TWD: 6.67 / 31, HKD: 6.67 / 7.82, AUD: 6.67 / 1.45 };
 const provinces = { CNY: '北京', USD: 'California', TWD: '台湾', HKD: '香港', AUD: '澳洲' };
 
 for (const [demo, app] of [['visual-page', 'app.js'], ['neon-abyss', 'app-club.js']]) {

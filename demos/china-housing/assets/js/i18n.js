@@ -13,13 +13,13 @@
   const KM_TO_FT = 3280.8399;
   const M_TO_FT = 3.28084;
   const MM_TO_IN = 1 / 25.4;
-  const FALLBACK_CNY_PER_USD = 7;
-  // Fallback cross-rates when Frankfurter is unreachable (as of 2026-06-17).
-  const FALLBACK_CNY_PER_HKD = 7 / 7.82;
-  const FALLBACK_CNY_PER_TWD = 7 / 31.0;
-  const FALLBACK_CNY_PER_AUD = 7 / 1.45;
-  const FALLBACK_FX_DATE = '2026-06-17';
-  const FX_API = 'https://api.frankfurter.app/latest?from=USD&to=CNY,HKD,TWD,AUD';
+  const FALLBACK_CNY_PER_USD = 6.67;
+  // Fallback cross-rates when Frankfurter is unreachable (as of 2026-12-10).
+  const FALLBACK_CNY_PER_HKD = 6.67 / 7.82;
+  const FALLBACK_CNY_PER_TWD = 6.67 / 31.0;
+  const FALLBACK_CNY_PER_AUD = 6.67 / 1.45;
+  const FALLBACK_FX_DATE = '2026-12-10';
+  const FX_API = 'https://api.frankfurter.dev/v1/latest?from=USD&to=CNY,HKD,TWD,AUD';
   const PROV_CURRENCY = { '香港': 'HKD', '台湾': 'TWD', California: 'USD', '澳洲': 'AUD' };
   const GITHUB_COMMITS_API = 'https://api.github.com/repos/QROST/qrost.github.io/commits?path=demos/china-housing&per_page=1';
   const BUILT_AT_CACHE_KEY = 'housing-built-at';
@@ -80,7 +80,7 @@
       exportCsv: '导出 CSV',
       methodologySummary: '说明 · Methodology',
       i18nMethodTitle: '语言与单位换算（English 模式）',
-      i18nMethodBody: '<p><strong class="text-slate-700 dark:text-slate-300">货币</strong>：大陆样本的 <code>priceWan</code> 为<strong>万元人民币</strong>；香港为<strong>万港元</strong>、台湾为<strong>万新台币</strong>、加州为<strong>万美元</strong>、澳洲为<strong>万澳元</strong>（见 SOP §2.5）。中文界面统一换算为<strong>人民币（万元 / 元 / 元/㎡）</strong>；英文界面换算为<strong>美元</strong>。在线时从 <a href="https://www.frankfurter.app/" class="text-emerald-700 dark:text-emerald-400 underline" target="_blank" rel="noopener">Frankfurter</a> 拉取 USD→CNY/HKD/TWD/AUD 实时汇率（24h 缓存）；离线时使用页面内标注日期的近似汇率（默认 <strong>1 USD ≈ 7 CNY</strong>）。</p><p><strong class="text-slate-700 dark:text-slate-300">面积</strong>：英文界面将 ㎡ 换算为平方英尺（sq ft），系数 <strong>1 ㎡ = 10.7639 sq ft</strong>；单价同步换算为 <strong>USD/sq ft</strong>（总价 USD ÷ 面积 sq ft，等价于 元/㎡ 经汇率与面积系数换算）。</p><p><strong class="text-slate-700 dark:text-slate-300">气温</strong>：英文界面将摄氏温度换算为华氏度显示，<strong>°F = °C × 9/5 + 32</strong>（年温差等差值按 <strong>Δ°F = Δ°C × 9/5</strong>）。</p><p><strong class="text-slate-700 dark:text-slate-300">距离</strong>：英文界面将公里换算为英里，<strong>1 km ≈ 0.621371 mi</strong>；不足约 160 m 时显示英尺。</p><p><strong class="text-slate-700 dark:text-slate-300">海拔</strong>：英文界面将米换算为英尺，<strong>1 m = 3.28084 ft</strong>（整数英尺显示）。</p><p><strong class="text-slate-700 dark:text-slate-300">降水</strong>：英文界面将毫米换算为英寸，<strong>1 in = 25.4 mm</strong>（年降水与月降水柱状图保留 1 位小数 in）。</p><p><strong class="text-slate-700 dark:text-slate-300">地名与小区</strong>：英文界面将省 / 市 / 区显示为常用英文名或全拼；小区名无官方英文时使用<strong>全拼</strong>（无声调，词间空格）。中文界面保持原始中文与 ㎡ / ¥ / °C / km / m / mm。</p><p id="fx-rate-note" class="text-xs text-slate-500 dark:text-slate-500"></p>',
+      i18nMethodBody: '<p><strong class="text-slate-700 dark:text-slate-300">货币</strong>：大陆样本的 <code>priceWan</code> 为<strong>万元人民币</strong>；香港为<strong>万港元</strong>、台湾为<strong>万新台币</strong>、加州为<strong>万美元</strong>、澳洲为<strong>万澳元</strong>（见 SOP §2.5）。中文界面统一换算为<strong>人民币（万元 / 元 / 元/㎡）</strong>；英文界面换算为<strong>美元</strong>。在线时从 <a href="https://www.frankfurter.app/" class="text-emerald-700 dark:text-emerald-400 underline" target="_blank" rel="noopener">Frankfurter</a> 拉取 USD→CNY/HKD/TWD/AUD 实时汇率（24h 缓存）；离线时使用页面内标注日期的近似汇率（默认 <strong>1 USD ≈ 6.67 CNY</strong>）。</p><p><strong class="text-slate-700 dark:text-slate-300">面积</strong>：英文界面将 ㎡ 换算为平方英尺（sq ft），系数 <strong>1 ㎡ = 10.7639 sq ft</strong>；单价同步换算为 <strong>USD/sq ft</strong>（总价 USD ÷ 面积 sq ft，等价于 元/㎡ 经汇率与面积系数换算）。</p><p><strong class="text-slate-700 dark:text-slate-300">气温</strong>：英文界面将摄氏温度换算为华氏度显示，<strong>°F = °C × 9/5 + 32</strong>（年温差等差值按 <strong>Δ°F = Δ°C × 9/5</strong>）。</p><p><strong class="text-slate-700 dark:text-slate-300">距离</strong>：英文界面将公里换算为英里，<strong>1 km ≈ 0.621371 mi</strong>；不足约 160 m 时显示英尺。</p><p><strong class="text-slate-700 dark:text-slate-300">海拔</strong>：英文界面将米换算为英尺，<strong>1 m = 3.28084 ft</strong>（整数英尺显示）。</p><p><strong class="text-slate-700 dark:text-slate-300">降水</strong>：英文界面将毫米换算为英寸，<strong>1 in = 25.4 mm</strong>（年降水与月降水柱状图保留 1 位小数 in）。</p><p><strong class="text-slate-700 dark:text-slate-300">地名与小区</strong>：英文界面将省 / 市 / 区显示为常用英文名或全拼；小区名无官方英文时使用<strong>全拼</strong>（无声调，词间空格）。中文界面保持原始中文与 ㎡ / ¥ / °C / km / m / mm。</p><p id="fx-rate-note" class="text-xs text-slate-500 dark:text-slate-500"></p>',
       mapZoomIn: '放大', mapZoomOut: '缩小', mapZoomReset: '复位',
       mapTouchEnable: '移动地图', mapTouchDisable: '锁定地图（可滚动页面）',
       tier1Label: '显示全部',
@@ -235,7 +235,7 @@
       daySuffix: '天', yuanPerSqm: '元/㎡', wan: '万',
       fxNoteLive: '当前汇率：1 USD = {rate} CNY（Frankfurter 实时）',
       fxNoteCached: '当前汇率：1 USD = {rate} CNY（缓存，24h 内）',
-      fxNoteFallback: '当前汇率：1 USD ≈ 7 CNY（离线近似）',
+      fxNoteFallback: '当前汇率：1 USD ≈ {rate} CNY（离线近似）',
       fxNoteZh: '中文界面显示原始人民币与平方米。',
       col_id: '#', col_prov: '省份', col_city: '城市', col_dist: '区/镇', col_loc: '小区/位置',
       col_builtAge: '房龄', col_priceWan: '总价', col_area: '面积㎡', col_unitPrice: '单价 元/㎡',
@@ -322,7 +322,7 @@ methodDataTitle: '数据来源与整合',
       exportCsv: 'Export CSV',
       methodologySummary: 'Methodology',
       i18nMethodTitle: 'Language & unit conversion (English mode)',
-      i18nMethodBody: '<p><strong class="text-slate-700 dark:text-slate-300">Currency</strong>: Mainland <code>priceWan</code> is in <strong>10k CNY</strong>; Hong Kong listings use <strong>10k HKD</strong>, Taiwan <strong>10k TWD</strong>, California <strong>10k USD</strong>, Australia <strong>10k AUD</strong> (see SOP §2.5). Chinese UI shows everything in <strong>RMB (万 / ¥ / ¥/㎡)</strong>; English UI in <strong>USD</strong>. When online, live USD→CNY/HKD/TWD/AUD rates come from <a href="https://www.frankfurter.app/" class="text-emerald-700 dark:text-emerald-400 underline" target="_blank" rel="noopener">Frankfurter</a> (24h cache); offline we use dated fallback rates (<strong>1 USD ≈ 7 CNY</strong> by default).</p><p><strong class="text-slate-700 dark:text-slate-300">Area</strong>: square metres are shown as <strong>square feet (sq ft)</strong> using <strong>1 m² = 10.7639 sq ft</strong>. Unit prices become <strong>USD/sq ft</strong> (total USD ÷ sq ft area, equivalent to converting ¥/m² via FX and area factor).</p><p><strong class="text-slate-700 dark:text-slate-300">Temperature</strong>: Celsius values are shown as <strong>°F</strong> using <strong>°F = °C × 9/5 + 32</strong> (swing / range deltas use <strong>Δ°F = Δ°C × 9/5</strong>).</p><p><strong class="text-slate-700 dark:text-slate-300">Distance</strong>: kilometres are shown as <strong>miles</strong> using <strong>1 km ≈ 0.621371 mi</strong>; very short hops (&lt; ~160 m) use feet.</p><p><strong class="text-slate-700 dark:text-slate-300">Elevation</strong>: metres are shown as <strong>feet (ft)</strong> using <strong>1 m = 3.28084 ft</strong> (rounded to whole feet in labels).</p><p><strong class="text-slate-700 dark:text-slate-300">Precipitation</strong>: millimetres are shown as <strong>inches (in)</strong> using <strong>1 in = 25.4 mm</strong> (annual totals and monthly chart bars use one decimal place).</p><p><strong class="text-slate-700 dark:text-slate-300">Community names</strong>: where no official English name exists, the Chinese community name is shown in <strong>full pinyin</strong> (no tone marks, space-separated); province / city / district labels are shown in standard English or romanized pinyin.</p><p id="fx-rate-note" class="text-xs text-slate-500 dark:text-slate-500"></p>',
+      i18nMethodBody: '<p><strong class="text-slate-700 dark:text-slate-300">Currency</strong>: Mainland <code>priceWan</code> is in <strong>10k CNY</strong>; Hong Kong listings use <strong>10k HKD</strong>, Taiwan <strong>10k TWD</strong>, California <strong>10k USD</strong>, Australia <strong>10k AUD</strong> (see SOP §2.5). Chinese UI shows everything in <strong>RMB (万 / ¥ / ¥/㎡)</strong>; English UI in <strong>USD</strong>. When online, live USD→CNY/HKD/TWD/AUD rates come from <a href="https://www.frankfurter.app/" class="text-emerald-700 dark:text-emerald-400 underline" target="_blank" rel="noopener">Frankfurter</a> (24h cache); offline we use dated fallback rates (<strong>1 USD ≈ 6.67 CNY</strong> by default).</p><p><strong class="text-slate-700 dark:text-slate-300">Area</strong>: square metres are shown as <strong>square feet (sq ft)</strong> using <strong>1 m² = 10.7639 sq ft</strong>. Unit prices become <strong>USD/sq ft</strong> (total USD ÷ sq ft area, equivalent to converting ¥/m² via FX and area factor).</p><p><strong class="text-slate-700 dark:text-slate-300">Temperature</strong>: Celsius values are shown as <strong>°F</strong> using <strong>°F = °C × 9/5 + 32</strong> (swing / range deltas use <strong>Δ°F = Δ°C × 9/5</strong>).</p><p><strong class="text-slate-700 dark:text-slate-300">Distance</strong>: kilometres are shown as <strong>miles</strong> using <strong>1 km ≈ 0.621371 mi</strong>; very short hops (&lt; ~160 m) use feet.</p><p><strong class="text-slate-700 dark:text-slate-300">Elevation</strong>: metres are shown as <strong>feet (ft)</strong> using <strong>1 m = 3.28084 ft</strong> (rounded to whole feet in labels).</p><p><strong class="text-slate-700 dark:text-slate-300">Precipitation</strong>: millimetres are shown as <strong>inches (in)</strong> using <strong>1 in = 25.4 mm</strong> (annual totals and monthly chart bars use one decimal place).</p><p><strong class="text-slate-700 dark:text-slate-300">Community names</strong>: where no official English name exists, the Chinese community name is shown in <strong>full pinyin</strong> (no tone marks, space-separated); province / city / district labels are shown in standard English or romanized pinyin.</p><p id="fx-rate-note" class="text-xs text-slate-500 dark:text-slate-500"></p>',
       mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out', mapZoomReset: 'Reset',
       mapTouchEnable: 'Move map', mapTouchDisable: 'Lock map (scroll page)',
       tier1Label: 'Show all listings',
@@ -477,7 +477,7 @@ methodDataTitle: '数据来源与整合',
       daySuffix: ' d', yuanPerSqm: '/sqft', wan: '',
       fxNoteLive: 'FX: 1 USD = {rate} CNY (Frankfurter live)',
       fxNoteCached: 'FX: 1 USD = {rate} CNY (cached, &lt;24h)',
-      fxNoteFallback: 'FX: 1 USD ≈ 7 CNY (offline fallback)',
+      fxNoteFallback: 'FX: 1 USD ≈ {rate} CNY (offline fallback)',
       fxNoteZh: 'Chinese UI shows original CNY and m².',
       col_id: '#', col_prov: 'Province', col_city: 'City', col_dist: 'District',
       col_loc: 'Community', col_builtAge: 'Age', col_priceWan: 'Total', col_area: 'Area',

@@ -180,9 +180,9 @@ setTimeout(() => {
         && (rawRent === '' ? row[rentCol] === '' : Math.abs(+rawRent * rate - +row[rentCol]) < 1e-8)
         && row[head.indexOf('汇率状态')] === (isCny ? 'not_required' : 'fallback')
         && row[head.indexOf('汇率来源')] === (isCny ? 'identity' : 'bundled fallback')
-        && row[head.indexOf('汇率日期')] === (isCny ? '' : '2026-06-17');
+        && row[head.indexOf('汇率日期')] === (isCny ? '' : '2026-12-10');
     }));
-    const factors = { '香港': 7 / 7.82, '台湾': 7 / 31, California: 7, '澳洲': 7 / 1.45 };
+    const factors = { '香港': 6.67 / 7.82, '台湾': 6.67 / 31, California: 6.67, '澳洲': 6.67 / 1.45 };
     for (const prov of ['mainland', ...Object.keys(factors)]) {
       const records = w.HOUSING_LISTINGS.filter(r => prov === 'mainland' ? !factors[r.prov] : r.prov === prov);
       T('CSV rent normalized to CNY · ' + prov, records.length && records.every(raw => {
@@ -382,7 +382,12 @@ setTimeout(() => {
       T('HK zh table not raw 14900万', !/14900万/.test(ids['table-body']._html));
       T('TW zh table not raw 54420万', !/54420万/.test(ids['table-body']._html));
       T('CA zh table not raw 1188万', !/1188万/.test(ids['table-body']._html));
-      T('CA zh formatter ~1155万', I.formatPriceWan(ca356.priceWan, ca356.prov).includes('1155'));
+      T('CA zh formatter converts USD to CNY wan', (() => {
+        // Converted CNY wan (~1100) differs from the raw USD wan (~1188).
+        const cnyWan = ca356.priceWan * I.getRate();
+        const fmt = I.formatPriceWan(ca356.priceWan, ca356.prov);
+        return fmt.includes(String(Math.floor(cnyWan))) && !fmt.includes(String(Math.round(ca356.priceWan)));
+      })());
       T('HK zh formatter CNY not HKD wan', (() => {
         const fmt = I.formatPriceWan(hk.priceWan, hk.prov);
         return (fmt.endsWith('万') || fmt.endsWith('亿')) && !fmt.includes('14900')
@@ -395,9 +400,10 @@ setTimeout(() => {
       T('mainland id60 zh fmt raw wan', shCheap && I.formatPriceWan(shCheap.priceWan, shCheap.prov) === '10万');
       T('mainland id125 zh fmt raw wan', sh && I.formatPriceWan(sh.priceWan, sh.prov) === '395万');
       T('mainland needsFx false', !I.listingNeedsFx('上海') && !I.listingNeedsFx('黑龙江'));
-      T('HK id358 zh CNY wan ~5655', hk358 && (() => {
+      T('HK id358 zh CNY wan converted', hk358 && (() => {
         const cnyWan = I.localWanToCnyYuan(hk358.priceWan, hk358.prov) / 10000;
-        return cnyWan > 5000 && cnyWan < 7000 && /5655/.test(I.formatPriceWan(hk358.priceWan, hk358.prov));
+        const fmt = I.formatPriceWan(hk358.priceWan, hk358.prov);
+        return cnyWan > 5000 && cnyWan < 7000 && fmt.includes(String(Math.floor(cnyWan)));
       })());
       w.__setLang('en');
       T('overseas en formatter not raw-wan USD', [284, 356, 347, 357, 359].every((id) => {
@@ -635,7 +641,7 @@ setTimeout(() => {
     T('tier1 HK modal en no zh', !zhRe.test(ids['lm-risk']._html || '') && /The Cullinan/.test(ids['lm-title'].textContent || ''));
     w.__setTier1On(false);
     const I = w.HOUSING_I18N;
-    T('FX fallback ÷7', I.getRateSource() === 'fallback' && Math.abs(I.getRate() - 7) < 0.01);
+    T('FX fallback uses bundled rate', I.getRateSource() === 'fallback' && Math.abs(I.getRate() - 6.67) < 0.01);
     T('formatters null-safe', I.formatTemp(null) === '—' && I.formatDist(null) === '—' && I.formatArea(null) === '—' && I.formatElevation(null) === '—' && I.formatPrecip(null) === '—');
     T('formatElevation en ft', I.formatElevation(100) === '328 ft');
     T('formatPrecip en in', I.formatPrecip(254) === '10 in');
