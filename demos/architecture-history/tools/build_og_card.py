@@ -164,9 +164,11 @@ def render(counts: dict, cells_run: int, cells_total: int, data_version: str,
         draw.text((x, 462), figure, font=figure_face, fill=colour, anchor="ls")
         x += draw.textlength(figure, font=figure_face) + 12
         draw.text((x, 460), label, font=label_face, fill=INK_SOFT, anchor="ls")
-        x += draw.textlength(label, font=label_face) + 40
-    if x - 40 > 670:
-        raise SystemExit(f"metrics row ends at x={x - 40:.0f} and would run into the line art")
+        # 30px inter-item gap: keeps five-digit counts clear of the line art
+        # guard below (the metrics row grows one digit every ~90k works).
+        x += draw.textlength(label, font=label_face) + 30
+    if x - 30 > 670:
+        raise SystemExit(f"metrics row ends at x={x - 30:.0f} and would run into the line art")
 
     draw.rounded_rectangle(((104, 548), (334, 586)), radius=19,
                            fill=AMBER_SOFT, outline=AMBER, width=2)

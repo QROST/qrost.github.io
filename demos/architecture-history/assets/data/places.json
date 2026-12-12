@@ -2138,6 +2138,30 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q734-name-en",
+        "claim-wd-q734-name-zh",
+        "claim-wd-q734-country-code",
+        "claim-wd-q734-region",
+        "claim-wd-q734-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "GY",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q734"
+      },
+      "id": "place-wd-q734",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Guyana",
+      "name_native": null,
+      "name_zh": "圭亚那",
+      "region": "latin_america_caribbean",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q736-name-en",
         "claim-wd-q736-name-zh",
         "claim-wd-q736-country-code",
@@ -2181,6 +2205,54 @@
       "name_en": "Colombia",
       "name_native": null,
       "name_zh": "哥伦比亚",
+      "region": "latin_america_caribbean",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q750-name-en",
+        "claim-wd-q750-name-zh",
+        "claim-wd-q750-country-code",
+        "claim-wd-q750-region",
+        "claim-wd-q750-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "BO",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q750"
+      },
+      "id": "place-wd-q750",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Bolivia",
+      "name_native": null,
+      "name_zh": "玻利维亚",
+      "region": "latin_america_caribbean",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q760-name-en",
+        "claim-wd-q760-name-zh",
+        "claim-wd-q760-country-code",
+        "claim-wd-q760-region",
+        "claim-wd-q760-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "LC",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q760"
+      },
+      "id": "place-wd-q760",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Saint Lucia",
+      "name_native": null,
+      "name_zh": "圣卢西亚",
       "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
@@ -2306,6 +2378,30 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q792-name-en",
+        "claim-wd-q792-name-zh",
+        "claim-wd-q792-country-code",
+        "claim-wd-q792-region",
+        "claim-wd-q792-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "SV",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q792"
+      },
+      "id": "place-wd-q792",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "El Salvador",
+      "name_native": null,
+      "name_zh": "萨尔瓦多",
+      "region": "latin_america_caribbean",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q794-name-en",
         "claim-wd-q794-name-zh",
         "claim-wd-q794-country-code",
@@ -2398,6 +2494,30 @@
       "name_native": null,
       "name_zh": "约旦",
       "region": "central_west_asia",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q811-name-en",
+        "claim-wd-q811-name-zh",
+        "claim-wd-q811-country-code",
+        "claim-wd-q811-region",
+        "claim-wd-q811-external-ids"
+      ],
+      "confidence": 0.6,
+      "country_code": "NI",
+      "entity_type": "place",
+      "external_ids": {
+        "wikidata": "Q811"
+      },
+      "id": "place-wd-q811",
+      "last_verified": "2026-12-11",
+      "lat": null,
+      "lng": null,
+      "name_en": "Nicaragua",
+      "name_native": null,
+      "name_zh": "尼加拉瓜",
+      "region": "latin_america_caribbean",
       "verification_status": "verified"
     },
     {

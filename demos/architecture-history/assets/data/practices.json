@@ -245,6 +245,42 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q105724402-external-ids",
+        "claim-wd-q105724402-name-en",
+        "claim-wd-q105724402-practice-type",
+        "claim-wd-q105724402-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q105724402"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q105724402",
+      "last_verified": "2026-12-11",
+      "name_en": "Barton Myers Associates",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "American architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q106490031-external-ids",
         "claim-wd-q106490031-name-en",
         "claim-wd-q106490031-practice-type",
@@ -744,6 +780,46 @@
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Swiss architects",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q11309024-country-codes",
+        "claim-wd-q11309024-external-ids",
+        "claim-wd-q11309024-name-en",
+        "claim-wd-q11309024-name-zh",
+        "claim-wd-q11309024-practice-type",
+        "claim-wd-q11309024-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "JP"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q11309024"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q11309024",
+      "last_verified": "2026-12-11",
+      "name_en": "JR East Design",
+      "name_native": null,
+      "name_zh": "JR東日本建築設計事務所",
+      "practice_type": "architecture_firm",
+      "region": "east_asia",
+      "summary_en": "",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -1932,6 +2008,85 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q133734426-country-codes",
+        "claim-wd-q133734426-external-ids",
+        "claim-wd-q133734426-name-en",
+        "claim-wd-q133734426-practice-type",
+        "claim-wd-q133734426-region",
+        "claim-wd-q133734426-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "PT"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q133734426"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q133734426",
+      "last_verified": "2026-12-11",
+      "name_en": "OODA",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "international architecture practice based in Portugal",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q133815049-country-codes",
+        "claim-wd-q133815049-external-ids",
+        "claim-wd-q133815049-name-en",
+        "claim-wd-q133815049-practice-type",
+        "claim-wd-q133815049-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q133815049"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q133815049",
+      "last_verified": "2026-12-11",
+      "name_en": "Bigelow and Wadsworth",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q134283229-country-codes",
         "claim-wd-q134283229-external-ids",
         "claim-wd-q134283229-name-en",
@@ -1967,6 +2122,45 @@
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "Czech architecture firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q134776001-country-codes",
+        "claim-wd-q134776001-external-ids",
+        "claim-wd-q134776001-name-en",
+        "claim-wd-q134776001-practice-type",
+        "claim-wd-q134776001-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "FR"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q134776001"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q134776001",
+      "last_verified": "2026-12-11",
+      "name_en": "Crommen & Deltombe",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -2356,6 +2550,45 @@
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "architectural firm in Moscow, Russia; legal entity incorporated in 2008",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q141836989-country-codes",
+        "claim-wd-q141836989-external-ids",
+        "claim-wd-q141836989-name-en",
+        "claim-wd-q141836989-practice-type",
+        "claim-wd-q141836989-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q141836989"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q141836989",
+      "last_verified": "2026-12-11",
+      "name_en": "Riley and Steinback",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -4176,6 +4409,47 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q3419613-country-codes",
+        "claim-wd-q3419613-external-ids",
+        "claim-wd-q3419613-name-en",
+        "claim-wd-q3419613-name-zh",
+        "claim-wd-q3419613-practice-type",
+        "claim-wd-q3419613-region",
+        "claim-wd-q3419613-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q3419613"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q3419613",
+      "last_verified": "2026-12-11",
+      "name_en": "Rapp and Rapp",
+      "name_native": null,
+      "name_zh": "Rapp & Rapp建筑师事务所",
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architectural firm based in Chicago, Illinois, United States",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q3472105-country-codes",
         "claim-wd-q3472105-external-ids",
         "claim-wd-q3472105-name-en",
@@ -4461,6 +4735,46 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q47090228-country-codes",
+        "claim-wd-q47090228-external-ids",
+        "claim-wd-q47090228-name-en",
+        "claim-wd-q47090228-practice-type",
+        "claim-wd-q47090228-region",
+        "claim-wd-q47090228-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q47090228"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q47090228",
+      "last_verified": "2026-12-11",
+      "name_en": "Sugarman & Berger",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "American architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q4739677-external-ids",
         "claim-wd-q4739677-name-en",
         "claim-wd-q4739677-practice-type",
@@ -4492,6 +4806,42 @@
       "practice_type": "architecture_firm",
       "region": "unknown",
       "summary_en": "London-based architectural practice",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q4787001-external-ids",
+        "claim-wd-q4787001-name-en",
+        "claim-wd-q4787001-practice-type",
+        "claim-wd-q4787001-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q4787001"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q4787001",
+      "last_verified": "2026-12-11",
+      "name_en": "architectsAlliance",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "unknown",
+      "summary_en": "Toronto-based architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -5404,6 +5754,46 @@
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "US-based architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q56288472-country-codes",
+        "claim-wd-q56288472-external-ids",
+        "claim-wd-q56288472-name-en",
+        "claim-wd-q56288472-practice-type",
+        "claim-wd-q56288472-region",
+        "claim-wd-q56288472-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "GB"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q56288472"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q56288472",
+      "last_verified": "2026-12-11",
+      "name_en": "Peddie & Kinnear",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Scottish architectural practice of John Dick Peddie (born 1824) and Charles George Hood Kinnear (born 1830)",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -6528,6 +6918,45 @@
     },
     {
       "claim_ids": [
+        "claim-wd-q7431248-country-codes",
+        "claim-wd-q7431248-external-ids",
+        "claim-wd-q7431248-name-en",
+        "claim-wd-q7431248-practice-type",
+        "claim-wd-q7431248-region"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q7431248"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q7431248",
+      "last_verified": "2026-12-11",
+      "name_en": "Schickel & Ditmars",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
         "claim-wd-q7494520-country-codes",
         "claim-wd-q7494520-external-ids",
         "claim-wd-q7494520-name-en",
@@ -6645,6 +7074,46 @@
       "practice_type": "architecture_firm",
       "region": "north_america",
       "summary_en": "American architecture and urban design company",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q7679502-country-codes",
+        "claim-wd-q7679502-external-ids",
+        "claim-wd-q7679502-name-en",
+        "claim-wd-q7679502-practice-type",
+        "claim-wd-q7679502-region",
+        "claim-wd-q7679502-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "US"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q7679502"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q7679502",
+      "last_verified": "2026-12-11",
+      "name_en": "Taliesin Associated Architects",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "north_america",
+      "summary_en": "former Frank Lloyd Wright associated firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
@@ -7001,6 +7470,46 @@
       "practice_type": "architecture_firm",
       "region": "europe",
       "summary_en": "former architectural firm",
+      "summary_zh": "",
+      "verification_status": "verified"
+    },
+    {
+      "claim_ids": [
+        "claim-wd-q818259-country-codes",
+        "claim-wd-q818259-external-ids",
+        "claim-wd-q818259-name-en",
+        "claim-wd-q818259-practice-type",
+        "claim-wd-q818259-region",
+        "claim-wd-q818259-summary-en"
+      ],
+      "confidence": 0.6,
+      "country_codes": [
+        "NL"
+      ],
+      "dissolved": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "entity_type": "practice",
+      "external_ids": {
+        "wikidata": "Q818259"
+      },
+      "founded": {
+        "earliest": null,
+        "latest": null,
+        "precision": "unknown",
+        "value": null
+      },
+      "id": "practice-wd-q818259",
+      "last_verified": "2026-12-11",
+      "name_en": "Benthem Crouwel Architects",
+      "name_native": null,
+      "name_zh": null,
+      "practice_type": "architecture_firm",
+      "region": "europe",
+      "summary_en": "Dutch architectural firm",
       "summary_zh": "",
       "verification_status": "verified"
     },
