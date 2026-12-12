@@ -105,7 +105,7 @@ EXPECTED_NEW_PERIOD_ASSIGNMENTS = {
     "work-wd-q917274": "1980_1999",
 }
 PRIOR_PERIOD_ASSIGNMENT_SHA256 = (
-    "e97cf47c4dce101e4c1e0e0851bbe619632c590aaf41f1a7cce13cb82d21baf0"
+    "777f8c26781c2da1f8181e5ac1c4db3752c991e8e5c3a826fa6e15abfc237080"
 )
 NEW_WORK_TYPE_AUTHORITY_QIDS = {
     "Q2977",
@@ -130,7 +130,7 @@ NEW_WORK_TYPE_AUTHORITY_QIDS = {
     "Q11315",
 }
 NEW_WORK_TYPE_WORK_IDS_SHA256 = (
-    "a1b98aa8a4a0a90819dca18200118f4e1db5867fd817014ed186d45290ef0956"
+    "5844031ca6f6ea3cba0abec714749fc033dd3e2a30697d72906c95c61af6d40f"
 )
 
 
@@ -232,7 +232,7 @@ def minimal_lineage_snapshot(
             "seed": "fixture",
             "seed_sha256": "fixture",
         },
-        "snapshot_id": "wikidata-hydration-2026-12-11-f98f804d5a1c",
+        "snapshot_id": "wikidata-hydration-2026-12-12-7875ef2bd7c6",
         "source_id": "wikidata",
     }
 
@@ -970,7 +970,7 @@ class WikidataPilotTests(unittest.TestCase):
                     next(iter(self.authority_snapshots)),
                 )
         affected_ids.sort()
-        self.assertEqual(len(affected_ids), 2514)
+        self.assertEqual(len(affected_ids), 3026)
         self.assertEqual(
             hashlib.sha256(
                 json.dumps(
@@ -990,7 +990,7 @@ class WikidataPilotTests(unittest.TestCase):
         }
         self.assertEqual(
             statuses,
-            {"mapped_exact": 7773, "unmapped": 3083, "ambiguous": 223},
+            {"mapped_exact": 9737, "unmapped": 3083, "ambiguous": 259},
         )
 
     def test_automatic_records_remain_candidates(self):
@@ -1159,25 +1159,25 @@ class WikidataPilotTests(unittest.TestCase):
             sort_keys=True,
             separators=(",", ":"),
         ).encode("utf-8")
-        self.assertEqual(len(prior_assignments), 8256)
+        self.assertEqual(len(prior_assignments), 9775)
         self.assertEqual(
             hashlib.sha256(prior_payload).hexdigest(),
             PRIOR_PERIOD_ASSIGNMENT_SHA256,
         )
         self.assertEqual(
             sum(period != "unknown" for period in assignments.values()),
-            8317,
+            9836,
         )
         self.assertEqual(
             sum(period == "unknown" for period in assignments.values()),
-            2762,
+            3243,
         )
         self.assertEqual(
             sum(
                 claim["predicate"] == "field_period"
                 for claim in self.catalog["claims"]
             ),
-            8317,
+            9836,
         )
 
     def test_raw_lineage_edges_never_become_mentorship(self):
