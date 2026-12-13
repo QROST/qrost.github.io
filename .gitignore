@@ -74,5 +74,9 @@ demos/architecture-history/assets/data/catalog/
 # Makoauto is archived off-site. Keep local source photos out of version control.
 demos/makoauto/assets/photos/
 
+# ai-art-preso: local raw PDFs/PNGs and research drafts, never deployed
+/demos/ai-art-preso/source/
+/demos/ai-art-preso/tmp/
+
 AGENTS.md
 .claude/
