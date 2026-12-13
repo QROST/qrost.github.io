@@ -143,6 +143,16 @@
       "sitemap": true
     },
     {
+      "path": "demos/ai-art-preso/index.html",
+      "kind": "prototype",
+      "status": "prototype",
+      "published": true,
+      "indexable": false,
+      "canonical": "https://qrost.github.io/demos/ai-art-preso/",
+      "metadata": "noindex",
+      "sitemap": false
+    },
+    {
       "path": "demos/cat-and-mouse/tools/visual-harness.html",
       "kind": "test-harness",
       "status": "internal-tool",

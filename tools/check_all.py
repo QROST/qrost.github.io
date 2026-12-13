@@ -64,6 +64,7 @@ GATES = (
     Gate("wfoe-china", "build mutation tests", (sys.executable, "-m", "unittest", "discover", "-s", "demos/wfoe-china/tests", "-p", "test_*.py")),
     Gate("pebble-beach-2026", "guide contract and cache tokens", (sys.executable, "demos/pebble-beach-2026/tools/build.py", "--check")),
     Gate("pebble-beach-2027", "guide contract and cache tokens", (sys.executable, "demos/pebble-beach-2027/tools/build.py", "--check")),
+    Gate("ai-art-preso", "deck contract and cache tokens", (sys.executable, "demos/ai-art-preso/tools/build.py", "--check")),
     Gate("visual-page", "cache tokens", ("node", "demos/visual-page/tools/stamp-cache.mjs", "--check")),
     Gate("neon-abyss", "cache tokens", ("node", "demos/neon-abyss/tools/stamp-cache.mjs", "--check")),
     Gate("generative-art", "pre-module fallback and reduced motion", ("node", "demos/visual-page/tools/check-module-watchdog.mjs")),

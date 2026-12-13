@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('qrost-ai-art-preso-theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <title>从 DeepDream 到世界模型 (2015–2026) | CuriousArc</title>
+  <meta name="description" content="给设计与艺术学生的双语视觉课。用工作室原作、生成案例和互动取景练习，观察 AI 如何改变图像、影像和空间。">
+  <meta property="og:title" content="从 DeepDream 到世界模型 · CuriousArc">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qrost.github.io/demos/ai-art-preso/">
+  <meta property="og:image" content="https://qrost.github.io/demos/ai-art-preso/assets/img/works/studio-cover.webp">
+  <meta property="og:description" content="用工作室原作、案例选帧和交互练习，观察 AI 如何改变图像、影像和空间。">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../favicon.svg">
+  <link rel="canonical" href="https://qrost.github.io/demos/ai-art-preso/">
+  <link rel="stylesheet" href="assets/css/deck.css?v=e09095bba1">
+</head>
+<body data-view="deck">
+  <a class="skip-link visually-hidden" href="#deck-main">跳到演示正文</a>
+
+  <header class="deck-chrome">
+    <div class="chrome-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../../index.html">CuriousArc</a>
+        <span class="deck-label" data-i18n="deckLabel">2015–2026 AI 视觉、空间与艺术演进</span>
+        <span class="status-pill" data-i18n="statusBadge">设计与艺术课</span>
+      </div>
+      <nav class="chrome-controls" aria-label="演示控制栏">
+        <button id="mode-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="modeBtn">长卷阅读</button>
+        <button id="outline-toggle" class="ctrl-btn" type="button" data-i18n="outlineBtn">目录</button>
+        <button id="notes-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="notesBtn">讲稿备注</button>
+        <button id="fullscreen-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="fullscreenBtn">全屏</button>
+        <button id="print-btn" class="ctrl-btn" type="button" data-i18n="printBtn">打印 / PDF</button>
+        <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="切换深色模式" title="切换深色模式" aria-pressed="false">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="deck-main" class="deck-main" tabindex="-1">
+    <p id="deck-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <div id="deck-stage" class="deck-stage">
+      <article class="slide-card">
+        <header class="slide-header">
+          <div class="slide-top-row">
+            <span class="slide-kicker">2015 — 2026</span>
+            <span class="act-pill">序幕 · 画面里的选择</span>
+          </div>
+          <h1 class="slide-title">从 DeepDream 到世界模型：AI 视觉、空间与艺术演进</h1>
+          <p class="slide-lead">当机器参与创作，你想保留画面里的什么？</p>
+        </header>
+      </article>
+    </div>
+  </main>
+
+  <footer class="deck-footer">
+    <div class="footer-inner">
+      <div class="nav-pair">
+        <button id="prev-slide" class="ctrl-btn" type="button" data-i18n="prevBtn">上一页</button>
+        <button id="next-slide" class="ctrl-btn" type="button" data-i18n="nextBtn">下一页</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="slide-counter" class="slide-counter">01 / 46</span>
+          <span>← / → · O · M · N · F</span>
+        </div>
+        <progress id="deck-progress" class="deck-progress" value="1" max="46" aria-label="演示进度"></progress>
+      </div>
+      <div id="slide-dots" class="slide-dots" aria-label="幻灯片页码"></div>
+    </div>
+  </footer>
+
+  <dialog id="outline-dialog" class="outline-dialog" closedby="any" aria-labelledby="outline-title">
+    <div class="dialog-head">
+      <h1 id="outline-title" class="dialog-title">演讲目录与六幕结构</h1>
+      <form method="dialog">
+        <button id="outline-close" class="ctrl-btn" value="close">关闭</button>
+      </form>
+    </div>
+    <div id="outline-body" class="outline-body"></div>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="dialog-head">
+      <h1 id="lightbox-title" class="dialog-title"></h1>
+      <form method="dialog">
+        <button id="lightbox-close" class="ctrl-btn" value="close">关闭放大图</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <span id="lightbox-meta" class="placard-meta"></span>
+      <a id="lightbox-source" class="source-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+  </dialog>
+
+  <script src="assets/js/diagrams.js?v=017bfa688c"></script>
+  <script src="assets/js/timeline.js?v=35577c246d"></script>
+  <script src="assets/js/slides.js?v=531ce7526a"></script>
+  <script src="assets/js/deck.js?v=4407cc6392"></script>
+</body>
+</html>
