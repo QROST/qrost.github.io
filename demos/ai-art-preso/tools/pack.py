@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the built lecture and six local videos for offline viewing."""
+"""Package the built lecture and five local videos for offline viewing."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
 
 DEMO = Path(__file__).resolve().parents[1]
-FILMS = ("coke", "sora", "wan", "genie3", "atlas", "genie4")
+FILMS = ("coke", "sora", "genie3", "atlas", "genie4")
 ASSETS = ("assets/js/*.js", "assets/css/*.css", "assets/img/works/*.webp")
 
 

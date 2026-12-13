@@ -81,11 +81,11 @@ test('scrub, inspect a detail, dismiss overlays and filter the timeline',async (
 
 test('controls respond to input and preserve independent choices',async({page})=>{
   await show(page,'latent-diffusion');
-  await page.locator('.diffusion-controls button').first().click();
-  await expect(page.locator('.diffusion-canvas')).toHaveCSS('opacity','1');
-  await page.locator('.diffusion-controls button').nth(4).click();
-  await expect(page.locator('.diffusion-canvas')).toHaveCSS('opacity','0');
+  await expect(page.locator('[data-slot=diffusion-still] strong')).toHaveText('TEMP');
+  await expect(page.locator('article canvas')).toHaveCount(0);
   await show(page,'sam');
+  await expect(page.locator('article img').first()).toHaveAttribute('src',/recognition-munch/);
+  await page.locator('.era-tabs button').last().click();
   await page.locator('.wipe input').press('Home');
   await expect(page.locator('.wipe-frame')).toHaveCSS('--cut','0%');
   await show(page,'multimodal-web');
@@ -136,7 +136,7 @@ test('compare the same four convolution responses under three pooling rules',asy
 
 test('pending material stays visible in the outline, tabs and matched screens',async({page})=>{
   await page.locator('#outline-toggle').click();
-  await expect(page.locator('.outline-name .temp-tag')).toHaveCount(9);
+  await expect(page.locator('.outline-name .temp-tag')).toHaveCount(12);
   await page.keyboard.press('Escape');
   await show(page,'depth-cave-and-print');
   await expect(page.locator('.gallery-grid img')).toHaveCount(3);
@@ -153,18 +153,63 @@ test('pending material stays visible in the outline, tabs and matched screens',a
 
 test('film posters work without media files and still selection survives tab changes', async({page})=>{
   await page.route('**/*.mp4',route=>route.abort());
-  await show(page,'wan');
+  await show(page,'sora');
   const tabs=page.locator('.era-tabs button');
   await expect(page.locator('.film-stage video')).not.toHaveAttribute('src',/.+/);
   await page.locator('.film-poster').click();
   await expect(page.locator('.film-message')).toBeVisible();
   await expect(page.locator('.film-card .source-link')).toHaveAttribute('href',/openai.com/);
-  await tabs.last().click();
-  await page.locator('.still-btn').nth(2).click();
   await tabs.nth(1).click();
-  await expect(page.locator('[data-film=wan]')).toBeVisible();
+  await page.locator('.still-btn').nth(2).click();
   await tabs.last().click();
-  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-wan-3/);
+  await expect(page.locator('[data-slot=sora-studio]')).toBeVisible();
+  await tabs.nth(1).click();
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-sora-3/);
   await page.locator('#lang-toggle').click();
-  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-wan-3/);
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-sora-3/);
+});
+
+test('keep the cycle visible and connect patch size to one layer of memory',async({page})=>{
+  await show(page,'cyclegan-studios');
+  const steps = page.locator('.era-tabs').first().locator('button');
+  for (let i=0;i<4;i++) {
+    await steps.nth(i).click();
+    await expect(page.locator('.cycle-role')).toHaveCount(4);
+  }
+  await expect(page.locator('.diagram-svg')).toContainText('循环一致性');
+  await show(page,'biggan-morph');
+  for (const [i,size] of [128,256,512].entries()) {
+    await page.locator('.size-copy button').nth(i).click();
+    await expect(page.locator('.sample-window canvas')).toHaveAttribute('width',String(size));
+    await expect(page.locator('.memory-number')).toContainText((4*4**i)+' MiB');
+    await expect(page.locator('.memory-scale .filled')).toHaveCount(4**i);
+  }
+});
+
+test('open the storyboard, vary LoRA strength and review the Blender model',async({page})=>{
+  await show(page,'cai-guo-qiang');
+  await expect(page.locator('.story-shot')).toHaveCount(8);
+  await page.locator('.story-shot').nth(2).click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-step-3/);
+  await page.keyboard.press('Escape');
+  await show(page,'lora-studio');
+  await page.locator('.era-tabs button').nth(3).click();
+  await page.locator('.sequence input').press('End');
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/flower-100/);
+  await show(page,'masterpiece');
+  await expect(page.locator('.film-actions button')).toHaveCount(15);
+  await expect(page.locator('.ai-cue')).toHaveCount(3);
+  await expect(page.locator('.ai-cue').last()).toContainText('01:19.4');
+  await show(page,'splat');
+  for (let i=0;i<3;i++) {
+    await page.locator('.era-tabs button').nth(i).click();
+    await expect(page.locator('.diagram-svg')).toBeVisible();
+  }
+  await show(page,'astra-blender');
+  await page.locator('.studio-step').last().click();
+  await expect(page.locator('.studio-preview img')).toHaveAttribute('src',/astra-finish/);
+  await page.locator('.studio-return').click();
+  await expect(page.locator('.studio-preview img')).toHaveAttribute('src',/astra-model/);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.tl-list')).toBeVisible();
 });

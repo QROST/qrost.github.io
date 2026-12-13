@@ -28,7 +28,7 @@ DEMO_ASSETS = (
 EXPECTED_CANONICAL = "https://qrost.github.io/demos/ai-art-preso/"
 WORKS_DIR = DEMO_DIR / "assets/img/works"
 MAX_WEBP_BYTES = 350 * 1024
-MAX_WORKS_TOTAL_BYTES = 12 * 1024 * 1024
+MAX_WORKS_TOTAL_BYTES = 13 * 1024 * 1024
 FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf", ".mp4", ".mov", ".webm"}
 # Avoid publishing the excluded client and project names in the checker itself.
 # Each entry records the length and SHA-256 of a lower-case ASCII substring.

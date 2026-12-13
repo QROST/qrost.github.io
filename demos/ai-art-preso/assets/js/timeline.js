@@ -116,6 +116,12 @@
         en: { name: 'PointNet', summary: 'The model recognizes a shape regardless of the order of the input points.', delta: 'The same point set can be used to identify an object and label its parts.' }
       },
       {
+        id: 'mask-rcnn', year: 2017, date: '2017.03', lane: 'perception', org: 'He et al. / FAIR',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/1703.06870',
+        zh: { name: 'Mask R-CNN（实例分割）', summary: '给每个物体描出独立的轮廓。', delta: '两个人牵着手走路，还能单独选中其中一人吗？' },
+        en: { name: 'Mask R-CNN', summary: 'The model predicts a mask for each object.', delta: 'Can you select just one of two people holding hands?' }
+      },
+      {
         id: 'cyclegan', year: 2017, date: '2017.03', lane: 'generation', org: 'UC Berkeley',
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1703.10593',
         zh: { name: 'CycleGAN（无配对图像域转换）', summary: '利用循环一致性损失，无需逐张配对即可学习跨域转译。', delta: '大幅降低建筑立面/画风数据集的收集门槛。' },
@@ -155,8 +161,8 @@
       {
         id: 'biggan', year: 2018, date: '2018.09', lane: 'generation', org: 'Brock et al.',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/1809.11096',
-        zh: { name: 'BigGAN（按类别生成）', summary: '根据类别和随机输入合成图像。', delta: '收紧随机输入的范围，观察清晰度与多样性怎样变化。' },
-        en: { name: 'BigGAN', summary: 'The model generates images from a class label and a noise sample.', delta: 'Restrict the noise range and compare fidelity with variety.' }
+        zh: { name: 'BigGAN（高分辨率生成）', summary: '团队分阶段验证了 128、256 和 512 像素的正方形图像生成。', delta: '当边长翻倍时，同一层要保存多少个数？' },
+        en: { name: 'BigGAN', summary: 'The team trained models at 128, 256 and 512 pixels square.', delta: 'If the side length doubles, how many values must the same layer store?' }
       },
       {
         id: 'stylegan', year: 2018, date: '2018.12', lane: 'generation', org: 'NVIDIA',
@@ -241,12 +247,6 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2204.14198',
         zh: { name: 'Flamingo（图文示例学习）', summary: '在同一段输入里交替提供图片与文字。', delta: '先示范几条图注，再为新图配文。' },
         en: { name: 'Flamingo', summary: 'Interleaved images and text give a model examples of a task.', delta: 'Show a few captioned images, then ask for a new caption.' }
-      },
-      {
-        id: 'jepa-2022', year: 2022, date: '2022.06', lane: 'world', org: 'Yann LeCun',
-        key: true, studioWork: false, url: 'https://openreview.net/pdf/315d43ba26f55357a84cec9a7ed15a6610094f79.pdf',
-        zh: { name: 'JEPA（联合嵌入预测架构）', summary: 'LeCun 提出在特征空间预测场景的变化。', delta: '判断物体会往哪里走，需要画出每一片树叶吗？' },
-        en: { name: 'JEPA', summary: 'LeCun proposes predicting how a scene changes in a learned feature space.', delta: 'Do you need to draw every leaf to predict where an object will go?' }
       },
       {
         id: 'stable-diffusion', year: 2022, date: '2022.08', lane: 'generation', org: 'Stability AI / CompVis',
@@ -407,12 +407,6 @@
         en: { name: 'Cosmos', summary: 'The platform uses video generation to simulate physical scenes.', delta: 'Compare visibility in simulated driving scenes under different weather conditions.' }
       },
       {
-        id: 'wan21', year: 2025, date: '2025.02', lane: 'time', org: 'Wan Team / Alibaba',
-        key: true, studioWork: false, url: 'https://github.com/Wan-Video/Wan2.1',
-        zh: { name: '万相 Wan2.1', summary: '团队公开了文字生成视频和图像生成视频的模型权重。', delta: '给同一张起始图写两种镜头运动，比较画面变化。' },
-        en: { name: 'Wan2.1', summary: 'The team released model weights for text-to-video and image-to-video generation.', delta: 'Try two camera moves with one starting image.' }
-      },
-      {
         id: 'vggt', year: 2025, date: '2025.03', lane: 'spatial', org: 'Oxford / Meta',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2503.11651',
         zh: { name: 'VGGT（视觉几何基础模型）', summary: '单个前馈网络同时预测相机参数、深度图、点图与三维轨迹。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
@@ -423,12 +417,6 @@
         key: true, studioWork: false, url: 'https://openai.com/index/introducing-4o-image-generation/',
         zh: { name: 'GPT-4o 图像生成', summary: '在对话中生成图像，继续用文字描述修改要求。', delta: '每次只改一处，检查其他细节是否也发生了变化。' },
         en: { name: 'GPT-4o image generation', summary: 'Generate an image in a conversation and request revisions in later turns.', delta: 'Request one change at a time and check what else moved.' }
-      },
-      {
-        id: 'vjepa2-dreamer4', year: 2025, date: '2025.06', lane: 'world', org: 'Meta',
-        key: true, studioWork: false, url: 'https://arxiv.org/abs/2506.09985',
-        zh: { name: 'V-JEPA 2（视频预测）', summary: '从视频学习预测场景特征，加入动作信息后可用于机器人规划。', delta: '试着预测手把杯子推向一边后，桌面会发生什么变化。' },
-        en: { name: 'V-JEPA 2', summary: 'The model learns to predict video features. An action-conditioned version supports robot planning.', delta: 'Predict what changes when a hand pushes a cup across a table.' }
       },
       {
         id: 'genie3', year: 2025, date: '2025.08', lane: 'world', org: 'Google DeepMind',
@@ -461,12 +449,6 @@
         en: { name: 'LingBot-World', summary: 'The team released an interactive video world model and code.', delta: 'Steer the camera and watch occlusions and distant scenery change.' }
       },
       {
-        id: 'vjepa21', year: 2026, date: '2026.03', lane: 'world', org: 'Mur-Labadia et al.',
-        key: false, studioWork: false, url: 'https://arxiv.org/abs/2603.14482',
-        zh: { name: 'V-JEPA 2.1（视频特征）', summary: '模型从图像和视频学习局部特征，研究者用相近的颜色显示相似的特征。', delta: '在论文图 1 中追踪跳水者，身体上的颜色会随动作移动吗？' },
-        en: { name: 'V-JEPA 2.1', summary: 'The model learns local features from images and video. Researchers use similar colors to show similar features.', delta: 'Follow the diver in Figure 1. Do the colors move with the body?' }
-      },
-      {
         id: 'leworldmodel', year: 2026, date: '2026.03', lane: 'world', org: 'Maes et al.',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2603.19312',
         zh: { name: 'LeWorldModel（特征预测）', summary: '用像素图像端到端训练预测模型。', delta: '模型学习下一时刻的场景特征，可用于规划。' },
@@ -489,6 +471,12 @@
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2607.07534',
         zh: { name: 'LingBot-World 2.0', summary: '加入了更多角色动作和文字触发的场景事件。', delta: '改变一个事件，检查角色和背景能否保持连贯。' },
         en: { name: 'LingBot-World 2.0', summary: 'The follow-up model supports more actions and text-driven events.', delta: 'Change one event and check continuity in the character and setting.' }
+      },
+      {
+        id: 'astra-blender', year: 2026, date: '2026.09', lane: 'spatial', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://developers.openai.com/blog/architectural-visualization-with-astra',
+        zh: { name: 'GPT-6 Astra 与 Blender', summary: 'Astra 在 Codex 中编写脚本，调用 Blender 建模并查看渲染结果。', delta: '把客厅改得更有生活气息，你会动灯光、材质还是道具？' },
+        en: { name: 'GPT-6 Astra and Blender', summary: 'Astra scripts an editable Blender scene in Codex and inspects the renders.', delta: 'What makes a living room feel occupied? Try lighting, materials or props.' }
       },
       {
         id: 'atlas', year: 2026, date: '2026.09', lane: 'spatial', org: 'World Labs',

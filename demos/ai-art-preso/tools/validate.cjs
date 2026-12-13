@@ -40,8 +40,8 @@ function mediaManifest(lang) {
 }
 const manifest = mediaManifest('zh');
 assert.deepEqual(manifest,mediaManifest('en'),'Mismatched media in translation');
-assert.deepEqual(manifest.films,['atlas','coke','genie3','genie4','sora','wan']);
-assert.equal(manifest.slots.length,12);
+assert.deepEqual(manifest.films,['atlas','coke','genie3','genie4','sora']);
+assert.equal(manifest.slots.length,16);
 const html = fs.readFileSync('index.html','utf8');
 assert.ok(html.includes('01 / '+slides.length+'<') && html.includes('max="'+slides.length+'"'), 'Update the HTML fallback count');
 

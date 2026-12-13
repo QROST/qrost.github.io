@@ -2,13 +2,13 @@
 
 文件名对应 `assets/img/works/` 中的 WebP，省略扩展名。页码从 1 开始，裁切坐标从原图左上角 (0, 0) 起算，单位为像素。原讲稿、工作室试验和第三方案例分别署名。
 
-下列许可仅涵盖注明的材料。代码、模型、论文和示例图可能各有许可。尤其是艺术家项目页、Huggy 插画、可画海报、广告片、演示视频及选帧，未核实独立的公开再分发许可。对外分发前请逐项确认权利，保留作者、来源、修改说明及适用许可。
+下列许可仅涵盖注明的材料。代码、模型、论文和示例图可能各有许可。尤其是艺术家项目页、检测与分割样图、Huggy 插画、可画海报、官方案例图、广告片、演示视频及选帧，未核实独立的公开再分发许可。对外分发前请逐项确认权利，保留作者、来源、修改说明及适用许可。
 
 The names below refer to WebP files in `assets/img/works/`. Each license applies only to the material identified. Check permissions for images, films and stills separately from software and model licenses. Keep attribution, source links, change notes and applicable licenses with the material.
 
 ## 原讲稿 · Lecture archive
 
-[本地提取脚本](tools/extract.mjs)可重做 17 张 PDF 内嵌图和 6 张 PNG 图版。原稿与工作文件保留在 Git 忽略的 `source/` 和 `tmp/` 中。表内页码指原稿，方便从网页课件回查。
+[本地提取脚本](tools/extract.mjs)可重做 17 张 PDF 内嵌图和 9 张 PNG 图版。原稿与工作文件保留在 Git 忽略的 `source/` 和 `tmp/` 中。表内页码指原稿，方便从网页课件回查。
 
 | PDF 页 | 图版 | 作品与署名 |
 | --- | --- | --- |
@@ -23,70 +23,111 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 | 51–54 | `sciarc-p51-panorama`、`sciarc-p52-depth-color`、`sciarc-p53-ue4-fire`、`print-white`、`unreal-still` | 同组全景、深度、Unreal Engine 4 与实体打印 |
 | 60–61、75–78 | `aerial-source`、`aerial-paint`、`hall-room`、`photogram-p75-entanglement`、`deep-hallucination-flow`、`hall-middle`、`hall-last` | Addin Cui，[Deep Hallucination](https://www.youtube.com/watch?v=rNTKPqRTXDs) 及相关试验。走廊沿用原稿顺序，未推断帧率 |
 | 64、67–68、70–71 | `stereo-p64-vr`、`stereo-p67-continuous`、`photogram-sphere`、`scan-front`、`photogram-fail` | 原讲稿的双目、视点分布及摄影测量示例 |
-| 91–92 | `biggan-p91`、`biggan-p92-morph` | [Brock 等，BigGAN](https://arxiv.org/abs/1809.11096) 样本与类别插值教学图 |
-| 102–104 | `kinch-p102-domains`、`kinch-p103-patches`、`kinch-p104-result` | Kinch 提供的卫星地貌与博斯《人间乐园》CycleGAN 试验 |
+| 102–104 | `kinch-p102-domains`、`kinch-p103-patches`、`kinch-p104-result` | Kinch 提供的卫星地貌与博斯《人间乐园》CycleGAN 试验。结果图经过 AI 修复，处理范围见下文 |
 | 109、111、113–115 | `sciarc-3dgan-tower`、`voxels-only`、`sciarc-3dgan-robot-arm`、`sciarc-3dgan-elev`、`timber-open` | Addin Cui & team，SCI-Arc，2019。体素、木塔、机械臂组装与立面 |
-| 117–118、120 | `warhol-banana`、`venice-vqgan-banana`、`instant-ngp-2022` | Andy Warhol 香蕉图像、Ruy Klein 威尼斯双年展项目（2021）及 Addin Cui 的 Instant-NGP 试验（2022） |
+| 117–118 | `warhol-banana`、`venice-vqgan-banana` | Andy Warhol 香蕉图像及 Ruy Klein 威尼斯双年展项目（2021） |
 
-**历史裁片 · Reproducing the crops.** 以下三张母版可从 Git 提交 `cd971887d5d79a453a1068f52d04df7f47f9cc16` 的 `demos/ai-art-preso/assets/img/works/` 取回。以下操作在 FFmpeg 解码为 RGB24 后完成，坐标对应母版像素，保留原分辨率。
+**重制与修复 · AI-assisted remakes.** 以下三张课件图版均用 Image 根据旧稿重制。
+
+- `brick`、`sprout` 参照 2023 年 PNG 讲稿第 4 页的砌砖与育苗图，分别重制为 1280 × 960 的教学图。
+- `kinch-p104-result` 参照 PDF 第 104 页结果拼贴，去掉带数字 16 的白色圆圈并补绘被遮挡的纹理，课件图为 1280 × 953。重制可能影响其他局部纹理，研究原始生成细节时请以原稿为准。
+
+**历史裁片 · Reproducing the crops.** 三张母版可从 Git 提交 `cd971887d5d79a453a1068f52d04df7f47f9cc16` 的 `demos/ai-art-preso/assets/img/works/` 取回。以下操作在 FFmpeg 解码为 RGB24 后完成，坐标对应母版像素，保留原分辨率。
 
 - PDF 31 的 `sciarc-p31-style.webp` 逆时针旋转 90°，得到 `relief-wide`（650 × 406），无损编码。
 - PDF 54 的 `sciarc-vr-print-pair.webp`（1360 × 765）从 (0, 0) 取 680 × 765 的 `print-white`，从 (680, 191) 取 680 × 383 的 `unreal-still`，去掉虚拟场景上下黑边。两图使用精确裁切和无损编码。
 - PDF 111 的 `sciarc-3dgan-voxels.webp`（1360 × 797）从 (0, 0) 取 1058 × 797 的 `voxels-only`，移去最右侧重复实物，保留全部体素。使用 `cwebp -m 6 -sharp_yuv -q 96`。
 
-**PNG 讲稿 · 2023.** 原图均为 1600 × 900。下列图版由脚本直接提取。
+**PNG 讲稿 · 2023.** 原图均为 1600 × 900。
 
-- 第 4 页的 `brick` 和 `sprout` 为砌砖与育苗局部。第 9 页的 `cai-workflow` 为 [Cai Studio / E.I. Art 的 cAI™](https://caiguoqiang.com/projects/projects-2023/) 流程整页，保留三栏与回箭头。脚本仅对这张核过内容的页面做全幅转码。
-- 第 28 页的 `blocks-proposal`、`blocks-variation`、`blocks-curve` 只取木块图像区域。课堂另备 `remake-a` 和 `remake-b`，依次依据两个原始小样重制。两张 1254 × 1254 的教学图均全幅转码，木纹、接缝及部分轮廓有变化。历史试验以原始小样为准。
+- 第 9 页展示 [Cai Studio / E.I. Art 的 cAI™ 工作流程](https://caiguoqiang.com/projects/projects-2023/)。课件从中间竖带取出八幅图。按原先自上而下的顺序改为横向阅读，图版依次为 `cai-step-1`、`cai-step-2`、`cai-step-3`、`cai-step-4`、`cai-step-5`、`cai-step-6`、`cai-step-7`、`cai-step-8`。中英文步骤说明为课程改写。
+- 第 28 页的 `blocks-proposal` 为木块起点，取自 (604, 284) 起 256 × 228 的图像区域。另两张 `remake-a` 和 `remake-b` 为依据同页曲面小样重制的 1254 × 1254 教学图。木纹、接缝及局部轮廓有变化。
 
 ## 档案与装置 · Archives and installations
 
 **Refik Anadol.** [Archive Dreaming](https://refikanadol.com/works/archive-dreaming/)（2017）项目页的[第 5 图](https://refikanadol.com/wp-content/uploads/2018/03/Portraits-from-Archive-2400x1350.jpg)与[第 6 图](https://refikanadol.com/wp-content/uploads/2018/03/Hallucinations-01.png)分别是 SALT Research 的档案肖像 `refik-archive` 和 DCGAN 的假想文献 `refik-dcgan`。两组材料没有一一对应关系。两图均全幅缩至 1600 像素宽。
 
-以下三张展场照片均 © Refik Anadol，经 Wikimedia Commons 提供。原图及课件 WebP 均采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，保留全幅，只调整尺寸及格式。
+以下四张展场照片均 © Refik Anadol，经 Wikimedia Commons 提供。原图及课件 WebP 均采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，保留全幅，只调整尺寸及格式。
 
 | 图版 | 展览与摄影来源 | 放映尺寸 |
 | --- | --- | --- |
 | `refik-2017` | [Archive Dreaming](https://commons.wikimedia.org/wiki/File:Archive_Dreaming_by_Refik_Anadol.jpg)，SALT Galata，2017 | 640 × 360 |
+| `refik-wdch` | [WDCH Dreams](https://commons.wikimedia.org/wiki/File:WDCH_Dreams_by_Refik_Anadol.jpg)，[迪士尼音乐厅外墙投影](https://refikanadol.com/works/wdch-dreams/)，洛杉矶，2018 | 1550 × 1034 |
 | `refik-2019` | [Machine Hallucination](https://commons.wikimedia.org/wiki/File:Machine_Hallucinations-Artechouse_NYC_by_Refik_Anadol.jpg)，ARTECHOUSE NYC，2019 | 1600 × 900 |
 | `motion-gallery-unsupervised` | [Unsupervised](https://commons.wikimedia.org/wiki/File:Unsupervised_by_Refik_Anadol.jpg)，[MoMA](https://www.moma.org/calendar/exhibitions/5535)，2022 | 2048 × 1080 |
 
-**Gerry Li.** [Generated Memories – Hong Kong，CVPR Art 2026](https://www.thecvf-art.com/project.php?artist=gerry-li&id=955&year=2026)。`gs-studio` 为[幕后制作](https://www.thecvf-art.com/images/2026/gerry-li/art_6a0e6430ab746.jpg)，`gs-install` 为 [360° LED 装置现场](https://www.thecvf-art.com/images/2026/gerry-li/art_6a0e625df147c.jpg)。两张均为原尺寸全幅转码。
+**Refik Anadol Studio，2024**。[Large Nature Model — Living Art](https://refikanadol.com/works/large-nature-model-living-art/)，NVIDIA GTC。图版 `refik-nature` 取自作者官网的[舞台现场](https://refikanadol.com/wp-content/uploads/2024/06/GTC-2024-01-1-2400x1347.jpeg)，全幅缩至 1500 × 842。未核实独立公开再分发许可。
 
 ## 图像实验 · Image studies
 
+- **Andrew Brock、Jeff Donahue、Karen Simonyan，2018**。[BigGAN 首稿第 12 页图 6](https://arxiv.org/pdf/1809.11096v1#page=12)。`biggan-sample` 是首排第二张红蘑菇。取出 PDF 对象 453 的 514 × 514 JPEG，四边各裁去 1 像素排版黑边，按原始生成分辨率 512 × 512 无损转码。课堂中的低分辨率对照由同一幅图降采样得到。训练时的内存限制见[表 6](https://arxiv.org/pdf/1809.11096v1#page=18)。
 - **CompVis，2022**。[Stable Diffusion img2img](https://github.com/CompVis/stable-diffusion/tree/21f890f9da3cfbeaba8e2ac3c425ee9e998d5229/assets/stable-samples/img2img) 的 `case-sd-sketch`、`case-sd-a`、`case-sd-b` 依次取自 sketch-mountains-input、mountains-2 和 mountains-3，全幅转码。[示例命令](https://github.com/CompVis/stable-diffusion#image-modification-with-stable-diffusion)设定 strength 0.8。
 - **Lvmin Zhang、Anyi Rao、Maneesh Agrawala，2023**。[ControlNet 涂鸦示例](https://github.com/lllyasviel/ControlNet/blob/ed85cd1e25a5ed592f7d8178495b4483de0331bf/github_page/p8.png)。`case-control-sketch`、`case-control-a`、`case-control-b`、`case-control-c` 分别从 (780, 65)、(1147, 65)、(1147, 432)、(780, 799) 取 356 × 356 的线稿与三张热气球。
-- **Kirillov 等，Meta AI，2023**。[Segment Anything 示例](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/notebooks/automatic_mask_generator_example.ipynb)。`case-sam-photo`、`case-sam-masks` 取自笔记本中 cells[13] 和 cells[22] 的首张已有输出，均从 (10, 10) 取 1550 × 1034，去除白边。
-- **Linoy Tsaban 和 Apolinário，Hugging Face，2024**。[SDXL DreamBooth LoRA 实验](https://huggingface.co/blog/sdxl_lora_advanced_script#experiments-settings-and-results)。Chunte-Lee 绘制 Huggy。`lora-train` 保留[三张原画及图注](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/huggy_dataset_example.png)。`lora-paris-a`、`lora-paris-b` 从[同一提示的两种训练配置](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/adamw_prodigy_comparsion_huggy.png)的 (17, 144)、(557, 144) 各取 512 × 512，依次为 Prodigy、AdamW。`lora-guitar` 从[另一组实验](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/snr_comparison_huggy_s0s1.png)的 (456, 166) 取 512 × 512。四张均无损转码。
 - **Qwen Team，2025**。[Qwen-Image-Edit](https://github.com/QwenLM/Qwen-Image/blob/main/Qwen-Image-Edit.md) 的[海报对照](https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit_en/%E5%B9%BB%E7%81%AF%E7%89%8717.JPG)。`case-edit-original`、`case-edit-title` 从 (32, 209)、(340, 209) 各取 294 × 416，保留 Canva 可画署名。
 
-## 空间与特征 · 3D and feature visualization
+## 检测与分割 · Detection and segmentation
 
-- **Dmitry Tochilkin 等，TripoSR，2024**。[图 1](https://arxiv.org/pdf/2403.02151#page=1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。`space-alt-chair-input`、`space-alt-chair-1`、`space-alt-chair-2`、`space-alt-chair-3` 分别使用 PDF 第 1 页的图像与蒙版 038/039、022/023、024/025、060/061（pdfimages 从 0 编号），合并透明度后转为白底，均为 512 × 512。后三张是单张输入推断出的网格视角。
-- **Assran 等，V-JEPA 2-AC，2025**。[图 10](https://arxiv.org/html/2506.09985v1#S4.F10)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。`jepa-cup` 使用[机械臂搬运粉杯的实拍序列](https://arxiv.org/html/2506.09985v1/assets/mido/traj-pnp-0.jpg)，保留全部八帧，整体缩至 2880 × 354。
-- **Mur-Labadia 等，V-JEPA 2.1，2026**。[图 1](https://arxiv.org/html/2603.14482v1#S0.F1)，论文采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。`jepa-color` 来自 [Meta FAIR 仓库](https://github.com/facebookresearch/vjepa2#v-jepa-21-pre-training)的[完整对照图](https://raw.githubusercontent.com/facebookresearch/vjepa2/main/assets/teaser_screenshot_5dice.png)，仅缩至 1764 × 714 并转码。三行依次是输入、V-JEPA 2 和 2.1 的 PCA 特征着色。未见独立的单图授权，使用时请留意非商业及禁止演绎条款。
+- **Joseph Redmon 等，2015**。[YOLO 预印本图 6](https://arxiv.org/pdf/1506.02640#page=8)。`recognition-munch` 是蒙克《呐喊》中的人物，`recognition-flight` 是把腾空的人误判成飞机的例子。分别从论文第 8 页内嵌拼图的 (16, 12)、(422, 490) 取 606 × 458 和 798 × 452，保留原有检测框与标签。
+- **Kaiming He 等，2017**。[Mask R-CNN 图 2](https://arxiv.org/pdf/1703.06870#page=2)。`recognition-people` 和 `recognition-table` 分别是 COCO 测试示例的首排第二张、第二排第四张。论文第 2 页按长边 3900 像素渲染，再从 (858, 358)、(2075, 816) 分别取 586 × 440、608 × 440，保留原有实例蒙版、边框与标签。
+- **Kirillov 等，Meta AI，2023**。[Segment Anything 示例](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/notebooks/automatic_mask_generator_example.ipynb)。`case-sam-photo`、`case-sam-masks` 取自笔记本中 cells[13] 和 cells[22] 的首张已有输出，均从 (10, 10) 取 1550 × 1034，去除白边。
+
+## LoRA 训练与使用 · Training and applying LoRAs
+
+- **Linoy Tsaban 和 Apolinário，Hugging Face，2024**。[SDXL DreamBooth LoRA 实验](https://huggingface.co/blog/sdxl_lora_advanced_script#experiments-settings-and-results)。Chunte-Lee 绘制 Huggy。`lora-train` 保留[三张原画及图注](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/huggy_dataset_example.png)。`lora-paris-a`、`lora-paris-b` 从[同一提示的两种训练配置](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/adamw_prodigy_comparsion_huggy.png)的 (17, 144)、(557, 144) 各取 512 × 512，依次为 Prodigy、AdamW。`lora-guitar` 从[另一组实验](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/snr_comparison_huggy_s0s1.png)的 (456, 166) 取 512 × 512。四张均无损转码。
+- **Simo Ryu，2022**。[LoRA 插画实验](https://github.com/cloneofsimo/lora/tree/d84074b3e3496f1cfa8a3f49b8b9972ef463b483)的[原始记录](https://github.com/cloneofsimo/lora/blob/d84074b3e3496f1cfa8a3f49b8b9972ef463b483/scripts/make_alpha_gifs.ipynb)固定 Stable Diffusion 2 Base、盆花提示和随机种子 1。图版 `lora-flower-0`、`lora-flower-20`、`lora-flower-40`、`lora-flower-60`、`lora-flower-80` 选自[原动图](https://github.com/cloneofsimo/lora/blob/d84074b3e3496f1cfa8a3f49b8b9972ef463b483/contents/alpha_scale.gif)的第 0、10、20、30、40 帧，强度依次为 0、0.2、0.4、0.6、0.8。动图末帧的强度只有 0.96，故 `lora-flower-100` 取自实验记录里强度 1.0、种子 1 的 PNG 输出。六图均以 512 × 512 全幅转码。仓库附 [Apache 2.0 许可](https://github.com/cloneofsimo/lora/blob/d84074b3e3496f1cfa8a3f49b8b9972ef463b483/LICENSE)，未核实示例图独立再分发许可。
+- **Linoy Tsaban，Hugging Face**。`lora-files` 来自 [Huggy EDM LoRA v11 的文件清单](https://huggingface.co/linoyts/huggy_edm_lora_v11/tree/main)，2026-12-13 截取 (80, 492) 起 1280 × 726 的页面区域，无损转码。此版本用于演示如何按[模型卡](https://huggingface.co/linoyts/huggy_edm_lora_v11)加载 LoRA 和配套词向量，与上文巴黎街景实验分开讲。
+
+## 测绘、三维与建模 · Surveying and 3D modeling
+
+**Marco Medici、Giulio Perda、Andrea Sterpin、Elisa Mariarosaria Farella、Stefano Settimo、Fabio Remondino，2024**。[罗马 Santa Maria di Loreto 教堂测绘研究](https://doi.org/10.5194/isprs-archives-XLVIII-2-2024-249-2024)，[图 3，第 251 页](https://isprs-archives.copernicus.org/articles/XLVIII-2-2024/249/2024/isprs-archives-XLVIII-2-2024-249-2024.pdf#page=3)。© Medici et al.，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。两张图均从 PDF 提取，按原尺寸合并配套透明通道，无损转码。
+
+- `survey-leica` 对应图 3c，320 × 331。56 个站位的地面激光扫描点云，按回波强度着色。使用的设备包括 Leica P40。
+- `survey-agisoft` 对应图 3b，448 × 465。Agisoft Metashape 用 711 张地面照片和 3943 张航拍照片重建彩色稠密点云。
+
+**Dmitry Tochilkin 等，TripoSR，2024**。[图 1](https://arxiv.org/pdf/2403.02151#page=1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。`space-alt-chair-input`、`space-alt-chair-1`、`space-alt-chair-2`、`space-alt-chair-3` 分别使用 PDF 第 1 页的图像与蒙版 038/039、022/023、024/025、060/061（pdfimages 从 0 编号），合并透明度后转为白底，均为 512 × 512。后三张是单张输入推断出的网格视角。
+
+**Thomas Ricouard，OpenAI Developers，2026-09-04**。[Architectural visualization with Astra](https://developers.openai.com/blog/architectural-visualization-with-astra) 中的 Solace Garden House。模型由 Astra 在 Codex 中使用 Blender Python 接口搭建。下列各图均来自原文，保留完整画幅。课件中的流程图根据作者描述改绘。
+
+| 图版 | 对应原图 | 处理 |
+| --- | --- | --- |
+| `astra-plan` | [概念平面图](https://cdn.openai.com/devhub/blog/architectural-visualization/garden-house-concept-plan-36481903216b.webp) | 缩至 1080 × 1051 |
+| `astra-model` | [隐藏屋顶和材质的模型检查视图](https://cdn.openai.com/devhub/blog/architectural-visualization/garden-house-solid-cutaway-bc0ed029bcfb.webp) | 原图，1599 × 1066 |
+| `astra-room` | [客厅与家具](https://cdn.openai.com/devhub/blog/architectural-visualization/garden-house-living-room-1c0e7ed4fa8f.webp) | 原图，1599 × 1066 |
+| `astra-finish` | [增加生活细节后的客厅](https://cdn.openai.com/devhub/blog/architectural-visualization/atelier-living-library-887b57a4de62.webp) | 原图，1600 × 900 |
 
 ## 课堂视频与海报 · Classroom films and posters
 
-六段课堂视频保存在本机 `tmp/class-media/`，不纳入 Git。文件名为海报名去掉 `film-` 前缀再加 `.mp4`。下表时间均按课堂副本的起点计秒。海报按原比例缩至不超过 1280 像素宽，保留完整画面及演示标记。公开出处链接供回看，未核实影片、音轨或海报的独立再分发许可。
+五段课堂视频保存在本机 `tmp/class-media/`，不纳入 Git。文件名为海报名去掉 `film-` 前缀再加 `.mp4`。下表时间均按课堂副本的起点计秒。海报按原比例缩至不超过 1280 像素宽，保留完整画面及演示标记。公开出处链接供回看，未核实影片、音轨或海报的独立再分发许可。
 
 | 海报 | 原片、演示与出处 | 本地处理 | 时长（秒） | 取帧（秒） |
 | --- | --- | --- | ---: | ---: |
 | `film-coke` | Coca-Cola，[Masterpiece](https://www.coca-colacompany.com/media-center/coca-cola-launches-masterpiece-campaign)，2023。[品牌影片](https://www.youtube.com/watch?v=VGa1imApfdg) | [Yessian 展示版](https://www.yessian.com/commercials?play=masterpiece)，原音画封装为 MP4 | 112.256 | 81.762 |
 | `film-sora` | OpenAI，[Sora · Tokyo Walk](https://openai.com/index/sora/)，2024 | 东京街头，无声全片 | 59.967 | 5.50 |
-| `film-wan` | Wan-Video，[Wan2.1 · Broken Sculpture](https://github.com/Wan-Video/Wan2.1#video-demos)，2025 | [原片](https://github.com/user-attachments/assets/4aca6063-60bf-4953-bfb7-e265053f49ef)取 31.88 秒至 33.04 秒前，原速、带声音，海报对应原片 32.96 秒 | 1.160 | 1.08 |
 | `film-genie3` | Google DeepMind，[Genie 3](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/)，2025 | [滚筒刷墙](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/genie_environmental_consistency_1_iNVUBuv.mp4)，无声全片 | 51.917 | 10.50 |
 | `film-genie4` | Google DeepMind，[Genie 4](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)，2026 | [摩托车双人对话](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/MiidpBWn_XH7Tf66/wm_genie4_demo_motorcycle_hero_UI_with_disclaimer_16x9_final.webm)，全片转 H.264，Opus 转 AAC | 30.500 | 10.50 |
 | `film-atlas` | World Labs，[Atlas · Fantasy Garden](https://worldlabs.ai/blog/atlas#explicit-3d-outputs)，2026 | [庭院漫游](https://wlt-ai-cdn.art/atlas/assets-0831/3d-outputs/optimized/ba33.webm)，无声全片转 H.264 | 41.792 | 37.50 |
 
-**逐帧观察 · Selected frames.** 两组都保留原画幅，帧号从 0 开始。Wan2.1 课堂短片保留原片第 797–825 帧，25 fps。Robbyant / Reactor 的 [LingBot-World 初版演示](https://github.com/Robbyant/lingbot-world#direct-feed-showcase)（2026）仅取[原录屏](https://github.com/user-attachments/assets/e9e93714-3309-4916-b8e6-f2a7a2162d32)中间隔不等的六帧。
+### 可口可乐广告的 AI 片段 · AI-assisted shots in Masterpiece
 
-| Wan2.1 | 原片（秒） | 课堂短片（秒） | LingBot-World | 原录屏帧号 | 原录屏（秒） |
+课堂版设 15 个回看位置，其中三个 AI 标记对应两段有制作访谈支持的画面。时间取自本地放映版，略早于关键动作。
+
+- **00:55.5、00:58**。人物跌入另一幅画时用 Stable Diffusion 做转场，梵高卧室的画面又经调整。制作团队在 [D&AD 访谈](https://www.dandad.org/work/annual-2023/behind-the-work/how-to-stop-worrying-and-learn-to-love-ai-according-to-the-team-behind-coca-colas-masterpiece)中讲述了这段试验。
+- **01:19.4**。Stefania Tejada 画中的人物悬空时，团队在投射的手绘脸部上叠加 Stable Diffusion 生成的油画质感。视效总监 Ryan Knowles 在 [Digiday 访谈](https://digiday.com/future-of-tv/future-of-tv-briefing-how-generative-ai-tools-are-speeding-up-video-production-processes/)中分别说明了跌入转场和脸部特写的做法。
+
+Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段落估算，无法换算为全片的时长占比。未查到逐镜头制作清单，其他跳点仅供比较画风。另见 [Electric Theatre Collective 制作花絮](https://electrictheatre.com/work/the-coca-cola-company-the-making-of-masterpiece)。
+
+### 逐帧观察 · Selected frames
+
+- [OpenAI，Sora · Tokyo Walk](https://openai.com/index/sora/)（2024）取 30 fps 原片中的六个相邻帧，完整画幅从 1920 × 1080 缩至 1440 × 810。第 1098 帧切换景别。
+- Robbyant / Reactor 的 [LingBot-World 初版演示](https://github.com/Robbyant/lingbot-world#direct-feed-showcase)（2026）取自[官方录屏](https://github.com/user-attachments/assets/e9e93714-3309-4916-b8e6-f2a7a2162d32)中间隔不等的六帧，展示海湾光线变化，与课程中的时装秀项目分开标注。
+
+两组帧号均从 0 开始，时间以秒计。
+
+| Sora | 帧号 | 原片时间 | LingBot-World | 帧号 | 原录屏时间 |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `motion-wan-1` | 32.36 | 0.48 | `motion-lingbot-1` | 12 | 0.50 |
-| `motion-wan-2` | 32.48 | 0.60 | `motion-lingbot-2` | 55 | 2.50 |
-| `motion-wan-3` | 32.60 | 0.72 | `motion-lingbot-3` | 105 | 4.50 |
-| `motion-wan-4` | 32.72 | 0.84 | `motion-lingbot-4` | 127 | 5.52 |
-| `motion-wan-5` | 32.84 | 0.96 | `motion-lingbot-5` | 149 | 6.54 |
-| `motion-wan-6` | 32.96 | 1.08 | `motion-lingbot-6` | 196 | 8.53 |
+| `motion-sora-1` | 1095 | 36.500 | `motion-lingbot-1` | 12 | 0.50 |
+| `motion-sora-2` | 1096 | 36.533 | `motion-lingbot-2` | 55 | 2.50 |
+| `motion-sora-3` | 1097 | 36.567 | `motion-lingbot-3` | 105 | 4.50 |
+| `motion-sora-4` | 1098 | 36.600 | `motion-lingbot-4` | 127 | 5.52 |
+| `motion-sora-5` | 1099 | 36.633 | `motion-lingbot-5` | 149 | 6.54 |
+| `motion-sora-6` | 1100 | 36.667 | `motion-lingbot-6` | 196 | 8.53 |

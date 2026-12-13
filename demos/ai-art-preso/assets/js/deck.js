@@ -43,16 +43,6 @@
 
   var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var activeDiffusionTimer = 0;
-
-  function cancelDiffusionAnimation() {
-    if (activeDiffusionTimer) {
-      clearInterval(activeDiffusionTimer);
-      activeDiffusionTimer = 0;
-    }
-  }
-
   var state = {
     lang: readStorage(STORAGE_LANG) === 'en' ? 'en' : 'zh',
     view: readStorage(STORAGE_VIEW) === 'scroll' ? 'scroll' : 'deck',
@@ -63,7 +53,9 @@
     frames: {},
     srMode: 'detail',
     srCurtain: 50,
-    diffusionNoise: 40,
+    wipes: {},
+    sampleSize: 128,
+    house: 0,
     steps: {},
     tlLane: 'all',
     tlEra: 'all',
@@ -233,13 +225,17 @@
       status.hidden = false;
       actions.hidden = true;
     }
-    function play(time) {
+    function prepare() {
       pauseFilms(stage,video);
       if (!video.hasAttribute('src')) {
+        video.preload = 'auto';
         video.src = (document.body.dataset.mediaRoot || 'tmp/class-media/') + exhibit.film + '.mp4';
       }
       poster.hidden = true;
       video.hidden = false;
+    }
+    function play(time) {
+      prepare();
       if (time !== undefined) video.currentTime = time;
       video.play().catch(error=>{ if (error.name !== 'AbortError') unavailable(); });
     }
@@ -247,19 +243,36 @@
     video.addEventListener('play',()=>pauseFilms(stage,video));
     exhibit.cues.forEach(cue=>{
       const time = String(Math.floor(cue.time / 60)).padStart(2,'0') + ':' +
-        String(cue.time % 60).replace(/^(\d)(?=\.|$)/,'0$1');
-      actions.appendChild(control(time+' '+cue.label,()=>play(cue.time)));
+        String(Math.round(cue.time % 60 * 100) / 100).replace(/^(\d)(?=\.|$)/,'0$1');
+      const button = control(time+' '+cue.label,()=>play(cue.time));
+      if (cue.ai) button.classList.add('ai-cue');
+      actions.appendChild(button);
     });
-    if (exhibit.film === 'wan') {
-      video.loop = video.muted = true;
-      const slow = control(en ? '¼ speed' : '¼ 倍慢放',()=>{
-        const rate = video.playbackRate === 1 ? .25 : 1;
-        video.defaultPlaybackRate = video.playbackRate = rate;
-        slow.setAttribute('aria-pressed',String(rate === .25));
-        play();
-      });
-      slow.setAttribute('aria-pressed','false');
-      actions.appendChild(slow);
+    if (exhibit.fps) {
+      // Use the center of each frame so seeks never land on a rounding boundary.
+      const fps = exhibit.fps;
+      const position = el('output','frame-position');
+      const prev = control(en?'‹ Frame':'‹ 上一帧',()=>step(-1));
+      const next = control(en?'Frame ›':'下一帧 ›',()=>step(1));
+      function frame() { return Math.floor(video.currentTime*fps); }
+      function update() {
+        const index = Math.min(frame(),exhibit.frameCount-1);
+        position.value = String(index+1).padStart(4,'0')+' / '+exhibit.frameCount;
+        prev.disabled = index === 0;
+        next.disabled = index === exhibit.frameCount-1;
+      }
+      function step(delta) {
+        prepare();
+        video.pause();
+        const target = Math.min(exhibit.frameCount-1,Math.max(0,frame()+delta));
+        video.currentTime = (target+.5)/fps;
+        update();
+      }
+      ['pause','timeupdate','seeked','loadedmetadata'].forEach(type=>video.addEventListener(type,update));
+      const rail = el('div','film-stepper');
+      rail.append(prev,position,next);
+      actions.appendChild(rail);
+      update();
     }
     return figure;
   }
@@ -532,7 +545,7 @@
   }
 
   function buildWipe(body, slide, copy, en) {
-    var value = state.tabs[slide.id] ?? 48;
+    var value = state.wipes[slide.id] ?? 48;
     var wrap = el('div','wipe');
     var frame = el('div','wipe-frame');
     var original = el('img');
@@ -544,7 +557,7 @@
     var label = en ? 'Drag the divider' : '拖动分界线';
     var slider = range(label, 100, value, set);
     function set(percent) {
-      state.tabs[slide.id] = percent;
+      state.wipes[slide.id] = percent;
       frame.style.setProperty('--cut', percent + '%');
       slider.value = percent;
     }
@@ -629,72 +642,102 @@
     draw();
   }
 
-  function buildDiffusion(body, slide, copy) {
-    var lab = el('div','diffusion-lab');
-    var controls = el('div','diffusion-controls');
-    var stage = el('div','diffusion-stage-frame');
-    var img = el('img');
-    img.src = slide.demoImage;
-    img.alt = copy.canvasTitle;
-    var canvas = el('canvas','diffusion-canvas');
-    canvas.width = 800;
-    canvas.height = 500;
-    canvas.setAttribute('aria-hidden','true');
-    // Generate the grain separately. No pixel readback from a file:// image is required.
-    var ctx = canvas.getContext('2d');
-    var noise = ctx.createImageData(canvas.width,canvas.height);
-    var seed = 127;
-    for (var i=0; i<noise.data.length; i+=4) {
-      seed = (seed*1664525+1013904223)>>>0;
-      noise.data[i]=seed&255;
-      noise.data[i+1]=(seed>>>8)&255;
-      noise.data[i+2]=(seed>>>16)&255;
-      noise.data[i+3]=255;
-    }
-    ctx.putImageData(noise,0,0);
-    var presets = [100,70,40,15,0];
-    var slider = range(copy.sliderLabel,100,state.diffusionNoise,v=>{stop(); draw(v);});
-    var value = el('output','diffusion-output');
-    var buttons = copy.steps.map(function (label,i) {
-      var button = control(label,()=>{stop();draw(presets[i]);});
-      controls.appendChild(button);
+  function buildResolution(body,copy,en) {
+    const study = el('div','size-study');
+    const frame = el('div','sample-window');
+    const image = new Image();
+    const canvas = el('canvas');
+    const side = el('div','size-copy');
+    const choices = el('div','era-tabs');
+    const count = el('output','pixel-count');
+    count.setAttribute('aria-live','polite');
+    const meter = el('div','memory-scale');
+    const blocks = Array.from({length:16},()=>el('span'));
+    meter.append(...blocks);
+    meter.setAttribute('aria-hidden','true');
+    const memory = el('p','memory-number');
+    const note = el('p','', en
+      ? 'A photo may fit in RAM while the intermediate layers and gradients fill GPU memory. Smaller patches cost less, but hide the wider scene.'
+      : '电脑内存能装下原图，显卡还得用显存存放中间特征和梯度。切小块能省空间，代价是看不到远处的关系。');
+    const credit = el('p','sample-credit',en
+      ? 'BigGAN · One 512 px sample. Smaller views are downsampled.'
+      : 'BigGAN · 同一张 512 像素原图，低分辨率由浏览器缩小。');
+    const buttons = [128,256,512].map(size=>{
+      const button = control(size+' × '+size,()=>draw(size));
+      choices.appendChild(button);
       return button;
     });
-    var play = control(copy.playLabel,function () {
-      if (activeDiffusionTimer) {stop(); return;}
-      if (state.diffusionNoise === 0) draw(100);
-      play.textContent = copy.pauseLabel;
-      play.setAttribute('aria-pressed','true');
-      var reduced = reducedMotionQuery && reducedMotionQuery.matches;
-      activeDiffusionTimer = setInterval(function () {
-        var next = reduced ? presets.find(v=>v<state.diffusionNoise) : state.diffusionNoise-1;
-        draw(next);
-        if (next===0) stop();
-      },reduced?900:60);
-    },'ctrl-btn diffusion-play-btn');
-    function stop() {
-      cancelDiffusionAnimation();
-      play.textContent=copy.playLabel;
-      play.setAttribute('aria-pressed','false');
+    function draw(size) {
+      state.sampleSize = size;
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(size === 128 * 2**i)));
+      const factor = (size/128)**2;
+      count.value = (size*size).toLocaleString('en-US')+(en?' pixels':' 个像素')+'   ·   ×'+factor;
+      blocks.forEach((item,i)=>item.classList.toggle('filled',i<factor));
+      memory.textContent = (en?'One layer, 64 channels, 32-bit values · ':'假设一层有 64 个通道，每个数占 4 字节，需 ')+(factor*4)+' MiB';
+      canvas.setAttribute('aria-label',(en?'BigGAN mushroom at ':'BigGAN 蘑菇，边长 ')+size+' px');
+      canvas.width = canvas.height = size;
+      if (image.naturalWidth) {
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(image,0,0,size,size);
+      }
     }
-    function draw(pct) {
-      state.diffusionNoise=pct;
-      img.style.filter='blur('+(pct*pct/400)+'px)';
-      canvas.style.opacity=pct/100;
-      slider.value=pct;
-      value.value=pct+'%';
-      var idx=presets.findIndex((v,i)=>i===4 || pct>=(v+presets[i+1])/2);
-      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+    image.onload = ()=>draw(state.sampleSize);
+    image.onerror = ()=>frame.replaceChildren(el('p','',copy.exhibit.title));
+    canvas.setAttribute('role','img');
+    frame.appendChild(canvas);
+    side.append(choices,count,meter,memory,note,credit);
+    study.append(frame,side);
+    body.appendChild(study);
+    draw(state.sampleSize);
+    image.src = copy.exhibit.src;
+  }
+
+  function buildStoryboard(body,copy) {
+    const story = el('ol','cai-story');
+    copy.exhibits.forEach((ex,i)=>{
+      const cell = el('li');
+      const btn = control('',()=>openLightbox(ex,ex.src),'story-shot');
+      const img = el('img');
+      img.alt = ex.title;
+      img.src = ex.src;
+      btn.appendChild(img);
+      const caption = el('div','story-title');
+      caption.append(el('span','',String(i+1).padStart(2,'0')),el('b','',ex.title),el('small','',ex.caption));
+      cell.append(btn,caption);
+      story.appendChild(cell);
+    });
+    body.appendChild(story);
+  }
+
+  function buildStudioLoop(body,copy,en) {
+    const board = el('div','studio-loop');
+    const frame = el('div','studio-preview');
+    const path = el('div','studio-path');
+    const steps = copy.exhibits.map((ex,i)=>{
+      const btn = control('',()=>show(i),'studio-step');
+      btn.append(el('span','',String(i+1).padStart(2,'0')),el('b','',ex.title),el('small','',ex.meta));
+      path.appendChild(btn);
+      return btn;
+    });
+    // The feedback path returns from the revised view to the editable model.
+    const loop = svgNode('svg',{class:'review-arrow',viewBox:'0 0 38 300',preserveAspectRatio:'none','aria-hidden':'true'});
+    loop.appendChild(svgNode('path',{d:'M2 262 H12 Q30 262 30 244 V134 Q30 112 12 112 H2 M12 104 L2 112 L12 120',
+      stroke:'currentColor','stroke-width':2,fill:'none','vector-effect':'non-scaling-stroke'}));
+    path.appendChild(loop);
+    const again = control(en?'↺  Revisit the model':'↺  回到模型，继续修改',()=>show(1),'studio-return');
+    const panel = el('div','studio-review');
+    panel.append(path,again);
+    function show(index) {
+      state.house = index;
+      steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+      const item=copy.exhibits[index];
+      const art=buildExhibitCard({...item,mat:index===0?'light':null,meta:'OpenAI · Garden House · 2026'});
+      frame.replaceChildren(art);
     }
-    controls.appendChild(play);
-    var rail = el('div','sequence-rail');
-    rail.append(el('span','',copy.rangeLow),slider,el('span','',copy.rangeHigh),value);
-    var caption = el('div','placard');
-    caption.append(el('span','placard-title',copy.canvasTitle),el('span','placard-meta',copy.canvasMeta));
-    stage.append(img,canvas);
-    lab.append(controls,stage,rail,caption);
-    body.appendChild(lab);
-    draw(state.diffusionNoise);
+    board.append(frame,panel);
+    body.appendChild(board);
+    show(state.house);
   }
 
   function buildSlideElement(slide, idx, useH1) {
@@ -758,6 +801,8 @@
         stageWrap.replaceChildren();
         stageWrap.appendChild(buildExhibitCard(c.main, 'triptych-main'));
         var refs = el('div', 'triptych-refs');
+        // Share the same displayed width at the sources' own aspect ratios.
+        refs.style.setProperty('--first-share',String(c.share));
         refs.appendChild(buildExhibitCard(c.content));
         refs.appendChild(buildExhibitCard(c.style));
         stageWrap.appendChild(refs);
@@ -839,12 +884,16 @@
         pauseFilms(swStage);
         swStage.replaceChildren();
         if (!tObj) return;
+        swStage.dataset.tab = tObj.id;
+        header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
         if (tObj.pooling || tObj.features) {
           var host = el('div');
           swStage.appendChild(host);
           const mount = tObj.features ? window.AI_ART_PRESO_FEATURES : window.AI_ART_PRESO_POOLING;
           mount(host,lang);
+        } else if (tObj.before && tObj.after) {
+          buildWipe(swStage,slide,tObj,en);
         } else if (tObj.frames) {
           buildSequence(swStage,slide,tObj,en);
         } else if (tObj.exhibit) {
@@ -863,7 +912,7 @@
         } else if (tObj.diagram) {
           var swStack = el('div', 'diagram-essay-stack');
           var swDiag = el('div', 'diagram-frame');
-          renderSvgInto(swDiag, tObj.diagram);
+          renderSvgInto(swDiag, tObj.diagram, tObj.step);
           swStack.appendChild(swDiag);
           if (tObj.points && tObj.points.length) {
             var swPts = el('ul', 'bullet-list');
@@ -915,7 +964,8 @@
       var btnTech = control(en ? 'How it works' : '技术解释', function () { state.srMode = 'method'; renderSrMode(); });
 
       function renderSrMode() {
-        header.querySelector('.slide-lead').textContent = state.srMode === 'method' ? copy.explanation : copy.lead;
+        header.querySelector('.slide-lead').textContent = state.srMode === 'method' ? copy.explanation :
+          state.srMode === 'curtain' ? (en ? 'The two crops align the main structure. Drag across a fine rod to see where its edges still differ.' : '按主体骨架对齐两幅图。拖过一根细杆，看看两侧边缘在哪里仍有偏差。') : copy.lead;
         btnTech.setAttribute('aria-pressed', String(state.srMode === 'method'));
         btnSide.setAttribute('aria-pressed', String(state.srMode === 'side'));
         btnCurtain.setAttribute('aria-pressed', String(state.srMode === 'curtain'));
@@ -937,6 +987,7 @@
           frame.style.setProperty('--curtain', state.srCurtain + '%');
 
           var imgAfter = document.createElement('img');
+          imgAfter.className = 'sr-curtain-after';
           imgAfter.src = copy.after.src;
           imgAfter.alt = copy.after.title || '';
 
@@ -956,12 +1007,12 @@
           frame.appendChild(tagR);
           shell.appendChild(frame);
 
-          var sRow = el('div', 'diffusion-slider-row');
-          var sHead = el('div', 'diffusion-slider-head');
+          var sRow = el('div', 'sr-slider-row');
+          var sHead = el('div', 'sr-slider-head');
           var sId = 'sr-curtain-slider-' + idx;
-          var sLbl = el('label', 'diffusion-slider-label', ui.srCurtainLabel);
+          var sLbl = el('label', 'sr-slider-label', ui.srCurtainLabel);
           sLbl.setAttribute('for', sId);
-          var sOut = el('output', 'diffusion-output', state.srCurtain + '%');
+          var sOut = el('output', 'sr-output', state.srCurtain + '%');
           sOut.setAttribute('for', sId);
           sHead.appendChild(sLbl);
           sHead.appendChild(sOut);
@@ -969,7 +1020,7 @@
           var sRange = document.createElement('input');
           sRange.type = 'range';
           sRange.id = sId;
-          sRange.className = 'diffusion-slider';
+          sRange.className = 'sr-slider';
           sRange.min = '0';
           sRange.max = '100';
           sRange.step = '1';
@@ -1061,8 +1112,12 @@
 
       hoStage.appendChild(ovPanel);
       body.appendChild(hoStage);
-    } else if (slide.layout === 'interactive-diffusion') {
-      buildDiffusion(body, slide, copy);
+    } else if (slide.layout === 'resolution') {
+      buildResolution(body,copy,en);
+    } else if (slide.layout === 'storyboard') {
+      buildStoryboard(body,copy);
+    } else if (slide.layout === 'studio-loop') {
+      buildStudioLoop(body,copy,en);
     } else if (slide.layout === 'timeline') {
       renderTimelineSection(body);
     }
@@ -1126,7 +1181,6 @@
   }
 
   function renderStage(announce) {
-    cancelDiffusionAnimation();
     if (!stage) return;
     pauseFilms(stage);
     document.body.dataset.view = state.view;
@@ -1329,7 +1383,6 @@
 
     var restoredDeckAfterPrint = false;
     window.addEventListener('beforeprint', function () {
-      cancelDiffusionAnimation();
       pauseFilms(stage);
       if (state.view === 'deck') {
         restoredDeckAfterPrint = true;
