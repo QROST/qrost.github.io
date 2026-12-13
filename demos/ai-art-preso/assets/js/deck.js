@@ -840,10 +840,11 @@
         swStage.replaceChildren();
         if (!tObj) return;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
-        if (tObj.pooling) {
+        if (tObj.pooling || tObj.features) {
           var host = el('div');
           swStage.appendChild(host);
-          window.AI_ART_PRESO_POOLING(host,lang);
+          const mount = tObj.features ? window.AI_ART_PRESO_FEATURES : window.AI_ART_PRESO_POOLING;
+          mount(host,lang);
         } else if (tObj.frames) {
           buildSequence(swStage,slide,tObj,en);
         } else if (tObj.exhibit) {

@@ -181,11 +181,13 @@
   page('cnn-anatomy', 'stage-switcher', t('视觉识别', 'Recognition'),
     t('你从哪里认出了天鹅？', 'Which detail gives away the swan?'),
     t('先看翅膀的轮廓，再看放大的色块。卷积网络把局部明暗和颜色的变化组合成识别线索。', 'Look at the wing outline, then the enlarged color patches. A convolutional network combines local changes in light and color into clues.'),
-    t('用手遮住鸟身，只露一截颈部。请学生描述还能认出来的理由。切换到「卷积与池化」，播放扫描。四处亮度差为 0、200、40、160。只要有一处强亮边，最大值就很高。只要有一处没有变化，最小值就降到零。平均值会把明暗差摊平。翻转后位置变了，三个汇总值都没变。这里示范一个手选的滤镜，网络还可以自己学出不同的滤镜。', 'Cover most of the bird. How little of the neck do you need to recognize it? Play the scan. The responses are 0, 200, 40 and 160. A single edge can set a high maximum. A flat patch brings the minimum to zero. The mean spreads the effect. Flip the grid to show how all three lose location. A network can learn filters like this one.'),
+    t('用手遮住鸟身，只露一截颈部。请学生描述还能认出来的理由。调亮整张图，看特征怎样保持不变。单改一个像素，再看哪个小框包含它。切到池化，播放扫描。四处亮度差为 0、120、60、100。只要有一处强亮边，最大值就很高。只要有一处没有变化，最小值就降到零。平均值会把明暗差摊平。翻转后位置变了，三个汇总值都没变。这里示范一个手选的滤镜，网络还可以自己学出不同的滤镜。', 'Cover most of the bird. How little of the neck do you need to recognize it? Brighten the whole image, then change a single pixel. Which window touches it? Play the scan in the pooling tab. The responses are 0, 120, 60 and 100. A single edge can set a high maximum. A flat patch brings the minimum to zero. The mean spreads the effect. Flip the grid to show how all three lose location. A network can learn filters like this one.'),
     {tabs: [
       tab('intuition', t('轮廓与像素', 'Outline and pixels'), plate('cnn-p20-swan', t('翅膀、长颈和喙', 'Wings, neck and beak'), archive, null, 'light'), plate('cnn-p22-pixels', t('另一张照片放大后的像素', 'Pixels in a second photograph'), 'RGB', null, 'light')),
-      {id:'mechanism',label:t('卷积与池化','Convolution and pooling'),pooling:true,
-        hint:t('卷积让小框在每一处都问同一个问题。这里问右边比左边亮多少。池化把四个答案缩成一个，你想留下什么？','Convolution asks the same question at each spot. How much brighter is the right side? Pooling keeps one number from four answers. What should it keep?')}
+      {id:'relations',label:t('卷积 · 找关系','Convolution · Compare'),features:true,
+        hint:t('两个九宫格都左上深、右下浅。卷积让同一个小框在四处比较左右明暗，把九个像素变成四个差值。这组关系就是一种特征。','Both grids go from dark at the top left to light at the bottom right. Slide one filter across nine pixels. Four brightness differences describe a feature.')},
+      {id:'mechanism',label:t('池化 · 留什么','Pooling · Summarize'),pooling:true,
+        hint:t('回到图 A，扫描四次。想知道有没有一条强亮边，和想知道这片区域整体变化多大，该留下同一个数吗？','Scan image A again. Would you keep the same number to find a single strong edge and to describe the whole region?')}
     ]});
 
   page('deepdream-2015', 'two-up', '2015   ·   DeepDream',

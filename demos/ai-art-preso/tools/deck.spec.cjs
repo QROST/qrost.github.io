@@ -111,17 +111,25 @@ test('controls respond to input and preserve independent choices',async({page})=
 
 test('compare the same four convolution responses under three pooling rules',async({page})=>{
   await show(page,'cnn-anatomy');
+  await page.locator('.era-tabs button').nth(1).click();
+  const values=()=>page.locator('.feature-pair svg:last-child').allTextContents();
+  const baseline=await values();
+  expect(baseline[0]).toBe(baseline[1]);
+  await page.locator('.feature-controls input').press('End');
+  expect(await values()).toEqual(baseline);
+  await page.locator('[data-change]').click();
+  expect(await values()).not.toEqual(baseline);
   await page.locator('.era-tabs button').last().click();
   const part=key=>page.locator('[data-pool="'+key+'"]');
   await part('step').click();
-  await expect(part('difference')).toContainText('220 − 20 = 200');
-  for(const [rule,value] of [['max','200'],['min','0'],['avg','100']]){
+  await expect(part('difference')).toContainText('130 − 10 = 120');
+  for(const [rule,value] of [['max','120'],['min','0'],['avg','70']]){
     await part(rule).click();
     await expect(part('answer')).toHaveText(value);
   }
   await part('flip').click();
-  await expect(part('answer')).toHaveText('100');
-  await expect(part('response')).toHaveAttribute('aria-label',/右下 200/);
+  await expect(part('answer')).toHaveText('70');
+  await expect(part('response')).toHaveAttribute('aria-label',/右下 120/);
   await part('reset').click();
   await expect(part('answer')).toHaveText('?');
 });

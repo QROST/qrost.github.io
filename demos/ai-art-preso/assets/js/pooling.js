@@ -2,11 +2,11 @@
   'use strict';
 
   // A hand-picked edge filter on a teaching sample. The original is never mutated.
-  const sample = [[20, 20, 220], [20, 20, 220], [20, 100, 220]];
+  const sample = [[10, 10, 90], [10, 10, 170], [10, 130, 170]];
   const rules = ['max', 'min', 'avg'];
 
-  function calculate(flipped) {
-    const pixels = flipped ? sample.slice().reverse() : sample;
+  function calculate(flipped, input = sample) {
+    const pixels = flipped ? input.slice().reverse() : input;
     const cells = [0, 1, 2, 3].map(i => {
       const row = Math.floor(i / 2), col = i % 2;
       const mean = x => (pixels[row][x] + pixels[row + 1][x]) / 2;
@@ -30,16 +30,80 @@
   }
 
   function copper(v) {
-    const f = v / 200;
+    const f = v / 130;
     return 'rgb(' + [244 - 106*f, 231 - 177*f, 220 - 193*f].map(Math.round).join(',') + ')';
   }
 
   function responseCell(x, y, width, v, selected) {
-    const ink = v > 135 ? 'white' : '#402014';
+    const ink = v > 84 ? 'white' : '#402014';
     return square(x, y, width, copper(v)) +
       (selected ? square(x+4, y+4, width-8, 'none', ink, 2.5) : '') +
       digit(x + width/2, y + width/2, v, width * .28, ink);
   }
+
+  // Both activities use the same filter. A uniform offset cancels in right - left.
+  window.AI_ART_PRESO_FEATURES = function (host, lang) {
+    const t = (zh, en) => lang === 'en' ? en : zh;
+    host.className = 'pooling-host feature-lab';
+    const row = id => `<div class="feature-pair" data-sample="${id}">
+      <strong>${id}</strong>
+      <svg viewBox="0 0 226 226" role="img"></svg>
+      <div class="feature-rule">${t('右列均值 − 左列均值','Right mean − left mean')}<b></b></div>
+      <svg viewBox="0 0 226 226" role="img"></svg>
+    </div>`;
+    host.innerHTML = `<div class="feature-columns">
+      <div class="feature-heading"><b>3 × 3　${t('像素','Pixels')}</b><b>2 × 2　${t('特征','Feature map')}</b></div>
+      ${row('A')}${row('B')}
+    </div>
+    <div class="feature-controls">
+      <label>${t('调亮 B','Brighten B')} <output></output>
+        <input type="range" min="0" max="80" step="5" value="65" aria-label="${t('调亮整幅 B','Brighten all of B')}">
+      </label>
+      <button type="button" data-scan>${t('移动小框','Move window')}</button>
+      <button type="button" data-change aria-pressed="false">${t('只改右下角','Change one pixel')}</button>
+      <p role="status"></p>
+    </div>`;
+    const slider = host.querySelector('input');
+    const change = host.querySelector('[data-change]');
+    const baseline = calculate(false);
+    let position = 1, changed = false;
+    function render(id, data) {
+      const pair = host.querySelector('[data-sample="'+id+'"]');
+      const [pixels, result] = pair.querySelectorAll('svg');
+      const x = position % 2, y = Math.floor(position / 2);
+      pixels.innerHTML = data.pixels.flat().map((v,i)=>{
+        const left = 5 + i%3*72, top = 5 + Math.floor(i/3)*72;
+        return square(left,top,72,'rgb('+[v,v,v]+')','#fdfbf8',1.5)
+          + digit(left+36,top+36,v,23,v<135?'white':'#191919');
+      }).join('') + square(5+72*x,5+72*y,144,'none','white',7)
+        + square(5+72*x,5+72*y,144,'none','#c44b21',4);
+      pixels.setAttribute('aria-label',id+' · '+data.pixels.flat().join(', '));
+      result.innerHTML = data.values.map((v,i)=>responseCell(5+i%2*108,5+Math.floor(i/2)*108,106,v,i===position)).join('');
+      result.setAttribute('aria-label',id+' · '+data.values.join(', '));
+      const cell = data.cells[position];
+      pair.querySelector('b').textContent = cell.right+' − '+cell.left+' = '+cell.value;
+    }
+    function draw() {
+      const offset = Number(slider.value);
+      const other = sample.map(row=>row.map(v=>v+offset));
+      if (changed) other[2][2] -= 80;
+      const second = calculate(false,other);
+      render('A',baseline);
+      render('B',second);
+      host.querySelector('output').value = '+'+offset;
+      change.setAttribute('aria-pressed',String(changed));
+      host.querySelector('[role=status]').textContent = changed
+        ? t('只有右下格变了。它的框碰到了被改过的像素，另外三格没有。',
+            'Only the last window touches the changed pixel. The other three responses stay the same.')
+        : offset ? t('两张图一暗一亮，四个差值却完全相同。每格都加了 '+offset+'，相减时正好抵消。',
+                     'Different brightness, identical features. Adding '+offset+' to both sides cancels out in the subtraction.')
+                 : t('现在两张图完全一样。调亮 B，看看哪四个数保持不变。','The two images match. Brighten B. Which four numbers stay the same?');
+    }
+    slider.addEventListener('input',draw);
+    host.querySelector('[data-scan]').onclick = ()=>{position=(position+1)%4;draw();};
+    change.onclick = ()=>{changed=!changed;position=3;draw();};
+    draw();
+  };
 
   window.AI_ART_PRESO_POOLING = function (container, lang) {
     const t = (zh, en) => lang === 'en' ? en : zh;

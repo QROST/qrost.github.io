@@ -116,3 +116,36 @@
   .pooling-host .pool-print { display: grid; text-align: center; padding-bottom: .4em; }
   .pooling-host .pool-print section { grid-template-rows: auto 1fr auto; }
 }
+
+.feature-lab { display: grid; grid-template-rows: minmax(0,1fr); grid-template-columns: minmax(0,2.35fr) minmax(0,1fr); gap: 2cqw; align-items: stretch; }
+.feature-columns { min-height: 0; display: grid; grid-template-rows: auto repeat(2,minmax(0,1fr)); }
+.feature-pair, .feature-heading {
+  display: grid; grid-template-columns: 5% 31% 33% 31%; text-align: center;
+  align-items: center; min-height: 0; font-size: clamp(.85rem,1.4cqw,1.6rem);
+}
+.feature-heading b:first-child { grid-column: 2; }
+.feature-heading b:last-child { grid-column: 4; }
+.feature-pair { padding: .6em 0; }
+.feature-pair + .feature-pair { border-top: 1px solid var(--line); }
+.feature-pair strong { color: var(--accent); font: 600 1.5em var(--font-mono); }
+.feature-rule { font-size: .96em; color: var(--muted); }
+.feature-rule b { display: block; font: 600 1.26em var(--font-mono); color: var(--ink); margin: .5em 0; }
+.feature-rule::after { content: '⟶'; color: var(--accent); font-size: 1.7em; }
+.feature-controls {
+  display: grid; align-content: center; gap: .85em; border-inline-start: 1px solid var(--line);
+  padding: 0 1.8cqw 0 2cqw; font-size: clamp(.9rem,1.55cqw,1.65rem);
+}
+.feature-controls output { color:var(--accent); font-weight: bold; }
+.feature-controls input { display: block; width: 100%; margin: .8em 0 0; accent-color: var(--accent); }
+.feature-controls p { line-height: 1.5; min-height: 4.5em; }
+@media screen and (max-width: 900px), screen and (max-height: 560px) {
+  .feature-lab { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; }
+  .feature-pair { height: clamp(115px,32cqw,182px); }
+  .feature-rule { font-size: .76em; }
+  .feature-rule b { font-size: 1.03em; }
+  .feature-controls { grid-template-columns: 1fr 1fr; padding: 0; border: 0; }
+  .feature-controls label, .feature-controls p { grid-column: 1/-1; }
+}
+@media print {
+  .feature-controls input, .feature-controls button { display:none; }
+}
