@@ -8,7 +8,7 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 
 ## 原讲稿 · Lecture archive
 
-[本地提取脚本](tools/extract.mjs)可重做 17 张 PDF 内嵌图和 9 张 PNG 图版。原稿与工作文件保留在 Git 忽略的 `source/` 和 `tmp/` 中。表内页码指原稿，方便从网页课件回查。
+[本地提取脚本](tools/extract.mjs)可重做 17 张 PDF 内嵌图和 2 张 PNG 图版。原稿与工作文件保留在 Git 忽略的 `source/` 和 `tmp/` 中。表内页码指原稿，方便从网页课件回查。
 
 | PDF 页 | 图版 | 作品与署名 |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 
 **PNG 讲稿 · 2023.** 原图均为 1600 × 900。
 
-- 第 9 页展示 [Cai Studio / E.I. Art 的 cAI™ 工作流程](https://caiguoqiang.com/projects/projects-2023/)。课件从中间竖带取出八幅图。按原先自上而下的顺序改为横向阅读，图版依次为 `cai-step-1`、`cai-step-2`、`cai-step-3`、`cai-step-4`、`cai-step-5`、`cai-step-6`、`cai-step-7`、`cai-step-8`。中英文步骤说明为课程改写。
+- 第 9 页展示 [Cai Studio / E.I. Art 的 cAI™ 工作流程](https://caiguoqiang.com/projects/projects-2023/)。从 (829, 0) 整条裁出原稿右侧的 289 × 900 像素图带，逆时针旋转 90°，无损保存为 `cai-strip`（900 × 289）。保留原图内的画面比例和分隔。图带上下的八步中英文标注依据原稿右侧流程改写。
 - 第 28 页的 `blocks-proposal` 为木块起点，取自 (604, 284) 起 256 × 228 的图像区域。另两张 `remake-a` 和 `remake-b` 为依据同页曲面小样重制的 1254 × 1254 教学图。木纹、接缝及局部轮廓有变化。
 
 ## 档案与装置 · Archives and installations

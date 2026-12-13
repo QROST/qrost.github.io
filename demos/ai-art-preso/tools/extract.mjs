@@ -15,7 +15,7 @@ function only(items) {
 const pdf = only(readdirSync('source').filter(name => name.endsWith('.pdf')));
 const png = only(readdirSync('source').filter(name => statSync(join('source',name)).isDirectory()));
 
-// Verify the page before extracting its central storyboard.
+// Verify the page before extracting the continuous strip on its right.
 const workflow = join(png, 'slide_9.png');
 const reviewed = '8daa7d121fbc6ecdd2c99ea6d453b66782ba68b26ecf6487ead436a66c057a59';
 if (createHash('sha256').update(readFileSync(workflow)).digest('hex') !== reviewed) {
@@ -44,13 +44,12 @@ for (const [page, plates] of [
   group.forEach(([name, width], i) => crop(prefix + '-00' + i + '.jpg', name, ['-resize',width,0]));
 }
 
-// Isolate the photographs in the central strip. Keep each individual frame upright.
-// Neither the prose at left nor the flowchart at right goes into the plates.
-const cuts = [0, 118, 222, 302, 402, 566, 694, 790, 900];
-cuts.slice(1).forEach((bottom,i) => {
-  const top = cuts[i];
-  crop(workflow, 'cai-step-'+(i+1), ['-crop',830,top,288,bottom-top,'-sharp_yuv'], 96);
-});
+// Turn the whole column once. Original rows now run left to right, with no
+// resampling, new gutters or independent framing of the individual pictures.
+const strip = join(work, 'cai-strip.png');
+execFileSync('ffmpeg', ['-v','error','-i',workflow,'-vf',
+  'crop=289:900:829:0,transpose=cclock','-frames:v','1',strip]);
+crop(strip, 'cai-strip', ['-lossless'], 100);
 
 const blocks = join(png, 'slide_28.png');
 const size = execFileSync('ffprobe', ['-v','error','-show_entries','stream=width,height','-of','csv=p=0',blocks], {encoding:'utf8'});

@@ -1206,7 +1206,6 @@ dialog::backdrop {
 .stage-hero-wrap .gallery-grid:has(:nth-child(4)), .gallery-grid.is-four { gap: .7cqw; }
 .gallery-grid .exhibit-zoom-btn { background: var(--surface-elevated); }
 .gallery-grid .exhibit-card { grid-template-rows: minmax(0,1fr) 3.5em; }
-#slide-cai-guo-qiang .exhibit-zoom-btn { background: var(--surface); }
 #slide-3dgan-tower .two-up-grid { grid-template-columns: 2fr 1fr; }
 #slide-depth-cave-and-print .exhibit-zoom-btn, #slide-deep-hallucination-video .exhibit-zoom-btn { background: #151311; }
 
@@ -1445,17 +1444,31 @@ dialog::backdrop {
 .memory-scale span { height: 1.5em; flex: 1; background: var(--line); }
 .memory-scale .filled { background: var(--accent); }
 .memory-number { font-family: var(--font-mono); font-size: .94em; }
-.cai-story {
-  margin: 0; padding: 0; list-style: none; display: grid; height: 100%; min-height: 0;
-  grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: 1cqw;
+/* Keep all annotations outside the continuous artwork. Their anchors follow
+   the strip as it scales, including when the notes panel takes up space. */
+.cai-story { position: relative; width: 100%; container-type: inline-size; }
+.story-shot { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+.story-shot img { display: block; width: 100%; height: auto; }
+.story-shot:focus-visible { outline-offset: -3px; }
+.story-labels { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.story-title {
+  position: absolute; left: var(--anchor); transform: translateX(-50%); width: max-content; text-align: center;
+  font-size: 1.4cqw; line-height: 1.23; padding-block: 1.34cqw;
 }
-.cai-story li { min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: .48em; }
-.story-shot { border: 0; padding: 0; cursor: zoom-in; background: var(--surface-elevated); min-height: 0; }
-.story-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cai-story li:nth-child(2) img, .cai-story li:nth-child(3) img, .cai-story li:nth-child(4) img { object-position: 72% center; }
-.story-title { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .15em .6em; font-size: clamp(.8rem,1.36cqw,1.55rem); }
-.story-title span { grid-row: span 2; color: var(--accent); font: 600 1em var(--font-mono); }
-.story-title small { color: var(--muted); }
+.story-title:nth-child(odd) { bottom: 100%; padding-top: 0; }
+.story-title:nth-child(even) { top: 100%; padding-bottom: 0; }
+.story-title::before {
+  content: ''; position: absolute; left: 50%; height: .96cqw; width: 1px; background: var(--accent);
+}
+.story-title:nth-child(odd)::before { bottom: 0; }
+.story-title:nth-child(even)::before { top: 0; }
+.story-title span { color: var(--accent); font: 600 1em var(--font-mono); margin-right: .38em; }
+.story-title small { display: block; margin-top: .14em; font-size: .86em; color: var(--muted); }
+.story-leaders { display: none; }
+@media screen and (min-width:901px) and (min-height:561px), print {
+  #slide-cai-guo-qiang .slide-body { container-type: size; align-items: center; }
+  .cai-story { flex: none; width: min(100%, 238cqh); }
+}
 .studio-loop { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); height: 100%; gap: 2.25cqw; }
 .studio-preview { min-height: 0; }
 .studio-review { display: grid; grid-template-rows: minmax(0,1fr) auto; gap: .6em; min-height: 0; }
@@ -1492,10 +1505,19 @@ dialog::backdrop {
   .size-copy { gap: .8em; }
   .studio-step { padding: .6em .3em; }
   .studio-path { grid-template-rows: repeat(4,auto); }
-  .cai-story { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; gap: 1em .75em; height: auto; }
-  .cai-story li { grid-template-rows: auto 1fr; }
-  .story-shot { aspect-ratio: 2; width: 100%; }
-  .story-title { font-size: .8rem; }
+  .cai-story { margin-block: calc(5cqw + 5.8rem); }
+  .story-title {
+    left: var(--column); width: 24%; text-wrap: balance; overflow-wrap: anywhere;
+    font-size: clamp(.78rem, 3.8cqw, 1rem); padding-block: calc(5cqw + .35rem);
+  }
+  .story-title span { display: block; margin: 0 0 .2em; }
+  .story-title small, .story-title::before { display: none; }
+  .story-leaders {
+    display: block; position: absolute; left: 0; width: 100%; height: 5cqw;
+    stroke: var(--accent); fill: none; pointer-events: none;
+  }
+  .story-leaders.above { bottom: 100%; }
+  .story-leaders.below { top: 100%; transform: scaleY(-1); }
   #slide-masterpiece .film-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #slide-masterpiece .film-actions button { min-height: 36px; white-space:normal; }
   [data-tab="views"] .two-up-grid, [data-tab="maps"] .gallery-grid, [data-tab="works"] .gallery-grid {

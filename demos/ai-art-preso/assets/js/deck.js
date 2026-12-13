@@ -694,19 +694,31 @@
   }
 
   function buildStoryboard(body,copy) {
-    const story = el('ol','cai-story');
-    copy.exhibits.forEach((ex,i)=>{
-      const cell = el('li');
-      const btn = control('',()=>openLightbox(ex,ex.src),'story-shot');
-      const img = el('img');
-      img.alt = ex.title;
-      img.src = ex.src;
-      btn.appendChild(img);
-      const caption = el('div','story-title');
-      caption.append(el('span','',String(i+1).padStart(2,'0')),el('b','',ex.title),el('small','',ex.caption));
-      cell.append(btn,caption);
-      story.appendChild(cell);
+    const story = el('div','cai-story');
+    const ex = copy.exhibit;
+    const btn = control('',()=>openLightbox(ex,ex.src),'story-shot');
+    const img = el('img');
+    img.alt = ex.title;
+    img.width = 900;
+    img.height = 289;
+    img.src = ex.src;
+    btn.appendChild(img);
+    const labels = el('ol','story-labels');
+    // On small screens spread the labels out, keeping the same image anchors.
+    const leaders = ['above','below'].map(side=>svgNode('svg',{
+      class:'story-leaders '+side,viewBox:'0 0 900 40',preserveAspectRatio:'none','aria-hidden':true
+    }));
+    copy.steps.forEach(({position,title,caption},i)=>{
+      const step = el('li','story-title');
+      const column = (Math.floor(i/2)+.5)/4;
+      const x = column * 900;
+      step.style.setProperty('--anchor',position/900*100+'%');
+      step.style.setProperty('--column',column*100+'%');
+      leaders[i%2].appendChild(svgNode('path',{d:`M${x} 0 V5 L${position} 35 V40`,'vector-effect':'non-scaling-stroke'}));
+      step.append(el('span','',String(i+1).padStart(2,'0')),el('b','',title),el('small','',caption));
+      labels.appendChild(step);
     });
+    story.append(btn,labels,...leaders);
     body.appendChild(story);
   }
 

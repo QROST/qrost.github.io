@@ -186,12 +186,36 @@ test('keep the cycle visible and connect patch size to one layer of memory',asyn
   }
 });
 
-test('open the storyboard, vary LoRA strength and review the Blender model',async({page})=>{
+test('cAI preserves one horizontal strip with eight ordered labels outside the artwork',async({page})=>{
   await show(page,'cai-guo-qiang');
-  await expect(page.locator('.story-shot')).toHaveCount(8);
-  await page.locator('.story-shot').nth(2).click();
-  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-step-3/);
+  for (const lang of ['zh-CN','en']) {
+    if (lang==='en') await page.locator('#lang-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.locator('.story-shot img')).toHaveCount(1);
+    await expect(page.locator('.story-title span')).toHaveText(['01','02','03','04','05','06','07','08']);
+    await page.locator('.cai-story').evaluate(async story=>{
+      const img=story.querySelector('img');
+      await img.decode();
+      const box=img.getBoundingClientRect();
+      const body=story.parentElement.getBoundingClientRect();
+      if (img.naturalWidth!==900 || img.naturalHeight!==289 || Math.abs(box.height-box.width*289/900)>1)
+        throw new Error('Incorrect image framing');
+      if (Math.abs(box.left+box.right-body.left-body.right)>2 || Math.abs(box.top+box.bottom-body.top-body.bottom)>2)
+        throw new Error('Strip is not centered');
+      const labels=Array.from(story.querySelectorAll('li'),li=>li.getBoundingClientRect());
+      labels.forEach((r,i)=>{
+        if ((i%2 ? r.top<box.bottom-1 : r.bottom>box.top+1) || (i>1 && labels[i-2].right>r.left) ||
+            r.left<body.left-1 || r.right>body.right+1 || r.top<body.top-1 || r.bottom>body.bottom+1)
+          throw new Error('Misplaced cAI label '+(i+1));
+      });
+    });
+  }
+  await page.locator('.story-shot').click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-strip\.webp$/);
   await page.keyboard.press('Escape');
+});
+
+test('vary LoRA strength and review the Blender model',async({page})=>{
   await show(page,'lora-studio');
   await page.locator('.era-tabs button').nth(3).click();
   await page.locator('.sequence input').press('End');

@@ -393,12 +393,16 @@
 
   page('cai-guo-qiang','storyboard','2017 – 2023   ·   Cai Guo-Qiang / cAI™',
     t('拍下模型，再把照片交给 cAI','A model returns to cAI as a photograph'),
-    t('蔡国强用自己的作品与档案训练 cAI。看这颗蓝色的地球，它从手改的画面进入实体模型，又跟着模型照片回到生成过程。','Cai Guo-Qiang trained cAI on his art and archives. Follow the blue Earth from a hand-edited image into a physical model, then back into cAI through a photograph.'),
-    t('2017 年，蔡工作室开始研究 AI。2023 年公开的 cAI 来自蔡工作室与 E.I. Art 的合作。第四格的结果可以带回第三格继续制作。到了现场，影像又成了新的输入。','Cai Studio began its AI research in 2017 and presented cAI with E.I. Art in 2023. The fourth image can inform a new physical model in the third step. Live footage then becomes another input.'),
-    {exhibits:[
-      ['文字生成草图','Generate studies'],['手绘修改构图','Edit by hand'],['照图搭建模型','Build the model'],['拍照交给 AI 修改','Revise the photo with AI'],
-      ['现场创作','Live performance'],['拍摄现场','Film the event'],['提取影像画面','Use the footage'],['实时转译成影像','Transform frames live']
-    ].map(([zh,en],i)=>({...plate('cai-step-'+(i+1),t(zh,en),'Cai Studio / E.I. Art · 2023'),caption:t(en,zh)})),
+    t('从左向右看，蓝色的地球在哪一步第一次出现？再看它怎样从画面进入实体模型，又随照片回到 cAI。','Follow the blue Earth from left to right. When does it first appear? How does it move from a drawing into a model and back to cAI?'),
+    t('2017 年，蔡工作室开始研究 AI。2023 年，蔡工作室与 E.I. Art 公开了用蔡国强的作品和档案训练的 cAI。第 03 步，蔡国强手绘加入地球。第 05 步生成的图像可以带回第 04 步，继续调整模型。到了现场，拍下的影像又成了新的输入。','Cai Studio began its AI research in 2017. In 2023 the studio and E.I. Art presented cAI, trained on Cai’s work and archives. Cai adds Earth by hand in step 03. A new image from step 05 can guide another model revision in step 04. Live footage then becomes a new input.'),
+    {exhibit:plate('cai-strip',t('蔡国强与 cAI 的创作过程','Cai Guo-Qiang’s process with cAI'),'Cai Studio / E.I. Art · 2023'),
+      // Anchor the captions to the original strip, in pixels from its top edge.
+      steps:[
+        [58,'用作品训练','Train on art'],[97,'文字生成图像','Generate from text'],
+        [171,'手绘修改构图','Edit by hand'],[262,'照图搭建模型','Build a model'],
+        [352,'用文字修改模型照片','Edit the photo with text'],[484,'现场火药创作','Create with gunpowder'],
+        [630,'拍摄现场','Film the event'],[786,'实时转绘影像','Transform footage live']
+      ].map(([position,zh,en])=>({position,title:t(zh,en),caption:t(en,zh)})),
       sources:[link('Cai Studio / E.I. Art','https://caiguoqiang.com/projects/projects-2023/')]});
 
   page('blocks','gallery-wall','2023   ·   DreamStudio',
