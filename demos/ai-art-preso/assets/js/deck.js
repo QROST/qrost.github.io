@@ -58,13 +58,13 @@
     view: readStorage(STORAGE_VIEW) === 'scroll' ? 'scroll' : 'deck',
     notes: readStorage(STORAGE_NOTES) === 'true',
     index: parseHashIndex(),
-    era: '2026',
     triptychCase: 'opera',
     tabs: {},
-    srMode: 'curtain',
+    frames: {},
+    srMode: 'detail',
     srCurtain: 50,
     diffusionNoise: 40,
-    steps: { 'gan-critique': 1, 'cyclegan-studios': 1 },
+    steps: {},
     tlLane: 'all',
     tlEra: 'all',
     tlStudio: false,
@@ -170,10 +170,114 @@
     lightboxDialog.showModal();
   }
 
+  function hasPending(item) {
+    return !!(item.slot || item.exhibit?.slot || item.exhibits?.some(ex=>ex.slot) || item.tabs?.some(hasPending));
+  }
+
+  function buildPlaceholder(figure, exhibit) {
+    figure.classList.add('temp-card');
+    figure.dataset.slot = exhibit.slot;
+    var panel = el('div','temp-panel');
+    if (exhibit.src) {
+      var still = el('img');
+      still.alt = '';
+      still.src = exhibit.src;
+      panel.appendChild(still);
+    }
+    panel.appendChild(el('strong','','TEMP'));
+    figure.append(panel,el('figcaption','placard placard-title',exhibit.title));
+    return figure;
+  }
+
+  function pauseFilms(root, except) {
+    root.querySelectorAll('video').forEach(video=>{ if (video !== except) video.pause(); });
+  }
+
+  // Classroom files stay outside Git. On the public site the poster links to the work.
+  function buildFilm(figure, exhibit) {
+    const en = state.lang === 'en';
+    const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    const area = el('div','film-stage');
+    const caption = el('figcaption','placard');
+    const actions = el('div','film-actions');
+    const source = sourceLink(en ? 'Original' : '原片',exhibit.sourceUrl);
+    const poster = local ? control('',()=>play(), 'film-poster') : sourceLink('',exhibit.sourceUrl);
+    const image = el('img');
+    const video = el('video');
+    const label = en ? 'Play' : '播放';
+    const status = el('span','film-message');
+    figure.classList.add('film-card');
+    figure.dataset.film = exhibit.film;
+    poster.className = 'film-poster';
+    image.src = exhibit.src;
+    image.alt = exhibit.title;
+    poster.replaceChildren(image,el('span','film-play',local ? '▶  '+label : (en ? 'Watch original ↗' : '观看原片 ↗')));
+    status.setAttribute('role','status');
+    status.hidden = true;
+    area.append(poster,status);
+    caption.append(el('span','placard-title',exhibit.title),el('span','placard-meta',exhibit.meta),actions,source);
+    figure.append(area,caption);
+    if (!local) return figure;
+
+    video.controls = true;
+    video.playsInline = true;
+    video.hidden = true;
+    video.preload = 'none';
+    video.poster = exhibit.src;
+    video.setAttribute('aria-label',exhibit.title);
+    area.appendChild(video);
+    function unavailable() {
+      video.hidden = true;
+      poster.hidden = false;
+      status.textContent = en ? 'Local playback unavailable. Open the original below.' : '本地影片无法播放，请用下方「原片」链接。';
+      status.hidden = false;
+      actions.hidden = true;
+    }
+    function play(time) {
+      pauseFilms(stage,video);
+      if (!video.hasAttribute('src')) {
+        video.src = (document.body.dataset.mediaRoot || 'tmp/class-media/') + exhibit.film + '.mp4';
+      }
+      poster.hidden = true;
+      video.hidden = false;
+      if (time !== undefined) video.currentTime = time;
+      video.play().catch(error=>{ if (error.name !== 'AbortError') unavailable(); });
+    }
+    video.addEventListener('error',unavailable);
+    video.addEventListener('play',()=>pauseFilms(stage,video));
+    exhibit.cues.forEach(cue=>{
+      const time = String(Math.floor(cue.time / 60)).padStart(2,'0') + ':' +
+        String(cue.time % 60).replace(/^(\d)(?=\.|$)/,'0$1');
+      actions.appendChild(control(time+' '+cue.label,()=>play(cue.time)));
+    });
+    if (exhibit.film === 'wan') {
+      video.loop = video.muted = true;
+      const slow = control(en ? '¼ speed' : '¼ 倍慢放',()=>{
+        const rate = video.playbackRate === 1 ? .25 : 1;
+        video.defaultPlaybackRate = video.playbackRate = rate;
+        slow.setAttribute('aria-pressed',String(rate === .25));
+        play();
+      });
+      slow.setAttribute('aria-pressed','false');
+      actions.appendChild(slow);
+    }
+    return figure;
+  }
+
+  function stereoMarkers() {
+    const svg = svgNode('svg',{viewBox:'0 0 720 421',class:'stereo-marks','aria-hidden':true});
+    [[116,141],[405,141],[178,86],[466,86]].forEach(([cx,cy],i)=>{
+      svg.appendChild(svgNode('circle',{cx,cy,r:20,fill:'none',stroke:i<2?'#ffeb43':'#ff5938','stroke-width':3}));
+    });
+    return svg;
+  }
+
   function buildExhibitCard(exhibit, extraClass) {
     var ui = deckData.ui[state.lang];
     var classes = 'exhibit-card' + (extraClass ? ' ' + extraClass : '') + (exhibit.mat === 'light' ? ' is-light-mat' : '');
     var fig = el('figure', classes);
+    if (exhibit.slot) return buildPlaceholder(fig, exhibit);
+    if (exhibit.film) return buildFilm(fig, exhibit);
     var imgSrc = exhibit.src;
 
     if (imgSrc) {
@@ -195,6 +299,7 @@
       });
 
       btn.appendChild(img);
+      if (exhibit.stereo) btn.appendChild(stereoMarkers());
       btn.appendChild(el('span', 'zoom-hint', ui.zoomHint));
       btn.addEventListener('click', function () {
         openLightbox(Object.assign({},exhibit,{title:img.alt}), img.src);
@@ -385,7 +490,7 @@
 
   function buildSequence(body, slide, copy, en) {
     var frames = copy.frames;
-    var selected = state.tabs[slide.id] ?? copy.start;
+    var selected = state.frames[slide.id] ?? copy.start;
     var sheet = el('div', 'sequence');
     var desk = el('div', 'sequence-desk');
     var contact = el('div', 'contact-print');
@@ -407,7 +512,7 @@
     var img = zoom.querySelector('img');
     // One mutable exhibit keeps the zoom target in sync with the selected still.
     function show(i) {
-      state.tabs[slide.id] = i;
+      state.frames[slide.id] = i;
       var frame = frames[i];
       img.src = frame.src;
       img.alt = frame.title;
@@ -465,11 +570,7 @@
 
   // The source is 1078 x 1350. The red rectangle and enlargement share one image coordinate system.
   function buildLens(body, slide, copy, en) {
-    var workshop = slide.layout === 'workshop';
-    var draft = state.tabs[slide.id] || (state.tabs[slide.id] = {
-      active: 0, compare: false, versions: [{x:545,y:600,ratio:0,bottom:false},{x:595,y:930,ratio:2,bottom:true}]
-    });
-    var pos = draft.versions[draft.active];
+    var pos = state.tabs[slide.id] || (state.tabs[slide.id] = {x:545,y:600,ratio:0});
     var wrap = el('div','lens-wrap');
     var stage = el('div','lens-stage');
     var original = svgNode('svg',{viewBox:'0 0 1078 1350',role:'img','aria-label':copy.exhibit.title});
@@ -483,8 +584,8 @@
     preview.appendChild(crop);
     stage.append(original,preview);
     var rail = el('div','lens-rail');
-    var sizes = workshop ? [[610,840],[720,720],[940,529]] : [[324,324],[540,540],[168,168]];
-    var labels = workshop ? (en ? ['Vertical','Square','Wide'] : ['竖版','方版','横版']) : ['× 3.3','× 2','× 6.4'];
+    var sizes = [[324,324],[540,540],[168,168]];
+    var labels = ['× 3.3','× 2','× 6.4'];
     var controls = el('div','era-tabs');
     var x = range(en?'Horizontal crop':'水平取景',1078,pos.x, v=>{pos.x=v; draw();});
     var y = range(en?'Vertical crop':'垂直取景',1350,pos.y, v=>{pos.y=v; draw();});
@@ -493,40 +594,6 @@
       controls.appendChild(btn);
       return btn;
     });
-    var actions = el('div','era-tabs');
-    var compare = control(en?'Compare':'并排看',function () { draft.compare=!draft.compare; draw(); });
-    var relocate = control('',function () { pos.bottom=!pos.bottom; draw(); });
-    var picks = ['A','B'].map(function (label,index) {
-      var btn = control(label,function () {
-        draft.active=index;
-        draft.compare=false;
-        pos=draft.versions[index];
-        draw();
-      });
-      actions.appendChild(btn);
-      return btn;
-    });
-    actions.append(compare,relocate);
-    function poster(target, version) {
-      var [w,h]=sizes[version.ratio];
-      var left=version.x-w/2, top=version.y-h/2;
-      target.replaceChildren(art.cloneNode());
-      target.setAttribute('viewBox',[left,top,w,h].join(' '));
-      target.style.setProperty('--crop-ratio', w/h);
-      if (!workshop) return;
-      var font = w * .133;
-      var y = top + (version.bottom ? h-font*1.35 : 0);
-      var band = svgNode('rect',{x:left,y,width:w,height:font*1.35,fill:'#f8efe0'});
-      var heading = svgNode('text',{x:left+w*.035,y:y+font*.99,fill:'#342315','font-size':font,'font-family':'Georgia,serif'});
-      heading.textContent='Relief';
-      var year = svgNode('text',{x:left+w*.96,y:y+font*.99,fill:'#342315','font-size':font*.32,'text-anchor':'end'});
-      year.textContent='SCI-Arc   /   2018';
-      target.append(band,heading,year);
-    }
-    var second = svgNode('svg',{role:'img','aria-label':en?'Poster B':'海报 B'});
-    var other = el('div','lens-preview');
-    other.appendChild(second);
-    if (workshop) stage.appendChild(other);
     function draw() {
       var [w,h] = sizes[pos.ratio];
       modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(pos.ratio===i)));
@@ -545,15 +612,8 @@
       mark.setAttribute('width',w);
       mark.setAttribute('height',h);
       shade.setAttribute('d','M0 0H1078V1350H0Z M'+left+' '+top+'h'+w+'v'+h+'h-'+w+'Z');
-      poster(crop,draft.compare?draft.versions[0]:pos);
-      if (workshop) {
-        wrap.classList.toggle('comparing', draft.compare);
-        poster(second,draft.versions[1]);
-        picks.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(!draft.compare && draft.active===i)));
-        compare.setAttribute('aria-pressed', String(draft.compare));
-        relocate.textContent=pos.bottom?(en?'Title to top':'标题移到上方'):(en?'Title to bottom':'标题移到下方');
-        relocate.hidden=draft.compare;
-      }
+      crop.setAttribute('viewBox',[left,top,w,h].join(' '));
+      crop.style.setProperty('--crop-ratio', w/h);
     }
     function move(e) {
       var pt = new DOMPoint(e.clientX,e.clientY).matrixTransform(original.getScreenCTM().inverse());
@@ -564,46 +624,7 @@
     original.addEventListener('pointerdown', e=>{original.setPointerCapture(e.pointerId); move(e);});
     original.addEventListener('pointermove', e=>{if(original.hasPointerCapture(e.pointerId)) move(e);});
     rail.append(controls, el('span','','↔'),x,el('span','','↕'),y);
-    if (workshop) wrap.append(actions);
     wrap.append(stage,rail);
-    body.appendChild(wrap);
-    draw();
-  }
-
-  function buildRoom(body, slide, copy, en) {
-    var room = state.tabs[slide.id] || (state.tabs[slide.id]={away:false, remember:true, art:0});
-    var wrap = el('div','room');
-    var gallery = svgNode('svg',{viewBox:'0 0 980 402',role:'img'});
-    var wall = svgNode('rect',{width:980,height:402,fill:'#e6e2d7'});
-    var left = svgNode('path',{d:'M0 0H150V316L0 402Z',fill:'#c3c0b9'});
-    var right = svgNode('path',{d:'M980 0H830V316L980 402Z',fill:'#d1cdc4'});
-    var floor = svgNode('path',{d:'M0 402L150 316H830L980 402Z',fill:'#aaa597'});
-    var mount = svgNode('rect',{x:261,y:36,width:458,height:244,fill:'#fff'});
-    var art = svgNode('image',{x:271,y:46,width:438,height:224,preserveAspectRatio:'xMidYMid meet'});
-    var bench = svgNode('path',{d:'M350 376V345H630V376H624V353H356V376Z',fill:'#463b33'});
-    var letter = svgNode('text',{x:760,y:94,fill:'#46403c','font-family':'Georgia', 'font-size':54});
-    gallery.append(wall,left,right,floor,mount,art,bench,letter);
-    var bar = el('div','era-bar');
-    var actions = el('div','era-tabs');
-    var change = control(en?'Change artwork':'换一幅画',()=>{room.art=1-room.art; draw();});
-    var visit = control('',()=>{room.away=!room.away; if(room.away && !room.remember) room.art=0; draw();});
-    var toggle = control('',()=>{room.remember=!room.remember; room.art=0; room.away=false; draw();});
-    var output = el('output','era-summary');
-    actions.append(change,visit,toggle);
-    bar.append(actions,output);
-    function draw() {
-      var work = copy.works[room.away ? 2 : room.art];
-      art.setAttribute('href',work.src);
-      wall.setAttribute('fill',room.away?'#a2b2b0':'#e6e2d7');
-      letter.textContent = room.away?'B':'A';
-      change.disabled=room.away;
-      visit.textContent=room.away?(en?'Return to A':'回到 A 厅'):(en?'Visit B':'去 B 厅');
-      toggle.textContent = room.remember?(en?'Remember changes':'记住换画'):(en?'Reset on exit':'离开即重置');
-      toggle.setAttribute('aria-pressed',String(room.remember));
-      output.textContent = letter.textContent+' · '+work.title;
-      gallery.setAttribute('aria-label',output.textContent);
-    }
-    wrap.append(gallery,bar);
     body.appendChild(wrap);
     draw();
   }
@@ -690,6 +711,7 @@
     topRow.appendChild(el('span', 'slide-kicker', copy.kicker));
     (copy.sources || []).forEach(function (s) { topRow.appendChild(sourceLink(s.label, s.url)); });
     if (slide.act) topRow.appendChild(el('span', 'act-pill', slide.act[lang] + '  /  ' + String(idx + 1).padStart(2,'0')));
+    if (hasPending(copy)) topRow.appendChild(el('strong','temp-tag','TEMP'));
     header.appendChild(topRow);
     header.appendChild(el(useH1 ? 'h1' : 'h2', 'slide-title', copy.title));
     if (copy.lead) header.appendChild(el('p', 'slide-lead', copy.lead));
@@ -698,33 +720,27 @@
     var body = el('div', 'slide-body');
 
     var en = lang === 'en';
-    if (slide.layout === 'cover' || slide.layout === 'closing') {
+    if (slide.layout === 'cover') {
       article.classList.add('bookend');
       article.style.setProperty('--plate','url("' + new URL(copy.background, document.baseURI).href + '")');
       topRow.replaceChildren(el('span','slide-kicker',copy.kicker));
-      if (slide.layout === 'cover') {
-        var chapters = el('div','cover-acts');
-        var prior;
-        deckData.slides.forEach(function (s, index) {
-          if (s.act.id === prior) return;
-          prior = s.act.id;
-          var target = index || 1;
-          var button = control(s.act.short[lang], function () { goToSlide(target); },'cover-act-btn');
-          button.prepend(el('span','',String(target+1).padStart(2,'0')));
-          chapters.appendChild(button);
-        });
-        body.appendChild(chapters);
-      } else {
-        body.appendChild(control(en ? 'Explore the timeline →' : '查阅年表 →', function () {goToSlide(idx+1);},'cover-act-btn'));
-      }
+      var chapters = el('div','cover-acts');
+      var prior;
+      deckData.slides.forEach(function (s, index) {
+        if (s.act.id === prior) return;
+        prior = s.act.id;
+        var target = index || 1;
+        var button = control(s.act.short[lang], function () { goToSlide(target); },'cover-act-btn');
+        button.prepend(el('span','',String(target+1).padStart(2,'0')));
+        chapters.appendChild(button);
+      });
+      body.appendChild(chapters);
     } else if (slide.layout === 'sequence') {
       buildSequence(body, slide, copy, en);
     } else if (slide.layout === 'wipe') {
       buildWipe(body, slide, copy, en);
-    } else if (slide.layout === 'lens' || slide.layout === 'workshop') {
+    } else if (slide.layout === 'lens') {
       buildLens(body, slide, copy, en);
-    } else if (slide.layout === 'room') {
-      buildRoom(body, slide, copy, en);
     } else if (slide.layout === 'gallery-wall') {
       var items = copy.exhibits || [];
       var gridClass = 'gallery-grid' + (items.length >= 5 ? ' is-six' : (items.length === 4 ? ' is-four' : ''));
@@ -767,7 +783,7 @@
       body.appendChild(triptych);
     } else if (slide.layout === 'interactive-steps') {
       var totalSteps = slide.stepCount || 4;
-      if (typeof state.steps[slide.id] !== 'number') state.steps[slide.id] = totalSteps - 1;
+      if (typeof state.steps[slide.id] !== 'number') state.steps[slide.id] = 0;
       var stepBar = el('div', 'era-bar');
       var stepTabs = el('div', 'era-tabs');
       var stepNav = el('div', 'era-tabs');
@@ -820,11 +836,25 @@
       var swStage = el('div', 'stage-hero-wrap');
 
       function renderSwStage(tObj) {
+        pauseFilms(swStage);
         swStage.replaceChildren();
         if (!tObj) return;
-        if (tObj.exhibit) {
-          var exData = Object.assign({}, tObj.exhibit);
-          swStage.appendChild(buildExhibitCard(exData, 'is-hero'));
+        header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
+        if (tObj.pooling) {
+          var host = el('div');
+          swStage.appendChild(host);
+          window.AI_ART_PRESO_POOLING(host,lang);
+        } else if (tObj.frames) {
+          buildSequence(swStage,slide,tObj,en);
+        } else if (tObj.exhibit) {
+          var card = buildExhibitCard(tObj.exhibit, 'is-hero');
+          if (tObj.exhibit.guide) {
+            var guided = el('div','guided-study');
+            var list = el('ol');
+            tObj.exhibit.guide.forEach(item=>list.appendChild(el('li','',item)));
+            guided.append(card,list);
+            swStage.appendChild(guided);
+          } else swStage.appendChild(card);
         } else if (tObj.exhibits && tObj.exhibits.length) {
           var swTwo = el('div', tObj.exhibits.length === 2 ? 'two-up-grid' : 'gallery-grid');
           tObj.exhibits.forEach(function (ex) { swTwo.appendChild(buildExhibitCard(ex)); });
@@ -845,12 +875,13 @@
 
       swTabsData.forEach(function (tObj) {
         var btn = el('button', 'ctrl-btn', tObj.label);
+        if (hasPending(tObj)) btn.appendChild(el('strong','temp-tag','TEMP'));
         btn.type = 'button';
         btn.setAttribute('aria-pressed', String(activeTab && tObj.id === activeTab.id));
         btn.addEventListener('click', function () {
           state.tabs[slide.id] = tObj.id;
           swTabs.querySelectorAll('button').forEach(function (b) {
-            b.setAttribute('aria-pressed', String(b.textContent === tObj.label));
+            b.setAttribute('aria-pressed', String(b === btn));
           });
           renderSwStage(tObj);
         });
@@ -879,17 +910,19 @@
       btnSide.type = 'button';
       var btnCurtain = el('button', 'ctrl-btn', ui.srCurtain);
       btnCurtain.type = 'button';
-      var btnDetail = copy.detailExhibit
-        ? el('button', 'ctrl-btn', copy.detailLabel || ui.srDetail || 'P038')
-        : null;
-      if (btnDetail) btnDetail.type = 'button';
+      var btnDetail = control(copy.detailLabel, function () { state.srMode = 'detail'; renderSrMode(); });
+      var btnTech = control(en ? 'How it works' : '技术解释', function () { state.srMode = 'method'; renderSrMode(); });
 
       function renderSrMode() {
+        header.querySelector('.slide-lead').textContent = state.srMode === 'method' ? copy.explanation : copy.lead;
+        btnTech.setAttribute('aria-pressed', String(state.srMode === 'method'));
         btnSide.setAttribute('aria-pressed', String(state.srMode === 'side'));
         btnCurtain.setAttribute('aria-pressed', String(state.srMode === 'curtain'));
-        if (btnDetail) btnDetail.setAttribute('aria-pressed', String(state.srMode === 'detail'));
+        btnDetail.setAttribute('aria-pressed', String(state.srMode === 'detail'));
         srContent.replaceChildren();
-        if (state.srMode === 'detail' && copy.detailExhibit) {
+        if (state.srMode === 'method') {
+          srContent.appendChild(buildExhibitCard(copy.benchmark,'is-hero'));
+        } else if (state.srMode === 'detail') {
           srContent.appendChild(buildExhibitCard(copy.detailExhibit, 'is-hero'));
         } else if (state.srMode === 'side') {
           var sideGrid = el('div', 'sr-side-grid');
@@ -961,12 +994,7 @@
 
       btnSide.addEventListener('click', function () { state.srMode = 'side'; renderSrMode(); });
       btnCurtain.addEventListener('click', function () { state.srMode = 'curtain'; renderSrMode(); });
-      srTabs.appendChild(btnSide);
-      srTabs.appendChild(btnCurtain);
-      if (btnDetail) {
-        btnDetail.addEventListener('click', function () { state.srMode = 'detail'; renderSrMode(); });
-        srTabs.appendChild(btnDetail);
-      }
+      srTabs.append(btnDetail,btnSide,btnCurtain,btnTech);
       srBar.appendChild(srTabs);
       srStage.appendChild(srBar);
       renderSrMode();
@@ -1032,134 +1060,8 @@
 
       hoStage.appendChild(ovPanel);
       body.appendChild(hoStage);
-    } else if (slide.layout === 'tabbed-views') {
-      var tvTabsData = copy.tabs || [];
-      var activeTvId = state.tabs[slide.id] || (tvTabsData[0] && tvTabsData[0].id);
-      var activeTv = tvTabsData.find(function (t) { return t.id === activeTvId; }) || tvTabsData[0];
-      var tvWrap = el('div', 'tabbed-stage');
-      var tvBar = el('div', 'era-bar');
-      var tvTabs = el('div', 'era-tabs');
-      var tvContent = el('div', 'stage-hero-wrap');
-
-      function renderTv(tObj) {
-        tvContent.replaceChildren();
-        if (!tObj) return;
-        if (tObj.type === 'tracks') {
-          var tGrid = el('div', 'tracks-grid');
-          (tObj.tracks || []).forEach(function (tr) {
-            var card = el('section', 'thesis-card');
-            card.appendChild(el('span', 'thesis-tag', tr.tag));
-            card.appendChild(el('h3', '', tr.title));
-            card.appendChild(el('p', '', tr.body));
-            if (tr.url) {
-              var a = el('a', 'source-link', ui.sourceLinkLabel + ' ↗');
-              a.href = tr.url;
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-              card.appendChild(a);
-            }
-            tGrid.appendChild(card);
-          });
-          tvContent.appendChild(tGrid);
-        } else if (tObj.type === 'exhibits') {
-          var twoEx = el('div', 'two-up-grid');
-          (tObj.exhibits || []).forEach(function (ex) { twoEx.appendChild(buildExhibitCard(ex)); });
-          tvContent.appendChild(twoEx);
-        }
-      }
-
-      tvTabsData.forEach(function (tObj) {
-        var btn = el('button', 'ctrl-btn', tObj.label);
-        btn.type = 'button';
-        btn.setAttribute('aria-pressed', String(activeTv && tObj.id === activeTv.id));
-        btn.addEventListener('click', function () {
-          state.tabs[slide.id] = tObj.id;
-          tvTabs.querySelectorAll('button').forEach(function (b) {
-            b.setAttribute('aria-pressed', String(b.textContent === tObj.label));
-          });
-          renderTv(tObj);
-        });
-        tvTabs.appendChild(btn);
-      });
-      tvBar.appendChild(tvTabs);
-      tvWrap.appendChild(tvBar);
-      renderTv(activeTv);
-      tvWrap.appendChild(tvContent);
-      body.appendChild(tvWrap);
     } else if (slide.layout === 'interactive-diffusion') {
       buildDiffusion(body, slide, copy);
-    } else if (slide.layout === 'interactive-multimodal') {
-      var eraBar = el('div', 'era-bar');
-      var eraTabs = el('div', 'era-tabs');
-      var eraSummary = el('p', 'era-summary', (copy.eras || {})[state.era] || '');
-      var webFrame = el('div');
-      var map = control(en?'Process map':'查看路径图',function () {
-        state.showMap = !state.showMap;
-        renderEra();
-      });
-      function renderEra() {
-        webFrame.replaceChildren();
-        map.setAttribute('aria-pressed', String(Boolean(state.showMap)));
-        webFrame.className = state.showMap ? 'diagram-frame' : 'two-up-grid';
-        if (state.showMap) renderSvgInto(webFrame, slide.diagram, state.era);
-        else copy.pairs[state.era].forEach(function (item) { webFrame.appendChild(buildExhibitCard(item)); });
-      }
-      renderEra();
-
-      ['2018', '2023', '2026'].forEach(function (yr) {
-        var btn = el('button', 'ctrl-btn', yr);
-        btn.type = 'button';
-        btn.setAttribute('aria-pressed', String(state.era === yr));
-        btn.addEventListener('click', function () {
-          state.era = yr;
-          eraTabs.querySelectorAll('button').forEach(function (b) {
-            b.setAttribute('aria-pressed', String(b.textContent === yr));
-          });
-          eraSummary.textContent = (copy.eras || {})[yr] || '';
-          renderEra();
-        });
-        eraTabs.appendChild(btn);
-      });
-
-      eraTabs.appendChild(map);
-      eraBar.appendChild(eraTabs);
-      eraBar.appendChild(eraSummary);
-      var eraStage = el('div','stage-switcher-wrap');
-      eraStage.append(eraBar, webFrame);
-      body.appendChild(eraStage);
-    } else if (slide.layout === 'thesis-cards') {
-      var tStage = el('div', 'thesis-stage');
-      if (copy.ribbon) tStage.appendChild(el('div', 'mini-ribbon', copy.ribbon));
-      if (copy.statement) tStage.appendChild(el('blockquote', 'statement-box', copy.statement));
-      var cGrid = el('div', 'cards-grid');
-      var cardAccents = ['var(--lane-perception)', 'var(--lane-time)', 'var(--lane-world)'];
-      (copy.cards || []).forEach(function (c, cIdx) {
-        var card = el('section', 'thesis-card');
-        card.style.setProperty('--card-accent', cardAccents[cIdx % cardAccents.length]);
-        card.appendChild(el('span', 'thesis-tag', c.tag));
-        card.appendChild(el('h3', '', c.title));
-        card.appendChild(el('p', '', c.body));
-        if (c.links && c.links.length) {
-          var lRow = el('div', 'thesis-links');
-          c.links.forEach(function (lnk) {
-            var a = el('a', 'source-link', lnk.internal ? lnk.label : (lnk.label + ' ↗'));
-            if (lnk.internal) {
-              var target = deckData.slides.findIndex(s=>s.id===lnk.id);
-              a.href = '#s' + (target+1);
-              a.addEventListener('click',function(e){ e.preventDefault();goToSlide(target); });
-            } else a.href = lnk.url;
-            if (!lnk.internal) {
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-            }
-            lRow.appendChild(a);
-          });
-          card.appendChild(lRow);
-        }
-        cGrid.appendChild(card);
-      });
-      tStage.appendChild(cGrid);
-      body.appendChild(tStage);
     } else if (slide.layout === 'timeline') {
       renderTimelineSection(body);
     }
@@ -1225,6 +1127,7 @@
   function renderStage(announce) {
     cancelDiffusionAnimation();
     if (!stage) return;
+    pauseFilms(stage);
     document.body.dataset.view = state.view;
     stage.replaceChildren();
 
@@ -1301,7 +1204,9 @@
         if (entry.idx === state.index) btn.setAttribute('aria-current', 'step');
         var num = entry.idx + 1 < 10 ? '0' + (entry.idx + 1) : String(entry.idx + 1);
         btn.appendChild(el('span', 'outline-index', num));
-        btn.appendChild(el('span', 'outline-name', entry.slide[state.lang].title));
+        var name = el('span', 'outline-name', entry.slide[state.lang].title);
+        if (hasPending(entry.slide[state.lang])) name.appendChild(el('strong','temp-tag','TEMP'));
+        btn.appendChild(name);
         btn.addEventListener('click', function () {
           if (outlineDialog && outlineDialog.open) outlineDialog.close();
           goToSlide(entry.idx);
@@ -1424,6 +1329,7 @@
     var restoredDeckAfterPrint = false;
     window.addEventListener('beforeprint', function () {
       cancelDiffusionAnimation();
+      pauseFilms(stage);
       if (state.view === 'deck') {
         restoredDeckAfterPrint = true;
         document.body.dataset.view = 'scroll';
@@ -1464,7 +1370,7 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if ((outlineDialog && outlineDialog.open) || (lightboxDialog && lightboxDialog.open)) return;
       var activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-      if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+      if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || activeTag === 'video') return;
 
       if (e.key === 'Escape') {
         var openOv = document.querySelector('.overlay-panel:not([hidden])');
@@ -1492,7 +1398,7 @@
       stage.addEventListener('touchstart', function (e) {
         touchStartX = null;
         if (state.view !== 'deck' || e.touches.length !== 1) return;
-        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, .wipe-frame, .sr-curtain-frame, .lens-stage')) return;
+        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .wipe-frame, .sr-curtain-frame, .lens-stage')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });

@@ -1,0 +1,118 @@
+.pooling-host {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  color: var(--ink);
+}
+
+.pooling-host .pool-board,
+.pooling-host .pool-print {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(220px, 1fr) auto;
+  gap: clamp(6px, 1cqw, 18px);
+  font-size: clamp(.86rem, 1.41cqw, 1.45rem);
+  line-height: 1.35;
+}
+
+.pooling-host .pool-print { display: none; }
+.pooling-host .pool-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pooling-host section {
+  min-height: 0;
+  padding: 0 1.15cqw;
+  display: grid;
+  grid-template-rows: auto minmax(94px, 1fr) minmax(2.7em, auto) auto;
+  gap: clamp(4px, .6cqw, 12px);
+  text-align: center;
+}
+.pooling-host section + section { border-inline-start: 1px solid var(--line); }
+.pooling-host h3 { margin: 0; font-size: 1.17em; font-weight: 600; }
+.pooling-host small { color: var(--accent); font: 500 .8em var(--font-mono); margin-right: .7em; }
+.pooling-host p { margin: 0; }
+.pooling-host section p { color: var(--muted); text-wrap: pretty; }
+.pooling-host b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pooling-host svg { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; }
+.pooling-host svg text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pooling-host [data-pool="frame"] { transition: transform .33s cubic-bezier(.23,.67,.22,1); }
+}
+
+.pooling-host .pool-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4em;
+}
+.pooling-host button {
+  font: inherit;
+  font-weight: 550;
+  color: var(--ink);
+  padding: .36em .66em;
+  min-height: 34px;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pooling-host button:hover { color: var(--accent); border-color: var(--accent); }
+.pooling-host button[aria-pressed="true"],
+.pooling-host [data-pool="play"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.pooling-host button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pooling-host .pool-note {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+  padding: .45em .35em .3em;
+  border-top: 1px solid var(--line);
+  font-size: 1.06em;
+  font-weight: 550;
+}
+.pooling-host .pool-note button { flex-shrink: 0; font-size: .95em; }
+
+@media screen and (max-width: 900px), screen and (max-height: 560px) {
+  .pooling-host, .pooling-host .pool-board { height: auto; overflow: visible; }
+  .pooling-host section { grid-template-rows: auto 24cqw minmax(2.7em, auto) auto; }
+}
+@container (max-width: 780px) {
+  .pooling-host button { padding-inline: .38em; }
+  .pooling-host small { display: none; }
+}
+@container (max-width: 685px) {
+  .pooling-host .pool-board { height: auto; grid-template-rows: auto auto; }
+  .pooling-host .pool-columns { grid-template-columns: 1fr; }
+  .pooling-host section {
+    grid-template-columns: 39% 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 8px 12px;
+    padding: 15px 3px;
+    text-align: left;
+  }
+  .pooling-host section + section { border-inline-start: none; border-top: 1px solid var(--line); }
+  .pooling-host section svg { grid-row: 1 / 4; grid-column: 1; align-self: center; aspect-ratio: 1; height: auto; }
+  .pooling-host h3, .pooling-host section p, .pooling-host .pool-actions { grid-column: 2; }
+  .pooling-host .pool-actions { justify-content: flex-start; }
+  .pooling-host button { min-height: 42px; padding-inline: .6em; }
+}
+@container (max-width: 398px) {
+  .pooling-host section svg { grid-row: 1 / 3; }
+  .pooling-host .pool-actions { grid-column: 1 / -1; justify-content: center; }
+}
+@media print {
+  .pooling-host .pool-board { display: none; }
+  .pooling-host .pool-print { display: grid; text-align: center; padding-bottom: .4em; }
+  .pooling-host .pool-print section { grid-template-rows: auto 1fr auto; }
+}

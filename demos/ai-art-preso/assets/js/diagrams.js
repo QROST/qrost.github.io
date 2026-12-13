@@ -12,66 +12,6 @@
     return '<marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="' + (orient || 'auto') + '"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="' + color + '"/></marker>';
   }
 
-  function bricksVsSeed(lang) {
-    var isEn = lang === 'en';
-    var title = isEn
-      ? 'Rule-based automation (stacked bricks) vs. data-driven machine learning (growing seed)'
-      : '规则自动化（垒砖块）与概率学习（种种子）的对比图';
-    var brickTags = isEn
-      ? { '0-1': 'IF / ELSE', '1-2': 'PARAM', '2-1': 'FILTER', '3-3': 'RULE' }
-      : { '0-1': 'IF / ELSE', '1-2': '参数', '2-1': '滤镜', '3-3': '规则' };
-    var bricks = [];
-    for (var row = 0; row < 4; row++) {
-      for (var col = 0; col < 5; col++) {
-        var bx = 56 + col * 58 + (row % 2 ? 14 : 0);
-        var by = 116 + row * 34;
-        var key = row + '-' + col;
-        bricks.push('<rect x="' + bx + '" y="' + by + '" width="50" height="24" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>');
-        if (brickTags[key]) {
-          bricks.push('<text x="' + (bx + 25) + '" y="' + (by + 16) + '" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="var(--muted)">' + esc(brickTags[key]) + '</text>');
-        }
-      }
-    }
-    var branchLabels = isEn
-      ? ['Layout', 'Brush', 'Texture', 'Variants']
-      : ['构图', '笔触', '材质', '变体'];
-    return [
-      '<svg class="diagram-svg" role="img" viewBox="0 0 840 356" xmlns="http://www.w3.org/2000/svg">',
-      '  <title>' + esc(title) + '</title>',
-      '  <line x1="420" y1="18" x2="420" y2="338" stroke="var(--line)" stroke-width="1"/>',
-      '  <text x="208" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">' + esc(isEn ? 'RULE-BASED AUTOMATION' : '传统规则自动化') + '</text>',
-      '  <rect x="44" y="48" width="328" height="24" rx="4" fill="var(--surface-elevated)" stroke="var(--line)"/>',
-      '  <text x="208" y="64" text-anchor="middle" font-family="monospace" font-size="10.5" fill="var(--muted)">' + esc('Grasshopper · Blender · Excel · Python') + '</text>',
-      '  <text x="208" y="84" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + esc(isEn ? 'Define strict rules → Repeat exact behavior' : '设定规则 → 严格重复') + '</text>',
-      bricks.join('\n  '),
-      '  <text x="208" y="294" text-anchor="middle" font-size="12" font-weight="600" font-style="italic" fill="var(--ink)">' + esc(isEn ? 'Directly Logical · Rule-based · Explicit · Rigid' : '直接逻辑 · 规则驱动 · 显式 · 严格可重复') + '</text>',
-      '  <text x="208" y="320" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(isEn ? 'Scripts / Parametric / Software Filters' : '脚本 / 参数化 / 软件预设') + '</text>',
-      '  <text x="630" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">' + esc(isEn ? 'PROBABILISTIC LEARNING (ML)' : '概率分布学习 (ML)') + '</text>',
-      '  <rect x="466" y="48" width="328" height="24" rx="4" fill="var(--surface-elevated)" stroke="var(--line)"/>',
-      '  <text x="630" y="64" text-anchor="middle" font-family="monospace" font-size="10.5" fill="var(--accent)">' + esc('ChatGPT · Diffusion · TikTok · AlphaFold') + '</text>',
-      '  <text x="630" y="84" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + esc(isEn ? 'Seed, water, sun → Grow on its own' : '种子·水·阳光 → 自主生长') + '</text>',
-      '  <ellipse cx="630" cy="244" rx="116" ry="18" fill="var(--accent-soft)" stroke="var(--lane-world)" stroke-width="1.2" stroke-dasharray="4 3"/>',
-      '  <rect x="587" y="234" width="86" height="20" rx="10" fill="var(--surface)" stroke="var(--lane-world)" stroke-width="1.5"/>',
-      '  <text x="630" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--lane-world)">' + esc(isEn ? 'Model Seed' : '模型种子') + '</text>',
-      '  <path d="M 630 234 C 630 198, 630 170, 630 130" fill="none" stroke="var(--lane-world)" stroke-width="2.4" stroke-linecap="round"/>',
-      '  <path d="M 630 206 C 585 190, 551 172, 529 150" fill="none" stroke="var(--lane-world)" stroke-width="2" stroke-linecap="round"/>',
-      '  <path d="M 630 184 C 599 168, 581 152, 573 128" fill="none" stroke="var(--lane-world)" stroke-width="2" stroke-linecap="round"/>',
-      '  <path d="M 630 184 C 661 168, 681 152, 691 128" fill="none" stroke="var(--lane-world)" stroke-width="2" stroke-linecap="round"/>',
-      '  <path d="M 630 206 C 675 190, 709 172, 731 150" fill="none" stroke="var(--lane-world)" stroke-width="2" stroke-linecap="round"/>',
-      '  <circle cx="529" cy="150" r="18" fill="var(--surface)" stroke="var(--lane-perception)" stroke-width="1.8"/>',
-      '  <text x="529" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(branchLabels[0]) + '</text>',
-      '  <circle cx="573" cy="126" r="18" fill="var(--surface)" stroke="var(--lane-generation)" stroke-width="1.8"/>',
-      '  <text x="573" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(branchLabels[1]) + '</text>',
-      '  <circle cx="691" cy="126" r="18" fill="var(--surface)" stroke="var(--lane-spatial)" stroke-width="1.8"/>',
-      '  <text x="691" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(branchLabels[2]) + '</text>',
-      '  <circle cx="731" cy="150" r="18" fill="var(--surface)" stroke="var(--lane-world)" stroke-width="1.8"/>',
-      '  <text x="731" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(branchLabels[3]) + '</text>',
-      '  <text x="630" y="294" text-anchor="middle" font-size="12" font-weight="600" font-style="italic" fill="var(--accent)">' + esc(isEn ? 'Data-driven · Probabilistic · Adaptable — Focus of this lecture' : '数据驱动 · 概率分布 · 自适应 —— 本场演讲的主角') + '</text>',
-      '  <text x="630" y="320" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(isEn ? 'Seed + Data + Compute → Emergent Output' : '种子 + 数据 + 算力 → 概率分布生长') + '</text>',
-      '</svg>'
-    ].join('\n');
-  }
-
   function thermostatVsMl(lang) {
     var isEn = lang === 'en';
     var title = isEn
@@ -127,54 +67,6 @@
       '  <text x="630" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + esc(isEn ? 'Infers probable future need from past patterns' : '从历史分布推断未来需求并提前响应') + '</text>',
       '  <text x="630" y="294" text-anchor="middle" font-size="12" font-weight="600" font-style="italic" fill="var(--accent)">' + esc(isEn ? 'Data-driven · Probabilistic · Adaptable' : '数据驱动 · 概率分布 · 自适应') + '</text>',
       '  <text x="630" y="320" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(isEn ? 'Machine Learning — Focus of this lecture' : '机器学习 —— 本场演讲的主角') + '</text>',
-      '</svg>'
-    ].join('\n');
-  }
-
-  function cnnAnatomy(lang) {
-    var isEn = lang === 'en';
-    var title = isEn
-      ? 'CNN pipeline: RGB pixel matrix, multi-kernel feature channels, and 2x2 max pooling'
-      : 'CNN 视觉原理：RGB 像素矩阵 → 多卷积核特征通道 → 2×2 最大池化';
-    var labels = isEn
-      ? ['01 · RGB Matrix (0–255)', '02 · N Conv Kernels → Channels', '03 · 2×2 Max Pooling']
-      : ['01 · 像素数值矩阵 (0–255)', '02 · 多卷积核 → 特征通道', '03 · 2×2 最大池化降维'];
-    var chNames = isEn ? ['Edges', 'Texture', 'Tone'] : ['边缘', '纹理', '明暗'];
-
-    return [
-      '<svg class="diagram-svg" role="img" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">',
-      '  <title>' + esc(title) + '</title>',
-      '  <defs>' + arrowMarker('cnn-arr', 'var(--accent)') + '</defs>',
-      '  <text x="135" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--lane-perception)">' + esc(labels[0]) + '</text>',
-      '  <g transform="translate(65,54)" font-family="monospace" font-size="11.5" text-anchor="middle">',
-      '    <rect x="0" y="0" width="140" height="140" fill="var(--surface)" stroke="var(--line)"/>',
-      '    <rect x="10" y="10" width="38" height="38" fill="var(--accent-soft)" stroke="var(--accent)"/>',
-      '    <text x="29" y="34" fill="var(--ink)">214</text><text x="70" y="34" fill="var(--muted)">180</text><text x="111" y="34" fill="var(--muted)">92</text>',
-      '    <text x="29" y="74" fill="var(--muted)">198</text><text x="70" y="74" fill="var(--ink)">240</text><text x="111" y="74" fill="var(--muted)">64</text>',
-      '    <text x="29" y="114" fill="var(--muted)">45</text><text x="70" y="114" fill="var(--muted)">110</text><text x="111" y="114" fill="var(--ink)">188</text>',
-      '  </g>',
-      '  <path d="M 232 124 L 302 124" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#cnn-arr)"/>',
-      '  <text x="430" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--lane-generation)">' + esc(labels[1]) + '</text>',
-      '  <g transform="translate(345,56)">',
-      '    <rect x="0" y="0" width="106" height="106" fill="var(--surface)" stroke="var(--lane-perception)" stroke-width="1.5"/>',
-      '    <text x="8" y="15" font-size="9.5" font-weight="700" fill="var(--lane-perception)">' + chNames[0] + '</text>',
-      '    <rect x="22" y="16" width="106" height="106" fill="var(--surface)" stroke="var(--lane-generation)" stroke-width="1.5"/>',
-      '    <text x="30" y="31" font-size="9.5" font-weight="700" fill="var(--lane-generation)">' + chNames[1] + '</text>',
-      '    <rect x="44" y="32" width="106" height="106" fill="var(--surface)" stroke="var(--lane-language)" stroke-width="1.5"/>',
-      '    <path d="M 60 58 L 92 58 M 60 76 L 128 76 M 60 94 L 114 94 M 60 112 L 134 112" stroke="var(--lane-language)" stroke-width="2" opacity="0.55"/>',
-      '    <text x="54" y="48" font-size="10" font-weight="700" fill="var(--lane-language)">' + chNames[2] + '</text>',
-      '  </g>',
-      '  <path d="M 540 124 L 610 124" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#cnn-arr)"/>',
-      '  <text x="725" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--lane-spatial)">' + esc(labels[2]) + '</text>',
-      '  <g transform="translate(636,76)" font-family="monospace" font-size="12" text-anchor="middle">',
-      '    <rect x="0" y="0" width="72" height="72" fill="var(--accent-soft)" stroke="var(--accent)"/>',
-      '    <text x="18" y="28" fill="var(--muted)">1</text><text x="54" y="28" fill="var(--ink)">8</text>',
-      '    <text x="18" y="58" fill="var(--muted)">3</text><text x="54" y="58" fill="var(--muted)">4</text>',
-      '    <path d="M 80 36 L 116 36" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#cnn-arr)"/>',
-      '    <rect x="126" y="14" width="44" height="44" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>',
-      '    <text x="148" y="41" font-weight="700" fill="var(--accent)">8</text>',
-      '    <text x="86" y="102" font-size="10.5" fill="var(--muted)">max(1,8,3,4) = 8</text>',
-      '  </g>',
       '</svg>'
     ].join('\n');
   }
@@ -373,146 +265,23 @@
   }
 
   function clipEmbedding(lang) {
-    var title = lang === 'en'
-      ? 'CLIP shared embedding space aligning text and image'
-      : 'CLIP 共享图文向量空间';
+    var en = lang === 'en';
+    var title = en ? 'How CLIP compares a prompt with an image' : 'CLIP 怎样判断描述和画面是否相配？';
     return [
       '<svg class="diagram-svg" role="img" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">',
       '  <title>' + esc(title) + '</title>',
-      '  <defs>' + arrowMarker('clip-arr', 'var(--accent)') + '</defs>',
-      '  <rect x="24" y="34" width="186" height="52" rx="6" fill="var(--surface-elevated)" stroke="var(--lane-language)" stroke-width="1.8"/>',
-      '  <text x="117" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">' + (lang === 'en' ? 'Text: “Warhol Banana”' : '文本：“波普香蕉雕塑”') + '</text>',
-      '  <rect x="24" y="126" width="186" height="52" rx="6" fill="var(--surface-elevated)" stroke="var(--lane-perception)" stroke-width="1.8"/>',
-      '  <text x="117" y="157" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">' + (lang === 'en' ? 'Image: Visual Features' : '图像：视觉特征向量') + '</text>',
-      '  <path d="M 216 60 L 306 100" stroke="var(--accent)" stroke-width="2" marker-end="url(#clip-arr)"/>',
-      '  <path d="M 216 152 L 306 120" stroke="var(--accent)" stroke-width="2" marker-end="url(#clip-arr)"/>',
-      '  <rect x="314" y="34" width="298" height="144" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/>',
-      '  <text x="463" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">' + (lang === 'en' ? 'CLIP Shared Semantic Space' : 'CLIP 共享语义坐标') + '</text>',
-      '  <circle cx="430" cy="114" r="6" fill="var(--lane-language)"/>',
-      '  <circle cx="468" cy="108" r="6" fill="var(--lane-perception)"/>',
-      '  <line x1="430" y1="114" x2="468" y2="108" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="3 3"/>',
-      '  <text x="463" y="152" text-anchor="middle" font-size="11.5" fill="var(--muted)">cos(T, I) → max · VQGAN+CLIP</text>',
-      '</svg>'
-    ].join('\n');
-  }
-
-  function multimodalWeb(lang, era) {
-    var activeEra = era === '2018' || era === '2023' || era === '2026' ? era : '2026';
-    var title = lang === 'en'
-      ? 'Octagonal Multimodal Conversion Web (' + activeEra + ')'
-      : activeEra + ' 年代多模态能力转化关系网';
-
-    var nodes = {
-      text:    { x: 204, y: 58,  zh: '文本 Text', en: 'Text' },
-      creator: { x: 480, y: 42,  zh: '创作者 Creator', en: 'Creator' },
-      built:   { x: 770, y: 58,  zh: '物理实体 Physical', en: 'Physical Built' },
-      img2d:   { x: 118, y: 175, zh: '2D 图像 Image', en: '2D Image' },
-      cad2d:   { x: 118, y: 325, zh: '2D 矢量 / 线稿', en: '2D Vector / Line' },
-      bim:     { x: 864, y: 245, zh: '工程约束 BIM/Spec', en: 'BIM / Spec' },
-      phys3d:  { x: 204, y: 438, zh: '实体模型 Model', en: '3D Physical' },
-      nurbs:   { x: 480, y: 454, zh: '精确几何 NURBS/B-Rep', en: '3D Precision (NURBS)' },
-      mesh:    { x: 770, y: 438, zh: '三维场景', en: '3D scene' }
-    };
-
-    var grayBaseline = [
-      ['creator', 'cad2d'], ['creator', 'nurbs'], ['creator', 'phys3d'], ['creator', 'bim'],
-      ['cad2d', 'bim'], ['nurbs', 'bim'], ['nurbs', 'mesh'], ['nurbs', 'phys3d'],
-      ['mesh', 'built'], ['bim', 'built'], ['img2d', 'cad2d'],
-      ['phys3d', 'cad2d'], ['cad2d', 'nurbs'], ['img2d', 'phys3d']
-    ];
-
-    var redByEra = {
-      '2018': [
-        { from: 'img2d', to: 'img2d', zh: 'NST / CycleGAN', en: 'NST / CycleGAN', dash: false },
-        { from: 'img2d', to: 'mesh',  zh: '深度估计 (实验)', en: 'Depth (exp.)', dash: true, t: 0.62, oy: 12 },
-        { from: 'creator', to: 'mesh', zh: '3D-GAN 体素', en: '3D-GAN', dash: true, t: 0.34, ox: 46 }
-      ],
-      '2023': [
-        { from: 'creator', to: 'text', zh: 'LLM 对话', en: 'LLMs', dash: false, t: 0.50 },
-        { from: 'text', to: 'img2d', zh: 'Diffusion / MJ', en: 'Diffusion / MJ', dash: false, t: 0.50, ox: -34 },
-        { from: 'cad2d', to: 'img2d', zh: 'ControlNet', en: 'ControlNet', dash: false, t: 0.50 },
-        { from: 'img2d', to: 'mesh', zh: 'NeRF / 3DGS', en: 'NeRF / 3DGS', dash: false, t: 0.62, oy: 14 },
-        { from: 'text', to: 'mesh', zh: 'DreamFusion', en: 'Text-to-3D', dash: true, t: 0.28 },
-        { from: 'text', to: 'nurbs', zh: 'Agent + 脚本', en: 'LLM + Script', dash: true, t: 0.72, ox: -28 }
-      ],
-      '2026': [
-        { from: 'creator', to: 'text', zh: '原生多模态推理', en: 'Omni Reasoning', dash: false, t: 0.50 },
-        { from: 'text', to: 'img2d', zh: 'GPT Image ↔ VLM', en: 'Omni ↔ VLM', dash: false, bidir: true, t: 0.50, ox: -36 },
-        { from: 'cad2d', to: 'img2d', zh: '线稿 / 结构可控', en: 'Structural Ctrl', dash: false, t: 0.50 },
-        { from: 'img2d', to: 'mesh', zh: 'VGGT / TRELLIS / Atlas', en: 'VGGT / Atlas', dash: false, t: 0.68, oy: 18 },
-        { from: 'text', to: 'mesh', zh: 'Marble / 世界生成', en: 'World Gen', dash: false, t: 0.27 },
-        { from: 'mesh', to: 'built', zh: '制样与检验', en: 'Prototype & test', dash: true, t: 0.72, ox: 0 },
-        { from: 'text', to: 'nurbs', zh: '混合几何内核 (前沿)', en: 'Hybrid Kernel', dash: true, t: 0.78, ox: -32 },
-        { from: 'mesh', to: 'nurbs', zh: '拓扑重建 (研究中)', en: 'B-Rep Gap', dash: true, t: 0.50 }
-      ]
-    };
-
-    function boxClip(a, b, halfW, halfH) {
-      var dx = b.x - a.x;
-      var dy = b.y - a.y;
-      var sx = dx === 0 ? 1e9 : halfW / Math.abs(dx);
-      var sy = dy === 0 ? 1e9 : halfH / Math.abs(dy);
-      var t = Math.min(sx, sy);
-      return { x: a.x + dx * t, y: a.y + dy * t };
-    }
-
-    var graySvg = grayBaseline.map(function (pair) {
-      var a = nodes[pair[0]];
-      var b = nodes[pair[1]];
-      return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="var(--line)" stroke-width="1.3" opacity="0.85"/>';
-    }).join('\n  ');
-
-    var redEdges = (redByEra[activeEra] || []).map(function (e) {
-      var a = nodes[e.from];
-      var b = nodes[e.to];
-      var label = lang === 'en' ? e.en : e.zh;
-      if (e.from === e.to) {
-        return [
-          '<path d="M 44 166 C 8 134, 8 216, 44 184" fill="none" stroke="var(--crimson)" stroke-width="2.2" marker-end="url(#mm-arr)"/>',
-          '<rect x="6" y="212" width="106" height="19" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="0.6" opacity="0.96"/>',
-          '<text x="59" y="225" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--crimson)">' + esc(label) + '</text>'
-        ].join('');
-      }
-      var p1 = boxClip(a, b, 79, 21);
-      var p2 = boxClip(b, a, 79, 21);
-      var tFrac = typeof e.t === 'number' ? e.t : 0.5;
-      var mx = p1.x + (p2.x - p1.x) * tFrac + (e.ox || 0);
-      var my = p1.y + (p2.y - p1.y) * tFrac + (e.oy || 0);
-      var dashAttr = e.dash ? ' stroke-dasharray="5 4"' : '';
-      var startAttr = e.bidir ? ' marker-start="url(#mm-arr-start)"' : '';
-      var pillW = Math.max(88, Math.min(148, label.length * 8 + 20));
-      return [
-        '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--crimson)" stroke-width="' + (e.dash ? '1.8' : '2.4') + '"' + dashAttr + startAttr + ' marker-end="url(#mm-arr)"/>',
-        '<rect x="' + (mx - pillW / 2).toFixed(1) + '" y="' + (my - 10).toFixed(1) + '" width="' + pillW + '" height="19" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="0.6" opacity="0.96"/>',
-        '<text x="' + mx.toFixed(1) + '" y="' + (my + 3).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--crimson)">' + esc(label) + '</text>'
-      ].join('');
-    }).join('\n  ');
-
-    var centerText = activeEra === '2018'
-      ? '2018 · Isolated Islands'
-      : (activeEra === '2023' ? 'AI Multimodal (2023)' : 'AI Omni & World (2026)');
-
-    var nodeEls = Object.keys(nodes).map(function (k) {
-      var n = nodes[k];
-      var lbl = lang === 'en' ? n.en : n.zh;
-      return [
-        '<rect x="' + (n.x - 74) + '" y="' + (n.y - 16) + '" width="148" height="32" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>',
-        '<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + esc(lbl) + '</text>'
-      ].join('');
-    }).join('\n  ');
-
-    return [
-      '<svg class="diagram-svg" role="img" viewBox="0 0 960 490" xmlns="http://www.w3.org/2000/svg">',
-      '  <title>' + esc(title) + '</title>',
-      '  <defs>',
-      '    ' + arrowMarker('mm-arr', 'var(--crimson)', 'auto'),
-      '    ' + arrowMarker('mm-arr-start', 'var(--crimson)', 'auto-start-reverse'),
-      '  </defs>',
-      '  ' + graySvg,
-      '  ' + redEdges,
-      '  <rect x="372" y="230" width="216" height="30" rx="15" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>',
-      '  <text x="480" y="250" text-anchor="middle" font-size="15.5" font-weight="700" font-style="italic" fill="var(--crimson)">' + esc(centerText) + '</text>',
-      '  ' + nodeEls,
+      '  <defs>' + arrowMarker('clip-text', 'var(--lane-language)') + arrowMarker('clip-image', 'var(--lane-perception)') + '</defs>',
+      '  <g font-size="18" font-weight="600" fill="var(--ink)">',
+      '    <text x="28" y="60">' + (en ? '“A pop art banana sculpture”' : '“一座波普风格的香蕉雕塑”') + '</text>',
+      '    <text x="28" y="128">' + (en ? 'A study made with VQGAN' : 'VQGAN 生成的方案图') + '</text>',
+      '    <path d="M 320 145 L 492 38" stroke="var(--lane-language)" stroke-width="3" marker-end="url(#clip-text)"/>',
+      '    <path d="M 320 145 L 521 102" stroke="var(--lane-perception)" stroke-width="3" marker-end="url(#clip-image)"/>',
+      '    <circle cx="320" cy="145" r="5" fill="var(--ink)"/>',
+      '    <text x="510" y="44" fill="var(--lane-language)">' + (en ? 'Text' : '文字') + '</text>',
+      '    <text x="540" y="108" fill="var(--lane-perception)">' + (en ? 'Image' : '图像') + '</text>',
+      '  </g>',
+      '  <text x="320" y="194" text-anchor="middle" font-size="17" fill="var(--accent)">' +
+        (en ? 'CLIP gives a closer match when the arrows point in similar directions.' : '两个箭头的方向越接近，CLIP 给出的图文匹配分数越高。') + '</text>',
       '</svg>'
     ].join('\n');
   }
@@ -550,14 +319,11 @@
   }
 
   window.AI_ART_PRESO_DIAGRAMS = {
-    'bricks-vs-seed': bricksVsSeed,
     'thermostat-vs-ml': thermostatVsMl,
-    'cnn-anatomy': cnnAnatomy,
     'optical-flow-bridge': opticalFlowBridge,
     'gan-critique': ganCritique,
     'cyclegan-studios': cycleganStudios,
     'clip-embedding': clipEmbedding,
-    'multimodal-web': multimodalWeb,
     'three-gen-3d': threeGen3d,
   };
 })();

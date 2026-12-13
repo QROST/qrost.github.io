@@ -18,6 +18,8 @@ REPO_ROOT = DEMO_DIR.parents[1]
 DEMO_HTML = DEMO_DIR / "index.html"
 DEMO_ASSETS = (
     "assets/css/deck.css",
+    "assets/css/pooling.css",
+    "assets/js/pooling.js",
     "assets/js/diagrams.js",
     "assets/js/timeline.js",
     "assets/js/slides.js",
@@ -26,8 +28,8 @@ DEMO_ASSETS = (
 EXPECTED_CANONICAL = "https://qrost.github.io/demos/ai-art-preso/"
 WORKS_DIR = DEMO_DIR / "assets/img/works"
 MAX_WEBP_BYTES = 350 * 1024
-MAX_WORKS_TOTAL_BYTES = 10 * 1024 * 1024  # 109 local plates replace the remote image requests
-FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf"}
+MAX_WORKS_TOTAL_BYTES = 12 * 1024 * 1024
+FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf", ".mp4", ".mov", ".webm"}
 # Avoid publishing the excluded client and project names in the checker itself.
 # Each entry records the length and SHA-256 of a lower-case ASCII substring.
 EXCLUDED_MARKERS = (
@@ -234,7 +236,7 @@ def main() -> int:
             print(f"- {error}", file=sys.stderr)
         return 1
 
-    for js_file in ("assets/js/diagrams.js", "assets/js/timeline.js", "assets/js/slides.js", "assets/js/deck.js"):
+    for js_file in (asset for asset in DEMO_ASSETS if asset.endswith(".js")):
         subprocess.run(["node", "--check", js_file], cwd=DEMO_DIR, check=True)
 
     subprocess.run(["node", "tools/validate.cjs"], cwd=DEMO_DIR, check=True)

@@ -1,7 +1,8 @@
-// Optional local rebuild of the newly selected lecture details. Never copy a full source page.
+// Optional local rebuild of selected archive plates. Other sources and crops are in CREDITS.md.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readdirSync, statSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
@@ -13,6 +14,14 @@ function only(items) {
 }
 const pdf = only(readdirSync('source').filter(name => name.endsWith('.pdf')));
 const png = only(readdirSync('source').filter(name => statSync(join('source',name)).isDirectory()));
+
+// Only this reviewed page is reproduced in full. A renumbered deck needs another review.
+const workflow = join(png, 'slide_9.png');
+const reviewed = '8daa7d121fbc6ecdd2c99ea6d453b66782ba68b26ecf6487ead436a66c057a59';
+if (createHash('sha256').update(readFileSync(workflow)).digest('hex') !== reviewed) {
+  throw new Error('Review the full cAI page before updating its checksum');
+}
+
 function crop(file, name, filter, quality = 79) {
   const out = 'assets/img/works/' + name + '.webp';
   execFileSync('cwebp', ['-quiet', '-q', String(quality), '-m', '6', ...filter.map(String), file, '-o', out]);
@@ -35,13 +44,13 @@ for (const [page, plates] of [
   group.forEach(([name, width], i) => crop(prefix + '-00' + i + '.jpg', name, ['-resize',width,0]));
 }
 
-// Only reviewed rectangles from the 1600 × 900 references. Coordinates are x, y, w, h.
+// Keep the three columns and return arrow readable at the original 1600 × 900.
+crop(workflow, 'cai-workflow', ['-sharp_yuv'], 95);
+
+// Remaining PNG references use reviewed rectangles only. Coordinates are x, y, w, h.
 // The block studies exclude the app chrome, prompts, credits balance and client material.
 for (const [page, name, x, y, w, h] of [
   [4,'brick',130,300,360,172], [4,'sprout',958,304,362,170],
-  [9,'cai-sky',830,120,286,100], [9,'cai-model',830,222,286,178], [9,'cai-trace',830,574,286,200],
-  [10,'masterpiece',0,0,1600,772],
-  [13,'blocks-study',266,478,1316,294],
   [28,'blocks-proposal',604,284,256,228],
   [28,'blocks-variation',870,330,128,126], [28,'blocks-curve',870,468,128,124]
 ]) {

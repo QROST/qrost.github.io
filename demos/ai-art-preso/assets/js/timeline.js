@@ -32,6 +32,12 @@
         en: { name: 'AlexNet', summary: 'The team trained a deep convolutional network on GPUs to classify ImageNet photos.', delta: 'Does the background influence the predicted label?' }
       },
       {
+        id: 'devise', year: 2013, date: '2013', lane: 'language', org: 'Frome et al. / Google',
+        key: false, studioWork: false, url: 'https://research.google/pubs/devise-a-deep-visual-semantic-embedding-model/',
+        zh: { name: 'DeViSE（图像与词义）', summary: '模型把图像特征和词语放进同一个空间，给图中的物体找名称。', delta: '即使训练图片里没有某个类别，模型也能借助词义尝试辨认它。' },
+        en: { name: 'DeViSE', summary: 'The model places images and words in a shared space to name the objects it sees.', delta: 'Word meanings can help it recognize categories absent from the training images.' }
+      },
+      {
         id: 'vae', year: 2013, date: '2013.12', lane: 'generation', org: 'Kingma & Welling',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1312.6114',
         zh: { name: 'VAE（变分自编码器）', summary: '编码器把图像压缩成一组参数，解码器据此重建图像。', delta: '可以在压缩表示中采样，再把样本解码成图像。' },
@@ -116,6 +122,13 @@
         en: { name: 'CycleGAN', summary: 'Unpaired image-to-image translation via cycle-consistency loss.', delta: 'Removes the paired-dataset bottleneck for artistic domain transfer.' }
       },
       {
+        // SALT Galata opening date: https://saltonline.org/en/archive-dreaming-refik-anadol-1627
+        id: 'archive-dreaming', year: 2017, date: '2017.04', lane: 'generation', org: 'Refik Anadol / SALT Galata',
+        key: false, studioWork: false, url: 'https://refikanadol.com/works/archive-dreaming/',
+        zh: { name: '《Archive Dreaming》展览开幕', summary: '安纳多尔用机器学习梳理 170 万份档案之间的联系，让文献图像环绕观众。', delta: '当观众停止操作，装置会自行展示档案之间意想不到的联系。' },
+        en: { name: 'Archive Dreaming opens at SALT Galata', summary: 'Anadol used machine learning to connect 1.7 million records in an installation that surrounds visitors with images.', delta: 'When visitors stop interacting, the work reveals unexpected connections on its own.' }
+      },
+      {
         id: 'transformer', year: 2017, date: '2017.06', lane: 'language', org: 'Google',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1706.03762',
         zh: { name: 'Transformer（自注意力架构）', summary: '用全局自注意力替代串行循环，实现大规模并行训练。', delta: '翻译一个词时，模型可以参考句中相距很远的词。' },
@@ -194,9 +207,9 @@
         en: { name: 'ViT (Vision Transformer)', summary: 'Tokenizes image patches for standard Transformer attention.', delta: 'Patches share information to classify a whole image.' }
       },
       {
-        id: 'clip', year: 2021, date: '2021.02', lane: 'language', org: 'OpenAI',
-        key: true, studioWork: true, url: 'https://arxiv.org/abs/2103.00020',
-        zh: { name: 'CLIP（图文对比对齐）', summary: '模型通过图文配对学习判断一段文字与一张图的匹配程度。', delta: '可用一句描述给候选图像排序。' },
+        id: 'clip', year: 2021, date: '2021.01', lane: 'language', org: 'OpenAI',
+        key: true, studioWork: true, url: 'https://openai.com/index/clip/',
+        zh: { name: 'CLIP（图文匹配）', summary: '模型通过图文配对学习判断一段文字与一张图的匹配程度。', delta: '可用一句描述给候选图像排序。' },
         en: { name: 'CLIP', summary: 'The model learns how closely an image matches a description.', delta: 'One description can rank a set of candidate images.' }
       },
       {
@@ -248,6 +261,13 @@
         en: { name: 'DreamFusion', summary: 'A 2D diffusion model guides adjustments to a 3D object seen from many angles.', delta: 'Enables text-to-3D generation without multi-view ground truth.' }
       },
       {
+        // Paper submitted on 5 October: https://arxiv.org/abs/2210.02303
+        id: 'imagen-video', year: 2022, date: '2022.10', lane: 'time', org: 'Google Research',
+        key: false, studioWork: false, url: 'https://imagen.research.google/video/',
+        zh: { name: 'Imagen Video（文字生成视频）', summary: '模型根据文字先生成低分辨率短片，再逐步增加帧数和画面细节。', delta: '观察从书页长出的嫩芽。它们在哪一帧开始像字母？' },
+        en: { name: 'Imagen Video', summary: 'A text prompt guides a low-resolution clip. Further models add frames and fine detail.', delta: 'Watch the sprouts emerge from the book. When do they start to look like letters?' }
+      },
+      {
         id: 'flow-matching', year: 2022, date: '2022.10', lane: 'generation', org: 'Lipman et al.',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2210.02747',
         zh: { name: 'Flow Matching（流匹配）', summary: '学习样本沿一条路径移动的速度场。', delta: '不同路径都可以把噪声变为图像。' },
@@ -288,6 +308,13 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2304.02643',
         zh: { name: 'SAM（交互分割）', summary: '用点或方框提示模型选出图中物体。', delta: '检查边缘和镂空处，必要时补点修正。' },
         en: { name: 'SAM (Segment Anything)', summary: 'A point or box prompts a model to mask an object.', delta: 'Inspect edges and openings, then add points to refine the mask.' }
+      },
+      {
+        // Public announcement: https://www.thepaper.cn/newsDetail_forward_22806977
+        id: 'cai', year: 2023, date: '2023.04', lane: 'generation', org: 'Cai Guo-Qiang / Cai Studio',
+        key: false, studioWork: false, url: 'https://caiguoqiang.com/projects/projects-2023/',
+        zh: { name: '蔡国强公布 cAI™ 艺术计划', summary: '蔡国强与工作室用自己的作品、著述和档案训练模型，和它一起构思新作。', delta: '看《月亮上的画布》的构思过程。镜中的地球是谁先加上去的？' },
+        en: { name: 'Cai Guo-Qiang presents cAI™', summary: 'Cai and his studio trained a model on his artworks, writings and archives to explore new ideas with it.', delta: 'In the studies for Canvas on the Moon, who first added the reflection of Earth?' }
       },
       {
         id: 'rt2-vla', year: 2023, date: '2023.07', lane: 'world', org: 'Google DeepMind',
@@ -432,6 +459,12 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2601.20540',
         zh: { name: 'LingBot-World（初版）', summary: '团队发布了可交互的视频世界模型和代码。', delta: '改变镜头方向，观察空间遮挡和远处景物的变化。' },
         en: { name: 'LingBot-World', summary: 'The team released an interactive video world model and code.', delta: 'Steer the camera and watch occlusions and distant scenery change.' }
+      },
+      {
+        id: 'vjepa21', year: 2026, date: '2026.03', lane: 'world', org: 'Mur-Labadia et al.',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2603.14482',
+        zh: { name: 'V-JEPA 2.1（视频特征）', summary: '模型从图像和视频学习局部特征，研究者用相近的颜色显示相似的特征。', delta: '在论文图 1 中追踪跳水者，身体上的颜色会随动作移动吗？' },
+        en: { name: 'V-JEPA 2.1', summary: 'The model learns local features from images and video. Researchers use similar colors to show similar features.', delta: 'Follow the diver in Figure 1. Do the colors move with the body?' }
       },
       {
         id: 'leworldmodel', year: 2026, date: '2026.03', lane: 'world', org: 'Maes et al.',

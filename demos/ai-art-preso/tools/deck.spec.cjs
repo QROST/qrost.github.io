@@ -17,7 +17,7 @@ test('both languages render all pages without remote media or missing artwork',a
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('requestfailed',request=>errors.push(request.url()));
-  await expect(page.locator('.cover-act-btn')).toHaveCount(6);
+  await expect(page.locator('.cover-act-btn')).toHaveCount(7);
   await page.locator('#mode-toggle').click();
   const count=await page.evaluate(()=>window.AI_ART_PRESO_DECK.slides.length);
   for(const lang of ['zh-CN','en']){
@@ -50,7 +50,10 @@ test('both languages render all pages without remote media or missing artwork',a
 });
 
 test('scrub, inspect a detail, dismiss overlays and filter the timeline',async ({page})=>{
-  await page.locator('.cover-act-btn').nth(4).click();
+  await page.locator('.cover-act-btn').last().click();
+  await expect(page.locator('[data-film="genie3"]')).toBeVisible();
+  await show(page,'lingbot');
+  await page.locator('.era-tabs button').last().click();
   const view=page.locator('#slide-lingbot');
   await expect(view).toBeVisible();
   await view.locator('input').press('End');
@@ -89,35 +92,71 @@ test('controls respond to input and preserve independent choices',async({page})=
   await page.locator('.era-tabs button').first().click();
   await expect(page.locator('.two-up-grid img').first()).toHaveAttribute('src',/facade-original/);
   await page.locator('.era-tabs button').last().click();
-  await expect(page.locator('.diagram-svg')).toBeVisible();
-  await show(page,'world-model-def');
-  const action=page.locator('.room button');
-  for (const remember of [true,false]){
-    if(!remember) await action.nth(2).click();
-    await action.first().click();
-    await action.nth(1).click();
-    await expect(action.first()).toBeDisabled();
-    await action.nth(1).click();
-    await expect(page.locator('.room image')).toHaveAttribute('href',remember?/hall-room/:/facade-stone/);
-  }
-  await show(page,'artist-sovereignty');
-  const modes=page.locator('.lens-wrap > .era-tabs button');
-  // Compare is available before either draft has been edited.
-  await modes.nth(2).click();
-  const cuts=await page.locator('.lens-preview svg').evaluateAll(svgs=>svgs.map(svg=>{
-    const {x,y,width,height}=svg.viewBox.baseVal;
-    const rect=svg.getBoundingClientRect();
-    return x>=0 && y>=0 && x+width<=1078 && y+height<=1350 &&
-      rect.width>0 && Math.abs(rect.height - rect.width*height/width)<1;
-  }));
-  expect(cuts).toEqual([true,true]);
+  await expect(page.locator('.two-up-grid img').last()).toHaveAttribute('src',/case-edit-title/);
+  await show(page,'super-resolution-studio');
+  const modes=page.locator('.sr-compare-stage .era-tabs button');
+  await expect(modes).toHaveText(['原稿放大图','并排对照','交互拉帘对比','技术解释']);
+  await expect(modes.first()).toHaveAttribute('aria-pressed','true');
   await modes.nth(1).click();
-  await page.locator('.lens-rail input').first().press('Home');
+  await expect(page.locator('.sr-side-grid img')).toHaveCount(2);
   await modes.nth(2).click();
-  await expect(page.locator('.lens-preview:visible')).toHaveCount(2);
-  await expect(page.locator('.lens-preview svg').first()).not.toHaveAttribute('viewBox',await page.locator('.lens-preview svg').last().getAttribute('viewBox'));
+  await expect(page.locator('.sr-curtain-frame')).toBeVisible();
+  await modes.nth(3).click();
+  await expect(page.locator('article img')).toHaveAttribute('src',/archway/);
   await page.keyboard.press('o');
   await expect(page.locator('#outline-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#outline-dialog')).not.toBeVisible();
+});
+
+test('compare the same four convolution responses under three pooling rules',async({page})=>{
+  await show(page,'cnn-anatomy');
+  await page.locator('.era-tabs button').last().click();
+  const part=key=>page.locator('[data-pool="'+key+'"]');
+  await part('step').click();
+  await expect(part('difference')).toContainText('220 − 20 = 200');
+  for(const [rule,value] of [['max','200'],['min','0'],['avg','100']]){
+    await part(rule).click();
+    await expect(part('answer')).toHaveText(value);
+  }
+  await part('flip').click();
+  await expect(part('answer')).toHaveText('100');
+  await expect(part('response')).toHaveAttribute('aria-label',/右下 200/);
+  await part('reset').click();
+  await expect(part('answer')).toHaveText('?');
+});
+
+test('pending material stays visible in the outline, tabs and matched screens',async({page})=>{
+  await page.locator('#outline-toggle').click();
+  await expect(page.locator('.outline-name .temp-tag')).toHaveCount(9);
+  await page.keyboard.press('Escape');
+  await show(page,'depth-cave-and-print');
+  await expect(page.locator('.gallery-grid img')).toHaveCount(3);
+  await page.locator('.era-tabs button:has(.temp-tag)').click();
+  await expect(page.locator('[data-slot=unreal-light] strong')).toHaveText('TEMP');
+  await show(page,'photogrammetry-limit');
+  await expect(page.locator('.stereo-marks circle')).toHaveCount(4);
+  await show(page,'aerial');
+  const sizes=await page.locator('.temp-panel').evaluateAll(panels=>panels.map(p=>[p.clientWidth,p.clientHeight]));
+  expect(sizes).toHaveLength(2);
+  expect(Math.abs(sizes[0][0]-sizes[1][0])).toBeLessThanOrEqual(1);
+  expect(Math.abs(sizes[0][1]-sizes[1][1])).toBeLessThanOrEqual(1);
+});
+
+test('film posters work without media files and still selection survives tab changes', async({page})=>{
+  await page.route('**/*.mp4',route=>route.abort());
+  await show(page,'wan');
+  const tabs=page.locator('.era-tabs button');
+  await expect(page.locator('.film-stage video')).not.toHaveAttribute('src',/.+/);
+  await page.locator('.film-poster').click();
+  await expect(page.locator('.film-message')).toBeVisible();
+  await expect(page.locator('.film-card .source-link')).toHaveAttribute('href',/openai.com/);
+  await tabs.last().click();
+  await page.locator('.still-btn').nth(2).click();
+  await tabs.nth(1).click();
+  await expect(page.locator('[data-film=wan]')).toBeVisible();
+  await tabs.last().click();
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-wan-3/);
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-wan-3/);
 });
