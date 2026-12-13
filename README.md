@@ -2,7 +2,7 @@
 
 ## Demo structure
 
-- `demos/architecture-history/` — 建筑谱系 · Architecture Lineages. A source-first bilingual browser for 13,079 revision-pinned works, 11,116 people, 218 practices and 133 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,643 verified entity/relationship records.
+- `demos/architecture-history/` — 建筑谱系 · Architecture Lineages. A source-first bilingual browser for 15,078 revision-pinned works, 11,288 people, 232 practices and 135 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,662 verified entity/relationship records.
 - `demos/wfoe-china/` contains the China WFOE + hiring costs interactive page.
 - `demos/china-housing/` — small-city housing & rent data visualization.
 - `demos/china-auto/` — China auto city atlas: 28 cities (17 core + 11 specialist), 168 organizations, 128 facility records, and 56 auto media titles (including national review-video KOLs) grouped by beat; every org has a headquarters city, explicit founded/ownership/listing/headcount/sales/plant states, pinyin/initials search, HQ vs plant vs battery/software roles, clusters and sourced 2025 local output figures.

@@ -39,8 +39,8 @@
       zh: '建筑谱系 · 全球建筑史证据图谱',
     },
     cardArchitectureDesc: {
-      en: "A source-first bilingual browser for 13,079 revision-pinned works, 11,116 people, 218 practices and 133 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,643 verified entity/relationship records.",
-      zh: "来源优先的双语浏览器：13,079 件固定修订作品、11,116 位人物、218 家事务所与 133 个地点；可搜索地图、字段级证据、原始关系复核及 9 × 8 覆盖账本，已核验 2,643 条实体/关系记录。",
+      en: "A source-first bilingual browser for 15,078 revision-pinned works, 11,288 people, 232 practices and 135 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,662 verified entity/relationship records.",
+      zh: "来源优先的双语浏览器：15,078 件固定修订作品、11,288 位人物、232 家事务所与 135 个地点；可搜索地图、字段级证据、原始关系复核及 9 × 8 覆盖账本，已核验 2,662 条实体/关系记录。",
     },
     cardHousingTitle: {
       en: 'Where to live well — and cheap · China small-city housing',
