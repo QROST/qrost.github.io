@@ -51,6 +51,15 @@
    "work_type": "building"
   },
   {
+   "label_hint_en": "post office",
+   "qid": "Q35054",
+   "risk_tags": [
+    "direct_instance_only",
+    "facility_vs_building"
+   ],
+   "work_type": "building"
+  },
+  {
    "label_hint_en": "movie theater",
    "qid": "Q41253",
    "risk_tags": [
@@ -108,6 +117,32 @@
    "work_type": "infrastructure"
   },
   {
+   "label_hint_en": "library building",
+   "qid": "Q856584",
+   "risk_tags": [
+    "direct_instance_only"
+   ],
+   "work_type": "building"
+  },
+  {
+   "label_hint_en": "Gemeindebau",
+   "qid": "Q877290",
+   "risk_tags": [
+    "direct_instance_only",
+    "housing_term_variant",
+    "missing_zh_hans_label"
+   ],
+   "work_type": "building"
+  },
+  {
+   "label_hint_en": "metro station",
+   "qid": "Q928830",
+   "risk_tags": [
+    "direct_instance_only"
+   ],
+   "work_type": "infrastructure"
+  },
+  {
    "label_hint_en": "art gallery",
    "qid": "Q1007870",
    "risk_tags": [
@@ -142,11 +177,46 @@
    "work_type": "building"
   },
   {
+   "label_hint_en": "private mansion",
+   "qid": "Q1365179",
+   "risk_tags": [
+    "direct_instance_only",
+    "regional_term"
+   ],
+   "work_type": "building"
+  },
+  {
+   "label_hint_en": "historic house",
+   "qid": "Q5773747",
+   "risk_tags": [
+    "direct_instance_only",
+    "heritage_designation"
+   ],
+   "work_type": "building"
+  },
+  {
    "label_hint_en": "parliament building",
    "qid": "Q7138926",
    "risk_tags": [
     "direct_instance_only",
     "multiple_parent_classes"
+   ],
+   "work_type": "building"
+  },
+  {
+   "label_hint_en": "Commonwealth War Graves Commission maintained cemetery",
+   "qid": "Q14750991",
+   "risk_tags": [
+    "cemetery_as_landscape",
+    "direct_instance_only"
+   ],
+   "work_type": "landscape"
+  },
+  {
+   "label_hint_en": "bank building",
+   "qid": "Q18761864",
+   "risk_tags": [
+    "direct_instance_only"
    ],
    "work_type": "building"
   },
@@ -165,8 +235,17 @@
     "direct_instance_only"
    ],
    "work_type": "building"
+  },
+  {
+   "label_hint_en": "county courthouse",
+   "qid": "Q64037785",
+   "risk_tags": [
+    "direct_instance_only",
+    "regional_term"
+   ],
+   "work_type": "building"
   }
  ],
- "base_work_snapshot_id": "wikidata-hydration-2026-12-13-3dde12176184",
+ "base_work_snapshot_id": "wikidata-hydration-2026-12-14-910305b6ca6e",
  "seed_version": "0.1.0"
 }

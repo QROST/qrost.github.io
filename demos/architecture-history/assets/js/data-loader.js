@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  const DATA_VERSION = '3f2bef8cf29cc0efae155ba96b347c746bfe0bdc20c5dc4bd48daf42b4eacf53';
-  const MANIFEST_SHA256 = '6decc2f8b790fa86e98a0427f09e625556708ab2afe96a8fb526e41fef294294';
+  const DATA_VERSION = 'e2bd4ab576bb2eddc43faf3448f135048fe917e4331f1d76b18e1006eccccbf3';
+  const MANIFEST_SHA256 = '2239768e03236208bd9b86b2fa1b9c4da278be0b616e06c850d3ead79ac3fd7c';
   const SCHEMA_ID = 'architecture-lineages';
   const SCHEMA_VERSION = '1.5.0';
   const MANIFEST_FILE = 'manifest.json';

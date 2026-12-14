@@ -334,6 +334,7 @@
       building_complex: { zh: '建筑群', en: 'Building complex' },
       infrastructure: { zh: '基础设施', en: 'Infrastructure' },
       landscape: { zh: '景观', en: 'Landscape' },
+      monument: { zh: '纪念性建筑', en: 'Monument' },
       urban_plan: { zh: '城市规划', en: 'Urban plan' },
       unknown: { zh: '类型未知', en: 'Type unknown' },
     },

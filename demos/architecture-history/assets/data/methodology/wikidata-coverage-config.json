@@ -1,6 +1,6 @@
 {
  "config_kind": "planned_coverage_frame",
- "config_version": "0.6.0",
+ "config_version": "0.7.0",
  "country_region_authority": [
   {
    "country_qid": "Q228",
@@ -1481,6 +1481,51 @@
    "label_en": "shopping center",
    "qid": "Q11315",
    "work_type": "building_complex"
+  },
+  {
+   "label_en": "post office",
+   "qid": "Q35054",
+   "work_type": "building"
+  },
+  {
+   "label_en": "library building",
+   "qid": "Q856584",
+   "work_type": "building"
+  },
+  {
+   "label_en": "Gemeindebau",
+   "qid": "Q877290",
+   "work_type": "building"
+  },
+  {
+   "label_en": "metro station",
+   "qid": "Q928830",
+   "work_type": "infrastructure"
+  },
+  {
+   "label_en": "private mansion",
+   "qid": "Q1365179",
+   "work_type": "building"
+  },
+  {
+   "label_en": "historic house",
+   "qid": "Q5773747",
+   "work_type": "building"
+  },
+  {
+   "label_en": "Commonwealth War Graves Commission maintained cemetery",
+   "qid": "Q14750991",
+   "work_type": "landscape"
+  },
+  {
+   "label_en": "bank building",
+   "qid": "Q18761864",
+   "work_type": "building"
+  },
+  {
+   "label_en": "county courthouse",
+   "qid": "Q64037785",
+   "work_type": "building"
   }
  ],
  "excluded_discovery_classes": [
@@ -1570,6 +1615,7 @@
      "Q16917",
      "Q28564",
      "Q33506",
+     "Q35054",
      "Q41253",
      "Q46124",
      "Q55488",
@@ -1577,15 +1623,23 @@
      "Q153562",
      "Q207694",
      "Q849706",
+     "Q856584",
+     "Q877290",
+     "Q928830",
      "Q1007870",
      "Q1060829",
      "Q1307276",
      "Q1329623",
+     "Q1365179",
+     "Q5773747",
      "Q7138926",
+     "Q14750991",
+     "Q18761864",
      "Q19844914",
-     "Q25550691"
+     "Q25550691",
+     "Q64037785"
     ],
-    "snapshot_id": "wikidata-work-type-authority-2026-12-13-9d06cc9f5b31"
+    "snapshot_id": "wikidata-work-type-authority-2026-12-14-d23441b7343b"
    }
   ],
   "authority_policy": "new_mappings_require_revision_pinned_snapshot",
