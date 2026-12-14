@@ -277,6 +277,32 @@
     return figure;
   }
 
+  // Keep inspection marks outside the source frames. The SVG and the
+  // underlying object-fit:contain image share one source-coordinate system.
+  function addDetailMarks(stage,bar,boxes,en) {
+    bar.querySelector('.detail-toggle')?.remove();
+    if (!boxes) return;
+    const targets = stage.querySelectorAll('.exhibit-zoom-btn');
+    const marks = boxes.map(([width,height,x,y,w,h],i)=>{
+      const mark = svgNode('svg',{viewBox:`0 0 ${width} ${height}`,class:'detail-mark','aria-hidden':true});
+      const arm = Math.min(w,h)/4;
+      mark.appendChild(svgNode('path',{
+        d:`M${x} ${y+arm}v${-arm}h${arm} M${x+w-arm} ${y}h${arm}v${arm}
+           M${x} ${y+h-arm}v${arm}h${arm} M${x+w-arm} ${y+h}h${arm}v${-arm}`,
+        fill:'none',stroke:'#ffe455','stroke-width':3,'vector-effect':'non-scaling-stroke'
+      }));
+      targets[i].appendChild(mark);
+      return mark;
+    });
+    const toggle = control(en ? 'Highlight details' : '标出细节',()=>{
+      const visible = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed',String(visible));
+      marks.forEach(mark=>mark.toggleAttribute('hidden',!visible));
+    },'ctrl-btn detail-toggle');
+    toggle.setAttribute('aria-pressed','true');
+    bar.appendChild(toggle);
+  }
+
   function stereoMarkers() {
     const svg = svgNode('svg',{viewBox:'0 0 720 421',class:'stereo-marks','aria-hidden':true});
     [[116,141],[405,141],[178,86],[466,86]].forEach(([cx,cy],i)=>{
@@ -315,7 +341,7 @@
       if (exhibit.stereo) btn.appendChild(stereoMarkers());
       btn.appendChild(el('span', 'zoom-hint', ui.zoomHint));
       btn.addEventListener('click', function () {
-        openLightbox(Object.assign({},exhibit,{title:img.alt}), img.src);
+        openLightbox(Object.assign({},exhibit,{title:img.alt, meta:placard.querySelector('.placard-meta')?.textContent}), img.src);
       });
       fig.appendChild(btn);
     }
@@ -324,11 +350,26 @@
     placard.appendChild(el('span', 'placard-title', exhibit.title || ''));
     if (exhibit.meta) placard.appendChild(el('span', 'placard-meta', exhibit.meta));
     if (exhibit.sourceUrl) {
-      var a = el('a', 'source-link', ui.sourceLinkLabel + ' ↗');
+      var a = el('a','source-link',(exhibit.linkLabel || ui.sourceLinkLabel)+' ↗');
       a.href = exhibit.sourceUrl;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       placard.appendChild(a);
+    }
+    if (exhibit.original) {
+      const en = state.lang==='en';
+      let raw = false;
+      const swap = control(en?'See original':'看原图',()=>{
+        raw = !raw;
+        const current = raw ? exhibit.original : exhibit;
+        img.src = current.src;
+        img.alt = current.title;
+        btn.setAttribute('aria-label',current.title+' · '+ui.zoomHint);
+        placard.querySelector('.placard-title').textContent = current.title;
+        placard.querySelector('.placard-meta').textContent = current.meta;
+        swap.textContent = raw ? (en?'See redraw':'看重绘') : (en?'See original':'看原图');
+      },'ctrl-btn cloud-toggle');
+      placard.appendChild(swap);
     }
     fig.appendChild(placard);
     return fig;
@@ -693,6 +734,156 @@
     image.src = copy.exhibit.src;
   }
 
+  function digitVote(stage,tab,en) {
+    const game = el('div','digit-game');
+    const row = el('div','digit-row');
+    const status = el('p','digit-answer');
+    status.setAttribute('role','status');
+    const reset = control(en?'Try again':'重新猜',()=>show(-1),'ctrl-btn');
+    const choices = tab.quiz.map((ex,i)=>{
+      const item = control('',()=>show(i),'digit-choice');
+      const pic = el('img');
+      pic.alt = '';
+      pic.src = ex.src;
+      item.append(pic,el('strong','',ex.title));
+      row.appendChild(item);
+      return item;
+    });
+    function show(index) {
+      const reveal = index>=0;
+      choices.forEach((item,i)=>{
+        const generated = i===tab.answer;
+        const text = generated ? (en?'Generated':'生成') : (en?'Handwritten':'手写');
+        item.querySelector('strong').textContent = tab.quiz[i].title+(reveal?' · '+text:'');
+        item.classList.toggle('forged',reveal && generated);
+        item.setAttribute('aria-pressed',String(i===index));
+      });
+      status.textContent = !reveal ? (en?'You are the discriminator. Which one would you reject?':'你是判别器。哪张要退稿？') :
+        (index===tab.answer ? (en?'You spotted it. ':'猜中了。') : (en?'That one was handwritten. ':'这张是手写的。')) +
+        (en?'C came from a DCGAN. Watch its two loops take shape in the next tab.':'C 是生成器写的。点「看它练字」，找找两个圈从哪一步开始合拢。');
+      reset.hidden = !reveal;
+    }
+    const rail = el('div','digit-rail');
+    rail.append(status,reset);
+    game.append(row,rail);
+    stage.appendChild(game);
+    show(-1);
+  }
+
+  function digitPractice(stage,tab,en) {
+    const wrap = el('div','digit-practice');
+    const grid = el('div','digit-sheet');
+    const sheet = el('img');
+    const detail = el('div','digit-crop');
+    const focus = el('img');
+    focus.alt = '';
+    detail.appendChild(focus);
+    const mark = el('span','digit-mark');
+    grid.append(sheet,mark);
+    const desk = el('div','draft-desk');
+    const count = el('output','draft-count');
+    const slider = range(en?'Training still':'训练记录',tab.drafts.length-1,0,show);
+    const copy = el('div','draft-copy');
+    copy.append(el('h3','',en?'The generator draws':'生成器交稿'),
+      el('p','',en?'A low score changes how it draws next time. It never sees a tracing of the answer.':'它拿到判别器的打分，调整下一次的画法。没人替它描出正确的「8」。'),
+      el('h3','',en?'The discriminator learns too':'判别器也在练眼力'),
+      el('p','',en?'It checks its guesses against known labels. A convincing fake becomes its next lesson.':'它把判断和已知的真假标签核对。刚才骗过它的那一笔，正好成了下一次的练习。'));
+    function show(i) {
+      const frame = tab.drafts[i];
+      sheet.src = focus.src = frame.src;
+      sheet.alt = count.value = frame.title;
+      slider.setAttribute('aria-valuetext',frame.title);
+    }
+    desk.append(detail,count,slider);
+    wrap.append(grid,desk,copy);
+    stage.appendChild(wrap);
+    show(0);
+  }
+
+  function pawnStudy(stage,en) {
+    const wrap = el('div','pawn-study');
+    const frame = el('div','pawn-frame');
+    const output = el('output');
+    const slider = range(en?'Additional viewpoints':'增加视点',7,4,show);
+    function show(i) {
+      const count = i+2;
+      frame.replaceChildren();
+      renderSvgInto(frame,'pawn-arc',count);
+      output.value = count+(en?' viewpoints':' 个视点');
+      slider.setAttribute('aria-valuetext',output.value);
+    }
+    const rail = el('div','sequence-rail');
+    rail.append(output,slider);
+    wrap.append(frame,rail);
+    stage.appendChild(wrap);
+    show(4);
+  }
+
+  function appleStudy(stage,ex,en) {
+    const wrap = el('div','apple-study');
+    const card = buildExhibitCard(ex);
+    const highlights = svgNode('svg',{viewBox:'0 0 801 884',class:'apple-marks','aria-hidden':true});
+    const list = el('div','apple-cutouts');
+    // Inset views are cut from this exact contact sheet, not interpolated angles.
+    [[359,347,'正面','Front'],[513,389,'绕到侧面','Side'],[453,721,'从下往上','From below']].forEach(([x,y,zh,label],i)=>{
+      const color = ['#ffcf73','#71e6ef','#fa8fb2'][i];
+      highlights.appendChild(svgNode('circle',{cx:x,cy:y,r:43,stroke:color,'stroke-width':6,fill:'none'}));
+      const box = el('div','apple-patch');
+      const art = svgNode('svg',{viewBox:[x-43,y-43,86,86].join(' '),'aria-hidden':true});
+      art.appendChild(svgNode('image',{href:ex.src,width:801,height:884}));
+      art.style.borderColor = color;
+      box.append(art,el('b','',en?label:zh));
+      list.appendChild(box);
+    });
+    card.querySelector('button').appendChild(highlights);
+    wrap.append(card,list);
+    stage.appendChild(wrap);
+  }
+
+  function paperSamples(stage,tab,en) {
+    const wrap = el('div','paper-samples');
+    const set = el('div','paper-set');
+    const grid = el('div','paper-grid');
+    tab.samples.forEach(ex=>{
+      const item = control('',()=>openLightbox(ex,ex.src),'paper-thumb');
+      const img = el('img');
+      img.alt = ex.title;
+      img.src = ex.src;
+      item.appendChild(img);
+      grid.appendChild(item);
+    });
+    set.append(grid,el('b','',en?'12 examples · One way of making':'12 张训练图 · 不同题材，同一种做法'));
+    const arrow = el('div','paper-arrow','LoRA');
+    const target = buildExhibitCard({...tab.result,title:en?'New subject · A tiger in grass':'新题材 · 草丛中的老虎',meta:null,sourceUrl:null});
+    wrap.append(set,arrow,target);
+    stage.appendChild(wrap);
+  }
+
+  function applyPaper(stage,tab,en) {
+    const wrap = el('div','paper-apply');
+    const canvas = el('div','paper-output');
+    const panel = el('div','paper-panel');
+    const switches = el('div','era-tabs');
+    const buttons = tab.toggleImages.map((ex,i)=>{
+      const title = i ? (en?'Load paper LoRA':'加载纸艺 LoRA') : (en?'Base only':'只用底模');
+      const button = control(title,()=>show(i),'ctrl-btn');
+      switches.appendChild(button);
+      return button;
+    });
+    function show(i) {
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+      canvas.replaceChildren(buildExhibitCard(tab.toggleImages[i]));
+    }
+    panel.append(el('b','',en?'Subject and trigger':'题材与触发词'),
+      el('p','paper-prompt',en?'A tiger in tall grass · papercraft':'草丛中的老虎 · papercraft'),
+      switches,
+      el('p','',en?'Select Qwen-Image, load the 600-step LoRA file and add the trigger to a new subject. What would you draw next?':'选择训练时的底模 Qwen-Image，加载保存的 LoRA 文件。输入触发词和新题材。下一张你会把老虎换成什么？'),
+      el('small','',en?'On Hugging Face or Civitai, check the base model, license and trigger before you load a LoRA.':'去 Hugging Face 或 Civitai 找现成的 LoRA，先核对底模、许可和触发词。'));
+    wrap.append(canvas,panel);
+    stage.appendChild(wrap);
+    show(0);
+  }
+
   function buildStoryboard(body,copy) {
     const story = el('div','cai-story');
     const ex = copy.exhibit;
@@ -899,7 +1090,19 @@
         swStage.dataset.tab = tObj.id;
         header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
-        if (tObj.pooling || tObj.features) {
+        if (tObj.quiz) {
+          digitVote(swStage,tObj,en);
+        } else if (tObj.drafts) {
+          digitPractice(swStage,tObj,en);
+        } else if (tObj.samples) {
+          paperSamples(swStage,tObj,en);
+        } else if (tObj.toggleImages) {
+          applyPaper(swStage,tObj,en);
+        } else if (tObj.pawn) {
+          pawnStudy(swStage,en);
+        } else if (tObj.exhibit?.apple) {
+          appleStudy(swStage,tObj.exhibit,en);
+        } else if (tObj.pooling || tObj.features) {
           var host = el('div');
           swStage.appendChild(host);
           const mount = tObj.features ? window.AI_ART_PRESO_FEATURES : window.AI_ART_PRESO_POOLING;
@@ -933,6 +1136,7 @@
           }
           swStage.appendChild(swStack);
         }
+        addDetailMarks(swStage,swBar,tObj.detailBoxes,en);
       }
 
       swTabsData.forEach(function (tObj) {

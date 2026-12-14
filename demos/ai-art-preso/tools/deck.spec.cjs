@@ -237,3 +237,88 @@ test('vary LoRA strength and review the Blender model',async({page})=>{
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.tl-list')).toBeVisible();
 });
+
+test('spot the generated eight and follow the training stills',async({page})=>{
+  await show(page,'bricks-vs-seed');
+  const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
+  await tabs.nth(1).click();
+  await expect(page.locator('[data-tab="example"] img')).toHaveCount(2);
+  await show(page,'gan-critique');
+  const choices=page.locator('.digit-choice');
+  await expect(choices).toHaveCount(4);
+  await choices.first().click();
+  await expect(choices.nth(2)).toHaveClass(/forged/);
+  await expect(page.locator('.digit-answer')).toContainText('手写');
+  await page.locator('.digit-rail button').click();
+  await choices.nth(2).click();
+  await expect(page.locator('.digit-answer')).toContainText('猜中了');
+  await tabs.nth(1).click();
+  await page.locator('.draft-desk input').press('End');
+  await expect(page.locator('.digit-crop img')).toHaveAttribute('src',/draft-5/);
+  await expect(page.locator('.draft-count')).toContainText('25 / 25');
+});
+
+test('compare five installations, camera positions and tower elevations',async({page,isMobile})=>{
+  const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
+  await show(page,'unsupervised');
+  await expect(tabs).toHaveCount(3);
+  await tabs.last().click();
+  await expect(page.locator('[data-tab="works"] img')).toHaveCount(5);
+  await expect(page.locator('[data-tab="works"] a[href*="vimeo"]')).toHaveCount(2);
+  await show(page,'photogrammetry-limit');
+  await expect(tabs).toHaveCount(4);
+  await tabs.nth(1).click();
+  await page.locator('.pawn-study input').press('End');
+  await expect(page.locator('.pawn-study output')).toContainText('9');
+  await expect(page.locator('.pawn-frame [stroke-dasharray]')).toHaveCount(9);
+  await page.locator('.pawn-study input').press('Home');
+  await expect(page.locator('.pawn-frame svg')).toHaveCount(1);
+  await expect(page.locator('.pawn-frame [stroke-dasharray]')).toHaveCount(2);
+  await tabs.nth(2).click();
+  await expect(page.locator('.apple-marks circle')).toHaveCount(3);
+  await tabs.nth(3).click();
+  const wide=page.locator('[data-tab="views"] img').last();
+  await expect(wide).toHaveAttribute('src',/cloud-detail/);
+  await page.locator('.cloud-toggle').click();
+  await expect(wide).toHaveAttribute('src',/photogram-fail/);
+  await wide.click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/photogram-fail/);
+  await page.keyboard.press('Escape');
+  await show(page,'3dgan-fabrication');
+  const elevations=page.locator('[data-tab="faces"] img');
+  await expect(elevations).toHaveCount(2);
+  if (!isMobile) {
+    const heights=await elevations.evaluateAll(imgs=>imgs.map(im=>im.clientHeight));
+    expect(Math.abs(heights[0]-heights[1])).toBeLessThan(2);
+  }
+});
+
+test('try the paper LoRA and inspect the two original film details',async({page})=>{
+  const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
+  await show(page,'lora-studio');
+  await expect(page.locator('.paper-grid img')).toHaveCount(12);
+  await page.locator('.paper-thumb').nth(7).click();
+  await expect(page.locator('#lightbox-meta')).toContainText('图注示例');
+  await page.keyboard.press('Escape');
+  await tabs.nth(1).click();
+  await expect(page.locator('[data-tab="train"] img')).toHaveCount(3);
+  await tabs.nth(2).click();
+  await expect(page.locator('.paper-output img')).toHaveAttribute('src',/no-lora/);
+  await page.locator('.paper-panel button').last().click();
+  await expect(page.locator('.paper-output img')).toHaveAttribute('src',/600-steps/);
+  await show(page,'sora');
+  await tabs.nth(1).click();
+  await expect(page.locator('.detail-mark')).toBeVisible();
+  await page.locator('.detail-toggle').click();
+  await expect(page.locator('.detail-mark')).not.toBeVisible();
+  await tabs.nth(2).click();
+  await expect(page.locator('.detail-mark')).toHaveCount(2);
+  await tabs.nth(0).click();
+  await expect(page.locator('.detail-toggle')).toHaveCount(0);
+  await show(page,'lingbot');
+  await tabs.nth(1).click();
+  await page.locator('.sequence-rail input').press('End');
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/bay-6/);
+  await tabs.last().click();
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-lingbot-6/);
+});

@@ -172,10 +172,14 @@
   page('bricks-vs-seed', 'stage-switcher', t('创作方法', 'Studio methods'),
     t('砌砖和育苗，哪一步由你决定？', 'Laying bricks or growing a plant?'),
     t('砌墙时能指定每块砖的位置。育苗时可以调节水和光，却很难指定下一片叶子的形状。', 'You can place each brick. You can adjust light and water for a seedling, but the next leaf may surprise you.'),
-    t('把这个比喻换成设计动作。写一条让窗格等距排列的规则，再挑一组想用来训练的窗户照片。样本的选择会排除哪些可能？', 'Write a rule for evenly spaced windows. Then curate a set of window photos for training. What did the selection leave out?'),
+    t('开门亮灯是写定的规则。假想一台冰箱从每晚的取冰时间里学到习惯，也会在你出门那天猜错。再把这个比喻换成设计动作。写一条让窗格等距排列的规则，再挑一组想用来训练的窗户照片。样本的选择会排除哪些可能？', 'The light is triggered by a switch. A fridge that anticipates demand from past behavior could still guess wrong. Write a rule for evenly spaced windows. Then curate a set of window photos for training. What did the selection leave out?'),
     {tabs:[
       tab('pictures',t('规则与学习','Rules and learning'),plate('brick',t('写规则 · 指定每块砖的位置','Rules · Place each brick'),t('确定间距，重复排列','Define spacing and repeat')),plate('sprout',t('从样本学习 · 选择种子和条件','Learning · Choose examples and conditions'),t('观察长出的新形状','Observe the resulting shapes'))),
-      {id:'example',label:t('换个例子','Another example'),diagram:'thermostat-vs-ml'}
+      {heading:t('还没开门，冰箱怎么知道要制冰？','How could the fridge know you want ice?'),
+        ...guided('example',t('换个例子','Another example'),
+          t('假设上周有六天，你都在晚上七点取冰。今晚你出门吃饭，冰箱的哪一个判断可能出错？','You took ice at seven on six evenings last week. Tonight you eat out. Which decision might the fridge get wrong?'),
+          plate('fridge-door',t('开门就亮灯','Open the door, the light comes on'),t('规则 · 门上的开关触发灯光','Rule · The door switch triggers the light')),
+          plate('fridge-ice',t('七点前先备好冰','Have ice ready by seven'),t('预测 · 根据取冰记录推测今晚的需求','Prediction · Estimate demand from past use')))}
     ]});
 
   page('cnn-anatomy', 'stage-switcher', t('视觉识别', 'Recognition'),
@@ -241,27 +245,34 @@
 
   chapter('generating', '02 · 生成图像', '02 · Generating images', '生成图像', 'Generating images');
 
-  page('gan-critique','interactive-steps',t('回看 2014   ·   生成对抗网络','Revisiting 2014   ·   GAN'),
-    t('如果画室里有一位只判断真假的老师','A critic with just one question'),
-    t('生成器不断交稿，判别器学习分辨样本与生成图。老师能分辨真假，就能判断一幅画的价值吗？','One network makes images. The other learns to distinguish them from the data. Can that tell us what a painting is worth?'),
-    t('评图只是比喻。两个网络都在更新，判别器的反馈是训练信号，没有审美标准。','Both networks update. The critic supplies a training signal, and the artist still decides what matters.'),
-    {stepLabels:t(['角色','初稿','改稿','再评','训练循环'],['Roles','First draft','Revision','Review','Training loop']),sources:[link('GAN',paper('1406.2661'))]},
-    {diagram:'gan-critique',stepCount:5});
+  const digitsDemo = 'https://www.tensorflow.org/tutorials/generative/dcgan';
+  page('gan-critique','stage-switcher',t('2014   ·   GAN 生成对抗网络','2014   ·   Generative adversarial networks'),
+    t('四个「8」里，谁混进了手写稿？','Which 8 slipped into the handwriting samples?'),
+    t('三张出自人手，一张由生成器画出。先看上下两个圈怎样收笔，再点出你怀疑的那一张。','Three are handwritten. A generator drew one. Check how each loop closes, then pick the one you suspect.'),
+    t('先让大家投票，请两个人讲讲判断的依据。C 来自 TensorFlow 的 DCGAN 训练记录，其余三张是 MNIST 测试集里的手写数字。观众扮演判别器，投票不会训练模型。拖动第二页的滑杆，追踪第一行第二格。生成器每次从噪声起笔，判别器对真样本和生成样本作判断。双方各用自己的误差更新。骗过一次，能证明一个字写得好吗？','Take a vote first. C comes from the TensorFlow DCGAN example. A, B and D are handwritten MNIST test samples. The class plays the discriminator without training a model. Follow the second cell on the top row. The generator starts from noise. Both networks adjust from their own errors. Does fooling the judge make a letter beautiful?'),
+    {tabs:[
+      {id:'guess',label:t('你来辨认','Cast a vote'),quiz:[0,1,2,3].map(i=>plate('digit-'+i,'ABCD'[i])),answer:2},
+      {id:'practice',label:t('看它练字','Watch it learn'),heading:t('这一团杂点，怎么写成了「8」？','How does noise turn into an 8?'),
+        hint:t('从左往右拖，盯住第一行第二格。生成器每次从噪声起笔，判别器只判断它像不像手写样本。两边都在练习。','Drag the slider and watch the second cell in the top row. One network draws from noise. The other tries to spot the fakes. Both learn.'),
+        drafts:[1,5,9,14,19,25].map((n,i)=>plate('gan-draft-'+i,t('记录 '+n+' / 25','Still '+n+' / 25')))}
+    ],sources:[link('GAN',paper('1406.2661')),link('TensorFlow · DCGAN',digitsDemo)]});
 
   const moma = 'https://www.moma.org/calendar/exhibitions/5535';
 
   page('unsupervised','stage-switcher','2017 – 2024   ·   Refik Anadol',
     t('档案怎样变成一座展厅？','How do archives become a room?'),
     t('这组肖像来自 SALT 的 170 万份文献。先记住一张脸，再看模型生成的档案。哪些痕迹让你相信照片是真的？','These portraits come from an archive of 1.7 million SALT documents. Remember one face, then look at the generated set. What makes a photograph convincing?'),
-    t('《Archive Dreaming》把真实档案和模型想象的文献放在一起，两组图不能逐张配对。打开两段展场影像，观察画面怎样越过墙角。最后看三件代表作。洛杉矶爱乐的百年档案投上音乐厅，MoMA 的馆藏数据在大厅里流动，Large Nature Model 让一朵花铺满舞台。请用观众的身高估算花瓣有多大。','Archive Dreaming shows both real and imagined documents. The two sets are unpaired. Play the films and watch the imagery cross the corners of the room. Compare a century of LA Phil records on the concert hall, MoMA collection data in the lobby and a flower generated with the Large Nature Model. Use a viewer’s height to estimate the size of a petal.'),
+    t('《Archive Dreaming》把真实档案和模型想象的文献放在一起，两组图不能逐张配对。打开两段展场影像，观察画面怎样越过墙角。再对照其他三件作品。洛杉矶爱乐的百年档案投上音乐厅，MoMA 的馆藏数据在大厅里流动，Large Nature Model 让一朵花铺满舞台。请用观众的身高估算花瓣有多大。','Archive Dreaming shows both real and imagined documents. The two sets are unpaired. Play the films and watch the imagery cross the corners of the room. Compare a century of LA Phil records on the concert hall, MoMA collection data in the lobby and a flower generated with the Large Nature Model. Use a viewer’s height to estimate the size of a petal.'),
     {tabs:[
       tab('archive',t('档案','Archive'),plate('refik-archive',t('SALT 档案肖像','SALT archive portraits'),'Archive Dreaming · 2017','https://refikanadol.com/works/archive-dreaming/')),
       guided('dcgan',t('生成图像','DCGAN'),t('从脸看到纸的边缘。模型学会了哪些与年代、纸张和拍摄方式有关的细节？','Look from the faces to the edges of the paper. Which traces of age, paper and photographic technique has the model picked up?'),plate('refik-dcgan',t('假想文献','Imagined documents'),'DCGAN · Refik Anadol','https://refikanadol.com/works/archive-dreaming/')),
-      guided('spaces',t('展场与影像','Installations'),t('左边的文献包围观众，右边的纽约城市影像铺到地面。点图下链接看两段影片。','The archive surrounds the visitor at left. New York imagery spills onto the floor at right. Open each film below.'),plate('refik-2017','Archive Dreaming','2017 · © Refik Anadol · CC BY-SA 4.0','https://player.vimeo.com/video/218573298'),plate('refik-2019','Machine Hallucination','2019 · © Refik Anadol · CC BY-SA 4.0','https://player.vimeo.com/video/450313024')),
-      guided('works',t('代表作','Selected works'),t('乐团档案、美术馆藏和自然影像，分别落在建筑曲面、大厅屏幕和舞台上。如果把三块画布互换，哪件作品会变得最不一样？','Orchestra records, museum collections and nature imagery meet a curved façade, a lobby screen and a stage. Which work would change most if you swapped their surfaces?'),
-        plate('refik-wdch','WDCH Dreams',t('2018 · 迪士尼音乐厅投影 · CC BY-SA 4.0','2018 · Walt Disney Concert Hall · CC BY-SA 4.0'),'https://refikanadol.com/works/wdch-dreams/'),
-        plate('motion-gallery-unsupervised','Unsupervised','2022 · MoMA · CC BY-SA 4.0',moma),
-        plate('refik-nature','Large Nature Model',t('2024 · 自然影像 · NVIDIA GTC','2024 · Nature imagery · NVIDIA GTC'),'https://refikanadol.com/works/large-nature-model-living-art/'))
+      {...guided('works',t('代表作与展场影像','Works and films'),t('从观众的身高看影像的尺度。档案包围了一个人，音乐厅外墙和舞台又把图像放大了多少？','Use a visitor as a measure. How much larger does an image become when it wraps a concert hall or fills a stage?'),
+        {...plate('refik-2017','2017 · Archive Dreaming',null,'https://player.vimeo.com/video/218573298'),linkLabel:t('影片','Film')},
+        plate('refik-wdch','2018 · WDCH Dreams',null,'https://refikanadol.com/works/wdch-dreams/'),
+        {...plate('refik-2019','2019 · Machine Hallucination',null,'https://player.vimeo.com/video/450313024'),linkLabel:t('影片','Film')},
+        plate('motion-gallery-unsupervised','2022 · Unsupervised · MoMA',null,moma),
+        plate('refik-nature','2024 · Large Nature Model',null,'https://refikanadol.com/works/large-nature-model-living-art/')),
+        heading:t('从档案室到音乐厅，画面有多大？','How large is the canvas?') }
     ],sources:[link('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/')]});
 
   page('cyclegan-studios','interactive-steps','2017   ·   CycleGAN',
@@ -318,11 +329,20 @@
   page('photogrammetry-limit','stage-switcher',t('摄影测量','Photogrammetry'),
     t('左右眼看见的虫子，哪里不同？','What changes between the two eyes?'),
     t('同色圆圈标出同一只虫子的钳与触角。交替遮住左右两幅图，比较钳和触角相对背景移动了多少。','Matching circles identify the same claw and antenna. Compare their shifts against the background in the two views.'),
-    t('请学生标出值得补拍的位置。遮挡、反光和单色墙面都可能造成困难，无法单凭这幅截图确定原因。','Mark where you would take more photos. Occlusion and featureless surfaces are possible causes. The image alone cannot identify the cause.'),
+    t('先比较双目视差，再看棋盘上同一排机位和环绕苹果的多层机位。右侧远景经 AI 重绘，点的位置可能改变，判断重建质量请切到原图。请学生标出值得补拍的位置。遮挡、反光和单色墙面都可能造成困难，无法单凭这幅截图确定原因。','Compare two eyes, an arc and several rings. The redrawn panorama can move individual points. Switch to the original to assess the reconstruction. Mark where you would take more photos. Occlusion and featureless surfaces are possible causes. The image alone cannot identify the cause.'),
     {tabs:[
       tab('vr',t('双目观看','Stereo'),{stereo:true,...plate('stereo-p64-vr',t('左眼和右眼看到的差异','Compare the left and right eyes'),archive)}),
-      {heading:t('要从哪些角度拍摄？','Where should we place the cameras?'),...guided('capture',t('视点分布','Viewpoints'),t('把两只眼睛换成一圈相机。相邻照片需要保留哪些相同的细节？','Imagine a ring of cameras. What details must neighboring views share?'),plate('photogram-sphere',t('围绕场景的视点','Views around a scene'),archive),plate('stereo-p67-continuous',t('增加观察角度','Adding more viewpoints'),archive,null,'light'))},
-      {heading:t('拉远视点，屋顶还完整吗？','Does the roof hold up from a distance?'),...guided('views',t('点云重建','Point cloud'),t('照片里的对应点帮助我们估计相机位置。看看重建的屋顶边缘，哪里还需要补拍？','Matching details help estimate camera positions. Where might another photograph help complete the roof?'),plate('scan-front',t('正面仍有屋顶轮廓','The roof still has a silhouette'),archive),plate('photogram-fail',t('拉远后暴露的边缘','Missing edges at a distance'),archive))}
+      {id:'pawn',label:t('多目 · 棋子','Multiple views · Pawn'),pawn:true,
+        heading:t('沿着棋盘多拍几张，能多看见什么？','What if we had more than two eyes?'),
+        hint:t('沿着弧线增加视点。每台相机都看着同一颗棋子，棋子却挡住了身后不同的方格。','Add viewpoints along the arc. The same pawn hides a different part of the board in each view.')},
+      {heading:t('苹果被咬了一口，从哪边看得见？','Where can you see the bite?'),
+        ...guided('apple',t('全角度 · 苹果','All angles · Apple'),
+        t('沿不同高度绕着苹果拍。注意黑底照片里果皮的颜色和缺口，哪一面只拍一圈就会漏掉？','Circle the apple at several heights. Track the skin and the bite across the photographs. What would a single ring miss?'),
+        {...plate('photogram-sphere',t('同一颗苹果的环绕照片','One apple from all sides'),archive),apple:true})},
+      {heading:t('拉远视点，屋顶还完整吗？','Does the roof hold up from a distance?'),...guided('views',t('点云重建','Point cloud'),t('相邻照片里相同的细节帮助定位相机。看看远景里散开的点。如果能回到现场，你会站到哪里补拍？','Matching details help locate the cameras. Look at the stray points in the wider view. Where would you stand to fill in missing surfaces?'),
+        plate('scan-front',t('正面仍有屋顶轮廓','The roof from the front'),archive),
+        {...plate('cloud-detail',t('远景 · 散落的边缘','Wide view · Scattered edges'),t('AI 重绘示意','AI reconstruction study')),
+          original:plate('photogram-fail',t('远景 · 原始点云截图','Wide view · Original capture'),archive)})}
     ]});
 
   page('aerial','two-up',t('2018   ·   航拍试验','2018   ·   Aerial study'),
@@ -355,10 +375,10 @@
 
   page('3dgan-fabrication','stage-switcher',t('2019   ·   实体制作','2019   ·   Fabrication'),
     t('木条应该从哪一根开始放？','Which strip of wood goes down first?'),
-    t('先看木塔背面的悬挑，再切到四个立面和机械臂。挑一处生成图没有回答的接合问题。','Look under the overhang, then compare the elevations and the robotic arm. Find a joint the generated image leaves unresolved.'),
+    t('对照实物和四向立面，找出横跨开口的长木条。要托住它，下面哪一根必须先放？','Find the long strip spanning the opening in the model and the elevations. Which piece has to support it first?'),
     t('把原稿第 115 页的背面和第 114 页的立面放在一起。讨论顺序、支撑和工具能否到达。','Compare the open face with the elevations. Ask about sequence, support and whether the tool can reach.'),
     {tabs:[
-      tab('faces',t('换个角度','Other side'),plate('timber-open',t('开口与悬挑','Opening and overhang'),team),plate('sciarc-3dgan-elev',t('四向立面','Elevations'),team,null,'light')),
+      tab('faces',t('实物与立面','Model and elevations'),plate('timber-open',t('背面 · 开口与悬挑','Rear · Overhang')),plate('sciarc-3dgan-elev',t('四向立面','Elevations'),team,null,'light')),
       tab('assembly',t('制作过程','Assembly'),pending('tower-assembly',t('木塔制作与机械臂组装视频','Timber tower assembly video'),'sciarc-3dgan-robot-arm'))
     ]});
 
@@ -423,35 +443,35 @@
     {exhibits:['sketch','a','b','c'].map((name,i)=>plate('case-control-'+name,[t('输入线稿','Scribble'),t('田野','Fields'),t('云海','Clouds'),t('逆光','Backlight')][i],i===0?'Zhang et al.':null,null,'light')),
       sources:[link('ControlNet',control)]});
 
-  const huggyStudy = 'https://huggingface.co/blog/sdxl_lora_advanced_script#experiments-settings-and-results';
-  const huggyCard = 'https://huggingface.co/linoyts/huggy_edm_lora_v11';
+  const paperStudy = 'https://runware.ai/blog/introducing-style-lora-training';
   const flowerStudy = 'https://github.com/cloneofsimo/lora/blob/d84074b3e3496f1cfa8a3f49b8b9972ef463b483/scripts/make_alpha_gifs.ipynb';
+  const paperSet = [
+    ['unicorn','独角兽','Unicorn'],['pirate-ship','海盗船','Pirate ship'],['pumpkin','南瓜','Pumpkin'],['octopus','章鱼','Octopus'],
+    ['robot','机器人','Robot'],['dragon','龙','Dragon'],['turtle','乌龟','Turtle'],['fox','狐狸','Fox'],
+    ['treasure-map','藏宝图','Treasure map'],['steam-train','蒸汽火车','Steam train'],['guitar','吉他','Guitar'],['cupcake','纸杯蛋糕','Cupcake']
+  ].map(([file,zh,en])=>plate('lora-papercraft-'+file,t(zh,en),t('图注示例 · 彩纸做的'+zh+'，折痕清晰可见','Example caption · A papercraft '+en.toLowerCase()+' with crisp folds'),paperStudy));
+  const tigers = [
+    plate('lora-tiger-no-lora',t('未加载 · 毛发','Base · Fur'),t('Qwen-Image 底模','Qwen-Image'),paperStudy),
+    plate('lora-tiger-300-steps',t('训练 300 步 · 折线','300 steps · Creases'),t('鼻梁出现棱角','A ridge on the nose'),paperStudy),
+    plate('lora-tiger-600-steps',t('训练 600 步 · 纸面','600 steps · Paper'),t('耳朵也折出了角','Angular ears'),paperStudy)
+  ];
 
-  page('lora-studio','stage-switcher',t('2022 – 2024   ·   LoRA 低秩适配','2022 – 2024   ·   LoRA · Low-rank adaptation'),
-    t('换了道具，还认得你画的角色吗？','New props, same character?'),
-    t('Hugging Face 选了 31 幅 Huggy 原画。每张图注都用 TOK 指代角色，另写动作和道具。猜猜它换成电吉他后，哪些线条还会保留？','The team chose 31 Huggy drawings. Each caption uses TOK for the character and names the action and prop separately. What should survive a switch to electric guitar?'),
-    t('先请学生给中图写图注。选自己有权使用的图，让动作和道具有变化。LoRA 是后训练的一种做法，固定底模参数，学习一组小矩阵来调整它。Huggy 还单独学了两个文字标记，TOK 是占位符。咖啡图比较两套训练配置。盆花是另一项插画实验，固定提示和随机种子，只改加载强度。六档都是实际生成图。最后打开同一团队另一个 Huggy 版本的文件清单，找出要成对加载的文件。',
-      'Caption the middle drawing. Choose art you may use and vary the actions and props. LoRA freezes the base weights and learns small matrices that adjust them. Huggy also learns two text tokens in place of TOK. The café images compare two training setups. The flower study holds the prompt and seed fixed and changes only the LoRA strength. Each stop is a real output. Finally inspect the paired files in a separate Huggy release.'),
+  page('lora-studio','stage-switcher',t('2022   ·   图像 LoRA   /   2026   ·   纸艺实验','2022   ·   Image LoRA   /   2026   ·   Paper study'),
+    t('用 12 张没有老虎的图，教模型画纸老虎','Twelve examples, no tiger. Can it draw one in paper?'),
+    t('先挑一组自己有权使用的作品。让题材多变，让纸张、切边和折痕反复出现。点开一张看图注示例，再看 LoRA 怎样把这套做法用到老虎身上。','Choose works you have permission to use. Vary the subjects, keep the paper and cut edges. Open a sample for a caption idea. See how a LoRA carries that style to a tiger.'),
+    t('先找共性。如果只给十二张同一只狐狸的照片，模型可能把狐狸也当成风格。做自己的系列时，选有权使用的作品，剔除近似重复，给不同主体写简短图注。LoRA 是一种后训练方法。保留底模，单独学习和保存小量参数。本例以 Qwen-Image 为底模，三张老虎的提示词、触发词和随机种子相同，变化来自所加载的训练版本。600 步只适用于这次对照。纸艺是图像效果，无法据此得到可折叠图纸。最后换到独立的盆花实验，区别训练步数与使用时的强度。到 Hugging Face 或 Civitai 找现成 LoRA 时，先查底模、许可、触发词和推荐强度。','Look for what repeats. Twelve near-identical foxes might teach the fox as well as the style. Choose works you can use, remove duplicates and caption each subject. LoRA adapts an existing model by training a small set of extra weights. Runware held the prompt, trigger and seed fixed across three Qwen-Image results. The 600-step example is specific to this run. It produces an image, not a pattern for folding. The separate flower test varies strength at use time. On Hugging Face and Civitai check base model, license, trigger and suggested weight.'),
     {tabs:[
-      tab('collect',t('选图与标注','Curate and caption'),
-        plate('lora-train',t('同一角色，三种动作','One character, three actions'),'Huggy · Chunte-Lee',huggyStudy,'light')),
-      guided('train',t('后训练与保存','Train and save'),t('从会画很多东西的 SDXL 出发，再用自己的图教它画一个特定角色。这一步叫后训练。','Start with SDXL, which already knows how to draw many things. Teaching it a particular character is a form of post-training.'),
-        {...plate('lora-guitar',t('试画 · 小提琴换成了电吉他','Test · From violin to electric guitar'),'Hugging Face',huggyStudy),guide:[
-          t('锁住原模型。反复给它看图和图注，只调整一小组额外参数。','Keep the base model fixed. Show it the captioned drawings repeatedly, updating a small set of extra parameters.'),
-          t('用原画里没出现的动作试画。圆脸和描边还在吗？帽子该跟着琴一起出现吗？','Try a new action. Did the outline and round face survive? Should the beret come with the instrument?'),
-          t('把学到的调整存成 LoRA 文件。这个实验还要保存角色名称对应的词向量。','Save the learned changes as a LoRA file. This experiment also saves the vectors learned for the character name.')]}),
-      guided('generate',t('加载与试画','Load and test'),t('在同一底模上分别加载两版 LoRA 和配套词向量，都让 Huggy 在巴黎喝咖啡。哪一版连街景也保留了插画感？','Load each LoRA and its matching embeddings on the same base model. Ask Huggy to have coffee in Paris. In which version does the whole street look illustrated?'),
-        plate('lora-paris-a',t('训练方案 A','Training setup A'),'Prodigy'),plate('lora-paris-b',t('训练方案 B','Training setup B'),'AdamW')),
-      {id:'strength',label:t('调强度','Adjust strength'),
-        hint:t('换用插画 LoRA。固定「一盆花」的提示和随机种子，拖动滑杆。0 是原模型，1 是完整强度。花盆的纹理在哪一档变成了色块？','Switch to an illustration LoRA. Keep the potted flower prompt and seed fixed. Drag from 0 (base) to 1 (full strength). When does the pot become flat color?'),
-        ...reel([0,20,40,60,80,100].map(n=>'lora-flower-'+n),['0.0','0.2','0.4','0.6','0.8','1.0'],
-          t('Simo Ryu · SD 2 · 六档实测','Simo Ryu · SD 2 · Six original outputs'),flowerStudy)},
-      guided('community',t('找社区模型','Find a LoRA'),t('在 Hugging Face 或 Civitai 找到喜欢的效果，先看作者的使用说明。这是另一个公开的 Huggy 版本，需要哪两个文件？','Check the instructions on Hugging Face or Civitai before downloading a LoRA. Which two files does this separate Huggy release need?'),
-        {...plate('lora-files',t('Hugging Face · 文件清单','Hugging Face · Files'),'linoyts',huggyCard,'light'),guide:[
-          t('查底模和许可。这一版配 SDXL 1.0。','Check the base model and license. This version uses SDXL 1.0.'),
-          t('按说明载入 93.1 MB 的 LoRA 和 16.5 kB 的配套词向量。','Load the 93.1 MB LoRA and its 16.5 kB companion embedding.'),
-          t('用作者指定的触发词试画，再换动作或调强度。每次只改一项。','Try the trigger in the model card. Change the action or the strength, one at a time.') ]})
-    ],sources:[link('Huggy',huggyStudy),link('LoRA',paper('2106.09685')),link('ComfyUI · Civitai','https://docs.comfy.org/tutorials/basic/lora')]});
+      {id:'collect',label:t('01 选样本','01 Collect'),samples:paperSet,result:tigers[2]},
+      {heading:t('后训练时，老虎的哪一部分先变成纸？','Which part turns to paper first?'),
+        ...guided('train',t('02 后训练','02 Train'),
+        t('底模已经会画老虎。保持底模不变，用样本反复调整一小组参数，单独保存为 LoRA。下面三次试画用了相同的提示词和随机种子。','The base model already draws tigers. Keep it fixed, train a small set of extra weights on the examples, then save them as a LoRA. All three tests share a prompt and seed.'),...tigers)},
+      {id:'generate',label:t('03 加载试画','03 Apply'),toggleImages:[tigers[0],tigers[2]],
+        heading:t('同一句话，装上纸艺 LoRA 会怎样？','Same prompt. What does loading the LoRA change?'),
+        hint:t('切换两个实测结果。触发词 papercraft 在两版里都有。试着只看胡须和耳尖，哪一处最像剪出来的纸？','Switch between two recorded outputs. Both use the trigger papercraft. Check the whiskers and ear tips for cut paper edges.')},
+      {id:'strength',label:t('04 调强度','04 Strength'),heading:t('同一份 LoRA，可以只用一点吗？','How much of a style would you keep?'),
+        hint:t('换一组插画实验。固定一盆花的提示词和随机种子，只调加载强度。0 关闭效果，1 使用完整强度。花盆的纹理从哪一档开始变成色块？','A separate illustration experiment. Keep the flower prompt and seed fixed. Slide from 0 (off) to 1 (full strength). When does the pot lose its texture?'),
+        ...reel([0,20,40,60,80,100].map(n=>'lora-flower-'+n),['0.0','0.2','0.4','0.6','0.8','1.0'],'Simo Ryu · SD 2 · 2022',flowerStudy)}
+    ],sources:[link('Runware',paperStudy),link('Hugging Face','https://huggingface.co/blog/alvdansen/training-lora-m3lt'),link('ComfyUI · Civitai','https://docs.comfy.org/tutorials/basic/lora')]});
 
   page('sam','stage-switcher',t('2015 – 2023   ·   视觉识别','2015 – 2023   ·   Visual recognition'),
     t('从框出人，到剪下轮廓','From finding people to cutting them out'),
@@ -503,14 +523,23 @@
   const tokyo = 'https://openai.com/index/sora/';
 
   page('sora','stage-switcher','2022 – 2024   ·   Imagen Video / Sora',
-    t('东京街头，哪一帧切换了镜头？','Where does the Tokyo shot cut?'),
-    t('2022 年已有 Imagen Video 等文生视频实验。2024 年 Sora 展示了接近一分钟的东京街景。先跟着人物走，再看墨镜里的反光。','Imagen Video demonstrated text-to-video in 2022. In this nearly minute-long 2024 Sora example, follow the walker, then look at the reflection in her sunglasses.'),
-    t('Sora 是长视频生成的重要节点。这段演示有剪辑式的景别变化。跳到第 35 秒，再用六帧对照看清全身景和特写的连接。','Sora was a milestone in longer video generation. This example changes shot scale. Jump to 35 seconds and compare the six consecutive frames across the cut.'),
+    t('这条街上，谁走一步就换了衣服？','Who changes clothes in a single stride?'),
+    t('第一次跟着红衣主角走。第二次跳到第 12 秒，盯住她左后方过街的路人。再当一次场记，检查主角在两个镜头里穿的是不是同一套衣服。','Watch the woman in red. Replay from 12 seconds and follow a pedestrian on the left. Then check her costume across the cut.'),
+    t('2022 年已有 Imagen Video 等文生视频实验。2024 年 Sora 把东京街景延续了近一分钟。请学生先看原片，再用局部选帧核对。第 385 至 412 帧，路人迈步时，黑色窄裤逐渐变成灰色宽裤。人群有遮挡，可以回到原片用前后帧追踪。36.6 秒切了景别。领口下的细亮线和黑色宽纹不接戏，两个画面之间没有拍到换衣的过程。','Imagen Video appeared in 2022. In 2024 Sora sustained this Tokyo scene for almost a minute. Play it before showing the cropped stills. On the player counter, step from 385 to 412. Slim black trousers seem to turn wide and grey. Check the overlap with other pedestrians. The shot cuts at 36.6 s. Compare the thin bright line and broad black stripe below the neckline across shots.'),
     {tabs:[
-      tab('film',t('街头影片','Tokyo Walk'),{fps:30,frameCount:1799,...film('sora','Tokyo Walk','OpenAI · 01:00',tokyo,[cue(12,'脚步','Footsteps'),cue(30,'倒影','Reflections'),cue(35,'切换景别','Shot change')])}),
-      {id:'frames',label:t('逐帧看','Frame by frame'),hint:t('相邻两帧只差 1/30 秒。第几帧从全身切到特写？墨镜里的斑马线能和街上的白线对上吗？','There is just 1/30 second between frames. Which one jumps to a close-up? Can you match the reflected crossing to the street?'),
-        ...frames('motion-sora-',['36.500','36.533','36.567','36.600','36.633','36.667'],'OpenAI · 30 fps',tokyo)},
-      guided('work',t('我的试验','Studio study'),t('找一处连续动作。换景别后，它的方向和速度还能接上吗？','Follow one action. Does its speed and direction survive the change in framing?'),pending('sora-studio',t('Sora 个人作品视频','Sora studio film')))
+      tab('film',t('街头影片','Tokyo Walk'),{fps:30,frameCount:1799,...film('sora','Tokyo Walk','OpenAI · 01:00',tokyo,[cue(12,'左侧路人','Pedestrian'),cue(35,'红衣远景','Wide shot'),cue(52,'领口特写','Neckline')])}),
+      {id:'frames',label:t('逐帧看路人','The pedestrian'),heading:t('一步还没迈完，裤子变了色','One stride, two pairs of trousers'),
+        hint:t('拖动滑杆，跟着画面中间穿深色外套的人走。不到一秒，裤腿的颜色和宽度都变了。人群交错的瞬间，你还分得清哪条腿属于谁吗？','Scrub through these six crops. Follow the dark jacket in the middle. In under a second the trousers change colour and width. Which legs belong to whom?'),
+        detailBoxes:[[480,314,157,180,162,121]],
+        ...frames('motion-sora-',['12.800','13.033','13.133','13.200','13.300','13.700'],t('OpenAI · 左后方局部选帧','OpenAI · Left background · Six selected frames'),tokyo)},
+      {id:'wardrobe',label:t('对照红衣','Costume check'),heading:t('切回主角，红衣还能接戏吗？','Does the red outfit match across shots?'),
+        hint:t('沿着领口往下看。36 秒时，胸前有一条细亮线。到 53.2 秒，相近的位置出现了黑色宽纹。再看皮衣翻领上的银扣，位置对得上吗？','Match the necklines. A fine bright line crosses the chest in the first shot. A wide black stripe occupies that area in the second. Now compare the silver snaps.'),
+        detailBoxes:[[400,300,150,129,90,109],[1096,822,390,350,272,315]],
+        exhibits:[
+          plate('motion-sora-shirt-1',t('36.000 秒 · 细亮线','36.000 s · Fine bright line'),t('OpenAI · 原片局部','OpenAI · Crop'),tokyo),
+          plate('motion-sora-shirt-2',t('53.200 秒 · 黑色宽纹','53.200 s · Wide black stripe'),t('OpenAI · 原片局部','OpenAI · Crop'),tokyo)
+        ]},
+      {...guided('work',t('我的试验','Studio study'),t('挑一个容易认出的细节。它被挡住再出现时，形状和颜色还一样吗？','Pick a distinctive detail. After it passes out of sight, does it keep its shape and colour?'),pending('sora-studio',t('Sora 个人作品视频','Sora studio film'))),heading:t('你会怎样给这段影片做场记？','How would you check continuity?')}
     ],sources:[link('Imagen Video','https://imagen.research.google/video/'),link('Sora','https://openai.com/index/video-generation-models-as-world-simulators/')]});
 
   chapter('space', '06 · 三维重建', '06 · 3D and capture', '三维重建', '3D and capture');
@@ -565,7 +594,10 @@
     t('把刷墙时的短时连贯与这次走秀中的空间变化对照。关注这一段具体演示，避免把现象推广到所有场景。官方海湾演示的选帧间隔不等，观察第三帧出现的黄昏指令，以及云层、水面和灯塔的响应。','Contrast this fashion show with the paint roller. This observation applies to our recording, not every scene. The official bay frames have uneven intervals. Look for the sunset command in frame three and follow the clouds, water and lighthouse.'),
     {tabs:[
       tab('studio',t('我的试验','Studio test'),pending('lingbot-studio',t('LingBot 时装秀 · 视频与作品链接','LingBot fashion show · Film and project link'))),
-      {id:'sample',label:t('官方演示选帧','Official stills'),hint:t('第三帧出现黄昏指令。对照天空、水面和灯塔，观察光线先变在哪里。','The sunset command appears in frame three. Compare the changing sky, water and lighthouse.'),
+      {id:'restored',label:t('海湾 · 高清重绘','Bay · HD studies'),heading:t('黄昏先落在云上，还是水面上？','Where does the sunset appear first?'),
+        hint:t('拖动看海湾从白天转到黄昏。六张图按录屏逐张重绘，局部会变化。切到原片选帧，可在同一时刻核对指令和画面。','Scrub from daylight to dusk. These six stills were individually redrawn and details can vary. Switch to the recording to check the command and scene at the same time.'),
+        ...frames('bay-',['0.50','2.50','4.50','5.52','6.54','8.53'],t('AI 高清重绘 · 据 Reactor 录屏','AI redraw · Based on Reactor footage'),ling)},
+      {id:'sample',heading:t('指令发出之后，海湾哪里先变了？','What changes after the command?'),label:t('官方演示选帧','Official stills'),hint:t('第三帧出现黄昏指令。对照天空、水面和灯塔，观察光线先变在哪里。','The sunset command appears in frame three. Compare the changing sky, water and lighthouse.'),
         ...frames('motion-lingbot-',['0.50','2.50','4.50','5.52','6.54','8.53'],t('Robbyant / Reactor · 演示录屏选帧','Robbyant / Reactor · Recorded demonstration'),ling)}
     ]});
 

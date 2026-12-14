@@ -36,12 +36,18 @@ for (const [page, plates] of [
   [44, ['cave-front', 1350]], [46, ['cave-shell', 1250]], [47, ['cave-side', 1250]],
   [60, [['aerial-paint', 960], ['aerial-source', 1100]]], [61, ['hall-room', 1460]],
   [70, ['scan-front', 1280]], [77, ['hall-middle', 1300]], [78, ['hall-last', 1300]],
-  [115, ['timber-open', 820]]
+  [68, ['photogram-sphere', [0,6,801,884], 82]], [71, ['photogram-fail', [], 82]],
+  [113, ['sciarc-3dgan-robot-arm', [0,0,1300,1190], 77]],
+  [114, ['sciarc-3dgan-elev', [54,242,1992,884], 82]],
+  [115, ['timber-open', [52,60,848,1232], 77]]
 ]) {
   const prefix = join(work, String(page));
   execFileSync('pdfimages', ['-f',String(page),'-l',String(page),'-j',pdf,prefix]);
   const group = Array.isArray(plates[0]) ? plates : [plates];
-  group.forEach(([name, width], i) => crop(prefix + '-00' + i + '.jpg', name, ['-resize',width,0]));
+  group.forEach(([name, size, quality], i) => {
+    const filter = Array.isArray(size) ? [...(size.length ? ['-crop',...size] : []),'-sharp_yuv'] : ['-resize',size,0];
+    crop(prefix + '-00' + i + '.jpg', name, filter, quality);
+  });
 }
 
 // Turn the whole column once. Original rows now run left to right, with no

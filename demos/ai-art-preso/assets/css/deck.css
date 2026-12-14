@@ -1402,10 +1402,6 @@ dialog::backdrop {
 .triptych-refs .exhibit-zoom-btn, #slide-3dgan-tower .exhibit-zoom-btn { background: transparent; }
 .triptych-refs .placard { justify-content: center; }
 #slide-bricks-vs-seed .exhibit-zoom-btn img { object-fit: cover; }
-[data-tab="works"] .gallery-grid .exhibit-card { grid-template-rows: minmax(0,1fr) 4.7em; }
-[data-tab="works"] .placard { display: grid; align-content: start; }
-[data-tab="works"] .placard .source-link { margin-left: 0; }
-[data-tab="works"] .exhibit-zoom-btn { background: transparent; }
 [data-tab="maps"] .gallery-grid {
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   grid-template-rows: repeat(2,minmax(0,1fr));
@@ -1520,13 +1516,137 @@ dialog::backdrop {
   .story-leaders.below { top: 100%; transform: scaleY(-1); }
   #slide-masterpiece .film-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #slide-masterpiece .film-actions button { min-height: 36px; white-space:normal; }
-  [data-tab="views"] .two-up-grid, [data-tab="maps"] .gallery-grid, [data-tab="works"] .gallery-grid {
+  [data-tab="views"] .two-up-grid, [data-tab="maps"] .gallery-grid {
     grid-template-columns: minmax(0,1fr); height: auto; grid-template-rows: auto; gap: 1.25em;
   }
   [data-tab="maps"] .exhibit-card:last-child { grid-column: auto; grid-row: auto; }
-  [data-tab="works"] .gallery-grid .exhibit-card { grid-template-rows: auto auto; }
   #slide-3dgan-tower .exhibit-card:first-child img { clip-path:inset(4% 0); }
   [data-tab="views"] img { object-fit: contain; }
   .triptych-refs { align-items: start; }
 }
 @media print { #slide-masterpiece .film-actions, .studio-return { display: none; } }
+.detail-mark {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; filter: drop-shadow(0 1px 2px #111b);
+}
+#slide-sora .exhibit-zoom-btn { background: transparent; }
+@media screen and (min-width:901px) and (min-height:561px), print {
+  #slide-sora .sequence { grid-template-columns: minmax(0,2.35fr) minmax(0,1fr); }
+}
+@media print { .detail-toggle { display:none; } }
+
+/* Handwriting test and the same cell across six recorded training states. */
+.digit-game { display: grid; align-content: center; gap: 1.7cqw; }
+.digit-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1cqw; }
+.digit-choice { padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.digit-choice img { display: block; width: 100%; aspect-ratio: 1; }
+.digit-choice strong { display: block; font: 600 clamp(.92rem,1.7cqw,1.8rem)/1.7 var(--font-mono); }
+.digit-choice:hover img, .digit-choice.forged img { outline: .35cqw solid var(--accent); outline-offset: -.35cqw; }
+.digit-choice.forged strong { color: var(--accent); }
+.digit-rail { display: flex; align-items: center; justify-content: center; gap: 1em; }
+.digit-answer { margin: 0; font-size: clamp(.95rem,1.6cqw,1.7rem); }
+.digit-practice { display: grid; grid-template-columns: 37fr 20fr 37fr; gap: 3cqw; min-height: 0; }
+.digit-sheet { position: relative; align-self: center; justify-self: center; width: 100%; aspect-ratio: 222/217; }
+.digit-sheet img { display: block; width: 100%; }
+.digit-mark { position: absolute; top: 0; left: 26%; width: 22%; height: 22%; border: .35cqw solid #ffab38; }
+.draft-desk { display: grid; align-content: center; text-align: center; gap: .8em; }
+.digit-crop { overflow: hidden; aspect-ratio: 1; }
+.digit-crop img { display: block; width: 462.5%; max-width: none; transform: translateX(-26.126%); }
+.draft-count { font: 600 clamp(.82rem,1.28cqw,1.45rem) var(--font-mono); }
+.draft-copy, .paper-panel { align-self: center; font-size: clamp(.9rem,1.55cqw,1.75rem); line-height: 1.55; }
+.draft-copy h3 { color: var(--accent); margin: 0; }
+.draft-copy p { margin: .4em 0 1.2em; }
+.draft-copy p:last-child { margin-bottom: 0; }
+
+/* A full view of each room remains available from the installation wall. */
+[data-tab="works"] .gallery-grid {
+  grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(2,minmax(0,1fr)); grid-auto-flow: row;
+  gap: .8cqw 1.1cqw;
+}
+[data-tab="works"] .gallery-grid .exhibit-card { grid-template-rows: minmax(0,1fr) auto; gap: .32cqw; }
+[data-tab="works"] .exhibit-card:first-child { grid-row: 1 / 3; }
+[data-tab="works"] img { object-fit: cover; }
+[data-tab="works"] .exhibit-card:first-child img { object-position: 68% center; }
+[data-tab="works"] .exhibit-card:nth-child(4) img { object-position: center 35%; }
+[data-tab="works"] .placard { gap: .4em; }
+[data-tab="works"] .placard-title { font-size: clamp(.78rem,1.15cqw,1.25rem); }
+[data-tab="works"] .source-link { font-size: clamp(.73rem,1.02cqw,1.15rem); }
+
+/* Chessboard, camera positions and the wider scan. */
+.pawn-study { display: grid; grid-template-rows: minmax(0,1fr) auto; min-height: 0; }
+.pawn-frame { min-height: 0; }
+.pawn-frame svg { display: block; width: 100%; height: 100%; }
+.pawn-study .sequence-rail { margin-inline: auto; width: min(100%,38rem); }
+.apple-study { display: grid; grid-template-columns: 55fr 45fr; gap: 2cqw; min-height: 0; }
+.apple-study .exhibit-zoom-btn { background: transparent; }
+.apple-study .placard { justify-content: center; }
+.apple-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.apple-cutouts { display: grid; grid-template-rows: repeat(3,minmax(0,1fr)); gap: 1.1cqw; min-height: 0; }
+.apple-patch { display: flex; align-items: center; gap: 2cqw; font-size: clamp(.88rem,1.62cqw,1.7rem); min-height: 0; }
+.apple-patch svg { height: 100%; aspect-ratio: 1; border: .28cqw solid; border-radius: 50%; overflow: hidden; }
+[data-tab="views"] .placard { min-height: 2.4em; align-items: center; }
+.cloud-toggle { margin-left: auto; color: var(--accent); text-decoration: underline; }
+[data-tab="faces"] .exhibit-card .exhibit-zoom-btn { background: transparent; }
+[data-tab="faces"] .placard { justify-content: center; }
+#slide-3dgan-fabrication .temp-panel img { object-fit: cover; object-position: center 48%; }
+
+/* Paper LoRA. Keep inputs, output and the loaded version visibly distinct. */
+.paper-samples { display: grid; grid-template-columns: minmax(0,4fr) 8cqw minmax(0,3fr); min-height: 0; }
+.paper-set { display: grid; min-height: 0; grid-template-rows: minmax(0,1fr) auto; gap: 6px; }
+.paper-grid { display: grid; min-height: 0; gap: .4cqw; grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); }
+.paper-thumb { min-height: 0; border: 0; padding: 0; cursor: zoom-in; }
+.paper-thumb img { height: 100%; width: 100%; display: block; object-fit: cover; }
+.paper-arrow { align-self: center; text-align: center; color: var(--accent); font: 600 1.75cqw/1 var(--font-mono); }
+.paper-arrow::after { content: '→'; display: block; font-size: 1.8em; }
+.paper-set b { font-size: clamp(.84rem,1.18cqw,1.35rem); }
+.paper-samples .exhibit-zoom-btn, .paper-apply .exhibit-zoom-btn, #slide-lora-studio .gallery-grid .exhibit-zoom-btn { background: transparent; }
+.paper-samples .placard, .paper-set b { justify-content: center; text-align: center; }
+.paper-apply { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3cqw; min-height: 0; }
+.paper-panel { padding-right: 2cqw; }
+.paper-panel b, .paper-panel small { color: var(--muted); }
+.paper-prompt { font-family: var(--font-display); font-size: 1.6em; margin: .15em 0 .6em; }
+.paper-panel .ctrl-btn { font-size: .94em; }
+.paper-output { min-height: 0; }
+.paper-output .placard { justify-content: center; }
+#slide-lora-studio [data-tab="train"] .placard { display: grid; grid-template-columns: 1fr auto; align-content: start; }
+#slide-lora-studio [data-tab="train"] .placard-meta { grid-row: 2; grid-column: 1/-1; }
+#slide-lora-studio [data-tab="train"] .source-link { grid-row: 1; grid-column: 2; }
+
+@media screen and (min-width:901px) and (min-height:561px), print {
+  .digit-practice, [data-tab="collect"], [data-tab="faces"] { container-type: size; }
+  .digit-sheet { width: min(100%,102cqh); }
+  .paper-samples { width: min(100%,calc(250cqh - 3rem)); justify-self: center; }
+  [data-tab="faces"] .two-up-grid {
+    grid-template-columns: minmax(0,1fr) minmax(0,3.274fr); justify-self: center;
+    width: min(100%,calc(294cqh - 4.8rem)); height: auto; align-self: center; gap: .75cqw;
+  }
+  [data-tab="faces"] .exhibit-zoom-btn { aspect-ratio: 848/1232; height: auto; }
+  [data-tab="faces"] .exhibit-card:last-child .exhibit-zoom-btn { aspect-ratio: 1992/884; }
+  [data-tab="faces"] .exhibit-card { grid-template-rows: auto auto; }
+}
+@media screen and (max-width:900px), screen and (max-height:560px) {
+  .digit-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1em; }
+  .digit-rail { flex-wrap: wrap; }
+  .digit-practice { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 1em; }
+  .draft-copy { grid-column: 1/-1; }
+  [data-tab="works"] .gallery-grid { grid-template-columns: 1fr; grid-template-rows: none; height: auto; gap: 1em; }
+  [data-tab="works"] .gallery-grid .exhibit-card { grid-row: auto; grid-template-rows: auto auto; }
+  [data-tab="works"] img { object-fit: contain; }
+  .pawn-frame svg { height: auto; }
+  .apple-study { grid-template-columns: 1fr; }
+  .apple-cutouts { grid-template-rows: auto; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .apple-patch { flex-direction: column; text-align: center; }
+  .apple-patch svg { width: 75%; height: auto; border-width: 3px; }
+  .paper-apply, .paper-samples { grid-template-columns: minmax(0,1fr); gap: 1em; }
+  .paper-grid { aspect-ratio: 4/3; }
+  .paper-arrow { font-size: 1em; }
+  .paper-arrow::after { content: '↓'; display: inline; font-size: 1em; }
+  .paper-output .placard { justify-content: flex-start; }
+  #slide-3dgan-fabrication .temp-panel { aspect-ratio: 1300/1190; }
+}
+@media screen and (max-width:900px), screen and (max-height:560px) {
+  #slide-lora-studio [data-tab="train"] .gallery-grid { grid-template-columns: minmax(0,1fr); gap: .9em; }
+  #slide-lora-studio [data-tab="train"] .exhibit-card { grid-template-columns: 44fr 56fr; grid-template-rows: auto; align-items: center; gap: .8em; }
+  #slide-lora-studio [data-tab="train"] .placard { display: flex; flex-direction: column; gap: .4em; }
+  #slide-lora-studio [data-tab="train"] .source-link { margin: 0; }
+}
