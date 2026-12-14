@@ -172,14 +172,22 @@
   page('bricks-vs-seed', 'stage-switcher', t('创作方法', 'Studio methods'),
     t('砌砖和育苗，哪一步由你决定？', 'Laying bricks or growing a plant?'),
     t('砌墙时能指定每块砖的位置。育苗时可以调节水和光，却很难指定下一片叶子的形状。', 'You can place each brick. You can adjust light and water for a seedling, but the next leaf may surprise you.'),
-    t('开门亮灯是写定的规则。假想一台冰箱从每晚的取冰时间里学到习惯，也会在你出门那天猜错。再把这个比喻换成设计动作。写一条让窗格等距排列的规则，再挑一组想用来训练的窗户照片。样本的选择会排除哪些可能？', 'The light is triggered by a switch. A fridge that anticipates demand from past behavior could still guess wrong. Write a rule for evenly spaced windows. Then curate a set of window photos for training. What did the selection leave out?'),
+    t('切到「认天鹅」。只看四张小图，你会怎么分？再看大图，按羽色和按颈长，谁会认错？点「加入白鸭」。手写的「白色就是天鹅」不会自己改。这里程序根据样本选了颈长，没见过黑天鹅也能认出它。换成缩着脖子的天鹅，还能分对吗？这次两条线索都由人提供。下一页，只给机器像素，它怎么找到长脖子？', 'Ask for a rule that sorts the four prints. Try it on the large print. Add the white duck. A fixed colour rule stays put. A learner can now pick neck length. Would that work on a swan with its head tucked in? We supplied both clues. How could a machine find a neck in pixels?'),
     {tabs:[
       tab('pictures',t('规则与学习','Rules and learning'),plate('brick',t('写规则 · 指定每块砖的位置','Rules · Place each brick'),t('确定间距，重复排列','Define spacing and repeat')),plate('sprout',t('从样本学习 · 选择种子和条件','Learning · Choose examples and conditions'),t('观察长出的新形状','Observe the resulting shapes'))),
-      {heading:t('还没开门，冰箱怎么知道要制冰？','How could the fridge know you want ice?'),
-        ...guided('example',t('换个例子','Another example'),
-          t('假设上周有六天，你都在晚上七点取冰。今晚你出门吃饭，冰箱的哪一个判断可能出错？','You took ice at seven on six evenings last week. Tonight you eat out. Which decision might the fridge get wrong?'),
-          plate('fridge-door',t('开门就亮灯','Open the door, the light comes on'),t('规则 · 门上的开关触发灯光','Rule · The door switch triggers the light')),
-          plate('fridge-ice',t('七点前先备好冰','Have ice ready by seven'),t('预测 · 根据取冰记录推测今晚的需求','Prediction · Estimate demand from past use')))}
+      {id:'example',label:t('认天鹅','Spot the swan'),
+        heading:t('教机器认天鹅，为什么要看白鸭？','Why show a machine a white duck to teach it to spot swans?'),
+        hint:t('手写规则时，你可以规定「白色就算天鹅」。用机器学习时，你给图片标上名字，让机器挑出更准的规则。','We can call every white bird a swan, or let the machine pick a rule by testing it on labelled examples.'),
+        birds:{
+          training:[
+            {src:image('bird-swan-a'),kind:'swan',color:'white',neck:'long'},
+            {src:image('bird-swan-b'),kind:'swan',color:'white',neck:'long'},
+            {src:image('bird-duck-a'),kind:'duck',color:'black',neck:'short'},
+            {src:image('bird-duck-b'),kind:'duck',color:'black',neck:'short'}
+          ],
+          extra:{src:image('bird-duck-white'),kind:'duck',color:'white',neck:'short'},
+          test:{src:image('bird-swan-black'),color:'black',neck:'long'}
+        }}
     ]});
 
   page('cnn-anatomy', 'stage-switcher', t('视觉识别', 'Recognition'),

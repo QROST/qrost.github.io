@@ -31,7 +31,7 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 
 **教学配图与重绘 · AI-assisted illustrations and remakes.**
 
-- 第 03 页的 `fridge-door` 与 `fridge-ice` 取自同一幅 Image 生成的厨房双联图，用来讨论假设中的取冰习惯。
+- 第 03 页的六幅 `bird-*` 水鸟插画来自同一张 Image 生成的 1536 × 1024 木刻风格图版。每格四边各裁去 2 像素，五张样本缩至 336 × 336，黑天鹅保留 508 × 508。程序使用人工标注的羽色与颈长，比较两条候选规则在已标注样本上的正确数。黑天鹅仅用作新图。
 - 第 19 页的 `cloud-detail` 由 Image 参照原讲稿第 71 页的远景重绘。局部形状和点位有变化，点云缺失情况以同页的原始截图为准。
 
 - `brick`、`sprout` 参照 2023 年 PNG 讲稿第 4 页的砌砖与育苗图，分别重制为 1280 × 960 的教学图。

@@ -238,11 +238,29 @@ test('vary LoRA strength and review the Blender model',async({page})=>{
   await expect(page.locator('.tl-list')).toBeVisible();
 });
 
-test('spot the generated eight and follow the training stills',async({page})=>{
+test('a white duck separates two tied rules without training on the black swan',async({page})=>{
   await show(page,'bricks-vs-seed');
+  await page.getByRole('button',{name:'认天鹅',exact:true}).click();
+  const scores=page.locator('.bird-scores tbody td');
+  const testBird=page.locator('.bird-test img');
+  await expect(testBird).toHaveAttribute('src',/bird-swan-black.webp$/);
+  await expect(page.locator('.bird-strip img:visible')).toHaveCount(4);
+  await expect(scores).toHaveText(['4 / 4','鸭子','4 / 4','天鹅']);
+  await expect(page.locator('.bird-scores .selected')).toHaveCount(0);
+  await page.getByRole('button',{name:'加入白鸭'}).press('Enter');
+  await expect(page.locator('.bird-strip img:visible')).toHaveCount(5);
+  await expect(page.locator('.bird-strip img[src$="bird-swan-black.webp"]')).toHaveCount(0);
+  await expect(scores).toHaveText(['4 / 5','鸭子','5 / 5','天鹅']);
+  await expect(page.locator('.bird-scores .selected')).toContainText('颈长');
+  await page.locator('#lang-toggle').click();
+  await expect(scores).toHaveText(['4 / 5','Duck','5 / 5','Swan']);
+  await page.getByRole('button',{name:'Remove white duck'}).click();
+  await expect(scores).toHaveText(['4 / 4','Duck','4 / 4','Swan']);
+  await expect(testBird).toHaveAttribute('src',/bird-swan-black.webp$/);
+});
+
+test('spot the generated eight and follow the training stills',async({page})=>{
   const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
-  await tabs.nth(1).click();
-  await expect(page.locator('[data-tab="example"] img')).toHaveCount(2);
   await show(page,'gan-critique');
   const choices=page.locator('.digit-choice');
   await expect(choices).toHaveCount(4);

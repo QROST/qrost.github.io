@@ -55,6 +55,7 @@
     srCurtain: 50,
     wipes: {},
     sampleSize: 128,
+    includeWhiteDuck: false,
     house: 0,
     steps: {},
     tlLane: 'all',
@@ -734,6 +735,78 @@
     image.src = copy.exhibit.src;
   }
 
+  function swanStudy(stage,birds,en) {
+    const names = en ? {swan:'Swan',duck:'Duck'} : {swan:'天鹅',duck:'鸭子'};
+    const rules = [
+      {cue:en?'Feather colour':'羽色', label:en?'White feathers → swan':'看羽色，白色算天鹅', predict:b=>b.color==='white'?'swan':'duck'},
+      {cue:en?'Neck length':'颈长', label:en?'Long neck → swan':'看颈长，长脖子算天鹅', predict:b=>b.neck==='long'?'swan':'duck'}
+    ];
+    const study = el('div','swan-study');
+    const lesson = el('div','swan-lesson');
+    const strip = el('div','bird-strip');
+    function birdImage(bird) {
+      const img = el('img');
+      img.src = bird.src;
+      img.alt = en ? bird.color+' feathers, '+bird.neck+' neck' :
+        (bird.color==='white'?'白羽':'黑羽')+'、'+(bird.neck==='long'?'长颈':'短颈');
+      return img;
+    }
+    for (const bird of birds.training) {
+      const item = el('figure');
+      item.append(birdImage(bird),el('figcaption','',names[bird.kind]));
+      strip.appendChild(item);
+    }
+    const toggle = control('',()=>show(!state.includeWhiteDuck),'bird-toggle');
+    const extra = birdImage(birds.extra);
+    const add = el('span','bird-plus','＋');
+    const action = el('span');
+    toggle.append(extra,add,action);
+    strip.appendChild(toggle);
+
+    const scores = el('table','bird-scores');
+    const head = scores.createTHead().insertRow();
+    for (const title of (en?['Rule','Correct','New bird']:['两种分法','分对几张','新图判断'])) {
+      head.appendChild(el('th','',title));
+    }
+    const body = scores.createTBody();
+    const answer = el('p','bird-answer');
+    answer.setAttribute('role','status');
+    lesson.append(el('b','',en?'Labelled examples':'标好名字的训练样本'),strip,scores,answer);
+    const test = el('figure','bird-test');
+    test.append(birdImage(birds.test),el('figcaption','',en?'New bird · Held out of training':'新图 · 这只鸟没参加训练'));
+    study.append(lesson,test);
+    stage.appendChild(study);
+
+    function show(include) {
+      state.includeWhiteDuck = include;
+      extra.hidden = !include;
+      add.hidden = include;
+      action.textContent = include ? names[birds.extra.kind] : (en?'Add duck':'加入白鸭');
+      toggle.title = include ? (en?'Remove white duck':'移除白鸭') : (en?'Add white duck':'加入白鸭');
+      toggle.setAttribute('aria-label',toggle.title);
+      // Only the labelled prints count. A tie leaves both rules possible.
+      const training = include ? [...birds.training,birds.extra] : birds.training;
+      const hits = rules.map(rule=>training.filter(b=>rule.predict(b)===b.kind).length);
+      const tied = hits[0]===hits[1];
+      const best = hits.indexOf(Math.max(...hits));
+      body.replaceChildren();
+      rules.forEach((rule,i)=>{
+        const row = body.insertRow();
+        row.classList.toggle('selected',!tied && i===best);
+        row.append(el('th','',rule.label),el('td','',hits[i]+' / '+training.length),el('td','',names[rule.predict(birds.test)]));
+      });
+      if (tied) {
+        answer.textContent = en?'Both rules fit. Why do they disagree on the new bird?':'两种分法全对。怎么到了新图，答案却相反？';
+        return;
+      }
+      const rule = rules[best];
+      const prediction = rule.predict(birds.test);
+      answer.textContent = en ? 'The white duck breaks the tie. '+rule.cue+' predicts a '+prediction+'.'
+        : '白鸭打破了平局。机器按'+rule.cue+'判断，认出了黑'+names[prediction]+'。';
+    }
+    show(state.includeWhiteDuck);
+  }
+
   function digitVote(stage,tab,en) {
     const game = el('div','digit-game');
     const row = el('div','digit-row');
@@ -1090,7 +1163,9 @@
         swStage.dataset.tab = tObj.id;
         header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
-        if (tObj.quiz) {
+        if (tObj.birds) {
+          swanStudy(swStage,tObj.birds,en);
+        } else if (tObj.quiz) {
           digitVote(swStage,tObj,en);
         } else if (tObj.drafts) {
           digitPractice(swStage,tObj,en);

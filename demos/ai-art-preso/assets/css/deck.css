@@ -1402,6 +1402,52 @@ dialog::backdrop {
 .triptych-refs .exhibit-zoom-btn, #slide-3dgan-tower .exhibit-zoom-btn { background: transparent; }
 .triptych-refs .placard { justify-content: center; }
 #slide-bricks-vs-seed .exhibit-zoom-btn img { object-fit: cover; }
+
+/* The fifth sample can change the learned rule. Keep the test print separate. */
+.swan-study {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4cqw;
+  min-height: 0; font-size: clamp(.88rem, 1.52cqw, 1.65rem); line-height: 1.35;
+}
+.swan-study figure, .bird-answer { margin: 0; }
+.swan-lesson { display: flex; flex-direction: column; justify-content: space-between; gap: .5em; }
+.bird-strip { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .55em; }
+.bird-strip figure, .bird-toggle { display: grid; align-content: start; text-align: center; gap: .35em; }
+.bird-strip img, .bird-plus { width: 100%; aspect-ratio: 1; display: block; }
+.bird-toggle { position: relative; border: 0; padding: 0; background: none; color: var(--accent); font: inherit; font-weight: 650; cursor: pointer; }
+.bird-plus { display: grid; place-items: center; border: 1px dashed; font-size: 2em; background: var(--surface-elevated); }
+.bird-toggle:hover { text-decoration: underline; }
+@media screen {
+  .bird-toggle:has(img:not([hidden]))::after {
+    content: '−'; position: absolute; top: 0; right: 0; background: var(--ink); color: var(--surface); width: 1.35em;
+  }
+}
+.bird-scores { border-collapse: collapse; width: 100%; text-align: left; }
+.bird-scores th, .bird-scores td { font-weight: 450; padding: .45em 0; border-bottom: 1px solid var(--line); }
+.bird-scores thead { font-size: .88em; color: var(--muted); }
+.bird-scores td:first-of-type { font-family: var(--font-mono); }
+.bird-scores tr > :nth-child(2) { text-align: center; }
+.bird-scores tr > :last-child { text-align: right; }
+.bird-scores .selected > * { font-weight: 700; color: var(--accent); }
+.bird-answer { font: 600 1.19em/1.4 var(--font-display); text-wrap: pretty; }
+.bird-test { display: grid; grid-template-rows: minmax(0,1fr) auto; min-height: 0; text-align: center; gap: .4em; }
+.bird-test img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.bird-test figcaption { color: var(--muted); }
+@media screen and (min-width:901px) and (min-height:561px) {
+  .stage-hero-wrap[data-tab="example"] { container-type: size; }
+  @container (max-height:300px) {
+    .swan-lesson { gap: .25em; }
+    .bird-strip { width: min(100%, 175cqh); }
+    .bird-scores th, .bird-scores td { padding: .22em 0; }
+    .bird-answer { font-size: 1em; }
+  }
+}
+@media screen and (max-width:900px), screen and (max-height:560px) {
+  .swan-study { grid-template-columns: 1fr; gap: 1em; }
+  .bird-strip { gap: 1.2cqw; font-size: clamp(.75rem,3.6cqw,.92rem); }
+  .bird-test { grid-template-rows: auto auto; justify-items: center; }
+  .bird-test img { height: auto; width: min(80%, 40svh); }
+}
+
 [data-tab="maps"] .gallery-grid {
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   grid-template-rows: repeat(2,minmax(0,1fr));
