@@ -23,19 +23,24 @@
   <meta property="og:image" content="https://qrost.github.io/demos/ai-art-preso/assets/img/works/studio-cover.webp">
   <meta property="og:description" content="用工作室原作、案例选帧和交互练习，观察 AI 如何改变图像、影像和空间。">
   <meta name="robots" content="noindex,follow">
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-  <link rel="apple-touch-icon" href="../../favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="canonical" href="https://qrost.github.io/demos/ai-art-preso/">
-  <link rel="stylesheet" href="assets/css/pooling.css?v=b62055f914">
-  <link rel="stylesheet" href="assets/css/deck.css?v=3cf109ef39">
+  <link rel="stylesheet" href="assets/css/lineage.css?v=f5bf5db248">
+  <link rel="stylesheet" href="assets/css/pooling.css?v=7a15af451b">
+  <link rel="stylesheet" href="assets/css/deck.css?v=0c48a6e347">
+  <link rel="stylesheet" href="assets/css/sr-diagram.css?v=d28fdbbf01">
+  <link rel="stylesheet" href="assets/css/stereo.css?v=8de41eab45">
+  <link rel="stylesheet" href="assets/css/gan-story.css?v=ef0e726362">
+  <link rel="stylesheet" href="assets/css/guidance.css?v=e1d3d12d59">
 </head>
-<body data-view="deck">
+<body data-films="aerial-original aerial-treated banana block-img2img capture das-turn fashion-maze gaussian library-lora hailuo-scale hallucination happy-oyster nerf-view room-take-1 room-take-2 sora-wood library-lineart tower-assembly tower-model unreal-light veo-1 veo-2 veo-3 veo-4 veo-5 veo-6 veo-7 veo-8" data-view="deck">
   <a class="skip-link visually-hidden" href="#deck-main">跳到演示正文</a>
 
   <header class="deck-chrome">
     <div class="chrome-inner">
       <div class="brand-group">
-        <a class="brand-link" href="../../index.html">CuriousArc</a>
+        <a class="brand-link" href="https://qrost.github.io/">CuriousArc</a>
         <span class="deck-label" data-i18n="deckLabel">2015–2026 AI 视觉、空间与艺术演进</span>
         <span class="status-pill" data-i18n="statusBadge">设计与艺术课</span>
       </div>
@@ -61,7 +66,7 @@
             <span class="act-pill">01 · 图像与观看</span>
           </div>
           <h1 class="slide-title">从 DeepDream 到世界模型</h1>
-          <p class="slide-lead">当机器参与创作，你想保留画面里的什么？</p>
+          <p class="slide-lead">图像生成、建筑设计与空间重建</p>
         </header>
       </article>
     </div>
@@ -75,10 +80,10 @@
       </div>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="slide-counter" class="slide-counter">01 / 43</span>
+          <span id="slide-counter" class="slide-counter">01 / 47</span>
           <span>← / → · O · M · N · F</span>
         </div>
-        <progress id="deck-progress" class="deck-progress" value="1" max="43" aria-label="演示进度"></progress>
+        <progress id="deck-progress" class="deck-progress" value="1" max="47" aria-label="演示进度"></progress>
       </div>
       <div id="slide-dots" class="slide-dots" aria-label="幻灯片页码"></div>
     </div>
@@ -97,21 +102,30 @@
   <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
     <div class="dialog-head">
       <h1 id="lightbox-title" class="dialog-title"></h1>
+      <button id="lightbox-zoom" class="ctrl-btn" type="button" aria-pressed="false">2×</button>
       <form method="dialog">
         <button id="lightbox-close" class="ctrl-btn" value="close">关闭放大图</button>
       </form>
     </div>
     <div class="lightbox-body">
-      <img id="lightbox-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <div class="lightbox-viewport" tabindex="0" role="region" aria-labelledby="lightbox-title">
+        <img draggable="false" id="lightbox-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      </div>
       <span id="lightbox-meta" class="placard-meta"></span>
       <a id="lightbox-source" class="source-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
     </div>
   </dialog>
 
-  <script src="assets/js/diagrams.js?v=e7ccf8643a"></script>
-  <script src="assets/js/timeline.js?v=76fc01626d"></script>
-  <script src="assets/js/slides.js?v=b53f5a51c3"></script>
-  <script src="assets/js/pooling.js?v=c0dbb52aab"></script>
-  <script src="assets/js/deck.js?v=7f86c0dc27"></script>
+  <script src="assets/js/diagrams.js?v=51e8199a20"></script>
+  <script src="assets/js/timeline.js?v=0ee0afa28a"></script>
+  <script src="assets/js/slides.js?v=84ce99174a"></script>
+  <script src="assets/js/pooling.js?v=70c1bb91b3"></script>
+  <script src="assets/js/online.js?v=06623ad6ea"></script>
+  <script src="assets/js/sr-diagram.js?v=c618adb216"></script>
+  <script src="assets/js/stereo.js?v=4074289b3d"></script>
+  <script src="assets/js/guidance.js?v=0abb422b1e"></script>
+  <script src="assets/js/gan-story.js?v=7a71f3b1c4"></script>
+  <script src="assets/js/lineage.js?v=dedecebdd3"></script>
+  <script src="assets/js/deck.js?v=66370ed147"></script>
 </body>
 </html>

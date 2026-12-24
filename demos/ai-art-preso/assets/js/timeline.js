@@ -26,6 +26,12 @@
         en: { name: 'LeNet-5', summary: 'A convolutional network reads handwritten digits.', delta: 'Reading documents also means separating digits in a string.' }
       },
       {
+        id: 'photo-tour', year: 2006, date: '2006', lane: 'spatial', org: 'Snavely, Seitz & Szeliski',
+        key: false, studioWork: false, url: 'https://phototour.cs.washington.edu/',
+        zh: { name: 'Photo Tourism', summary: '从旅行照片估算各张照片的拍摄位置，重建稀疏点云。', delta: '不同游客拍到的同一扇窗，能把两个视角连起来。' },
+        en: { name: 'Photo Tourism', summary: 'Shared details in tourist photographs reveal camera positions and a sparse 3D scene.', delta: 'A window seen by two visitors connects their views.' }
+      },
+      {
         id: 'alexnet', year: 2012, date: '2012', lane: 'perception', org: 'University of Toronto',
         key: true, studioWork: false, url: 'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html',
         zh: { name: 'AlexNet', summary: '团队用 GPU 训练深层卷积网络，在 ImageNet 上识别图像。', delta: '比较分类结果时，留意背景是否影响判断。' },
@@ -48,6 +54,12 @@
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1406.2661',
         zh: { name: 'GAN（生成对抗网络）', summary: '生成器与判别器在对弈中逼近真实数据分布。', delta: '判别器学到了哪些会让一张图显得真实的线索？' },
         en: { name: 'GAN (Generative Adversarial Network)', summary: 'Generator and discriminator compete in a minimax game.', delta: 'Which cues make a generated image look convincing to the discriminator?' }
+      },
+      {
+        id: 'vgg', year: 2014, date: '2014.09', lane: 'perception', org: 'Simonyan & Zisserman',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/1409.1556',
+        zh: { name: 'VGG 卷积网络', summary: '把多层 3 × 3 的小卷积核叠起来识别图像。', delta: '风格迁移可以读取不同层的特征，分别比较纹理和构图。' },
+        en: { name: 'VGG networks', summary: 'VGG stacks layers of small 3 × 3 filters for image recognition.', delta: 'Style transfer uses features at different depths to compare textures and composition.' }
       },
       {
         id: 'diffusion-2015', year: 2015, date: '2015.03', lane: 'generation', org: 'Sohl-Dickstein et al.',
@@ -80,6 +92,12 @@
         en: { name: 'Neural Style Transfer (NST)', summary: 'One image supplies the composition while another contributes texture and color.', delta: 'Try the same composition with textures from different paintings.' }
       },
       {
+        id: 'dcgan', year: 2015, date: '2015.11', lane: 'generation', org: 'Radford, Metz & Chintala',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/1511.06434',
+        zh: { name: 'DCGAN（深度卷积生成对抗网络）', summary: '生成器与判别器都用卷积网络处理图像。', delta: '以手写数字为例，训练中可以观察笔画从模糊到清晰的变化。' },
+        en: { name: 'DCGAN', summary: 'Both the generator and the discriminator use convolutional networks.', delta: 'In a handwriting demonstration, watch strokes emerge as training progresses.' }
+      },
+      {
         id: 'ffn-style', year: 2016, date: '2016.03', lane: 'generation', org: 'Johnson et al.',
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1603.08155',
         zh: { name: 'FFN Style Transfer（前馈风格迁移）', summary: '预先训练一个网络，让不同照片一次通过就能换上同一画风。', delta: '同一画风可以快速应用到整组照片。' },
@@ -90,6 +108,12 @@
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1604.08610',
         zh: { name: 'Video Style Transfer（光流风格视频）', summary: '用光流对齐相邻帧，减少笔触在画面间闪烁。', delta: '物体被遮挡后重新出现，笔触还能接上吗？' },
         en: { name: 'Video Style Transfer', summary: 'Applies optical flow warping and temporal loss to stabilize stylized video.', delta: 'Do brushstrokes stay consistent when an object reappears?' }
+      },
+      {
+        id: 'colmap', year: 2016, date: '2016', lane: 'spatial', org: 'Schönberger et al.',
+        key: false, studioWork: false, url: 'https://colmap.github.io/',
+        zh: { name: 'COLMAP', summary: '在多张照片中寻找对应点，估算相机位姿和场景结构。', delta: '从稀疏点云出发，可以继续做稠密重建。' },
+        en: { name: 'COLMAP', summary: 'Matching features across photos reveals camera poses and scene structure.', delta: 'Dense reconstruction can follow the initial sparse point cloud.' }
       },
       {
         id: 'srgan', year: 2016, date: '2016.09', lane: 'generation', org: 'Ledig et al.',
@@ -243,6 +267,12 @@
         en: { name: 'Instant-NGP', summary: 'A multiresolution hash table speeds up training and rendering.', delta: 'Faster previews help identify missing camera angles.' }
       },
       {
+        id: 'dalle-2', year: 2022, date: '2022.04', lane: 'generation', org: 'Ramesh et al. / OpenAI',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2204.06125',
+        zh: { name: 'DALL·E 2', summary: '先从文字预测 CLIP 图像特征，再用扩散模型生成图像。', delta: '同一句描述可以生成构图不同的卧室。' },
+        en: { name: 'DALL·E 2', summary: 'A prior predicts a CLIP image embedding from text. A diffusion decoder generates the image.', delta: 'One bedroom description can yield different layouts.' }
+      },
+      {
         id: 'chatgpt-flamingo', year: 2022, date: '2022.04', lane: 'language', org: 'DeepMind',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2204.14198',
         zh: { name: 'Flamingo（图文示例学习）', summary: '在同一段输入里交替提供图片与文字。', delta: '先示范几条图注，再为新图配文。' },
@@ -359,6 +389,12 @@
         en: { name: 'Sora research preview', summary: 'A diffusion model generates video using patches across space and time.', delta: 'Check if an object stays consistent after it goes out of sight.' }
       },
       {
+        id: 'v-jepa', year: 2024, date: '2024.02', lane: 'world', org: 'Bardes et al. / Meta',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2404.08471',
+        zh: { name: 'V-JEPA', summary: '遮住视频里的一块区域，用周围的画面预测这一区域的特征。', delta: '预测的目标是特征，训练时无需逐像素还原视频。' },
+        en: { name: 'V-JEPA', summary: 'Visible video regions help predict the features of hidden regions.', delta: 'Training targets features without requiring a pixel-by-pixel reconstruction.' }
+      },
+      {
         id: 'genie-1-3', year: 2024, date: '2024.02', lane: 'world', org: 'Google DeepMind',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2402.15391',
         zh: { name: 'Genie（交互环境）', summary: '从没有操作标签的视频学习动作与画面变化。', delta: '同一幅起始画面可沿不同操作继续变化。' },
@@ -409,14 +445,20 @@
       {
         id: 'vggt', year: 2025, date: '2025.03', lane: 'spatial', org: 'Oxford / Meta',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2503.11651',
-        zh: { name: 'VGGT（视觉几何基础模型）', summary: '单个前馈网络同时预测相机参数、深度图、点图与三维轨迹。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
-        en: { name: 'VGGT', summary: 'Feed-forward foundation model predicting cameras, depth, points, and tracks.', delta: 'Follow the same point across several views of a scene.' }
+        zh: { name: 'VGGT（视觉几何基础模型）', summary: '预测相机参数、深度和三维点图，跟踪同一点在各张照片里的二维位置。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
+        en: { name: 'VGGT', summary: 'Predicts camera parameters, depth and 3D point maps, and tracks matching 2D points across views.', delta: 'Follow the same point across several views of a scene.' }
       },
       {
         id: 'gpt-image-native', year: 2025, date: '2025.03', lane: 'generation', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://openai.com/index/introducing-4o-image-generation/',
         zh: { name: 'GPT-4o 图像生成', summary: '在对话中生成图像，继续用文字描述修改要求。', delta: '每次只改一处，检查其他细节是否也发生了变化。' },
         en: { name: 'GPT-4o image generation', summary: 'Generate an image in a conversation and request revisions in later turns.', delta: 'Request one change at a time and check what else moved.' }
+      },
+      {
+        id: 'v-jepa-2', year: 2025, date: '2025.06', lane: 'world', org: 'Assran et al. / Meta',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2506.09985',
+        zh: { name: 'V-JEPA 2', summary: '先看大量视频，再用机器人操作记录学习动作对场景的影响。', delta: '给定机械臂的动作，模型可以预测接下来场景特征的变化。' },
+        en: { name: 'V-JEPA 2', summary: 'Video pretraining precedes action-conditioned learning on robot trajectories.', delta: 'Given a robot arm movement, the model can predict how scene features will change.' }
       },
       {
         id: 'genie3', year: 2025, date: '2025.08', lane: 'world', org: 'Google DeepMind',

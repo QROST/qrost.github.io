@@ -6,10 +6,31 @@ process.chdir(path.join(__dirname,'..'));
 global.window = {};
 require('../assets/js/slides.js');
 require('../assets/js/timeline.js');
+require('../assets/js/lineage.js');
 require('../assets/js/diagrams.js');
 const {slides} = window.AI_ART_PRESO_DECK;
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
+assert.deepEqual(slides.slice(-3).map(s=>s.id),['astra-blender','tech-lineage','timeline-appendix']);
+const tree=window.AI_ART_LINEAGE;
+const milestones=new Map(tree.points.map(p=>[p.id,p]));
+assert.equal(milestones.size,tree.points.length);
+for(const p of tree.points){
+  assert.ok(nodes.some(n=>n.id===p.id&&n.year===p.year&&n.url===p.url),'Timeline missing source for '+p.id);
+  assert.ok(p.zh && p.en && p.label && new URL(p.url).protocol==='https:',p.id);
+  assert.ok(lanes.some(l=>l.id===p.lane),p.id);
+  assert.ok(tree.edges.some(e=>e.from===p.id||e.to===p.id),'Isolated point '+p.id);
+}
+for(const e of tree.edges){
+  const a=milestones.get(e.from), b=milestones.get(e.to);
+  assert.ok(a && b && a.x<b.x && a.year<b.year,'Invalid chronological connection '+e.from+' to '+e.to);
+}
+const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","happy-oyster","nerf-view","room-take-1","room-take-2","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
+const legacyPosters = {
+  'unreal-light':'sciarc-p53-ue4-fire','aerial-original':'aerial-source',
+  'aerial-treated':'aerial-paint',hallucination:'hall-room',
+  'refik-2017':'refik-2017','refik-2019':'refik-2019'
+};
 const works = 'assets/img/works/';
 const files = new Set(fs.readdirSync(works).filter(n=>n.endsWith('.webp')).map(n=>works+n));
 const used = new Set();
@@ -26,7 +47,11 @@ function mediaManifest(lang) {
       slots.push(item.slot);
     }
     if (item.film) {
-      assert.equal(item.src, works+'film-'+item.film+'.webp');
+      assert.equal(item.src, works+(legacyPosters[item.film] || 'film-'+item.film)+'.webp');
+      if (studioFilms.includes(item.film)) {
+        assert.equal(item.sourceUrl,'https://www.instagram.com/deephallucination/');
+        assert.equal(item.linkLabel,'@deephallucination');
+      }
       assert.ok(item.title && item.sourceUrl && item.cues.every(c=>c.time>=0 && c.label));
       films.push(item.film);
     }
@@ -40,17 +65,39 @@ function mediaManifest(lang) {
 }
 const manifest = mediaManifest('zh');
 assert.deepEqual(manifest,mediaManifest('en'),'Mismatched media in translation');
-assert.deepEqual(manifest.films,['atlas','coke','genie3','genie4','sora']);
-assert.equal(manifest.slots.length,16);
+assert.deepEqual(manifest.films,[...studioFilms,'atlas','coke','genie3','genie4','sora','refik-2017','refik-2019'].sort());
+assert.deepEqual(manifest.slots,[]);
 const html = fs.readFileSync('index.html','utf8');
+assert.deepEqual(html.match(/data-films="([^"]+)"/)[1].split(" "),studioFilms);
 assert.ok(html.includes('01 / '+slides.length+'<') && html.includes('max="'+slides.length+'"'), 'Update the HTML fallback count');
 
 function check(obj) {
   if (!obj || typeof obj !== 'object') return;
   for (const [key,value] of Object.entries(obj)) {
-    if (['src','demoImage','background'].includes(key)) {
+    if (['src','demoImage','background','centre'].includes(key)) {
       assert.ok(files.has(value), 'Missing or non-local image '+value);
       used.add(value);
+    }
+    if (key==='cycle') {
+      assert.equal(value.length,2);
+      for(const side of value) {
+        assert.equal(side.length,6);
+        for(const set of side) {
+          assert.equal(set.length,3);
+          for(const src of set) {
+            assert.ok(files.has(src),'Missing CycleGAN example '+src);
+            used.add(src);
+          }
+        }
+      }
+    }
+    if (key==='panorama') {
+      assert.equal(value.length,13);
+      value.forEach((src,i)=>{
+        assert.equal(src,works+'courtyard-'+String(i+1).padStart(2,'0')+'.webp');
+        assert.ok(files.has(src),'Missing panorama panel '+src);
+        used.add(src);
+      });
     }
     if (key==='diagram') assert.equal(typeof diagrams[value],'function', 'Missing diagram '+value);
     if (value && (key==='sourceUrl'||key==='url')) assert.equal(new URL(value).protocol,'https:');

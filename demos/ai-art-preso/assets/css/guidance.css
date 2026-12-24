@@ -1,0 +1,226 @@
+.guidance {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  container-type: size;
+  color: var(--ink);
+}
+.guidance-flow {
+  display: grid;
+  height: 100%;
+  grid-template: auto minmax(0,1fr) auto auto / minmax(0,1fr) 4cqw minmax(0,1fr) 4cqw minmax(0,1fr);
+  row-gap: .65em;
+  font: clamp(.83rem,1.36cqw,1.7rem)/1.38 var(--font-sans);
+}
+.guidance-step {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0,1fr);
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+}
+.guidance-step:nth-of-type(2) { grid-column: 3; }
+.guidance-step:nth-of-type(3) { grid-column: 5; }
+.guidance-step h3 {
+  margin: 0;
+  align-self: end;
+  font: 600 1.23em/1.3 var(--font-sans);
+}
+.guidance-step h3 span {
+  margin-right: .7em;
+  font: 500 .8em var(--font-mono);
+  color: var(--accent);
+}
+.guidance-step h3 small {
+  margin-left: .8em;
+  font-size: .72em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.guidance-square {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.guidance-visual {
+  width: 100cqmin;
+  aspect-ratio: 1;
+  position: relative;
+}
+.guidance-visual img, .guidance-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.guidance-step figcaption {
+  margin: 0;
+  font: inherit;
+  color: var(--muted);
+  text-wrap: pretty;
+  min-height: 2.76em;
+}
+.guidance-arrow {
+  align-self: center;
+  justify-self: center;
+  grid-row: 2;
+  grid-column: 2;
+  width: 67%;
+  color: var(--accent);
+}
+.guidance-arrow:nth-of-type(2) { grid-column: 4; }
+.guidance-note {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding-top: .6em;
+  border-top: 1px solid var(--line);
+  min-height: 2.9em;
+}
+.guidance-note p { margin: 0; }
+.guidance-note .ctrl-btn {
+  flex: none;
+  background: var(--surface-elevated);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.guidance-note .ctrl-btn[aria-pressed=true] {
+  color: var(--surface);
+  background: var(--accent);
+}
+
+/* Both overlay images use the actual input to Lineart, displayed as ink on paper. */
+.guidance[data-guidance=controlnet] .guidance-visual {
+  width:min(100cqw,75cqh);
+  aspect-ratio:3/4;
+  background:white;
+}
+.guidance[data-guidance=controlnet] .guidance-square {container-type:size;}
+.guidance-overlay {position:absolute;inset:0;opacity:0;pointer-events:none;}
+.guidance-tracing .guidance-overlay {opacity:.76;}
+@media (prefers-reduced-motion:no-preference){
+  .guidance-overlay {transition:opacity .22s;}
+}
+
+/* Keep training thumbnails and generated images separate. */
+.guidance-mosaic {
+  height: 100%;
+  display: grid;
+  grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr));
+  gap: 1.5cqmin;
+}
+.guidance-mosaic button {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: var(--surface-elevated);
+  cursor: pointer;
+}
+.guidance-mosaic button img {object-fit:cover;pointer-events:none;}
+.guidance-credit {font:500 .84em/1.28 var(--font-sans);color:var(--ink);}
+.guidance-credit a {color:inherit;text-decoration:underline;text-underline-offset:.16em;}
+.guidance-credit + span {display:block; margin-top:.18em;}
+.guidance-mosaic button[aria-pressed=true]::after,
+.guidance-mosaic button:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1cqmin var(--accent), inset 0 0 0 1.55cqmin white;
+}
+.guidance-mosaic button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guidance-mosaic > div { overflow: hidden; }
+.guidance-mosaic > div img { transform-origin: left top; }
+.guidance-closeup .guidance-mosaic > div img { transform: scale(1.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .guidance-mosaic > div img { transition: transform .48s ease; }
+}
+.guidance-caption { font: inherit; color: var(--muted); }
+.guidance-model {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 4.75cqmin;
+}
+.guidance-model strong {
+  font: italic 500 22cqmin/1 var(--font-display);
+  color: var(--accent);
+  margin-bottom: 3.5cqmin;
+}
+.guidance-model b {
+  color: var(--ink);
+  margin-bottom: 1.5cqmin;
+  font: 600 8cqmin/1.2 var(--font-sans);
+}
+.guidance-model div {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font: 300 10cqmin/1.5 var(--font-sans);
+  margin: 3cqmin 0;
+  color: var(--accent);
+}
+.guidance-model div::before, .guidance-model div::after {
+  content: "";
+  background: var(--line);
+  width: 23cqmin;
+  height: 1px;
+}
+@media screen and (max-width:900px), screen and (max-height:560px) {
+  .guidance { container-type: inline-size; height: auto; }
+  .guidance-flow { height: auto; grid-template-rows: auto auto auto auto; padding-top: .6em; }
+  .guidance-square { width: 100%; aspect-ratio: 1; }
+  .guidance-note { flex-wrap: wrap; }
+  .guidance[data-guidance=controlnet] .guidance-square {aspect-ratio:3/4;}
+}
+@media screen and (max-width:760px) {
+  .guidance-flow {
+    grid-template: none / 1fr;
+    row-gap: .8em;
+    font-size: 1rem;
+  }
+  .guidance-flow .guidance-step, .guidance-flow .guidance-arrow, .guidance-note {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .guidance-step {
+    grid-template-rows: auto auto auto;
+    gap: .5em;
+    width: min(100%,420px);
+    justify-self: center;
+  }
+  .guidance-step figcaption { min-height: 0; }
+  .guidance-arrow { width: 1.65em; transform: rotate(90deg); }
+  .guidance-note { gap: .6em; }
+  .guidance-note .ctrl-btn { min-height: 42px; }
+  .guidance-model { font-size: 1rem; }
+  .guidance[data-guidance="lora"] .guidance-step:nth-of-type(2) .guidance-square {
+    aspect-ratio: 1.65;
+  }
+  .guidance-model b { font-size: 1.1rem; }
+}
+@media print {
+  .guidance-overlay, .guidance-note button, .guidance-step h3 small { display: none; }
+  .guidance-mosaic { print-color-adjust: exact; }
+  .guidance-closeup .guidance-mosaic > div img { transform: none; }
+}
+
+@media screen and (min-width:901px) and (min-height:561px),print {
+  .guidance[data-guidance=controlnet] .guidance-flow {
+    --panel:min(30.66cqw,max(13.5em,calc(75cqh - 6.91em)));
+    grid-template-columns:var(--panel) 4cqw var(--panel) 4cqw var(--panel);
+    justify-content:center;
+  }
+  .guidance[data-guidance=controlnet] .guidance-step h3 {font-size:min(1.23em,2cqw);}
+}

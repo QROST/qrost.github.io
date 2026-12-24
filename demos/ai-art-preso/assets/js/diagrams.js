@@ -38,65 +38,29 @@
       '<circle cx="500" cy="235" r="35" fill="url(#globe)"/></g>'+eyes+'</svg>';
   }
 
+  // A matching crop in each archive plate, normalized to a 1156 × 652 frame.
+  // The two landmarks are annotated by hand, not computed motion vectors.
   function opticalFlowBridge(lang) {
-    var title = lang === 'en'
-      ? 'Style Transfer (Virtual) anchored by Optical Flow (Reality)'
-      : 'Deep Hallucination：风格迁移（虚）与光流估计（实）的时间锚定';
-    return [
-      '<svg class="diagram-svg" role="img" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">',
-      '  <title>' + esc(title) + '</title>',
-      '  <defs>' + arrowMarker('flow-arr', 'var(--lane-time)') + '</defs>',
-      '  <rect x="28" y="34" width="150" height="96" rx="6" fill="var(--surface-elevated)" stroke="var(--lane-generation)" stroke-width="1.8"/>',
-      '  <text x="103" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">' + esc(lang === 'en' ? 'Frame t (Stylized)' : '第 t 帧（风格化）') + '</text>',
-      '  <rect x="462" y="34" width="150" height="96" rx="6" fill="var(--surface-elevated)" stroke="var(--lane-time)" stroke-width="1.8"/>',
-      '  <text x="537" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">' + esc(lang === 'en' ? 'Frame t+1 (Warped)' : '第 t+1 帧（光流对齐）') + '</text>',
-      '  <line x1="192" y1="62" x2="446" y2="62" stroke="var(--lane-time)" stroke-width="2" marker-end="url(#flow-arr)"/>',
-      '  <line x1="192" y1="84" x2="446" y2="80" stroke="var(--lane-time)" stroke-width="2" marker-end="url(#flow-arr)"/>',
-      '  <line x1="192" y1="106" x2="446" y2="98" stroke="var(--lane-time)" stroke-width="2" marker-end="url(#flow-arr)"/>',
-      '  <text x="320" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">' + esc(lang === 'en' ? 'Optical Flow Field (FlowNet)' : '像素运动矢量场 (FlowNet)') + '</text>',
-      '  <text x="320" y="176" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--muted)">' + esc('Style Transfer → Virtual   |   Optical Flow → Reality') + '</text>',
-      '</svg>'
-    ].join('\n');
-  }
-
-  // Keep all four roles anchored while progressively revealing the two routes.
-  function cycleganStudios(lang, step) {
-    const t = (zh,en)=>lang==='en'?en:zh;
-    const color = ['var(--lane-spatial)','var(--accent)'];
-    const both = step === 3;
-    const cue = [
-      t('两组照片各自成集，无需找到同一姿势的马和斑马。','Collect two sets of photos. They need no matching poses.'),
-      t('输入一匹马。下排画出斑马，评图者只判断像不像斑马。','Start with a horse. The lower row paints and judges a zebra.'),
-      t('把刚才的斑马交给上排画回马。对照原图，姿势还在吗？','Translate that zebra back to a horse. Did the pose survive?'),
-      t('两边都能出发。评图看真伪，绕一圈再比原图看保留了什么。','Start on either side. Critics check realism. A round trip checks what survived.')
-    ][step];
-    function section(i) {
-      const y = i ? 208 : 24;
-      const active = both || step === (i ? 1 : 2);
-      const line = active ? color[i] : 'var(--line)';
-      const name = i ? t('斑马','Zebra') : t('马','Horse');
-      const task = i ? t('把马画成斑马','Horse to zebra') : t('把斑马画成马','Zebra to horse');
-      const judge = i ? t('像真斑马吗？','A realistic zebra?') : t('像真马吗？','A realistic horse?');
-      function card(x,title,sub) {
-        return `<g class="cycle-role" transform="translate(${x} ${y})">
-          <rect width="256" height="98" fill="var(--surface-elevated)" stroke="${line}" stroke-width="2" rx="5"/>
-          <text x="128" y="39" font-size="23" font-weight="650">${title}</text>
-          <text x="128" y="72" font-size="19" fill="var(--muted)">${sub}</text></g>`;
-      }
-      return `<text x="91" y="${y+55}" font-weight="700" font-size="23" fill="${color[i]}">${name} GAN</text>` +
-        card(206,name+' · '+t('生成器','Generator'),task) +
-        card(671,name+' · '+t('判别器','Critic'),judge) +
-        (active ? `<path d="M471 ${y+52}h188" stroke="${color[i]}" stroke-width="3" marker-end="url(#cycle-${i})"/>
-        <text x="564" y="${y+38}" fill="${color[i]}" font-size="19">${t('交给它判断','Check realism')}</text>` : '');
-    }
-    const arc = (d,i)=>`<path d="${d}" fill="none" stroke="${color[i]}" stroke-width="3" marker-end="url(#cycle-${i})"/>`;
-    return `<svg class="diagram-svg" role="img" viewBox="0 0 980 373" xmlns="http://www.w3.org/2000/svg" fill="var(--ink)" text-anchor="middle">
-      <title>${esc(cue)}</title><defs>${color.map((v,i)=>arrowMarker('cycle-'+i,v)).join('')}</defs>
-      ${section(0)}${section(1)}
-      ${step===2||both?arc('M283 204V128',1):''}
-      ${both?arc('M384 127V202',0):''}
-      ${step>1?`<text x="426" y="171" text-anchor="start" font-size="19" fill="var(--accent)">${both?t('循环一致性 · 两次转换后和原图对照','Cycle consistency · Compare with the original'):t('把斑马送回上排','Send the zebra back up')}</text>`:''}
-      <text x="490" y="356" font-size="21" font-weight="550">${esc(cue)}</text>
+    const t=(zh,en)=>lang==='en'?en:zh;
+    const tile=(file,x,dx,dy,label)=>`
+      <g transform="translate(${x} 0)">
+        <text y="25" fill="var(--ink)" font-weight="600" font-size="21">${label}</text>
+        <svg y="42" width="310" height="310" viewBox="598 47 110 110" overflow="hidden">
+          <image width="1156" height="652" preserveAspectRatio="none" href="assets/img/works/${file}.webp"/>
+          <path d="M598 107H708" stroke="#231611" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <path d="M598 107H708" stroke="white" stroke-width=".65" stroke-dasharray="3 2"/>
+          <circle cx="${dx}" cy="${dy}" r="5.8" fill="none" stroke="#27170e" stroke-width="2.1"/>
+          <circle cx="${dx}" cy="${dy}" r="5.8" fill="none" stroke="#ffdc47" stroke-width="1.3"/>
+        </svg>
+      </g>`;
+    const title=t('走廊的两张选帧，门框上沿在第二张里略高。','The top of the door frame is higher in the later still.');
+    return `<svg class="diagram-svg" role="img" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+      <title>${title}</title>
+      ${tile('deep-hallucination-flow',0,651,107,t('走廊 01','Hallway 01'))}
+      ${tile('hall-last',330,654,95,t('走廊 03','Hallway 03'))}
+      <path d="M581 211V178m-8 8 8-9 8 9" stroke="#221408" stroke-width="9" fill="none"/>
+      <path d="M581 211V178m-8 8 8-9 8 9" stroke="#ffdc47" stroke-width="4" fill="none"/>
+      <text x="0" y="385" font-size="19" fill="var(--muted)">${t('手工标注 · 虚线是第一张图中门框上沿的位置。','Manual marks · The dashed line shows the original height.')}</text>
     </svg>`;
   }
 
@@ -215,12 +179,12 @@
     const right = [
       t('相邻照片要拍到同一片立面','Keep part of the façade in both shots'),
       t('找出两张照片里的同一点','Match a detail across the two views'),
-      t('从稀疏的点到新的视角','From sparse points to a new view')
+      t('根据机位合成新视角','Render a view between A and B')
     ];
     const note = [
-      t('两张照片里，都看得见正面的三道拱门吗？','Can you see all three arches in both shots?'),
+      t('正面的三道拱门在两个视角下都可见。','The three arches on the façade appear in both views.'),
       t('匹配许多这样的细节，估计相机的位置和朝向。','Many matches help locate and orient the cameras.'),
-      t('调整每个高斯的形状、颜色和透明度，再从 C 看。','Fit colored 3D Gaussians. Now look from C.')
+      t('相机没在 C 拍过。两种方法都能从这里合成画面。','Both methods can render C, where no photo was taken.')
     ];
     const render = phase===2;
     return [
@@ -248,7 +212,6 @@
   window.AI_ART_PRESO_DIAGRAMS = {
     'pawn-arc': pawnArc,
     'optical-flow-bridge': opticalFlowBridge,
-    'cyclegan-studios': cycleganStudios,
     'clip-embedding': clipEmbedding,
     'capture-orbit': captureOrbit,
   };

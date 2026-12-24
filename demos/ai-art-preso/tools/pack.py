@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the built lecture and five local videos for offline viewing."""
+"""Package the built lecture and studio videos for offline viewing."""
 
 from __future__ import annotations
 
@@ -11,20 +11,15 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
 
 DEMO = Path(__file__).resolve().parents[1]
-FILMS = ("coke", "sora", "genie3", "atlas", "genie4")
+FILMS = tuple(re.search(r'data-films="([^"]+)"', (DEMO / 'index.html').read_text(encoding='utf-8'))[1].split())
+REFERENCE_FILMS = ("coke", "sora", "genie3", "atlas", "genie4")
+AVAILABLE = FILMS + tuple(f for f in REFERENCE_FILMS if (DEMO / "tmp/class-media" / f"{f}.mp4").is_file())
 ASSETS = ("assets/js/*.js", "assets/css/*.css", "assets/img/works/*.webp")
 
 
 def offline_html(html: str) -> str:
     """Adjust only the archived copy, preserving the site's canonical URL."""
-    replacements = (
-        ('href="../../favicon.svg"', 'href="favicon.svg"', 2),
-        ('href="../../index.html"', 'href="https://qrost.github.io/"', 1),
-    )
-    for original, offline, count in replacements:
-        if html.count(original) != count:
-            raise ValueError(f"expected {count} occurrences of {original} in index.html")
-        html = html.replace(original, offline)
+    html = html.replace('data-films="' + ' '.join(FILMS) + '"', 'data-films="' + ' '.join(AVAILABLE) + '"')
     if html.count("<body ") != 1 or "data-media-root=" in html:
         raise ValueError("unexpected body or media root in index.html")
     return html.replace("<body ", '<body data-media-root="media/" ')
@@ -33,17 +28,15 @@ def offline_html(html: str) -> str:
 def inputs() -> dict[str, Path]:
     files = {
         "index.html": DEMO / "index.html",
-        "favicon.svg": DEMO.parents[1] / "favicon.svg",
+        "favicon.svg": DEMO / "favicon.svg",
         "CREDITS.md": DEMO / "CREDITS.md",
     }
     for pattern in ASSETS:
         for path in sorted(DEMO.glob(pattern)):
             if not path.name.startswith("."):
                 files[path.relative_to(DEMO).as_posix()] = path
-    for film in FILMS:
+    for film in AVAILABLE:
         files[f"media/{film}.mp4"] = DEMO / "tmp/class-media" / f"{film}.mp4"
-        poster = f"assets/img/works/film-{film}.webp"
-        files[poster] = DEMO / poster
 
     for name, path in files.items():
         if path.resolve() != path or not path.is_file() or not path.stat().st_size:
@@ -80,7 +73,7 @@ def pack(output: Path) -> None:
             if damaged:
                 raise ValueError(f"ZIP integrity check failed for {damaged}")
         candidate.replace(output)
-    print(f"{output} ({len(files) + 1} files, {len(FILMS)} videos, {output.stat().st_size:,} bytes)")
+    print(f"{output} ({len(files) + 1} files, {len(AVAILABLE)} videos, {output.stat().st_size:,} bytes)")
 
 
 def main() -> None:

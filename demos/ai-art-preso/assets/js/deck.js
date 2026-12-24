@@ -38,6 +38,8 @@
   var lightboxTitle = document.getElementById('lightbox-title');
   var lightboxCloseBtn = document.getElementById('lightbox-close');
   var lightboxImg = document.getElementById('lightbox-img');
+  const zoomToggle = document.getElementById('lightbox-zoom');
+  const zoomFrame = lightboxImg.parentElement;
   var lightboxMeta = document.getElementById('lightbox-meta');
   var lightboxSource = document.getElementById('lightbox-source');
 
@@ -51,11 +53,10 @@
     triptychCase: 'opera',
     tabs: {},
     frames: {},
-    srMode: 'detail',
+    srMode: 'side',
     srCurtain: 50,
     wipes: {},
     sampleSize: 128,
-    includeWhiteDuck: false,
     house: 0,
     steps: {},
     tlLane: 'all',
@@ -145,22 +146,33 @@
     }
   }
 
+  // Keep the selected point in view when switching between fit and 2×.
+  function setMagnification(on, x=.5, y=.5) {
+    zoomToggle.setAttribute('aria-pressed', String(on));
+    zoomFrame.classList.toggle('is-magnified',on);
+    zoomFrame.scrollLeft = on ? x * lightboxImg.offsetWidth - zoomFrame.clientWidth/2 : 0;
+    zoomFrame.scrollTop = on ? y * lightboxImg.offsetHeight - zoomFrame.clientHeight/2 : 0;
+  }
+
   function openLightbox(exhibit, resolvedSrc) {
     if (!lightboxDialog || !lightboxImg) return;
     var ui = deckData.ui[state.lang];
     lightboxTitle.textContent = exhibit.title || '';
     lightboxImg.classList.toggle('is-light-mat', exhibit.mat === 'light');
+    zoomToggle.setAttribute('aria-label',state.lang==='en'?'2× detail':'放大两倍');
+    setMagnification(false);
     lightboxImg.src = resolvedSrc;
     lightboxImg.alt = exhibit.title || '';
     lightboxMeta.textContent = exhibit.meta || '';
     if (exhibit.sourceUrl) {
       lightboxSource.href = exhibit.sourceUrl;
-      lightboxSource.textContent = ui.sourceLinkLabel + ' ↗';
+      lightboxSource.textContent = (exhibit.linkLabel || ui.sourceLinkLabel) + ' ↗';
       lightboxSource.hidden = false;
     } else {
       lightboxSource.hidden = true;
     }
     lightboxDialog.showModal();
+    refreshMotion();
   }
 
   function hasPending(item) {
@@ -182,55 +194,217 @@
     return figure;
   }
 
+  // Only visible local studies play. Long-view and print rendering also build
+  // offscreen pages, so assigning every source at construction is too early.
+  const activities = new Map();
+  let printing = false;
+  function motionAllowed() {
+    return !document.hidden && !printing && !outlineDialog?.open && !lightboxDialog?.open;
+  }
+  function refreshMotion() {
+    const visible = motionAllowed();
+    for (const [host,item] of activities) {
+      const active = visible && item.onScreen && host.isConnected && !host.closest('[inert]');
+      if (active === item.active) continue;
+      item.active = active;
+      if (active) item.start();
+      else item.stop();
+    }
+  }
+  const motionObserver = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      const item = activities.get(entry.target);
+      if (item) item.onScreen = entry.isIntersecting && entry.intersectionRatio > .08;
+    }
+    refreshMotion();
+  },{threshold:[0,.08,.12]});
+  function watchMotion(host,start,stop) {
+    activities.set(host,{start,stop,active:false,onScreen:false});
+    motionObserver.observe(host);
+  }
+  function releaseMotion(root) {
+    for (const [host,item] of activities) {
+      if (!root.contains(host)) continue;
+      motionObserver.unobserve(host);
+      item.stop();
+      activities.delete(host);
+    }
+  }
+  document.addEventListener('visibilitychange',refreshMotion);
+  // Native dialog 'close' fires in a later task. Synchronize before the next user action.
+  const dialogState = new MutationObserver(refreshMotion);
+  for (const dialog of [lightboxDialog,outlineDialog]) {
+    if (dialog) dialogState.observe(dialog,{attributes:true,attributeFilter:['open']});
+  }
+
   function pauseFilms(root, except) {
-    root.querySelectorAll('video').forEach(video=>{ if (video !== except) video.pause(); });
+    window.AI_ART_ONLINE?.stop(root,except);
+    const page = except?.closest('article');
+    root.querySelectorAll('video').forEach(video=>{
+      if (video === except || (page?.contains(video) && video.dataset.url && except.dataset.url)) return;
+      video.pause();
+    });
+  }
+
+  // One transport drives both retimed aerial clips, including seeks and replay.
+  function linkPair(grid, en) {
+    const [master, other] = grid.querySelectorAll('video');
+    grid.classList.add('paired-films');
+    if (!other) return;
+    other.controls = false;
+    other.dataset.follower = 'true';
+    other.muted = true;
+    const posters = grid.querySelectorAll('.film-poster');
+    const prompt = en ? 'Play both' : '同步播放';
+    posters.forEach(p=>p.querySelector('.film-play').textContent = '▶  '+prompt);
+    const swap = ()=>{
+      if (!other.hasAttribute('src')) {
+        other.src = other.dataset.url;
+        other.hidden = false;
+        posters[1].hidden = true;
+      }
+    };
+    function align() {
+      if (other.readyState && Math.abs(master.currentTime-other.currentTime) > .065)
+        other.currentTime = master.currentTime;
+    }
+    function follow() {
+      swap();
+      align();
+      if (other.paused && !master.paused) other.play().catch(()=>{});
+    }
+    posters[1].addEventListener('click',event=>{
+      event.stopImmediatePropagation();
+      posters[0].click();
+    },true);
+    master.addEventListener('play',follow);
+    master.addEventListener('playing',follow);
+    master.addEventListener('pause',()=>other.pause());
+    master.addEventListener('waiting',()=>other.pause());
+    master.addEventListener('ratechange',()=>{other.playbackRate=master.playbackRate;});
+    master.addEventListener('seeked',align);
+    master.addEventListener('timeupdate',align);
+    other.addEventListener('loadedmetadata',align);
+    other.addEventListener('click',()=>master.paused ? master.play().catch(()=>{}) : master.pause());
   }
 
   // Classroom files stay outside Git. On the public site the poster links to the work.
   function buildFilm(figure, exhibit) {
     const en = state.lang === 'en';
-    const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    const bundled = document.body.dataset.films?.split(' ');
+    // The packer reads the manifest too. Pages does not ship the private video folder.
+    const local = (location.protocol === 'file:' || !!document.body.dataset.mediaRoot) &&
+      (!bundled || bundled.includes(exhibit.film));
+    if (!local && window.AI_ART_ONLINE?.has(exhibit.film)) {
+      window.AI_ART_ONLINE.mount(figure,exhibit,en,()=>pauseFilms(stage,figure));
+      // Unload external players when they leave the screen. Restart only on request.
+      watchMotion(figure,()=>{},()=>window.AI_ART_ONLINE.stop(figure));
+      return figure;
+    }
     const area = el('div','film-stage');
     const caption = el('figcaption','placard');
     const actions = el('div','film-actions');
-    const source = sourceLink(en ? 'Original' : '原片',exhibit.sourceUrl);
-    const poster = local ? control('',()=>play(), 'film-poster') : sourceLink('',exhibit.sourceUrl);
+    const source = sourceLink(exhibit.linkLabel || (en ? 'Original' : '原片'),exhibit.sourceUrl);
+    const poster = control('',local ? ()=>play() : ()=>openLightbox(exhibit,exhibit.src),'film-poster');
     const image = el('img');
     const video = el('video');
     const label = en ? 'Play' : '播放';
     const status = el('span','film-message');
     figure.classList.add('film-card');
     figure.dataset.film = exhibit.film;
-    poster.className = 'film-poster';
+    if (!local) poster.classList.add('studio-still');
     image.src = exhibit.src;
     image.alt = exhibit.title;
-    poster.replaceChildren(image,el('span','film-play',local ? '▶  '+label : (en ? 'Watch original ↗' : '观看原片 ↗')));
+    poster.append(image);
+    if (local) poster.append(el('span','film-play','▶  '+label));
+    else poster.setAttribute('aria-label',exhibit.title+' · '+deckData.ui[state.lang].zoomHint);
     status.setAttribute('role','status');
     status.hidden = true;
     area.append(poster,status);
     caption.append(el('span','placard-title',exhibit.title),el('span','placard-meta',exhibit.meta),actions,source);
-    figure.append(area,caption);
+    if (exhibit.connection) {
+      const text = el('span','model-connection');
+      text.append(el('strong','',en?'2026 · World models':'2026 · 世界模型'),exhibit.connection);
+      caption.appendChild(text);
+    }
+    if (exhibit.still) {
+      const detail = control(exhibit.detailLabel || (en?'Close-up':'近景'),()=>openLightbox(exhibit.still,exhibit.still.src),'film-detail');
+      caption.insertBefore(detail,source);
+    }
+    if (exhibit.comparisonLabels) {
+      // Keep playback and seeking on the same video when focusing on the final panel.
+      const comparison = el('div','film-comparison');
+      const strip = el('div','comparison-strip');
+      const labels = el('div','comparison-labels');
+      exhibit.comparisonLabels.forEach(name=>labels.append(el('span','',name)));
+      const zoom = control(en ? 'View result' : '单看结果',()=>{
+        const on = comparison.classList.toggle('results-only');
+        zoom.setAttribute('aria-pressed',String(on));
+        zoom.textContent = on ? (en ? 'Show all three' : '显示三张图') : (en ? 'View result' : '单看结果');
+      },'ctrl-btn compare-results');
+      zoom.setAttribute('aria-pressed','false');
+      caption.insertBefore(zoom,source);
+      strip.append(labels,area);
+      comparison.append(strip);
+      figure.append(comparison,caption);
+    } else figure.append(area,caption);
+    if (local || new URL(exhibit.sourceUrl).hostname === 'www.youtube.com') {
+      exhibit.cues.forEach(cue=>{
+        const time = String(Math.floor(cue.time / 60)).padStart(2,'0') + ':' +
+          String(Math.round(cue.time % 60 * 100) / 100).replace(/^(\d)(?=\.|$)/,'0$1');
+        const button = control(time+' '+cue.label,()=>{
+          if (local) return play(cue.time);
+          const youtube = new URL(exhibit.sourceUrl);
+          youtube.searchParams.set('t',Math.floor(cue.time)+'s');
+          window.open(youtube.href,'_blank','noopener,noreferrer');
+        });
+        if (!local) button.title = en ? 'Open on YouTube' : '在 YouTube 查看';
+        if (cue.ai) button.classList.add('ai-cue');
+        actions.appendChild(button);
+      });
+    }
     if (!local) return figure;
 
     video.controls = true;
+    video.muted = video.defaultMuted = true;
+    video.loop = true;
     video.playsInline = true;
     video.hidden = true;
     video.preload = 'none';
     video.poster = exhibit.src;
+    video.dataset.url = (document.body.dataset.mediaRoot || 'tmp/class-media/') + exhibit.film + '.mp4';
     video.setAttribute('aria-label',exhibit.title);
     area.appendChild(video);
+    if ((document.fullscreenEnabled && video.requestFullscreen) || video.webkitEnterFullscreen) {
+      const title = en ? 'Play fullscreen' : '全屏播放';
+      const expand = control('⛶',()=>{
+        play();
+        if (document.fullscreenEnabled && video.requestFullscreen) {
+          video.requestFullscreen().catch(()=>video.focus());
+        } else {
+          const enter=()=>{ try {video.webkitEnterFullscreen();} catch {video.focus();} };
+          if (video.readyState) enter();
+          else video.addEventListener('loadedmetadata',enter,{once:true});
+        }
+      },'film-expand');
+      expand.setAttribute('aria-label',title+' · '+exhibit.title);
+      expand.title = title;
+      area.appendChild(expand);
+    }
     function unavailable() {
       video.hidden = true;
       poster.hidden = false;
-      status.textContent = en ? 'Local playback unavailable. Open the original below.' : '本地影片无法播放，请用下方「原片」链接。';
+      status.textContent = exhibit.linkLabel
+        ? (en ? 'Please open the extracted folder with all media files.' : '请从完整解压后的课件目录播放。')
+        : (en ? 'Local playback unavailable. Open the original below.' : '本地影片无法播放，请用下方「原片」链接。');
       status.hidden = false;
       actions.hidden = true;
     }
     function prepare() {
-      pauseFilms(stage,video);
+      status.hidden = true;
       if (!video.hasAttribute('src')) {
         video.preload = 'auto';
-        video.src = (document.body.dataset.mediaRoot || 'tmp/class-media/') + exhibit.film + '.mp4';
+        video.src = video.dataset.url;
       }
       poster.hidden = true;
       video.hidden = false;
@@ -238,17 +412,32 @@
     function play(time) {
       prepare();
       if (time !== undefined) video.currentTime = time;
-      video.play().catch(error=>{ if (error.name !== 'AbortError') unavailable(); });
+      video.play().catch(error=>{
+        if (!figure.isConnected || error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          video.hidden = true;
+          poster.hidden = false;
+        } else unavailable();
+      });
     }
-    video.addEventListener('error',unavailable);
-    video.addEventListener('play',()=>pauseFilms(stage,video));
-    exhibit.cues.forEach(cue=>{
-      const time = String(Math.floor(cue.time / 60)).padStart(2,'0') + ':' +
-        String(Math.round(cue.time % 60 * 100) / 100).replace(/^(\d)(?=\.|$)/,'0$1');
-      const button = control(time+' '+cue.label,()=>play(cue.time));
-      if (cue.ai) button.classList.add('ai-cue');
-      actions.appendChild(button);
+    // Resume only an automatically suspended film. A manual pause holds its frame.
+    let resume = true;
+    watchMotion(area,()=>{
+      if (resume && !video.dataset.follower && !video.error) play();
+    },()=>{
+      if (video.dataset.follower) return;
+      resume = !video.paused && !video.ended;
+      video.pause();
     });
+    video.addEventListener('error',()=>{if (video.hasAttribute('src')) unavailable();});
+    video.addEventListener('play',()=>{
+      if (!figure.isConnected || !motionAllowed() || figure.closest('[inert]')) {
+        video.pause();
+        return;
+      }
+      figure.classList.add('is-running');
+    });
+    video.addEventListener('pause',()=>figure.classList.remove('is-running'));
     if (exhibit.fps) {
       // Use the center of each frame so seeks never land on a rounding boundary.
       const fps = exhibit.fps;
@@ -304,14 +493,6 @@
     bar.appendChild(toggle);
   }
 
-  function stereoMarkers() {
-    const svg = svgNode('svg',{viewBox:'0 0 720 421',class:'stereo-marks','aria-hidden':true});
-    [[116,141],[405,141],[178,86],[466,86]].forEach(([cx,cy],i)=>{
-      svg.appendChild(svgNode('circle',{cx,cy,r:20,fill:'none',stroke:i<2?'#ffeb43':'#ff5938','stroke-width':3}));
-    });
-    return svg;
-  }
-
   function buildExhibitCard(exhibit, extraClass) {
     var ui = deckData.ui[state.lang];
     var classes = 'exhibit-card' + (extraClass ? ' ' + extraClass : '') + (exhibit.mat === 'light' ? ' is-light-mat' : '');
@@ -338,8 +519,15 @@
         btn.replaceWith(fallback);
       });
 
-      btn.appendChild(img);
-      if (exhibit.stereo) btn.appendChild(stereoMarkers());
+      if (exhibit.centre) {
+        // Register both contact sheets to the same 1360 × 717.03 canvas.
+        const sheet = el('span','registered-sheet');
+        const centre = el('img','fixed-centre');
+        centre.alt = '';
+        centre.src = exhibit.centre;
+        sheet.append(img,centre);
+        btn.appendChild(sheet);
+      } else btn.appendChild(img);
       btn.appendChild(el('span', 'zoom-hint', ui.zoomHint));
       btn.addEventListener('click', function () {
         openLightbox(Object.assign({},exhibit,{title:img.alt, meta:placard.querySelector('.placard-meta')?.textContent}), img.src);
@@ -357,20 +545,37 @@
       a.rel = 'noopener noreferrer';
       placard.appendChild(a);
     }
-    if (exhibit.original) {
+    if (exhibit.illustration) {
       const en = state.lang==='en';
-      let raw = false;
-      const swap = control(en?'See original':'看原图',()=>{
+      let raw = true;
+      const swap = control(en?'See illustration':'看示意图',()=>{
         raw = !raw;
-        const current = raw ? exhibit.original : exhibit;
+        const current = raw ? exhibit : exhibit.illustration;
         img.src = current.src;
         img.alt = current.title;
         btn.setAttribute('aria-label',current.title+' · '+ui.zoomHint);
         placard.querySelector('.placard-title').textContent = current.title;
         placard.querySelector('.placard-meta').textContent = current.meta;
-        swap.textContent = raw ? (en?'See redraw':'看重绘') : (en?'See original':'看原图');
+        swap.textContent = raw ? (en?'See illustration':'看示意图') : (en?'See original':'看原图');
       },'ctrl-btn cloud-toggle');
       placard.appendChild(swap);
+    }
+    if (exhibit.angles) {
+      const choices = el('div','film-actions angle-actions');
+      const keys = exhibit.angles.map((view,i)=>{
+        const choice = control(view.title,()=>{
+          img.src = view.src;
+          const name = view.rebuilt ? view.title : exhibit.title;
+          placard.querySelector('.placard-title').textContent = name;
+          img.alt = view.rebuilt ? name : name + ' · ' + view.title;
+          btn.setAttribute('aria-label', img.alt + ' — ' + ui.zoomHint);
+          keys.forEach(k=>k.setAttribute('aria-pressed',String(k===choice)));
+        });
+        choice.setAttribute('aria-pressed',String(i===0));
+        choices.appendChild(choice);
+        return choice;
+      });
+      placard.appendChild(choices);
     }
     fig.appendChild(placard);
     return fig;
@@ -434,8 +639,11 @@
     var emptyMsg = el('p', 'slide-lead', ui.tlEmpty);
     emptyMsg.hidden = true;
 
+    function searchable(value) {
+      return value.normalize('NFKC').toLowerCase().replace(/[\s·・.‐‑–—-]+/g,'');
+    }
     function updateList() {
-      var q = state.tlQuery.trim().toLowerCase();
+      var q = searchable(state.tlQuery);
       var matches = timelineData.nodes.filter(function (n) {
         if (state.tlLane !== 'all' && n.lane !== state.tlLane) return false;
         if (state.tlStudio && !n.studioWork) return false;
@@ -444,9 +652,8 @@
         if (state.tlEra === '2020-2023' && (n.year < 2020 || n.year > 2023)) return false;
         if (state.tlEra === '2024-2026' && n.year < 2024) return false;
         if (q) {
-          var c = n[state.lang];
-          var hay = (c.name + ' ' + c.summary + ' ' + c.delta + ' ' + n.org + ' ' + n.date).toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
+          const terms = [n.zh.name,n.en.name,n.org,n.date,n.zh.summary,n.en.summary,n.zh.delta,n.en.delta];
+          if (!terms.some(term=>searchable(term).includes(q))) return false;
         }
         return true;
       });
@@ -543,16 +750,79 @@
     return input;
   }
 
+  // Ping-pong without holding either end for a second tick. watchMotion owns
+  // the timer lifetime, including tab changes and the long-view viewport.
+  function framePlayback(host, en, count, current, show, buttonClass) {
+    let playing = true, active = false, direction = 1, timer;
+    const button = control('', ()=>{playing=!playing; sync();}, 'ctrl-btn '+buttonClass);
+    function tick() {
+      if (lightboxDialog?.open || outlineDialog?.open) return;
+      const index = current();
+      if (index === 0) direction = 1;
+      if (index === count-1) direction = -1;
+      show(index+direction);
+    }
+    function sync() {
+      clearInterval(timer);
+      button.textContent = playing ? (en?'Pause':'暂停') : (en?'Auto':'自动播放');
+      button.setAttribute('aria-pressed',String(playing));
+      if (active && playing) timer = setInterval(tick,1800);
+    }
+    watchMotion(host,()=>{active=true;sync();},()=>{active=false;sync();});
+    sync();
+    return {button, pause() { if (playing) {playing=false; sync();} }};
+  }
+
+  // Source plate 111 contains the training set, two columns of training
+  // snapshots and a column of outputs. Reframe them without modifying the plate.
+  function knightStudy(host,exhibit,en) {
+    const board = el('div','knight-study');
+    const t=(zh,english)=>en?english:zh;
+    function row(kind,label,rects) {
+      const figure=el('figure','knight-'+kind);
+      const open=control('',()=>openLightbox(exhibit,exhibit.src),'knight-strip');
+      open.setAttribute('aria-label',label+' · '+t('查看原图','View original plate'));
+      for (const [x,y,w,h] of rects) {
+        const tile=el('span','knight-tile');
+        if (kind!=='data') tile.style.aspectRatio=w+'/'+h;
+        const image=el('img');
+        image.alt='';
+        image.src=exhibit.src;
+        image.style.width=1058/w*100+'%';
+        image.style.left=-x/w*100+'%';
+        if (kind!=='data') image.style.top=-y/h*100+'%';
+        tile.appendChild(image);
+        open.appendChild(tile);
+      }
+      const caption=el('figcaption','placard');
+      caption.appendChild(el('span','placard-title',label));
+      if(kind==='data') caption.appendChild(el('span','placard-meta',exhibit.meta));
+      figure.append(open,caption);
+      board.appendChild(figure);
+    }
+    row('data',t('棋马训练样本','Training set'),[[0,0,450,797]]);
+    row('training',t('训练过程 · 马头和颈部逐渐成形','Training · The head and neck take shape'),
+      [[484,56],[484,202],[484,346],[484,492],[484,638],[651,638]].map(([x,y])=>[x,y,158,126]));
+    row('results',t('3D GAN 生成的五个棋马模型','Five knights generated by our 3D GAN'),
+      [53,196,337,480,621].map(y=>[878,y,124,138]));
+    host.appendChild(board);
+  }
+
   function buildSequence(body, slide, copy, en) {
     var frames = copy.frames;
-    var selected = state.frames[slide.id] ?? copy.start;
+    const frameKey = copy.id ? slide.id + ':' + copy.id : slide.id;
+    var selected = state.frames[frameKey] ?? copy.start;
     var sheet = el('div', 'sequence');
     var desk = el('div', 'sequence-desk');
     var contact = el('div', 'contact-print');
     var readout = el('output', 'frame-number');
-    var slider = range(en ? 'Choose a frame' : '选择画面', frames.length - 1, selected, show);
+    const playback = copy.autoReverse && frames.length>1 ?
+      framePlayback(sheet,en,frames.length,()=>selected,show,'sequence-play') : null;
+    function choose(i) { playback?.pause(); show(i); }
+    var slider = range(en ? 'Choose a frame' : '选择画面', frames.length - 1, selected, choose);
+    if (playback) slider.addEventListener('pointerdown',playback.pause);
     var buttons = frames.map(function (frame, i) {
-      var button = control('', function () { show(i); }, 'still-btn');
+      var button = control('', function () { choose(i); }, 'still-btn');
       button.setAttribute('aria-label', (i + 1) + ' · ' + frame.title);
       var thumbnail = el('img');
       thumbnail.src = frame.src;
@@ -567,7 +837,8 @@
     var img = zoom.querySelector('img');
     // One mutable exhibit keeps the zoom target in sync with the selected still.
     function show(i) {
-      state.frames[slide.id] = i;
+      selected = i;
+      state.frames[frameKey] = i;
       var frame = frames[i];
       img.src = frame.src;
       img.alt = frame.title;
@@ -580,16 +851,183 @@
     }
     var rail = el('div','sequence-rail');
     rail.append(readout, slider);
+    if (playback) rail.appendChild(playback.button);
     desk.append(contact, rail);
     sheet.append(primary, desk);
     body.appendChild(sheet);
     show(selected);
   }
 
+  // One player at a time. Changing the selection releases the previous media element.
+  function buildFilmShelf(stage, slide, tab) {
+    const key = slide.id + ':' + tab.id;
+    const shelf = el('div','film-shelf');
+    const screen = el('div','shelf-screen');
+    const strip = el('div','contact-print shelf-choices');
+    const choices = tab.playlist.map((clip,i)=>{
+      const button = control('',()=>select(i),'still-btn');
+      const img = el('img');
+      img.src = clip.src;
+      img.alt = '';
+      const number = String(i+1).padStart(2,'0');
+      button.append(img,el('span','',number+'  '+clip.title));
+      strip.appendChild(button);
+      return button;
+    });
+    function select(i) {
+      state.frames[key] = i;
+      choices.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(j===i)));
+      releaseMotion(screen);
+      pauseFilms(screen);
+      const previous = screen.querySelector('video[src]');
+      if (previous) {
+        previous.removeAttribute('src');
+        previous.load();
+      }
+      screen.replaceChildren(buildExhibitCard(tab.playlist[i]));
+      const video = screen.querySelector('video[data-url]');
+      if (video) {
+        video.loop = false;
+        video.addEventListener('ended',()=>{
+          if (video.isConnected && screen.contains(video)) select((i+1)%tab.playlist.length);
+        },{once:true});
+      }
+    }
+    shelf.append(screen,strip);
+    stage.appendChild(shelf);
+    select(state.frames[key] ?? 0);
+  }
+
+  function buildPortraitStudy(stage, tab) {
+    const card = buildExhibitCard(tab.exhibit);
+    const board = el('div','portrait-board');
+    const info = el('div','portrait-info');
+    const frames = el('div','portrait-stills');
+    const buttons = card.querySelectorAll('.film-actions button');
+    info.append(el('h3','',tab.exhibit.title),el('div','',tab.exhibit.meta));
+    tab.strip.forEach((frame,i)=>{
+      const cue = tab.exhibit.cues[i];
+      const target = buttons[i];
+      const item = control('',target ? ()=>target.click() :
+        ()=>openLightbox({...tab.exhibit,title:cue.label},frame.src),'portrait-stop');
+      const img = el('img');
+      img.src = frame.src;
+      img.alt = '';
+      item.append(img,el('span','',cue.time.toFixed(2)+' s  ·  '+cue.label));
+      frames.append(item);
+    });
+    info.append(frames);
+    const source = card.querySelector('.source-link');
+    if (source) info.append(source);
+    board.append(card,info);
+    stage.append(board);
+  }
+
+  function compareOutlines(stage, slide, tab, en, lead) {
+    const key = slide.id + ':' + tab.id;
+    const wrap = el('div','line-gallery');
+    const detail = el('div','line-detail');
+    const choices = el('div','line-choices');
+    const buttons = tab.comparisons.map((pair,i)=>{
+      const btn = control('',()=>show(i),'still-btn');
+      const img = el('img');
+      img.src = pair.after.src;
+      img.alt = '';
+      btn.append(img,el('span','',pair.label));
+      choices.appendChild(btn);
+      return btn;
+    });
+    function show(i) {
+      state.frames[key] = i;
+      const pair = tab.comparisons[i];
+      lead.textContent = pair.hint;
+      buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+      detail.replaceChildren();
+      buildWipe(detail,slide,pair,en);
+    }
+    wrap.append(detail,choices);
+    stage.appendChild(wrap);
+    show(state.frames[key] ?? 0);
+  }
+
+  // The early garden view is centred nine image-heights from the left edge.
+  function gardenPanorama(stage, tab, en) {
+    const wrap = el('div','panorama');
+    const view = el('div','garden-window');
+    const map = el('div','garden-map');
+    const marker = el('div','garden-marker');
+    const bar = el('div','garden-bar');
+    const count = tab.panorama.length;
+    let centre = state.frames.garden ?? 9/count;
+    const position = range(en?'Garden panorama':'庭院全景位置',10000,0,n=>{
+      set(visible()/2+(1-visible())*n/10000);
+    });
+    position.className = 'garden-position';
+    const strip = el('div','garden-strip');
+    for (const src of tab.panorama) {
+      const img = el('img');
+      img.alt = '';
+      img.src = src;
+      img.draggable = false;
+      strip.appendChild(img);
+    }
+    view.setAttribute('role','img');
+    view.setAttribute('aria-label',en?'Garden with a path, pond and pagoda':'长卷中的树荫步道、水池和塔');
+    view.appendChild(strip);
+    map.append(strip.cloneNode(true),marker,position);
+    bar.append(
+      control(en?'← Left end':'← 左端',()=>set(0)),
+      control(en?'Tree and path':'树与步道',()=>set(9/count)),
+      control(en?'Right end →':'右端 →',()=>set(1)),
+      el('span','placard-meta','13,312 × 1,024  ·  IG 2022-09-01')
+    );
+    wrap.append(view,map,bar);
+    stage.appendChild(wrap);
+    const width = ()=>view.clientHeight*count;
+    const visible = ()=>Math.min(1,view.clientWidth/width());
+    function set(next) {
+      if (!width()) return;
+      const span = visible();
+      centre = Math.max(span/2,Math.min(1-span/2,next));
+      state.frames.garden = centre;
+      const offset = centre-span/2;
+      strip.style.width = width()+'px';
+      strip.style.transform = 'translateX('+(-Math.round(width()*offset))+'px)';
+      marker.style.width = (span*100)+'%';
+      marker.style.left = (offset*100)+'%';
+      position.value = Math.round(10000*offset/(1-span||1));
+      position.setAttribute('aria-valuetext', Math.round(centre*100)+'%');
+    }
+    let start, origin;
+    view.addEventListener('pointerdown',e=>{
+      if (!e.isPrimary || e.button!==0) return;
+      view.setPointerCapture(e.pointerId);
+      start = e.clientX;
+      origin = centre;
+    });
+    view.addEventListener('pointermove',e=>{
+      if (view.hasPointerCapture(e.pointerId)) set(origin+(start-e.clientX)/width());
+    });
+    view.addEventListener('wheel',e=>{
+      if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) {
+        e.preventDefault();
+        set(centre+e.deltaX/width());
+      }
+    },{passive:false});
+    const observer = new ResizeObserver(()=>{
+      if (view.isConnected) set(centre);
+      else observer.disconnect();
+    });
+    observer.observe(view);
+  }
+
   function buildWipe(body, slide, copy, en) {
-    var value = state.wipes[slide.id] ?? 48;
+    const wipeKey = copy.id ? slide.id + ':' + copy.id : slide.id;
+    var value = state.wipes[wipeKey] ?? copy.start ?? 48;
     var wrap = el('div','wipe');
     var frame = el('div','wipe-frame');
+    if (copy.square) frame.classList.add('is-square');
+    if (copy.portrait) frame.classList.add('is-portrait');
     var original = el('img');
     var masks = el('img');
     original.src = copy.before.src;
@@ -599,7 +1037,7 @@
     var label = en ? 'Drag the divider' : '拖动分界线';
     var slider = range(label, 100, value, set);
     function set(percent) {
-      state.wipes[slide.id] = percent;
+      state.wipes[wipeKey] = percent;
       frame.style.setProperty('--cut', percent + '%');
       slider.value = percent;
     }
@@ -611,9 +1049,16 @@
     frame.addEventListener('pointermove', function(e) { if (frame.hasPointerCapture(e.pointerId)) move(e); });
     frame.append(masks,original,el('span','wipe-line','↔'));
     var rail = el('div','sequence-rail');
-    rail.append(el('span','',original.alt),slider,el('span','',masks.alt));
+    if (copy.inspect) {
+      rail.append(control(original.alt,()=>openLightbox(copy.before,copy.before.src),'inspect-plate'),
+        slider,control(masks.alt,()=>openLightbox(copy.after,copy.after.src),'inspect-plate'));
+    } else rail.append(el('span','',original.alt),slider,el('span','',masks.alt));
     wrap.append(frame, rail);
-    body.appendChild(wrap);
+    if (copy.depth) {
+      const comparison = el('div','depth-study');
+      comparison.append(buildExhibitCard(copy.before),wrap,buildExhibitCard(copy.after));
+      body.appendChild(comparison);
+    } else body.appendChild(wrap);
     set(value);
   }
 
@@ -623,65 +1068,41 @@
     return shape;
   }
 
-  // The source is 1078 x 1350. The red rectangle and enlargement share one image coordinate system.
+  // Both views share the same centre in the original 1078 × 1350 image.
   function buildLens(body, slide, copy, en) {
-    var pos = state.tabs[slide.id] || (state.tabs[slide.id] = {x:545,y:600,ratio:0});
-    var wrap = el('div','lens-wrap');
-    var stage = el('div','lens-stage');
-    var original = svgNode('svg',{viewBox:'0 0 1078 1350',role:'img','aria-label':copy.exhibit.title});
-    var art = svgNode('image',{href:copy.exhibit.src,width:1078,height:1350});
-    var mark = svgNode('rect',{fill:'none',stroke:'#ff3838','stroke-width':10});
-    var shade = svgNode('path',{'fill-rule':'evenodd',fill:'#000','fill-opacity':0.28});
+    const wrap = el('div','lens-wrap');
+    const stage = el('div','lens-stage');
+    const original = svgNode('svg',{viewBox:'0 0 1078 1350',role:'img','aria-label':copy.exhibit.title});
+    const art = svgNode('image',{href:copy.exhibit.src,width:1078,height:1350});
+    const mark = svgNode('rect',{fill:'none',stroke:'#ff3838','stroke-width':8});
+    const shade = svgNode('path',{'fill-rule':'evenodd',fill:'#000','fill-opacity':0.28});
     original.append(art,shade,mark);
-    var crop = svgNode('svg',{role:'img','aria-label':en?'Crop preview':'取景预览'});
+    const crop = svgNode('svg',{role:'img','aria-label':en?'Enlarged detail':'局部放大'});
     crop.appendChild(art.cloneNode());
-    var preview = el('div', 'lens-preview');
+    const preview = el('div','lens-preview');
     preview.appendChild(crop);
     stage.append(original,preview);
-    var rail = el('div','lens-rail');
-    var sizes = [[324,324],[540,540],[168,168]];
-    var labels = ['× 3.3','× 2','× 6.4'];
-    var controls = el('div','era-tabs');
-    var x = range(en?'Horizontal crop':'水平取景',1078,pos.x, v=>{pos.x=v; draw();});
-    var y = range(en?'Vertical crop':'垂直取景',1350,pos.y, v=>{pos.y=v; draw();});
-    var modes = labels.map(function (label,i) {
-      var btn = control(label, function () { pos.ratio=i; draw(); });
-      controls.appendChild(btn);
-      return btn;
-    });
-    function draw() {
-      var [w,h] = sizes[pos.ratio];
-      modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(pos.ratio===i)));
-      x.min = Math.ceil(w/2);
-      x.max = 1078 - Number(x.min);
-      y.min = Math.ceil(h/2);
-      y.max = 1350 - Number(y.min);
-      x.value = pos.x;
-      y.value = pos.y;
-      pos.x = Number(x.value);
-      pos.y = Number(y.value);
-      var left = pos.x - w/2;
-      var top = pos.y - h/2;
-      mark.setAttribute('x',left);
-      mark.setAttribute('y',top);
-      mark.setAttribute('width',w);
-      mark.setAttribute('height',h);
-      shade.setAttribute('d','M0 0H1078V1350H0Z M'+left+' '+top+'h'+w+'v'+h+'h-'+w+'Z');
-      crop.setAttribute('viewBox',[left,top,w,h].join(' '));
-      crop.style.setProperty('--crop-ratio', w/h);
+    const rail = el('div','lens-rail');
+    const label = en?'Zoom':'放大倍数';
+    const output = el('output','frame-number');
+    const zoom = range(label,8,state.frames[slide.id] ?? 4.2,draw);
+    zoom.min = '2';
+    zoom.step = '0.1';
+    function draw(magnification) {
+      state.frames[slide.id] = magnification;
+      zoom.value = magnification;
+      output.value = magnification.toFixed(1)+'×';
+      zoom.setAttribute('aria-valuetext',output.value);
+      const side = 1350 / magnification;
+      const x = 545-side/2, y = 600-side/2;
+      for (const [attr,n] of Object.entries({x,y,width:side,height:side})) mark.setAttribute(attr,n);
+      shade.setAttribute('d','M0 0H1078V1350H0Z M'+x+' '+y+'h'+side+'v'+side+'h-'+side+'Z');
+      crop.setAttribute('viewBox',[x,y,side,side].join(' '));
     }
-    function move(e) {
-      var pt = new DOMPoint(e.clientX,e.clientY).matrixTransform(original.getScreenCTM().inverse());
-      pos.x = Math.round(pt.x);
-      pos.y = Math.round(pt.y);
-      draw();
-    }
-    original.addEventListener('pointerdown', e=>{original.setPointerCapture(e.pointerId); move(e);});
-    original.addEventListener('pointermove', e=>{if(original.hasPointerCapture(e.pointerId)) move(e);});
-    rail.append(controls, el('span','','↔'),x,el('span','','↕'),y);
+    rail.append(el('span','',label),zoom,output);
     wrap.append(stage,rail);
     body.appendChild(wrap);
-    draw();
+    draw(state.frames[slide.id] ?? 4.2);
   }
 
   function buildResolution(body,copy,en) {
@@ -692,7 +1113,7 @@
     const side = el('div','size-copy');
     const choices = el('div','era-tabs');
     const count = el('output','pixel-count');
-    count.setAttribute('aria-live','polite');
+    count.setAttribute('aria-live','off');
     const meter = el('div','memory-scale');
     const blocks = Array.from({length:16},()=>el('span'));
     meter.append(...blocks);
@@ -704,11 +1125,15 @@
     const credit = el('p','sample-credit',en
       ? 'BigGAN · One 512 px sample. Smaller views are downsampled.'
       : 'BigGAN · 同一张 512 像素原图，低分辨率由浏览器缩小。');
-    const buttons = [128,256,512].map(size=>{
-      const button = control(size+' × '+size,()=>draw(size));
+    const sizes = [128,256,512];
+    const playback = framePlayback(frame,en,sizes.length,()=>sizes.indexOf(state.sampleSize),
+      i=>draw(sizes[i]),'resolution-play');
+    const buttons = sizes.map(size=>{
+      const button = control(size+' × '+size,()=>{playback.pause();draw(size);});
       choices.appendChild(button);
       return button;
     });
+    choices.appendChild(playback.button);
     function draw(size) {
       state.sampleSize = size;
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(size === 128 * 2**i)));
@@ -735,76 +1160,80 @@
     image.src = copy.exhibit.src;
   }
 
-  function swanStudy(stage,birds,en) {
-    const names = en ? {swan:'Swan',duck:'Duck'} : {swan:'天鹅',duck:'鸭子'};
-    const rules = [
-      {cue:en?'Feather colour':'羽色', label:en?'White feathers → swan':'看羽色，白色算天鹅', predict:b=>b.color==='white'?'swan':'duck'},
-      {cue:en?'Neck length':'颈长', label:en?'Long neck → swan':'看颈长，长脖子算天鹅', predict:b=>b.neck==='long'?'swan':'duck'}
+  // Three grey-to-RGB examples train the output weights of a tiny network
+  // with fixed sigmoid features. SVG uses the predicted values for every pixel.
+  function learnPalette(samples) {
+    const features = x=>[1, ...[.28,.42,.58,.72].map(c=>1/(1+Math.exp(9*(c-x))))];
+    const examples = [.14,.5,.86].map(features);
+    const weights = samples[0].map(()=>[0,0,0,0,0]);
+    const predict = (row,w)=>row.reduce((sum,x,k)=>sum+x*w[k],0);
+    for (let epoch=0;epoch<180;epoch++) {
+      examples.forEach((row,i)=>weights.forEach((w,channel)=>{
+        const error = samples[i][channel]-predict(row,w);
+        row.forEach((v,k)=>{w[k]+=.2*error*v;});
+      }));
+    }
+    return Array.from({length:128},(_,i)=>{
+      const row = features(i/127);
+      return weights.map(w=>Math.max(0,Math.min(1,predict(row,w))));
+    });
+  }
+
+  function colourStudy(stage,photo,en) {
+    const study = el('div','colour-study');
+    const bar = el('div','colour-controls');
+    const choices = el('div','era-tabs');
+    const palettes = [
+      [en?'Dusk':'暮色',['15243e','c67857','ffeaba']],
+      [en?'Cyanotype':'蓝晒',['061c43','16789a','edf2d8']],
+      [en?'Moss':'苔绿',['1b302d','86a56c','fff3cd']]
     ];
-    const study = el('div','swan-study');
-    const lesson = el('div','swan-lesson');
-    const strip = el('div','bird-strip');
-    function birdImage(bird) {
-      const img = el('img');
-      img.src = bird.src;
-      img.alt = en ? bird.color+' feathers, '+bird.neck+' neck' :
-        (bird.color==='white'?'白羽':'黑羽')+'、'+(bird.neck==='long'?'长颈':'短颈');
-      return img;
-    }
-    for (const bird of birds.training) {
-      const item = el('figure');
-      item.append(birdImage(bird),el('figcaption','',names[bird.kind]));
-      strip.appendChild(item);
-    }
-    const toggle = control('',()=>show(!state.includeWhiteDuck),'bird-toggle');
-    const extra = birdImage(birds.extra);
-    const add = el('span','bird-plus','＋');
-    const action = el('span');
-    toggle.append(extra,add,action);
-    strip.appendChild(toggle);
-
-    const scores = el('table','bird-scores');
-    const head = scores.createTHead().insertRow();
-    for (const title of (en?['Rule','Correct','New bird']:['两种分法','分对几张','新图判断'])) {
-      head.appendChild(el('th','',title));
-    }
-    const body = scores.createTBody();
-    const answer = el('p','bird-answer');
-    answer.setAttribute('role','status');
-    lesson.append(el('b','',en?'Labelled examples':'标好名字的训练样本'),strip,scores,answer);
-    const test = el('figure','bird-test');
-    test.append(birdImage(birds.test),el('figcaption','',en?'New bird · Held out of training':'新图 · 这只鸟没参加训练'));
-    study.append(lesson,test);
-    stage.appendChild(study);
-
-    function show(include) {
-      state.includeWhiteDuck = include;
-      extra.hidden = !include;
-      add.hidden = include;
-      action.textContent = include ? names[birds.extra.kind] : (en?'Add duck':'加入白鸭');
-      toggle.title = include ? (en?'Remove white duck':'移除白鸭') : (en?'Add white duck':'加入白鸭');
-      toggle.setAttribute('aria-label',toggle.title);
-      // Only the labelled prints count. A tie leaves both rules possible.
-      const training = include ? [...birds.training,birds.extra] : birds.training;
-      const hits = rules.map(rule=>training.filter(b=>rule.predict(b)===b.kind).length);
-      const tied = hits[0]===hits[1];
-      const best = hits.indexOf(Math.max(...hits));
-      body.replaceChildren();
-      rules.forEach((rule,i)=>{
-        const row = body.insertRow();
-        row.classList.toggle('selected',!tied && i===best);
-        row.append(el('th','',rule.label),el('td','',hits[i]+' / '+training.length),el('td','',names[rule.predict(birds.test)]));
+    const captions = en ? [
+      ['Rule-based automation','Choose one colour per brightness band.'],
+      ['Neural network','Learn the colours between the samples.']
+    ] : [
+      ['规则自动化','暗、中、亮三档，每档涂一种颜色。'],
+      ['神经网络','给出三组明暗和颜色，学出中间的过渡色。']
+    ];
+    const panels = captions.map(([title,hint],i)=>{
+      const panel = el('figure','colour-panel');
+      const id = 'photo-colour-'+i;
+      const svg = svgNode('svg',{viewBox:'0 0 1000 518',role:'img','aria-label':title+' · '+photo.title});
+      const filter = svgNode('filter',{id,'color-interpolation-filters':'sRGB'});
+      filter.appendChild(svgNode('feColorMatrix',{type:'saturate',values:0}));
+      const transfer = svgNode('feComponentTransfer',{});
+      const channels = Array.from('RGB',c=>svgNode('feFunc'+c,{type:i?'table':'discrete'}));
+      transfer.append(...channels);
+      filter.appendChild(transfer);
+      svg.append(filter,svgNode('image',{href:photo.src,width:1000,height:518,filter:'url(#'+id+')'}));
+      const ramp = el('div','colour-ramp');
+      const caption = el('figcaption');
+      caption.append(el('strong','',title),el('span','',hint));
+      panel.append(caption,svg,ramp);
+      study.appendChild(panel);
+      return {channels,ramp};
+    });
+    const buttons = palettes.map(([name],i)=>{
+      const btn = control(name,()=>show(i));
+      choices.appendChild(btn);
+      return btn;
+    });
+    function show(i) {
+      state.frames.palette = i;
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      const samples = palettes[i][1].map(hex=>hex.match(/../g).map(c=>parseInt(c,16)/255));
+      [samples, learnPalette(samples)].forEach((table,j)=>{
+        const {channels,ramp} = panels[j];
+        channels.forEach((node,k)=>node.setAttribute('tableValues',table.map(row=>row[k].toFixed(5)).join(' ')));
+        const colours = table.map((row,k)=>'rgb('+row.map(x=>Math.round(x*255)).join(',')+')'+
+          (j?'':' '+(k*100/3)+'% '+((k+1)*100/3)+'%'));
+        ramp.style.background = 'linear-gradient(to right,'+colours.join(',')+')';
       });
-      if (tied) {
-        answer.textContent = en?'Both rules fit. Why do they disagree on the new bird?':'两种分法全对。怎么到了新图，答案却相反？';
-        return;
-      }
-      const rule = rules[best];
-      const prediction = rule.predict(birds.test);
-      answer.textContent = en ? 'The white duck breaks the tie. '+rule.cue+' predicts a '+prediction+'.'
-        : '白鸭打破了平局。机器按'+rule.cue+'判断，认出了黑'+names[prediction]+'。';
     }
-    show(state.includeWhiteDuck);
+    bar.append(el('span','',en?'Palette':'配色样本'),choices);
+    study.appendChild(bar);
+    stage.appendChild(study);
+    show(state.frames.palette ?? 0);
   }
 
   function digitVote(stage,tab,en) {
@@ -831,9 +1260,9 @@
         item.classList.toggle('forged',reveal && generated);
         item.setAttribute('aria-pressed',String(i===index));
       });
-      status.textContent = !reveal ? (en?'You are the discriminator. Which one would you reject?':'你是判别器。哪张要退稿？') :
+      status.textContent = !reveal ? (en?'Select the generated digit.':'选择由模型生成的数字。') :
         (index===tab.answer ? (en?'You spotted it. ':'猜中了。') : (en?'That one was handwritten. ':'这张是手写的。')) +
-        (en?'C came from a DCGAN. Watch its two loops take shape in the next tab.':'C 是生成器写的。点「看它练字」，找找两个圈从哪一步开始合拢。');
+        (en?'C is a DCGAN output. The other samples come from MNIST.':'C 由 DCGAN 生成，另外三个来自 MNIST。');
       reset.hidden = !reveal;
     }
     const rail = el('div','digit-rail');
@@ -913,79 +1342,6 @@
     stage.appendChild(wrap);
   }
 
-  function paperSamples(stage,tab,en) {
-    const wrap = el('div','paper-samples');
-    const set = el('div','paper-set');
-    const grid = el('div','paper-grid');
-    tab.samples.forEach(ex=>{
-      const item = control('',()=>openLightbox(ex,ex.src),'paper-thumb');
-      const img = el('img');
-      img.alt = ex.title;
-      img.src = ex.src;
-      item.appendChild(img);
-      grid.appendChild(item);
-    });
-    set.append(grid,el('b','',en?'12 examples · One way of making':'12 张训练图 · 不同题材，同一种做法'));
-    const arrow = el('div','paper-arrow','LoRA');
-    const target = buildExhibitCard({...tab.result,title:en?'New subject · A tiger in grass':'新题材 · 草丛中的老虎',meta:null,sourceUrl:null});
-    wrap.append(set,arrow,target);
-    stage.appendChild(wrap);
-  }
-
-  function applyPaper(stage,tab,en) {
-    const wrap = el('div','paper-apply');
-    const canvas = el('div','paper-output');
-    const panel = el('div','paper-panel');
-    const switches = el('div','era-tabs');
-    const buttons = tab.toggleImages.map((ex,i)=>{
-      const title = i ? (en?'Load paper LoRA':'加载纸艺 LoRA') : (en?'Base only':'只用底模');
-      const button = control(title,()=>show(i),'ctrl-btn');
-      switches.appendChild(button);
-      return button;
-    });
-    function show(i) {
-      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
-      canvas.replaceChildren(buildExhibitCard(tab.toggleImages[i]));
-    }
-    panel.append(el('b','',en?'Subject and trigger':'题材与触发词'),
-      el('p','paper-prompt',en?'A tiger in tall grass · papercraft':'草丛中的老虎 · papercraft'),
-      switches,
-      el('p','',en?'Select Qwen-Image, load the 600-step LoRA file and add the trigger to a new subject. What would you draw next?':'选择训练时的底模 Qwen-Image，加载保存的 LoRA 文件。输入触发词和新题材。下一张你会把老虎换成什么？'),
-      el('small','',en?'On Hugging Face or Civitai, check the base model, license and trigger before you load a LoRA.':'去 Hugging Face 或 Civitai 找现成的 LoRA，先核对底模、许可和触发词。'));
-    wrap.append(canvas,panel);
-    stage.appendChild(wrap);
-    show(0);
-  }
-
-  function buildStoryboard(body,copy) {
-    const story = el('div','cai-story');
-    const ex = copy.exhibit;
-    const btn = control('',()=>openLightbox(ex,ex.src),'story-shot');
-    const img = el('img');
-    img.alt = ex.title;
-    img.width = 900;
-    img.height = 289;
-    img.src = ex.src;
-    btn.appendChild(img);
-    const labels = el('ol','story-labels');
-    // On small screens spread the labels out, keeping the same image anchors.
-    const leaders = ['above','below'].map(side=>svgNode('svg',{
-      class:'story-leaders '+side,viewBox:'0 0 900 40',preserveAspectRatio:'none','aria-hidden':true
-    }));
-    copy.steps.forEach(({position,title,caption},i)=>{
-      const step = el('li','story-title');
-      const column = (Math.floor(i/2)+.5)/4;
-      const x = column * 900;
-      step.style.setProperty('--anchor',position/900*100+'%');
-      step.style.setProperty('--column',column*100+'%');
-      leaders[i%2].appendChild(svgNode('path',{d:`M${x} 0 V5 L${position} 35 V40`,'vector-effect':'non-scaling-stroke'}));
-      step.append(el('span','',String(i+1).padStart(2,'0')),el('b','',title),el('small','',caption));
-      labels.appendChild(step);
-    });
-    story.append(btn,labels,...leaders);
-    body.appendChild(story);
-  }
-
   function buildStudioLoop(body,copy,en) {
     const board = el('div','studio-loop');
     const frame = el('div','studio-preview');
@@ -1001,7 +1357,7 @@
     loop.appendChild(svgNode('path',{d:'M2 262 H12 Q30 262 30 244 V134 Q30 112 12 112 H2 M12 104 L2 112 L12 120',
       stroke:'currentColor','stroke-width':2,fill:'none','vector-effect':'non-scaling-stroke'}));
     path.appendChild(loop);
-    const again = control(en?'↺  Revisit the model':'↺  回到模型，继续修改',()=>show(1),'studio-return');
+    const again = control(en?'↺  Back to the model':'↺  返回模型',()=>show(1),'studio-return');
     const panel = el('div','studio-review');
     panel.append(path,again);
     function show(index) {
@@ -1074,6 +1430,7 @@
       var stageWrap = el('div', 'triptych-stage');
 
       function renderTriptych(c) {
+        stageWrap.dataset.subject = c.id;
         stageWrap.replaceChildren();
         stageWrap.appendChild(buildExhibitCard(c.main, 'triptych-main'));
         var refs = el('div', 'triptych-refs');
@@ -1114,6 +1471,7 @@
       var stepNextBtn = el('button', 'ctrl-btn', ui.stepNext);
       stepNextBtn.type = 'button';
 
+      const story = copy.story ? window.AI_ART_GAN.mount(stepFrame,copy,en,state.frames,openLightbox) : null;
       function updateStep(nextStep) {
         state.steps[slide.id] = Math.max(0, Math.min(totalSteps - 1, nextStep));
         stepTabs.querySelectorAll('button').forEach(function (b, bIdx) {
@@ -1121,8 +1479,10 @@
         });
         stepPrevBtn.disabled = state.steps[slide.id] <= 0;
         stepNextBtn.disabled = state.steps[slide.id] >= totalSteps - 1;
-        stepFrame.replaceChildren();
-        renderSvgInto(stepFrame, slide.diagram, state.steps[slide.id]);
+        const step = state.steps[slide.id];
+        if (copy.hints) header.querySelector('.slide-lead').textContent = copy.hints[step];
+        if (story) story(step);
+        else { stepFrame.replaceChildren(); renderSvgInto(stepFrame,slide.diagram,step); }
       }
 
       for (var si = 0; si < totalSteps; si++) {
@@ -1143,7 +1503,7 @@
       stepBar.appendChild(stepNav);
       updateStep(state.steps[slide.id]);
 
-      var fullSteps = el('div', 'stage-switcher-wrap');
+      var fullSteps = el('div', 'stage-switcher-wrap story-wrap');
       fullSteps.append(stepBar, stepFrame);
       body.appendChild(fullSteps);
     } else if (slide.layout === 'stage-switcher') {
@@ -1157,22 +1517,29 @@
       var swStage = el('div', 'stage-hero-wrap');
 
       function renderSwStage(tObj) {
+        releaseMotion(swStage);
         pauseFilms(swStage);
         swStage.replaceChildren();
         if (!tObj) return;
         swStage.dataset.tab = tObj.id;
         header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
-        if (tObj.birds) {
-          swanStudy(swStage,tObj.birds,en);
+        if (tObj.exhibit?.stereo) {
+          window.AI_ART_STEREO.mount(swStage,tObj.exhibit,en,()=>openLightbox(tObj.exhibit,tObj.exhibit.src));
+        } else if (tObj.exhibit?.knights) {
+          knightStudy(swStage,tObj.exhibit,en);
+        } else if (tObj.guidance) {
+          window.AI_ART_GUIDANCE.mount(swStage,tObj,en);
+        } else if (tObj.panorama) {
+          gardenPanorama(swStage,tObj,en);
+        } else if (tObj.comparisons) {
+          compareOutlines(swStage,slide,tObj,en,header.querySelector('.slide-lead'));
+        } else if (tObj.colourStudy) {
+          colourStudy(swStage,tObj.colourStudy,en);
         } else if (tObj.quiz) {
           digitVote(swStage,tObj,en);
         } else if (tObj.drafts) {
           digitPractice(swStage,tObj,en);
-        } else if (tObj.samples) {
-          paperSamples(swStage,tObj,en);
-        } else if (tObj.toggleImages) {
-          applyPaper(swStage,tObj,en);
         } else if (tObj.pawn) {
           pawnStudy(swStage,en);
         } else if (tObj.exhibit?.apple) {
@@ -1184,6 +1551,10 @@
           mount(host,lang);
         } else if (tObj.before && tObj.after) {
           buildWipe(swStage,slide,tObj,en);
+        } else if (tObj.playlist) {
+          buildFilmShelf(swStage,slide,tObj);
+        } else if (tObj.strip) {
+          buildPortraitStudy(swStage,tObj);
         } else if (tObj.frames) {
           buildSequence(swStage,slide,tObj,en);
         } else if (tObj.exhibit) {
@@ -1197,7 +1568,14 @@
           } else swStage.appendChild(card);
         } else if (tObj.exhibits && tObj.exhibits.length) {
           var swTwo = el('div', tObj.exhibits.length === 2 ? 'two-up-grid' : 'gallery-grid');
-          tObj.exhibits.forEach(function (ex) { swTwo.appendChild(buildExhibitCard(ex)); });
+          if (tObj.id === 'works') {
+            for (const works of [tObj.exhibits.slice(0,2), tObj.exhibits.slice(2)]) {
+              const row=el('div','exhibition-row');
+              works.forEach(ex=>row.appendChild(buildExhibitCard(ex)));
+              swTwo.appendChild(row);
+            }
+          } else tObj.exhibits.forEach(function (ex) { swTwo.appendChild(buildExhibitCard(ex)); });
+          if(tObj.paired) linkPair(swTwo,en);
           swStage.appendChild(swTwo);
         } else if (tObj.diagram) {
           var swStack = el('div', 'diagram-essay-stack');
@@ -1240,6 +1618,7 @@
     } else if (slide.layout === 'two-up') {
       var twoGrid = el('div', 'two-up-grid');
       (copy.exhibits || []).forEach(function (ex) { twoGrid.appendChild(buildExhibitCard(ex)); });
+      if (copy.paired) linkPair(twoGrid,en);
       body.appendChild(twoGrid);
     } else if (slide.layout === 'sr-compare') {
       var srStage = el('div', 'sr-compare-stage');
@@ -1251,21 +1630,21 @@
       btnSide.type = 'button';
       var btnCurtain = el('button', 'ctrl-btn', ui.srCurtain);
       btnCurtain.type = 'button';
-      var btnDetail = control(copy.detailLabel, function () { state.srMode = 'detail'; renderSrMode(); });
-      var btnTech = control(en ? 'How it works' : '技术解释', function () { state.srMode = 'method'; renderSrMode(); });
+      var btnTech = control(en ? 'How it works' : '原理图解', function () { state.srMode = 'method'; renderSrMode(); });
 
       function renderSrMode() {
-        header.querySelector('.slide-lead').textContent = state.srMode === 'method' ? copy.explanation :
-          state.srMode === 'curtain' ? (en ? 'The two crops align the main structure. Drag across a fine rod to see where its edges still differ.' : '按主体骨架对齐两幅图。拖过一根细杆，看看两侧边缘在哪里仍有偏差。') : copy.lead;
+        function setHeading(title,lead) {
+          header.querySelector('.slide-title').textContent = title || (en?'Colouring new pixels':'新像素的颜色从哪里来？');
+          header.querySelector('.slide-lead').textContent = lead || copy.explanation;
+        }
+        var comparisonLead = state.srMode === 'curtain' ? (en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。') : copy.lead;
         btnTech.setAttribute('aria-pressed', String(state.srMode === 'method'));
         btnSide.setAttribute('aria-pressed', String(state.srMode === 'side'));
         btnCurtain.setAttribute('aria-pressed', String(state.srMode === 'curtain'));
-        btnDetail.setAttribute('aria-pressed', String(state.srMode === 'detail'));
+        if (state.srMode !== 'method') setHeading(copy.title,comparisonLead);
         srContent.replaceChildren();
         if (state.srMode === 'method') {
-          srContent.appendChild(buildExhibitCard(copy.benchmark,'is-hero'));
-        } else if (state.srMode === 'detail') {
-          srContent.appendChild(buildExhibitCard(copy.detailExhibit, 'is-hero'));
+          window.AI_ART_SR.mount(srContent,en,setHeading);
         } else if (state.srMode === 'side') {
           var sideGrid = el('div', 'sr-side-grid');
           sideGrid.appendChild(buildExhibitCard(copy.before));
@@ -1337,7 +1716,7 @@
 
       btnSide.addEventListener('click', function () { state.srMode = 'side'; renderSrMode(); });
       btnCurtain.addEventListener('click', function () { state.srMode = 'curtain'; renderSrMode(); });
-      srTabs.append(btnDetail,btnSide,btnCurtain,btnTech);
+      srTabs.append(btnSide,btnCurtain,btnTech);
       srBar.appendChild(srTabs);
       srStage.appendChild(srBar);
       renderSrMode();
@@ -1371,6 +1750,11 @@
       ovHead.appendChild(el('h3', 'overlay-panel-title', copy.overlayTitle || ui.overlayOpen));
       var ovClose = el('button', 'ctrl-btn', ui.overlayClose);
       ovClose.type = 'button';
+      if (copy.archiveDiagram) {
+        ovHead.appendChild(control(en?'Lecture diagram':'原稿图解',
+          ()=>openLightbox(copy.archiveDiagram,copy.archiveDiagram.src),'ctrl-btn archive-diagram'));
+      }
+      ovClose.classList.add('overlay-close');
       ovHead.appendChild(ovClose);
       ovPanel.appendChild(ovHead);
 
@@ -1389,13 +1773,15 @@
       if (copy.bullets && copy.bullets.length) {
         var ovList = el('ul', 'bullet-list');
         copy.bullets.forEach(function (b) { ovList.appendChild(el('li', '', b)); });
-        ovPanel.appendChild(ovList);
+        (slide.id==='vqgan-clip-venice' ? ovSplit : ovPanel).appendChild(ovList);
       }
 
       function setOverlayOpen(open) {
         ovPanel.hidden = !open;
         hoToggle.setAttribute('aria-pressed', String(open));
         hoStage.children[1].inert = open;
+        refreshMotion();
+        if (open) pauseFilms(hoStage);
         if (open) ovClose.focus();
       }
       hoToggle.addEventListener('click', function () { setOverlayOpen(ovPanel.hidden); });
@@ -1405,10 +1791,10 @@
       body.appendChild(hoStage);
     } else if (slide.layout === 'resolution') {
       buildResolution(body,copy,en);
-    } else if (slide.layout === 'storyboard') {
-      buildStoryboard(body,copy);
     } else if (slide.layout === 'studio-loop') {
       buildStudioLoop(body,copy,en);
+    } else if (slide.layout === 'lineage') {
+      window.AI_ART_LINEAGE.mount(body,en);
     } else if (slide.layout === 'timeline') {
       renderTimelineSection(body);
     }
@@ -1473,6 +1859,7 @@
 
   function renderStage(announce) {
     if (!stage) return;
+    releaseMotion(stage);
     pauseFilms(stage);
     document.body.dataset.view = state.view;
     stage.replaceChildren();
@@ -1569,11 +1956,7 @@
     var clamped = Math.max(0, Math.min(nextIdx, deckData.slides.length - 1));
     if (clamped === state.index && state.view === 'deck') return;
     state.index = clamped;
-    try {
-      window.history.replaceState(null, '', '#s' + (state.index + 1));
-    } catch (_) {
-      window.location.hash = 's' + (state.index + 1);
-    }
+    writeSlideHash();
     if (state.view === 'scroll') {
       document.getElementById('slide-' + deckData.slides[clamped].id).scrollIntoView({block:'start'});
       renderOutline();
@@ -1583,41 +1966,70 @@
     }
   }
 
-  function toggleViewMode() {
-    if (state.view === 'scroll') {
-      var active = Array.from(stage.children).find(node=>node.getBoundingClientRect().bottom > innerHeight/3);
-      if (active) state.index = Number(active.dataset.slideIndex);
+  function writeSlideHash() {
+    const hash = '#s' + (state.index + 1);
+    if (location.hash === hash) return;
+    try { window.history.replaceState(null, '', hash); }
+    catch (_) { window.location.hash = hash; }
+  }
+
+  function syncReadingPosition() {
+    if (state.view !== 'scroll' || printing) return;
+    const active = Array.from(stage.children).find(node=>node.getBoundingClientRect().bottom > innerHeight/3);
+    if (!active) return;
+    const idx = Number(active.dataset.slideIndex);
+    if (idx !== state.index) {
+      state.index = idx;
+      writeSlideHash();
     }
+    const box = active.getBoundingClientRect();
+    return {idx, fraction: (innerHeight/3-box.top)/box.height};
+  }
+
+  function restoreReadingPosition(anchor) {
+    if (!anchor) return;
+    const box = stage.children[anchor.idx].getBoundingClientRect();
+    window.scrollBy(0, box.top + box.height*anchor.fraction - innerHeight/3);
+  }
+
+  function toggleViewMode() {
+    syncReadingPosition();
     state.view = state.view === 'deck' ? 'scroll' : 'deck';
     writeStorage(STORAGE_VIEW, state.view);
     renderChromeText();
     renderStage(false);
     if (state.view === 'scroll') goToSlide(state.index);
-    else window.history.replaceState(null,'','#s'+(state.index+1));
+    else { writeSlideHash(); window.scrollTo(0,0); }
   }
 
   function toggleNotes() {
+    const anchor = syncReadingPosition();
     state.notes = !state.notes;
     writeStorage(STORAGE_NOTES, String(state.notes));
     renderChromeText();
     document.querySelectorAll('.slide-notes').forEach(function (node) {
       node.hidden = !state.notes;
     });
+    restoreReadingPosition(anchor);
   }
 
   function toggleLanguage() {
+    const anchor = syncReadingPosition();
     state.lang = state.lang === 'zh' ? 'en' : 'zh';
     writeStorage(STORAGE_LANG, state.lang);
     renderChromeText();
     renderStage(false);
+    restoreReadingPosition(anchor);
   }
 
   function toggleOutline() {
     if (!outlineDialog) return;
     if (outlineDialog.open) outlineDialog.close();
     else {
+      syncReadingPosition();
       renderOutline();
       outlineDialog.showModal();
+      refreshMotion();
     }
   }
 
@@ -1641,6 +2053,15 @@
   }
 
   function bindEvents() {
+    document.querySelector('.skip-link')?.addEventListener('click',event=>{
+      event.preventDefault();
+      document.getElementById('deck-main').focus({preventScroll:true});
+    });
+    let readingFrame = 0;
+    window.addEventListener('scroll',()=>{
+      if (state.view !== 'scroll' || readingFrame) return;
+      readingFrame = requestAnimationFrame(()=>{readingFrame=0;syncReadingPosition();});
+    },{passive:true});
     if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(state.index - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(state.index + 1); });
     if (modeBtn) modeBtn.addEventListener('click', toggleViewMode);
@@ -1664,6 +2085,33 @@
     if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
     if (lightboxDialog) {
+      lightboxImg.addEventListener('load',()=>{
+        if (lightboxImg.naturalHeight) {
+          lightboxDialog.style.setProperty('--picture-ratio',lightboxImg.naturalWidth/lightboxImg.naturalHeight);
+        }
+      });
+      zoomToggle.addEventListener('click',()=>setMagnification(!zoomFrame.classList.contains('is-magnified')));
+      // Native touch scrolling handles phones. A mouse drag pans the enlarged image.
+      let drag=null, moved=false;
+      lightboxImg.addEventListener('pointerdown',event=>{
+        moved=false;
+        if(event.pointerType!=='mouse' || event.button!==0 || !zoomFrame.classList.contains('is-magnified')) return;
+        drag={x:event.clientX,y:event.clientY,left:zoomFrame.scrollLeft,top:zoomFrame.scrollTop};
+        lightboxImg.setPointerCapture(event.pointerId);
+      });
+      lightboxImg.addEventListener('pointermove',event=>{
+        if(!drag || !lightboxImg.hasPointerCapture(event.pointerId)) return;
+        const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+        if(Math.abs(dx)+Math.abs(dy)>4) moved=true;
+        if(moved) zoomFrame.scrollTo(drag.left-dx,drag.top-dy);
+      });
+      lightboxImg.addEventListener('lostpointercapture',()=>{drag=null;});
+      lightboxImg.addEventListener('click',event=>{
+        if(moved) return;
+        const bounds=lightboxImg.getBoundingClientRect();
+        setMagnification(!zoomFrame.classList.contains('is-magnified'),
+          (event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height);
+      });
       lightboxDialog.addEventListener('close', function () {
         if (lightboxImg) {
           lightboxImg.classList.remove('is-light-mat');
@@ -1674,11 +2122,14 @@
 
     var restoredDeckAfterPrint = false;
     window.addEventListener('beforeprint', function () {
+      printing = true;
+      refreshMotion();
       pauseFilms(stage);
       if (state.view === 'deck') {
         restoredDeckAfterPrint = true;
         document.body.dataset.view = 'scroll';
         if (stage) {
+          releaseMotion(stage);
           stage.replaceChildren();
           deckData.slides.forEach(function (slide, idx) {
             stage.appendChild(buildSlideElement(slide, idx, idx === 0));
@@ -1688,6 +2139,8 @@
       stage.querySelectorAll('img').forEach(img=>{img.loading='eager';});
     });
     window.addEventListener('afterprint', function () {
+      printing = false;
+      if (!restoredDeckAfterPrint) refreshMotion();
       if (restoredDeckAfterPrint) {
         restoredDeckAfterPrint = false;
         renderStage(false);
@@ -1697,6 +2150,7 @@
     document.addEventListener('fullscreenchange', renderChromeText);
 
     window.addEventListener('hashchange', function () {
+      if (!/^#s\d+$/i.test(location.hash)) return;
       var idx = parseHashIndex();
       if (idx !== state.index) {
         goToSlide(idx);
@@ -1721,7 +2175,7 @@
         var openOv = document.querySelector('.overlay-panel:not([hidden])');
         if (openOv) {
           e.preventDefault();
-          openOv.querySelector('button').click();
+          openOv.querySelector('.overlay-close').click();
           return;
         }
       }
@@ -1743,7 +2197,7 @@
       stage.addEventListener('touchstart', function (e) {
         touchStartX = null;
         if (state.view !== 'deck' || e.touches.length !== 1) return;
-        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .wipe-frame, .sr-curtain-frame, .lens-stage')) return;
+        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .panorama, .wipe-frame, .sr-curtain-frame')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
