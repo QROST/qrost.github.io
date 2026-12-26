@@ -546,4 +546,123 @@
       }
     ]
   };
+
+  // Problem tracks: the question each technique answers, when it was first posed,
+  // and how later work mostly made it cheaper, faster or more reliable.
+  const T = window.AI_ART_PRESO_TIMELINE;
+  T.problemGroups = [
+    { id: '2d', zh: '二维像素：看懂、切分与生成', en: '2D pixels: see, segment & synthesize' },
+    { id: 'language', zh: '语言与控制：图文互通与画风定制', en: 'Language & control: vision-text bridge & steering' },
+    { id: 'spatiotemporal', consistency: true,
+      zh: '三维、时间与世界：共同依赖多图与时空一致性（不变性与等变性）',
+      en: '3D, time & worlds: shared multi-view & spatio-temporal consistency (invariance & equivariance)' }
+  ];
+  T.problems = [
+    { id: 'recognition', lane: 'perception', group: '2d', posedYear: '1989 / 2012', consistency: false,
+      zh: { short: '图像识别', question: '机器如何从像素矩阵中读懂边缘、形状与物体？',
+        posed: '1989 早期 CNN 提出卷积核共享权重；2012 AlexNet 用 GPU 引爆千类照片分类；2017 Transformer 与 2020 ViT 改用图块注意力。',
+        evolution: '从手写数字走向通用视觉骨干（VGG → ViT），持续优化表征深度、全局视野与准确率，成为风格迁移与分割的共用特征底座。',
+        bridge: '识别网络提取的多层特征直接催生了 DeepDream、神经风格迁移与现代分割骨干。' },
+      en: { short: 'Recognition', question: 'How do machines read edges, shapes and objects from pixels?',
+        posed: '1989 CNNs shared filters across positions; 2012 AlexNet scaled to photo classification on GPUs; 2020 ViT applied Transformer attention to image patches.',
+        evolution: 'Evolved from handwritten digits to general backbones (VGG → ViT), improving depth, global context and reuse across synthesis and segmentation.',
+        bridge: 'Features learned by classifiers directly enabled DeepDream, neural style transfer and modern segmentation backbones.' } },
+    { id: 'segmentation', lane: 'perception', group: '2d', posedYear: '2015', consistency: false,
+      zh: { short: '检测与分割', question: '如何定位画面里的每个物体，并沿精确边缘把它切出来？',
+        posed: '2015 YOLO 提出单次前馈实时框选物体；2017 Mask R-CNN 为每个实例描出像素蒙版；2023 SAM 提出通用提示式分割。',
+        evolution: '从粗边界框 → 逐实例轮廓 → 摆脱固定类别表的点框任意选区 → 2024 SAM 2 加入跨帧记忆追踪视频物体，持续降标注成本并稳边缘。',
+        bridge: '精确的物体选区是局部修图、视频抠像与场景对象级编辑的基础设施。' },
+      en: { short: 'Segmentation', question: 'How to locate every object in a frame and isolate its exact outline?',
+        posed: '2015 YOLO introduced single-pass real-time detection; 2017 Mask R-CNN added per-instance masks; 2023 SAM introduced promptable zero-shot segmentation.',
+        evolution: 'Progressed from rough boxes to instance masks, open-world prompt masks, and SAM 2 video tracking—cutting annotation cost and stabilizing edges.',
+        bridge: 'Clean object masks underpin local editing, video rotoscoping and object-level scene manipulation.' } },
+    { id: 'image-gen', lane: 'generation', group: '2d', posedYear: '2013–2015', consistency: false,
+      zh: { short: '图像生成', question: '如何从噪声、潜变量或参考画风合成并放大图像？',
+        posed: '2013 VAE（潜空间重建）、2014 GAN（对抗博弈）、2015 扩散概率模型（逆向去噪）与 DeepDream / NST（借识别特征作画），三年内奠定全部生成范式。',
+        evolution: '此后十年聚焦提速、降显存、升分辨率与稳训练：FFN 前馈提速、SRGAN 超分、DCGAN / BigGAN / StyleGAN 升画质、DDPM 稳去噪、LDM 潜空间降算力、Flow Matching 与 DiT 统一架构。',
+        bridge: 'VAE 潜空间、VQ-VAE 离散码本与 DiT 架构向上支撑了文生图、视频生成与世界模型。' },
+      en: { short: 'Image Gen', question: 'How to synthesize, stylize and upscale images from noise or latents?',
+        posed: '2013 VAE (latent sampling), 2014 GAN (adversarial game), and 2015 Diffusion (reverse denoising) plus DeepDream & NST laid down the core synthesis paradigms.',
+        evolution: 'The next decade focused on speed, GPU efficiency, resolution and stability: FFN style, SRGAN, DCGAN/BigGAN/StyleGAN, DDPM, LDM compression, Flow Matching and DiT.',
+        bridge: 'VAE latents, VQ-VAE tokens and DiT backbones later powered text-to-image, video models and world models.' } },
+    { id: 'image-to-text', lane: 'language', group: 'language', posedYear: '2013 / 2021', consistency: false,
+      zh: { short: '图像文字化', question: '机器如何把视觉画面转化为语义概念与自然语言对话？',
+        posed: '2013 DeViSE 将图像与词义放进同一空间；2021 CLIP 用大规模图文配对建起通用语义桥；2022 Flamingo 与 2023 GPT-4V 开启多模态读图对话。',
+        evolution: '从“给图配词”演化到少样本问答、长视频理解与实时语音视觉交互（GPT-3 → ChatGPT → Gemini 1.5 → GPT-4o），让模型真正拥有看图评图能力。',
+        bridge: 'CLIP 的共享嵌入解锁了文生图，VLM 的视觉审图能力支撑了 2026 Astra + Blender 的自我反思闭环。' },
+      en: { short: 'Image→Text', question: 'How do machines translate visual scenes into semantics and language?',
+        posed: '2013 DeViSE aligned images and words in one space; 2021 CLIP scaled contrastive image-text matching; 2022 Flamingo and 2023 GPT-4V enabled visual dialogue.',
+        evolution: 'Evolved from naming objects to few-shot captioning, long-video comprehension and real-time voice-vision dialogue (GPT-3 → ChatGPT → Gemini 1.5 → GPT-4o).',
+        bridge: 'CLIP embeddings unlocked text-to-image, while VLM critique enables the 2026 Astra + Blender review loop.' } },
+    { id: 'text-to-image', lane: 'language', group: 'language', posedYear: '2021', consistency: false,
+      zh: { short: '文生图', question: '如何仅凭自然语言描述直接生成、扩展并精准修改图像？',
+        posed: '2021 VQGAN + CLIP 首次用文字匹配分数迭代引导画图；2022 DALL·E 2 与开源 Stable Diffusion 将文字条件直接嵌入扩散去噪。',
+        evolution: '从分钟级逐图优化演化为秒级本地开源出图、长卷扩图（Outpainting），再走向 2025 原生对话改图与图内中英文精准排版（GPT-4o Image / Qwen-Image-Edit）。',
+        bridge: '文字条件极大降低了视觉创作门槛，但也暴露了纯靠提示词难以锁定精确建筑构图的局限，进而催生控制线路。' },
+      en: { short: 'Text→Image', question: 'How to generate, extend and edit images directly from language prompts?',
+        posed: '2021 VQGAN + CLIP steered images via CLIP scores; 2022 DALL·E 2 and open-weights Stable Diffusion integrated text conditioning directly into diffusion.',
+        evolution: 'Progressed from slow per-image optimization to fast local open weights, panoramic outpainting, and native conversational editing with accurate typography (GPT-4o Image / Qwen-Image-Edit).',
+        bridge: 'Text prompts lowered the barrier to image creation, while exposing the need for explicit spatial and style control.' } },
+    { id: 'control', lane: 'generation', group: 'language', posedYear: '2016 / 2021', consistency: false,
+      zh: { short: '可控与定制', question: '如何摆脱随机抽卡，用线稿构图与少量个人作品控制结果？',
+        posed: '2016 pix2pix 提出草图条件转译；2017 CycleGAN 用循环一致性打破成对数据门槛；2021 LoRA 提出低秩微调；2023 ControlNet 将线稿与深度接入扩散模型。',
+        evolution: '把“重训大模型”降本为“冻结底座 + 可插拔条件模块”（LineArt + 自训 LoRA + img2img），让设计师用十张照片或一组轴测图稳定复现个人语汇。',
+        bridge: '让生成模型从不可控的灵感玩具，变成能融入建筑与设计工作室流程的可控工具。' },
+      en: { short: 'Control', question: 'How to steer layout with sketches and adapt style from a small personal set?',
+        posed: '2016 pix2pix mapped sketches to photos; 2017 CycleGAN removed paired-data requirements; 2021 LoRA introduced lightweight adapters; 2023 ControlNet added spatial conditions.',
+        evolution: 'Replaced costly retraining with frozen backbones plus plug-in adapters (LineArt + personal LoRA + img2img), stabilizing layout and personal visual language.',
+        bridge: 'Turned unpredictable sampling into a controllable part of architectural and studio workflows.' } },
+    { id: 'depth-3d', lane: 'spatial', group: 'spatiotemporal', posedYear: '2006 / 2016 / 2018', consistency: true,
+      zh: { short: '深度与三维', question: '如何从二维图像恢复远近深度、多视角重建或直接生成三维形体？',
+        posed: '三条破题路径汇流：2006 Photo Tourism / 2016 COLMAP（多图匹配重建点云）、2016 3D-GAN / PointNet（三维体素与点云）、2018 MegaDepth（单图相对深度）。',
+        evolution: '围绕速度、可编辑性与最少输入图演进：DeepSDF → NeRF → Instant-NGP 提速 / DreamFusion 文生 3D → 3DGS 实时渲染 → Depth Anything 提稳 → LRM / DUSt3R / TripoSR 秒级单图出网格 → TRELLIS / VGGT / Marble / Atlas。',
+        consistencyNote: '多图一致性（不变性与等变性）：同一物体换角度后几何不变、投影随相机位姿等变。P40 移动的猫破坏了这一假设，3DGS 因而无法收敛。' },
+      en: { short: 'Depth & 3D', question: 'How to infer depth, reconstruct 3D scenes from photos, or generate 3D forms?',
+        posed: 'Three roots converge: 2006 Photo Tourism / 2016 COLMAP (multi-view SfM), 2016 3D-GAN / PointNet (volumetric & point 3D), and 2018 MegaDepth (monocular depth).',
+        evolution: 'Optimized for speed, editability and fewer views: DeepSDF → NeRF → Instant-NGP / DreamFusion → real-time 3DGS → Depth Anything → feedforward LRM / DUSt3R / TripoSR → unified TRELLIS / VGGT / Marble / Atlas.',
+        consistencyNote: 'Multi-view invariance & equivariance: object geometry stays invariant while 2D projections transform equivariantly with camera pose. The moving cat on P40 breaks this assumption.' } },
+    { id: 'video', lane: 'time', group: 'spatiotemporal', posedYear: '2015–2016', consistency: true,
+      zh: { short: '视频生成', question: '如何让生成的图像跨越时间轴连贯运动，而不是逐帧闪烁变形？',
+        posed: '2015 FlowNet 提出深度学习光流估计；2016 Video Style Transfer 首次用光流与时间损失稳住连续帧纹理（2019 工作室《Deep Hallucination》的直接基础）。',
+        evolution: '从“逐帧处理 + 光流稳帧 / 人工合成”（《Masterpiece》）跃迁为“时空联合扩散”（Imagen Video → Sora 时空图块 DiT → Diffusion Forcing 因果流式 → Hailuo / Veo 3.1 提升尺度与镜头稳定）。',
+        consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）：物体与服装在运动、遮挡重现和切镜后须保持同一身份。P37 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
+      en: { short: 'Video Gen', question: 'How to generate coherent motion across time instead of frame-by-frame flicker?',
+        posed: '2015 FlowNet estimated optical flow with CNNs; 2016 Video Style Transfer added flow-warped temporal loss to stabilize frames (direct basis of our 2019 Deep Hallucination).',
+        evolution: 'Shifted from per-frame transfer plus flow warping / VFX (Masterpiece) to spacetime diffusion (Imagen Video → Sora → Diffusion Forcing → Hailuo / Veo 3.1 for scale and stability).',
+        consistencyNote: 'Cross-frame invariance & equivariance: objects and costumes must keep identity across motion, occlusion and cuts—as examined in P37 Tokyo Walk.' } },
+    { id: 'world', lane: 'world', group: 'spatiotemporal', posedYear: '2018', consistency: true,
+      zh: { short: '世界模型', question: '如何在动作与指令引导下实时模拟环境，并闭环调用工具建造空间？',
+        posed: '2018 World Models 提出压缩视觉状态并预测“动作→下一帧”；2019 Dreamer 在想象轨迹中规划；2023 RT-2 将动作编为 Token；2024 Genie / V-JEPA 推向交互模拟与特征预测。',
+        evolution: '核心优化聚焦实时交互、长时空间记忆、声画同步与状态可靠：V-JEPA 2、Genie 3/4、LingBot 2、HappyOyster、Cosmos，以及 2026 可编程世界模型 / Matrix-Game 4.0 / GPT-6 Astra + Blender（用代码或引擎守住状态）。',
+        consistencyNote: '动作条件下的长时等变与记忆：转身离开再回头，墙上的蓝漆（Genie 3）与尽头红拱（LingBot 2）仍在原处；或交由代码/引擎维持精确状态（Astra + Blender）。' },
+      en: { short: 'World Models', question: 'How to simulate interactive worlds in real time under actions & instructions—and build with tools?',
+        posed: '2018 World Models predicted action-conditioned latent transitions; 2019 Dreamer planned in imagination; 2023 RT-2 tokenized actions; 2024 Genie & V-JEPA scaled interactive simulation.',
+        evolution: 'Optimized for real-time latency, spatial memory, audio sync and reliable state: V-JEPA 2, Genie 3/4, LingBot 2, HappyOyster, Cosmos, and 2026 hybrid/tool loops (Programmable World Model, Matrix-Game 4.0, GPT-6 Astra + Blender).',
+        consistencyNote: 'Action-conditioned equivariance & persistence: turning away and looking back must preserve painted marks (Genie 3) and arches (LingBot 2)—or delegate state to code/engines (Astra + Blender).' } }
+  ];
+
+  // id:o = the question is first posed here. id:e = later optimization.
+  // A trailing * marks work that relies on multi-view or spatio-temporal consistency.
+  const tracks = {
+    recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
+    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
+    'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o archive-dreaming:e vqvae:o biggan:e stylegan:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
+    'image-to-text': 'devise:o gpt3:e clip:o chatgpt-flamingo:o chatgpt:e gpt4v:e gemini15:e gpt4o-gemini15:e',
+    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
+    control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
+    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e*',
+    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e*',
+    world: 'world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e*'
+  };
+  const records = new Map(T.nodes.map(n => [n.id, n]));
+  for (const [problem, list] of Object.entries(tracks)) {
+    for (const token of list.split(' ')) {
+      const [id, flag] = token.split(':');
+      const node = records.get(id);
+      if (!node) throw new Error('Unknown timeline node ' + id);
+      node.problem = problem;
+      node.role = flag[0] === 'o' ? 'origin' : 'evolve';
+      if (flag.endsWith('*')) node.consistency = true;
+    }
+  }
 })();

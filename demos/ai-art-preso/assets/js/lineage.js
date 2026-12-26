@@ -103,7 +103,9 @@
   const ids = new Map(points.map(p=>[p.id,p]));
   const X=1600,Y=711;
   const color = lane=>'var(--lane-'+lane+')';
-  function mount(body,en) {
+  const problemList=history.problems||[];
+  function mount(body,en,options={}) {
+    const lang=en?'en':'zh';
     const t=(zh,eng)=>en?eng:zh;
     const label=p=>Array.isArray(p.label)?p.label[+en]:p.label;
     function html(tag,cl,txt,parent){
@@ -119,6 +121,12 @@
     const bar=html('div','lineage-bar','',wrap);
     const reset=html('button','lineage-reset',t('全部路线','All paths'),bar);
     reset.type='button';
+    const problemSelect=html('select','lineage-problem-select','',bar);
+    problemSelect.setAttribute('aria-label',t('按核心问题筛选','Filter by core problem'));
+    for(const [value,text] of [['all',t('全部问题','All problems')],...problemList.map(p=>[p.id,p[lang].short+' ('+p.posedYear+')'])]){
+      const option=document.createElement('option');
+      option.value=value;option.textContent=text;problemSelect.append(option);
+    }
     const legend=html('div','lineage-key','',bar);
     html('span','',t('方法延续或分支','Extension or branch'),legend);
     html('span','',t('借用技术或输入','Shared method or input'),legend);
@@ -186,8 +194,26 @@
       });
       return g;
     });
+    // mode: 'node' for one milestone, 'problem' for a problem track, null for all paths.
+    function paint(keep,routes,mode){
+      const picked=!!mode;
+      wrap.classList.toggle('picked',picked);
+      legend.hidden=picked;credit.hidden=mode!=='node';
+      reset.setAttribute('aria-pressed',String(!picked));
+      controls.forEach((g,i)=>{
+        const key=points[i].id;
+        g.setAttribute('aria-pressed',String(mode==='node'&&key===selected));
+        g.classList.toggle('faint',picked&&!keep.has(key));
+      });
+      routeElements.forEach((g,i)=>{
+        g.classList.toggle('faint',picked&&!routes.has(i));
+        g.classList.toggle('active',picked&&routes.has(i));
+      });
+      detail.replaceChildren();
+    }
     function select(id){
       selected=id;
+      problemSelect.value='all';
       const keep=new Set(),routes=new Set();
       function visit(key,direction){
         keep.add(key);
@@ -197,22 +223,13 @@
         });
       }
       if(id){visit(id,'to');visit(id,'from');}
-      wrap.classList.toggle('picked',!!id);
-      legend.hidden=!!id;credit.hidden=!id;
-      reset.setAttribute('aria-pressed',String(!id));
-      controls.forEach((g,i)=>{
-        const key=points[i].id;
-        g.setAttribute('aria-pressed',String(key===id));
-        g.classList.toggle('faint',!!id&&!keep.has(key));
-      });
-      routeElements.forEach((g,i)=>{
-        g.classList.toggle('faint',!!id&&!routes.has(i));
-        g.classList.toggle('active',!!id&&routes.has(i));
-      });
-      detail.replaceChildren();
+      paint(keep,routes,id?'node':null);
+      if(options.onProblemChange)options.onProblemChange('all');
       if(id){
-        const p=ids.get(id);
+        const p=ids.get(id),record=records.get(id);
+        const track=problemList.find(item=>item.id===record.problem);
         html('strong','',p.year+' · '+label(p),detail);
+        if(track)html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+track[lang].short,detail);
         detail.append(document.createTextNode(p[en?'en':'zh']));
         credit.href=p.url;
       }else{
@@ -220,9 +237,35 @@
         credit.removeAttribute('href');
       }
     }
+    // A problem track keeps its own milestones. A track with one or two points also shows its neighbours.
+    function selectProblem(problem){
+      const track=problemList.find(item=>item.id===problem);
+      if(!track)return select(null);
+      selected=null;
+      problemSelect.value=problem;
+      const keep=new Set(),routes=new Set();
+      points.forEach(p=>{if(records.get(p.id).problem===problem)keep.add(p.id);});
+      edges.forEach((edge,i)=>{if(keep.has(edge.from)&&keep.has(edge.to))routes.add(i);});
+      if(keep.size<=2){
+        const near=[];
+        edges.forEach((edge,i)=>{
+          if(keep.has(edge.from)===keep.has(edge.to))return;
+          routes.add(i);near.push(keep.has(edge.from)?edge.to:edge.from);
+        });
+        near.forEach(id=>keep.add(id));
+      }
+      paint(keep,routes,'problem');
+      html('strong','',track.posedYear+' · '+track[lang].short,detail);
+      detail.append(document.createTextNode(track[lang].question));
+      credit.removeAttribute('href');
+      if(options.onProblemChange)options.onProblemChange(problem);
+    }
     reset.onclick=()=>select(null);
-    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected){e.stopPropagation();select(null);}});
-    select(null);
+    problemSelect.onchange=()=>selectProblem(problemSelect.value);
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||problemSelect.value!=='all')){e.stopPropagation();select(null);}});
+    if(options.initialProblem&&options.initialProblem!=='all')selectProblem(options.initialProblem);
+    else select(null);
+    return {selectProblem};
   }
   window.AI_ART_LINEAGE={mount,points,edges};
 })();

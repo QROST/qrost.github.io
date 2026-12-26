@@ -7,11 +7,35 @@ global.window = {};
 require('../assets/js/slides.js');
 require('../assets/js/timeline.js');
 require('../assets/js/lineage.js');
+require('../assets/js/problems.js');
 require('../assets/js/diagrams.js');
 const {slides} = window.AI_ART_PRESO_DECK;
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
-assert.deepEqual(slides.slice(-3).map(s=>s.id),['astra-blender','tech-lineage','timeline-appendix']);
+assert.deepEqual(slides.slice(-4).map(s=>s.id),['astra-blender','problem-map','tech-lineage','timeline-appendix']);
+const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
+assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
+assert.equal(problems.length,9);
+assert.equal(new Set(problems.map(p=>p.id)).size,9);
+assert.ok(problemGroups.length===3 && problemGroups.every(g=>g.zh && g.en));
+for(const p of problems){
+  assert.ok(lanes.some(l=>l.id===p.lane) && problemGroups.some(g=>g.id===p.group) && p.posedYear,p.id);
+  for(const lang of ['zh','en']) for(const key of ['short','question','posed','evolution',p.consistency?'consistencyNote':'bridge']) assert.ok(p[lang][key]?.trim(),p.id+' '+lang+' '+key);
+}
+assert.equal(problemGroups.find(g=>g.consistency).id,'spatiotemporal');
+assert.ok(problems.filter(p=>p.consistency).every(p=>p.group==='spatiotemporal'));
+for(const n of nodes){
+  assert.ok(problems.some(p=>p.id===n.problem) && ['origin','evolve'].includes(n.role),'Problem missing on '+n.id);
+}
+for(const p of problems) assert.ok(nodes.some(n=>n.problem===p.id && n.role==='origin'),'No origin for '+p.id);
+const framework = ['cover','problem-map','tech-lineage','timeline-appendix'];
+for(const s of slides){
+  if(framework.includes(s.id)) assert.ok(!s.problem,s.id);
+  else {
+    assert.ok(problems.some(p=>p.id===s.problem),'Problem missing on slide '+s.id);
+    assert.ok(s.zh.problemNote?.trim() && s.en.problemNote?.trim(),'Problem note missing on '+s.id);
+  }
+}
 const tree=window.AI_ART_LINEAGE;
 const milestones=new Map(tree.points.map(p=>[p.id,p]));
 assert.equal(milestones.size,tree.points.length);

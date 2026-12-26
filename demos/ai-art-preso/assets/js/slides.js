@@ -54,6 +54,17 @@
         tlEmpty: '没有匹配的节点。',
         tlStudioBadge: '原讲稿',
         tlKeyBadge: '核心跃迁',
+        problemPrefix: '问题 · ',
+        problemPillAria: '查看问题路线：',
+        notesProblemLabel: '核心问题',
+        notesPosedLabel: '提出时间',
+        outlineByChapter: '按七章',
+        outlineByProblem: '按九大问题',
+        outlineFramework: '总览与附录',
+        tlAllProblems: '全部问题',
+        tlOriginsOnly: '只看问题提出',
+        tlOriginBadge: '问题提出',
+        tlConsistencyBadge: '多图一致性',
         slideAnnouncePrefix: '第',
         slideAnnounceMid: '页，共',
         slideAnnounceSuffix: '页：'
@@ -105,6 +116,17 @@
         tlEmpty: 'No matching nodes.',
         tlStudioBadge: 'Archive',
         tlKeyBadge: 'Milestone',
+        problemPrefix: 'Task · ',
+        problemPillAria: 'Open problem track: ',
+        notesProblemLabel: 'Core problem',
+        notesPosedLabel: 'Posed',
+        outlineByChapter: 'By chapter',
+        outlineByProblem: 'By problem',
+        outlineFramework: 'Framework & appendix',
+        tlAllProblems: 'All problems',
+        tlOriginsOnly: 'Origins only',
+        tlOriginBadge: 'Origin',
+        tlConsistencyBadge: 'Consistency',
         slideAnnouncePrefix: 'Slide',
         slideAnnounceMid: 'of',
         slideAnnounceSuffix: ':'
@@ -762,6 +784,11 @@
       plate('astra-finish',t('根据反馈改代码，重新渲染','Revise the code and render again'),t('移除多余补光，点亮书架，在桌上加日记和杯子。','Remove excess fill, light the shelves and add a journal and mug.'))
     ],sources:[link('OpenAI · Garden House',astra)]});
 
+  page('problem-map','problem-map',t('问题框架   ·   2013 — 2026','Problem map   ·   2013 — 2026'),
+    t('九个问题，十年追问','Nine questions, ten years'),
+    t('每项技术都在回答一个问题。问题提出之后，多是提速、降本和稳住结果。','Every technique answers a question. After it is posed, most work makes the answer faster, cheaper and steadier.'),
+    t('先看三组问题。二维像素回答怎样看懂、切分和生成。语言与控制回答怎样用文字、线稿和少量作品指挥生成。三维、视频和世界模型共用一个难点：换了视角、换了帧、转身再回头，同一个东西还是不是它？这就是多图一致性，也叫不变性与等变性。点开任一问题，看它何时提出、之后优化了什么，再跳到本课件的相关页、技术谱系或年表。','Start with the three groups. 2D pixels ask how to see, segment and generate. Language and control ask how text, drawings and a few personal works can steer generation. 3D, video and world models share one difficulty: after a change of view, a new frame or a turn and a return, is it still the same thing? That is multi-view consistency, also called invariance and equivariance. Open any problem to see when it was posed, what later work improved, and jump to its slides, the lineage chart or the timeline.'));
+
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉技术的分支与交汇','Branches of visual AI'),
     t('沿时间轴从左向右看，前两段时间经过压缩。','Read left to right. The first two intervals are compressed.'),
@@ -771,4 +798,59 @@
     t("图像、视频与三维技术年表","Image, video and 3D timeline"),
     t("1989–2026 年的论文、作品与技术发布记录。","Papers, projects and releases from 1989 to 2026."),
     t("年表按起始年份归类。原讲稿标签包括讲稿中引用的研究和外部案例。","Entries are grouped by starting year. Archive tags include research and external examples referenced in the original lecture."));
+
+  // Which question each page answers. Note: [id, problem, zh, en].
+  const slideProblems = [
+    ['huizao-comparison','image-gen','借用识别网络的多层特征，把手绘建筑图的画风迁移到卫星影像上。','Features learned for recognition carry a hand-drawn style onto a satellite image.'],
+    ['bricks-vs-seed','recognition','区分“写规则让电脑照做”和“从样本里学规律”两种做法。','Contrasts writing explicit rules with learning patterns from examples.'],
+    ['cnn-anatomy','recognition','卷积和最大池化怎样把明暗变化记成可以平移识别的特征。','How convolution and max pooling turn brightness changes into features that work wherever they appear.'],
+    ['deepdream-2015','image-gen','反过来放大识别网络内部的特征，识别器第一次成了画图工具。','Amplifying features inside a classifier turned a recognizer into an image maker for the first time.'],
+    ['sciarc-nst-overview','image-gen','内容图不变，轮流换风格图，测试特征能否把构图和材质分开。','One content photo and eight style images test whether features can separate composition from material.'],
+    ['facade-study','image-gen','风格迁移之后，窗洞这类结构还能保留多少。','How much structure, such as window openings, survives a style transfer.'],
+    ['sciarc-nst-triptych','image-gen','并排看内容图、浮雕纹理和合成结果，观察跨材质的迁移。','Content, relief texture and result side by side show a transfer across materials.'],
+    ['relief-lens','image-gen','放大早期风格迁移的高频纹理，看边缘和细节的极限。','Zooming into early style transfer shows its limits in fine texture and edges.'],
+    ['super-resolution-studio','image-gen','低清图像怎样补出合理的细节：插值、GAN、Transformer 各有办法。','How to fill in plausible detail for a low-resolution image: interpolation, GAN and Transformer each try.'],
+    ['gan-studio','image-gen','2014 年提出：不写画图规则，让生成器和判别器互相博弈来逼近真实图像。','Posed in 2014: no drawing rules, only a generator and a discriminator competing towards real images.'],
+    ['gan-critique','image-gen','DCGAN 用卷积网络把对抗训练稳住，噪声逐步长出清晰笔画。','DCGAN used convolutions to steady adversarial training, so strokes emerge from noise.'],
+    ['unsupervised','image-gen','把大量档案压进潜空间，生成模型成了建筑尺度的实时影像装置。','Archives compressed into a latent space become a real-time image installation at architectural scale.'],
+    ['biggan-morph','image-gen','分辨率翻倍，显存按平方增长：这个瓶颈解释了后来为何转向潜空间。','Doubling resolution quadruples memory. This bottleneck explains the later shift to latent space.'],
+    ['3dgan-tower','depth-3d','2016 年起把对抗生成从像素推进到体素，直接得到可以搭建的形体。','From 2016, adversarial generation moved from pixels to voxels and produced forms that can be built.'],
+    ['3dgan-fabrication','depth-3d','把生成的离散体素翻译成机械臂能装配的真实构件。','Generated voxels are translated into parts a robot arm can assemble.'],
+    ['cyclegan-studios','control','2017 年提出：没有成对样本，也能用循环一致性学会跨域转换。','Posed in 2017: cycle consistency lets a model translate between domains without paired examples.'],
+    ['cyclegan-kinch','control','在没有配对的卫星地貌和古典绘画之间转换，检验空间尺度的迁移。','Translating between unpaired satellite terrain and classical painting tests how spatial scale transfers.'],
+    ['depth-human-vs-ai','depth-3d','只看一张照片，怎样估计物体前后远近：2018 年提出，2024 年更稳。','How to estimate near and far from one photo: posed in 2018 and made steadier by 2024.'],
+    ['cave-views','depth-3d','把单图深度图推拉成浮雕，检验二维深度和三维表面之间的落差。','A single-image depth map is pushed into relief to test the gap between 2D depth and a 3D surface.'],
+    ['depth-cave-and-print','depth-3d','引擎实时绘制已知几何，世界模型则预测动作的后果。两种做法对照着看。','An engine renders known geometry, while a world model predicts the result of an action. Compare the two.'],
+    ['aerial','video','把静态风格迁移用到航拍视频，立刻遇到逐帧处理的闪烁。','Applying still-image style transfer to aerial video immediately meets frame-by-frame flicker.'],
+    ['deep-hallucination-video','video','画面怎样在时间里连贯：光流估计位移，风格迁移上色，超分补细节。','How to keep imagery coherent over time: flow estimates motion, style transfer paints, super-resolution adds detail.'],
+    ['hall-frames','video','逐帧看门框和墙纹的位移，光流怎样让相邻帧保持一致。','Frame by frame, door lintels and wall textures show how optical flow keeps neighbouring frames consistent.'],
+    ['photogrammetry-limit','depth-3d','视频帧和三维重建共用多视角视差与对应点，这是多图一致性的前提。','Video frames and 3D reconstruction share multi-view parallax and matched points, the premise of multi-view consistency.'],
+    ['vqgan-clip-venice','text-to-image','2021 年的拐点：借 CLIP 的图文共享空间，第一次用一句话的分数引导生成。','The 2021 turning point: CLIP’s shared image-text space let one sentence score and guide generation.'],
+    ['latent-diffusion','text-to-image','从慢速迭代走向潜空间扩散，文生图的算力和画质同时改善。','From slow iteration to latent diffusion: text-to-image improved in both cost and quality.'],
+    ['stable-diffusion','control','图生图用草图透视当起点，让已有图像来引导去噪。','Image-to-image starts from a perspective sketch and lets an existing image guide denoising.'],
+    ['carved-rooms','text-to-image','同一句提示批量出方案，看纯文字在多样性和精确控制之间的张力。','One prompt yields many options and shows the tension between variety and precise control.'],
+    ['sora-rooms','video','从静态木雕卧室走向端到端视频，看镜头移动时空间结构怎样变。','From still carved bedrooms to end-to-end video: how does spatial structure change as the camera moves?'],
+    ['blocks','text-to-image','用扩图把一张图延成连续庭院，检验跨画幅的透视和色彩。','Outpainting extends one image into a continuous garden and tests perspective and colour across frames.'],
+    ['controlnet','control','2023 年提出：把线稿注入扩散过程，锁定构图，再自由换材质和光照。','Posed in 2023: inject line art into diffusion to fix composition while changing material and light.'],
+    ['lora-studio','control','LoRA 降本：冻结底模，只用少量照片或轴测图定制个人画法。','LoRA cuts cost: freeze the base model and customize a style from a few photos or axonometrics.'],
+    ['sam','segmentation','定位与分割的演进：2015 YOLO 框选，2017 Mask R-CNN 蒙版，2023 SAM 提示分割。','Detection and segmentation over time: YOLO boxes in 2015, Mask R-CNN masks in 2017, promptable SAM in 2023.'],
+    ['multimodal-web','control','比较四种引导方式的成本：一张风格图、完整数据集、LoRA 加线稿、参考图加指令。','Compares the cost of four ways to guide a model: one style image, a dataset, LoRA with a drawing, and a reference plus instruction.'],
+    ['masterpiece','video','端到端视频模型成熟前的商业做法：扩散生成与传统合成配合。','A commercial workaround before end-to-end video models: diffusion generation combined with conventional compositing.'],
+    ['sora','video','端到端视频模型做建筑空间，东京街景逐帧检验遮挡和切镜后的一致性。','End-to-end video models explore architectural space, and Tokyo Walk is checked frame by frame for consistency after occlusion and cuts.'],
+    ['capture-views','depth-3d','新视角合成的共同前提：重叠拍摄、估计机位、跨视角对应。','What novel-view synthesis shares: overlapping photos, estimated camera poses and cross-view correspondence.'],
+    ['three-gen-3d','depth-3d','激光扫描、摄影测量和 2020 年 NeRF 的新视角渲染，三种办法对照。','Laser scanning, photogrammetry and the 2020 NeRF compared on how they render new views.'],
+    ['splat','depth-3d','3DGS 把辐射场做成实时渲染，移动的猫则说明多图一致性被破坏时拟合会失败。','3DGS made radiance fields render in real time, and the moving cat shows fitting fails when multi-view consistency breaks.'],
+    ['feedforward-3d','depth-3d','不用环拍：Tripo 和 TripoSR 从一张插画几秒内推出完整网格，包括看不见的背面。','No orbit capture needed: Tripo and TripoSR infer a full mesh, including the hidden back, from one illustration in seconds.'],
+    ['world-model-def','world','世界模型的标尺：镜头转走再回来，先前刷的蓝漆还在吗。','A yardstick for world models: after the camera turns away and back, is the blue paint still there?'],
+    ['lingbot','world','实时交互：观众选路线，LingBot 2 随动作持续生成连贯的秀场。','Real-time interaction: the audience picks a route and LingBot 2 keeps generating a coherent runway.'],
+    ['world-model-tracks','world','世界模型的几个方向：文字漫游和导演（HappyOyster）、声画同步（Genie 4）、单图空间（Atlas）。','Several directions for world models: roaming and directing (HappyOyster), synchronized sound (Genie 4) and a space from one image (Atlas).'],
+    ['astra-blender','world','工具闭环：写代码、用引擎建模、看渲染再改，用程序守住三维状态。','A tool loop: write code, build in an engine, review renders and revise, so a program holds the 3D state.']
+  ];
+  for (const [id, problem, zh, en] of slideProblems) {
+    const slide = slides.find(s => s.id === id);
+    if (!slide) throw new Error('Unknown slide ' + id);
+    slide.problem = problem;
+    slide.zh.problemNote = zh;
+    slide.en.problemNote = en;
+  }
 })();

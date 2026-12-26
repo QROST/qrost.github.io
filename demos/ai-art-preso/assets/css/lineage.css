@@ -51,10 +51,12 @@
 }
 @media print{
  .lineage .faint,.lineage.picked .lineage-tag{opacity:1}
- .lineage .lineage-reset,.lineage .lineage-detail,.lineage .lineage-source,.lineage .secondary{display:none}
+ .lineage .lineage-reset,.lineage .lineage-problem-select,.lineage .lineage-detail,.lineage .lineage-source,.lineage .secondary{display:none}
  .lineage .lineage-key[hidden]{display:flex}
 }
 .lineage-view .lineage-hint {font-size:16px;font-weight:500;fill:var(--muted)}
 .lineage.picked .lineage-hint{opacity:.18}
+.lineage-problem-select{font:inherit;font-weight:600;max-width:12em;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:.25em .4em;cursor:pointer}
+.lineage-role-tag{margin-right:.8em;padding:.05em .5em;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .lineage-buffer{stroke:var(--surface);fill:none;stroke-width:7px}
 .lineage.picked .faint .lineage-buffer{display:none}

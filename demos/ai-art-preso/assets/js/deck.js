@@ -62,8 +62,19 @@
     tlLane: 'all',
     tlEra: 'all',
     tlStudio: false,
-    tlQuery: ''
+    tlQuery: '',
+    activeProblem: 'image-gen',
+    lineageProblem: 'all',
+    tlProblem: 'all',
+    tlOrigins: false,
+    outlineMode: 'chapter'
   };
+  var problemList = timelineData.problems || [];
+  var problemById = function (id) { return problemList.find(function (p) { return p.id === id; }); };
+  var slideIndex = function (id) { return deckData.slides.findIndex(function (s) { return s.id === id; }); };
+  var problemMapApi = null;
+  var lineageApi = null;
+  var timelineSync = null;
 
   function readStorage(key) {
     try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -593,6 +604,18 @@
     searchInput.setAttribute('aria-label', ui.tlSearchPlaceholder);
     searchInput.value = state.tlQuery;
 
+    var problemSelect = document.createElement('select');
+    problemSelect.setAttribute('aria-label', ui.tlAllProblems);
+    var allProblemOpt = el('option', '', ui.tlAllProblems);
+    allProblemOpt.value = 'all';
+    problemSelect.appendChild(allProblemOpt);
+    problemList.forEach(function (p) {
+      var opt = el('option', '', p[state.lang].short);
+      opt.value = p.id;
+      problemSelect.appendChild(opt);
+    });
+    problemSelect.value = state.tlProblem;
+
     var laneSelect = document.createElement('select');
     laneSelect.setAttribute('aria-label', ui.tlAllLanes);
     var allLaneOpt = el('option', '', ui.tlAllLanes);
@@ -624,14 +647,20 @@
     studioBtn.type = 'button';
     studioBtn.setAttribute('aria-pressed', String(state.tlStudio));
 
+    var originsBtn = el('button', 'ctrl-btn', ui.tlOriginsOnly);
+    originsBtn.type = 'button';
+    originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
+
     var resetBtn = el('button', 'ctrl-btn', ui.tlReset);
     resetBtn.type = 'button';
 
     var countEl = el('span', 'tl-count');
     toolbar.appendChild(searchInput);
+    toolbar.appendChild(problemSelect);
     toolbar.appendChild(laneSelect);
     toolbar.appendChild(eraSelect);
     toolbar.appendChild(studioBtn);
+    toolbar.appendChild(originsBtn);
     toolbar.appendChild(resetBtn);
     toolbar.appendChild(countEl);
 
@@ -647,12 +676,17 @@
       var matches = timelineData.nodes.filter(function (n) {
         if (state.tlLane !== 'all' && n.lane !== state.tlLane) return false;
         if (state.tlStudio && !n.studioWork) return false;
+        if (state.tlProblem !== 'all' && n.problem !== state.tlProblem) return false;
+        if (state.tlOrigins && n.role !== 'origin') return false;
         if (state.tlEra === 'pre2015' && n.year >= 2015) return false;
         if (state.tlEra === '2015-2019' && (n.year < 2015 || n.year > 2019)) return false;
         if (state.tlEra === '2020-2023' && (n.year < 2020 || n.year > 2023)) return false;
         if (state.tlEra === '2024-2026' && n.year < 2024) return false;
         if (q) {
+          const track = problemById(n.problem);
           const terms = [n.zh.name,n.en.name,n.org,n.date,n.zh.summary,n.en.summary,n.zh.delta,n.en.delta];
+          if (track) terms.push(track.zh.short, track.en.short, track.zh.question, track.en.question);
+          if (n.consistency) terms.push('多图一致性 不变性 等变性 consistency invariance equivariance');
           if (!terms.some(term=>searchable(term).includes(q))) return false;
         }
         return true;
@@ -672,12 +706,14 @@
         metaCol.appendChild(el('span', 'tl-tag', n.date + ' · ' + (state.lang === 'en' ? lane.en : lane.zh)));
         metaCol.appendChild(el('h3', '', copy.name));
         metaCol.appendChild(el('span', 'tl-org', n.org));
-        if (n.studioWork || n.key) {
-          var badges = el('div', 'tl-badges');
-          if (n.studioWork) badges.appendChild(el('span', 'tl-badge is-studio', ui.tlStudioBadge));
-          if (n.key) badges.appendChild(el('span', 'tl-badge', ui.tlKeyBadge));
-          metaCol.appendChild(badges);
-        }
+        var track = problemById(n.problem);
+        var badges = el('div', 'tl-badges');
+        if (track) badges.appendChild(el('span', 'tl-badge is-problem', track[state.lang].short));
+        if (n.role === 'origin') badges.appendChild(el('span', 'tl-badge is-origin', ui.tlOriginBadge));
+        if (n.consistency) badges.appendChild(el('span', 'tl-badge is-consistency', ui.tlConsistencyBadge));
+        if (n.studioWork) badges.appendChild(el('span', 'tl-badge is-studio', ui.tlStudioBadge));
+        if (n.key) badges.appendChild(el('span', 'tl-badge', ui.tlKeyBadge));
+        if (badges.children.length) metaCol.appendChild(badges);
 
         var bodyCol = el('div', 'tl-node-body');
         bodyCol.appendChild(el('p', '', copy.summary));
@@ -705,17 +741,31 @@
       studioBtn.setAttribute('aria-pressed', String(state.tlStudio));
       updateList();
     });
+    problemSelect.addEventListener('change', function () { state.tlProblem = problemSelect.value; updateList(); });
+    originsBtn.addEventListener('click', function () {
+      state.tlOrigins = !state.tlOrigins;
+      originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
+      updateList();
+    });
     resetBtn.addEventListener('click', function () {
       state.tlLane = 'all';
       state.tlEra = 'all';
       state.tlStudio = false;
+      state.tlOrigins = false;
+      state.tlProblem = 'all';
       state.tlQuery = '';
-      searchInput.value = '';
-      laneSelect.value = 'all';
-      eraSelect.value = 'all';
-      studioBtn.setAttribute('aria-pressed', 'false');
-      updateList();
+      timelineSync();
     });
+    // Bring the controls in line with the stored filters, for example after a jump from P46.
+    timelineSync = function () {
+      searchInput.value = state.tlQuery;
+      problemSelect.value = state.tlProblem;
+      laneSelect.value = state.tlLane;
+      eraSelect.value = state.tlEra;
+      studioBtn.setAttribute('aria-pressed', String(state.tlStudio));
+      originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
+      updateList();
+    };
 
     container.appendChild(toolbar);
     container.appendChild(list);
@@ -1385,6 +1435,19 @@
     var topRow = el('div', 'slide-top-row');
     topRow.appendChild(el('span', 'slide-kicker', copy.kicker));
     (copy.sources || []).forEach(function (s) { topRow.appendChild(sourceLink(s.label, s.url)); });
+    var slideProblem = slide.problem && problemById(slide.problem);
+    if (slideProblem) {
+      var pillText = ui.problemPrefix + slideProblem[lang].short;
+      var pill = control(pillText, function () {
+        state.activeProblem = slideProblem.id;
+        if (problemMapApi) problemMapApi.select(slideProblem.id);
+        goToSlide(slideIndex('problem-map'));
+      }, 'problem-pill');
+      pill.style.setProperty('--problem-color', 'var(--lane-' + slideProblem.lane + ')');
+      pill.setAttribute('aria-label', pillText + ' (' + slideProblem.posedYear + ')');
+      pill.title = ui.problemPillAria + slideProblem[lang].short;
+      topRow.appendChild(pill);
+    }
     if (slide.act) topRow.appendChild(el('span', 'act-pill', slide.act[lang] + '  /  ' + String(idx + 1).padStart(2,'0')));
     if (hasPending(copy)) topRow.appendChild(el('strong','temp-tag','TEMP'));
     header.appendChild(topRow);
@@ -1793,8 +1856,34 @@
       buildResolution(body,copy,en);
     } else if (slide.layout === 'studio-loop') {
       buildStudioLoop(body,copy,en);
+    } else if (slide.layout === 'problem-map') {
+      problemMapApi = window.AI_ART_PROBLEMS.mount(body, en, {
+        slides: deckData.slides,
+        timeline: timelineData,
+        activeProblem: state.activeProblem,
+        onSelectProblem: function (id) { state.activeProblem = id; },
+        onGoSlide: goToSlide,
+        onOpenLineage: function (id) {
+          state.lineageProblem = id;
+          if (lineageApi) lineageApi.selectProblem(id);
+          goToSlide(slideIndex('tech-lineage'));
+        },
+        onOpenTimeline: function (id) {
+          state.tlProblem = id;
+          state.tlLane = 'all';
+          state.tlEra = 'all';
+          state.tlStudio = false;
+          state.tlOrigins = false;
+          state.tlQuery = '';
+          if (timelineSync) timelineSync();
+          goToSlide(slideIndex('timeline-appendix'));
+        }
+      });
     } else if (slide.layout === 'lineage') {
-      window.AI_ART_LINEAGE.mount(body,en);
+      lineageApi = window.AI_ART_LINEAGE.mount(body, en, {
+        initialProblem: state.lineageProblem,
+        onProblemChange: function (id) { state.lineageProblem = id; }
+      });
     } else if (slide.layout === 'timeline') {
       renderTimelineSection(body);
     }
@@ -1804,6 +1893,12 @@
     if (copy.notes) {
       var notes = el('aside', 'slide-notes');
       notes.hidden = !state.notes;
+      if (slideProblem) {
+        var focus = el('p', 'notes-problem');
+        focus.appendChild(el('strong', '', ui.notesProblemLabel + ' · ' + slideProblem[lang].short + ' (' + ui.notesPosedLabel + ' ' + slideProblem.posedYear + ')'));
+        focus.appendChild(document.createTextNode(' ' + slideProblem[lang].question + (copy.problemNote ? ' — ' + copy.problemNote : '')));
+        notes.appendChild(focus);
+      }
       notes.appendChild(el('span', 'slide-notes-label', ui.notesHeading));
       notes.appendChild(document.createTextNode(copy.notes));
       article.appendChild(notes);
@@ -1914,21 +2009,48 @@
   function renderOutline() {
     if (!outlineBody) return;
     outlineBody.replaceChildren();
+    var ui = deckData.ui[state.lang];
+
+    var modes = el('div', 'outline-mode-tabs');
+    [['chapter', ui.outlineByChapter], ['problem', ui.outlineByProblem]].forEach(function (mode) {
+      var tab = control(mode[1], function () { state.outlineMode = mode[0]; renderOutline(); }, 'ctrl-btn');
+      tab.setAttribute('aria-pressed', String(state.outlineMode === mode[0]));
+      modes.appendChild(tab);
+    });
+    outlineBody.appendChild(modes);
 
     var groups = [];
     var groupMap = {};
-    deckData.slides.forEach(function (slide, idx) {
-      var actId = slide.act ? slide.act.id : 'other';
-      if (!groupMap[actId]) {
-        groupMap[actId] = { title: slide.act ? slide.act[state.lang] : '', items: [] };
-        groups.push(groupMap[actId]);
-      }
-      groupMap[actId].items.push({ slide: slide, idx: idx });
-    });
+    if (state.outlineMode === 'problem') {
+      problemList.forEach(function (p, order) {
+        var copy = p[state.lang];
+        groupMap[p.id] = {
+          title: String(order + 1).padStart(2, '0') + ' · ' + copy.short + ' (' + p.posedYear + ')',
+          note: copy.question,
+          items: []
+        };
+        groups.push(groupMap[p.id]);
+      });
+      groupMap.other = { title: ui.outlineFramework, items: [] };
+      groups.push(groupMap.other);
+      deckData.slides.forEach(function (slide, idx) {
+        groupMap[slide.problem || 'other'].items.push({ slide: slide, idx: idx });
+      });
+    } else {
+      deckData.slides.forEach(function (slide, idx) {
+        var actId = slide.act ? slide.act.id : 'other';
+        if (!groupMap[actId]) {
+          groupMap[actId] = { title: slide.act ? slide.act[state.lang] : '', items: [] };
+          groups.push(groupMap[actId]);
+        }
+        groupMap[actId].items.push({ slide: slide, idx: idx });
+      });
+    }
 
     groups.forEach(function (grp) {
       var sec = el('section', '');
       if (grp.title) sec.appendChild(el('h2', 'outline-act-title', grp.title));
+      if (grp.note) sec.appendChild(el('p', 'outline-act-note', grp.note));
       var ul = el('ol', 'outline-list');
       grp.items.forEach(function (entry) {
         var li = document.createElement('li');
