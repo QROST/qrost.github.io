@@ -205,7 +205,7 @@
     return figure;
   }
 
-  // Only visible local studies play. Long-view and print rendering also build
+  // Only visible studio films play. Long-view and print rendering also build
   // offscreen pages, so assigning every source at construction is too early.
   const activities = new Map();
   let printing = false;
@@ -269,7 +269,8 @@
     const prompt = en ? 'Play both' : '同步播放';
     posters.forEach(p=>p.querySelector('.film-play').textContent = '▶  '+prompt);
     const swap = ()=>{
-      if (!other.hasAttribute('src')) {
+      if (!other.hasAttribute('src') || other.error) {
+        other.closest('.film-stage').querySelector('.film-message').hidden = true;
         other.src = other.dataset.url;
         other.hidden = false;
         posters[1].hidden = true;
@@ -286,7 +287,8 @@
     }
     posters[1].addEventListener('click',event=>{
       event.stopImmediatePropagation();
-      posters[0].click();
+      if (!master.paused && other.error) follow();
+      else posters[0].click();
     },true);
     master.addEventListener('play',follow);
     master.addEventListener('playing',follow);
@@ -299,14 +301,16 @@
     other.addEventListener('click',()=>master.paused ? master.play().catch(()=>{}) : master.pause());
   }
 
-  // Classroom files stay outside Git. On the public site the poster links to the work.
+  // Archives carry their own media. Only the published site loads Release assets.
+  const releaseRoot = 'https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/';
+  const onPages = location.origin === 'https://qrost.github.io' && !document.body.dataset.mediaRoot;
+  const mediaRoot = document.body.dataset.mediaRoot ||
+    (location.protocol === 'file:' ? 'tmp/class-media/' : onPages ? releaseRoot : '');
+  const studioFilms = new Set(document.body.dataset.films.split(' '));
   function buildFilm(figure, exhibit) {
     const en = state.lang === 'en';
-    const bundled = document.body.dataset.films?.split(' ');
-    // The packer reads the manifest too. Pages does not ship the private video folder.
-    const local = (location.protocol === 'file:' || !!document.body.dataset.mediaRoot) &&
-      (!bundled || bundled.includes(exhibit.film));
-    if (!local && window.AI_ART_ONLINE?.has(exhibit.film)) {
+    const playable = !!mediaRoot && studioFilms.has(exhibit.film);
+    if (!playable && window.AI_ART_ONLINE?.has(exhibit.film)) {
       window.AI_ART_ONLINE.mount(figure,exhibit,en,()=>pauseFilms(stage,figure));
       // Unload external players when they leave the screen. Restart only on request.
       watchMotion(figure,()=>{},()=>window.AI_ART_ONLINE.stop(figure));
@@ -316,18 +320,18 @@
     const caption = el('figcaption','placard');
     const actions = el('div','film-actions');
     const source = sourceLink(exhibit.linkLabel || (en ? 'Original' : '原片'),exhibit.sourceUrl);
-    const poster = control('',local ? ()=>play() : ()=>openLightbox(exhibit,exhibit.src),'film-poster');
+    const poster = control('',playable ? ()=>play() : ()=>openLightbox(exhibit,exhibit.src),'film-poster');
     const image = el('img');
     const video = el('video');
     const label = en ? 'Play' : '播放';
     const status = el('span','film-message');
     figure.classList.add('film-card');
     figure.dataset.film = exhibit.film;
-    if (!local) poster.classList.add('studio-still');
+    if (!playable) poster.classList.add('studio-still');
     image.src = exhibit.src;
     image.alt = exhibit.title;
     poster.append(image);
-    if (local) poster.append(el('span','film-play','▶  '+label));
+    if (playable) poster.append(el('span','film-play','▶  '+label));
     else poster.setAttribute('aria-label',exhibit.title+' · '+deckData.ui[state.lang].zoomHint);
     status.setAttribute('role','status');
     status.hidden = true;
@@ -359,22 +363,22 @@
       comparison.append(strip);
       figure.append(comparison,caption);
     } else figure.append(area,caption);
-    if (local || new URL(exhibit.sourceUrl).hostname === 'www.youtube.com') {
+    if (playable || new URL(exhibit.sourceUrl).hostname === 'www.youtube.com') {
       exhibit.cues.forEach(cue=>{
         const time = String(Math.floor(cue.time / 60)).padStart(2,'0') + ':' +
           String(Math.round(cue.time % 60 * 100) / 100).replace(/^(\d)(?=\.|$)/,'0$1');
         const button = control(time+' '+cue.label,()=>{
-          if (local) return play(cue.time);
+          if (playable) return play(cue.time);
           const youtube = new URL(exhibit.sourceUrl);
           youtube.searchParams.set('t',Math.floor(cue.time)+'s');
           window.open(youtube.href,'_blank','noopener,noreferrer');
         });
-        if (!local) button.title = en ? 'Open on YouTube' : '在 YouTube 查看';
+        if (!playable) button.title = en ? 'Open on YouTube' : '在 YouTube 查看';
         if (cue.ai) button.classList.add('ai-cue');
         actions.appendChild(button);
       });
     }
-    if (!local) return figure;
+    if (!playable) return figure;
 
     video.controls = true;
     video.muted = video.defaultMuted = true;
@@ -383,9 +387,29 @@
     video.hidden = true;
     video.preload = 'none';
     video.poster = exhibit.src;
-    video.dataset.url = (document.body.dataset.mediaRoot || 'tmp/class-media/') + exhibit.film + '.mp4';
+    video.dataset.url = mediaRoot + exhibit.film + '.mp4';
     video.setAttribute('aria-label',exhibit.title);
     area.appendChild(video);
+    if (onPages) {
+      // Keep the poster visible while a Release redirect or a new range loads.
+      const loading = el('span','film-loading',en ? 'Loading video…' : '正在加载视频…');
+      loading.setAttribute('role','status');
+      loading.hidden = true;
+      area.appendChild(loading);
+      let timer;
+      const clear = ()=>{
+        clearTimeout(timer);
+        loading.hidden = true;
+      };
+      const wait = ()=>{
+        clear();
+        timer = setTimeout(()=>{
+          if (area.isConnected && !video.paused && !video.error && video.readyState < 3) loading.hidden = false;
+        },3000);
+      };
+      for (const event of ['loadstart','waiting']) video.addEventListener(event,wait);
+      for (const event of ['canplay','playing','pause','error','emptied']) video.addEventListener(event,clear);
+    }
     if ((document.fullscreenEnabled && video.requestFullscreen) || video.webkitEnterFullscreen) {
       const title = en ? 'Play fullscreen' : '全屏播放';
       const expand = control('⛶',()=>{
@@ -405,6 +429,13 @@
     function unavailable() {
       video.hidden = true;
       poster.hidden = false;
+      if (onPages) {
+        poster.querySelector('.film-play').textContent = en ? '↻  Retry' : '↻  重试';
+        status.textContent = en ? 'Video unavailable. ' : '暂时无法播放。';
+        status.append(sourceLink(en ? 'Download MP4' : '下载 MP4',video.dataset.url));
+        status.hidden = false;
+        return;
+      }
       status.textContent = exhibit.linkLabel
         ? (en ? 'Please open the extracted folder with all media files.' : '请从完整解压后的课件目录播放。')
         : (en ? 'Local playback unavailable. Open the original below.' : '本地影片无法播放，请用下方「原片」链接。');
@@ -413,7 +444,7 @@
     }
     function prepare() {
       status.hidden = true;
-      if (!video.hasAttribute('src')) {
+      if (!video.hasAttribute('src') || video.error) {
         video.preload = 'auto';
         video.src = video.dataset.url;
       }
@@ -2017,6 +2048,11 @@
       tab.setAttribute('aria-pressed', String(state.outlineMode === mode[0]));
       modes.appendChild(tab);
     });
+    if (onPages) {
+      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 418 MB' : '离线包 · 418 MB',
+        releaseRoot + 'AI-Art-Preso-48.zip');
+      modes.appendChild(archive);
+    }
     outlineBody.appendChild(modes);
 
     var groups = [];

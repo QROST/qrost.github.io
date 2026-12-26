@@ -1,7 +1,7 @@
 const {test,expect} = require('@playwright/test');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-// CI exercises the same HTTP pages as the public site. Opt in to the classroom
+// CI checks the preview and simulates Pages without network access. Opt in to the classroom
 // media tests in a checkout with the original, untracked tmp/class-media files.
 const localMedia = process.env.AI_ART_LOCAL_MEDIA === '1';
 const startURL = localMedia ? pathToFileURL(path.join(__dirname,'../index.html')).href : '/demos/ai-art-preso/index.html';
@@ -256,6 +256,51 @@ test('studio media fills the outline, tabs and matched screens',async({page})=>{
     }
     if(view.width>900) expect(Math.abs(frames[0].height-frames[1].height)).toBeLessThanOrEqual(1);
   }
+});
+
+test('Pages loads a visible studio film from the release and offers retry and downloads',async({page})=>{
+  const origin='https://qrost.github.io';
+  const release='https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/';
+  const requested=[];
+  // Serve the checkout at its public origin without contacting Pages or GitHub.
+  await page.route(origin+'/demos/ai-art-preso/**',async route=>{
+    const name=new URL(route.request().url()).pathname.split('/ai-art-preso/')[1];
+    if(!/^(index\.html|favicon\.svg|assets\/[a-z0-9./-]+)$/.test(name)||name.includes('..')) return route.abort();
+    return route.fulfill({path:path.join(__dirname,'..',name)});
+  });
+  let disconnect;
+  const pending=new Promise(resolve=>{disconnect=resolve;});
+  await page.route('https://github.com/**',async route=>{
+    requested.push(route.request().url());
+    await pending;
+    return route.abort('internetdisconnected');
+  });
+  await page.goto(origin+'/demos/ai-art-preso/index.html');
+  await page.locator('#outline-toggle').click();
+  const zip=page.locator('#outline-body a[href$=".zip"]');
+  await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-48.zip');
+  await expect(zip).toBeVisible();
+  await page.keyboard.press('Escape');
+  expect(requested).toEqual([]);
+  await show(page,'lora-studio');
+  await page.locator('article .era-tabs').first().locator('button').nth(1).click();
+  const card=page.locator('[data-film=library-lora]');
+  const film=release+'library-lora.mp4';
+  try {
+    await expect(card.locator('.film-loading')).toBeVisible();
+  } finally { disconnect(); }
+  await expect(card.locator('.film-loading')).toBeHidden();
+  await expect(card.locator('.film-message a')).toHaveAttribute('href',film);
+  await expect(card.locator('.film-message')).toBeVisible();
+  await expect(card.locator('.film-poster')).toContainText('重试');
+  expect(requested).toEqual([film]);
+  await card.locator('.film-poster').click();
+  await expect.poll(()=>requested.length).toBe(2);
+  expect(requested[1]).toBe(film);
+  await expect(card.locator('.film-message')).toBeVisible();
+  await show(page,'masterpiece');
+  await expect(page.locator('[data-film=coke].online-film')).toBeVisible();
+  expect(requested).toHaveLength(2);
 });
 
 test('film posters work without media files and still selection survives tab changes', async({page})=>{
@@ -1008,7 +1053,15 @@ test('local videos start muted, repeat together and stop after navigation',async
   for(const video of videos)expect(await video.evaluate(v=>v.paused)).toBe(true);
   await page.locator('#mode-toggle').click();
   await expect(page.locator('.slide-card video[src]')).toHaveCount(0);
-  await page.locator('#slide-3dgan-fabrication').scrollIntoViewIfNeeded();
+  // In the narrow scroll layout earlier lazy images change the target's Y offset.
+  const pair=page.locator('#slide-3dgan-fabrication .two-up-grid');
+  await pair.evaluate(async grid=>{
+    const above=Array.from(document.images).filter(im=>im.compareDocumentPosition(grid)&Node.DOCUMENT_POSITION_FOLLOWING);
+    await Promise.all(above.map(im=>{im.loading='eager';return im.decode();}));
+    grid.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  await expect(pair.locator('video').first()).toBeInViewport();
+  await expect(pair.locator('video').last()).toBeInViewport();
   await expect.poll(()=>page.locator('#slide-3dgan-fabrication video').evaluateAll(arr=>arr.filter(x=>!x.paused).length)).toBe(2);
   await page.locator('#slide-cover').scrollIntoViewIfNeeded();
   await expect.poll(()=>page.locator('article video').evaluateAll(arr=>arr.filter(x=>!x.paused).length)).toBe(0);

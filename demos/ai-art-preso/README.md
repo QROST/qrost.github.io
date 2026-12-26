@@ -6,7 +6,9 @@
 
 双击 [index.html](index.html) 即可放映。**F** 全屏，**O** 目录，**N** 讲稿，**M** 切换长卷。方向键翻页，选中滑杆后用方向键调整。长卷阅读时，目录和地址栏跟随当前页。点图后按窗口大小显示全图。再点图中的细节或按 **2×** 放大，可拖动或滑动查看其他区域。再点一次回到全图，按 **Esc** 关闭。手机可滑动翻页。打印保留每页当前选项，用封面代替影片，年表按内容分页。
 
-GitHub Pages 版展示工作室影片的静帧，点图可放大。作品图注链接到工作室主页。第三方在线视频可按需播放。原始影片、训练文件和离线 ZIP 留在本地。
+[网页版](https://qrost.github.io/demos/ai-art-preso/)从 [GitHub Release](https://github.com/QROST/qrost.github.io/releases/tag/ai-art-preso-2026.12.26) 按需读取 28 段工作室影片。进入画面的影片会静音播放，移出画面时暂停。若网络中断，可在海报上重试或下载单段 MP4。第三方影片仍在点击后联网。
+
+在目录中点击「离线包」，或[直接下载 ZIP](https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/AI-Art-Preso-48.zip)。完整解压后打开 `index.html` 即可放映，无需另下 MP4。离线包优先读取随包的 `media/`。本机 HTTP 预览保留静帧和作品链接，运行页面测试时无需访问 GitHub。
 
 放映包中有 28 段本地 MP4。进入页面时，画面内的本地影片自动静音播放并循环。第 23 页保留原声，可在播放器里打开声音。切换标签、换页、查看目录、放大图片、打开讲解层或切到其他浏览器标签时，相关影片暂停。关闭弹窗时，只有先前正在播放的本地影片会自动继续。浏览器不允许自动播放时，可点海报起播。第 22 页和第 30 页用第一段的进度条控制两段。第 16 页两段片长不同，各自循环。第 37 页的 Veo 八段顺序播放，结束后从第一段重播。工作室 Instagram 链接统一指向 [@deephallucination](https://www.instagram.com/deephallucination/)。标注 IG 的日期是相应图像或视频的发表日。
 

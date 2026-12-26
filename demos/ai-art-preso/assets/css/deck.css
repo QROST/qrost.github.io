@@ -1394,6 +1394,11 @@ dialog.lightbox-dialog:has(.is-magnified) {
 }
 .film-poster:hover .film-play, .film-poster:focus-visible .film-play { color: #171513; background: #fff; }
 .film-message { align-self: end; font-size: 1rem; }
+.film-message a.source-link { color:inherit; font-size:inherit; text-decoration:underline; }
+.film-loading {
+  position:absolute; top:.7em; left:.7em; padding:.35em .7em; pointer-events:none;
+  color:white; background:#171513ce; font-size:clamp(.8rem,1.4cqw,1rem); border-radius:4px;
+}
 .film-card .placard { align-items: center; }
 .film-actions { display: flex; flex-wrap: wrap; gap: .4em; }
 .film-stepper { display:flex; align-items:center; gap:.45em; }
@@ -2491,7 +2496,8 @@ dialog.lightbox-dialog:has(.is-magnified) {
 :is(#slide-3dgan-fabrication,#slide-lingbot) .problem-pill { margin-left:0; }
 #slide-deep-hallucination-video .problem-pill { pointer-events:auto; }
 .notes-problem { margin:0 0 .5em; color:var(--ink); }
-.outline-mode-tabs { display:flex; gap:6px; }
+.outline-mode-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.outline-mode-tabs .source-link { margin-inline-start:auto; white-space:nowrap; }
 .outline-act-note { margin:0 0 6px; font-size:.82rem; color:var(--muted); }
 .tl-badge.is-problem { color:var(--ink); }
 .tl-badge.is-origin { background:var(--accent); border-color:var(--accent); color:var(--surface); }
