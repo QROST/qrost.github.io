@@ -287,6 +287,8 @@ test('Pages loads a visible studio film from the release and offers retry and do
   const card=page.locator('[data-film=library-lora]');
   const film=release+'library-lora.mp4';
   try {
+    await expect(card.locator('video > source[type="video/mp4"]')).toHaveAttribute('src',film);
+    await expect(card.locator('video')).not.toHaveAttribute('src');
     await expect(card.locator('.film-loading')).toBeVisible();
   } finally { disconnect(); }
   await expect(card.locator('.film-loading')).toBeHidden();
@@ -297,6 +299,7 @@ test('Pages loads a visible studio film from the release and offers retry and do
   await card.locator('.film-poster').click();
   await expect.poll(()=>requested.length).toBe(2);
   expect(requested[1]).toBe(film);
+  await expect(card.locator('video > source[type="video/mp4"]')).toHaveCount(1);
   await expect(card.locator('.film-message')).toBeVisible();
   await show(page,'masterpiece');
   await expect(page.locator('[data-film=coke].online-film')).toBeVisible();
@@ -1052,7 +1055,7 @@ test('local videos start muted, repeat together and stop after navigation',async
   await show(page,'cover');
   for(const video of videos)expect(await video.evaluate(v=>v.paused)).toBe(true);
   await page.locator('#mode-toggle').click();
-  await expect(page.locator('.slide-card video[src]')).toHaveCount(0);
+  await expect(page.locator('.slide-card video[src], .slide-card video source[src]')).toHaveCount(0);
   // In the narrow scroll layout earlier lazy images change the target's Y offset.
   const pair=page.locator('#slide-3dgan-fabrication .two-up-grid');
   await pair.evaluate(async grid=>{

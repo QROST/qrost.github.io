@@ -257,6 +257,8 @@
     });
   }
 
+  // The follower in a pair needs the same source setup and retry handling as its leader.
+  const prepareFilm = new WeakMap();
   // One transport drives both retimed aerial clips, including seeks and replay.
   function linkPair(grid, en) {
     const [master, other] = grid.querySelectorAll('video');
@@ -268,26 +270,18 @@
     const posters = grid.querySelectorAll('.film-poster');
     const prompt = en ? 'Play both' : '同步播放';
     posters.forEach(p=>p.querySelector('.film-play').textContent = '▶  '+prompt);
-    const swap = ()=>{
-      if (!other.hasAttribute('src') || other.error) {
-        other.closest('.film-stage').querySelector('.film-message').hidden = true;
-        other.src = other.dataset.url;
-        other.hidden = false;
-        posters[1].hidden = true;
-      }
-    };
     function align() {
       if (other.readyState && Math.abs(master.currentTime-other.currentTime) > .065)
         other.currentTime = master.currentTime;
     }
     function follow() {
-      swap();
+      if (other.hidden) prepareFilm.get(other)();
       align();
       if (other.paused && !master.paused) other.play().catch(()=>{});
     }
     posters[1].addEventListener('click',event=>{
       event.stopImmediatePropagation();
-      if (!master.paused && other.error) follow();
+      if (!master.paused && other.hidden) follow();
       else posters[0].click();
     },true);
     master.addEventListener('play',follow);
@@ -426,7 +420,10 @@
       expand.title = title;
       area.appendChild(expand);
     }
+    let failed = false;
     function unavailable() {
+      failed = true;
+      video.pause();
       video.hidden = true;
       poster.hidden = false;
       if (onPages) {
@@ -444,13 +441,26 @@
     }
     function prepare() {
       status.hidden = true;
-      if (!video.hasAttribute('src') || video.error) {
+      if (failed || (!video.hasAttribute('src') && !video.firstElementChild)) {
+        failed = false;
         video.preload = 'auto';
-        video.src = video.dataset.url;
+        if (onPages) {
+          // Releases redirect to extensionless, application/octet-stream assets.
+          // WebKit needs the MP4 type on <source> before following the redirect.
+          const source = el('source');
+          source.type = 'video/mp4';
+          source.src = video.dataset.url;
+          source.addEventListener('error',()=>{
+            if (source.parentNode === video) unavailable();
+          });
+          video.replaceChildren(source);
+          video.load();
+        } else video.src = video.dataset.url;
       }
       poster.hidden = true;
       video.hidden = false;
     }
+    prepareFilm.set(video,prepare);
     function play(time) {
       prepare();
       if (time !== undefined) video.currentTime = time;
@@ -465,13 +475,15 @@
     // Resume only an automatically suspended film. A manual pause holds its frame.
     let resume = true;
     watchMotion(area,()=>{
-      if (resume && !video.dataset.follower && !video.error) play();
+      if (resume && !video.dataset.follower && !failed) play();
     },()=>{
       if (video.dataset.follower) return;
       resume = !video.paused && !video.ended;
       video.pause();
     });
-    video.addEventListener('error',()=>{if (video.hasAttribute('src')) unavailable();});
+    video.addEventListener('error',()=>{
+      if (video.hasAttribute('src') || video.firstElementChild) unavailable();
+    });
     video.addEventListener('play',()=>{
       if (!figure.isConnected || !motionAllowed() || figure.closest('[inert]')) {
         video.pause();
@@ -960,8 +972,9 @@
       choices.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(j===i)));
       releaseMotion(screen);
       pauseFilms(screen);
-      const previous = screen.querySelector('video[src]');
+      const previous = screen.querySelector('video[data-url]');
       if (previous) {
+        previous.replaceChildren();
         previous.removeAttribute('src');
         previous.load();
       }
