@@ -340,18 +340,18 @@
       sources:[link('BigGAN','https://arxiv.org/pdf/1809.11096v1#page=18')]});
 
   page('3dgan-tower','two-up','2019   ·   3D GAN',
-    t("3D GAN 与木塔的体素模型","3D GAN and a timber tower"),
-    t("我们用棋马训练 3D GAN，从生成的形体中选了一个来搭木塔。","We trained a 3D GAN on chess knights and built one result in timber."),
+    t("用 3D GAN 生成棋马","Generating chess knights with a 3D GAN"),
+    t("我们用不同造型的国际象棋骑士（Knight）训练模型，选出一个做成木块雕塑。","We trained the model on chess knights and built one of its designs with wooden blocks."),
     t("我们用 64 × 64 × 64 个小方块表示实体和空隙。团队从生成的体素形态中选择方案，再根据木条尺寸和搭接方式调整构件。","A 64 × 64 × 64 grid represents solid and empty space. The team selected a generated voxel form and adapted the parts to the timber dimensions and joints."),
-    {exhibits:[plate('voxels-only',t('体素试验与选形','Voxel studies and selection'),team,paper('1610.07584'),'light'),plate('sciarc-3dgan-tower',t('木塔模型','Timber model'),team)]});
+    {exhibits:[plate('voxels-only',t('体素试验与选形','Voxel studies and selection'),team,paper('1610.07584'),'light'),plate('sciarc-3dgan-tower',t('骑士木块雕塑','Knight sculpture in wood'),team)]});
 
   page('3dgan-fabrication','two-up',t('2019   ·   实体制作','2019   ·   Fabrication'),
-    t("机械臂搭木塔","Robotic assembly of a timber tower"),
-    t("机械臂逐层放置木条。转到侧面，能看到长木条如何跨过开口。","A robot stacks timber strips in layers. The side view shows how the longer strips bridge the openings."),
-    t("左侧是装配录像，可以打开近景查看夹具。右侧转台展示横梁两端如何搭在下层木条上。","The close-up in the assembly film shows the gripper. The turntable reveals where each end of a beam rests on the layer below."),
+    t("机械臂搭棋马","A robot builds a chess knight"),
+    t("机械臂逐层叠放木块。转到侧面，能看出骑士的马头、颈部和底座。","A robot stacks the wooden blocks in layers. Look for the knight’s head, neck and base as it turns."),
+    t("左侧记录机械臂逐块搭建骑士雕塑的过程，点开近景可以看夹具。右侧是成品 MD_01 的转台，长木块的两端搭在下层，跨过中间的空隙。","The close-up shows the gripper placing a block. As the finished knight, MD_01, rotates, watch how long pieces bridge gaps in the layer below."),
     {exhibits:[
       {...workFilm('tower-assembly',t('逐层装配','Assembly'),'SCI-Arc · 2019 · 00:39'),still:plate('sciarc-3dgan-robot-arm',t('机械臂与木条','Robotic arm and timber strips'),team)},
-      workFilm('tower-model',t('成品转台','Turntable'),'IG · 2023-10-12')
+      workFilm('tower-model',t('骑士雕塑转台','Knight turntable'),'IG · 2023-10-12')
     ]});
 
   const cycleSource = 'https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html';

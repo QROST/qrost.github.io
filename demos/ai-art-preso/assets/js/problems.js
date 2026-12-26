@@ -57,7 +57,7 @@
       zh: '绘造社 LoRA · 四种引导演变', en: 'DAS LoRA · 4 guidance modes' },
 
     { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', pages: 'P15–16',
-      zh: '3D GAN 棋马体素 · 机械臂木塔', en: '3D GAN knight · Robot tower' },
+      zh: '3D GAN 棋马 · 骑士木块雕塑', en: '3D GAN knight · Wood sculpture' },
     { id: 'l-depth', problem: 'depth-3d', kind: 'work', slide: 'depth-human-vs-ai', pages: 'P19–21',
       zh: '汉堡/洞窟深度 · ZBrush · UE4', en: 'Burger/cave depth · ZBrush · UE4' },
     { id: 'l-3dgs', problem: 'depth-3d', kind: 'work', slide: 'splat', pages: 'P25,38–40',

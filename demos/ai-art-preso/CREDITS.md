@@ -24,7 +24,7 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 | 60–61、75–78 | `aerial-source`、`aerial-paint`、`hall-room`、`photogram-p75-entanglement`、`deep-hallucination-flow`、`hall-middle`、`hall-last` | Addin Cui，[Deep Hallucination](https://www.youtube.com/watch?v=rNTKPqRTXDs) 及相关试验。走廊沿用原稿顺序，未推断帧率 |
 | 64、67–68、70–71 | `stereo-p64-vr`、`photogram-sphere`、`scan-front`、`photogram-fail` | 第 67 页的多视点棋子在课件里改用交互 SVG。第 68 页按 (0, 6) 裁出 801 × 884，圆形放大区来自同一张苹果图。远景默认显示第 71 页的点云原始截图，点击可看全幅 2048 × 588 原图。 |
 | 102–104 | `kinch-p102-domains`、`kinch-p103-patches`、`kinch-p104-result` | Kinch 提供的卫星地貌与博斯《人间乐园》CycleGAN 试验。结果图经过 AI 修复，处理范围见下文 |
-| 109、111、113 | `sciarc-3dgan-tower`、`voxels-only`、`sciarc-3dgan-robot-arm` | Addin Cui & team，SCI-Arc，2019。体素、木塔与机械臂组装 |
+| 109、111、113 | `sciarc-3dgan-tower`、`voxels-only`、`sciarc-3dgan-robot-arm` | Addin Cui & team，SCI-Arc，2019。国际象棋骑士（Knight）的体素模型、木块雕塑与机械臂装配 |
 | 117–118 | `warhol-banana`、`venice-vqgan-banana` | Andy Warhol 香蕉图像及 Ruy Klein 威尼斯双年展项目（2021） |
 
 机械臂近景 `sciarc-3dgan-robot-arm` 取自第 113 页 (0, 0) 起 1300 × 1190。
@@ -143,7 +143,7 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 | 页 | 来源及处理 |
 | --- | --- |
-| 16 | Addin Cui 与合作团队，SCI-Arc。左侧为机械臂装配录像，海报取自 29.75 秒，另保留原讲稿中的机械臂近景。右侧木塔成品 MD_01，IG 2023-10-12。此日期仅适用于成品展示。 |
+| 16 | Addin Cui 与合作团队，SCI-Arc。左侧为机械臂装配录像，海报取自 29.75 秒，另保留原讲稿中的机械臂近景。右侧为骑士木块雕塑 MD_01 的转台，IG 2023-10-12。此日期仅适用于成品展示。 |
 | 19 | Addin Cui，IG 2024-04-23。汉堡手机照片与 Depth Anything 相对深度图分别为同组第 2、1 张，均由 1440 × 1800 等比缩为 1080 × 1350。 |
 | 21 | 工作室 2018 年在 Unreal Engine 4 中体验 ZBrush 球形空间的录屏，约 50 秒。与 [V-JEPA 2](https://arxiv.org/abs/2506.09985) 的联系是今日回看时的比较。 |
 | 22 | 航拍原片前 502 帧和木纹版 251 帧。用蓝色泳池和路口确定大致进度，将右侧每帧对应左侧两帧，均为约 20.94 秒。保留原有宽高比。 |
