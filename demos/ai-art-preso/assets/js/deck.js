@@ -63,7 +63,7 @@
     tlEra: 'all',
     tlStudio: false,
     tlQuery: '',
-    activeProblem: 'image-gen',
+    activeProblem: null,
     lineageProblem: 'all',
     tlProblem: 'all',
     tlOrigins: false,
@@ -2319,7 +2319,7 @@
       stage.addEventListener('touchstart', function (e) {
         touchStartX = null;
         if (state.view !== 'deck' || e.touches.length !== 1) return;
-        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .panorama, .wipe-frame, .sr-curtain-frame')) return;
+        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .pm-view, .panorama, .wipe-frame, .sr-curtain-frame')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });

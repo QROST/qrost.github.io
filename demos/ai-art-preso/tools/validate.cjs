@@ -15,6 +15,15 @@ const diagrams = window.AI_ART_PRESO_DIAGRAMS;
 assert.deepEqual(slides.slice(-4).map(s=>s.id),['astra-blender','problem-map','tech-lineage','timeline-appendix']);
 const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
+const {leaves} = window.AI_ART_PROBLEMS;
+assert.equal(leaves.length,25);
+assert.equal(new Set(leaves.map(l=>l.id)).size,leaves.length);
+for(const l of leaves){
+  assert.ok(problems.some(p=>p.id===l.problem),'Leaf problem missing '+l.id);
+  assert.ok(slides.some(s=>s.id===l.slide),'Leaf slide missing '+l.id);
+  assert.ok(['work','obs'].includes(l.kind) && l.pages && l.zh && l.en,'Invalid leaf '+l.id);
+}
+for(const p of problems) assert.ok(leaves.some(l=>l.problem===p.id),'No tree leaf for '+p.id);
 assert.equal(problems.length,9);
 assert.equal(new Set(problems.map(p=>p.id)).size,9);
 assert.ok(problemGroups.length===3 && problemGroups.every(g=>g.zh && g.en));

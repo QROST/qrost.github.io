@@ -437,7 +437,8 @@ test('inspect the concert hall and review the Blender model',async({page})=>{
   await page.locator('.studio-return').click();
   await expect(page.locator('.studio-preview img')).toHaveAttribute('src',/astra-model/);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#slide-problem-map .pm-card')).toHaveCount(9);
+  await expect(page.locator('#slide-problem-map .pm-problem')).toHaveCount(9);
+  await expect(page.locator('#slide-problem-map .pm-leaf')).toHaveCount(25);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-tech-lineage .lineage-view')).toBeVisible();
   await page.keyboard.press('ArrowRight');
@@ -1286,43 +1287,81 @@ test('small English screens wrap the tree legend and allow horizontal panning in
   }
 });
 
-test('P46 maps nine problems to pages, the lineage chart and the timeline',async({page})=>{
+test('P46 draws a left-to-right tree of problems, studio works and observations',async({page})=>{
   await show(page,'problem-map');
+  const tree=page.locator('#slide-problem-map');
   await expect(page.locator('#slide-counter')).toHaveText('46 / 48');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
-    const cards=page.locator('.pm-card');
-    await expect(cards).toHaveCount(9);
-    await expect(page.locator('.pm-group.is-consistency .pm-card')).toHaveCount(3);
-    await cards.nth(7).click();
-    await expect(cards.nth(7)).toHaveAttribute('aria-pressed','true');
-    await expect(page.locator('.pm-detail-title')).toHaveText(lang==='zh'?'视频生成':'Video Gen');
-    await expect(page.locator('.pm-callout')).toContainText(lang==='zh'?'不变性与等变性':'invariance');
-    await cards.nth(1).click();
-    await expect(page.locator('.pm-callout')).not.toContainText(lang==='zh'?'不变性与等变性':'invariance');
-    for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
-      await page.setViewportSize({width,height});
-      const fits=await page.locator('#slide-problem-map .slide-body').evaluate(b=>b.scrollHeight<=b.clientHeight+2&&b.scrollWidth<=b.clientWidth+2);
-      expect(fits,lang+' '+width).toBe(true);
-    }
     await page.setViewportSize({width:1440,height:900});
+    await expect(tree.locator('.pm-domain')).toHaveCount(3);
+    await expect(tree.locator('.pm-problem')).toHaveCount(9);
+    await expect(tree.locator('.pm-leaf')).toHaveCount(25);
+    await expect(tree.locator('.pm-band-title')).toContainText(lang==='zh'?'不变性与等变性':'invariance');
+    const issues=await tree.evaluate(root=>{
+      const misses=[],bounds=el=>el.getBoundingClientRect();
+      const texts=Array.from(root.querySelectorAll('svg text'));
+      for(const [i,a] of texts.entries()){
+        const A=bounds(a);
+        for(const b of texts.slice(i+1)){
+          const B=bounds(b);
+          if(Math.min(A.right,B.right)>Math.max(A.left,B.left)+1 &&
+             Math.min(A.bottom,B.bottom)>Math.max(A.top,B.top)+1)
+            misses.push(['overlap',a.textContent,b.textContent]);
+        }
+      }
+      const domX=bounds(root.querySelector('.pm-dom-title')).left;
+      const probX=bounds(root.querySelector('.pm-prob-label')).left;
+      const evoX=bounds(root.querySelector('.pm-evo')).left;
+      const leafX=bounds(root.querySelector('.pm-leaf-label')).left;
+      if(!(domX<probX && probX<evoX && evoX<leafX)) misses.push(['order',domX,probX,evoX,leafX]);
+      const bodyBox=bounds(root.querySelector('.slide-body'));
+      for(const g of root.querySelectorAll('.pm-problem,.pm-leaf')){
+        const shape=g.querySelector('circle,polygon');
+        shape.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+        const b=bounds(shape);
+        const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+        if(!hit||hit.closest('.pm-node')!==g) misses.push(['hit',g.dataset.problem||g.dataset.leaf]);
+        if(b.bottom>bodyBox.bottom+2) misses.push(['clip',g.dataset.problem||g.dataset.leaf]);
+      }
+      return misses;
+    });
+    expect(issues,lang).toEqual([]);
   }
-  await page.locator('.pm-card').nth(7).click();
-  await page.locator('.pm-slide-chip',{hasText:'P37'}).click();
-  await expect(page.locator('#slide-sora')).toBeVisible();
-  await show(page,'problem-map');
-  await expect(page.locator('.pm-card').nth(7)).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:/Highlight in lineage/}).click();
+  await page.locator('#lang-toggle').click();
+  await page.setViewportSize({width:1440,height:900});
+  await tree.locator('.pm-problem[data-problem="video"]').click();
+  await expect(tree.locator('.pm-problem[data-problem="video"]')).toHaveAttribute('aria-pressed','true');
+  await expect(tree.locator('.pm-leaf[data-leaf="l-hall"]')).not.toHaveClass(/faint/);
+  await expect(tree.locator('.pm-leaf[data-leaf="l-sam"]')).toHaveClass(/faint/);
+  await expect(tree.locator('.pm-detail')).toContainText('不变性与等变性');
+  await tree.getByRole('button',{name:/在技术谱系查看/}).click();
   const chart=page.locator('#slide-tech-lineage');
   await expect(chart).toBeVisible();
   await expect(chart.locator('.lineage-problem-select')).toHaveValue('video');
-  await expect(chart.locator('.lineage-detail')).toContainText('Video Gen');
-  await expect(chart.locator('[data-point="sora"]')).not.toHaveClass(/faint/);
-  await expect(chart.locator('[data-point="gan"]')).toHaveClass(/faint/);
   await show(page,'problem-map');
-  await page.getByRole('button',{name:/Filter timeline/}).click();
+  await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
   await expect(page.locator('.tl-node')).toHaveCount(5);
+  await show(page,'problem-map');
+  await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
+  await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
+  await expect(tree.locator('.pm-kind-tag')).toHaveText('工作室作品');
+  await tree.getByRole('button',{name:/打开 P23/}).click();
+  await expect(page.locator('#slide-deep-hallucination-video')).toBeVisible();
+  await show(page,'problem-map');
+  await tree.locator('.pm-leaf[data-leaf="l-hall"]').focus();
+  await page.keyboard.press('Escape');
+  await expect(tree.locator('.faint')).toHaveCount(0);
+  await tree.locator('.pm-problem[data-problem="control"]').click();
+  await tree.locator('.pm-reset').click();
+  await expect(tree.locator('.faint')).toHaveCount(0);
+  await page.locator('#lang-toggle').click();
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:812});
+    const ok=await tree.locator('.pm-view').evaluate(e=>e.scrollWidth>e.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&getComputedStyle(e.closest('.deck-stage')).touchAction==='auto');
+    expect(ok,'mobile '+width).toBe(true);
+  }
 });
 
 test('headers name their problem and the outline can group by problem',async({page})=>{
@@ -1334,7 +1373,7 @@ test('headers name their problem and the outline can group by problem',async({pa
   await page.keyboard.press('n');
   await pill.click();
   await expect(page.locator('#slide-problem-map')).toBeVisible();
-  await expect(page.locator('.pm-card[aria-pressed=true]')).toContainText('视频生成');
+  await expect(page.locator('#slide-problem-map .pm-problem[data-problem="video"]')).toHaveAttribute('aria-pressed','true');
   await page.keyboard.press('o');
   const modes=page.locator('.outline-mode-tabs button');
   const titles=page.locator('.outline-act-title');

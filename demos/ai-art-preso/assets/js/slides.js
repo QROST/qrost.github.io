@@ -784,10 +784,10 @@
       plate('astra-finish',t('根据反馈改代码，重新渲染','Revise the code and render again'),t('移除多余补光，点亮书架，在桌上加日记和杯子。','Remove excess fill, light the shelves and add a journal and mug.'))
     ],sources:[link('OpenAI · Garden House',astra)]});
 
-  page('problem-map','problem-map',t('问题框架   ·   2013 — 2026','Problem map   ·   2013 — 2026'),
+  page('problem-map','problem-map',t('问题树图   ·   2013 — 2026','Problem tree   ·   2013 — 2026'),
     t('九个问题，十年追问','Nine questions, ten years'),
-    t('每项技术都在回答一个问题。问题提出之后，多是提速、降本和稳住结果。','Every technique answers a question. After it is posed, most work makes the answer faster, cheaper and steadier.'),
-    t('先看三组问题。二维像素回答怎样看懂、切分和生成。语言与控制回答怎样用文字、线稿和少量作品指挥生成。三维、视频和世界模型共用一个难点：换了视角、换了帧、转身再回头，同一个东西还是不是它？这就是多图一致性，也叫不变性与等变性。点开任一问题，看它何时提出、之后优化了什么，再跳到本课件的相关页、技术谱系或年表。','Start with the three groups. 2D pixels ask how to see, segment and generate. Language and control ask how text, drawings and a few personal works can steer generation. 3D, video and world models share one difficulty: after a change of view, a new frame or a turn and a return, is it still the same thing? That is multi-view consistency, also called invariance and equivariance. Open any problem to see when it was posed, what later work improved, and jump to its slides, the lineage chart or the timeline.'));
+    t('从左向右看：问题域 → 核心问题与提出年份 → 破题与优化 → 我们的作品与观察。','Read left to right: domains → problems & year posed → origin to optimization → studio works & observations.'),
+    t('整张树图从左向右展开。最左是三大问题域：二维像素、语言与控制、三维时间与世界；中间是九个核心问题及各自的提出年份，再向右是“破题 → 优化演进”的主干；最右把我们自己的工作室作品（菱形）和课堂观察（圆圈）逐一挂回对应的问题分支。三维、视频和世界模型共用底部的多图与时空一致性（不变性与等变性）。点选问题可高亮整条分支并跳到技术谱系或年表，点选作品或观察可直接打开对应课件页。','The tree reads left to right: three domains (2D pixels, language & control, and 3D/time/worlds), nine core problems with the year each was posed, an origin-to-optimization spine, and 25 studio works (diamonds) and classroom observations (circles) from P02–P45. 3D, video and world models share the shaded multi-view & spatio-temporal consistency band (invariance & equivariance). Select a problem to jump to the lineage chart or timeline, or select a work/observation to open its slide.'));
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉技术的分支与交汇','Branches of visual AI'),

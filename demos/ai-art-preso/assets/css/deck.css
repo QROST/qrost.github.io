@@ -303,7 +303,7 @@ body {
 }
 
 /* Native horizontal panning must reach the timeline on narrow screens. */
-body[data-view="deck"] .deck-stage:not(:has(.lineage-view)) {
+body[data-view="deck"] .deck-stage:not(:has(.lineage-view,.pm-view)) {
   touch-action: pan-y;
 }
 
