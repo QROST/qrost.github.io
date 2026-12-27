@@ -275,11 +275,13 @@
         other.currentTime = master.currentTime;
     }
     function follow() {
+      if (master.closest('.studio-remote')) return;
       if (other.hidden) prepareFilm.get(other)();
       align();
       if (other.paused && !master.paused) other.play().catch(()=>{});
     }
     posters[1].addEventListener('click',event=>{
+      if (other.closest('.studio-remote')) return;
       event.stopImmediatePropagation();
       if (!master.paused && other.hidden) follow();
       else posters[0].click();
@@ -301,9 +303,11 @@
   const mediaRoot = document.body.dataset.mediaRoot ||
     (location.protocol === 'file:' ? 'tmp/class-media/' : onPages ? releaseRoot : '');
   const studioFilms = new Set(document.body.dataset.films.split(' '));
+  const bundledFilms = new Set(['deep-traffic','energy-model','ganbreeder','ganbreeder-flow','ruy-klein-turn']);
   function buildFilm(figure, exhibit) {
     const en = state.lang === 'en';
-    const playable = !!mediaRoot && studioFilms.has(exhibit.film);
+    const bundled = bundledFilms.has(exhibit.film);
+    const playable = bundled || (!!mediaRoot && studioFilms.has(exhibit.film));
     if (!playable && window.AI_ART_ONLINE?.has(exhibit.film)) {
       window.AI_ART_ONLINE.mount(figure,exhibit,en,()=>pauseFilms(stage,figure));
       // Unload external players when they leave the screen. Restart only on request.
@@ -313,7 +317,8 @@
     const area = el('div','film-stage');
     const caption = el('figcaption','placard');
     const actions = el('div','film-actions');
-    const source = sourceLink(exhibit.linkLabel || (en ? 'Original' : '原片'),exhibit.sourceUrl);
+    const filmUrl = (bundled ? 'assets/media/' : mediaRoot) + exhibit.film + '.mp4';
+    const source = sourceLink(exhibit.linkLabel || (en ? 'Original' : '原片'),exhibit.sourceUrl || filmUrl);
     const poster = control('',playable ? ()=>play() : ()=>openLightbox(exhibit,exhibit.src),'film-poster');
     const image = el('img');
     const video = el('video');
@@ -381,18 +386,21 @@
     video.hidden = true;
     video.preload = 'none';
     video.poster = exhibit.src;
-    video.dataset.url = mediaRoot + exhibit.film + '.mp4';
+    video.dataset.url = filmUrl;
     video.setAttribute('aria-label',exhibit.title);
     area.appendChild(video);
+    const backup = onPages && !bundled ? window.AI_ART_ONLINE?.studio(figure,exhibit,en,play,
+      ()=>activities.get(area)?.active && motionAllowed() && figure.isConnected) : null;
     if (onPages) {
       // Keep the poster visible while a Release redirect or a new range loads.
       const loading = el('span','film-loading',en ? 'Loading video…' : '正在加载视频…');
       loading.setAttribute('role','status');
       loading.hidden = true;
       area.appendChild(loading);
-      let timer;
+      let timer,slow;
       const clear = ()=>{
         clearTimeout(timer);
+        clearTimeout(slow);
         loading.hidden = true;
       };
       const wait = ()=>{
@@ -400,6 +408,9 @@
         timer = setTimeout(()=>{
           if (area.isConnected && !video.paused && !video.error && video.readyState < 3) loading.hidden = false;
         },3000);
+        if (backup) slow = setTimeout(()=>{
+          if (!video.paused && !video.hidden && video.readyState < 3) backup.fallback();
+        },9000);
       };
       for (const event of ['loadstart','waiting']) video.addEventListener(event,wait);
       for (const event of ['canplay','playing','pause','error','emptied']) video.addEventListener(event,clear);
@@ -422,11 +433,12 @@
     }
     let failed = false;
     function unavailable() {
+      if (backup?.fallback()) return;
       failed = true;
       video.pause();
       video.hidden = true;
       poster.hidden = false;
-      if (onPages) {
+      if (onPages || bundled) {
         poster.querySelector('.film-play').textContent = en ? '↻  Retry' : '↻  重试';
         status.textContent = en ? 'Video unavailable. ' : '暂时无法播放。';
         status.append(sourceLink(en ? 'Download MP4' : '下载 MP4',video.dataset.url));
@@ -447,13 +459,21 @@
         if (onPages) {
           // Releases redirect to extensionless, application/octet-stream assets.
           // WebKit needs the MP4 type on <source> before following the redirect.
-          const source = el('source');
-          source.type = 'video/mp4';
-          source.src = video.dataset.url;
-          source.addEventListener('error',()=>{
-            if (source.parentNode === video) unavailable();
+          // Keep the native player and its frame controls when Pages cannot
+          // serve a bundled clip. Only report the last candidate's failure.
+          const urls = [video.dataset.url];
+          if (bundled) urls.push(releaseRoot+exhibit.film+'.mp4');
+          const sources = urls.map(url=>{
+            const source = el('source');
+            source.type = 'video/mp4';
+            source.src = url;
+            return source;
           });
-          video.replaceChildren(source);
+          const last = sources[sources.length-1];
+          last.addEventListener('error',()=>{
+            if (last.parentNode === video) unavailable();
+          });
+          video.replaceChildren(...sources);
           video.load();
         } else video.src = video.dataset.url;
       }
@@ -462,10 +482,11 @@
     }
     prepareFilm.set(video,prepare);
     function play(time) {
+      if (backup?.cue(time)) return;
       prepare();
       if (time !== undefined) video.currentTime = time;
       video.play().catch(error=>{
-        if (!figure.isConnected || error.name === 'AbortError') return;
+        if (!figure.isConnected || error.name === 'AbortError' || backup?.remote) return;
         if (error.name === 'NotAllowedError') {
           video.hidden = true;
           poster.hidden = false;
@@ -475,8 +496,10 @@
     // Resume only an automatically suspended film. A manual pause holds its frame.
     let resume = true;
     watchMotion(area,()=>{
-      if (resume && !video.dataset.follower && !failed) play();
+      if (backup?.activate()) return;
+      if (resume && !video.dataset.follower && !video.dataset.cued && !failed) play();
     },()=>{
+      backup?.suspend();
       if (video.dataset.follower) return;
       resume = !video.paused && !video.ended;
       video.pause();
@@ -489,6 +512,7 @@
         video.pause();
         return;
       }
+      delete video.dataset.cued;
       figure.classList.add('is-running');
     });
     video.addEventListener('pause',()=>figure.classList.remove('is-running'));
@@ -799,7 +823,7 @@
       state.tlQuery = '';
       timelineSync();
     });
-    // Bring the controls in line with the stored filters, for example after a jump from P46.
+    // Match the stored filters after jumping from the problem tree.
     timelineSync = function () {
       searchInput.value = state.tlQuery;
       problemSelect.value = state.tlProblem;
@@ -899,6 +923,59 @@
     row('results',t('3D GAN 生成的五个棋马模型','Five knights generated by our 3D GAN'),
       [53,196,337,480,621].map(y=>[878,y,124,138]));
     host.appendChild(board);
+  }
+
+  // One set of cards preserves video playback and alignment as notes appear.
+  function mountClipChain(stage,steps) {
+    const chain=el('div','clip-chain');
+    const variants=[];
+    steps.forEach((step,i)=>{
+      const node=el('section','clip-step');
+      const heading=el('h3','clip-label');
+      heading.append(el('span','',String(i+1).padStart(2,'0')),step.label);
+      const card=buildExhibitCard(step.exhibit);
+      node.append(heading,card);
+      if(step.motion) {
+        const turn=buildExhibitCard(step.motion);
+        node.append(turn);
+        variants.push({card,turn});
+      }
+      node.append(el('div','clip-credit',step.credit),el('p','clip-note',step.note));
+      chain.append(node);
+    });
+    stage.append(chain);
+    const video=chain.querySelector('[data-film="banana"] video');
+    let excerpt=false, frame;
+    function rewindAtQuarter() {
+      if(excerpt && video.duration>0 && video.currentTime>=video.duration/4) video.currentTime=0;
+    }
+    function follow() {
+      frame=null;
+      if(!excerpt || video.paused || !video.isConnected) return;
+      rewindAtQuarter();
+      frame=requestAnimationFrame(follow);
+    }
+    function startExcerpt() {
+      if(excerpt && frame==null) follow();
+    }
+    // The preview can be poster-only. The classroom and Pages versions reuse
+    // one film so toggling the explanation never restarts the excerpt.
+    video?.addEventListener('play',startExcerpt);
+    video?.addEventListener('seeking',rewindAtQuarter);
+    video?.addEventListener('timeupdate',rewindAtQuarter);
+    return function showClipView(id) {
+      const useExcerpt=id!=='comparison';
+      chain.classList.toggle('two-up-grid',!useExcerpt);
+      for(const {card,turn} of variants) {
+        card.hidden=useExcerpt;
+        turn.hidden=!useExcerpt;
+      }
+      if(!video || excerpt===useExcerpt) return;
+      excerpt=useExcerpt;
+      video.defaultPlaybackRate=video.playbackRate=excerpt ? .5 : 1;
+      if(excerpt && video.readyState) video.currentTime=0;
+      startExcerpt();
+    };
   }
 
   function buildSequence(body, slide, copy, en) {
@@ -1226,6 +1303,46 @@
     wrap.append(stage,rail);
     body.appendChild(wrap);
     draw(state.frames[slide.id] ?? 4.2);
+  }
+
+  // A basic HTTP preview server may ignore Range requests. Cache seekable
+  // classroom clips as blobs when native seeking is unavailable.
+  const studyURLs = new Map();
+  function freezeStudy(host,second,fps=10) {
+    const video = host.querySelector('video');
+    const prepare = prepareFilm.get(video);
+    if (!prepare) return;
+    prepare();
+    video.pause();
+    const target = second + .5/fps; // centre of the requested frame
+    video.dataset.cued = String(target);
+    const selected = ()=>video.isConnected && Number(video.dataset.cued) === target;
+    async function seek() {
+      if (!selected()) return;
+      if (location.protocol === 'file:' || video.src.startsWith('blob:') ||
+          (video.seekable.length && video.seekable.end(0) >= target)) {
+        video.currentTime = target;
+        return;
+      }
+      const url = video.currentSrc || video.dataset.url;
+      if (!studyURLs.has(url)) {
+        studyURLs.set(url,fetch(url).then(r=>{
+          if (!r.ok) throw new Error(String(r.status));
+          return r.blob();
+        }).then(blob=>URL.createObjectURL(blob)));
+      }
+      try {
+        const src = await studyURLs.get(url);
+        if (!selected()) return;
+        video.addEventListener('loadedmetadata',seek,{once:true});
+        video.src = src;
+      } catch {
+        studyURLs.delete(url);
+        if (selected()) video.currentTime = target;
+      }
+    }
+    if (video.readyState) seek();
+    else video.addEventListener('loadedmetadata',seek,{once:true});
   }
 
   function buildResolution(body,copy,en) {
@@ -1642,6 +1759,8 @@
       var fullSteps = el('div', 'stage-switcher-wrap story-wrap');
       fullSteps.append(stepBar, stepFrame);
       body.appendChild(fullSteps);
+    } else if (slide.layout === 'bird-study') {
+      window.AI_ART_THESIS.birdStudy(body,copy,en,{el,control,zoom:openLightbox,watchMotion});
     } else if (slide.layout === 'stage-switcher') {
       var swTabsData = copy.tabs || [];
       var activeTabId = state.tabs[slide.id] || (swTabsData[0] && swTabsData[0].id);
@@ -1651,16 +1770,26 @@
       var swBar = el('div', 'era-bar');
       var swTabs = el('div', 'era-tabs');
       var swStage = el('div', 'stage-hero-wrap');
+      const showClipView = copy.clipChain && mountClipChain(swStage,copy.clipChain);
 
       function renderSwStage(tObj) {
-        releaseMotion(swStage);
-        pauseFilms(swStage);
-        swStage.replaceChildren();
         if (!tObj) return;
         swStage.dataset.tab = tObj.id;
         header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
-        if (tObj.exhibit?.stereo) {
+        if (showClipView) return showClipView(tObj.id);
+        releaseMotion(swStage);
+        pauseFilms(swStage);
+        swStage.replaceChildren();
+        swBar.querySelector('.key-pages')?.remove();
+        if (tObj.study === 'memory') {
+          buildResolution(swStage,tObj,en);
+        } else if (tObj.study) {
+          window.AI_ART_THESIS.mount(swStage,tObj,en,{
+            el,control,card:buildExhibitCard,zoom:openLightbox,freeze:freezeStudy,bar:swBar,watchMotion,
+            select(id) { swTabs.children[swTabsData.findIndex(item=>item.id===id)].click(); }
+          });
+        } else if (tObj.exhibit?.stereo) {
           window.AI_ART_STEREO.mount(swStage,tObj.exhibit,en,()=>openLightbox(tObj.exhibit,tObj.exhibit.src));
         } else if (tObj.exhibit?.knights) {
           knightStudy(swStage,tObj.exhibit,en);
@@ -1704,13 +1833,12 @@
           } else swStage.appendChild(card);
         } else if (tObj.exhibits && tObj.exhibits.length) {
           var swTwo = el('div', tObj.exhibits.length === 2 ? 'two-up-grid' : 'gallery-grid');
-          if (tObj.id === 'works') {
-            for (const works of [tObj.exhibits.slice(0,2), tObj.exhibits.slice(2)]) {
-              const row=el('div','exhibition-row');
-              works.forEach(ex=>row.appendChild(buildExhibitCard(ex)));
-              swTwo.appendChild(row);
-            }
-          } else tObj.exhibits.forEach(function (ex) { swTwo.appendChild(buildExhibitCard(ex)); });
+          tObj.exhibits.forEach(ex=>swTwo.appendChild(buildExhibitCard(ex)));
+          if (tObj.process) {
+            swTwo.classList.add('image-process');
+            const arrow=el('span','process-arrow',tObj.process);
+            swTwo.firstChild.after(arrow);
+          }
           if(tObj.paired) linkPair(swTwo,en);
           swStage.appendChild(swTwo);
         } else if (tObj.diagram) {
@@ -1730,6 +1858,15 @@
 
       swTabsData.forEach(function (tObj) {
         var btn = el('button', 'ctrl-btn', tObj.label);
+        if (tObj.filmYear && tObj.exhibit?.film) {
+          const thumb=el('img');
+          thumb.alt='';
+          thumb.src=tObj.exhibit.src;
+          const label=el('span','work-label',tObj.label);
+          label.prepend(el('span','work-year',String(tObj.filmYear)));
+          btn.replaceChildren(thumb,label);
+          btn.setAttribute('aria-label',(en?'Play ':'播放 ')+tObj.filmYear+' · '+tObj.exhibit.title);
+        }
         if (hasPending(tObj)) btn.appendChild(el('strong','temp-tag','TEMP'));
         btn.type = 'button';
         btn.setAttribute('aria-pressed', String(activeTab && tObj.id === activeTab.id));
@@ -1739,6 +1876,8 @@
             b.setAttribute('aria-pressed', String(b === btn));
           });
           renderSwStage(tObj);
+          // Only start a remote film on an explicit selection, never on page load.
+          if (tObj.filmYear) swStage.querySelector('.online-film .film-poster')?.click();
         });
         swTabs.appendChild(btn);
       });
@@ -1920,7 +2059,7 @@
       if (copy.bullets && copy.bullets.length) {
         var ovList = el('ul', 'bullet-list');
         copy.bullets.forEach(function (b) { ovList.appendChild(el('li', '', b)); });
-        (slide.id==='vqgan-clip-venice' ? ovSplit : ovPanel).appendChild(ovList);
+        ovPanel.appendChild(ovList);
       }
 
       function setOverlayOpen(open) {
@@ -1936,8 +2075,6 @@
 
       hoStage.appendChild(ovPanel);
       body.appendChild(hoStage);
-    } else if (slide.layout === 'resolution') {
-      buildResolution(body,copy,en);
     } else if (slide.layout === 'studio-loop') {
       buildStudioLoop(body,copy,en);
     } else if (slide.layout === 'problem-map') {
@@ -2102,8 +2239,8 @@
       modes.appendChild(tab);
     });
     if (onPages) {
-      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 629 MB' : '离线包 · 629 MB',
-        releaseRoot + 'AI-Art-Preso-48-GAN.zip');
+      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 51 slides · 653 MB' : '离线包 · 51 页 · 653 MB',
+        releaseRoot + 'AI-Art-Preso-51.zip');
       modes.appendChild(archive);
     }
     outlineBody.appendChild(modes);

@@ -218,6 +218,17 @@
         colourStudy:plate('facade-original',t('立面摄影','Façade photograph'),studio)}
     ]});
 
+  const birdPlate = n => plate('sketch-bird-'+n,
+    n ? t('续画 '+n,'Drawing '+n) : t('起笔','Starting line'),
+    'Addin Cui · Magenta · 2019-02-25');
+  page('sketch-rnn','bird-study','2019   ·   Addin Cui   /   Magenta',
+    t('Sketch-RNN 接着画鸟','Drawing birds with Sketch-RNN'),
+    t('RNN 记住前面的笔画，再猜下一笔往哪儿画。','An RNN remembers past strokes to predict the next one.'),
+    t('先看大图里的起笔，你会从哪里接下一笔？看九只鸟依次叠上来。点九宫格里的一张可以停下来细看，点「起笔」可以单看原来的线。我们在 Magenta 选了鸟类模型，画下同一条折线，让它反复试。循环神经网络（RNN）每画一笔，都更新一份关于前面笔画的记忆，再用它猜下一笔的方向、长短和是否抬笔。看第二排左右两只，鸟嘴朝向相反。九张是九次结果。换到下一页，我们把画面当成一格格像素，看看网络怎样找边缘。',
+      'Where would your next stroke go? Watch nine drawings take turns over the starting line. Pick one in the grid to pause, or select “First stroke” to see the line alone. In Magenta we picked the bird model and gave it the same line each time. A recurrent neural network (RNN) updates a memory of past strokes and uses it to predict how far to move, in which direction and whether to lift the pen. Compare the two beaks at opposite ends of the middle row. These are separate endings. Next we will look for edges in a grid of pixels.'),
+    {seed:birdPlate(0),birds:Array.from({length:9},(_,i)=>birdPlate(i+1)),
+      sources:[link('Ha & Eck · 2017',paper('1704.03477')),link('Magenta','https://magenta.tensorflow.org/sketch-rnn-demo')]});
+
   page('cnn-anatomy', 'stage-switcher', t('视觉识别', 'Recognition'),
     t("卷积与最大池化","Convolution and max pooling"),
     t("图里的明暗变化，可以用数字记下来。","Numbers can describe changes in brightness."),
@@ -349,30 +360,61 @@
       guided('p104',t('结果','Result'),t('地貌的纹理里出现了密集的人群。','Figures take shape along the ridges.'),plate('kinch-p104-result',t('地貌的画面转译 · AI 修复图版','Landscape translation · AI-restored plate'),'Courtesy of Kinch',paper('1703.10593')))
     ]});
 
-  const moma = 'https://www.moma.org/calendar/exhibitions/5535';
-
-  page('unsupervised','stage-switcher',t('2017 – 2024   ·   艺术家 Refik Anadol   /   Refik Anadol Studio','2017 – 2024   ·   Artist Refik Anadol   /   Refik Anadol Studio'),
-    t("Refik Anadol 的档案装置","Archive installations by Refik Anadol"),
-    t("回到画数字的 DCGAN，换成 SALT 档案会生成什么？","This time, a DCGAN learns from the SALT archive in place of digits."),
-    t("回到手写数字用过的 DCGAN。看《Archive Dreaming》里档案肖像与生成图像的纸边和明暗。展场部分还收录了音乐厅外墙、博物馆大厅和舞台上的投影与屏幕作品。","Return to the DCGAN used for digits. Compare paper edges and tones in the archival portraits and generated images in Archive Dreaming. The installation views include a concert hall façade, a museum atrium and a stage."),
+  const saltArchive = 'https://refikanadol.com/works/archive-dreaming/';
+  function refikFilm(year,label,title,hint,poster,vimeo) {
+    const id = 'refik-'+year;
+    return {...guided(id,label,hint,{
+      ...plate(poster,title,'Refik Anadol Studio','https://player.vimeo.com/video/'+vimeo),
+      film:id, cues:[], linkLabel:'Vimeo'
+    }),filmYear:year};
+  }
+  page('unsupervised','stage-switcher','2017 – 2024   ·   Refik Anadol Studio',
+    t('Refik Anadol 的 AI 影像装置','Refik Anadol’s AI installations'),
+    t('这次，DCGAN 学习的是 SALT 的档案影像。','A DCGAN learns from SALT’s archives.'),
+    t('Refik Anadol 是把生成影像带进公共空间的代表性 AI 艺术家。先看《Archive Dreaming》。左边是 SALT 的档案肖像，右边是 DCGAN 看过许多文献后生成的新图。把两边放大，看看哪里像旧照片，哪里又露出了破绽。切到展场，找一个站在画面前的人，看看影像有多大。音乐厅的金属外墙、纽约的整间展厅、MoMA 大厅里的屏幕，给同样流动的影像带来了不同的尺度。再看《Nature Dreams》里一处轮廓怎样变成下一处。我们在 2019 年也试过让 GAN 生成的图像这样连续变化，下一页看我们的做法。',
+      'Refik Anadol is a leading AI artist working with moving images in public spaces. In Archive Dreaming, compare portraits from SALT with new images a DCGAN generated after learning from the collection. Zoom in on the traces of aged paper. In the films, use a visitor for scale. Compare the steel façade in Los Angeles, the room in New York and the screen at MoMA. Track one contour through Nature Dreams. We also experimented with continuous transitions between GAN images in 2019. The next page shows how we did it.'),
     {tabs:[
-      tab('archive',t('档案','Archive'),plate('refik-archive',t('SALT 档案肖像','SALT archive portraits'),'SALT Research · Archive Dreaming · Refik Anadol, 2017','https://refikanadol.com/works/archive-dreaming/')),
-      guided('dcgan',t('生成图像','DCGAN'),t("模型生成的文献图像，包含人像、纸张边缘和明暗变化。","Generated images mimic portraits, paper edges and tones."),plate('refik-dcgan',t('假想文献','Imagined documents'),'Archive Dreaming · Refik Anadol, 2017','https://refikanadol.com/works/archive-dreaming/')),
-      {...guided('works',t('代表作与展场影像','Works and films'),t("投影和屏幕分别覆盖展厅墙面、建筑外立面和舞台。","Projections span gallery walls, a façade and a stage."),
-        {...plate('refik-2017','2017 · Archive Dreaming','Refik Anadol','https://player.vimeo.com/video/218573298'),film:'refik-2017',cues:[],linkLabel:t('原片','Original')},
-        plate('refik-wdch','2018 · WDCH Dreams','Refik Anadol','https://refikanadol.com/works/wdch-dreams/'),
-        {...plate('refik-2019','2019 · Machine Hallucination','Refik Anadol','https://player.vimeo.com/video/450313024'),film:'refik-2019',cues:[],linkLabel:t('原片','Original')},
-        plate('motion-gallery-unsupervised','2022 · Unsupervised · MoMA','Refik Anadol',moma),
-        plate('refik-nature','2024 · Large Nature Model','Refik Anadol Studio','https://refikanadol.com/works/large-nature-model-living-art/')),
-        heading:t("Refik Anadol 的展场与建筑投影","Refik Anadol’s installations") }
-    ],sources:[link(t('艺术家官网','Artist'),'https://refikanadol.com/works/archive-dreaming/'),link(t('4 张展照 · CC BY-SA 4.0','4 photos · CC BY-SA 4.0'),'https://creativecommons.org/licenses/by-sa/4.0/')]});
+      {...tab('archive',t('档案与生成','The archive'),
+        plate('refik-archive',t('档案肖像','Archive portraits'),'SALT Research'),
+        plate('refik-dcgan',t('生成图像','Generated images'),'Archive Dreaming · 2017')),process:'DCGAN'},
+      refikFilm(2017,t('档案之梦','SALT'),'Archive Dreaming',
+        t('档案铺满环形展厅，观众站在画面中央。','The archive surrounds visitors in a circular gallery.'),'refik-2017','218573298'),
+      refikFilm(2018,t('外墙投影','LA Phil'),'WDCH Dreams',
+        t('洛杉矶爱乐乐团的百年档案投上了音乐厅的金属外墙。','A century of LA Phil archives plays across the steel façade.'),'refik-wdch','308057695'),
+      refikFilm(2019,t('纽约幻觉','New York'),'Machine Hallucination · NYC',
+        t('纽约街景在墙面和地面上不断变形。','New York shifts across the walls and floor.'),'refik-2019','450313024'),
+      refikFilm(2020,t('自然之梦','Nature Dreams'),'Nature Dreams / Study I',
+        t('山、水和天空的轮廓怎样从一幅风景过渡到下一幅？','How does one landscape turn into the next?'),'refik-nature-dreams','446693797'),
+      refikFilm(2022,'MoMA','Unsupervised',
+        t('模型从 MoMA 馆藏中学习，在大厅里实时生成影像。','A model trained on the MoMA collection creates images live.'),'motion-gallery-unsupervised','856306786'),
+      refikFilm(2024,t('自然档案','Living Archive'),'Large Nature Model',
+        t('花瓣、枝叶和水流连成一幅不断变化的自然景观。','Petals, leaves and water form a changing landscape.'),'refik-nature','951497345')
+    ],sources:[link(t('艺术家官网','Artist’s site'),saltArchive),link(t('4 张展照 · CC BY-SA 4.0','4 photos · CC BY-SA 4.0'),'https://creativecommons.org/licenses/by-sa/4.0/')]});
 
-  page('biggan-morph','resolution','2018   ·   BigGAN',
-    t("BigGAN 的图像分辨率与显存","BigGAN and GPU memory"),
-    t("图像的宽和高各增加一倍，同样通道数的特征图就需要四倍存储空间。","Doubling both dimensions quadruples feature storage per channel."),
-    t("木雕房间用超分给小图补细节。如果一开始就生成大图，要多占多少显存？这里的 BigGAN 原始样本为 512 × 512。128 和 256 两档由同一图像缩小得到。页面估算的是单层特征图的存储量，训练还需要保存其他层的激活和梯度。","For the carved room we enlarged an image. How much memory does it take to generate a larger one directly? The 128 and 256 previews are downsampled from the 512 × 512 sample. The estimate covers one feature map. Training also stores other activations and gradients."),
-    {exhibit:plate('biggan-sample',t('论文原图 · 512 × 512','Original sample · 512 × 512'),'Brock et al. · Fig. 6','https://arxiv.org/pdf/1809.11096v1#page=12'),
-      sources:[link('BigGAN','https://arxiv.org/pdf/1809.11096v1#page=18')]});
+  const bigganPaper = paper('1809.11096');
+  const breederPlates = Array.from({length:23},(_,i)=>plate('ganbreeder-'+(i+1),t('建筑变体 '+(i+1),'Variation '+(i+1)),'Addin Cui · GANbreeder · 2019'));
+  page('biggan-morph','stage-switcher','2019   ·   Addin Cui   /   GANbreeder',
+    t('我们的 BigGAN 影像实验','Our BigGAN film experiments'),
+    t('和 Refik 一样，我们也试过让 GAN 生成的图像连续变化。','Like Refik, we made GAN images flow into one another.'),
+    t('我们和 Refik Anadol 都试过让 GAN 生成的图像连续变化。《纽约幻觉》里，Refik 在模型学到的图像空间里连续取样。我们的起点是 Joel Simon 的 GANbreeder，先用 BigGAN 混合出一系列变体，再在选好的图片之间做变形。先看第一组开头的动物、机械和亭子，试着指一指上一张的边缘在下一张里去了哪里。形状和位置都变得很大时，像素容易连错地方，轮廓会扭曲、拉长。右边按当年 AE 工程的时间线从成片选出 142 张关键画面。点一张就能暂停。再看第二组的第 5 张，书柜上的三角形怎样变成钟楼？这次用 23 张单独保存的原图，尽量选轮廓相近的图做邻居。我们给屋檐、门洞和塔尖找对应点，再用双向光流估计周围像素往哪儿挪。两张图之间补 47 帧，结尾的岩洞接回书柜。两版的播放速度和插帧方法也有差异。最后看分辨率与显存，宽高都翻倍，一层特征图要占多少空间？',
+      'Like Refik Anadol, we explored continuous changes between GAN images. Machine Hallucination moves through the model’s latent space. We chose BigGAN variations in Joel Simon’s GANbreeder and morphed between the selected images. Follow an edge through the animal, machine and kiosk at the start. When the shapes and positions change drastically, a poor match can stretch or twist the outline. The 142 images at right were sampled from the film using the original After Effects timing. Select one to pause. Now start on image 5 of the second sequence. How does the triangular cabinet top become a bell tower? We used 23 surviving stills, matching similar shapes in neighbouring images. Landmarks on cornices, doorways and spires guide bidirectional optical flow, with 47 intermediate frames between images. The last cave flows back into the cabinet. Playback speeds and interpolation methods also differ. Finally, double the width and height to see how much memory a feature map needs.'),
+    {tabs:[
+      {id:'architecture',label:t('变化太大的像素流动','Pixel flow · Large changes'),study:'breeder',
+        exhibit:workFilm('ganbreeder',t('成片选帧','Frames from the film'),'Addin Cui · 2019-03 · 01:40 · 10 fps'),
+        // Nearest frames in the 1,000-frame export. See tools/ganbreeder_keys.py.
+        keyframes:Array.from({length:142},(_,i)=>i===0 ? 0 : Math.round(i*1001/142+.85)),
+        sheets:Array.from({length:6},(_,i)=>({src:image('ganbreeder-keys-'+(i+1))})),
+        frameRate:10,perSheet:24},
+      {id:'flow',label:t('关键帧相近的像素流动','Pixel flow · Similar keyframes'),study:'breeder',
+        hint:t('看第 5 张，书柜的尖顶怎样变成钟楼？','Follow the cabinet top in image 5 as it becomes a bell tower.'),
+        exhibit:workFilm('ganbreeder-flow',t('书柜、钟楼与岩洞','Shelves, towers and caves'),
+          'Addin Cui · 00:46 · 24 fps',[],'ganbreeder-1'),
+        pictures:breederPlates,interval:2,frameRate:24},
+      {id:'memory',label:t('分辨率与显存','Resolution & memory'),study:'memory',
+        heading:t('BigGAN 的图像分辨率与显存','BigGAN and GPU memory'),
+        hint:t('通道数相同时，宽和高各翻一倍，特征图占用四倍空间。','Double the width and height to quadruple storage per channel.'),
+        exhibit:plate('biggan-sample',t('论文原图 · 512 × 512','Original sample · 512 × 512'),'Brock et al. · Fig. 6','https://arxiv.org/pdf/1809.11096v1#page=12')}
+    ],sources:[link('BigGAN · 2018',bigganPaper)]});
 
   page('3dgan-tower','two-up','2019   ·   3D GAN',
     t("用 3D GAN 生成棋马","Generating chess knights with a 3D GAN"),
@@ -476,33 +518,76 @@
 
   chapter('language', '04 · 图文与扩散', '04 · Text and diffusion', '图文与扩散', 'Text and diffusion');
 
-  page('vqgan-clip-venice','hero-overlay','2021   ·   VQGAN + CLIP',
-    t("用文字引导 VQGAN 生成图像","Guiding VQGAN with text"),
-    t("“The museum was taped to the banana.” 是这段 VQGAN + CLIP 试验的文本。","The VQGAN + CLIP prompt was “The museum was taped to the banana.”"),
-    t("左侧是 David Ruy 与 Addin Cui 的合作试验，右侧是 Ruy Klein 的雕塑构想。CLIP 比较文字与图像的特征，匹配分数用于调整生成结果。","The film at left is a collaboration between David Ruy and Addin Cui. The sculpture proposal at right is by Ruy Klein. CLIP compares text and image features to guide generation."),
-    {exhibits:[workFilm('banana',t('香蕉与博物馆','Banana study'),'David Ruy × Addin Cui · IG 2021-10-07',[cue(0,'起点','Start'),cue(9,'体量','Volume')]),plate('venice-vqgan-banana',t('雕塑构想','Sculpture study'),'Ruy Klein · 2021')],
-      sources:[link('DeViSE','https://research.google/pubs/devise-a-deep-visual-semantic-embedding-model/'),link('CLIP','https://openai.com/index/clip/'),link('VQGAN + CLIP',paper('2204.08583'))],
-      overlayTitle:t("CLIP 的图文匹配","Matching images and text with CLIP"),
-      overlayExhibit:plate('warhol-banana',t('香蕉图像','Banana artwork'),'Andy Warhol',null,'light'),
-      bullets:[t('CLIP 把文字和图像分别变成向量，放进同一个空间，这叫嵌入（embedding）。两个向量的方向越接近，模型判断图文越相配。','CLIP turns an image and a caption into two vectors called embeddings. In a shared space, vectors pointing in similar directions suggest a match.'),
-        t('VQGAN 生成画面，CLIP 评价它与描述的匹配程度。用这个分数反复调整画面。','VQGAN generates an image. CLIP scores its match to a description. The score guides repeated revisions.')]},
-    {diagram:'clip-embedding'});
+  const bananaPrompt = t('“把博物馆用胶带粘在香蕉上。”','“The museum was taped to the banana.”');
+  page('vqgan-clip-venice','stage-switcher','2021   ·   VQGAN + CLIP',
+    t('用文字引导 VQGAN 生成图像','Guiding VQGAN with text'),
+    '“The museum was taped to the banana.”',
+    t('左边是 David Ruy 和 Addin Cui 的生成试验，右边是 Ruy Klein 的雕塑方案。我们的起点是 Andy Warhol 画的香蕉。读一遍这句话，谁被粘在了谁身上？视频里，香蕉的轮廓还在，周围慢慢出现了展墙、灯光和观众。VQGAN 把一组数字画成图。CLIP 比较图和文字有多相符，程序根据分数调整这组数字，让 VQGAN 再画一版。反复修改后，二维图里的香蕉看起来已经有了厚度。真正做三维模型时，设计师还要把看不见的侧面和背面建出来。',
+      'David Ruy and Addin Cui made the film at left. Ruy Klein’s sculpture proposal is at right. Start with Andy Warhol’s banana. Read the sentence aloud. Which object is taped to which? The curve stays in view as gallery walls, lights and visitors emerge. VQGAN turns a set of numbers into a picture. CLIP scores how well the picture matches the words. The program adjusts those numbers using the score and VQGAN draws again. The final image suggests depth. The designer still has to model the hidden sides and back.'),
+    {tabs:[
+      {id:'comparison',label:t('作品对照','Works')},
+      {id:'chain',label:t('制作流程','Process'),heading:t('从香蕉原图到三维模型','From the banana to a 3D model'),hint:bananaPrompt},
+      {id:'explain',label:t('看原理','How it works'),heading:t('VQGAN 画图，CLIP 打分','VQGAN draws, CLIP scores'),hint:bananaPrompt}
+    ],clipChain:[
+      {label:t('原图','Original'),credit:'Andy Warhol',
+        exhibit:plate('warhol-banana',t('香蕉原图','Banana artwork'),'Andy Warhol',null,'light'),
+        note:t('原图里有一根香蕉，文字里还多了一座博物馆。','The picture shows a banana. The words add a museum.')},
+      {label:t('生成过程','Generation'),credit:'David Ruy × Addin Cui',
+        exhibit:workFilm('banana',t('香蕉与博物馆','Banana study'),'David Ruy × Addin Cui · IG 2021-10-07',[cue(0,'起点','Start'),cue(9,'体量','Volume')]),
+        note:t('VQGAN 画一版。CLIP 看图和这句话有多像，给画面打分。','VQGAN draws a version. CLIP scores how well it matches the sentence.')},
+      {label:t('结果图','Result'),credit:'VQGAN + CLIP',
+        exhibit:plate('banana-final',t('生成结果 · 视频末帧','Generated image · Last frame'),'David Ruy × Addin Cui · 2021',instagram),
+        note:t('程序按分数改图，再打分。反复几轮，香蕉周围出现了展厅。','The program revises the image and CLIP scores it again. A gallery takes shape.')},
+      {label:t('手工三维建模','3D modelling by hand'),credit:'Ruy Klein · 2021',
+        exhibit:plate('venice-vqgan-banana',t('雕塑构想','Sculpture study'),'Ruy Klein · 2021'),
+        motion:{...film('ruy-klein-turn',t('香蕉雕塑旋转展示','Rotating banana sculpture'),'Ruy Klein · 2021'),
+          src:image('venice-vqgan-banana')},
+        note:t('设计师补上背面。模型一转，就能看出香蕉有多厚。','The designer models the back. As the banana turns, you can see how thick it is.')}
+    ],sources:[link('DeViSE','https://research.google/pubs/devise-a-deep-visual-semantic-embedding-model/'),link('CLIP','https://openai.com/index/clip/'),link('VQGAN + CLIP',paper('2204.08583'))]});
 
-  const portfolio = link(account,instagram);
   const studySet = (key,zh,en,credit) => workReel(
     zh.map((_,i)=>key==='timber' ? 'studio-wood-'+String(i+1).padStart(2,'0') : 'lab-'+key+'-'+(i+1)),zh.map((label,i)=>t(label,en[i])),credit);
+  const timber = studySet('timber',
+    ['方孔','体块','斜网','切口','木肋','曲面','横梁','楼板','桁架','弯带'],
+    ['Opening','Mass','Lattice','Cuts','Ribs','Curve','Beams','Floors','Truss','Ribbon'],
+    'Stable Diffusion · IG · 2022-09-08');
+  const ebmPaper = paper('1903.08689');
+  page('energy-model','stage-switcher',t('能量模型与扩散','Energy and diffusion'),
+    t('能量模型怎样生成图像？','How does an EBM make an image?'),
+    t('看第二列的披萨和蝴蝶，什么时候能认出它们？','Watch the second column. When do you see a pizza and a butterfly?'),
+    t('上一页的 CLIP 评价图和文字是否相配。这里的能量模型（EBM）给一张图打一个分，叫能量。在这个实验里，越像训练样本的画面，能量通常越低。采样时每次朝降低能量的方向改一点，再加一点随机变化。扩散模型的早期工作发表于 2015 年。2019 年的多噪声得分估计研究学习了不同噪声下应该往哪边调整。2020 年的 DDPM 把扩散训练和去噪得分匹配联系起来。两种方法都能逐步生成图像，第一段研究录像只演示 EBM。下一步看木构。Stable Diffusion 在压缩后的图像表示里逐步去噪。先从一片杂色得到第一张图。再把这一张加些噪声，让模型以它为起点画出下一张。我们当时就这样一轮接一轮地做出了木构系列。点「用这张继续」，看右侧的图怎样成为左侧的起点。对比方孔到体块、切口到木肋这两轮，哪一轮的轮廓变化更大？示意图按相邻作品的画面差异调整噪声比例。当年的具体参数没有记录。十张作品按发表顺序展示。',
+      'CLIP scored how well a picture matched the words. Here an energy-based model assigns a number to an image. Images resembling the training set tend to have lower energy. Sampling nudges pixels toward lower energy and adds a little randomness. Diffusion models appeared in 2015. In 2019 score models learned directions for different noise levels. DDPM connected diffusion training and denoising score matching in 2020. Both approaches can build images in steps. The film shows EBM sampling only. Stable Diffusion denoises a compressed representation. Our first timber image starts from noise. For the next one we added noise to the previous result and ran the model again. Choose “Use this result” to see the image on the right become the new starting point. Compare Opening to Mass and Cuts to Ribs. Which pair changes shape more? In the illustration, larger differences between adjacent images get more noise. The original settings are unknown. The gallery follows publication order.'),
+    {tabs:[
+      {id:'energy',label:t('EBM 采样','EBM sampling'),study:'energy',
+        exhibit:{...film('energy-model',t('ImageNet 采样','ImageNet sampling'),'Yilun Du & Igor Mordatch · 2019',ebmPaper),linkLabel:t('论文','Paper')},
+        samples:[0,3,9].map(second=>({...plate('ebm-step-'+second,t(second+' 秒',second+' s'),'Du & Mordatch · 2019'),second}))},
+      {id:'diffusion',label:t('从噪声到木构','From noise'),study:'diffusion',
+        heading:t('Stable Diffusion 怎样画木构？','How does Stable Diffusion draw?'),
+        hint:t('逐步去噪，先看大轮廓，再看方孔和木纹。','Watch the shape, openings and wood grain emerge.'),
+        exhibit:timber.frames[0]},
+      {id:'img2img',label:t('图生图接力','Image to image'),study:'img2img',
+        heading:t('用上一张图生成下一张','From one image to the next'),
+        hint:t('这一组示意中，两张图差别越大，加的噪声越多。','Larger changes are shown with more noise.'),
+        // Relative image distances from tools/timber_noise.py, in publication order.
+        pictures:timber.frames,noisePercent:[35,39,36,80,76,44,75,47,51]},
+      {id:'wood',label:t('木构十图','Ten timber studies'),autoReverse:true,
+        heading:t('木构十图','Ten timber studies'),
+        hint:t('哪一张里，木板开始弯成了曲面？','When do the straight boards start to curve?'),
+        ...timber}
+    ],sources:[link(t('扩散 · 2015','Diffusion · 2015'),'https://proceedings.mlr.press/v37/sohl-dickstein15.html'),
+      link(t('得分估计 · 2019','Score model · 2019'),paper('1907.05600')),link('DDPM · 2020',paper('2006.11239'))]});
+
+  const portfolio = link(account,instagram);
   const studioPlate = (file,zh,en,credit) => ({
     ...plate('lab-'+file,t(zh,en),credit,instagram),linkLabel:account
   });
 
-  page('latent-diffusion','stage-switcher','2022   ·   Stable Diffusion / DALL·E 2',
-    t("文字生成图像的四组试验","Four text-to-image studies"),
-    t("十张木构图由 Stable Diffusion 分别生成。其他三组来自 DALL·E 2。","Ten Stable Diffusion timber studies and three DALL·E 2 series."),
-    t("Stable Diffusion 在压缩后的图像表示中逐步去噪，再将结果解码成图像。香蕉系列延续了上一页的题材，两组枇杷树都引用了《项脊轩志》。","Stable Diffusion removes noise in a compressed representation and decodes the result into an image. The banana returns from the previous study. Both loquat series use a passage from Xiangji Xuan Zhi."),
+  page('latent-diffusion','stage-switcher','2022   ·   DALL·E 2',
+    t('DALL·E 2 的三组文生图试验','Three DALL·E 2 studies'),
+    t('同一句话能画出几种不同的构图？','How many compositions can one sentence suggest?'),
+    t('这一页换成三组 DALL·E 2 文生图试验。香蕉与博物馆延续了我们用 VQGAN 和 CLIP 做过的题材。两组枇杷树都用了《项脊轩志》里的同一句话。对照庭院和画意两组，看看树冠、院墙和远山的位置怎样变化。',
+      'These three DALL·E 2 series start from text. The banana and museum revisit our VQGAN and CLIP experiment. The two loquat series use the same passage from Xiangji Xuan Zhi. Compare the canopy, walls and hills in the courtyard and painted versions.'),
     {tabs:[
-      {id:'wood',autoReverse:true,label:t('木构十图','Ten timber studies'),
-        ...studySet('timber',['方孔','体块','斜网','切口','木肋','曲面','横梁','楼板','桁架','弯带'],
-          ['Opening','Mass','Lattice','Cuts','Ribs','Curve','Beams','Floors','Truss','Ribbon'],'Stable Diffusion · IG · 2022-09-08')},
       {id:'museum',label:t('香蕉与博物馆','Banana and museum'),heading:t("DALL·E 2 的香蕉与博物馆","A banana and a museum in DALL·E 2"),
         hint:t("“The museum is taped to the banana.” 同一句文字生成了四种构图。","Four takes on “The museum is taped to the banana.”"),
         ...studySet('museum',['斜穿','穿顶','托举','缠绕'],['Diagonal','Through the roof','Support','Wrapped'],'David Ruy × Addin Cui · OpenAI DALL·E 2 · IG 2022-06-16')},
@@ -512,7 +597,7 @@
       {id:'loquat',label:t('枇杷树 · 画意','Painted gardens'),heading:t("枇杷树的绘画变体","Painterly studies of the loquat tree"),
         hint:t("同一段文字生成的另一组图像，画面中出现了亭子、长凳和远山。","The same passage yields pavilions, benches and hills."),
         ...studySet('loquat',['树荫','山水','檐角','长凳','暮色','院落'],['Shade','Hills','Eaves','Bench','Dusk','Garden'],'DALL·E 2 · IG · 2022-06-17')}
-    ],sources:[link('DDPM',paper('2006.11239')),link('Latent Diffusion',paper('2112.10752'))]});
+    ],sources:[link('DALL·E 2',paper('2204.06125'))]});
 
   page('stable-diffusion','stage-switcher',t('2023   ·   Stable Diffusion 图生图','2023   ·   Stable Diffusion img2img'),
     t("Stable Diffusion 图生图试验","Stable Diffusion image-to-image"),
@@ -752,6 +837,21 @@
 
   chapter('world', '07 · 世界模型', '07 · World models', '世界模型', 'World models');
 
+  const trafficPaper = paper('1801.02805');
+  const trafficFrames = [[1,2.1,80],[8,2.7,41],[2,10.7,79],[3,15.1,80],[4,17.2,79],[5,22.7,80],[6,27,80],[7,29.8,78]];
+  page('deep-traffic','stage-switcher','2017   ·   Addin Cui   /   MIT DeepTraffic',
+    t('自动驾驶仿真与强化学习','Learning to drive in a simulator'),
+    t('前面有车，红车下一步会选哪条车道？','Which lane will the red car choose next?'),
+    t('这是我参加 MIT DeepTraffic 比赛的回放。红车在模拟的车流中反复尝试，根据速度等反馈学习选动作。成绩卡上的 63.12 mph 是最高平均速度，左边随时变化的是瞬时速度。点「八个时刻」，比较前两张，0.6 秒里车距和速度怎样变化？回放只显示结果，不能单凭它推断模型做决定的原因。这里给定了模拟器，模型负责选动作。下一页反过来，给定动作，接下来会看到什么？',
+      'This is my MIT DeepTraffic competition replay. The agent practises choosing actions in simulated traffic and learns from feedback such as speed. The best average was 63.12 mph. The speed at left is instantaneous. Compare the first two snapshots, 0.6 seconds apart. The replay shows outcomes, but cannot tell us why a choice was made. Here we supply the simulator and learn to choose an action. Next, given an action, what will we see?'),
+    {tabs:[
+      {id:'drive',label:t('比赛回放','Replay'),study:'traffic',
+        exhibit:{...film('deep-traffic',t('红车怎样学会变道','Learning to change lanes'),t('目标是提高平均车速 · 个人最好成绩 63.12 mph','Maximize average speed · Personal best 63.12 mph'),trafficPaper),linkLabel:t('论文','Paper')}},
+      {id:'snapshots',label:t('八个时刻','Eight moments'),study:'traffic-frames',
+        hint:t('前两张只差 0.6 秒，车速从 80 降到 41 mph。','In the first 0.6 seconds shown, speed drops from 80 to 41 mph.'),
+        snapshots:trafficFrames.map(([id,time,speed])=>({...plate('traffic-'+id,time.toFixed(1)+' s  ·  '+speed+' mph','Addin Cui · MIT DeepTraffic · 2017-02-27'),time,speed}))}
+    ],sources:[link('DeepTraffic · 2018',trafficPaper)]});
+
   page('world-model-def','stage-hero','2025   ·   Genie 3',
     t("Genie 3 的短时场景一致性","Short-term scene consistency in Genie 3"),
     t("镜头从两道蓝色漆痕移向门口，随后转回墙面。","The view turns from the blue strokes to the door and back."),
@@ -796,7 +896,7 @@
   page('problem-map','problem-map',t('问题树图   ·   2013 — 2026','Problem tree   ·   2013 — 2026'),
     t('九个问题，十年追问','Nine questions, ten years'),
     t('从左向右看：问题域 → 核心问题与提出年份 → 破题与优化 → 我们的作品与观察。','Read left to right: domains → problems & year posed → origin to optimization → studio works & observations.'),
-    t('整张树图从左向右展开。最左是三大问题域：二维像素、语言与控制、三维时间与世界；中间是九个核心问题及各自的提出年份，再向右是“破题 → 优化演进”的主干；最右把我们自己的工作室作品（菱形）和课堂观察（圆圈）逐一挂回对应的问题分支。三维、视频和世界模型共用底部的多图与时空一致性（不变性与等变性）。点选问题可高亮整条分支并跳到技术谱系或年表，点选作品或观察可直接打开对应课件页。','The tree reads left to right: three domains (2D pixels, language & control, and 3D/time/worlds), nine core problems with the year each was posed, an origin-to-optimization spine, and 25 studio works (diamonds) and classroom observations (circles) from P02–P45. 3D, video and world models share the shaded multi-view & spatio-temporal consistency band (invariance & equivariance). Select a problem to jump to the lineage chart or timeline, or select a work/observation to open its slide.'));
+    t('整张树图从左向右展开。最左是三大问题域：二维像素、语言与控制、三维时间与世界；中间是九个核心问题及各自的提出年份，再向右是“破题 → 优化演进”的主干；最右把我们自己的工作室作品（菱形）和课堂观察（圆圈）逐一挂回对应的问题分支。三维、视频和世界模型共用底部的多图与时空一致性（不变性与等变性）。点选问题可高亮整条分支并跳到技术谱系或年表，点选作品或观察可直接打开对应课件页。','The tree reads left to right: three domains (2D pixels, language & control, and 3D/time/worlds), nine core problems with the year each was posed, an origin-to-optimization spine, and 29 studio works (diamonds) and classroom observations (circles) from P02–P48. 3D, video and world models share the shaded multi-view & spatio-temporal consistency band (invariance & equivariance). Select a problem to jump to the lineage chart or timeline, or select a work/observation to open its slide.'));
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉技术的分支与交汇','Branches of visual AI'),
@@ -812,6 +912,7 @@
   const slideProblems = [
     ['huizao-comparison','image-gen','借用识别网络的多层特征，把手绘建筑图的画风迁移到卫星影像上。','Features learned for recognition carry a hand-drawn style onto a satellite image.'],
     ['bricks-vs-seed','recognition','区分“写规则让电脑照做”和“从样本里学规律”两种做法。','Contrasts writing explicit rules with learning patterns from examples.'],
+    ['sketch-rnn','image-gen','保留前面的笔画，怎样接出不同的下一笔？','How can the same starting strokes lead to different drawings?'],
     ['cnn-anatomy','recognition','卷积和最大池化怎样把明暗变化记成可以平移识别的特征。','How convolution and max pooling turn brightness changes into features that work wherever they appear.'],
     ['deepdream-2015','image-gen','反过来放大识别网络内部的特征，识别器第一次成了画图工具。','Amplifying features inside a classifier turned a recognizer into an image maker for the first time.'],
     ['sciarc-nst-overview','image-gen','内容图不变，轮流换风格图，测试特征能否把构图和材质分开。','One content photo and eight style images test whether features can separate composition from material.'],
@@ -824,7 +925,7 @@
     ['cyclegan-studios','control','两组照片不用一一配对。把图画过去再画回来，看看还保留了什么。','The photos need no pairing. What survives a round trip between the two sets?'],
     ['cyclegan-kinch','control','在没有配对的卫星地貌和古典绘画之间转换，检验空间尺度的迁移。','Translating between unpaired satellite terrain and classical painting tests how spatial scale transfers.'],
     ['unsupervised','image-gen','把大量档案压进潜空间，生成模型成了建筑尺度的实时影像装置。','Archives compressed into a latent space become a real-time image installation at architectural scale.'],
-    ['biggan-morph','image-gen','分辨率翻倍，显存按平方增长：这个瓶颈解释了后来为何转向潜空间。','Doubling resolution quadruples memory. This bottleneck explains the later shift to latent space.'],
+    ['biggan-morph','image-gen','相邻两张图的轮廓越接近，像素越容易对上吗？','How do similar outlines affect the way pixels move between images?'],
     ['3dgan-tower','depth-3d','2016 年起把对抗生成从像素推进到体素，直接得到可以搭建的形体。','From 2016, adversarial generation moved from pixels to voxels and produced forms that can be built.'],
     ['3dgan-fabrication','depth-3d','把生成的离散体素翻译成机械臂能装配的真实构件。','Generated voxels are translated into parts a robot arm can assemble.'],
     ['depth-human-vs-ai','depth-3d','只看一张照片，怎样估计物体前后远近：2018 年提出，2024 年更稳。','How to estimate near and far from one photo: posed in 2018 and made steadier by 2024.'],
@@ -834,8 +935,9 @@
     ['deep-hallucination-video','video','画面怎样在时间里连贯：光流估计位移，风格迁移上色，超分补细节。','How to keep imagery coherent over time: flow estimates motion, style transfer paints, super-resolution adds detail.'],
     ['hall-frames','video','逐帧看门框和墙纹的位移，光流怎样让相邻帧保持一致。','Frame by frame, door lintels and wall textures show how optical flow keeps neighbouring frames consistent.'],
     ['photogrammetry-limit','depth-3d','视频帧和三维重建共用多视角视差与对应点，这是多图一致性的前提。','Video frames and 3D reconstruction share multi-view parallax and matched points, the premise of multi-view consistency.'],
-    ['vqgan-clip-venice','text-to-image','2021 年的拐点：借 CLIP 的图文共享空间，第一次用一句话的分数引导生成。','The 2021 turning point: CLIP’s shared image-text space let one sentence score and guide generation.'],
-    ['latent-diffusion','text-to-image','从慢速迭代走向潜空间扩散，文生图的算力和画质同时改善。','From slow iteration to latent diffusion: text-to-image improved in both cost and quality.'],
+    ['vqgan-clip-venice','text-to-image','让 CLIP 比较图和文字，怎样用它的分数引导改图？','How can a CLIP score guide changes to a picture?'],
+    ['energy-model','image-gen','从杂乱的像素开始，反复调整能得到怎样的画面？','What can repeated small changes do to a noisy image?'],
+    ['latent-diffusion','text-to-image','同一句话能让 DALL·E 2 画出几种不同的构图？','How many compositions can DALL·E 2 draw from one sentence?'],
     ['stable-diffusion','control','图生图用草图透视当起点，让已有图像来引导去噪。','Image-to-image starts from a perspective sketch and lets an existing image guide denoising.'],
     ['carved-rooms','text-to-image','同一句提示批量出方案，看纯文字在多样性和精确控制之间的张力。','One prompt yields many options and shows the tension between variety and precise control.'],
     ['sora-rooms','video','从静态木雕卧室走向端到端视频，看镜头移动时空间结构怎样变。','From still carved bedrooms to end-to-end video: how does spatial structure change as the camera moves?'],
@@ -850,6 +952,7 @@
     ['three-gen-3d','depth-3d','激光扫描、摄影测量和 2020 年 NeRF 的新视角渲染，三种办法对照。','Laser scanning, photogrammetry and the 2020 NeRF compared on how they render new views.'],
     ['splat','depth-3d','3DGS 把辐射场做成实时渲染，移动的猫则说明多图一致性被破坏时拟合会失败。','3DGS made radiance fields render in real time, and the moving cat shows fitting fails when multi-view consistency breaks.'],
     ['feedforward-3d','depth-3d','不用环拍：Tripo 和 TripoSR 从一张插画几秒内推出完整网格，包括看不见的背面。','No orbit capture needed: Tripo and TripoSR infer a full mesh, including the hidden back, from one illustration in seconds.'],
+    ['deep-traffic','world','红车学习下一步怎么开，模拟器负责算出下一刻的车流。','The red car learns to choose an action. The simulator computes what happens next.'],
     ['world-model-def','world','世界模型的标尺：镜头转走再回来，先前刷的蓝漆还在吗。','A yardstick for world models: after the camera turns away and back, is the blue paint still there?'],
     ['lingbot','world','实时交互：观众选路线，LingBot 2 随动作持续生成连贯的秀场。','Real-time interaction: the audience picks a route and LingBot 2 keeps generating a coherent runway.'],
     ['world-model-tracks','world','世界模型的几个方向：文字漫游和导演（HappyOyster）、声画同步（Genie 4）、单图空间（Atlas）。','Several directions for world models: roaming and directing (HappyOyster), synchronized sound (Genie 4) and a space from one image (Atlas).'],

@@ -1,4 +1,4 @@
-/* P46. Left-to-right tree diagram: Domains → Nine Problems → Evolution → Works & Observations. */
+/* Left-to-right tree diagram: Domains → Nine Problems → Evolution → Works & Observations. */
 #slide-problem-map .slide-body{overflow:visible}
 .pm-tree{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;gap:.25em;color:var(--ink)}
 .pm-bar,.pm-key,.pm-key span,.pm-actions{display:flex;align-items:center}

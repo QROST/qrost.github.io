@@ -9,6 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
+from build import BUNDLED_VIDEO
+
 
 DEMO = Path(__file__).resolve().parents[1]
 FILMS = tuple(re.search(r'data-films="([^"]+)"', (DEMO / 'index.html').read_text(encoding='utf-8'))[1].split())
@@ -35,13 +37,15 @@ def inputs() -> dict[str, Path]:
         for path in sorted(DEMO.glob(pattern)):
             if not path.name.startswith("."):
                 files[path.relative_to(DEMO).as_posix()] = path
+    for clip in BUNDLED_VIDEO:
+        files[clip.relative_to(DEMO).as_posix()] = clip
     for film in AVAILABLE:
         files[f"media/{film}.mp4"] = DEMO / "tmp/class-media" / f"{film}.mp4"
 
     for name, path in files.items():
         if path.resolve() != path or not path.is_file() or not path.stat().st_size:
             raise ValueError(f"missing, empty or linked input: {path}")
-        if name.startswith("media/"):
+        if name.endswith(".mp4"):
             with path.open("rb") as video:
                 if video.read(12)[4:8] != b"ftyp":
                     raise ValueError(f"invalid MP4 header: {path}")
@@ -73,7 +77,7 @@ def pack(output: Path) -> None:
             if damaged:
                 raise ValueError(f"ZIP integrity check failed for {damaged}")
         candidate.replace(output)
-    print(f"{output} ({len(files) + 1} files, {len(AVAILABLE)} videos, {output.stat().st_size:,} bytes)")
+    print(f"{output} ({len(files) + 1} files, {len(AVAILABLE) + len(BUNDLED_VIDEO)} videos, {output.stat().st_size:,} bytes)")
 
 
 def main() -> None:

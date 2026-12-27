@@ -36,12 +36,18 @@ DEMO_ASSETS = (
     "assets/css/gan-story.css",
     "assets/js/guidance.js",
     "assets/css/guidance.css",
+    "assets/js/thesis.js",
+    "assets/css/thesis.css",
     "assets/js/deck.js",
 )
 EXPECTED_CANONICAL = "https://qrost.github.io/demos/ai-art-preso/"
 WORKS_DIR = DEMO_DIR / "assets/img/works"
+BUNDLED_VIDEO = tuple(DEMO_DIR / "assets/media" / name for name in (
+    "ganbreeder.mp4", "ganbreeder-flow.mp4", "energy-model.mp4", "deep-traffic.mp4",
+    "ruy-klein-turn.mp4",
+))
 MAX_WEBP_BYTES = 350 * 1024
-MAX_WORKS_TOTAL_BYTES = 21 * 1024 * 1024
+MAX_WORKS_TOTAL_BYTES = 22 * 1024 * 1024
 FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf", ".mp4", ".mov", ".webm"}
 # Avoid publishing the excluded client and project names in the checker itself.
 # Each entry records the length and SHA-256 of a lower-case ASCII substring.
@@ -193,12 +199,27 @@ def validate() -> list[str]:
                     errors.append(f"missing Git ignore rule for {folder}/{probe}")
 
     # Asset size & format guardrails
+    video_total = 0
+    for clip in BUNDLED_VIDEO:
+        if not clip.is_file() or clip.resolve() != clip:
+            errors.append(f"missing or linked video: {clip.name}")
+            continue
+        with clip.open("rb") as stream:
+            if stream.read(12)[4:8] != b"ftyp":
+                errors.append(f"invalid video header: {clip.name}")
+        size = clip.stat().st_size
+        video_total += size
+        if size > 10 * 1024 * 1024:
+            errors.append(f"video exceeds 10 MiB: {clip.name}")
+    if video_total > 24 * 1024 * 1024:
+        errors.append("bundled videos exceed 24 MiB")
+
     works_total = 0
     for path in (DEMO_DIR / "assets").rglob("*"):
         if not path.is_file():
             continue
         ext = path.suffix.lower()
-        if ext in FORBIDDEN_IMAGE_EXTS:
+        if ext in FORBIDDEN_IMAGE_EXTS and path not in BUNDLED_VIDEO:
             errors.append(f"unexpected binary asset in assets/: {path.relative_to(REPO_ROOT)}")
         elif ext == ".webp":
             if path.parent != WORKS_DIR:

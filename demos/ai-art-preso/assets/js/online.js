@@ -1,4 +1,4 @@
-// No third-party requests until someone chooses a film, a cue or a source.
+// Third-party examples load on demand. Studio mirrors activate on visible Pages cards.
 (function () {
   'use strict';
 
@@ -7,17 +7,54 @@
     ['coke', {
       youtube: 'VGa1imApfdg',
       mux: 'LHLML9dhI00uDL02BVVpqL1c4dtyBp8Q02Wz17LPMSt4f8',
-      bili: 'BV1dk4y187k5'
+      bili: {id:'BV1dk4y187k5'}
     }],
-    ['sora', {direct:'https://cdn.openai.com/sora/videos/tokyo-walk.mp4', bili:'BV1vZ42127sb'}],
+    ['sora', {direct:'https://cdn.openai.com/sora/videos/tokyo-walk.mp4', bili:{id:'BV1vZ42127sb'}}],
     ['genie3', {direct:deepMind+'media/genie_environmental_consistency_1_iNVUBuv.mp4'}],
     ['genie4', {direct:deepMind+'MiidpBWn_XH7Tf66/wm_genie4_demo_motorcycle_hero_UI_with_disclaimer_16x9_final.webm'}],
     ['atlas', {direct:'https://wlt-ai-cdn.art/atlas/assets-0831/3d-outputs/optimized/ba33.webm'}],
-    ['refik-2017', {vimeo:true}],
-    ['refik-2019', {vimeo:true}],
+    // These are recordings of the same works, sometimes with different edits.
+    ['refik-2017', {vimeo:true, bili:{id:'BV1LK4y1e7Ad', page:24, cid:231220905}}],
+    ['refik-2018', {vimeo:true, bili:{id:'BV1Zt4y1i76Q', start:584, edition:'TED · 09:44'}}],
+    ['refik-2019', {vimeo:true, bili:{id:'BV1US4y127HA'}}],
+    ['refik-2020', {vimeo:true, bili:{id:'BV1xX4y1G7Ur'}}],
+    ['refik-2022', {vimeo:true, bili:{id:'BV1Rz421k7mM'}}],
+    ['refik-2024', {vimeo:true, bili:{id:'BV1Kw4m1i7dx'}}],
     ['fashion-maze', {youtube:'bJLEk9lvp_w'}]
   ]);
   const stops = new WeakMap();
+  const routes = new WeakMap();
+  const studioParts = new Map([
+    ['tower-assembly',{id:'BV12e2VzJEAv',page:1,cid:44813323139}],
+    ['tower-model',{id:'BV12e2VzJEAv',page:2,cid:44813323719}],
+    ['unreal-light',{id:'BV12e2VzJEyL',page:1,cid:44813386191}],
+    ['aerial-original',{id:'BV12e2VzJExm',page:2,cid:44813386739}],
+    ['aerial-treated',{id:'BV12e2VzJExm',page:1,cid:44813387034}],
+    ['hallucination',{id:'BV12e2VzJEjR',page:1,cid:44813386609}],
+    ['banana',{id:'BV1me2VzJEXU',page:1,cid:44813386933}],
+    ['block-img2img',{id:'BV1me2VzJETi',page:1,cid:44813387039}],
+    ['room-take-1',{id:'BV1me2VzJEaF',page:1,cid:44813386967}],
+    ['room-take-2',{id:'BV1me2VzJEaF',page:2,cid:44813453913}],
+    ['sora-wood',{id:'BV1me2VzJEaF',page:3,cid:44813453807}],
+    ['library-lineart',{id:'BV1Ke2VznEBx',page:1,cid:44813386983}],
+    ['library-lora',{id:'BV1Ke2VznEBx',page:2,cid:44813453947}],
+    ['hailuo-scale',{id:'BV1me2VzJEau',page:1,cid:44813453820}],
+    ['veo-1',{id:'BV1Ke2VznEoV',page:1,cid:44813453826}],
+    ['veo-2',{id:'BV1Ke2VznEoV',page:2,cid:44813454003}],
+    ['veo-3',{id:'BV1Ke2VznEoV',page:3,cid:44813454133}],
+    ['veo-4',{id:'BV1Ke2VznEoV',page:4,cid:44813455274}],
+    ['veo-5',{id:'BV1Ke2VznEoV',page:5,cid:44813455031}],
+    ['veo-6',{id:'BV1Ke2VznEoV',page:6,cid:44813455034}],
+    ['veo-7',{id:'BV1Ke2VznEoV',page:7,cid:44813455233}],
+    ['veo-8',{id:'BV1Ke2VznEoV',page:8,cid:44813455041}],
+    ['nerf-view',{id:'BV1Ue2VzJEP3',page:1,cid:44813453832}],
+    ['capture',{id:'BV1Ue2VzJEP3',page:2,cid:44813455046}],
+    ['gaussian',{id:'BV1Ue2VzJEP3',page:3,cid:44813455332}],
+    ['das-turn',{id:'BV12e2VzJE53',page:1,cid:44813453990}],
+    ['fashion-maze',{id:'BV1Ke2VznEk5',page:1,cid:44813454113}],
+    ['happy-oyster',{id:'BV1Ke2VznEk5',page:2,cid:44813455060}],
+    ['hallucination-bts',{id:'BV1zm2Vz6EeZ',page:1,cid:44813781917}],
+  ]);
 
   function preference(sources) {
     const order = Object.keys(sources);
@@ -31,12 +68,20 @@
     return order;
   }
 
-  function embedURL(kind,id,original,time) {
+  function embedURL(kind,id,original,time,muted) {
     switch (kind) {
       case 'youtube': return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&start='+Math.floor(time);
       case 'mux': return 'https://player.mux.com/'+id+'?disable-mux-data=1&autoplay=1&start-time='+time;
-      case 'bili': return 'https://player.bilibili.com/player.html?bvid='+id+'&danmaku=0&autoplay=1&t='+time;
-      case 'vimeo': return original+'?autoplay=1&dnt=1';
+      case 'bili': {
+        const params = new URLSearchParams({bvid:id.id,danmaku:0,autoplay:1,t:id.start || time});
+        if (id.page) {
+          params.set('page',id.page);
+          params.set('cid',id.cid);
+        }
+        if (muted) params.set('muted','1');
+        return 'https://player.bilibili.com/player.html?'+params;
+      }
+      case 'vimeo': return original+'?autoplay=1&dnt=1&muted=1&loop=1';
     }
   }
 
@@ -45,6 +90,131 @@
     if (cls) item.className = cls;
     if (text) item.textContent = text;
     return item;
+  }
+
+  function embeddedPlayer(url,title) {
+    const frame = el('iframe','online-frame');
+    frame.title = title;
+    frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = url;
+    return frame;
+  }
+
+  // Keep the native player mounted. Its frame controls and paired transport
+  // are available again as soon as the viewer selects MP4.
+  function studio(figure,exhibit,en,play,visible) {
+    const part = studioParts.get(exhibit.film);
+    if (!part) return;
+    const area = figure.querySelector('.film-stage'), video = area.querySelector('video');
+    const poster = area.querySelector('.film-poster'), label = poster.querySelector('.film-play');
+    const bar = el('div','studio-sources'), picker = el('select','online-picker');
+    const name = en?'Bilibili':'B 站', auto = en?'Auto':'自动';
+    const original = 'https://www.bilibili.com/video/'+part.id+'/?p='+part.page;
+    const link = el('a','',name+' ↗');
+    link.href = original;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    picker.setAttribute('aria-label',(en?'Video source':'播放源')+' · '+exhibit.title);
+    for (const [id,text] of [['auto',auto],['mp4','MP4'],['bili',name]]) picker.add(new Option(text,id));
+    bar.append(picker,link);
+    area.append(bar);
+    let frame, request, timer, position = 0, remote = false, started = false, triedBili = false;
+    const preferBili = ()=>!figure.closest('.paired-films') && !exhibit.fps && !exhibit.comparisonLabels &&
+      !/^(banana$|veo-|library-)/.test(exhibit.film) && preference({mp4:true,bili:part})[0]==='bili';
+
+    function suspend() {
+      clearTimeout(timer);
+      request?.abort();
+      frame?.remove();
+      frame = null;
+      if (remote) poster.hidden = false;
+    }
+    async function open(time = position) {
+      suspend();
+      position = time;
+      link.href = original+(time?'&t='+Math.floor(time):'');
+      if (!visible()) return;
+      const url = embedURL('bili',part,null,Math.floor(time),true);
+      const {signal} = request = new AbortController();
+      const fail = ()=>{
+        if (signal.aborted) return;
+        suspend();
+        if (picker.value==='auto' && preferBili()) switchGroup('auto',false);
+      };
+      // Probe only when Bilibili is first. A failed MP4 must never cause
+      // an endless cross-origin retry cycle.
+      if (picker.value==='auto' && preferBili()) {
+        timer = setTimeout(fail,4000);
+        try { await fetch(url,{method:'HEAD',mode:'no-cors',credentials:'omit',signal}); }
+        catch { return fail(); }
+        if (signal.aborted) return;
+        clearTimeout(timer);
+      }
+      frame = embeddedPlayer(url,exhibit.title+' · '+name+' P'+part.page);
+      frame.addEventListener('error',fail,{signal});
+      frame.addEventListener('load',()=>clearTimeout(timer),{signal});
+      timer = setTimeout(fail,12000);
+      poster.hidden = true;
+      area.append(frame);
+    }
+    function setSource(mode,useBili,time) {
+      suspend();
+      started = true;
+      remote = useBili;
+      picker.value = mode;
+      picker.options[0].textContent = mode==='auto' && remote ? auto+' · '+name : auto;
+      figure.classList.toggle('studio-remote',remote);
+      const paired = !!figure.closest('.paired-films');
+      label.textContent = '▶  '+(remote ? name : paired ? (en?'Play both':'同步播放') : (en?'Play':'播放'));
+      if (!remote) {
+        link.href = original;
+        return;
+      }
+      triedBili = true;
+      figure.querySelector('.compare-results[aria-pressed="true"]')?.click();
+      area.querySelector('.film-message').hidden = true;
+      video.pause();
+      video.hidden = true;
+      video.replaceChildren();
+      video.load();
+      open(time);
+    }
+    function switchGroup(mode,useBili) {
+      const pair = figure.closest('.paired-films');
+      const group = pair ? Array.from(pair.querySelectorAll('.film-card'),el=>routes.get(el)) : [api];
+      if (group.some(card=>!card)) return;
+      const time = group[0].time();
+      for (const card of group) card.setSource(mode,useBili,time);
+      if (!useBili) group[0].play(time);
+    }
+    const api = {
+      play,setSource,suspend,
+      time:()=>remote ? position : video.currentTime,
+      get remote() { return remote; },
+      activate() {
+        if (!started && preferBili()) setSource('auto',true,0);
+        else if (remote) open();
+        started = true;
+        return remote;
+      },
+      cue(time) {
+        if (remote) open(time);
+        return remote;
+      },
+      fallback() {
+        if (!remote && !triedBili && picker.value==='auto' && visible()) switchGroup('auto',true);
+        return remote;
+      }
+    };
+    routes.set(figure,api);
+    stops.set(figure,suspend);
+    picker.addEventListener('change',()=>{
+      triedBili = false;
+      switchGroup(picker.value,picker.value==='auto' ? preferBili() : picker.value==='bili');
+    });
+    return api;
   }
 
   function mount(figure,exhibit,en,pauseOther) {
@@ -81,6 +251,17 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     caption.append(actions,link);
+    if (sources.vimeo && sources.bili) {
+      const {id,page,start,edition} = sources.bili;
+      const alternate = el('a','source-link',labels.bili+(edition?' · '+edition:'')+' ↗');
+      const url = new URL('https://www.bilibili.com/video/'+id+'/');
+      if (page) url.searchParams.set('p',page);
+      if (start) url.searchParams.set('t',start);
+      alternate.href = url.href;
+      alternate.target = '_blank';
+      alternate.rel = 'noopener noreferrer';
+      caption.append(alternate);
+    }
     figure.append(area,caption);
 
     let player, request, timer, position = 0;
@@ -142,7 +323,7 @@
 
       // An iframe can fire "load" even for a DNS failure. Probe its host
       // in auto mode only. Cross-origin playback remains user-switchable.
-      const url = embedURL(kind,sources[kind],original,position);
+      const url = embedURL(kind,sources[kind],original,position,sources.vimeo);
       if (picker.value === 'auto') {
         timer = setTimeout(fail,4000);
         try {
@@ -151,15 +332,10 @@
         if (signal.aborted) return;
         clearTimeout(timer);
       }
-      const frame = player = el('iframe','online-frame');
-      frame.title = exhibit.title+' · '+labels[kind];
-      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      const frame = player = embeddedPlayer(url,exhibit.title+' · '+labels[kind]);
       frame.addEventListener('error',fail,{signal});
       frame.addEventListener('load',ready,{signal});
       timer = setTimeout(fail,12000);
-      frame.src = url;
       poster.hidden = true;
       area.append(frame);
     }
@@ -196,9 +372,9 @@
     const close = figure => {
       if (!except || !figure.contains(except)) stops.get(figure)?.();
     };
-    if (root.matches?.('.online-film')) close(root);
-    root.querySelectorAll('.online-film').forEach(close);
+    if (root.matches?.('.online-film,.studio-remote')) close(root);
+    root.querySelectorAll('.online-film,.studio-remote').forEach(close);
   }
 
-  window.AI_ART_ONLINE = Object.freeze({has:id=>films.has(id),mount,stop});
+  window.AI_ART_ONLINE = Object.freeze({has:id=>films.has(id),mount,stop,studio});
 })();

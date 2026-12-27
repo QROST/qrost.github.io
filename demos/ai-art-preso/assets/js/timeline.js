@@ -64,8 +64,8 @@
       {
         id: 'diffusion-2015', year: 2015, date: '2015.03', lane: 'generation', org: 'Sohl-Dickstein et al.',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1503.03585',
-        zh: { name: '扩散概率模型', summary: '借鉴热力学扩散，通过逐步加噪与逆向去噪建模分布。', delta: '生成时从噪声出发，逐步形成图像。' },
-        en: { name: 'Diffusion Probabilistic Models', summary: 'Learns data distributions by reversing a gradual noising process.', delta: 'Sampling starts with noise and gradually produces an image.' }
+        zh: { name: '扩散概率模型', summary: '给图像逐步加噪，再训练模型学会反向走每一步。', delta: '生成时从噪声出发，逐步形成图像。' },
+        en: { name: 'Diffusion Probabilistic Models', summary: 'The model learns to reverse each step of a process that gradually adds noise to images.', delta: 'Sampling starts with noise and gradually produces an image.' }
       },
       {
         id: 'flownet', year: 2015, date: '2015.04', lane: 'time', org: 'Dosovitskiy et al.',
@@ -152,6 +152,12 @@
         en: { name: 'CycleGAN', summary: 'Unpaired image-to-image translation via cycle-consistency loss.', delta: 'Removes the paired-dataset bottleneck for artistic domain transfer.' }
       },
       {
+        id: 'sketch-rnn', year: 2017, date: '2017.04', lane: 'generation', org: 'Ha & Eck',
+        key: false, studioWork: true, url: 'https://arxiv.org/abs/1704.03477',
+        zh: { name: 'Sketch-RNN（笔画续写）', summary: '循环神经网络根据已有的笔迹，预测笔尖往哪里走、何时抬笔。', delta: '2019 年的画鸟试验里，同一条起笔线接出了九种画法。' },
+        en: { name: 'Sketch-RNN', summary: 'A recurrent neural network predicts where to move the pen next and when to lift it.', delta: 'In our 2019 study, the same starting line led to nine different birds.' }
+      },
+      {
         // SALT Galata opening date: https://saltonline.org/en/archive-dreaming-refik-anadol-1627
         id: 'archive-dreaming', year: 2017, date: '2017.04', lane: 'generation', org: 'Refik Anadol / SALT Galata',
         key: false, studioWork: false, url: 'https://refikanadol.com/works/archive-dreaming/',
@@ -171,6 +177,12 @@
         en: { name: 'VQ-VAE', summary: 'A set of discrete codes represents image features.', delta: 'An image becomes a sequence of visual units that can be recombined.' }
       },
       {
+        id: 'deep-traffic', year: 2018, date: '2018.01', lane: 'world', org: 'Fridman, Terwilliger & Jenik',
+        key: false, studioWork: true, url: 'https://arxiv.org/abs/1801.02805',
+        zh: { name: 'DeepTraffic（模拟驾驶与强化学习）', summary: '红车在交通模拟器里学习何时变道，目标是提高平均车速。', delta: 'Addin 的成绩卡记录于 2017 年 2 月，最高平均车速为 63.12 mph。竞赛论文发表于 2018 年。' },
+        en: { name: 'DeepTraffic (reinforcement learning)', summary: 'The red car learns when to change lanes in a traffic simulator to improve its average speed.', delta: 'Addin’s February 2017 scorecard shows a best average of 63.12 mph. The competition paper appeared in 2018.' }
+      },
+      {
         id: 'world-models-2018', year: 2018, date: '2018.03', lane: 'world', org: 'Ha & Schmidhuber',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1803.10122',
         zh: { name: 'World Models（潜空间世界模型）', summary: '先压缩画面，再预测行动之后的变化。', delta: '研究者在模型模拟的环境中训练控制器，再回到游戏测试。' },
@@ -184,9 +196,9 @@
       },
       {
         id: 'biggan', year: 2018, date: '2018.09', lane: 'generation', org: 'Brock et al.',
-        key: false, studioWork: false, url: 'https://arxiv.org/abs/1809.11096',
-        zh: { name: 'BigGAN（高分辨率生成）', summary: '团队分阶段验证了 128、256 和 512 像素的正方形图像生成。', delta: '当边长翻倍时，同一层要保存多少个数？' },
-        en: { name: 'BigGAN', summary: 'The team trained models at 128, 256 and 512 pixels square.', delta: 'If the side length doubles, how many values must the same layer store?' }
+        key: false, studioWork: true, url: 'https://arxiv.org/abs/1809.11096',
+        zh: { name: 'BigGAN（高分辨率生成）', summary: '团队分阶段验证了 128、256 和 512 像素的正方形图像生成。', delta: '在 2019 年的 GANbreeder 试验里，书柜的轮廓逐渐变成塔楼。' },
+        en: { name: 'BigGAN', summary: 'The team trained models at 128, 256 and 512 pixels square.', delta: 'In our 2019 GANbreeder study, the outline of a bookcase gradually became a tower.' }
       },
       {
         id: 'stylegan', year: 2018, date: '2018.12', lane: 'generation', org: 'NVIDIA',
@@ -199,6 +211,18 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1901.05103',
         zh: { name: 'DeepSDF / 神经隐式几何', summary: '用神经网络表达连续符号距离场，摆脱固定分辨率体素限制。', delta: '物体表面对应符号距离为零的位置。' },
         en: { name: 'DeepSDF / Neural Implicit Geometry', summary: 'Represents 3D surfaces as continuous signed distance functions.', delta: 'The surface lies where the signed distance reaches zero.' }
+      },
+      {
+        id: 'energy-model', year: 2019, date: '2019.03', lane: 'generation', org: 'Du & Mordatch',
+        key: false, studioWork: true, url: 'https://arxiv.org/abs/1903.08689',
+        zh: { name: '能量模型的图像生成（EBM）', summary: '模型给每幅图一个能量值。越符合训练数据的图像，能量往往越低。', delta: '生成时，反复朝能量降低的方向调整像素，每次也加入一点随机变化。' },
+        en: { name: 'Energy-based image generation (EBM)', summary: 'The model tends to assign lower energy to images that resemble the training data.', delta: 'Each sampling step nudges pixels toward lower energy and adds a little randomness.' }
+      },
+      {
+        id: 'ncsn', year: 2019, date: '2019.07', lane: 'generation', org: 'Song & Ermon',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/1907.05600',
+        zh: { name: '多噪声级别的得分估计（NCSN）', summary: '把图像加上不同强度的噪声，让网络直接学习每种情况下往哪个方向调整像素。', delta: '生成时从强噪声到弱噪声，逐级细化画面。' },
+        en: { name: 'Noise-conditional score networks (NCSN)', summary: 'The network learns which way to adjust pixels at different levels of noise.', delta: 'Sampling works from high to low noise, refining the image at each level.' }
       },
       {
         id: 'muzero', year: 2019, date: '2019.11', lane: 'world', org: 'Schrittwieser et al.',
@@ -227,8 +251,8 @@
       {
         id: 'ddpm', year: 2020, date: '2020.06', lane: 'generation', org: 'Ho et al.',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2006.11239',
-        zh: { name: 'DDPM（去噪扩散概率模型）', summary: '模型学习预测图像中的噪声。', delta: '从一张噪点图开始，逐步去噪，图像就会浮现。' },
-        en: { name: 'DDPM (Denoising Diffusion)', summary: 'A network learns to predict noise added to images.', delta: 'Starting with random noise, repeated denoising brings out an image.' }
+        zh: { name: 'DDPM（去噪扩散概率模型）', summary: '模型学习预测每一步图像中混入的噪声。', delta: '论文把扩散模型的逐步去噪与不同噪声强度下的得分估计联系起来。' },
+        en: { name: 'DDPM (Denoising Diffusion)', summary: 'A network learns to predict noise in the image at each step.', delta: 'The paper connects diffusion denoising to score estimation at different noise levels.' }
       },
       {
         id: 'vit', year: 2020, date: '2020.10', lane: 'perception', org: 'Google',
@@ -577,13 +601,13 @@
         evolution: 'Progressed from rough boxes to instance masks, open-world prompt masks, and SAM 2 video tracking—cutting annotation cost and stabilizing edges.',
         bridge: 'Clean object masks underpin local editing, video rotoscoping and object-level scene manipulation.' } },
     { id: 'image-gen', lane: 'generation', group: '2d', posedYear: '2013–2015', consistency: false,
-      zh: { short: '图像生成', question: '如何从噪声、潜变量或参考画风合成并放大图像？',
-        posed: '2013 VAE（潜空间重建）、2014 GAN（对抗博弈）、2015 扩散概率模型（逆向去噪）与 DeepDream / NST（借识别特征作画），三年内奠定全部生成范式。',
-        evolution: '此后十年聚焦提速、降显存、升分辨率与稳训练：FFN 前馈提速、SRGAN 超分、DCGAN / BigGAN / StyleGAN 升画质、DDPM 稳去噪、LDM 潜空间降算力、Flow Matching 与 DiT 统一架构。',
+      zh: { short: '图像生成', question: '怎样从几笔线条、噪声或参考图出发生成图像？',
+        posed: '2013 年的 VAE 学习压缩和重建图像，2014 年的 GAN 让两个网络一起训练，2015 年的扩散模型学习逆转加噪过程。',
+        evolution: 'Sketch-RNN 逐笔续画。BigGAN 直接生成更大的图。能量模型根据能量值的变化调整像素，DDPM 则在不同噪声强度下逐步去噪。',
         bridge: 'VAE 潜空间、VQ-VAE 离散码本与 DiT 架构向上支撑了文生图、视频生成与世界模型。' },
-      en: { short: 'Image Gen', question: 'How to synthesize, stylize and upscale images from noise or latents?',
-        posed: '2013 VAE (latent sampling), 2014 GAN (adversarial game), and 2015 Diffusion (reverse denoising) plus DeepDream & NST laid down the core synthesis paradigms.',
-        evolution: 'The next decade focused on speed, GPU efficiency, resolution and stability: FFN style, SRGAN, DCGAN/BigGAN/StyleGAN, DDPM, LDM compression, Flow Matching and DiT.',
+      en: { short: 'Image Gen', question: 'How can we generate an image from a few strokes, noise or a reference?',
+        posed: 'VAEs learned to compress and reconstruct images in 2013. GANs trained two networks together in 2014. Diffusion models learned to reverse the addition of noise in 2015.',
+        evolution: 'Sketch-RNN continues a drawing stroke by stroke. BigGAN generates larger images. Energy models adjust pixels using energy gradients. DDPM denoises at a series of noise levels.',
         bridge: 'VAE latents, VQ-VAE tokens and DiT backbones later powered text-to-image, video models and world models.' } },
     { id: 'image-to-text', lane: 'language', group: 'language', posedYear: '2013 / 2021', consistency: false,
       zh: { short: '图像文字化', question: '机器如何把视觉画面转化为语义概念与自然语言对话？',
@@ -616,20 +640,20 @@
       zh: { short: '深度与三维', question: '如何从二维图像恢复远近深度、多视角重建或直接生成三维形体？',
         posed: '三条破题路径汇流：2006 Photo Tourism / 2016 COLMAP（多图匹配重建点云）、2016 3D-GAN / PointNet（三维体素与点云）、2018 MegaDepth（单图相对深度）。',
         evolution: '围绕速度、可编辑性与最少输入图演进：DeepSDF → NeRF → Instant-NGP 提速 / DreamFusion 文生 3D → 3DGS 实时渲染 → Depth Anything 提稳 → LRM / DUSt3R / TripoSR 秒级单图出网格 → TRELLIS / VGGT / Marble / Atlas。',
-        consistencyNote: '多图一致性（不变性与等变性）：同一物体换角度后几何不变、投影随相机位姿等变。P40 移动的猫破坏了这一假设，3DGS 因而无法收敛。' },
+        consistencyNote: '多图一致性（不变性与等变性）要求同一物体换角度后几何不变、投影随相机位姿等变。P42 拍摄时猫一直在动，这次 3DGS 没能收敛。' },
       en: { short: 'Depth & 3D', question: 'How to infer depth, reconstruct 3D scenes from photos, or generate 3D forms?',
         posed: 'Three roots converge: 2006 Photo Tourism / 2016 COLMAP (multi-view SfM), 2016 3D-GAN / PointNet (volumetric & point 3D), and 2018 MegaDepth (monocular depth).',
         evolution: 'Optimized for speed, editability and fewer views: DeepSDF → NeRF → Instant-NGP / DreamFusion → real-time 3DGS → Depth Anything → feedforward LRM / DUSt3R / TripoSR → unified TRELLIS / VGGT / Marble / Atlas.',
-        consistencyNote: 'Multi-view invariance & equivariance: object geometry stays invariant while 2D projections transform equivariantly with camera pose. The moving cat on P40 breaks this assumption.' } },
+        consistencyNote: 'Multi-view consistency assumes fixed geometry and projections that change with camera pose. The moving cat on P42 breaks this assumption.' } },
     { id: 'video', lane: 'time', group: 'spatiotemporal', posedYear: '2015–2016', consistency: true,
       zh: { short: '视频生成', question: '如何让生成的图像跨越时间轴连贯运动，而不是逐帧闪烁变形？',
         posed: '2015 FlowNet 提出深度学习光流估计；2016 Video Style Transfer 首次用光流与时间损失稳住连续帧纹理（2019 工作室《Deep Hallucination》的直接基础）。',
         evolution: '从“逐帧处理 + 光流稳帧 / 人工合成”（《Masterpiece》）跃迁为“时空联合扩散”（Imagen Video → Sora 时空图块 DiT → Diffusion Forcing 因果流式 → Hailuo / Veo 3.1 提升尺度与镜头稳定）。',
-        consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）：物体与服装在运动、遮挡重现和切镜后须保持同一身份。P37 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
+        consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）要求物体与服装在运动、遮挡重现和切镜后保持同一身份。P39 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
       en: { short: 'Video Gen', question: 'How to generate coherent motion across time instead of frame-by-frame flicker?',
         posed: '2015 FlowNet estimated optical flow with CNNs; 2016 Video Style Transfer added flow-warped temporal loss to stabilize frames (direct basis of our 2019 Deep Hallucination).',
         evolution: 'Shifted from per-frame transfer plus flow warping / VFX (Masterpiece) to spacetime diffusion (Imagen Video → Sora → Diffusion Forcing → Hailuo / Veo 3.1 for scale and stability).',
-        consistencyNote: 'Cross-frame invariance & equivariance: objects and costumes must keep identity across motion, occlusion and cuts—as examined in P37 Tokyo Walk.' } },
+        consistencyNote: 'Objects and clothing should keep their identity through movement, occlusion and cuts. Look at the trouser legs and red fabric in Tokyo Walk on P39.' } },
     { id: 'world', lane: 'world', group: 'spatiotemporal', posedYear: '2018', consistency: true,
       zh: { short: '世界模型', question: '如何在动作与指令引导下实时模拟环境，并闭环调用工具建造空间？',
         posed: '2018 World Models 提出压缩视觉状态并预测“动作→下一帧”；2019 Dreamer 在想象轨迹中规划；2023 RT-2 将动作编为 Token；2024 Genie / V-JEPA 推向交互模拟与特征预测。',
@@ -646,13 +670,13 @@
   const tracks = {
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
-    'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o archive-dreaming:e vqvae:o biggan:e stylegan:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
+    'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
     'image-to-text': 'devise:o gpt3:e clip:o chatgpt-flamingo:o chatgpt:e gpt4v:e gemini15:e gpt4o-gemini15:e',
     'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
     'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e*',
     video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e*',
-    world: 'world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e*'
+    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));
   for (const [problem, list] of Object.entries(tracks)) {

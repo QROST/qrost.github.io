@@ -63,9 +63,10 @@ test('both languages render all pages without remote media or missing artwork',a
 
 test('scrub, inspect a detail, dismiss overlays and filter the timeline',async ({page})=>{
   await page.locator('.cover-act-btn').last().click();
-  await expect(page.locator('[data-film="genie3"]')).toBeVisible();
-  await show(page,'latent-diffusion');
-  const view=page.locator('#slide-latent-diffusion');
+  await expect(page.locator('[data-film="deep-traffic"]')).toBeVisible();
+  await show(page,'energy-model');
+  const view=page.locator('#slide-energy-model');
+  await view.locator('.era-tabs button').last().click();
   await view.locator('.sequence input').press('End');
   await expect(view.locator('.sequence-image img')).toHaveAttribute('src',/studio-wood-10.webp$/);
   await view.locator('.sequence-image .exhibit-zoom-btn').click();
@@ -95,7 +96,8 @@ test('scrub, inspect a detail, dismiss overlays and filter the timeline',async (
 });
 
 test('controls respond to input and preserve independent choices',async({page})=>{
-  await show(page,'latent-diffusion');
+  await show(page,'energy-model');
+  await page.locator('.era-tabs button').last().click();
   await expect(page.locator('.still-btn')).toHaveCount(10);
   await page.locator('.still-btn').last().click();
   await expect(page.locator('.sequence-image img')).toHaveAttribute('src', /studio-wood-10/);
@@ -146,7 +148,7 @@ test('controls respond to input and preserve independent choices',async({page})=
   await expect(page.locator('#outline-dialog')).not.toBeVisible();
 });
 
-test('P10: practise drawing, count the bricks, and follow attention across the windows',async({page})=>{
+test('P11: practise drawing, count the bricks, and follow attention across the windows',async({page})=>{
   await show(page,'super-resolution-studio');
   const tabs=page.locator('.sr-compare-stage .era-tabs button');
   const methods=page.locator('.sr-choices button');
@@ -265,63 +267,211 @@ test('studio media fills the outline, tabs and matched screens',async({page})=>{
   }
 });
 
-test('Pages loads a visible studio film from the release and offers retry and downloads',async({page})=>{
-  const origin='https://qrost.github.io';
-  const release='https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/';
-  const requested=[];
-  // Serve the checkout at its public origin without contacting Pages or GitHub.
-  await page.route(origin+'/demos/ai-art-preso/**',async route=>{
+// Exercise the deployed routing rules with the real deck and isolated media responses.
+const pagesRoot='https://qrost.github.io/demos/ai-art-preso/';
+const release='https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/';
+const testMovie=path.join(__dirname,'../assets/media/ruy-klein-turn.mp4');
+async function openPages(page,{noBundled=false,noBili=false}={}) {
+  await page.route(pagesRoot+'**',route=>{
     const name=new URL(route.request().url()).pathname.split('/ai-art-preso/')[1];
     if(!/^(index\.html|favicon\.svg|assets\/[a-z0-9./-]+)$/.test(name)||name.includes('..')) return route.abort();
+    if(noBundled && name.startsWith('assets/media/')) return route.abort();
     return route.fulfill({path:path.join(__dirname,'..',name)});
   });
-  let disconnect;
-  const pending=new Promise(resolve=>{disconnect=resolve;});
-  await page.route('https://github.com/**',async route=>{
-    requested.push(route.request().url());
-    await pending;
-    return route.abort('internetdisconnected');
-  });
-  await page.goto(origin+'/demos/ai-art-preso/index.html');
-  await page.locator('#outline-toggle').click();
-  const zip=page.locator('#outline-body a[href$=".zip"]');
-  await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-48-GAN.zip');
-  await expect(zip).toBeVisible();
-  await expect(zip).toContainText('629 MB');
-  await page.keyboard.press('Escape');
-  expect(requested).toEqual([]);
-  await show(page,'lora-studio');
-  await page.locator('article .era-tabs').first().locator('button').nth(1).click();
-  const card=page.locator('[data-film=library-lora]');
-  const film=release+'library-lora.mp4';
-  try {
-    await expect(card.locator('video > source[type="video/mp4"]')).toHaveAttribute('src',film);
-    await expect(card.locator('video')).not.toHaveAttribute('src');
-    await expect(card.locator('.film-loading')).toBeVisible();
-  } finally { disconnect(); }
-  await expect(card.locator('.film-loading')).toBeHidden();
-  await expect(card.locator('.film-message a')).toHaveAttribute('href',film);
-  await expect(card.locator('.film-message')).toBeVisible();
-  await expect(card.locator('.film-poster')).toContainText('重试');
-  expect(requested).toEqual([film]);
-  await card.locator('.film-poster').click();
-  await expect.poll(()=>requested.length).toBe(2);
-  expect(requested[1]).toBe(film);
-  await expect(card.locator('video > source[type="video/mp4"]')).toHaveCount(1);
-  await expect(card.locator('.film-message')).toBeVisible();
-  await show(page,'masterpiece');
-  await expect(page.locator('[data-film=coke].online-film')).toBeVisible();
-  expect(requested).toHaveLength(2);
+  await page.route('https://player.bilibili.com/**',r=>noBili ? r.abort('internetdisconnected')
+    : r.fulfill({contentType:'text/html',body:'<title>Player</title>'}));
+  await page.goto(pagesRoot+'index.html');
+}
 
-  await show(page,'deep-hallucination-video');
-  const feature=page.locator('#slide-deep-hallucination-video');
-  await expect(feature.locator('.film-message a')).toHaveAttribute('href',release+'hallucination.mp4');
-  expect(requested.slice(2)).toEqual([release+'hallucination.mp4']);
-  await feature.locator('[data-film-id="hallucination-bts"]').click();
-  const behind=release+'hallucination-bts.mp4';
-  await expect(feature.locator('video > source[type="video/mp4"]')).toHaveAttribute('src',behind);
-  await expect(feature.locator('.film-message a')).toHaveAttribute('href',behind);
-  expect(requested.slice(2)).toEqual([release+'hallucination.mp4',behind]);
+async function expectPart(card,bvid,part,cid,time) {
+  const frame=card.locator('iframe.online-frame');
+  await expect(frame).toBeVisible();
+  const src=new URL(await frame.getAttribute('src'));
+  expect(src.origin).toBe('https://player.bilibili.com');
+  expect(Object.fromEntries(src.searchParams)).toMatchObject({
+    bvid,page:String(part),cid:String(cid),muted:'1'
+  });
+  const link=new URL(await card.locator('.studio-sources a').getAttribute('href'));
+  expect(link.pathname).toContain('/video/'+bvid);
+  expect(link.searchParams.get('p') || '1').toBe(String(part));
+  if (time!==undefined) {
+    expect(src.searchParams.get('t')).toBe(String(time));
+    expect(link.searchParams.get('t')).toBe(String(time));
+  }
+}
+
+test.describe('Pages outside mainland China',()=>{
+  test.use({timezoneId:'Europe/Paris'});
+
+  test('offers the current ZIP and switches to the right Bilibili part on failure, with MP4 retry',async({page})=>{
+    const requested=[];
+    let disconnect;
+    const pending=new Promise(resolve=>{disconnect=resolve;});
+    await page.route(release+'**',async route=>{
+      requested.push(route.request().url());
+      await pending;
+      return route.abort('internetdisconnected');
+    });
+    await openPages(page);
+    await page.locator('#outline-toggle').click();
+    const zip=page.locator('#outline-body a[href$=".zip"]');
+    await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-51.zip');
+    await expect(zip).toBeVisible();
+    await expect(zip).toContainText('653 MB');
+    await page.keyboard.press('Escape');
+    expect(requested).toEqual([]);
+    await show(page,'lora-studio');
+    await page.locator('article .era-tabs button').nth(1).click();
+    const card=page.locator('[data-film=library-lora]');
+    const film=release+'library-lora.mp4';
+    try {
+      await expect(card.locator('video > source[type="video/mp4"]')).toHaveAttribute('src',film);
+      await expect(card.locator('video')).not.toHaveAttribute('src');
+      await expect(card.locator('.film-loading')).toBeVisible();
+    } finally { disconnect(); }
+    await expectPart(card,'BV1Ke2VznEBx',2,44813453947);
+    await expect(card.locator('.film-loading')).toBeHidden();
+    await expect(card.locator('.compare-results')).toBeHidden();
+    await card.locator('.film-actions button').nth(2).click();
+    await expectPart(card,'BV1Ke2VznEBx',2,44813453947,8);
+    expect(requested).toEqual([film]);
+    await card.locator('.studio-sources select').selectOption('mp4');
+    await expect(card.locator('iframe')).toHaveCount(0);
+    await expect(card.locator('.film-message a')).toHaveAttribute('href',film);
+    await expect(card.locator('.film-message')).toBeVisible();
+    await expect(card.locator('.film-poster')).toContainText('重试');
+    await card.locator('.film-poster').click();
+    await expect.poll(()=>requested.length).toBe(3);
+    expect(requested).toEqual([film,film,film]);
+    await expect(card.locator('video > source[type="video/mp4"]')).toHaveCount(1);
+    await expect(card.locator('.film-message')).toBeVisible();
+    await show(page,'masterpiece');
+    await expect(page.locator('[data-film=coke].online-film')).toBeVisible();
+    expect(requested).toHaveLength(3);
+    await show(page,'deep-hallucination-video');
+    const feature=page.locator('#slide-deep-hallucination-video');
+    await expectPart(feature,'BV12e2VzJEjR',1,44813386609);
+    await feature.locator('[data-film-id="hallucination-bts"]').click();
+    await expectPart(feature,'BV1zm2Vz6EeZ',1,44813781917);
+    expect(requested.slice(3)).toEqual([release+'hallucination.mp4',release+'hallucination-bts.mp4']);
+    await show(page,'cover');
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+
+  test('sustained buffering triggers fallback but a pause does not',async({page})=>{
+    await page.clock.install();
+    let unblock;
+    const pending=new Promise(resolve=>{unblock=resolve;});
+    await page.route(release+'**',async route=>{await pending;return route.abort();});
+    try {
+      await openPages(page);
+      await show(page,'sora');
+      const card=page.locator('[data-film="sora-wood"]'), video=card.locator('video');
+      await expect(video).toHaveJSProperty('paused',false);
+      await page.clock.fastForward(4000);
+      await expect(card.locator('iframe')).toHaveCount(0);
+      await video.evaluate(v=>v.pause());
+      await page.clock.fastForward(10000);
+      await expect(card.locator('iframe')).toHaveCount(0);
+      await video.evaluate(v=>{v.play().catch(()=>{});v.dispatchEvent(new Event('waiting'));});
+      await page.clock.fastForward(10000);
+      await expectPart(card,'BV1me2VzJEaF',3,44813453807);
+      await page.locator('.era-tabs button').nth(3).click();
+      await expect(page.locator('iframe')).toHaveCount(0);
+    } finally { unblock(); }
+  });
+});
+
+test.describe('Pages with Shanghai time zone',()=>{
+  test.use({timezoneId:'Asia/Shanghai'});
+
+  test('prefers the studio part for a normal film and preserves native interactions for Veo and paired films',async({page})=>{
+    const requested=[];
+    await page.route(release+'**',r=>{
+      requested.push(r.request().url());
+      return r.fulfill({path:testMovie});
+    });
+    await openPages(page);
+    await show(page,'sora');
+    const card=page.locator('[data-film=sora-wood]');
+    await expectPart(card,'BV1me2VzJEaF',3,44813453807);
+    expect(requested).toEqual([]);
+    await card.locator('.studio-sources select').selectOption('mp4');
+    await expect.poll(()=>card.locator('video').evaluate(v=>!v.paused && v.currentTime>0)).toBe(true);
+    await expect(card.locator('iframe')).toHaveCount(0);
+    expect(requested[0]).toBe(release+'sora-wood.mp4');
+    await page.locator('.era-tabs button').nth(2).click();
+    await page.locator('.shelf-choices button').last().click();
+    const last=page.locator('[data-film="veo-8"]');
+    await expect.poll(()=>last.locator('video').evaluate(v=>!v.paused && v.currentTime>0)).toBe(true);
+    await last.locator('.studio-sources select').selectOption('bili');
+    await expectPart(last,'BV1Ke2VznEoV',8,44813455041);
+
+    await show(page,'aerial');
+    const pair=page.locator('.paired-films'), videos=pair.locator('video');
+    const playing=()=>videos.evaluateAll(vs=>vs.filter(v=>!v.paused && v.currentTime>0).length);
+    await expect.poll(playing).toBe(2);
+    await pair.locator('.studio-sources select').first().selectOption('bili');
+    await expect.poll(playing).toBe(0);
+    await expectPart(pair.locator('[data-film=aerial-original]'),'BV12e2VzJExm',2,44813386739);
+    await expectPart(pair.locator('[data-film=aerial-treated]'),'BV12e2VzJExm',1,44813387034);
+    await pair.locator('.studio-sources select').first().selectOption('mp4');
+    await expect.poll(playing).toBe(2);
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+
+  test('an unreachable preferred player falls back to the release without looping',async({page})=>{
+    let attempts=0;
+    page.on('request',req=>{if(req.url().startsWith('https://player.bilibili.com/')) attempts++;});
+    await page.route(release+'**',r=>r.fulfill({path:testMovie}));
+    await openPages(page,{noBili:true});
+    await show(page,'sora');
+    const video=page.locator('[data-film=sora-wood] video');
+    await expect.poll(()=>video.evaluate(v=>!v.paused && v.currentTime>0 ? v.currentSrc : '')).toBe(release+'sora-wood.mp4');
+    expect(attempts).toBe(1);
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+});
+
+test('Pages retains the native player for all five bundled studies when local MP4s fail',async({page})=>{
+  const clips=['ganbreeder','ganbreeder-flow','energy-model','deep-traffic','ruy-klein-turn'];
+  for(const id of clips) {
+    // Chromium disables seeking if a server answers a byte-range request with 200.
+    const file=path.join(__dirname,'../assets/media',id+'.mp4');
+    await page.route(release+id+'.mp4',async r=>{
+      const range=/^bytes=(\d+)-(\d*)$/.exec(r.request().headers().range || '');
+      const headers={'Accept-Ranges':'bytes'};
+      if(!range) return r.fulfill({path:file,headers});
+      const bytes=await require('node:fs/promises').readFile(file);
+      const start=Number(range[1]),end=Math.min(Number(range[2] || bytes.length-1),bytes.length-1);
+      if(start>end) return r.fulfill({status:416,headers:{'Content-Range':'bytes */'+bytes.length}});
+      headers['Content-Range']='bytes '+start+'-'+end+'/'+bytes.length;
+      return r.fulfill({status:206,contentType:'video/mp4',headers,body:bytes.subarray(start,end+1)});
+    });
+  }
+  await openPages(page,{noBundled:true});
+  const check=async id=>{
+    const card=page.locator('[data-film="'+id+'"]'),video=card.locator('video');
+    await expect.poll(()=>video.evaluate(v=>!v.paused && v.currentTime>0 ? v.currentSrc : '')).toBe(release+id+'.mp4');
+    expect(await video.locator('source[type="video/mp4"]').evaluateAll(items=>items.map(el=>el.src))).toEqual([
+      pagesRoot+'assets/media/'+id+'.mp4', release+id+'.mp4'
+    ]);
+    await expect(card.locator('.film-message')).toBeHidden();
+    await expect(card.locator('.studio-sources,iframe')).toHaveCount(0);
+  };
+  await show(page,'biggan-morph');
+  await check('ganbreeder');
+  await page.locator('.breeder-grid .key-tile').nth(2).click();
+  await expect.poll(()=>page.locator('.thesis-breeder video').evaluate(v=>v.paused && !v.seeking ? v.currentTime : -1)).toBeCloseTo(1.55,3);
+  await page.locator('.era-tabs button').nth(1).click();
+  await check('ganbreeder-flow');
+  await show(page,'energy-model');
+  await check('energy-model');
+  await show(page,'deep-traffic');
+  await check('deep-traffic');
+  await show(page,'vqgan-clip-venice');
+  await page.locator('.era-tabs button').nth(1).click();
+  await check('ruy-klein-turn');
 });
 
 test('film posters work without media files and still selection survives tab changes', async({page})=>{
@@ -347,7 +497,7 @@ test('film posters work without media files and still selection survives tab cha
 
 test('the two critics and generators stay in place on every overlay',async({page})=>{
   const ids=await page.evaluate(()=>AI_ART_PRESO_DECK.slides.map(s=>s.id));
-  expect(ids.slice(8,19)).toEqual(['relief-lens','super-resolution-studio','gan-studio','gan-critique','cyclegan-studios','cyclegan-kinch','unsupervised','biggan-morph','3dgan-tower','3dgan-fabrication','depth-human-vs-ai']);
+  expect(ids.slice(9,20)).toEqual(['relief-lens','super-resolution-studio','gan-studio','gan-critique','cyclegan-studios','cyclegan-kinch','unsupervised','biggan-morph','3dgan-tower','3dgan-fabrication','depth-human-vs-ai']);
   const steps=page.locator('.story-wrap .era-tabs').first().locator('button');
   for(const [id,count,cast] of [['gan-studio',6,'.critique-picture'],['cyclegan-studios',9,'.cycle-role']]){
     await show(page,id);
@@ -421,6 +571,7 @@ for(const [id,tabCount] of [['super-resolution-studio',1],['cyclegan-kinch',3]])
 
 test('connect patch size to one layer of memory',async({page})=>{
   await show(page,'biggan-morph');
+  await page.locator('.stage-switcher-wrap > .era-bar .era-tabs button').last().click();
   for (const [i,size] of [128,256,512].entries()) {
     await page.locator('.size-copy button').nth(i).click();
     await expect(page.locator('.sample-window canvas')).toHaveAttribute('width',String(size));
@@ -432,13 +583,20 @@ test('connect patch size to one layer of memory',async({page})=>{
 test('timber and DALL·E studies retain independent positions',async({page})=>{
   await show(page,'latent-diffusion');
   const tabs=page.locator('.era-tabs button');
-  for(const [i,count,last] of [[0,10,'studio-wood-10'],[1,4,'lab-museum-4'],[2,6,'lab-court-6'],[3,6,'lab-loquat-6']]){
+  await expect(tabs).toHaveCount(3);
+  for(const [i,count,last] of [[0,4,'lab-museum-4'],[1,6,'lab-court-6'],[2,6,'lab-loquat-6']]){
     await tabs.nth(i).click();
     await expect(page.locator('.still-btn')).toHaveCount(count);
     await page.locator('.sequence input').press('End');
     await expect(page.locator('.sequence-image img')).toHaveAttribute('src',new RegExp(last));
   }
   await tabs.first().click();
+  await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/lab-museum-4/);
+  await show(page,'energy-model');
+  await tabs.last().click();
+  await page.locator('.sequence input').press('End');
+  await tabs.first().click();
+  await tabs.last().click();
   await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/studio-wood-10/);
   await show(page,'stable-diffusion');
   await expect(page.locator('.two-up-grid img').first()).toHaveAttribute('src',/lab-block-sketch/);
@@ -506,7 +664,7 @@ test('inspect the concert hall and review the Blender model',async({page})=>{
   await expect(page.locator('.studio-preview img')).toHaveAttribute('src',/astra-model/);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-problem-map .pm-problem')).toHaveCount(9);
-  await expect(page.locator('#slide-problem-map .pm-leaf')).toHaveCount(25);
+  await expect(page.locator('#slide-problem-map .pm-leaf')).toHaveCount(29);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-tech-lineage .lineage-view')).toBeVisible();
   await page.keyboard.press('ArrowRight');
@@ -576,14 +734,61 @@ test('spot the generated eight and follow the training stills',async({page})=>{
   await expect(page.locator('.draft-count')).toContainText('25 / 25');
 });
 
-test('compare five installations, camera positions and tower elevations',async({page,isMobile})=>{
-  const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
+test('Refik archive plates and six films share one stage with two sources per work',async({page,isMobile})=>{
+  const requests=[];
+  await page.route(/^https?:/,route=>{
+    const host=new URL(route.request().url()).hostname;
+    if(host==='127.0.0.1')return route.continue();
+    requests.push(host);
+    return route.fulfill({contentType:'text/html',body:'<title>Player</title>'});
+  });
   await show(page,'unsupervised');
-  await expect(tabs).toHaveCount(3);
-  await tabs.last().click();
-  await expect(page.locator('[data-tab="works"] img')).toHaveCount(5);
-  await expect(page.locator('[data-tab="works"] .placard-meta')).toHaveText(Array(5).fill(/Refik Anadol/));
-  await expect(page.locator('[data-tab="works"] a[href*="vimeo"]')).toHaveCount(2);
+  const tabs=page.locator('article .era-tabs button');
+  const frame=page.locator('.online-frame');
+  await expect(tabs).toHaveCount(7);
+  await expect(page.locator('.image-process .process-arrow')).toHaveText('DCGAN');
+  const photos=page.locator('.image-process img');
+  await expect(photos).toHaveCount(2);
+  if(!isMobile){
+    const [a,b]=await photos.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{
+      await img.decode();
+      return img.getBoundingClientRect().toJSON();
+    })));
+    expect(a.right).toBeLessThan(b.left);
+    expect(Math.abs(a.height-b.height)).toBeLessThan(1);
+    expect(Math.abs(a.top-b.top)).toBeLessThan(1);
+  }
+  expect(requests).toEqual([]);
+  const titles=[
+    ['218573298','BV1LK4y1e7Ad'],['308057695','BV1Zt4y1i76Q'],['450313024','BV1US4y127HA'],
+    ['446693797','BV1xX4y1G7Ur'],['856306786','BV1Rz421k7mM'],['951497345','BV1Kw4m1i7dx']
+  ];
+  for(const [i,[vimeo,bili]] of titles.entries()){
+    await tabs.nth(i+1).click();
+    await expect(page.locator('.online-film')).toHaveCount(1);
+    await expect(page.locator('.online-film .placard-meta')).toHaveText('Refik Anadol Studio');
+    await expect(frame).toHaveCount(1);
+    const picker=page.locator('.online-picker');
+    await picker.selectOption('vimeo');
+    await expect(frame).toHaveAttribute('src',new RegExp('video/'+vimeo+'[?]'));
+    await picker.selectOption('bili');
+    await expect(frame).toHaveAttribute('src',new RegExp('bvid='+bili));
+    const src=new URL(await frame.getAttribute('src'));
+    const link=new URL(await page.locator('.online-film a[href*="bilibili"]').getAttribute('href'));
+    expect(link.pathname).toContain(bili);
+    if(!i){
+      expect(src.searchParams.get('page')).toBe('24');
+      expect(src.searchParams.get('cid')).toBe('231220905');
+      expect(link.searchParams.get('p')).toBe('24');
+    }
+    if(i===1)for(const url of [src,link])expect(url.searchParams.get('t')).toBe('584');
+  }
+  await tabs.first().click();
+  await expect(frame).toHaveCount(0);
+});
+
+test('compare camera positions and tower elevations',async({page,isMobile})=>{
+  const tabs=page.locator('.stage-switcher-wrap > .era-bar > .era-tabs > button');
   await show(page,'photogrammetry-limit');
   await expect(tabs).toHaveCount(4);
   await tabs.nth(1).click();
@@ -671,7 +876,7 @@ test('inspect the four LineArt pairs and studio LoRA training',async({page})=>{
   if (localMedia) await expect.poll(()=>page.locator('article video').evaluate(v=>v.duration)).toBeCloseTo(16,2);
 });
 
-test('P33 shows model, line art and the LoRA result and keeps one playback clock',async({page})=>{
+test('P35 shows model, line art and the LoRA result and keeps one playback clock',async({page})=>{
   await show(page,'lora-studio');
   const tabs=page.locator('article .era-tabs').first().locator('button');
   await tabs.nth(1).click();
@@ -976,20 +1181,18 @@ test('online players request nothing on entry and switch sources after interacti
   await expect.poll(()=>seen.some(r=>r[0]==='storage.googleapis.com')).toBe(true);
   await expect(page.locator('.film-message')).toBeVisible();
   await expect(page.locator('.online-film .source-link')).toHaveAttribute('href',/deepmind.google/);
-  await show(page,'unsupervised');
-  await page.locator('.era-tabs button').last().click();
-  await page.locator('.online-film .film-poster').first().click();
-  await expect(frame).toHaveAttribute('src',/video\/218573298/);
-  await page.locator('.online-film .film-poster').last().click();
-  await expect(frame).toHaveCount(1);
-  await expect(frame).toHaveAttribute('src',/video\/450313024/);
+
 });
 
 test('auto selection checks the player host and can recover from an unreachable first choice',async({browser})=>{
-  for (const [timezoneId,failFirst,want] of [
+  for (const [timezoneId,failFirst,want,film='coke'] of [
     ['Asia/Shanghai',false,'player.bilibili.com'],
     ['Europe/Paris',false,'www.youtube-nocookie.com'],
-    ['Europe/Paris',true,'player.mux.com']
+    ['Europe/Paris',true,'player.mux.com'],
+    ['Asia/Shanghai',false,'player.bilibili.com','refik-2019'],
+    ['Asia/Shanghai',true,'player.vimeo.com','refik-2019'],
+    ['Europe/Paris',false,'player.vimeo.com','refik-2019'],
+    ['Europe/Paris',true,'player.bilibili.com','refik-2019']
   ]) {
     const page=await browser.newPage({timezoneId});
     try {
@@ -999,14 +1202,14 @@ test('auto selection checks the player host and can recover from an unreachable 
         if(req.url()==='https://deck.test/')return route.fulfill({contentType:'text/html',body:'<figure></figure>'});
         const host=new URL(req.url()).hostname;
         requests.push([host,req.method()]);
-        if(failFirst && host==='www.youtube-nocookie.com')return route.abort();
+        if(failFirst && requests.length===1)return route.abort();
         return route.fulfill({contentType:'text/html',body:'<title>Player</title>'});
       });
       await page.goto('https://deck.test/');
       await page.addScriptTag({path:require('node:path').join(__dirname,'../assets/js/online.js')});
-      await page.evaluate(()=>window.AI_ART_ONLINE.mount(document.querySelector('figure'),{
-        film:'coke',title:'Masterpiece',src:'data:,',sourceUrl:'https://www.youtube.com/watch?v=VGa1imApfdg'
-      },false,()=>{}));
+      await page.evaluate(film=>window.AI_ART_ONLINE.mount(document.querySelector('figure'),{
+        film,title:film,src:'data:,',sourceUrl:film==='coke'?'https://www.youtube.com/watch?v=VGa1imApfdg':'https://player.vimeo.com/video/450313024'
+      },false,()=>{}),film);
       expect(requests).toEqual([]);
       await page.locator('.film-poster').click();
       await expect(page.locator('iframe')).toHaveCount(1);
@@ -1039,11 +1242,78 @@ test('the garden opens at the path and both ends remain reachable by dragging',a
   await expect.poll(centre).toBe('69%');
 });
 
-test('the sleeve stays square and the moving cat belongs to the 3DGS failure example',async({page})=>{
+test('P27 keeps the still on tab 1 and both films running across tabs 2 and 3',async({page,isMobile})=>{
   await show(page,'vqgan-clip-venice');
-  await page.locator('.hero-overlay-stage .era-bar button').click();
-  const sleeve=await page.locator('.overlay-panel .exhibit-zoom-btn').boundingBox();
-  expect(Math.abs(sleeve.width-sleeve.height)).toBeLessThan(1);
+  const tabs=page.locator('article .era-tabs button');
+  const frames=page.locator('article .clip-step figure:visible > :first-child');
+  const film=page.locator('article [data-film=banana]');
+  const still=page.locator('.clip-step:last-child .exhibit-zoom-btn img');
+  const turn=page.locator('.clip-step:last-child [data-film="ruy-klein-turn"] video');
+  const notes=page.locator('.clip-note');
+  await expect(tabs).toHaveCount(3);
+  await expect(page.locator('.clip-step figure:visible')).toHaveCount(2);
+  await expect(still).toBeVisible();
+  await expect(still).toHaveAttribute('src',/venice-vqgan-banana.webp$/);
+  await expect(turn).toBeHidden();
+  await expect(turn).not.toHaveAttribute('src',/.+/);
+  if(!isMobile){
+    const a=await frames.first().boundingBox(),b=await frames.last().boundingBox();
+    expect(Math.abs(a.height-b.height)).toBeLessThan(1);
+    expect(Math.abs(a.y-b.y)).toBeLessThan(1);
+  }
+  const card=await film.elementHandle();
+  const video=film.locator('video');
+  if(localMedia){
+    await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+    await video.evaluate(v=>{v.currentTime=9;});
+    await expect.poll(()=>video.evaluate(v=>!v.seeking && v.currentTime>=9 && v.playbackRate===1)).toBe(true);
+  }
+  const shapes=()=>frames.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().toJSON()));
+  await tabs.nth(1).click();
+  await expect(still).toBeHidden();
+  await expect(turn).toBeVisible();
+  await expect.poll(()=>turn.evaluate(v=>!v.paused && v.currentTime>0)).toBe(true);
+  expect(await turn.evaluate(v=>[v.videoWidth,v.videoHeight,v.duration,v.playbackRate,v.loop,v.muted])).toEqual([320,180,10,1,true,true]);
+  if(localMedia){
+    await expect.poll(()=>video.evaluate(v=>!v.seeking && v.playbackRate===.5 && v.currentTime<1)).toBe(true);
+    await video.evaluate(v=>{v.currentTime=v.duration/4-.25;});
+    await expect.poll(()=>video.evaluate(v=>!v.seeking && v.currentTime>0 && v.currentTime<1)).toBe(true);
+    await video.evaluate(v=>{v.currentTime=3;});
+    await expect.poll(()=>video.evaluate(v=>!v.seeking && v.currentTime>=3)).toBe(true);
+  }
+  await expect(page.locator('.clip-step figure:visible')).toHaveCount(4);
+  await expect(notes.first()).toBeHidden();
+  await expect(frames.first().locator('img')).toHaveAttribute('src',/warhol-banana/);
+  await expect(frames.nth(2).locator('img')).toHaveAttribute('src',/banana-final/);
+  const boxes=await shapes();
+  for(const rect of boxes)expect(Math.abs(rect.width-rect.height)).toBeLessThan(1);
+  const model=await turn.elementHandle();
+  await turn.evaluate(v=>{v.currentTime=5;});
+  await expect.poll(()=>model.evaluate(v=>!v.seeking && v.currentTime>5)).toBe(true);
+  await tabs.last().click();
+  expect(await model.evaluate(v=>v.isConnected && !v.paused && v.currentTime>=5)).toBe(true);
+  await expect(page.locator('.clip-note:visible')).toHaveCount(4);
+  await expect(notes.nth(1)).toContainText('CLIP');
+  expect(await shapes()).toEqual(boxes);
+  expect(await card.evaluate(node=>node.isConnected)).toBe(true);
+  if(localMedia)expect(await video.evaluate(v=>!v.paused && v.currentTime>=3 && v.playbackRate===.5)).toBe(true);
+  await turn.evaluate(v=>{v.currentTime=9.8;});
+  await expect.poll(()=>turn.evaluate(v=>!v.paused && v.currentTime<1)).toBe(true);
+  await frames.nth(2).click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/banana-final/);
+  await page.keyboard.press('Escape');
+  await tabs.first().click();
+  await expect(still).toBeVisible();
+  await expect(turn).toBeHidden();
+  await expect.poll(()=>turn.evaluate(v=>v.paused)).toBe(true);
+  expect(await card.evaluate(node=>node.isConnected)).toBe(true);
+  if(localMedia){
+    await video.evaluate(v=>{v.currentTime=9;});
+    await expect.poll(()=>video.evaluate(v=>!v.seeking && v.currentTime>9 && v.playbackRate===1)).toBe(true);
+  }
+});
+
+test('the moving cat belongs to the 3DGS failure example',async({page})=>{
   await show(page,'three-gen-3d');
   await expect(page.locator('article .era-tabs button')).toHaveCount(2);
   await expect(page.locator('[data-tab=points] img').first()).toHaveAttribute('src',/verginese-leica/);
@@ -1062,7 +1332,11 @@ test('local videos start muted, repeat together and stop after navigation',async
     for (const film of ['tower-assembly','tower-model']) await checkStill(page.locator('[data-film="'+film+'"]'));
     await page.click('#mode-toggle');
     await page.locator('#slide-sora').scrollIntoViewIfNeeded();
-    await expect(page.locator('article video,article iframe')).toHaveCount(0);
+    // Only bundled films have video elements in the preview, including the hidden P27 model.
+    await expect(page.locator('article iframe')).toHaveCount(0);
+    expect(await page.locator('article video').evaluateAll(videos=>videos.map(v=>v.dataset.url))).toEqual([
+      'assets/media/ganbreeder.mp4','assets/media/ruy-klein-turn.mp4','assets/media/energy-model.mp4','assets/media/deep-traffic.mp4'
+    ]);
     expect(requests).toEqual([]);
     return;
   }
@@ -1092,6 +1366,7 @@ test('local videos start muted, repeat together and stop after navigation',async
 
 test('resolution cycles up and down and can be paused',async({page})=>{
   await show(page,'biggan-morph');
+  await page.locator('.stage-switcher-wrap > .era-bar .era-tabs button').last().click();
   const sample=page.locator('.sample-window canvas');
   for(const n of [128,256,512,256,128]) await expect(sample).toHaveAttribute('width',String(n),{timeout:4500});
   await page.locator('.resolution-play').click();
@@ -1107,8 +1382,9 @@ test('only timber and bedrooms auto-reverse and manual selection holds the image
     const repeat=window.setInterval.bind(window);
     window.setInterval=(fn,ms,...args)=>repeat(fn,ms===1800?80:ms,...args);
   });
-  for(const [id,n] of [['latent-diffusion',10],['carved-rooms',9]]){
+  for(const [id,n] of [['energy-model',10],['carved-rooms',9]]){
     await show(page,id);
+    if(id==='energy-model')await page.locator('.era-tabs button').last().click();
     const auto=page.locator('.sequence-play');
     const slider=page.locator('.sequence input');
     await expect(auto).toHaveAttribute('aria-pressed','true');
@@ -1137,7 +1413,7 @@ test('only timber and bedrooms auto-reverse and manual selection holds the image
     await expect(auto).toHaveAttribute('aria-pressed','false');
     await page.waitForTimeout(210);
     await expect(slider).toHaveValue(String(n-1));
-    if(id==='latent-diffusion'){
+    if(id==='energy-model'){
       await page.locator('.era-tabs button').nth(1).click();
       await expect(auto).toHaveCount(0);
     }
@@ -1174,14 +1450,14 @@ test('comparison plates use the same image bounds and start captions at the pict
   }
 });
 
-test('P47 traces predecessors, branches and technology inputs before the P48 appendix',async({page})=>{
+test('P50 traces predecessors, branches and technology inputs before the P51 appendix',async({page})=>{
   await show(page,'astra-blender');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-problem-map')).toBeVisible();
   await page.keyboard.press('ArrowRight');
   const chart=page.locator('#slide-tech-lineage');
   await expect(chart).toBeVisible();
-  await expect(page.locator('#slide-counter')).toHaveText('47 / 48');
+  await expect(page.locator('#slide-counter')).toHaveText('50 / 51');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
@@ -1236,7 +1512,7 @@ test('P47 traces predecessors, branches and technology inputs before the P48 app
   await expect(chart.locator('.lineage-detail')).toContainText('2026');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(88);
+  await expect(page.locator('.tl-node')).toHaveCount(92);
   for (const [term,name] of [['dalle2','DALL·E 2'],['vjepa2','V-JEPA 2'],['Photo Tourism','Photo Tourism'],['colmap','COLMAP'],['vgg','VGG']]) {
     await page.getByRole('searchbox').fill(term);
     await expect(page.locator('.tl-list')).toContainText(name);
@@ -1254,7 +1530,7 @@ test('dialogs freeze running films, keep manual pauses and respect the skip link
     await page.locator('.skip-link').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#deck-main')).toBeFocused();
-    await expect(page).toHaveURL(/#s33$/);
+    await expect(page).toHaveURL(/#s35$/);
     return;
   }
   const video=film.locator('video');
@@ -1270,7 +1546,7 @@ test('dialogs freeze running films, keep manual pauses and respect the skip link
   await page.locator('.skip-link').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#deck-main')).toBeFocused();
-  await expect(page).toHaveURL(/#s33$/);
+  await expect(page).toHaveURL(/#s35$/);
   await expect(video).toHaveJSProperty('paused',true);
   expect(await video.evaluate(v=>v.currentTime)).toBeCloseTo(frozen,2);
 });
@@ -1279,18 +1555,18 @@ test('scroll view keeps the visible chapter, page and language in sync',async({p
   await page.click('#mode-toggle');
   const article=page.locator('#slide-lora-studio');
   await article.evaluate(el=>el.scrollIntoView({block:'center'}));
-  await expect(page).toHaveURL(/#s33$/);
+  await expect(page).toHaveURL(/#s35$/);
   await page.keyboard.press('o');
-  await expect(page.locator('.outline-item-btn[aria-current] .outline-index')).toHaveText('33');
+  await expect(page.locator('.outline-item-btn[aria-current] .outline-index')).toHaveText('35');
   await page.keyboard.press('Escape');
   await page.locator('#lang-toggle').evaluate(b=>b.click());
   const visibleRatio=await article.evaluate(el=>Math.min(1,innerHeight/el.getBoundingClientRect().height));
   await expect(article).toBeInViewport({ratio:.8*visibleRatio});
-  await expect(page).toHaveURL(/#s33$/);
+  await expect(page).toHaveURL(/#s35$/);
   await page.keyboard.press('m');
   await expect(page.locator('article')).toHaveCount(1);
   await expect(article).toBeVisible();
-  await expect(page).toHaveURL(/#s33$/);
+  await expect(page).toHaveURL(/#s35$/);
   expect(await page.evaluate(()=>scrollY)).toBe(0);
 });
 
@@ -1308,7 +1584,7 @@ test('online players are removed when scrolled away and stay off on return',asyn
   await expect(film.locator('iframe')).toHaveCount(0);
 });
 
-test('P23 switches between the film and the making-of cut without overlapping players',async({page})=>{
+test('P24 switches between the film and the making-of cut without overlapping players',async({page})=>{
   await show(page,'deep-hallucination-video');
   const slide=page.locator('#slide-deep-hallucination-video');
   const versions=slide.locator('.film-versions button');
@@ -1355,7 +1631,7 @@ test('P23 switches between the film and the making-of cut without overlapping pl
   await switchTo('hallucination');
 });
 
-test('P23 explains the doorway motion with P24 stills and preserves manual pauses',async({page})=>{
+test('P24 explains the doorway motion with P25 stills and preserves manual pauses',async({page})=>{
   for (const [width,height] of [[1280,720],[375,812]]) {
     await page.setViewportSize({width,height});
     await show(page,'deep-hallucination-video');
@@ -1381,7 +1657,7 @@ test('P23 explains the doorway motion with P24 stills and preserves manual pause
   }
 });
 
-test('P41 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
+test('P43 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
   await show(page,'feedforward-3d');
   for (const [width,height] of [[1440,900],[1280,720],[1024,600]]) {
     await page.setViewportSize({width,height});
@@ -1410,16 +1686,16 @@ test('small English screens wrap the tree legend and allow horizontal panning in
   }
 });
 
-test('P46 draws a left-to-right tree of problems, studio works and observations',async({page})=>{
+test('P49 draws a left-to-right tree of problems, studio works and observations',async({page})=>{
   await show(page,'problem-map');
   const tree=page.locator('#slide-problem-map');
-  await expect(page.locator('#slide-counter')).toHaveText('46 / 48');
+  await expect(page.locator('#slide-counter')).toHaveText('49 / 51');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     await page.setViewportSize({width:1440,height:900});
     await expect(tree.locator('.pm-domain')).toHaveCount(3);
     await expect(tree.locator('.pm-problem')).toHaveCount(9);
-    await expect(tree.locator('.pm-leaf')).toHaveCount(25);
+    await expect(tree.locator('.pm-leaf')).toHaveCount(29);
     await expect(tree.locator('.pm-band-title')).toContainText(lang==='zh'?'不变性与等变性':'invariance');
     const issues=await tree.evaluate(root=>{
       const misses=[],bounds=el=>el.getBoundingClientRect();
@@ -1470,7 +1746,7 @@ test('P46 draws a left-to-right tree of problems, studio works and observations'
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
   await expect(tree.locator('.pm-kind-tag')).toHaveText('工作室作品');
-  await tree.getByRole('button',{name:/打开 P23/}).click();
+  await tree.getByRole('button',{name:/打开 P24/}).click();
   await expect(page.locator('#slide-deep-hallucination-video')).toBeVisible();
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').focus();
@@ -1509,7 +1785,7 @@ test('headers name their problem and the outline can group by problem',async({pa
   await expect(titles).toHaveCount(7);
 });
 
-test('P47 filters the lineage chart by problem',async({page})=>{
+test('P50 filters the lineage chart by problem',async({page})=>{
   await show(page,'tech-lineage');
   const chart=page.locator('#slide-tech-lineage');
   const select=chart.locator('.lineage-problem-select');
@@ -1535,7 +1811,7 @@ test('P47 filters the lineage chart by problem',async({page})=>{
   await expect(chart.locator('.faint')).toHaveCount(0);
 });
 
-test('P48 filters the timeline by problem, origin and consistency',async({page})=>{
+test('P51 filters the timeline by problem, origin and consistency',async({page})=>{
   await show(page,'timeline-appendix');
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
@@ -1547,10 +1823,214 @@ test('P48 filters the timeline by problem, origin and consistency',async({page})
   await page.getByRole('searchbox').fill('flownet');
   await expect(nodes).toHaveCount(1);
   await toolbar.locator('button').last().click();
-  await expect(nodes).toHaveCount(88);
+  await expect(nodes).toHaveCount(92);
   const consistent=await page.evaluate(()=>AI_ART_PRESO_TIMELINE.nodes.filter(n=>n.consistency).length);
   await page.getByRole('searchbox').fill('invariance');
   await expect(nodes).toHaveCount(consistent);
   await page.getByRole('searchbox').fill('多图一致性');
   await expect(nodes).toHaveCount(consistent);
+});
+
+test('Sketch-RNN holds the seed for an extra second and overlays all nine drawings',async({page})=>{
+  await page.clock.install();
+  await show(page,'sketch-rnn');
+  const board=page.locator('.bird-board');
+  const first=page.locator('article .era-tabs button').first();
+  const toggle=page.locator('.bird-play');
+  const nine=page.locator('.bird-grid button');
+  const layer=board.locator('.bird-layer:visible');
+  await expect(nine).toHaveCount(9);
+  await expect(board.locator('.bird-seed')).toHaveAttribute('src',/sketch-bird-0.webp$/);
+  await expect(layer).toHaveCount(0);
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  const rect=await board.locator('.bird-seed').boundingBox();
+  await page.clock.fastForward(2100);
+  await expect(layer).toHaveCount(0);
+  await page.clock.fastForward(750);
+  for(let i=0;i<9;i++){
+    await expect(nine.nth(i)).toHaveAttribute('aria-pressed','true');
+    await expect(layer).toHaveCount(1);
+    expect(await layer.boundingBox()).toEqual(rect);
+    await expect(layer).toHaveAttribute('src','assets/img/works/sketch-bird-'+(i+1)+'.webp');
+    await page.clock.fastForward(1800);
+  }
+  await expect(layer).toHaveCount(0);
+  await nine.last().click();
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await page.clock.fastForward(4000);
+  await expect(layer).toHaveAttribute('src',/sketch-bird-9.webp$/);
+  await board.click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/sketch-bird-9.webp$/);
+  await page.keyboard.press('Escape');
+  await first.click();
+  await expect(layer).toHaveCount(0);
+  await toggle.click();
+  await page.clock.fastForward(2850);
+  await expect(nine.first()).toHaveAttribute('aria-pressed','true');
+});
+
+test('P17 follows all six groups of keyframes from the first GANbreeder film',async({page})=>{
+  await show(page,'biggan-morph');
+  const film=page.locator('.thesis-breeder video');
+  const slides=page.locator('.stage-switcher-wrap > .era-bar .era-tabs button');
+  await expect(slides.first()).toHaveText('变化太大的像素流动');
+  await expect(slides.nth(1)).toHaveText('关键帧相近的像素流动');
+  await expect(film).toHaveAttribute('data-url','assets/media/ganbreeder.mp4');
+  await expect.poll(()=>film.evaluate(v=>v.duration)).toBe(100);
+  await expect(film).toHaveJSProperty('muted',true);
+  await expect(film).toHaveJSProperty('loop',true);
+  await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+  const keys=page.locator('.breeder-grid .key-tile');
+  const chosen=page.locator('.key-tile[aria-pressed="true"]');
+  const range=page.locator('.key-range');
+  await expect(range).toHaveText('001–024 / 142');
+  await expect(keys).toHaveCount(24);
+  await keys.nth(2).click();
+  await expect(chosen).toHaveAttribute('data-frame','15');
+  await expect.poll(()=>film.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2?v.currentTime:-1)).toBeCloseTo(1.55,3);
+  const previous=page.locator('.key-pages button').first();
+  const next=page.locator('.key-pages button').last();
+  for (const n of [170,339,508,678,847]) {
+    await next.click();
+    await expect(chosen).toHaveAttribute('data-frame',String(n));
+    await expect.poll(()=>film.evaluate(v=>v.paused&&!v.seeking?v.currentTime:-1)).toBeCloseTo((n+.5)/10,3);
+  }
+  await expect(range).toHaveText('121–142 / 142');
+  await expect(keys).toHaveCount(22);
+  await keys.last().click();
+  await expect(chosen).toHaveAttribute('data-frame','995');
+  await next.click();
+  await expect(chosen).toHaveAttribute('data-frame','0');
+  await previous.click();
+  await expect(range).toHaveText('121–142 / 142');
+  await film.evaluate(v=>{v.currentTime=16.85;});
+  await expect(chosen).toHaveAttribute('data-frame','163');
+  await film.evaluate(v=>v.play());
+  await expect(chosen).toHaveAttribute('data-frame','170');
+  await expect(range).toHaveText('025–048 / 142');
+  await slides.nth(1).click();
+  await expect(page.locator('.key-pages')).toHaveCount(0);
+  await expect(page.locator('.key-tile')).toHaveCount(0);
+});
+
+test('P17 GANbreeder flow pauses on the seventh image and switches back to the original film',async({page})=>{
+  await show(page,'biggan-morph');
+  const tabs=page.locator('.stage-switcher-wrap > .era-bar .era-tabs button');
+  await expect(tabs).toHaveCount(3);
+  await tabs.nth(1).click();
+  await expect(page.locator('.stage-hero-wrap')).toHaveAttribute('data-tab','flow');
+  await expect(page.locator('.thesis-breeder video')).toHaveCount(1);
+  const flow=page.locator('.thesis-breeder [data-film="ganbreeder-flow"] video');
+  await expect(flow).toHaveAttribute('data-url','assets/media/ganbreeder-flow.mp4');
+  await expect.poll(()=>flow.evaluate(v=>[v.duration,v.muted,v.loop,v.paused])).toEqual([46,true,true,false]);
+  await expect.poll(()=>flow.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+  const images=page.locator('.breeder-grid button');
+  await expect(images).toHaveCount(23);
+  await images.nth(6).click();
+  // Each image lasts two seconds. Seek to the centre of its first frame at 24 fps.
+  await expect.poll(()=>flow.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2?v.currentTime:-1)).toBeCloseTo(12+0.5/24,3);
+  await expect(images.nth(6)).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.breeder-grid button[aria-pressed="true"]')).toHaveCount(1);
+  await flow.evaluate(v=>{v.currentTime=44.2;});
+  await expect(images.last()).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.flow-grid .breeder-credit')).toHaveText('23 → 01');
+  await tabs.first().click();
+  await expect(flow).toHaveCount(0);
+  const original=page.locator('.thesis-breeder [data-film="ganbreeder"] video');
+  await expect(original).toHaveAttribute('data-url','assets/media/ganbreeder.mp4');
+  await expect.poll(()=>original.evaluate(v=>[v.duration,v.paused])).toEqual([100,false]);
+  await expect.poll(()=>original.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+});
+
+test('EBM sampling, noise controls and DeepTraffic frame selection work without remote assets',async({page})=>{
+  const tabs=page.locator('article .stage-switcher-wrap > .era-bar .era-tabs button');
+  const movie=page.locator('article .thesis-study video');
+  const pausedAt=async second=>{
+    await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2?Math.floor(v.currentTime*10):-1)).toBe(Math.round(second*10));
+  };
+  await show(page,'energy-model');
+  await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+  const stops=page.locator('.energy-stills button');
+  await expect(stops).toHaveCount(3);
+  await stops.last().click();
+  await pausedAt(9);
+  await stops.first().click();
+  await pausedAt(0);
+  await expect(tabs).toHaveCount(4);
+  await tabs.nth(1).click();
+  const slider=page.locator('.noise-rail input');
+  await expect(movie).toHaveCount(0);
+  await expect(page.locator('.noise-pair img')).toHaveAttribute('src',/studio-wood-01.webp$/);
+  const steps=page.locator('.noise-pair figure');
+  const checkStages=async()=>{
+    const boxes=await steps.evaluateAll(items=>items.map(item=>item.firstElementChild.getBoundingClientRect().toJSON()));
+    expect(boxes).toHaveLength(3);
+    for(const [i,box] of boxes.entries()){
+      expect(Math.abs(box.width-box.height)).toBeLessThan(1);
+      expect(Math.abs(box.width-boxes[0].width)).toBeLessThan(1);
+      if(i)expect(box.x).toBeGreaterThan(boxes[i-1].right);
+    }
+  };
+  await checkStages();
+  await expect(steps.first().locator('canvas')).toHaveAttribute('aria-label','随机噪声');
+  await expect(steps.last().locator('img')).toHaveAttribute('src',/studio-wood-01.webp$/);
+  await expect.poll(()=>slider.evaluate(s=>Number(s.value))).toBeGreaterThan(0);
+  await slider.press('End');
+  await expect(page.locator('.noise-pair output')).toContainText('100%');
+  await expect(page.locator('.noise-toggle')).toHaveAttribute('aria-pressed','false');
+  await slider.press('Home');
+  await expect(page.locator('.noise-pair output')).toHaveText('去噪示意 0%');
+  await tabs.nth(2).click();
+  const overlays=[35,39,36,80,76,44,75,47,51];
+  await checkStages();
+  const next=page.locator('.timber-next');
+  const first=steps.first().locator('img'),last=steps.last().locator('img');
+  await expect(first).toHaveAttribute('src',/studio-wood-01.webp$/);
+  for(let i=2;i<=10;i++){
+    const dest='assets/img/works/studio-wood-'+String(i).padStart(2,'0')+'.webp';
+    await expect(last).toHaveAttribute('src',dest);
+    await expect(page.locator('.noise-pair output')).toHaveText('加噪 '+overlays[i-2]+'%（示意）');
+    // The grain is grayscale. The red/blue difference retains just the
+    // unmasked fraction of the input image. Only read pixels on HTTP.
+    if(!localMedia){
+      const measured=await page.locator('.noise-pair').evaluate(async row=>{
+        const original=row.querySelector('img');
+        await original.decode();
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+        const canvas=row.querySelector('canvas');
+        const check=document.createElement('canvas');
+        check.width=check.height=canvas.width;
+        const ctx=check.getContext('2d');
+        ctx.drawImage(original,0,0);
+        function chroma(c){
+          const {data}=c.getImageData(0,0,canvas.width,canvas.height);
+          let total=0;
+          for(let k=0;k<data.length;k+=4)total+=Math.abs(data[k]-data[k+2]);
+          return total;
+        }
+        return 100*(1-chroma(canvas.getContext('2d'))/chroma(ctx));
+      });
+      expect(Math.abs(measured-overlays[i-2])).toBeLessThan(1);
+    }
+    if(i<10){
+      await next.click();
+      await expect(first).toHaveAttribute('src',dest);
+    }
+  }
+  await page.locator('.noise-rail button').first().click();
+  await expect(first).toHaveAttribute('src',/studio-wood-08.webp$/);
+  await expect(page.locator('.noise-pair output')).toHaveText('加噪 47%（示意）');
+  await slider.press('End');
+  await next.click();
+  await expect(tabs.last()).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.still-btn')).toHaveCount(10);
+  await show(page,'deep-traffic');
+  await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+  await tabs.last().click();
+  const frames=page.locator('.thesis-traffic-frames button');
+  await expect(frames).toHaveCount(8);
+  await expect(frames.nth(1)).toContainText('41 mph');
+  await frames.nth(1).click();
+  await pausedAt(2.7);
+  await expect(tabs.first()).toHaveAttribute('aria-pressed','true');
 });

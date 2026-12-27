@@ -64,28 +64,6 @@
     </svg>`;
   }
 
-  function clipEmbedding(lang) {
-    var en = lang === 'en';
-    var title = en ? 'How CLIP compares a prompt with an image' : 'CLIP 怎样判断描述和画面是否相配？';
-    return [
-      '<svg class="diagram-svg" role="img" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">',
-      '  <title>' + esc(title) + '</title>',
-      '  <defs>' + arrowMarker('clip-text', 'var(--lane-language)') + arrowMarker('clip-image', 'var(--lane-perception)') + '</defs>',
-      '  <g font-size="18" font-weight="600" fill="var(--ink)">',
-      '    <text x="28" y="60">' + (en ? '“A pop art banana sculpture”' : '“一座波普风格的香蕉雕塑”') + '</text>',
-      '    <text x="28" y="128">' + (en ? 'A study made with VQGAN' : 'VQGAN 生成的方案图') + '</text>',
-      '    <path d="M 320 145 L 492 38" stroke="var(--lane-language)" stroke-width="3" marker-end="url(#clip-text)"/>',
-      '    <path d="M 320 145 L 521 102" stroke="var(--lane-perception)" stroke-width="3" marker-end="url(#clip-image)"/>',
-      '    <circle cx="320" cy="145" r="5" fill="var(--ink)"/>',
-      '    <text x="510" y="44" fill="var(--lane-language)">' + (en ? 'Text' : '文字') + '</text>',
-      '    <text x="540" y="108" fill="var(--lane-perception)">' + (en ? 'Image' : '图像') + '</text>',
-      '  </g>',
-      '  <text x="320" y="194" text-anchor="middle" font-size="17" fill="var(--accent)">' +
-        (en ? 'CLIP gives a closer match when the arrows point in similar directions.' : '两个箭头的方向越接近，CLIP 给出的图文匹配分数越高。') + '</text>',
-      '</svg>'
-    ].join('\n');
-  }
-
   // The orbit and the three views share a small architectural model.
   function captureOrbit(lang, step) {
     const phase = [1,2].includes(step) ? step : 0;
@@ -212,7 +190,6 @@
   window.AI_ART_PRESO_DIAGRAMS = {
     'pawn-arc': pawnArc,
     'optical-flow-bridge': opticalFlowBridge,
-    'clip-embedding': clipEmbedding,
     'capture-orbit': captureOrbit,
   };
 })();

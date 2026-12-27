@@ -3,13 +3,12 @@
 
   const ns = 'http://www.w3.org/2000/svg';
   const W = 1720;
-  const H = 780;
 
   // Short origin → optimization spines drawn in Column 3 beside each problem.
   const evolution = {
     recognition: 'CNN 1989 → AlexNet → VGG → ViT',
     segmentation: 'YOLO 2015 → Mask R-CNN → SAM → SAM 2',
-    'image-gen': 'VAE/GAN/Diff 13–15 → BigGAN → LDM → DiT',
+    'image-gen': 'GAN → BigGAN  ·  DDPM → LDM → DiT',
     'image-to-text': 'DeViSE 2013 → CLIP → GPT-4V → GPT-4o',
     'text-to-image': 'VQGAN+CLIP 2021 → DALL·E 2 → SD → 4o Edit',
     control: 'pix2pix/CycleGAN → LoRA → ControlNet',
@@ -18,67 +17,93 @@
     world: 'World Models 2018 → Dreamer → Genie → Astra'
   };
 
-  // Every studio work (◆) and classroom observation (○) from P02–P45 appears as a leaf.
+  // Use the same slide IDs for the printed page ranges and the interactive jump.
+  const pageById = new Map(window.AI_ART_PRESO_DECK.slides.map((s, i) => [s.id, i + 1]));
+  const pad = n => String(n).padStart(2, '0');
+  function pageLabel(ids) {
+    const numbers = ids.map(id => pageById.get(id)).sort((a, b) => a - b);
+    if (numbers.some(n => !n)) return '';
+    const ranges = [];
+    for (let i = 0; i < numbers.length; i++) {
+      const start = numbers[i];
+      while (numbers[i + 1] === numbers[i] + 1) i++;
+      ranges.push(start === numbers[i] ? pad(start) : pad(start) + '–' + pad(numbers[i]));
+    }
+    return 'P' + ranges.join(',');
+  }
+
+  // Each leaf opens its primary slide. Related slides share the printed label.
   const leaves = [
-    { id: 'l-rules', problem: 'recognition', kind: 'obs', slide: 'bricks-vs-seed', pages: 'P03',
+    { id: 'l-rules', problem: 'recognition', kind: 'obs', slide: 'bricks-vs-seed',
       zh: '手写规则 vs 学习上色', en: 'Rules vs learned colour' },
-    { id: 'l-cnn', problem: 'recognition', kind: 'obs', slide: 'cnn-anatomy', pages: 'P04',
+    { id: 'l-cnn', problem: 'recognition', kind: 'obs', slide: 'cnn-anatomy',
       zh: '卷积明暗差与最大池化', en: 'Conv filters & max pooling' },
 
-    { id: 'l-sam', problem: 'segmentation', kind: 'obs', slide: 'sam', pages: 'P34',
+    { id: 'l-sam', problem: 'segmentation', kind: 'obs', slide: 'sam',
       zh: 'YOLO 误认飞人 · Mask R-CNN · SAM', en: 'YOLO error · Mask R-CNN · SAM' },
 
-    { id: 'l-xinchang', problem: 'image-gen', kind: 'work', slide: 'huizao-comparison', pages: 'P02',
+    { id: 'l-xinchang', problem: 'image-gen', kind: 'work', slide: 'huizao-comparison',
       zh: '绘造社新场古镇 · 卫星迁移', en: 'DAS Xinchang · satellite transfer' },
-    { id: 'l-nst', problem: 'image-gen', kind: 'work', slide: 'sciarc-nst-overview', pages: 'P05–08',
+    { id: 'l-rnn', problem: 'image-gen', kind: 'work', slide: 'sketch-rnn',
+      zh: 'Sketch-RNN · 同一起笔画九只鸟', en: 'Sketch-RNN · One line, nine birds' },
+    { id: 'l-nst', problem: 'image-gen', kind: 'work', slide: 'sciarc-nst-overview', related: ['deepdream-2015', 'facade-study', 'sciarc-nst-triptych'],
       zh: 'DeepDream · 立面浮雕迁移', en: 'DeepDream & façade relief' },
-    { id: 'l-sr', problem: 'image-gen', kind: 'work', slide: 'super-resolution-studio', pages: 'P09–10',
+    { id: 'l-sr', problem: 'image-gen', kind: 'work', slide: 'super-resolution-studio', related: ['relief-lens'],
       zh: '立面放大 · 超分三法对照', en: 'Façade zoom & 3 SR methods' },
-    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', pages: 'P11–12,15–16',
-      zh: 'GAN 评图 · 数字与档案 · BigGAN', en: 'GAN · Digits & archives · BigGAN' },
+    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', related: ['gan-critique', 'unsupervised'],
+      zh: 'GAN 评图 · 数字与档案', en: 'GAN critique · Digits & archives' },
+    { id: 'l-breeder', problem: 'image-gen', kind: 'work', slide: 'biggan-morph',
+      zh: 'GANbreeder 像素流动 · BigGAN 分辨率', en: 'GANbreeder · Pixel flow & BigGAN resolution' },
+    { id: 'l-ebm', problem: 'image-gen', kind: 'obs', slide: 'energy-model',
+      zh: 'EBM 采样 · 扩散去噪 · 木构十图', en: 'EBM · Diffusion · Timber studies' },
 
-    { id: 'l-clip', problem: 'image-to-text', kind: 'obs', slide: 'vqgan-clip-venice', pages: 'P26',
-      zh: 'CLIP 图文共享嵌入空间', en: 'CLIP shared embedding space' },
-    { id: 'l-vlm', problem: 'image-to-text', kind: 'obs', slide: 'astra-blender', pages: 'P45',
+    { id: 'l-clip', problem: 'image-to-text', kind: 'obs', slide: 'vqgan-clip-venice',
+      zh: 'CLIP 怎样给图文匹配打分', en: 'CLIP image–text scoring' },
+    { id: 'l-vlm', problem: 'image-to-text', kind: 'obs', slide: 'astra-blender',
       zh: 'VLM 看渲染图审阅反馈', en: 'VLM render review feedback' },
 
-    { id: 'l-banana', problem: 'text-to-image', kind: 'work', slide: 'vqgan-clip-venice', pages: 'P26',
+    { id: 'l-banana', problem: 'text-to-image', kind: 'work', slide: 'vqgan-clip-venice',
       zh: '香蕉与博物馆 (VQGAN + CLIP)', en: 'Banana & museum (VQGAN + CLIP)' },
-    { id: 'l-timber', problem: 'text-to-image', kind: 'work', slide: 'latent-diffusion', pages: 'P27,29',
-      zh: '木构十图 · 枇杷树 · 木雕卧室', en: 'Timber · Loquat · Carved rooms' },
-    { id: 'l-garden', problem: 'text-to-image', kind: 'work', slide: 'blocks', pages: 'P31',
+    { id: 'l-timber', problem: 'text-to-image', kind: 'work', slide: 'latent-diffusion', related: ['carved-rooms'],
+      zh: '香蕉与博物馆 · 枇杷树 · 木雕卧室', en: 'Banana · Loquat · Carved rooms' },
+    { id: 'l-garden', problem: 'text-to-image', kind: 'work', slide: 'blocks',
       zh: 'DALL·E 2 庭院扩图 · 木块', en: 'DALL·E 2 garden outpaint & blocks' },
 
-    { id: 'l-cycle', problem: 'control', kind: 'obs', slide: 'cyclegan-studios', pages: 'P13–14',
+    { id: 'l-cycle', problem: 'control', kind: 'obs', slide: 'cyclegan-studios', related: ['cyclegan-kinch'],
       zh: 'CycleGAN 往返 · 博斯荒漠', en: 'CycleGAN loop · Bosch desert' },
-    { id: 'l-ctrl', problem: 'control', kind: 'work', slide: 'controlnet', pages: 'P28,32',
+    { id: 'l-ctrl', problem: 'control', kind: 'work', slide: 'controlnet', related: ['stable-diffusion'],
       zh: '木盒图生图 · 图书馆 ControlNet', en: 'Cube img2img · Library ControlNet' },
-    { id: 'l-lora', problem: 'control', kind: 'work', slide: 'lora-studio', pages: 'P33,35',
+    { id: 'l-lora', problem: 'control', kind: 'work', slide: 'lora-studio', related: ['multimodal-web'],
       zh: '绘造社 LoRA · 四种引导演变', en: 'DAS LoRA · 4 guidance modes' },
 
-    { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', pages: 'P17–18',
+    { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', related: ['3dgan-fabrication'],
       zh: '3D GAN 棋马 · 骑士木块雕塑', en: '3D GAN knight · Wood sculpture' },
-    { id: 'l-depth', problem: 'depth-3d', kind: 'work', slide: 'depth-human-vs-ai', pages: 'P19–21',
+    { id: 'l-depth', problem: 'depth-3d', kind: 'work', slide: 'depth-human-vs-ai', related: ['cave-views', 'depth-cave-and-print'],
       zh: '汉堡/洞窟深度 · ZBrush · UE4', en: 'Burger/cave depth · ZBrush · UE4' },
-    { id: 'l-3dgs', problem: 'depth-3d', kind: 'work', slide: 'splat', pages: 'P25,38–40',
+    { id: 'l-3dgs', problem: 'depth-3d', kind: 'work', slide: 'splat', related: ['photogrammetry-limit', 'capture-views', 'three-gen-3d'],
       zh: '视差/NeRF · 移动的猫 3DGS 失败', en: 'Parallax/NeRF · Moving cat 3DGS' },
-    { id: 'l-tripo', problem: 'depth-3d', kind: 'work', slide: 'feedforward-3d', pages: 'P41',
+    { id: 'l-tripo', problem: 'depth-3d', kind: 'work', slide: 'feedforward-3d',
       zh: '绘造社插画 → Tripo 单图三维', en: 'DAS drawing → Tripo 3D' },
 
-    { id: 'l-hall', problem: 'video', kind: 'work', slide: 'deep-hallucination-video', pages: 'P22–24',
+    { id: 'l-hall', problem: 'video', kind: 'work', slide: 'deep-hallucination-video', related: ['aerial', 'hall-frames'],
       zh: '航拍迁移 · Deep Hallucination 光流', en: 'Aerial · Deep Hallucination flow' },
-    { id: 'l-veo', problem: 'video', kind: 'work', slide: 'sora', pages: 'P30,36–37',
+    { id: 'l-veo', problem: 'video', kind: 'work', slide: 'sora', related: ['sora-rooms', 'masterpiece'],
       zh: 'Sora 木雕 · 海螺 · Veo · Masterpiece', en: 'Sora · Hailuo · Veo · Masterpiece' },
-    { id: 'l-tokyo', problem: 'video', kind: 'obs', slide: 'sora', pages: 'P37',
+    { id: 'l-tokyo', problem: 'video', kind: 'obs', slide: 'sora',
       zh: '东京街景：遮挡与切镜失稳', en: 'Tokyo Walk: occlusion & cut drift' },
 
-    { id: 'l-genie', problem: 'world', kind: 'obs', slide: 'world-model-def', pages: 'P42',
+    { id: 'l-traffic', problem: 'world', kind: 'work', slide: 'deep-traffic',
+      zh: 'DeepTraffic · 学习在车流中变道', en: 'DeepTraffic · Learning to change lanes' },
+    { id: 'l-genie', problem: 'world', kind: 'obs', slide: 'world-model-def',
       zh: 'Genie 3 刷墙：转身回看记忆', en: 'Genie 3 paint: turn-back memory' },
-    { id: 'l-maze', problem: 'world', kind: 'work', slide: 'lingbot', pages: 'P43–44',
+    { id: 'l-maze', problem: 'world', kind: 'work', slide: 'lingbot', related: ['world-model-tracks'],
       zh: 'Fashion Maze · HappyOyster · Genie 4', en: 'Fashion Maze · HappyOyster · Genie 4' },
-    { id: 'l-astra', problem: 'world', kind: 'obs', slide: 'astra-blender', pages: 'P45',
+    { id: 'l-astra', problem: 'world', kind: 'obs', slide: 'astra-blender',
       zh: 'GPT-6 Astra + Blender 代码闭环', en: 'Astra + Blender code loop' }
-  ];
+  ].map(({ related = [], ...leaf }) => ({
+    ...leaf,
+    pages: pageLabel([leaf.slide, ...related])
+  }));
 
   const domainMeta = {
     '2d': { zh: ['二维像素', '看懂·切分·生成'], en: ['2D Pixels', 'See · Seg · Make'] },
@@ -97,7 +122,6 @@
     const problems = timeline.problems;
     const groups = timeline.problemGroups;
     const slideById = new Map(slides.map((s, idx) => [s.id, { s, idx }]));
-    const pad = n => String(n).padStart(2, '0');
     const html = (tag, cls, text, parent) => {
       const e = document.createElement(tag);
       if (cls) e.className = cls;
@@ -115,10 +139,14 @@
 
     // Assign Y positions left-to-right from the ordered leaves.
     const leafY = new Map();
-    const starts = { '2d': 48, language: 250, spatiotemporal: 514 };
-    const step = 27;
+    const step = 24;
+    let y = 42;
+    let bandY;
     for (const g of groups) {
-      let y = starts[g.id];
+      if (g.consistency) {
+        bandY = y;
+        y += 42;
+      }
       const gProblems = problems.filter(p => p.group === g.id);
       for (const p of gProblems) {
         for (const leaf of leaves.filter(l => l.problem === p.id)) {
@@ -126,7 +154,9 @@
           y += step;
         }
       }
+      y += 8;
     }
+    const H = y;
     const problemY = new Map();
     for (const p of problems) {
       const ys = leaves.filter(l => l.problem === p.id).map(l => leafY.get(l.id));
@@ -159,9 +189,9 @@
 
     // Consistency band behind Group 3 (3D, Video, World).
     const band = draw('g', { class: 'pm-band', 'aria-hidden': true }, svg);
-    draw('rect', { x: 8, y: 466, width: 1704, height: 306, rx: 4, class: 'pm-band-bg' }, band);
-    draw('rect', { x: 8, y: 466, width: 5, height: 306, class: 'pm-band-bar' }, band);
-    draw('text', { x: 278, y: 488, class: 'pm-band-title' }, band,
+    draw('rect', { x: 8, y: bandY, width: 1704, height: H - bandY - 8, rx: 4, class: 'pm-band-bg' }, band);
+    draw('rect', { x: 8, y: bandY, width: 5, height: H - bandY - 8, class: 'pm-band-bar' }, band);
+    draw('text', { x: 278, y: bandY + 21, class: 'pm-band-title' }, band,
       t('共同瓶颈：多图与时空一致性（不变性与等变性）', 'Shared bottleneck: Multi-view & spatio-temporal invariance & equivariance'));
 
     // Column headers (top baseline y = 18).
@@ -313,7 +343,7 @@
       const text = draw('text', { x: 1044, y: ly + 5, class: 'pm-leaf-label' }, g);
       draw('tspan', { class: 'pm-leaf-page' }, text, leaf.pages + ' ');
       text.append(document.createTextNode(leaf[lang]));
-      draw('rect', { x: 1018, y: ly - 13, width: 690, height: 26, rx: 4, class: 'pm-hit' }, g);
+      draw('rect', { x: 1018, y: ly - step / 2, width: 690, height: step, rx: 4, class: 'pm-hit' }, g);
       makeInteractive(g, () => selectLeaf(selectedLeaf === leaf.id ? null : leaf.id));
       leafEls.set(leaf.id, g);
     }

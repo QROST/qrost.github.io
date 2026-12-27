@@ -16,7 +16,44 @@ assert.deepEqual(slides.slice(-4).map(s=>s.id),['astra-blender','problem-map','t
 const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
 const {leaves} = window.AI_ART_PROBLEMS;
-assert.equal(leaves.length,25);
+assert.equal(leaves.length,29);
+assert.equal(slides.length,51);
+assert.equal(slides[3].id,'sketch-rnn');
+for (const lang of ['zh','en']) {
+  const {seed,birds} = slides[3][lang];
+  assert.deepEqual([seed,...birds].map(frame=>frame.src),
+    Array.from({length:10},(_,i)=>'assets/img/works/sketch-bird-'+i+'.webp'));
+}
+for (const [page,id,tabs] of [
+  [17,'biggan-morph',['breeder','breeder','memory']],
+  [44,'deep-traffic',['traffic','traffic-frames']]
+]) {
+  assert.equal(slides[page-1].id,id);
+  for (const lang of ['zh','en']) assert.deepEqual(slides[page-1][lang].tabs.map(t=>t.study),tabs);
+}
+for (const lang of ['zh','en']) {
+  assert.equal(slides[27].id,'energy-model');
+  const timber=slides[27][lang].tabs;
+  assert.deepEqual(timber.map(t=>t.id),['energy','diffusion','img2img','wood']);
+  assert.equal(timber[1].exhibit.src,timber[3].frames[0].src);
+  assert.deepEqual(timber[2].pictures,timber[3].frames);
+  assert.equal(timber[3].frames.length,10);
+  const levels=timber[2].noisePercent;
+  assert.equal(levels.length,timber[2].pictures.length-1);
+  assert.ok(levels.every(n=>Number.isInteger(n) && n>0 && n<100));
+  assert.deepEqual(slides[28][lang].tabs.map(t=>t.id),['museum','court','loquat']);
+  const [original,flow] = slides[16][lang].tabs;
+  assert.equal(flow.exhibit.film,'ganbreeder-flow');
+  assert.equal(original.exhibit.film,'ganbreeder');
+  assert.equal(original.frameRate,10);
+  assert.equal(original.keyframes.length,142);
+  assert.equal(original.keyframes[0],0);
+  assert.equal(original.keyframes.at(-1),995);
+  assert.ok(original.keyframes.slice(1).every((n,i)=>[7,8].includes(n-original.keyframes[i])));
+  assert.equal(original.sheets.length,Math.ceil(original.keyframes.length/original.perSheet));
+  assert.equal(flow.pictures.length,23);
+  assert.equal(flow.interval*flow.frameRate*flow.pictures.length,1104);
+}
 assert.equal(new Set(leaves.map(l=>l.id)).size,leaves.length);
 for(const l of leaves){
   assert.ok(problems.some(p=>p.id===l.problem),'Leaf problem missing '+l.id);
@@ -60,9 +97,12 @@ for(const e of tree.edges){
 }
 const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","room-take-1","room-take-2","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
 const legacyPosters = {
+  'ruy-klein-turn':'venice-vqgan-banana',
+  'ganbreeder-flow':'ganbreeder-1',
   'unreal-light':'sciarc-p53-ue4-fire','aerial-original':'aerial-source',
   'aerial-treated':'aerial-paint',hallucination:'hall-room',
-  'refik-2017':'refik-2017','refik-2019':'refik-2019'
+  'refik-2017':'refik-2017','refik-2018':'refik-wdch','refik-2019':'refik-2019',
+  'refik-2020':'refik-nature-dreams','refik-2022':'motion-gallery-unsupervised','refik-2024':'refik-nature'
 };
 const works = 'assets/img/works/';
 const files = new Set(fs.readdirSync(works).filter(n=>n.endsWith('.webp')).map(n=>works+n));
@@ -85,7 +125,8 @@ function mediaManifest(lang) {
         assert.equal(item.sourceUrl,'https://www.instagram.com/deephallucination/');
         assert.equal(item.linkLabel,'@deephallucination');
       }
-      assert.ok(item.title && item.sourceUrl && item.cues.every(c=>c.time>=0 && c.label));
+      const localTurn=item.film==='ruy-klein-turn' && fs.existsSync('assets/media/ruy-klein-turn.mp4');
+      assert.ok(item.title && (item.sourceUrl || localTurn) && item.cues.every(c=>c.time>=0 && c.label));
       films.push(item.film);
     }
     if (item.frames) assert.ok(item.frames[item.start]?.src);
@@ -102,7 +143,7 @@ function mediaManifest(lang) {
 }
 const manifest = mediaManifest('zh');
 assert.deepEqual(manifest,mediaManifest('en'),'Mismatched media in translation');
-assert.deepEqual(manifest.films,[...studioFilms,'atlas','coke','genie3','genie4','sora','refik-2017','refik-2019'].sort());
+assert.deepEqual(manifest.films,[...studioFilms,'ganbreeder','ganbreeder-flow','ruy-klein-turn','energy-model','deep-traffic','atlas','coke','genie3','genie4','sora','refik-2017','refik-2018','refik-2019','refik-2020','refik-2022','refik-2024'].sort());
 assert.deepEqual(manifest.slots,[]);
 const html = fs.readFileSync('index.html','utf8');
 assert.deepEqual(html.match(/data-films="([^"]+)"/)[1].split(" "),studioFilms);
