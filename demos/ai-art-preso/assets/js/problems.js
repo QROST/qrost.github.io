@@ -34,8 +34,8 @@
       zh: 'DeepDream · 立面浮雕迁移', en: 'DeepDream & façade relief' },
     { id: 'l-sr', problem: 'image-gen', kind: 'work', slide: 'super-resolution-studio', pages: 'P09–10',
       zh: '立面放大 · 超分三法对照', en: 'Façade zoom & 3 SR methods' },
-    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', pages: 'P11–14',
-      zh: 'GAN 评图 · DCGAN · 档案 · BigGAN 显存', en: 'GAN critique · DCGAN · Anadol · BigGAN' },
+    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', pages: 'P11–12,15–16',
+      zh: 'GAN 评图 · 数字与档案 · BigGAN', en: 'GAN · Digits & archives · BigGAN' },
 
     { id: 'l-clip', problem: 'image-to-text', kind: 'obs', slide: 'vqgan-clip-venice', pages: 'P26',
       zh: 'CLIP 图文共享嵌入空间', en: 'CLIP shared embedding space' },
@@ -49,14 +49,14 @@
     { id: 'l-garden', problem: 'text-to-image', kind: 'work', slide: 'blocks', pages: 'P31',
       zh: 'DALL·E 2 庭院扩图 · 木块', en: 'DALL·E 2 garden outpaint & blocks' },
 
-    { id: 'l-cycle', problem: 'control', kind: 'obs', slide: 'cyclegan-studios', pages: 'P17–18',
+    { id: 'l-cycle', problem: 'control', kind: 'obs', slide: 'cyclegan-studios', pages: 'P13–14',
       zh: 'CycleGAN 往返 · 博斯荒漠', en: 'CycleGAN loop · Bosch desert' },
     { id: 'l-ctrl', problem: 'control', kind: 'work', slide: 'controlnet', pages: 'P28,32',
       zh: '木盒图生图 · 图书馆 ControlNet', en: 'Cube img2img · Library ControlNet' },
     { id: 'l-lora', problem: 'control', kind: 'work', slide: 'lora-studio', pages: 'P33,35',
       zh: '绘造社 LoRA · 四种引导演变', en: 'DAS LoRA · 4 guidance modes' },
 
-    { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', pages: 'P15–16',
+    { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', pages: 'P17–18',
       zh: '3D GAN 棋马 · 骑士木块雕塑', en: '3D GAN knight · Wood sculpture' },
     { id: 'l-depth', problem: 'depth-3d', kind: 'work', slide: 'depth-human-vs-ai', pages: 'P19–21',
       zh: '汉堡/洞窟深度 · ZBrush · UE4', en: 'Burger/cave depth · ZBrush · UE4' },

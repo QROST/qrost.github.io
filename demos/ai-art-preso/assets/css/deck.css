@@ -2459,14 +2459,14 @@ dialog.lightbox-dialog:has(.is-magnified) {
 }
 @media print { .compare-results {display:none;} }
 
-/* Keep the Kinch plates intact and put the credit in the tab row. */
+/* Give the film still and Kinch plates the full row below their credits. */
 @media screen and (min-width:901px) and (min-height:561px),print {
-  #slide-cyclegan-kinch .stage-switcher-wrap {grid-template-columns:max-content minmax(0,1fr);column-gap:1em;}
-  #slide-cyclegan-kinch :is(.stage-hero-wrap,.exhibit-card) {display:contents;}
-  #slide-cyclegan-kinch .era-bar {grid-area:1/1;}
-  #slide-cyclegan-kinch .placard {grid-area:1/2;align-self:center;justify-content:flex-end;}
+  #slide-cyclegan-kinch .stage-switcher-wrap, .sr-compare-stage[data-mode="scene"] {grid-template-columns:max-content minmax(0,1fr);column-gap:1em;}
+  :is(#slide-cyclegan-kinch,.sr-compare-stage[data-mode="scene"]) :is(.stage-hero-wrap,.exhibit-card) {display:contents;}
+  :is(#slide-cyclegan-kinch,.sr-compare-stage[data-mode="scene"]) .era-bar {grid-area:1/1;}
+  :is(#slide-cyclegan-kinch,.sr-compare-stage[data-mode="scene"]) .placard {grid-area:1/2;align-self:center;justify-content:flex-end;}
   #slide-cyclegan-kinch .placard .source-link {margin-left:0;}
-  #slide-cyclegan-kinch .exhibit-zoom-btn {grid-area:2/1/3/-1;}
+  :is(#slide-cyclegan-kinch,.sr-compare-stage[data-mode="scene"]) .exhibit-zoom-btn {grid-area:2/1/3/-1;}
 }
 
 /* Keep square cutaway plates together with their captions. */

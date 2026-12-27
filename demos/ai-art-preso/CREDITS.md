@@ -69,7 +69,7 @@ The names below refer to WebP files in `assets/img/works/`. Each license applies
 
 ## 图像实验 · Image studies
 
-- **Andrew Brock、Jeff Donahue、Karen Simonyan，2018**。[BigGAN 首稿第 12 页图 6](https://arxiv.org/pdf/1809.11096v1#page=12)。第 14 页的 `biggan-sample` 是首排第二张红蘑菇。取出 PDF 对象 453 的 514 × 514 JPEG，四边各裁去 1 像素排版黑边，按原始生成分辨率 512 × 512 无损转码。课堂中的低分辨率对照由同一幅图降采样得到。训练时的内存限制见[表 6](https://arxiv.org/pdf/1809.11096v1#page=18)。
+- **Andrew Brock、Jeff Donahue、Karen Simonyan，2018**。[BigGAN 首稿第 12 页图 6](https://arxiv.org/pdf/1809.11096v1#page=12)。课件第 16 页的 `biggan-sample` 是首排第二张红蘑菇。取出 PDF 对象 453 的 514 × 514 JPEG，四边各裁去 1 像素排版黑边，按原始生成分辨率 512 × 512 无损转码。课堂中的低分辨率对照由同一幅图降采样得到。训练时的内存限制见[表 6](https://arxiv.org/pdf/1809.11096v1#page=18)。
 - **Qwen Team，2025**。[Qwen-Image-Edit](https://github.com/QwenLM/Qwen-Image/blob/main/Qwen-Image-Edit.md) 的[海报对照](https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit_en/%E5%B9%BB%E7%81%AF%E7%89%8717.JPG)。`case-edit-original`、`case-edit-title` 从 (32, 209)、(340, 209) 各取 294 × 416，保留 Canva 可画署名。
 
 ## 检测与分割 · Detection and segmentation
@@ -143,11 +143,11 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 | 页 | 来源及处理 |
 | --- | --- |
-| 16 | Addin Cui 与合作团队，SCI-Arc。左侧为机械臂装配录像，海报取自 29.75 秒，另保留原讲稿中的机械臂近景。右侧为骑士木块雕塑 MD_01 的转台，IG 2023-10-12。此日期仅适用于成品展示。 |
+| 18 | Addin Cui 与合作团队，SCI-Arc。左侧为机械臂装配录像，海报取自 29.75 秒，另保留原讲稿中的机械臂近景。右侧为骑士木块雕塑 MD_01 的转台，IG 2023-10-12。此日期仅适用于成品展示。 |
 | 19 | Addin Cui，IG 2024-04-23。汉堡手机照片与 Depth Anything 相对深度图分别为同组第 2、1 张，均由 1440 × 1800 等比缩为 1080 × 1350。 |
 | 21 | 工作室 2018 年在 Unreal Engine 4 中体验 ZBrush 球形空间的录屏，约 50 秒。与 [V-JEPA 2](https://arxiv.org/abs/2506.09985) 的联系是今日回看时的比较。 |
 | 22 | 航拍原片前 502 帧和木纹版 251 帧。用蓝色泳池和路口确定大致进度，将右侧每帧对应左侧两帧，均为约 20.94 秒。保留原有宽高比。 |
-| 23–24 | Addin Cui，Deep Hallucination，SCI-Arc，2019。循环版长 08:08。另收录 [Behind the Scenes – Deep Hallucination 2019](https://www.youtube.com/watch?v=vfHuld-UCH8) 横版，2026-12-01 发表，长约 07:16，左侧为三维场景，右侧为风格迁移结果。海报选自 05:48，放映副本由 1920 × 1080、60 fps 转为 1280 × 720、30 fps。原页眉写 2018，本版按影片片头及作品配文标年。IG 节选于 2020-06-21 发表。第 23 页光流图解对照第 24 页的走廊 01、03。黄圈、箭头和基准线按门框位置手工标注，仅示意位移。原稿第 75 页的视点图可由「原稿图解」打开。 |
+| 10、23–24 | Addin Cui，Deep Hallucination，SCI-Arc，2019。第 10 页以影片画面引出超分问题，拉帘对照取自 2018 年的 SCI-Arc 试验（原稿第 34–35 页）。循环版长 08:08。另收录 [Behind the Scenes – Deep Hallucination 2019](https://www.youtube.com/watch?v=vfHuld-UCH8) 横版，2026-12-01 发表，长约 07:16，左侧为三维场景，右侧为风格迁移结果。海报选自 05:48，放映副本由 1920 × 1080、60 fps 转为 1280 × 720、30 fps。原页眉写 2018，本版按影片片头及作品配文标年。IG 节选于 2020-06-21 发表。第 23 页光流图解对照第 24 页的走廊 01、03。黄圈、箭头和基准线按门框位置手工标注，仅示意位移。原稿第 75 页的视点图可由「原稿图解」打开。 |
 | 26 | CLIP + VQGAN，The museum was taped to the banana，IG 2021-10-07。发表时共同署名 David Ruy 和 Addin Cui。右图沿用 Ruy Klein 方案署名。 |
 | 27 | Stable Diffusion，IG 2022-09-08。按导出顺序选用木构图 04、16、09、08、06、05、03、02、11、07。均为独立成品。香蕉与博物馆四图取自 IG 2022-06-16，配文署名 David Ruy、OpenAI DALL·E 和 Addin Cui。枇杷树庭院六图按 DALL·E 原文件名标为 2022-06-17。画意组另取 IG 2022-06-17 发表的六图。 |
 | 28 | 2023-12-22 工作室录屏。透明方块与木盒取自 10.4、19.4 秒。`block-img2img` 取原 30 fps 课堂节选的第 260–448 帧、489 帧至末帧（从 0 计），保留输入、生成预览和木盒大图，共 10.3 秒。 |
@@ -169,9 +169,9 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 原理图与实验图版
 
-- 第 10 页的拱廊为程序绘制的示意图。双三次插值按取样位置实时计算，参考 [Getreuer, 2011](https://www.ipol.im/pub/art/2011/g_lmii/)。GAN 练习用事先绘制的砖缝和拟人化的裁判台词解释训练过程。Transformer 用图块颜色向量的余弦相似度模拟注意力，连线粗细由此计算。两种方法放大后的图均为教学插图。参阅 [SRGAN](https://arxiv.org/abs/1609.04802)、[SwinIR](https://arxiv.org/abs/2108.10257) 和 [ART](https://arxiv.org/abs/2210.01427)。
-- 第 11 页的师生和猫、第 17 页的四个角色为本课件绘制的 SVG 示意图。师生对白用于讲解 [Goodfellow 等的 GAN](https://arxiv.org/abs/1406.2661)，模型以数值传递反馈。
-- 第 17 页使用 Jun-Yan Zhu、Taesung Park、Phillip Isola、Alexei A. Efros 的 [CycleGAN 论文实验](https://junyanz.github.io/CycleGAN/)，2017。示例均选自作者公布的[往返实验](https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html)。练习时展示 Train Set 的 A、B 两组各 0、1002、1004 号的原图、生成图和还原图。留出检查使用 Test Set 的 A 组 5、17、28 和 B 组 5、16、36。1–3 和 4–6 是课上编号。测试样本用于演示验证过程，不参与训练。图片转为 WebP，原图权利归各作者所有。
+- 第 10 页的拱廊为程序绘制的示意图。双三次插值按取样位置实时计算，参考 [Getreuer, 2011](https://www.ipol.im/pub/art/2011/g_lmii/)。GAN 练习用事先绘制的砖缝和老师的评语解释训练过程。Transformer 用图块颜色向量的余弦相似度模拟注意力，连线粗细由此计算。两种方法放大后的图均为教学插图。参阅 [SRGAN](https://arxiv.org/abs/1609.04802)、[SwinIR](https://arxiv.org/abs/2108.10257) 和 [ART](https://arxiv.org/abs/2210.01427)。
+- 第 11 页的师生和猫、第 13 页的四个角色为本课件绘制的 SVG 示意图。师生对白用于讲解 [Goodfellow 等的 GAN](https://arxiv.org/abs/1406.2661)，模型以数值传递反馈。
+- 第 13 页使用 Jun-Yan Zhu、Taesung Park、Phillip Isola、Alexei A. Efros 的 [CycleGAN 论文实验](https://junyanz.github.io/CycleGAN/)，2017。示例均选自作者公布的[往返实验](https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html)。练习时展示 Train Set 的 A、B 两组各 0、1002、1004 号的原图、生成图和还原图。留出检查使用 Test Set 的 A 组 5、17、28 和 B 组 5、16、36。1–3 和 4–6 是课上编号。测试样本用于演示验证过程，不参与训练。图片转为 WebP，原图权利归各作者所有。
 - 第 25 页双目放大区域取自原讲稿第 64 页，局部按同一条网格线对齐。视频抽帧见 [Agisoft Metashape 手册](https://www.agisoft.com/pdf/metashape_2_3_en.pdf#page=22)。第 38 页图解对照 [NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 的多视角输入和新视角渲染。
 
 ## 图书馆模型与两组 LoRA · Model study and training references
@@ -202,7 +202,7 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 第 46 页 · 视觉技术的分支与交汇
 
-谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段。点选节点可查看说明与原始资料。第 47 页的 88 条年表记录涵盖谱系图全部 40 个节点。
+谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段。点选节点可查看说明与原始资料。第 48 页的 88 条年表记录涵盖谱系图全部 40 个节点。
 
 补充资料包括 [VGG](https://arxiv.org/abs/1409.1556)、[Photo Tourism](https://phototour.cs.washington.edu/)、[COLMAP](https://colmap.github.io/tutorial.html)、[V-JEPA](https://arxiv.org/abs/2404.08471) 和 [V-JEPA 2](https://arxiv.org/abs/2506.09985)。谱系图与年表共用资料链接。年表另收录 [DALL·E 2](https://arxiv.org/abs/2204.06125)。[VGGT 论文第 3、5 页](https://arxiv.org/pdf/2503.11651#page=3)区分了三维点图和各视角中的二维对应点。
 

@@ -120,10 +120,17 @@ test('controls respond to input and preserve independent choices',async({page})=
   await expect(page.locator('.two-up-grid img').last()).toHaveAttribute('src',/case-edit-title/);
   await show(page,'super-resolution-studio');
   const modes=page.locator('.sr-compare-stage .era-tabs button');
-  await expect(modes).toHaveText(['并排对照','交互拉帘对比','原理图解']);
+  await expect(modes).toHaveText(['影片画面','并排对照','拉帘对比','原理图解']);
   await expect(modes.first()).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.sr-side-grid img')).toHaveCount(2);
+  await expect(page.locator('.sr-compare-stage img')).toHaveAttribute('src',/hall-room/);
+  await expect(page.locator('.sr-compare-stage .placard')).toContainText('Deep Hallucination');
+  await expect(page.locator('.sr-compare-stage .placard')).toContainText('2019');
   await modes.nth(1).click();
+  await expect(page.locator('.sr-side-grid img')).toHaveCount(2);
+  await expect(page.locator('.sr-side-grid img').first()).toHaveAttribute('src',/sciarc-sr-before/);
+  await expect(page.locator('.sr-side-grid img').last()).toHaveAttribute('src',/sciarc-sr-after/);
+  await expect(page.locator('.slide-kicker')).toContainText('2018');
+  await modes.nth(2).click();
   await expect(page.locator('.sr-curtain-frame')).toBeVisible();
   await modes.last().click();
   const methods=page.locator('.sr-choices button');
@@ -278,8 +285,9 @@ test('Pages loads a visible studio film from the release and offers retry and do
   await page.goto(origin+'/demos/ai-art-preso/index.html');
   await page.locator('#outline-toggle').click();
   const zip=page.locator('#outline-body a[href$=".zip"]');
-  await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-48.zip');
+  await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-48-GAN.zip');
   await expect(zip).toBeVisible();
+  await expect(zip).toContainText('629 MB');
   await page.keyboard.press('Escape');
   expect(requested).toEqual([]);
   await show(page,'lora-studio');
@@ -339,7 +347,7 @@ test('film posters work without media files and still selection survives tab cha
 
 test('the two critics and generators stay in place on every overlay',async({page})=>{
   const ids=await page.evaluate(()=>AI_ART_PRESO_DECK.slides.map(s=>s.id));
-  expect(ids.slice(10,18)).toEqual(['gan-studio','gan-critique','unsupervised','biggan-morph','3dgan-tower','3dgan-fabrication','cyclegan-studios','cyclegan-kinch']);
+  expect(ids.slice(8,19)).toEqual(['relief-lens','super-resolution-studio','gan-studio','gan-critique','cyclegan-studios','cyclegan-kinch','unsupervised','biggan-morph','3dgan-tower','3dgan-fabrication','depth-human-vs-ai']);
   const steps=page.locator('.story-wrap .era-tabs').first().locator('button');
   for(const [id,count,cast] of [['gan-studio',6,'.critique-picture'],['cyclegan-studios',9,'.cycle-role']]){
     await show(page,id);
@@ -390,24 +398,26 @@ test('the two critics and generators stay in place on every overlay',async({page
   await expect(picks.last()).toHaveAttribute('aria-pressed','true');
 });
 
-test('P18 fits the lead beside the title and gives the image its own row',async({page})=>{
-  await page.setViewportSize({width:1440,height:900});
-  await show(page,'cyclegan-kinch');
-  for(const lang of ['zh','en']){
-    if(lang==='en')await page.locator('#lang-toggle').click();
-    for(let i=0;i<3;i++){
-      await page.locator('article .era-tabs button').nth(i).click();
-      const box=selector=>page.locator('article '+selector).first().boundingBox();
-      const [title,lead,tabs,caption,img]=await Promise.all(
-        ['.slide-title','.slide-lead','.era-bar','.placard','.exhibit-zoom-btn'].map(box));
-      expect(lead.x).toBeGreaterThanOrEqual(title.x+title.width-1);
-      expect(lead.y).toBeLessThan(title.y+title.height);
-      expect(caption.y).toBeLessThan(tabs.y+tabs.height);
-      expect(img.height).toBeGreaterThan(600);
-      expect(img.y).toBeGreaterThanOrEqual(Math.max(tabs.y+tabs.height,caption.y+caption.height)-1);
+for(const [id,tabCount] of [['super-resolution-studio',1],['cyclegan-kinch',3]]){
+  test(id+' fits the lead beside the title and gives the image its own row',async({page})=>{
+    await page.setViewportSize({width:1440,height:900});
+    await show(page,id);
+    for(const lang of ['zh','en']){
+      if(lang==='en')await page.locator('#lang-toggle').click();
+      for(let i=0;i<tabCount;i++){
+        await page.locator('article .era-tabs button').nth(i).click();
+        const box=selector=>page.locator('article '+selector).first().boundingBox();
+        const [title,lead,tabs,caption,img]=await Promise.all(
+          ['.slide-title','.slide-lead','.era-bar','.placard','.exhibit-zoom-btn'].map(box));
+        expect(lead.x).toBeGreaterThanOrEqual(title.x+title.width-1);
+        expect(lead.y).toBeLessThan(title.y+title.height);
+        expect(caption.y).toBeLessThan(tabs.y+tabs.height);
+        expect(img.height).toBeGreaterThan(600);
+        expect(img.y).toBeGreaterThanOrEqual(Math.max(tabs.y+tabs.height,caption.y+caption.height)-1);
+      }
     }
-  }
-});
+  });
+}
 
 test('connect patch size to one layer of memory',async({page})=>{
   await show(page,'biggan-morph');

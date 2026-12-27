@@ -172,17 +172,17 @@
 
   function ganDemo(panel,t,image,cite) {
     const prompts=[
-      [t('一整圈都光溜溜的。砖缝去哪儿了？','One smooth arch. Where are the gaps between the bricks?'),t('让画手再练练','Try again')],
+      [t('一整圈都光溜溜的。砖缝去哪儿了？','One smooth arch. Where are the gaps between the bricks?'),t('让学生再练练','Try again')],
       [t('有砖缝了！可这些缝是不是太粗了？','Now there are gaps! Do they look too wide?'),t('再练一次','One more try')],
       [t('两边都很像真的。砖块一样多吗？','Both look real. Do the arches have the same number of bricks?'),t('数一数','Count the bricks')],
-      [t('画手画了 7 块，原图有 9 块。看着很像，也可能猜错。','The artist drew 7 bricks. The original has 9. A guess can look real.'),t('从头再看','Start over')]
+      [t('学生画了 7 块，原图有 9 块。看着很像，也可能猜错。','The student drew 7 bricks. The original has 9. A guess can look real.'),t('从头再看','Start over')]
     ];
     panel.innerHTML=`<div class="sr-lesson sr-training">
       <div class="sr-triptych">
         <figure><div class="sr-picture sr-crop"><canvas width="300" height="240" role="img" aria-label="${t('看不清砖缝的拱窗','A small arch with no visible brick joints')}"></canvas></div>
           <figcaption>${t('模糊的小图','Small image')}</figcaption></figure>
         <figure><div class="sr-picture sr-attempt" role="img"></div>
-          <figcaption>${character(false)}<span>${t('画手补的细节','Artist’s version')}</span></figcaption></figure>
+          <figcaption>${character(false)}<span>${t('学生补的细节','Student’s version')}</span></figcaption></figure>
         <figure><div class="sr-picture sr-example" role="img" aria-label="${t('拱形砖块之间有细细的缝','A brick arch with narrow gaps')}"></div>
           <figcaption>${t('清晰的原图','Clear original')}</figcaption></figure>
       </div>
@@ -198,7 +198,7 @@
       attempt.setAttribute('aria-label',[t('没画出砖缝','No gaps'),t('砖缝太粗','Wide gaps'),t('砖缝细了','Thin gaps'),t('画了七块砖','Seven bricks')][round]);
       attempt.innerHTML=windowArt([0,5,7,7][round],{heavy:round===1,numbered});
       if(round===0 || numbered) example.innerHTML=windowArt(9,{numbered});
-      message.textContent=(numbered?'':t('裁判说「','Judge: “'))+prompts[round][0]+(numbered?'':t('」','”'));
+      message.textContent=(numbered?'':t('老师说「','The teacher asks, “'))+prompts[round][0]+(numbered?'':t('」','”'));
       next.textContent=prompts[round][1]+(numbered?' ↺':' →');
     }
     next.onclick=()=>{round=(round+1)%prompts.length;draw();};
@@ -286,7 +286,7 @@
     const t=(zh,english)=>en?english:zh;
     const methods=[
       [t('双三次插值','Bicubic'), t('按距离加权，先逐行算出 4 个颜色，再合成 1 个。','Weight by distance. Blend across each row, then down the column.'),'Getreuer · 2011','https://www.ipol.im/pub/art/2011/g_lmii/'],
-      ['GAN',t('生成器当画手，判别器当裁判。','The generator is the artist. The discriminator is the judge.'),'SRGAN · 2017','https://arxiv.org/abs/1609.04802'],
+      ['GAN',t('生成器当学生，判别器当老师。','The generator draws. The discriminator grades.'),'SRGAN · 2017','https://arxiv.org/abs/1609.04802'],
       ['Transformer',t('AI 会多看几眼有用的地方，这叫「注意力」。','Attention helps the AI focus on useful clues.'),'ART · 2022','https://arxiv.org/abs/2210.01427']
     ];
     const root=document.createElement('div');
@@ -308,7 +308,7 @@
       panel.classList.toggle('is-lesson',mode!==0);
       if (mode===1) {
         onHeading(t('GAN 怎么学画砖缝？','How does a GAN learn to draw?'),
-          t('练习时，画手给小图补细节，裁判猜哪张是真的。','An artist adds detail. A judge tries to spot the fake.'));
+          t('练习时，学生给小图补细节，老师猜哪张是真的。','A student adds detail. A teacher tries to spot the fake.'));
         return ganDemo(panel,t,image,cite);
       }
       if (mode===2) {

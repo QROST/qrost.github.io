@@ -53,7 +53,7 @@
     triptychCase: 'opera',
     tabs: {},
     frames: {},
-    srMode: 'side',
+    srMode: 'scene',
     srCurtain: 50,
     wipes: {},
     sampleSize: 128,
@@ -1762,24 +1762,36 @@
       var srTabs = el('div', 'era-tabs');
       var srContent = el('div', 'stage-hero-wrap');
 
-      var btnSide = el('button', 'ctrl-btn', ui.srSideBySide);
-      btnSide.type = 'button';
-      var btnCurtain = el('button', 'ctrl-btn', ui.srCurtain);
-      btnCurtain.type = 'button';
-      var btnTech = control(en ? 'How it works' : '原理图解', function () { state.srMode = 'method'; renderSrMode(); });
+      var srModes = [
+        ['scene', en ? 'Film still' : '影片画面'],
+        ['side', ui.srSideBySide],
+        ['curtain', ui.srCurtain],
+        ['method', en ? 'How it works' : '原理图解']
+      ];
+      srModes.forEach(function ([mode, label]) {
+        srTabs.appendChild(control(label, function () { state.srMode = mode; renderSrMode(); }));
+      });
 
       function renderSrMode() {
         function setHeading(title,lead) {
           header.querySelector('.slide-title').textContent = title || (en?'Colouring new pixels':'新像素的颜色从哪里来？');
           header.querySelector('.slide-lead').textContent = lead || copy.explanation;
         }
-        var comparisonLead = state.srMode === 'curtain' ? (en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。') : copy.lead;
-        btnTech.setAttribute('aria-pressed', String(state.srMode === 'method'));
-        btnSide.setAttribute('aria-pressed', String(state.srMode === 'side'));
-        btnCurtain.setAttribute('aria-pressed', String(state.srMode === 'curtain'));
-        if (state.srMode !== 'method') setHeading(copy.title,comparisonLead);
+        srStage.dataset.mode = state.srMode;
+        srModes.forEach(function ([mode], i) {
+          srTabs.children[i].setAttribute('aria-pressed', String(state.srMode === mode));
+        });
+        var comparison = state.srMode === 'side' || state.srMode === 'curtain';
+        header.querySelector('.slide-kicker').textContent = comparison ? 'SCI-Arc   ·   2018   /   ' + copy.kicker : copy.kicker;
+        if (comparison) {
+          var comparisonLead = state.srMode === 'curtain' ? (en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。') : copy.comparisonLead;
+          setHeading(copy.title,comparisonLead);
+        }
         srContent.replaceChildren();
-        if (state.srMode === 'method') {
+        if (state.srMode === 'scene') {
+          setHeading(copy.title,copy.lead);
+          srContent.appendChild(buildExhibitCard(copy.scene));
+        } else if (state.srMode === 'method') {
           window.AI_ART_SR.mount(srContent,en,setHeading);
         } else if (state.srMode === 'side') {
           var sideGrid = el('div', 'sr-side-grid');
@@ -1850,9 +1862,6 @@
         }
       }
 
-      btnSide.addEventListener('click', function () { state.srMode = 'side'; renderSrMode(); });
-      btnCurtain.addEventListener('click', function () { state.srMode = 'curtain'; renderSrMode(); });
-      srTabs.append(btnSide,btnCurtain,btnTech);
       srBar.appendChild(srTabs);
       srStage.appendChild(srBar);
       renderSrMode();
@@ -2093,8 +2102,8 @@
       modes.appendChild(tab);
     });
     if (onPages) {
-      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 418 MB' : '离线包 · 418 MB',
-        releaseRoot + 'AI-Art-Preso-48.zip');
+      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 629 MB' : '离线包 · 629 MB',
+        releaseRoot + 'AI-Art-Preso-48-GAN.zip');
       modes.appendChild(archive);
     }
     outlineBody.appendChild(modes);

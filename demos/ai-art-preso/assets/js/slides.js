@@ -38,7 +38,7 @@
         overlayOpen: '看原理',
         overlayClose: '收起浮层',
         srSideBySide: '并排对照',
-        srCurtain: '交互拉帘对比',
+        srCurtain: '拉帘对比',
         srDetail: 'P038 · 红框细节放大',
         srCurtainLabel: '左右拖动对比超分前后细节',
         srBeforeTag: '超分前 · 低分放大',
@@ -100,7 +100,7 @@
         overlayOpen: 'How it works',
         overlayClose: 'Close Overlay',
         srSideBySide: 'Side by side',
-        srCurtain: 'Interactive Split Curtain',
+        srCurtain: 'Wipe',
         srDetail: 'P038 · Detail Zoom',
         srCurtainLabel: 'Drag to compare before & after super-resolution',
         srBeforeTag: 'Before · Low-Res',
@@ -273,14 +273,16 @@
   page('relief-lens', 'lens', '2018   ·   SCI-Arc',
     t("立面合成图的局部放大","Façade synthesis in detail"),
     t("拖动滑杆，放大同一处立面和木雕纹理。","Use the slider to zoom in on the same carved detail."),
-    t("左右两幅取自同一张合成图。倍率越高，左图红框越小，右图显示的纹理越大。","Both views use the same image. Increasing the zoom shrinks the red frame and enlarges the texture at right."),
+    t("左右两幅取自同一张合成图。倍率越高，左图红框越小，右图显示的纹理越大。再把细节放大一倍，还能看见原先看不清的刻痕吗？","Both views use the same image. Increasing the zoom shrinks the red frame and enlarges the texture at right. If we zoom in again, can we see any new grooves?"),
     {exhibit:plate('tower-transfer', t('立面合成全图','Façade synthesis'), studio)});
 
-  page('super-resolution-studio', 'sr-compare', 'SCI-Arc   ·   2018   /   Super Resolution',
+  page('super-resolution-studio', 'sr-compare', 'Super Resolution',
     t("超分辨率与纹理细节","Super-resolution and surface detail"),
-    t("放大前后，细杆的边缘和阴影出现了不同的纹理。","Edges and shadows change at higher resolution."),
-    t("双三次插值看周围 4 × 4 个像素，算出一个新颜色。切到 GAN，先问孩子们能不能看出小图上有几块砖。点两次让画手练习，再一起数砖块。生成器画出 7 块，原图有 9 块。训练时，生成器要保留原图的内容，还从判别器的真假判断中学习。这里把反馈写成了裁判的话。练好以后，画手就能自己放大图片。切到 Transformer，点窗顶，再点窗格。粗线连到哪里？注意力让模型多参考有用的线索，再把不同线索合起来推测细节。连线粗细用两块图像的像素相似度模拟注意力。后来的 Transformer 方法用于讲解，不代表 2018 年的制作流程。两种办法可以一起用。","Bicubic interpolation estimates a new colour from 4 × 4 pixels. Switch to GAN. Can we count the bricks in the small image? Try two practice rounds, then count. The artist drew 7 bricks and the original has 9. During training the generator learns to preserve content and uses feedback from a discriminator. We put that feedback into words for the demonstration. Once trained, the artist works alone. Switch to Transformer. Tap the arch, then the bars. Where does the thick line go? Attention lets the model draw more on helpful clues as it combines information to infer detail. Line weights use patch similarity as an analogy for attention. The later Transformer example illustrates the principle separately from our 2018 work. Both approaches can be combined."),
-    {before:plate('sciarc-sr-before',t('低分辨率局部','Low-resolution detail'),studio),after:plate('sciarc-sr-after',t('超分结果','Super-resolution result'),studio),
+    t("看右下角的木纹。原来的小图里有这么多细线吗？","Were all those fine lines at lower right in the small image?"),
+    t("先看《Deep Hallucination》的木雕房间。右下角密密的刻线，放大时怎么补？我们在片中用 GAN 做超分。要单独看清这一步，切到 2018 年 SCI-Arc 的细杆对照，拖动拉帘看边缘。原理图解里，双三次插值用周围 4 × 4 个像素估算颜色。切到 GAN，让学生练两次，再数砖。学生画了 7 块，原图有 9 块。为什么数量不同，也能看着像真的？下一页看老师怎么评图。若有时间再试 Transformer，点窗顶和窗格，粗线用相似度示意注意力。这里的模型演示只用来讲原理。","Start with the carved room in Deep Hallucination. How do we fill in fine grooves as the image grows? We used GAN-based super-resolution in the film. Switch to the 2018 SCI-Arc study to isolate that step. Slide across the rods. Bicubic interpolation estimates a colour from 4 × 4 pixels. In the GAN demo, practise twice and count the bricks. The student drew 7, the original has 9. How can the count be wrong and the drawing look real? Meet the critic next. Optionally, try the Transformer demo. Tap the arch and bars to see how patch similarity illustrates attention. These models illustrate the principles."),
+    {scene:plate('hall-room',t('《Deep Hallucination》木雕房间','Deep Hallucination · Carved room'),'Addin Cui · SCI-Arc · 2019'),
+      comparisonLead:t('看看细杆的边缘和阴影，放大后多了哪些细节？','Look at the rods and shadows. Which details have appeared?'),
+      before:plate('sciarc-sr-before',t('低分辨率局部','Low-resolution detail'),studio),after:plate('sciarc-sr-after',t('超分结果','Super-resolution result'),studio),
       explanation:t('插值估算新像素的颜色，超分模型还能从样本中学到纹理。','Interpolation estimates colours. A model can also infer texture.'),
       sources:[link('SRGAN',paper('1609.04802')),link('SwinIR · 2021',paper('2108.10257'))]});
 
@@ -288,12 +290,12 @@
 
   page('gan-studio','interactive-steps',t('2014   ·   GAN 生成对抗网络','2014   ·   Generative adversarial networks'),
     t("GAN 的一堂评图课","A studio critique with a GAN"),
-    t("拿 1、2、3 号练习，把 4、5、6 号留给最后一次评图。","Practise with 1–3. Save 4–6 for the final check."),
-    t("画猫和评图是两项不同的任务。我们把画画的生成器叫学生，把判断画作来源的判别器叫老师。双方都从零开始。训练时，生成器从随机噪声起笔，判别器练习区分训练集里的真画与生成器交来的画。判别器根据实际出处修正判断，生成器根据判别器的信号调整生成方法。对白把数值反馈比作课堂评图。这里另外留出 4、5、6 号用于验证，这些画不参与训练。","The generator draws, and the discriminator judges the source of a drawing. We call them student and teacher because of their tasks. Both have to learn. The generator starts with noise. The discriminator trains on real samples and generated images, checking each source label. Its scores guide updates to the generator. The dialogue illustrates numerical feedback. We reserve drawings 4–6 for validation and keep them out of training."),
+    t("学生画猫，老师猜哪张来自画册。两个人怎么一起进步？","One draws cats, one judges the drawings. How do both improve?"),
+    t("刚才学生拿着小图补砖缝。现在换个任务，从一团噪声开始画猫。学生是生成器，老师是判别器，两人都要学。用 1、2、3 号真画和学生的画训练老师，老师根据出处纠正判断，学生根据评分改画。对白是对分数的比喻。训练结束，再打开留出的 4、5、6 号验证，两人都不再调整。下一轮请大家来当老师。","The student started with a small picture of an arch. Now the task is to draw a cat from noise. Both networks learn. The discriminator trains on drawings 1–3 and the generator’s work, checking each source. Its scores guide the generator. The dialogue stands in for those scores. Open the held-out drawings 4–6 only after training, with both networks fixed. Now let the audience take the teacher’s seat."),
     {story:'critique',
       stepLabels:t(["01 分画册","02 画出 A","03 第一次评图","04 换个画法","05 揭晓答案","06 换图验证"],["01 Two sets","02 Drawing A","03 Critique","04 New idea","05 Reveal","06 Validation"]),
       hints:[
-        t("拿 1、2、3 号练习，把 4、5、6 号留给最后一次评图。","Practise with 1–3. Save 4–6 for the final check."),
+        t("学生画猫，老师猜哪张来自画册。两个人怎么一起进步？","One draws cats, one judges the drawings. How do both improve?"),
         t("两人都从零开始，分工决定了谁画、谁评。","Both start from scratch. One draws, the other judges."),
         t("老师核对画的出处，学生根据评分调整画法。","The teacher checks the source. The student learns from the score."),
         t("这一次，学生画了背景，白纸上出现了一只猫。","The student paints around the cat, leaving it white."),
@@ -305,21 +307,54 @@
   const digitsDemo = 'https://www.tensorflow.org/tutorials/generative/dcgan';
   page('gan-critique','stage-switcher',t('2015   ·   DCGAN 深度卷积生成对抗网络','2015   ·   DCGAN'),
     t("DCGAN 生成的手写数字","Handwritten digits with DCGAN"),
-    t("三个数字来自 MNIST，一个由 DCGAN 生成。","Three digits are from MNIST and one is from a DCGAN."),
-    t("C 来自 TensorFlow 的 DCGAN 训练记录，另外三个来自 MNIST 测试集。生成器把随机噪声变成图像，判别器估计它来自训练数据还是生成器。页面上的选择不会改变训练结果。","C is taken from a TensorFlow DCGAN training run. The others are MNIST test samples. The generator maps noise to images and the discriminator estimates their source. The vote does not affect training."),
+    t("四个手写数字里，哪一个是 DCGAN 画的？","Which of these four digits did the DCGAN draw?"),
+    t("先让大家选一张，再问是哪一笔露出了破绽。C 来自 TensorFlow 的 DCGAN 训练记录，另外三张来自 MNIST 测试集。投票只模拟判别，不参与训练。看看训练过程中笔画怎么长出来。接下来给学生一张指定的照片，要求它画斑马，还得保留照片里那匹马的姿势。老师只看它像不像斑马，怎么知道它还保持着原来那匹马的姿势？","Vote first. Which stroke gave it away? C comes from a TensorFlow DCGAN training run. The others are MNIST test samples. The vote simulates judging and has no effect on training. Watch the strokes take shape. Now ask the student to turn a particular horse into a zebra. Can a critic who only looks for convincing zebras tell whether the pose stayed the same?"),
     {tabs:[
-      {id:'guess',label:t('样本对照','Cast a vote'),quiz:[0,1,2,3].map(i=>plate('digit-'+i,'ABCD'[i])),answer:2},
+      {id:'guess',label:t('猜一猜','Cast a vote'),quiz:[0,1,2,3].map(i=>plate('digit-'+i,'ABCD'[i])),answer:2},
       {id:'practice',label:t('训练过程','Watch it learn'),heading:t("DCGAN 的训练过程","DCGAN training"),
         hint:t("从 25 帧动画中选出 6 帧，看笔画怎样成形。","Six of the 25 frames show how the strokes take shape."),
         drafts:[1,5,9,14,19,25].map((n,i)=>plate('gan-draft-'+i,t('记录 '+n+' / 25','Still '+n+' / 25')))}
     ],sources:[link('DCGAN',paper('1511.06434')),link('TensorFlow · DCGAN',digitsDemo)]});
 
+  const cycleSource = 'https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html';
+  const cyclePhotos = letter=>['set','real','fake','rec','train-fake','train-rec'].map(type=>
+    [0,1,2].map(i=>image('cycle-'+letter+'-'+type+'-'+i)));
+  page('cyclegan-studios','interactive-steps','2017   ·   CycleGAN',
+    t("CycleGAN 的两堂评图课","Two critiques with CycleGAN"),
+    t("把这匹马画成斑马，怎样保留它的姿势？","How can we turn this horse into a zebra and keep its pose?"),
+    t("只看斑马画得像不像，还不知道姿势有没有变。让另一位学生接过这张画，把它画回马，再跟起点比较。G 从马出发画斑马，F 从斑马出发画马。右边两位判别器各学会辨别一种动物的真实照片与生成图。两组照片不用配对。每组 1、2、3 号用来练习，同一训练集既是一个方向的输入，又为另一方向的判别器提供真图。4、5、6 号先由老师保管，直到检查时才打开。两个方向都要这样往返一次。原图和往返图之间的差异同时影响两位学生。编号是课堂示意，验证环节用论文作者的测试样本演示，验证时不更新权重。","A convincing zebra may have changed pose. Ask a second student to turn it back into a horse and compare it with the starting photo. G turns horses into zebras, F reverses the translation, and each discriminator learns to judge one kind of image. The collections are unpaired. Each training set supplies inputs to one generator and real photos to the opposite discriminator. In both collections, 1–3 are for practice and the teachers reserve 4–6 for the final check. Run the round trip in both directions. Reconstruction errors train both generators. The numbers are classroom labels. The authors’ test examples illustrate a held-out check with no weight updates."),
+    {story:'cycle',
+      stepLabels:t(["01 四份图","02 画斑马","03 辨斑马","04 传给 F","05 画马","06 辨马","07 传给 G","08 两次往返","09 换图验证"],["01 Sets","02 Zebra","03 Judge","04 To F","05 Horse","06 Judge","07 To G","08 Cycles","09 Validate"]),
+      cycle:[cyclePhotos('a'),cyclePhotos('b')],
+      hints:[
+        t("把这匹马画成斑马，怎样保留它的姿势？","How can we turn this horse into a zebra and keep its pose?"),
+        t("G 把马画成斑马，不用找一张姿势相同的斑马照。","G draws a zebra without a matching zebra photo."),
+        t("斑马老师用真实训练照片和作品 A 练习辨别来源。","The zebra critic learns from A and real training photos."),
+        t("学生 F 接过作品 A，把它画回马，再和起点比较。","F receives A, turns it back into a horse and checks the match."),
+        t("这次从斑马照片出发，学生 F 画出一匹马。","F starts with a real zebra and draws a horse."),
+        t("马老师根据真实出处修正判断，评分也帮助 F 改进。","The horse critic checks the source. Its scores help F improve."),
+        t("学生 G 接过作品 B，把它画回斑马。条纹还一样吗？","G receives B and turns it back into a zebra. Did the stripes change?"),
+        t("原图和往返图越接近，循环一致性损失就越小。","Closer round trips mean a lower cycle consistency loss."),
+        t("换上没参加训练的照片，看看两位学生能不能举一反三。","Try unseen photos. Can both students handle new subjects?")
+      ],sources:[link('Zhu et al.',paper('1703.10593')),link(t('实验图','Experiments'),cycleSource)]},
+    {stepCount:9});
+
+  page('cyclegan-kinch','stage-switcher','Kinch   ·   CycleGAN',
+    t('从卫星图到博斯的《人间乐园》','From satellite images to Bosch'),
+    t('这次的两组图，一组来自荒漠，一组来自油画。','The two sets now show desert terrain and a painting.'),
+    t("还记得新场古镇的卫星图吗？那次用一张绘造社的画提供纹理。这次 Kinch 把卫星图和《人间乐园》分别切成两组小图，训练时不用给每块地貌配一幅画。切到结果，沿着山脊找人群。换个问题，如果只给模型一组档案，让它自己画一张新肖像呢？","Recall the satellite view of Xinchang and its single style reference. Kinch cut satellite images and The Garden of Earthly Delights into two unpaired sets of patches. In the result, look for crowds along the ridges. What happens if we train on one archive and ask for a new portrait?"),
+    {tabs:[
+      tab('p102',t('素材','References'),plate('kinch-p102-domains',t('卫星图像与绘画','Satellite images and painting'),'Courtesy of Kinch')),
+      guided('p103',t('切片','Patches'),t('两组图分别切片，无需一一配对。','The two sets of patches need no pairing.'),plate('kinch-p103-patches',t('两组独立的切片','Two independent sets of patches'),'Courtesy of Kinch')),
+      guided('p104',t('结果','Result'),t('地貌的纹理里出现了密集的人群。','Figures take shape along the ridges.'),plate('kinch-p104-result',t('地貌的画面转译 · AI 修复图版','Landscape translation · AI-restored plate'),'Courtesy of Kinch',paper('1703.10593')))
+    ]});
+
   const moma = 'https://www.moma.org/calendar/exhibitions/5535';
 
   page('unsupervised','stage-switcher',t('2017 – 2024   ·   艺术家 Refik Anadol   /   Refik Anadol Studio','2017 – 2024   ·   Artist Refik Anadol   /   Refik Anadol Studio'),
     t("Refik Anadol 的档案装置","Archive installations by Refik Anadol"),
-    t("《Archive Dreaming》将 SALT 档案与 DCGAN 生成图像并置。","Archive Dreaming shows SALT portraits alongside DCGAN images."),
-    t("真实档案和生成图像分组展出，没有逐张配对。展场部分还收录了音乐厅外墙、博物馆大厅和舞台上的投影与屏幕作品。","The archival and generated images are separate collections without one-to-one matches. The installation views include a concert hall façade, a museum atrium and a stage."),
+    t("回到画数字的 DCGAN，换成 SALT 档案会生成什么？","This time, a DCGAN learns from the SALT archive in place of digits."),
+    t("回到手写数字用过的 DCGAN。看《Archive Dreaming》里档案肖像与生成图像的纸边和明暗。展场部分还收录了音乐厅外墙、博物馆大厅和舞台上的投影与屏幕作品。","Return to the DCGAN used for digits. Compare paper edges and tones in the archival portraits and generated images in Archive Dreaming. The installation views include a concert hall façade, a museum atrium and a stage."),
     {tabs:[
       tab('archive',t('档案','Archive'),plate('refik-archive',t('SALT 档案肖像','SALT archive portraits'),'SALT Research · Archive Dreaming · Refik Anadol, 2017','https://refikanadol.com/works/archive-dreaming/')),
       guided('dcgan',t('生成图像','DCGAN'),t("模型生成的文献图像，包含人像、纸张边缘和明暗变化。","Generated images mimic portraits, paper edges and tones."),plate('refik-dcgan',t('假想文献','Imagined documents'),'Archive Dreaming · Refik Anadol, 2017','https://refikanadol.com/works/archive-dreaming/')),
@@ -335,56 +370,23 @@
   page('biggan-morph','resolution','2018   ·   BigGAN',
     t("BigGAN 的图像分辨率与显存","BigGAN and GPU memory"),
     t("图像的宽和高各增加一倍，同样通道数的特征图就需要四倍存储空间。","Doubling both dimensions quadruples feature storage per channel."),
-    t("原始样本为 512 × 512。128 和 256 两档由同一图像缩小得到。页面估算的是单层特征图的存储量，训练还需要保存其他层的激活和梯度。","The 128 and 256 previews are downsampled from the 512 × 512 sample. The estimate covers one feature map. Training also stores other activations and gradients."),
+    t("木雕房间用超分给小图补细节。如果一开始就生成大图，要多占多少显存？这里的 BigGAN 原始样本为 512 × 512。128 和 256 两档由同一图像缩小得到。页面估算的是单层特征图的存储量，训练还需要保存其他层的激活和梯度。","For the carved room we enlarged an image. How much memory does it take to generate a larger one directly? The 128 and 256 previews are downsampled from the 512 × 512 sample. The estimate covers one feature map. Training also stores other activations and gradients."),
     {exhibit:plate('biggan-sample',t('论文原图 · 512 × 512','Original sample · 512 × 512'),'Brock et al. · Fig. 6','https://arxiv.org/pdf/1809.11096v1#page=12'),
       sources:[link('BigGAN','https://arxiv.org/pdf/1809.11096v1#page=18')]});
 
   page('3dgan-tower','two-up','2019   ·   3D GAN',
     t("用 3D GAN 生成棋马","Generating chess knights with a 3D GAN"),
     t("我们用不同造型的国际象棋骑士（Knight）训练模型，选出一个做成木块雕塑。","We trained the model on chess knights and built one of its designs with wooden blocks."),
-    t("我们用 64 × 64 × 64 个小方块表示实体和空隙。团队从生成的体素形态中选择方案，再根据木条尺寸和搭接方式调整构件。","A 64 × 64 × 64 grid represents solid and empty space. The team selected a generated voxel form and adapted the parts to the timber dimensions and joints."),
+    t("刚才每个像素填一种颜色。再加一层深度，每个格子可以放一块木头，也可以留空。我们用 64 × 64 × 64 个小方块表示实体和空隙。团队从生成的体素形态中选择方案，再根据木条尺寸和搭接方式调整构件。","Move from a flat grid of colours to a volume. A 64 × 64 × 64 grid represents solid and empty space. The team selected a generated voxel form and adapted the parts to the timber dimensions and joints."),
     {exhibits:[plate('voxels-only',t('体素试验与选形','Voxel studies and selection'),team,paper('1610.07584'),'light'),plate('sciarc-3dgan-tower',t('骑士木块雕塑','Knight sculpture in wood'),team)]});
 
   page('3dgan-fabrication','two-up',t('2019   ·   实体制作','2019   ·   Fabrication'),
     t("机械臂搭棋马","A robot builds a chess knight"),
     t("机械臂逐层叠放木块。转到侧面，能看出骑士的马头、颈部和底座。","A robot stacks the wooden blocks in layers. Look for the knight’s head, neck and base as it turns."),
-    t("左侧记录机械臂逐块搭建骑士雕塑的过程，点开近景可以看夹具。右侧是成品 MD_01 的转台，长木块的两端搭在下层，跨过中间的空隙。","The close-up shows the gripper placing a block. As the finished knight, MD_01, rotates, watch how long pieces bridge gaps in the layer below."),
+    t("左侧记录机械臂逐块搭建骑士雕塑的过程，点开近景可以看夹具。右侧是成品 MD_01 的转台，长木块的两端搭在下层，跨过中间的空隙。转台一动就能看清木块的前后。如果手里只有一张照片，还能分出远近吗？","The close-up shows the gripper placing a block. As the finished knight, MD_01, rotates, watch how long pieces bridge gaps in the layer below. Rotation reveals depth. What if we only have a single photograph?"),
     {exhibits:[
       {...workFilm('tower-assembly',t('逐层装配','Assembly'),'SCI-Arc · 2019 · 00:39'),still:plate('sciarc-3dgan-robot-arm',t('机械臂与木条','Robotic arm and timber strips'),team)},
       workFilm('tower-model',t('骑士雕塑转台','Knight turntable'),'IG · 2023-10-12')
-    ]});
-
-  const cycleSource = 'https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html';
-  const cyclePhotos = letter=>['set','real','fake','rec','train-fake','train-rec'].map(type=>
-    [0,1,2].map(i=>image('cycle-'+letter+'-'+type+'-'+i)));
-  page('cyclegan-studios','interactive-steps','2017   ·   CycleGAN',
-    t("CycleGAN 的两堂评图课","Two critiques with CycleGAN"),
-    t("两位学生先拿训练集，两位老师把验证集留到最后。","Students train. Teachers hold back the validation photos."),
-    t("画还是评，由任务决定。G 从马出发画斑马，F 从斑马出发画马。右边两位判别器各学会辨别一种动物的真实照片与生成图。两组照片不用配对。每组 1、2、3 号用来练习，同一训练集既是一个方向的输入，又为另一方向的判别器提供真图。4、5、6 号先由老师保管，直到检查时才打开。两位学生还要拿对方的作品当作自己的输入，轮流把图画回去。原图和往返图之间的差异同时影响两位学生。编号是课堂示意，验证环节用论文作者的测试样本演示，验证时不更新权重。","Roles follow from the task. G turns horses into zebras, F reverses the translation, and each discriminator learns to judge one kind of image. The collections are unpaired. Each training set supplies inputs to one generator and real photos to the opposite discriminator. In both collections, 1–3 are for practice and the teachers reserve 4–6 for the final check. Each student also starts from the other’s output. Reconstruction errors train both generators. The numbers are classroom labels. The authors’ test examples illustrate a held-out check with no weight updates."),
-    {story:'cycle',
-      stepLabels:t(["01 四份图","02 画斑马","03 辨斑马","04 传给 F","05 画马","06 辨马","07 传给 G","08 两次往返","09 换图验证"],["01 Sets","02 Zebra","03 Judge","04 To F","05 Horse","06 Judge","07 To G","08 Cycles","09 Validate"]),
-      cycle:[cyclePhotos('a'),cyclePhotos('b')],
-      hints:[
-        t("两位学生先拿训练集，两位老师把验证集留到最后。","Students train. Teachers hold back the validation photos."),
-        t("G 把马画成斑马，不用找一张姿势相同的斑马照。","G draws a zebra without a matching zebra photo."),
-        t("斑马老师用真实训练照片和作品 A 练习辨别来源。","The zebra critic learns from A and real training photos."),
-        t("学生 F 接过作品 A，把它画回马，再和起点比较。","F receives A, turns it back into a horse and checks the match."),
-        t("这次从斑马照片出发，学生 F 画出一匹马。","F starts with a real zebra and draws a horse."),
-        t("马老师根据真实出处修正判断，评分也帮助 F 改进。","The horse critic checks the source. Its scores help F improve."),
-        t("学生 G 接过作品 B，把它画回斑马。条纹还一样吗？","G receives B and turns it back into a zebra. Did the stripes change?"),
-        t("原图和往返图越接近，循环一致性损失就越小。","Closer round trips mean a lower cycle consistency loss."),
-        t("换上没参加训练的照片，看看两位学生能不能举一反三。","Try unseen photos. Can both students handle new subjects?")
-      ],sources:[link('Zhu et al.',paper('1703.10593')),link(t('实验图','Experiments'),cycleSource)]},
-    {stepCount:9});
-
-  page('cyclegan-kinch','stage-switcher','Kinch   ·   CycleGAN',
-    t('博斯的《人间乐园》落在了哪片荒漠？','Where does Bosch meet the desert?'),
-    t('左边是卫星图，右边是博斯的画。','Satellite images on the left, Bosch on the right.'),
-    t('原图由 Kinch 提供。比较两组切片各自保留的空间尺度，再讨论交换它们的纹理会怎样。','Images courtesy of Kinch. Compare the spatial scales in the two sample sets and how they affect the translation.'),
-    {tabs:[
-      tab('p102',t('素材','References'),plate('kinch-p102-domains',t('卫星图像与绘画','Satellite images and painting'),'Courtesy of Kinch')),
-      guided('p103',t('切片','Patches'),t('两组图分别切片，无需一一配对。','The two sets of patches need no pairing.'),plate('kinch-p103-patches',t('两组独立的切片','Two independent sets of patches'),'Courtesy of Kinch')),
-      guided('p104',t('结果','Result'),t('地貌的纹理里出现了密集的人群。','Figures take shape along the ridges.'),plate('kinch-p104-result',t('地貌的画面转译 · AI 修复图版','Landscape translation · AI-restored plate'),'Courtesy of Kinch',paper('1703.10593')))
     ]});
 
   chapter('studio', '03 · 深度与影像', '03 · Depth and motion', '深度与影像', 'Depth and motion');
@@ -431,7 +433,7 @@
   page('deep-hallucination-video','hero-overlay','2019   ·   Addin Cui',
     t("Deep Hallucination","Deep Hallucination"),
     t("影像中的风格迁移、光流与超分辨率","Style transfer, optical flow and super-resolution in motion"),
-    t("2019 年完成的正片用光流估计相邻帧之间的位移，把上一帧的纹理带到下一帧。切到「幕前幕后」，在 05:48 对照两边的长颈鹿和窗框，看哪些轮廓留了下来。","The 2019 film uses optical flow to carry textures between frames. In Behind the scenes, compare the giraffe and window frames at 05:48 to see which contours survive the transfer."),
+    t("正片跳到 06:00 附近，找回讲超分时的木雕房间。这次看镜头移动时，细线能不能跟着物体走。风格迁移给画面加上木雕纹理，超分补细节，光流估计相邻帧的位移，让纹理随画面移动，减少闪烁。切到「幕前幕后」的 05:48，从长颈鹿看到窗框。左边是三维场景，右边是成片，几道处理都在里面。下一页把走廊拆成三帧看。","Use the carved-room cue around 06:00 to revisit the still from the super-resolution lesson. Do the fine lines move with the objects? Style transfer gives the scene its carved look. Super-resolution adds detail. Optical flow estimates motion so textures can follow with less flicker. In Behind the scenes at 05:48, compare the giraffe and window frames. The left shows the 3D scene and the right the full treatment. Next, follow three frames of the hallway."),
     {filmLabels:t(['正片','幕前幕后'],['Film','Behind the scenes']),
       exhibits:[
         workFilm('hallucination','Deep Hallucination',t('循环版 · 08:08 · 节选发布于 2020-06-21','Loop · 08:08 · Excerpts posted 2020-06-21'),[
@@ -816,15 +818,15 @@
     ['facade-study','image-gen','风格迁移之后，窗洞这类结构还能保留多少。','How much structure, such as window openings, survives a style transfer.'],
     ['sciarc-nst-triptych','image-gen','并排看内容图、浮雕纹理和合成结果，观察跨材质的迁移。','Content, relief texture and result side by side show a transfer across materials.'],
     ['relief-lens','image-gen','放大早期风格迁移的高频纹理，看边缘和细节的极限。','Zooming into early style transfer shows its limits in fine texture and edges.'],
-    ['super-resolution-studio','image-gen','低清图像怎样补出合理的细节：插值、GAN、Transformer 各有办法。','How to fill in plausible detail for a low-resolution image: interpolation, GAN and Transformer each try.'],
-    ['gan-studio','image-gen','2014 年提出：不写画图规则，让生成器和判别器互相博弈来逼近真实图像。','Posed in 2014: no drawing rules, only a generator and a discriminator competing towards real images.'],
+    ['super-resolution-studio','image-gen','从《Deep Hallucination》的一帧看超分。补出的细节有多接近原图？','Start with a frame from Deep Hallucination. How close are the inferred details to the original?'],
+    ['gan-studio','image-gen','GAN 训练时，生成器学画图，判别器学辨别画的来源。','The generator learns to draw and the discriminator learns to tell where a picture came from.'],
     ['gan-critique','image-gen','DCGAN 用卷积网络把对抗训练稳住，噪声逐步长出清晰笔画。','DCGAN used convolutions to steady adversarial training, so strokes emerge from noise.'],
+    ['cyclegan-studios','control','两组照片不用一一配对。把图画过去再画回来，看看还保留了什么。','The photos need no pairing. What survives a round trip between the two sets?'],
+    ['cyclegan-kinch','control','在没有配对的卫星地貌和古典绘画之间转换，检验空间尺度的迁移。','Translating between unpaired satellite terrain and classical painting tests how spatial scale transfers.'],
     ['unsupervised','image-gen','把大量档案压进潜空间，生成模型成了建筑尺度的实时影像装置。','Archives compressed into a latent space become a real-time image installation at architectural scale.'],
     ['biggan-morph','image-gen','分辨率翻倍，显存按平方增长：这个瓶颈解释了后来为何转向潜空间。','Doubling resolution quadruples memory. This bottleneck explains the later shift to latent space.'],
     ['3dgan-tower','depth-3d','2016 年起把对抗生成从像素推进到体素，直接得到可以搭建的形体。','From 2016, adversarial generation moved from pixels to voxels and produced forms that can be built.'],
     ['3dgan-fabrication','depth-3d','把生成的离散体素翻译成机械臂能装配的真实构件。','Generated voxels are translated into parts a robot arm can assemble.'],
-    ['cyclegan-studios','control','2017 年提出：没有成对样本，也能用循环一致性学会跨域转换。','Posed in 2017: cycle consistency lets a model translate between domains without paired examples.'],
-    ['cyclegan-kinch','control','在没有配对的卫星地貌和古典绘画之间转换，检验空间尺度的迁移。','Translating between unpaired satellite terrain and classical painting tests how spatial scale transfers.'],
     ['depth-human-vs-ai','depth-3d','只看一张照片，怎样估计物体前后远近：2018 年提出，2024 年更稳。','How to estimate near and far from one photo: posed in 2018 and made steadier by 2024.'],
     ['cave-views','depth-3d','把单图深度图推拉成浮雕，检验二维深度和三维表面之间的落差。','A single-image depth map is pushed into relief to test the gap between 2D depth and a 3D surface.'],
     ['depth-cave-and-print','depth-3d','引擎实时绘制已知几何，世界模型则预测动作的后果。两种做法对照着看。','An engine renders known geometry, while a world model predicts the result of an action. Compare the two.'],
