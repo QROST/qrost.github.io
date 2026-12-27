@@ -431,9 +431,16 @@
   page('deep-hallucination-video','hero-overlay','2019   ·   Addin Cui',
     t("Deep Hallucination","Deep Hallucination"),
     t("影像中的风格迁移、光流与超分辨率","Style transfer, optical flow and super-resolution in motion"),
-    t("影片完成于 2019 年。光流估计相邻帧之间的位移，用于把上一帧的纹理带到下一帧。循环版长 8 分 08 秒。","Completed in 2019, the film uses optical flow to carry textures between frames. The loop runs for 8 minutes and 8 seconds."),
-    {exhibits:[workFilm('hallucination','Deep Hallucination',t('循环版 · 08:08 · 节选发布于 2020-06-21','Loop · 08:08 · Excerpts posted 2020-06-21'),[
-      cue(330,'走廊','Hallway'),cue(360.8,'木雕房间','Carved room')],'hall-room')],
+    t("2019 年完成的正片用光流估计相邻帧之间的位移，把上一帧的纹理带到下一帧。切到「幕前幕后」，在 05:48 对照两边的长颈鹿和窗框，看哪些轮廓留了下来。","The 2019 film uses optical flow to carry textures between frames. In Behind the scenes, compare the giraffe and window frames at 05:48 to see which contours survive the transfer."),
+    {filmLabels:t(['正片','幕前幕后'],['Film','Behind the scenes']),
+      exhibits:[
+        workFilm('hallucination','Deep Hallucination',t('循环版 · 08:08 · 节选发布于 2020-06-21','Loop · 08:08 · Excerpts posted 2020-06-21'),[
+          cue(330,'走廊','Hallway'),cue(360.8,'木雕房间','Carved room')],'hall-room'),
+        {...workFilm('hallucination-bts',t('Deep Hallucination · 幕前幕后','Deep Hallucination · Behind the scenes'),
+          t('07:16 · 发布于 2026-12-01','07:16 · Published 2026-12-01'),[
+            cue(2,'开场','Opening'),cue(145,'走廊','Hallway'),cue(348,'长颈鹿','Giraffe'),cue(421,'全景','Wide shot')]),
+          hint:t('左侧是三维场景，右侧是木雕风格的成片。','Original 3D scene on the left, woodcarving effect on the right.')}
+      ],
       overlayTitle:t("光流与帧间位移","Optical flow and frame displacement"),
       overlayExhibit:plate('deep-hallucination-flow',t('走廊 01 · 门框右上角','Hallway 01 · Upper right corner'),'Addin Cui · SCI-Arc · 2019'),
       archiveDiagram:plate('photogram-p75-entanglement',t('原稿中的视点示意','Viewpoints in the lecture'),archive),

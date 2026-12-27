@@ -1741,6 +1741,15 @@ dialog.lightbox-dialog:has(.is-magnified) {
     .era-bar {padding:0;}
   }
 }
+/* P23 keeps a single full-frame player. The version choices stay available during playback. */
+.film-program {min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;}
+.film-versions {
+  display:inline-flex;justify-self:start;gap:2px;padding:3px;border:1px solid var(--line);
+  border-radius:6px;background:var(--surface);
+}
+.film-versions .ctrl-btn {border:0;border-radius:3px;background:transparent;padding-inline:.9em;transition:none;}
+.film-versions .ctrl-btn[aria-pressed=true] {background:var(--ink);color:var(--surface);}
+@media print { .film-versions {display:none;} .film-program {display:block;} }
 @media screen and (min-width:901px) and (min-height:561px) {
   /* Full image area for the short film, with the chapter cues below the poster. */
   #slide-deep-hallucination-video {
@@ -1749,11 +1758,18 @@ dialog.lightbox-dialog:has(.is-magnified) {
   }
   #slide-deep-hallucination-video .slide-body {grid-row:1;}
   #slide-deep-hallucination-video .slide-header {position:absolute;inset:0 0 auto;z-index:2;border:0;
-    background:linear-gradient(#090704d9,#09070488 65%,transparent);padding:2.5cqw 4cqw 6cqw;pointer-events:none;}
+    background:linear-gradient(#090704d9,#09070488 65%,transparent);padding:1.7cqw 3cqw 6cqw;pointer-events:none;}
   #slide-deep-hallucination-video .slide-title {font:500 5.5cqw/1.34 var(--font-display);letter-spacing:-.04em;align-self:start;}
   #slide-deep-hallucination-video .slide-lead {color:#f4ede4;padding-top:.4em;}
   #slide-deep-hallucination-video .act-pill {margin-right:4em;}
   #slide-deep-hallucination-video .hero-overlay-stage {display:block;}
+  #slide-deep-hallucination-video .film-program {display:block;height:100%;}
+  #slide-deep-hallucination-video .film-versions {
+    position:absolute;top:1.7cqw;left:3cqw;z-index:4;background:#15110fe6;border-color:#ffffff55;
+  }
+  #slide-deep-hallucination-video .slide-top-row {min-height:max(40px,2.95cqw);padding-left:max(14cqw,151px);}
+  #slide-deep-hallucination-video:lang(en) .slide-top-row {padding-left:max(19.5cqw,219px);}
+  #slide-deep-hallucination-video .film-loading {top:5em;}
   #slide-deep-hallucination-video .era-bar {position:absolute;bottom:4.5cqw;left:3cqw;z-index:2;gap:1em;}
   #slide-deep-hallucination-video .era-summary {color:var(--ink);}
   #slide-deep-hallucination-video .overlay-panel {z-index:6;}
@@ -1765,10 +1781,14 @@ dialog.lightbox-dialog:has(.is-magnified) {
   #slide-deep-hallucination-video .film-expand {z-index:3;}
   #slide-deep-hallucination-video:has(.is-running) :is(.slide-header,.era-bar,.placard) {visibility:hidden;}
   #slide-deep-hallucination-video:has(video:not([hidden])) .film-card .placard {bottom:12%; padding-top:1.3cqw; background:#110e0ad6;}
-  #slide-deep-hallucination-video:has(video:not([hidden])) .era-bar {bottom:23%; background:#110e0ad6;padding:.25em .6em;}
+  #slide-deep-hallucination-video:has(video:not([hidden])) .era-bar {bottom:max(24%,calc(12% + 82px));background:#110e0ad6;padding:.25em .6em;}
   #slide-deep-hallucination-video .overlay-panel {inset:0;}
 }
 @media screen and (max-width:900px),screen and (max-height:560px) {
+  #slide-deep-hallucination-video .film-versions {justify-self:stretch;}
+  #slide-deep-hallucination-video .film-versions button {flex:1 1 auto;min-height:38px;}
+  #slide-deep-hallucination-video .film-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #slide-deep-hallucination-video .film-actions:empty {display:none;}
   .film-shelf,.portrait-board,.depth-study {height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px;}
   .depth-study {grid-template-columns:repeat(2,minmax(0,1fr));}
   .depth-study .wipe {grid-column:1/-1;grid-row:1;height:auto;grid-template-rows:auto auto;}

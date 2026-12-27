@@ -304,6 +304,16 @@ test('Pages loads a visible studio film from the release and offers retry and do
   await show(page,'masterpiece');
   await expect(page.locator('[data-film=coke].online-film')).toBeVisible();
   expect(requested).toHaveLength(2);
+
+  await show(page,'deep-hallucination-video');
+  const feature=page.locator('#slide-deep-hallucination-video');
+  await expect(feature.locator('.film-message a')).toHaveAttribute('href',release+'hallucination.mp4');
+  expect(requested.slice(2)).toEqual([release+'hallucination.mp4']);
+  await feature.locator('[data-film-id="hallucination-bts"]').click();
+  const behind=release+'hallucination-bts.mp4';
+  await expect(feature.locator('video > source[type="video/mp4"]')).toHaveAttribute('src',behind);
+  await expect(feature.locator('.film-message a')).toHaveAttribute('href',behind);
+  expect(requested.slice(2)).toEqual([release+'hallucination.mp4',behind]);
 });
 
 test('film posters work without media files and still selection survives tab changes', async({page})=>{
@@ -1286,6 +1296,53 @@ test('online players are removed when scrolled away and stay off on return',asyn
   await film.evaluate(el=>el.scrollIntoView());
   await expect(film.locator('.film-poster')).toBeVisible();
   await expect(film.locator('iframe')).toHaveCount(0);
+});
+
+test('P23 switches between the film and the making-of cut without overlapping players',async({page})=>{
+  await show(page,'deep-hallucination-video');
+  const slide=page.locator('#slide-deep-hallucination-video');
+  const versions=slide.locator('.film-versions button');
+  const card=slide.locator('.film-card');
+  const video=slide.locator('video');
+  async function selected(id){
+    await expect(versions.filter({visible:true})).toHaveCount(2);
+    await expect(slide.locator('.film-versions [aria-pressed=true]')).toHaveAttribute('data-film-id',id);
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('data-film',id);
+    if (!localMedia) return checkStill(card);
+    await expect(video).toHaveCount(1);
+    await expect(video).toHaveAttribute('src','tmp/class-media/'+id+'.mp4');
+    await expect.poll(()=>video.evaluate(v=>v.muted && v.loop && !v.paused && v.currentTime>0)).toBe(true);
+  }
+  async function switchTo(id){
+    const old=localMedia && await video.elementHandle();
+    await slide.locator('[data-film-id="'+id+'"]').click();
+    await selected(id);
+    if (old) expect(await old.evaluate(v=>v.paused && !v.hasAttribute('src') && !v.querySelector('source[src]'))).toBe(true);
+  }
+  await selected('hallucination');
+  await expect(versions).toHaveText(['正片','幕前幕后']);
+  await switchTo('hallucination-bts');
+  await expect(card.locator('.film-poster img')).toHaveAttribute('src',/film-hallucination-bts\.webp$/);
+  if (localMedia) {
+    // The desktop player hides the cue bar during unobstructed playback.
+    await video.evaluate(v=>v.pause());
+    await card.locator('.film-actions button').filter({hasText:'05:48'}).click();
+    await expect.poll(()=>video.evaluate(v=>!v.paused && !v.seeking && Math.abs(v.currentTime-348)<2)).toBe(true);
+    await video.evaluate(v=>v.pause());
+  }
+  await slide.locator('.era-bar button').click();
+  await expect(slide.locator('.overlay-panel')).toBeVisible();
+  if (localMedia) await expect(video).toHaveJSProperty('paused',true);
+  await page.keyboard.press('Escape');
+  await expect(slide.locator('.overlay-panel')).toBeHidden();
+  await page.locator('#lang-toggle').click();
+  await selected('hallucination-bts');
+  await expect(versions).toHaveText(['Film','Behind the scenes']);
+  await show(page,'hall-frames');
+  await show(page,'deep-hallucination-video');
+  await selected('hallucination-bts');
+  await switchTo('hallucination');
 });
 
 test('P23 explains the doorway motion with P24 stills and preserves manual pauses',async({page})=>{

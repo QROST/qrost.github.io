@@ -951,7 +951,44 @@
     show(selected);
   }
 
-  // One player at a time. Changing the selection releases the previous media element.
+  // Stop pending range requests as well as playback when switching clips.
+  function replaceFilm(screen,clip,extraClass) {
+    releaseMotion(screen);
+    pauseFilms(screen);
+    const previous = screen.querySelector('video[data-url]');
+    if (previous) {
+      previous.replaceChildren();
+      previous.removeAttribute('src');
+      previous.load();
+    }
+    screen.replaceChildren(buildExhibitCard(clip,extraClass));
+  }
+
+  function buildFilmVersions(stage,slide,copy,lead) {
+    const program = el('div','film-program');
+    const versions = el('div','film-versions');
+    const screen = el('div','stage-hero-wrap');
+    versions.setAttribute('role','group');
+    versions.setAttribute('aria-label',state.lang==='en'?'Film version':'影片版本');
+    const choices = copy.filmLabels.map((label,i)=>{
+      const button = control(label,()=>select(i));
+      button.dataset.filmId = copy.exhibits[i].film;
+      versions.appendChild(button);
+      return button;
+    });
+    function select(i) {
+      if (choices[i].getAttribute('aria-pressed')==='true') return;
+      state.frames[slide.id] = i;
+      choices.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+      const clip = copy.exhibits[i];
+      lead.textContent = clip.hint || copy.lead;
+      replaceFilm(screen,clip,'is-hero');
+    }
+    program.append(versions,screen);
+    stage.appendChild(program);
+    select(state.frames[slide.id] ?? 0);
+  }
+
   function buildFilmShelf(stage, slide, tab) {
     const key = slide.id + ':' + tab.id;
     const shelf = el('div','film-shelf');
@@ -970,15 +1007,7 @@
     function select(i) {
       state.frames[key] = i;
       choices.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(j===i)));
-      releaseMotion(screen);
-      pauseFilms(screen);
-      const previous = screen.querySelector('video[data-url]');
-      if (previous) {
-        previous.replaceChildren();
-        previous.removeAttribute('src');
-        previous.load();
-      }
-      screen.replaceChildren(buildExhibitCard(tab.playlist[i]));
+      replaceFilm(screen,tab.playlist[i]);
       const video = screen.querySelector('video[data-url]');
       if (video) {
         video.loop = false;
@@ -1841,7 +1870,9 @@
       hoStage.appendChild(hoBar);
 
       var exItems = copy.exhibits || [];
-      if (exItems.length >= 2) {
+      if (copy.filmLabels) {
+        buildFilmVersions(hoStage,slide,copy,header.querySelector('.slide-lead'));
+      } else if (exItems.length >= 2) {
         var hoTwo = el('div', 'two-up-grid');
         exItems.forEach(function (ex) { hoTwo.appendChild(buildExhibitCard(ex)); });
         hoStage.appendChild(hoTwo);

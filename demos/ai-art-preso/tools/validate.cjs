@@ -58,7 +58,7 @@ for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && a.year<b.year,'Invalid chronological connection '+e.from+' to '+e.to);
 }
-const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","happy-oyster","nerf-view","room-take-1","room-take-2","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
+const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","room-take-1","room-take-2","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
 const legacyPosters = {
   'unreal-light':'sciarc-p53-ue4-fire','aerial-original':'aerial-source',
   'aerial-treated':'aerial-paint',hallucination:'hall-room',
@@ -89,6 +89,10 @@ function mediaManifest(lang) {
       films.push(item.film);
     }
     if (item.frames) assert.ok(item.frames[item.start]?.src);
+    if (item.filmLabels) {
+      assert.equal(item.filmLabels.length,item.exhibits.length,'Each film version needs a label');
+      assert.ok(item.filmLabels.every(label=>label.trim()) && item.exhibits.every(ex=>ex.film));
+    }
     if (item.tabs) assert.equal(new Set(item.tabs.map(t=>t.id)).size,item.tabs.length);
     Object.values(item).forEach(visit);
   }
