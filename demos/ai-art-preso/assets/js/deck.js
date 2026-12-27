@@ -389,8 +389,9 @@
     video.dataset.url = filmUrl;
     video.setAttribute('aria-label',exhibit.title);
     area.appendChild(video);
-    const backup = onPages && !bundled ? window.AI_ART_ONLINE?.studio(figure,exhibit,en,play,
-      ()=>activities.get(area)?.active && motionAllowed() && figure.isConnected) : null;
+    // The bundled studies use precise frame selection or a cropped loop.
+    const backup = onPages ? window.AI_ART_ONLINE?.studio(figure,exhibit,en,play,
+      ()=>activities.get(area)?.active && motionAllowed() && figure.isConnected,bundled) : null;
     if (onPages) {
       // Keep the poster visible while a Release redirect or a new range loads.
       const loading = el('span','film-loading',en ? 'Loading video…' : '正在加载视频…');
@@ -452,6 +453,8 @@
       actions.hidden = true;
     }
     function prepare() {
+      // A keyframe click needs the native timeline even after switching to Bilibili.
+      if (backup?.remote) backup.setSource('mp4',false);
       status.hidden = true;
       if (failed || (!video.hasAttribute('src') && !video.firstElementChild)) {
         failed = false;

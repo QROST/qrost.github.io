@@ -431,47 +431,80 @@ test.describe('Pages with Shanghai time zone',()=>{
     expect(attempts).toBe(1);
     await expect(page.locator('iframe')).toHaveCount(0);
   });
-});
 
-test('Pages retains the native player for all five bundled studies when local MP4s fail',async({page})=>{
-  const clips=['ganbreeder','ganbreeder-flow','energy-model','deep-traffic','ruy-klein-turn'];
-  for(const id of clips) {
-    // Chromium disables seeking if a server answers a byte-range request with 200.
-    const file=path.join(__dirname,'../assets/media',id+'.mp4');
-    await page.route(release+id+'.mp4',async r=>{
-      const range=/^bytes=(\d+)-(\d*)$/.exec(r.request().headers().range || '');
-      const headers={'Accept-Ranges':'bytes'};
-      if(!range) return r.fulfill({path:file,headers});
-      const bytes=await require('node:fs/promises').readFile(file);
-      const start=Number(range[1]),end=Math.min(Number(range[2] || bytes.length-1),bytes.length-1);
-      if(start>end) return r.fulfill({status:416,headers:{'Content-Range':'bytes */'+bytes.length}});
-      headers['Content-Range']='bytes '+start+'-'+end+'/'+bytes.length;
-      return r.fulfill({status:206,contentType:'video/mp4',headers,body:bytes.subarray(start,end+1)});
-    });
-  }
-  await openPages(page,{noBundled:true});
-  const check=async id=>{
-    const card=page.locator('[data-film="'+id+'"]'),video=card.locator('video');
-    await expect.poll(()=>video.evaluate(v=>!v.paused && v.currentTime>0 ? v.currentSrc : '')).toBe(release+id+'.mp4');
-    expect(await video.locator('source[type="video/mp4"]').evaluateAll(items=>items.map(el=>el.src))).toEqual([
-      pagesRoot+'assets/media/'+id+'.mp4', release+id+'.mp4'
-    ]);
-    await expect(card.locator('.film-message')).toBeHidden();
-    await expect(card.locator('.studio-sources,iframe')).toHaveCount(0);
+  const studyParts={
+    'ganbreeder':['BV1MR25zRENu',1,44821250839],
+    'ganbreeder-flow':['BV1MR25zRENu',2,44821251314],
+    'energy-model':['BV1MR25zRE2Q',1,44821381695],
+    'deep-traffic':['BV1MR25zREjE',1,44821319629],
+    'ruy-klein-turn':['BV1T925zxEXB',1,44821381691]
   };
-  await show(page,'biggan-morph');
-  await check('ganbreeder');
-  await page.locator('.breeder-grid .key-tile').nth(2).click();
-  await expect.poll(()=>page.locator('.thesis-breeder video').evaluate(v=>v.paused && !v.seeking ? v.currentTime : -1)).toBeCloseTo(1.55,3);
-  await page.locator('.era-tabs button').nth(1).click();
-  await check('ganbreeder-flow');
-  await show(page,'energy-model');
-  await check('energy-model');
-  await show(page,'deep-traffic');
-  await check('deep-traffic');
-  await show(page,'vqgan-clip-venice');
-  await page.locator('.era-tabs button').nth(1).click();
-  await check('ruy-klein-turn');
+
+  test('Pages tries both MP4s before falling back to the correct study on Bilibili',async({page})=>{
+    await page.route(release+'**',r=>r.abort());
+    await openPages(page,{noBundled:true});
+    await show(page,'biggan-morph');
+    await expectPart(page.locator('[data-film=ganbreeder]'),...studyParts.ganbreeder);
+    await page.locator('.era-tabs button').nth(1).click();
+    await expectPart(page.locator('[data-film=ganbreeder-flow]'),...studyParts['ganbreeder-flow']);
+    await expect(page.locator('article iframe')).toHaveCount(1);
+    await show(page,'cover');
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+
+  test('Pages offers each study on Bilibili and restores precise MP4 seeking on keyframe clicks',async({page})=>{
+    for(const id of Object.keys(studyParts)) {
+      // Chromium disables seeking if a server answers a byte-range request with 200.
+      const file=path.join(__dirname,'../assets/media',id+'.mp4');
+      await page.route(release+id+'.mp4',async r=>{
+        const range=/^bytes=(\d+)-(\d*)$/.exec(r.request().headers().range || '');
+        const headers={'Accept-Ranges':'bytes'};
+        if(!range) return r.fulfill({path:file,headers});
+        const bytes=await require('node:fs/promises').readFile(file);
+        const start=Number(range[1]),end=Math.min(Number(range[2] || bytes.length-1),bytes.length-1);
+        if(start>end) return r.fulfill({status:416,headers:{'Content-Range':'bytes */'+bytes.length}});
+        headers['Content-Range']='bytes '+start+'-'+end+'/'+bytes.length;
+        return r.fulfill({status:206,contentType:'video/mp4',headers,body:bytes.subarray(start,end+1)});
+      });
+    }
+    await openPages(page,{noBundled:true});
+    const check=async id=>{
+      const card=page.locator('[data-film="'+id+'"]'),video=card.locator('video');
+      await expect.poll(()=>video.evaluate(v=>!v.paused && v.currentTime>0 ? v.currentSrc : '')).toBe(release+id+'.mp4');
+      expect(await video.locator('source[type="video/mp4"]').evaluateAll(items=>items.map(el=>el.src))).toEqual([
+        pagesRoot+'assets/media/'+id+'.mp4', release+id+'.mp4'
+      ]);
+      await expect(card.locator('.film-message')).toBeHidden();
+      await expect(card.locator('iframe')).toHaveCount(0);
+      const picker=card.locator('.studio-sources select');
+      await picker.selectOption('bili');
+      await expectPart(card,...studyParts[id]);
+      await expect(video).toBeHidden();
+      await expect(video).toHaveJSProperty('paused',true);
+      if(id==='ganbreeder' || id==='energy-model') return;
+      await picker.selectOption('mp4');
+      await expect(card.locator('iframe')).toHaveCount(0);
+      await expect.poll(()=>video.evaluate(v=>!v.paused && v.currentTime>0)).toBe(true);
+    };
+    await show(page,'biggan-morph');
+    await check('ganbreeder');
+    await page.locator('.breeder-grid .key-tile').nth(2).click();
+    await expect(page.locator('.thesis-breeder iframe')).toHaveCount(0);
+    await expect(page.locator('.thesis-breeder .studio-sources select')).toHaveValue('mp4');
+    await expect.poll(()=>page.locator('.thesis-breeder video').evaluate(v=>v.paused && !v.seeking ? v.currentTime : -1)).toBeCloseTo(1.55,3);
+    await page.locator('.era-tabs button').nth(1).click();
+    await check('ganbreeder-flow');
+    await show(page,'energy-model');
+    await check('energy-model');
+    await page.locator('.energy-stills button').nth(1).click();
+    await expect(page.locator('.thesis-energy iframe')).toHaveCount(0);
+    await expect.poll(()=>page.locator('.thesis-energy video').evaluate(v=>v.paused && !v.seeking ? v.currentTime : -1)).toBeCloseTo(3.05,3);
+    await show(page,'deep-traffic');
+    await check('deep-traffic');
+    await show(page,'vqgan-clip-venice');
+    await page.locator('.era-tabs button').nth(1).click();
+    await check('ruy-klein-turn');
+  });
 });
 
 test('film posters work without media files and still selection survives tab changes', async({page})=>{

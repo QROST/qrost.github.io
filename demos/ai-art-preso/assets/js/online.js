@@ -25,6 +25,8 @@
   const stops = new WeakMap();
   const routes = new WeakMap();
   const studioParts = new Map([
+    ['ganbreeder',{id:'BV1MR25zRENu',page:1,cid:44821250839}],
+    ['ganbreeder-flow',{id:'BV1MR25zRENu',page:2,cid:44821251314}],
     ['tower-assembly',{id:'BV12e2VzJEAv',page:1,cid:44813323139}],
     ['tower-model',{id:'BV12e2VzJEAv',page:2,cid:44813323719}],
     ['unreal-light',{id:'BV12e2VzJEyL',page:1,cid:44813386191}],
@@ -32,6 +34,9 @@
     ['aerial-treated',{id:'BV12e2VzJExm',page:1,cid:44813387034}],
     ['hallucination',{id:'BV12e2VzJEjR',page:1,cid:44813386609}],
     ['banana',{id:'BV1me2VzJEXU',page:1,cid:44813386933}],
+    ['ruy-klein-turn',{id:'BV1T925zxEXB',page:1,cid:44821381691}],
+    ['energy-model',{id:'BV1MR25zRE2Q',page:1,cid:44821381695}],
+    ['deep-traffic',{id:'BV1MR25zREjE',page:1,cid:44821319629}],
     ['block-img2img',{id:'BV1me2VzJETi',page:1,cid:44813387039}],
     ['room-take-1',{id:'BV1me2VzJEaF',page:1,cid:44813386967}],
     ['room-take-2',{id:'BV1me2VzJEaF',page:2,cid:44813453913}],
@@ -104,7 +109,7 @@
 
   // Keep the native player mounted. Its frame controls and paired transport
   // are available again as soon as the viewer selects MP4.
-  function studio(figure,exhibit,en,play,visible) {
+  function studio(figure,exhibit,en,play,visible,preferNative) {
     const part = studioParts.get(exhibit.film);
     if (!part) return;
     const area = figure.querySelector('.film-stage'), video = area.querySelector('video');
@@ -121,7 +126,7 @@
     bar.append(picker,link);
     area.append(bar);
     let frame, request, timer, position = 0, remote = false, started = false, triedBili = false;
-    const preferBili = ()=>!figure.closest('.paired-films') && !exhibit.fps && !exhibit.comparisonLabels &&
+    const preferBili = ()=>!preferNative && !figure.closest('.paired-films') && !exhibit.fps && !exhibit.comparisonLabels &&
       !/^(banana$|veo-|library-)/.test(exhibit.film) && preference({mp4:true,bili:part})[0]==='bili';
 
     function suspend() {
@@ -177,6 +182,9 @@
       area.querySelector('.film-message').hidden = true;
       video.pause();
       video.hidden = true;
+      // Cancel outstanding keyframe seeks, including a cached blob URL.
+      delete video.dataset.cued;
+      video.removeAttribute('src');
       video.replaceChildren();
       video.load();
       open(time);

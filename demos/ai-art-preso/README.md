@@ -6,9 +6,9 @@
 
 双击 [index.html](index.html) 即可放映。**F** 全屏，**O** 目录，**N** 讲稿，**M** 切换长卷。方向键翻页，选中滑杆后用方向键调整。长卷阅读时，目录和地址栏跟随当前页。点图后按窗口大小显示全图。再点图中的细节或按 **2×** 放大，可拖动或滑动查看其他区域。再点一次回到全图，按 **Esc** 关闭。手机可滑动翻页。打印保留每页当前选项，用封面代替影片，年表按内容分页。
 
-[网页版](https://qrost.github.io/demos/ai-art-preso/)有 29 段作品可以在 GitHub Release 与 B 站之间切换。普通影片根据设备时区选源，大陆时区先试 B 站，其他时区先试 MP4。同步对照、逐帧查看、局部放大、半速循环和 Veo 串播等需要控制播放进度的演示优先使用 MP4。自动模式下，MP4 载入失败或连续缓冲约 9 秒会尝试相应的 B 站分 P。B 站播放器独立运行，站内提示或登录限制可能无法被课件检测到，可手动改选 MP4 或打开原站。每个分 P 的编号和 CID 见 `assets/js/online.js` 的 `studioParts`。
+[网页版](https://qrost.github.io/demos/ai-art-preso/)的 34 段影片均可在 MP4 与 B 站之间切换。普通影片根据设备时区选源，大陆时区先试 B 站，其他时区先试 MP4。同步对照、逐帧查看、局部放大、半速循环和 Veo 串播等需要控制播放进度的演示优先使用 MP4。自动模式下，MP4 载入失败或连续缓冲约 9 秒会尝试相应的 B 站分 P。B 站播放器独立运行，站内提示或登录限制可能无法被课件检测到，可手动改选 MP4 或打开原站。每个分 P 的编号和 CID 见 `assets/js/online.js` 的 `studioParts`。
 
-GANbreeder 两版、Ruy Klein 雕塑旋转动画、EBM 和 DeepTraffic 共五段短片从站内 `assets/media/` 加载。线上加载失败会尝试 [GitHub Release](https://github.com/QROST/qrost.github.io/releases/tag/ai-art-preso-2026.12.26) 中的同名 MP4。
+GANbreeder 两版、Ruy Klein 雕塑旋转动画、EBM 和 DeepTraffic 共五段短片优先从站内 `assets/media/` 加载，以便定位关键帧或循环播放。线上加载失败会尝试 [GitHub Release](https://github.com/QROST/qrost.github.io/releases/tag/ai-art-preso-2026.12.26) 中的同名 MP4。播放 B 站版本时，点选关键帧会自动切回 MP4 并停在指定画面。
 
 [下载 51 页离线包](https://github.com/QROST/qrost.github.io/releases/download/ai-art-preso-2026.12.26/AI-Art-Preso-51.zip) 后完整解压，保留 `assets/media/` 和 `media/` 两个目录，双击 `index.html`。离线包中的 34 段影片均从本机播放。本机 HTTP 开发预览只播放五段内置视频，其他工作室影片显示静帧和作品链接。
 

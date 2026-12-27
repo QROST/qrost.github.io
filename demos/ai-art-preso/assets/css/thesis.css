@@ -66,6 +66,9 @@
 }
 .flow-grid button[aria-pressed="true"] {outline-width:3px;outline-offset:-3px;}
 .flow-grid .breeder-credit {font-family:var(--font-mono);color:var(--accent);}
+/* An embedded player cannot report its current frame to the contact sheet. */
+.thesis-breeder:has(.studio-remote) .breeder-credit {visibility:hidden;}
+.thesis-breeder:has(.studio-remote) .flow-grid button[aria-pressed="true"]:not(:hover,:focus-visible) {outline:none;}
 .breeder-credit {
   grid-column:span 2;
   align-self:center;

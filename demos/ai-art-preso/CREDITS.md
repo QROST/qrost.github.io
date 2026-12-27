@@ -161,7 +161,9 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 工作室图像与视频
 
-网页为 29 段工作室影片提供 B 站对应版本，共 14 条公开稿件。分 P 按发布顺序核对，包括[航拍对照](https://www.bilibili.com/video/BV12e2VzJExm/)的 P1 木纹版和 P2 原片。[《Deep Hallucination》正片](https://www.bilibili.com/video/BV12e2VzJEjR/)与[幕前幕后](https://www.bilibili.com/video/BV1zm2Vz6EeZ/)为两条稿件。
+网页为 34 段影片提供 B 站对应版本，共 18 条公开稿件。分 P 按发布顺序核对，包括[航拍对照](https://www.bilibili.com/video/BV12e2VzJExm/)的 P1 木纹版和 P2 原片。[《Deep Hallucination》正片](https://www.bilibili.com/video/BV12e2VzJEjR/)与[幕前幕后](https://www.bilibili.com/video/BV1zm2Vz6EeZ/)为两条稿件。
+
+第 17 页 GANbreeder 的[跳帧版](https://www.bilibili.com/video/BV1MR25zRENu/?p=1)和[光流版](https://www.bilibili.com/video/BV1MR25zRENu/?p=2)分列 P1、P2。第 27 页 [Ruy Klein 的香蕉雕塑](https://www.bilibili.com/video/BV1T925zxEXB/)和第 28 页 [Yilun Du 与 Igor Mordatch 的能量模型演示](https://www.bilibili.com/video/BV1MR25zRE2Q/)均经授权转载。第 44 页为 [MIT DeepTraffic 比赛回放](https://www.bilibili.com/video/BV1MR25zREjE/)。
 
 [工作室作品主页 @deephallucination](https://www.instagram.com/deephallucination/) · 标为 IG 的日期取自账号导出的普通帖子、Reels 与 IGTV，指对应版本的发表日。其余工作室资料按原图、文件名或录屏日期标注。课件节选、原速片段和重新渲染的模型沿用相应作品的发表日期。作品归属以各项署名为准。
 
