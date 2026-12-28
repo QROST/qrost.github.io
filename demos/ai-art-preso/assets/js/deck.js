@@ -2026,6 +2026,69 @@
     show(state.house);
   }
 
+  function goToExample(index, tab) {
+    const target = deckData.slides[index];
+    if (!target) return;
+    if (tab) {
+      const i = target[state.lang].tabs.findIndex(item=>item.id===tab);
+      if (i < 0) return;
+      state.tabs[target.id] = tab;
+      if (state.view === 'scroll') {
+        const article = document.getElementById('slide-'+target.id);
+        const button = article.querySelectorAll('.era-tabs button')[i];
+        if (button?.getAttribute('aria-pressed') === 'false') button.click();
+      }
+    }
+    goToSlide(index);
+  }
+
+  // Keep a single focusable button. On narrow screens use the navigation bar
+  // rather than wrapping the tab strip or covering the artwork.
+  const compactDeck = matchMedia('(max-width:900px), (max-height:560px)');
+  function placeComparison() {
+    const footerLink = progressEl.parentElement.querySelector('.case-jump');
+    if (state.view !== 'deck' || printing) {
+      footerLink?.remove();
+      return;
+    }
+    const slot = stage.querySelector('.case-slot');
+    if (!slot || slot.firstChild) footerLink?.remove();
+    if (!slot) return;
+    if (compactDeck.matches && slot.firstChild) progressEl.after(slot.firstChild);
+    if (!compactDeck.matches && footerLink && !slot.firstChild) slot.appendChild(footerLink);
+  }
+  compactDeck.addEventListener('change', placeComparison);
+
+  function showComparison(article, row, slide, tab) {
+    row.querySelector('.case-slot')?.remove();
+    const matches = end => end.id === slide.id && end.tab === tab;
+    const pair = deckData.comparisons.find(ends=>ends.some(matches));
+    if (!pair) return;
+    const target = pair.find(end=>!matches(end));
+    const index = slideIndex(target.id);
+    const label = target.label[state.lang];
+    const number = 'P'+String(index+1).padStart(2,'0');
+    const button = control('', event=>{
+      goToExample(index,target.tab);
+      if (event.detail === 0) {
+        const root = state.view==='deck' ? document : document.getElementById('slide-'+target.id);
+        root.querySelector('.case-jump')?.focus({preventScroll:true});
+      }
+    },'case-jump');
+    button.title = (state.lang==='en'?'Compare with ':'对照 ')+number+' · '+label;
+    button.setAttribute('aria-label',button.title);
+    const forward = index > Number(article.dataset.slideIndex);
+    const page = el('span','case-page',forward ? number+' →' : '← '+number);
+    const name = el('span','case-name',label);
+    const short = el('span','case-short',target.short[state.lang]);
+    if (forward) button.append(name,short,page);
+    else button.append(page,short,name);
+    const slot = el('div','case-slot');
+    slot.appendChild(button);
+    // The six Sora tabs fill their row. Use the gap before the chapter instead.
+    row.insertBefore(slot,row.querySelector('.problem-pill, .act-pill'));
+  }
+
   function buildSlideElement(slide, idx, useH1) {
     var lang = state.lang;
     var ui = deckData.ui[lang];
@@ -2058,6 +2121,7 @@
     header.appendChild(el(useH1 ? 'h1' : 'h2', 'slide-title', copy.title));
     if (copy.lead) header.appendChild(el('p', 'slide-lead', copy.lead));
     article.appendChild(header);
+    if (slide.layout !== 'stage-switcher') showComparison(article,topRow,slide);
 
     var body = el('div', 'slide-body');
 
@@ -2189,6 +2253,7 @@
       function renderSwStage(tObj) {
         if (!tObj) return;
         swStage.dataset.tab = tObj.id;
+        showComparison(article,slide.id === 'sora' ? topRow : swBar,slide,tObj.id);
         header.querySelector('.slide-title').textContent = tObj.heading || copy.title;
         header.querySelector('.slide-lead').textContent = tObj.hint || copy.lead;
         if (showClipView) return showClipView(tObj.id);
@@ -2305,6 +2370,7 @@
             b.setAttribute('aria-pressed', String(b === btn));
           });
           renderSwStage(tObj);
+          if (state.view==='deck') placeComparison();
         });
         swTabs.appendChild(btn);
       });
@@ -2511,17 +2577,7 @@
         timeline: timelineData,
         activeProblem: state.activeProblem,
         onSelectProblem: function (id) { state.activeProblem = id; },
-        onGoSlide: function (index, tab) {
-          const target=deckData.slides[index];
-          if (tab) {
-            state.tabs[target.id]=tab;
-            if (state.view==='scroll') {
-              const i=target[lang].tabs.findIndex(item=>item.id===tab);
-              document.getElementById('slide-'+target.id).querySelectorAll('.era-tabs button')[i]?.click();
-            }
-          }
-          goToSlide(index);
-        },
+        onGoSlide: goToExample,
         onOpenLineage: function (id) {
           state.lineageProblem = id;
           if (lineageApi) lineageApi.selectProblem(id);
@@ -2608,6 +2664,7 @@
       stage.appendChild(buildSlideElement(deckData.slides[state.index], state.index, true));
     }
 
+    placeComparison();
     renderFooter();
     renderOutline();
 

@@ -2308,6 +2308,69 @@ test('auto selection checks the player host and can recover from an unreachable 
   }
 });
 
+test('the garden comparison goes straight to Atlas and back to the same crop',async({page})=>{
+  await show(page,'blocks');
+  const jump=page.locator('.case-jump');
+  const tabs=page.locator('.era-tabs button');
+  await expect(jump).toHaveAccessibleName(/P47.*Atlas/);
+  await tabs.nth(1).click();
+  await expect(jump).toHaveCount(0);
+  await tabs.first().click();
+  await page.locator('.garden-bar button').last().click();
+  await expect(page.locator('.garden-position')).toHaveValue('10000');
+  await jump.press('Enter');
+  await expect(page).toHaveURL(/#s47$/);
+  await expect(page.locator('#slide-world-model-tracks [data-tab="atlas"]')).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(jump).toBeFocused();
+  await expect(jump).toHaveAccessibleName(/P36.*2D/);
+  await jump.click();
+  await expect(page).toHaveURL(/#s36$/);
+  await expect(page.locator('.garden-position')).toHaveValue('10000');
+  await page.locator('#lang-toggle').click();
+  await page.keyboard.press('m');
+  await page.locator('#slide-world-model-tracks .era-tabs button').first().click();
+  await expect(page.locator('#slide-world-model-tracks .case-jump')).toHaveCount(0);
+  await page.locator('#slide-blocks .case-jump').click();
+  await expect(page.locator('#slide-world-model-tracks [data-tab="atlas"]')).toBeInViewport();
+  await page.locator('#slide-world-model-tracks .case-jump').click();
+  await expect(page.locator('#slide-blocks .garden-position')).toBeInViewport();
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('.case-jump:visible')).toHaveCount(0);
+});
+
+test('each comparison opens just its paired example without moving the media',async({page})=>{
+  const pairs = await page.evaluate(()=>window.AI_ART_PRESO_DECK.comparisons);
+  expect(pairs).toHaveLength(7);
+  const jump=page.locator('.case-jump');
+  for (const [source,target] of pairs) {
+    await show(page,source.id);
+    if (source.tab) {
+      const i=await page.evaluate(({id,tab})=>window.AI_ART_PRESO_DECK.slides.find(s=>s.id===id).zh.tabs.findIndex(t=>t.id===tab),source);
+      await page.locator('.era-tabs button').nth(i).click();
+    }
+    for (const end of [target,source]) {
+      await expect(jump).toBeVisible();
+      await expect(jump).toHaveAccessibleName(new RegExp(end.label.zh));
+      const unchanged=await jump.evaluate(button=>{
+        const media=document.querySelector('article .stage-hero-wrap,article:not(:has(.stage-hero-wrap)) .slide-body');
+        const slot=document.querySelector('.case-slot');
+        const rect=()=>{const {x,y,width,height}=media.getBoundingClientRect();return [x,y,width,height]};
+        const before=rect();
+        slot.hidden=true;
+        const after=rect();
+        slot.hidden=false;
+        const r=button.getBoundingClientRect();
+        return before.every((v,i)=>Math.abs(v-after[i])<1) && r.left>=0 && r.right<=innerWidth+1;
+      });
+      expect(unchanged,end.id).toBe(true);
+      await jump.click();
+      const selector='#slide-'+end.id+(end.tab?' [data-tab="'+end.tab+'"]':'');
+      await expect(page.locator(selector)).toBeVisible();
+    }
+  }
+});
+
 test('the garden opens at the path and both ends remain reachable by dragging',async({page})=>{
   await show(page,'blocks');
   const image=page.locator('.garden-window'),bar=page.locator('.garden-bar button');

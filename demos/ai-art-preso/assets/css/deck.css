@@ -3055,3 +3055,53 @@ html[lang=en] .paired-films .studio-remote .studio-sources::after {content:"Inde
     .stage-switcher-wrap > .era-bar button {font-size:clamp(.78rem,1.1cqw,1.28rem);padding:.55em .42em;}
   }
 }
+
+/* The comparison shares the unused end of the tab row or the gap in the byline. */
+.case-slot {
+  flex: 1 0 66px;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.case-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .72em;
+  max-width: 100%;
+  min-block-size: 24px;
+  padding: 0 .56em;
+  border: 1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
+  border-radius: 3px;
+  color: var(--accent);
+  background: transparent;
+  font: 550 clamp(.78rem,1vw,1.1rem)/1.25 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.case-jump:hover, .case-jump:focus-visible {
+  background: color-mix(in srgb,var(--accent) 10%,transparent);
+  border-color: currentColor;
+}
+.case-page { font: 650 .95em var(--font-mono); }
+.case-name { overflow:hidden; text-overflow:ellipsis; }
+.case-short { display:none; }
+.era-bar .case-jump { min-block-size: 30px; }
+@container (width < 207px) { .case-name { display:none; } }
+@container (130px <= width < 207px) { .case-short {display:inline;} }
+@media screen and (min-width:901px) and (min-height:561px) {
+  #slide-lingbot .case-slot {flex:none;width:100%;justify-content:flex-start;}
+}
+@media screen and (max-width:900px),screen and (max-height:560px) {
+  .case-jump {min-block-size:34px;}
+  .case-slot:empty {display:none;}
+  .progress-wrap .case-jump {flex:none;}
+  .progress-wrap:has(.case-jump) {gap:6px;}
+}
+@media screen and (max-width:560px) {
+  .progress-wrap .case-name {display:none;}
+}
+@media screen and (min-width:365px) and (max-width:560px) {
+  .progress-wrap .case-short {display:inline;}
+}
+@media print { .case-slot {display:none;} }

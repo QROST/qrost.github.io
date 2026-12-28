@@ -11,6 +11,23 @@ require('../assets/js/problems.js');
 require('../assets/js/path-picks.js');
 require('../assets/js/diagrams.js');
 const {slides} = window.AI_ART_PRESO_DECK;
+const linkedViews = new Set();
+for (const pair of window.AI_ART_PRESO_DECK.comparisons) {
+  assert.equal(pair.length,2);
+  assert.notEqual(pair[0].id,pair[1].id);
+  for (const {id,tab,label,short} of pair) {
+    const key = id+'/'+(tab||'');
+    assert.ok(!linkedViews.has(key),'Multiple comparison buttons on '+key);
+    linkedViews.add(key);
+    const slide = slides.find(item=>item.id===id);
+    assert.ok(slide,'Missing slide '+id);
+    for (const lang of ['zh','en']) {
+      assert.ok(label[lang]?.trim() && short[lang]?.trim(),key+' missing '+lang+' label');
+      if (slide.layout==='stage-switcher') assert.ok(slide[lang].tabs.some(item=>item.id===tab),key);
+      else assert.equal(tab,undefined,key);
+    }
+  }
+}
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
 const pathCredits=fs.readFileSync('CREDITS.md','utf8').split('## 第 49 页 · 多模态转换图')[1].split('## 第 51 页')[0];

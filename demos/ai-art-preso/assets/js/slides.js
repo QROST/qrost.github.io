@@ -125,6 +125,37 @@
 
   // Share the sequence, assets and credits. Only bilingual fields vary by language.
   const t = (zh, en) => ({ zh, en });
+  // Each end names a specific view. Derive page numbers from the current running order.
+  window.AI_ART_PRESO_DECK.comparisons = [
+    [
+      {id:'blocks', tab:'widen', short:t('2D 扩图','2D'), label:t('DALL·E 2 · 2D 庭院扩图','DALL·E 2 · 2D panorama')},
+      {id:'world-model-tracks', tab:'atlas', short:t('Atlas','Atlas'), label:t('Atlas · 3D 庭院漫游','Atlas · 3D walkthrough')}
+    ],
+    [
+      {id:'huizao-comparison', tab:'syracuse', short:t('手作模型','By hand'), label:t('雪城 · 读图做模型','Syracuse · Hand-built models')},
+      {id:'feedforward-3d', tab:'studio', short:t('Tripo','Tripo'), label:t('Tripo · 插画生成模型','Tripo · Illustration to 3D')}
+    ],
+    [
+      {id:'sketch-rnn', short:t('下一笔','Stroke'), label:t('预测下一笔','Predict the next stroke')},
+      {id:'deep-traffic', tab:'prediction', short:t('转弯','Turn'), label:t('预测转弯后的画面','Predict the road ahead')}
+    ],
+    [
+      {id:'sciarc-nst-overview', tab:'grid', short:t('立面','Façade'), label:t('风格迁移 · 同一立面','Style transfer · One façade')},
+      {id:'controlnet', tab:'outlines', short:t('线稿','Outline'), label:t('ControlNet · 同一线稿','ControlNet · One outline')}
+    ],
+    [
+      {id:'depth-cave-and-print', tab:'light', short:t('Unreal','Unreal'), label:t('Unreal · 洞窟环视','Unreal · Cave view')},
+      {id:'lingbot', short:t('LingBot','LingBot'), label:t('LingBot · 实时生成秀场','LingBot · Live runway')}
+    ],
+    [
+      {id:'hall-frames', short:t('门框','Doorway'), label:t('光流 · 逐帧看门框','Optical flow · Doorway')},
+      {id:'sora', tab:'frames', short:t('遮挡','Occlusion'), label:t('Sora · 逐帧看遮挡','Sora · Occlusion')}
+    ],
+    [
+      {id:'carved-rooms', short:t('卧室','Rooms'), label:t('DALL·E 2 · 木雕卧室','DALL·E 2 · Carved rooms')},
+      {id:'sora', tab:'work', short:t('Sora','Sora'), label:t('Sora · 木雕空间视频','Sora · Carved interiors')}
+    ]
+  ];
   function localize(value, lang) {
     if (Array.isArray(value)) return value.map(item => localize(item, lang));
     if (!value || typeof value !== 'object') return value;
