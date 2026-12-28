@@ -55,6 +55,7 @@
     frames: {},
     pathExamples: false,
     pathLayer: 'all',
+    pathFit: true,
     srMode: 'scene',
     srCurtain: 50,
     wipes: {},
@@ -1596,18 +1597,21 @@
     const legend=el('div','path-key');
     const stages={
       mature:en?'Mature':'成熟',
-      developing:en?'Developing':'发展中',
-      early:en?'Early':'早期',
+      early:en?'Early / developing':'早期 / 发展中',
       standard:en?'Conventional':'常规转换'
     };
     for (const [cls,label] of Object.entries(stages)) legend.appendChild(el('span',cls,label));
+    legend.appendChild(el('span','direct',en?'Direct conversion':'直接转换'));
     legend.appendChild(el('span','via',en?'Extra step or input':'需补充输入或步骤'));
     const toolKey=el('span','tool',en?'AI calls software':'AI 调用软件');
     legend.appendChild(toolKey);
     const toggle=control('',()=>{
+      pause();
       state.pathExamples=!state.pathExamples;
       render();
     });
+    const counter=el('strong','path-count');
+    counter.setAttribute('aria-live','polite');
     const inspector=el('div','path-inspector');
     inspector.setAttribute('aria-live','polite');
     const linkNames=en?{
@@ -1625,16 +1629,18 @@
     };
     // Keep a direction selected while switching eras.
     let pinnedRoute;
-    function inspectGraph(keepRoute,picks,hintText) {
+    function inspectGraph(keepRoute,picks) {
       const options=new Map(picks.map(p=>[p.id,p.choices]));
       const svg=frame.querySelector('svg');
       const nodes=Array.from(svg.querySelectorAll('.path-node'));
       const edges=Array.from(svg.querySelectorAll('.path-edge'));
-      const name=id=>nodes.find(n=>n.dataset.node===id).textContent;
+      counter.textContent=edges.length+(en?' connections':' 条连接');
+      const name=id=>nodes.find(n=>n.dataset.node===id).getAttribute('aria-label');
       const items=[...edges,...nodes];
-      let locked=keepRoute?edges.find(e=>e.dataset.route===keepRoute):null;
+      let locked=keepRoute?items.find(e=>e.hasAttribute('aria-pressed')&&
+        (e.dataset.route===keepRoute||e.dataset.node===keepRoute)):null;
       function inspect(item) {
-        pinnedRoute=locked?.dataset.route;
+        pinnedRoute=locked?.dataset.route||locked?.dataset.node;
         const key=item?.dataset.node;
         const selected=key?edges.filter(e=>e.dataset.from===key || e.dataset.to===key):item?[item]:[];
         const targets=new Set(selected.flatMap(e=>[e.dataset.from,e.dataset.to]));
@@ -1645,20 +1651,8 @@
           if(e.hasAttribute('aria-pressed')) e.setAttribute('aria-pressed',String(locked===e));
         }
         inspector.replaceChildren();
-        if(!item) {
-          if(svg.dataset.year==='Pre'){
-            inspector.append(el('strong','path-count',en?edges.length+' paths':edges.length+' 条路径'),
-              el('span','path-hint',hintText));
-            return;
-          }
-          const compare=svg.querySelector('.path-more');
-          const hint=compare
-            ? (en?'Select a +N arrow to compare tools.':'点选带加号的箭头，对比工具。')
-            : (en?'Select a node for inputs and outputs.':'点选节点，查看输入和输出。');
-          inspector.append(el('strong','path-count',en?edges.length+' paths':edges.length+' 条路径'),
-            el('span','path-hint',(en?'Pick a path and switch years.':'选中路径，切换年份。')+'\n'+hint));
-          return;
-        }
+        inspector.hidden=!item;
+        if(!item)return;
         if(key) {
           const inCount=selected.filter(e=>e.dataset.to===key).length;
           const count=en?inCount+' in · '+(selected.length-inCount)+' out':inCount+' 入 · '+(selected.length-inCount)+' 出';
@@ -1667,7 +1661,9 @@
           const {direction,task,page,level,refs,full,kinds,mode}=item.dataset;
           const products=options.get(item.dataset.route);
           if(products.length) {
-            inspector.appendChild(el('strong','path-comparison',direction+' · '+stages[level]));
+            const title=el('strong','path-comparison',direction);
+            title.title=stages[level];
+            inspector.appendChild(title);
             const list=el('ul','path-products');
             for(const product of products) {
               const row=el('li');
@@ -1681,7 +1677,9 @@
             const method=item.dataset.via==='true'?(en?'Extra steps':'需额外步骤'):(en?'One click':'一键转换');
             const title=svg.dataset.year==='Pre'?direction+' · '+method:full||direction;
             inspector.appendChild(el('strong','',title));
-            if(full)inspector.appendChild(el('span','path-brief',direction+' · '+(mode==='tool'?toolKey.textContent+' · ':'')+stages[level]));
+            const edition=item.dataset.edition;
+            const carry=edition&&edition!==svg.dataset.year?(en?' · From ':' · 沿用 ')+edition:'';
+            if(full)inspector.appendChild(el('span','path-brief',direction+' · '+(mode==='tool'?toolKey.textContent+' · ':'')+stages[level]+carry));
           }
           inspector.appendChild(el('span','path-advice',task));
           if(locked && refs) {
@@ -1698,11 +1696,12 @@
         if(locked) inspector.appendChild(control(en?'Reset':'全部',()=>{locked=null;inspect(null);},'ctrl-btn'));
       }
       function toggleItem(item) {
+        pause();
         locked=locked===item?null:item;
         inspect(locked);
       }
       svg.querySelectorAll('[role=button]').forEach(item=>{
-        item.addEventListener('pointerenter',event=>{if(!locked && event.pointerType==='mouse') inspect(item);});
+        item.addEventListener('pointerenter',event=>{if(!playing&&!locked && event.pointerType==='mouse') inspect(item);});
         item.addEventListener('pointerleave',()=>{if(!locked) inspect(null);});
         item.addEventListener('click',()=>toggleItem(item));
         item.addEventListener('focus',()=>{if(!locked) inspect(item);});
@@ -1717,46 +1716,90 @@
       });
       inspect(locked);
     }
-    let fitMap=false;
     const fit=control('',()=>{
-      fitMap=!fitMap;
+      state.pathFit=!state.pathFit;
       updateFit();
     },'ctrl-btn paths-fit');
     function updateFit() {
-      frame.classList.toggle('show-all',fitMap);
-      fit.textContent=fitMap?(en?'Zoom in':'放大'):(en?'Fit map':'全图');
+      frame.classList.toggle('show-all',state.pathFit);
+      fit.textContent=state.pathFit?(en?'Zoom in':'放大'):(en?'Fit map':'全图');
     }
-    legend.appendChild(fit);
-    const years=copy.eras.map(item=>control(item.year,()=>{
+    const yearList=el('div','path-years');
+    const years=copy.eras.map(item=>{
+      const button=control(item.label||item.year,()=>{
+        pause();
+        selectYear(item);
+      });
+      button.dataset.era=item.year;
+      return button;
+    });
+    yearList.append(...years);
+    let playing=false,visible=false,timer;
+    const play=control('',()=>{
+      if(playing){pause();return;}
+      playing=true;
+      state.pathExamples=false;
+      const index=copy.eras.findIndex(item=>item.year===wrap.dataset.year);
+      // Starting from the last frame replays the timeline from 2015.
+      selectYear(copy.eras[index<1||index===years.length-1?1:index]);
+    },'ctrl-btn path-play');
+    function selectYear(item){
       state.tabs[slide.id]=item.year;
       if(!item.pair)state.pathExamples=false;
       render(pinnedRoute);
-    }));
+    }
+    function pause(){
+      playing=false;
+      syncPlay();
+    }
+    function syncPlay(){
+      clearTimeout(timer);
+      const end=wrap.dataset.year===copy.eras.at(-1).year;
+      if(end)playing=false;
+      play.setAttribute('aria-pressed',String(playing));
+      play.textContent=playing?(en?'Pause':'暂停播放'):(en?'Play years':'逐年播放');
+      if(playing&&visible)timer=setTimeout(()=>{
+        const next=copy.eras.findIndex(item=>item.year===wrap.dataset.year)+1;
+        selectYear(copy.eras[next]);
+      },2000);
+    }
+    yearList.addEventListener('keydown',event=>{
+      const step={ArrowUp:-1,ArrowDown:1,ArrowLeft:-1,ArrowRight:1}[event.key];
+      if(!step)return;
+      event.preventDefault();
+      event.stopPropagation();
+      const next=years[years.indexOf(event.target)+step];
+      if(next){next.focus();next.click();}
+    });
     const layers=[
       ['all',en?'All':'全部模态'],['media',en?'Media':'声画与交互'],['space',en?'Vector / 3D':'矢量与三维']
     ].map(([id,label])=>control(label,()=>{
+      pause();
       state.pathLayer=id;
       state.pathExamples=false;
       render();
     },'ctrl-btn paths-'+id));
-    tabs.append(...years,...layers,toggle);
+    const filters=el('div','path-filters');
+    filters.append(...layers,fit);
+    tabs.append(yearList,play,filters,toggle);
     bar.append(tabs,legend);
-    wrap.append(bar,frame,inspector);
+    wrap.append(bar,frame,counter,inspector);
     body.appendChild(wrap);
     function render(keepRoute) {
       const current=copy.eras.find(x=>x.year===state.tabs[slide.id])||copy.eras.at(-1);
       const {year}=current,layer=state.pathLayer;
+      const from=wrap.dataset.year;
       wrap.dataset.year=year;
+      syncPlay();
       legend.querySelector('.standard').textContent=year==='Pre'?(en?'One click':'一键转换'):stages.standard;
       const examples=state.pathExamples&&!!current.pair;
       toggle.hidden=!current.pair;
       for(const btn of layers) btn.setAttribute('aria-pressed',String(!examples&&btn.classList.contains('paths-'+layer)));
-      const hints={all:copy.lead,media:year==='2026'?copy.interactiveHint:copy.mediaHint,space:copy.spaceHint};
-      header.querySelector('.slide-lead').textContent=examples||year==='Pre'?current.hint:hints[layer];
-      inspector.hidden=examples;
+      header.querySelector('.slide-lead').textContent=examples?current.hint:copy.lead;
+      counter.hidden=inspector.hidden=examples;
       years.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(copy.eras[i]===current)));
       toggle.textContent=examples?(en?'Show map':'看转换图'):(en?'Show example':'看案例');
-      legend.hidden=examples;
+      legend.hidden=fit.hidden=examples;
       frame.replaceChildren();
       frame.className=examples?'two-up-grid':'diagram-frame paths-frame';
       if (examples) {
@@ -1768,12 +1811,20 @@
         frame.setAttribute('aria-label',en?'Workflow diagram. Scroll sideways on small screens.':'多模态转换图，窄屏可横向滑动');
         updateFit();
         const picks=window.AI_ART_PATH_PICKS(year,layer,en?'en':'zh');
-        renderSvgInto(frame,slide.diagram,{year,layer,picks});
+        renderSvgInto(frame,slide.diagram,{year,yearLabel:current.label||year,layer,picks});
         toolKey.hidden=!frame.querySelector('[data-mode="tool"]');
-        inspectGraph(keepRoute,picks,current.hint);
+        inspectGraph(keepRoute,picks);
+        if((from==='Pre'||+from<+year)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          for(const edge of frame.querySelectorAll('.path-edge[data-since]')){
+            if(+edge.dataset.since>(Number(from)||0)){
+              edge.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease-out'});
+            }
+          }
+        }
       }
     }
     render();
+    watchMotion(wrap,()=>{visible=true;syncPlay();},()=>{visible=false;syncPlay();});
   }
 
   function buildStoryboard(body,header,slide,copy,en) {

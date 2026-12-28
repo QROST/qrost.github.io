@@ -206,18 +206,21 @@
       nurbs:[-171,'NURBS 几何','NURBS geometry','NURBS 是非均匀有理 B 样条。控制点、权重和节点向量共同定义曲线或曲面。','NURBS are non-uniform rational B-splines. Control points, weights and knots define curves and surfaces.'],
       vector:[-146,'二维矢量','2D vectors','用点、线和曲线路径描述形状。SVG 插画和建筑平面图里的线条都能单独编辑。','Points, lines and curves describe shapes. Paths can be edited individually in an SVG illustration or a floor plan.']
     };
+    if(+year<2023)ports.field=[98,'NeRF','NeRF',
+      '从不同角度拍下同一场景。NeRF 学习光线上的颜色和密度，渲染出新的视角。',
+      'NeRF learns color and density from photos of a scene to render unseen views.'];
     const nodes={};
     for(const [id,[degrees]] of Object.entries(ports)) {
       const angle=degrees*Math.PI/180;
       nodes[id]=[ring.cx+ring.rx*Math.sin(angle),ring.cy-ring.ry*Math.cos(angle)];
     }
     const name=id=>ports[id][en?2:1];
-    const M='mature',R='developing',E='early',C='standard';
+    const M='mature',E='early',C='standard';
     const edges=view.picks||window.AI_ART_PATH_PICKS(year,layer,lang);
 
     // Arrowheads use diagram units so line weight never obscures the other
     // arrows that share a destination.
-    const defs=[M,R,E,C].map(level=>{
+    const defs=[M,E,C].map(level=>{
       const size=level===C?8:level===E?10:12;
       return '<marker id="mp-'+level+'" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" '+
         'markerWidth="'+size+'" markerHeight="'+size+'" refX="11" refY="6" orient="auto">'+
@@ -246,16 +249,24 @@
       'text-video':18.5,'video-text':17,'image-video':16,'video-image':9,
       'audio-video':10,'video-audio':year==='Pre' ? 3.5 : 14,'text-field':4,'text-cloud':11,
       'text-mesh':18,'image-mesh':11,'image-cloud':14,'image-field':4,
-      'video-dynamic':20,'image-dynamic':2.5,'text-dynamic':18,'field-dynamic':10,
-      'video-field':18,'cloud-nurbs':year==='Pre' ? 6 : 12,'text-vector':4.5,
+      'video-dynamic':29,'image-dynamic':2.5,'text-dynamic':18,'field-dynamic':10,
+      'video-field':18,'cloud-nurbs':year==='Pre' ? 6 : 12,'text-vector':year==='Pre'?2:4.5,
       'image-vector':5,'text-nurbs':6,'code-image':15,
       'mesh-video':12,'vector-image':16,'nurbs-vector':18, 'nurbs-mesh':16,
       'mesh-cloud':12,'cloud-mesh':8
     };
+    // Long names need a different gap at a few crossings. The lanes stay fixed.
+    if(year==='2021'||year==='2022')inset['text-field']=19;
+    if(year==='2021'||year==='2025')inset['audio-video']=6;
+    if(year==='2024')inset['image-dynamic']=1;
+    if(year==='2025')inset['video-audio']=10;
     const rightSide=new Set(['text-audio','code-audio','text-vector','mesh-video']);
     if(year!=='Pre')rightSide.add('cloud-nurbs');
     const axes=new Map();
-    for(const {a,b} of edges){
+    // Reserve both lanes from the outset. A later reverse path should
+    // never move a direction already visible on an earlier year's map.
+    const lanes=year==='Pre'||year==='2026'?edges:window.AI_ART_PATH_PICKS('2026',layer,lang);
+    for(const {a,b} of lanes){
       const delta=(ports[b][0]-ports[a][0]+360)%360;
       const cw=delta<180||(delta===180&&a<b);
       const [from,to]=cw?[a,b]:[b,a],key=from+'-'+to;
@@ -304,11 +315,11 @@
       const tool=mode==='tool';
       const output=b==='video'?t('视频','Video'):name(b);
       const note=tool?t(' · AI 调用软件',' · AI calls software'):indirect?t(' · 需补充输入或步骤',' · Extra input or step'):'';
-      const direction=id==='dynamic-field'?'4DGS → 3DGS':id==='field-dynamic'?'3DGS → 4DGS':name(a)+' → '+output;
+      const direction=id==='video-dynamic'?t('视频 → 4DGS','Video → 4DGS'):id==='dynamic-field'?'4DGS → 3DGS':id==='field-dynamic'?'3DGS → 4DGS':name(a)+' → '+output;
       const title=direction+' · '+(full||task)+note;
       const more=edge.more?'<tspan class="path-more"> +'+edge.more+'</tspan>':'';
       const guideId='mp-label-'+id;
-      return '<g class="path-edge '+level+'" data-route="'+id+'" data-direction="'+esc(direction)+'" data-mode="'+mode+'" data-from="'+a+'" data-to="'+b+'" data-level="'+level+'" data-via="'+indirect+'" data-full="'+esc(full)+'" data-kinds="'+kinds.join(' ')+'" data-refs="'+esc(refs.join(' '))+'" data-task="'+esc(task)+'" data-page="'+(page||'')+'" role="button" tabindex="0" aria-pressed="false" aria-label="'+esc(title)+'">'+
+      return '<g class="path-edge '+level+'" data-route="'+id+'" data-edition="'+edge.edition+'" data-since="'+edge.since+'" data-direction="'+esc(direction)+'" data-mode="'+mode+'" data-from="'+a+'" data-to="'+b+'" data-level="'+level+'" data-via="'+indirect+'" data-full="'+esc(full)+'" data-kinds="'+kinds.join(' ')+'" data-refs="'+esc(refs.join(' '))+'" data-task="'+esc(task)+'" data-page="'+(page||'')+'" role="button" tabindex="0" aria-pressed="false" aria-label="'+esc(title)+'">'+
         (level===C&&year!=='Pre'?'':'<path class="path-clearance" d="'+d+'" pathLength="100" stroke-dasharray="0 6 88 7"/>')+
         '<path class="path-stroke" d="'+d+'" marker-end="url(#mp-'+level+')"/>'+
         '<path class="path-hit" d="'+d+'"/>'+
@@ -321,7 +332,7 @@
       text:t('文字可以按发音规则读出来，也可以按字体轮廓转成矢量线条。','Read text using pronunciation rules or convert type into vector outlines.')
     };
     const blocks=Object.entries(nodes).map(([id,[x,y]])=>{
-      if((year==='Pre'||year==='2018')&&(id==='field'||id==='dynamic')){
+      if((id==='field'&&!(+year>=2020))||(id==='dynamic'&&!(+year>=2023))){
         return '<g class="path-node" data-node="'+id+'" transform="translate('+x+' '+y+')" aria-disabled="true" aria-hidden="true"><circle class="path-port" r="6"/></g>';
       }
       const note=(year==='Pre'&&conventionalNotes[id])||ports[id][en?4:3];
@@ -329,16 +340,18 @@
       const degrees=ports[id][0],side=Math.abs(degrees);
       const flank=side>=57 && side<=124;
       const anchor=flank?(degrees>0?'start':'end'):'middle';
-      const ox=flank?Math.sign(degrees)*18:(x-ring.cx)*.065;
+      const ox=flank?(degrees>0?18:-13):(x-ring.cx)*.065;
       const oy=flank?6:id==='video'?-35:side<90?-32:44;
       const hitX=flank?(degrees>0?0:-59):Math.min(-18,ox/2-8);
-      const hitY=flank?-12:side<90?oy-10:0;
-      return '<g class="path-node" data-node="'+id+'" data-note="'+esc(note)+'" transform="translate('+x+' '+y+')" '+
+      const stacked=id==='field'&&+year>=2023;
+      const nodeLabel=stacked?'<tspan x="'+ox+'" dy="-11">NeRF</tspan><tspan x="'+ox+'" dy="23">3DGS</tspan>':esc(name(id));
+      const hitY=stacked?-23:flank?-12:side<90?oy-10:0;
+      return '<g class="path-node" data-node="'+id+'" data-note="'+esc(note)+'" aria-label="'+esc(name(id))+'" transform="translate('+x+' '+y+')" '+
         (live?'role="button" tabindex="0" aria-pressed="false"':'aria-disabled="true"')+'>'+
-        '<rect x="'+hitX+'" y="'+hitY+'" width="'+(flank?59:36)+'" height="'+(flank?24:side<90?10-oy:36)+'" fill="transparent"/>'+
-        '<circle class="path-port" r="7"/><text x="'+ox+'" y="'+oy+'" text-anchor="'+anchor+'">'+esc(name(id))+'</text></g>';
+        '<rect x="'+hitX+'" y="'+hitY+'" width="'+(flank?59:36)+'" height="'+(stacked?46:flank?24:side<90?10-oy:36)+'" fill="transparent"/>'+
+        '<circle class="path-port" r="7"/><text x="'+ox+'" y="'+oy+'" text-anchor="'+anchor+'">'+nodeLabel+'</text></g>';
     }).join('');
-    return '<svg class="diagram-svg" data-layer="'+layer+'" data-year="'+year+'" viewBox="0 0 1260 696" role="group" aria-label="'+year+' · '+t('多模态转换图','Multimodal workflows')+'" xmlns="http://www.w3.org/2000/svg">'+
+    return '<svg class="diagram-svg" data-layer="'+layer+'" data-year="'+year+'" viewBox="0 0 1260 696" role="group" aria-label="'+esc(view.yearLabel||year)+' · '+t('多模态转换图','Multimodal workflows')+'" xmlns="http://www.w3.org/2000/svg">'+
       '<defs>'+defs+'</defs>'+
       '<g class="path-edges">'+links+'</g><g>'+blocks+'</g></svg>';
   }

@@ -166,6 +166,59 @@ test('cAI opens works and full studies, loops both published clips, then shows t
   await expect(tabs.last()).toHaveAttribute('aria-pressed','true');
 });
 
+const mapYears=['Pre',...Array.from({length:12},(_,i)=>String(i+2015))];
+const mapYear=(scope,id)=>scope.locator('.path-years [data-era="'+id+'"]');
+
+test('P50 plays all annual overlays without moving existing paths or adding future models',async({page})=>{
+  await page.clock.install();
+  await show(page,'multimodal-paths');
+  const wrap=page.locator('.paths-wrap'),play=wrap.locator('.path-play');
+  const years=wrap.locator('.path-years button');
+  await expect(years).toHaveText(['2015前',...mapYears.slice(1)]);
+  const graph=wrap.locator('.paths-frame svg');
+  const snapshot=()=>graph.evaluate(svg=>Object.fromEntries([...svg.querySelectorAll('.path-edge')]
+    .map(e=>[e.dataset.route,e.querySelector('.path-stroke').getAttribute('d')])));
+  const final=await snapshot();
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed','true');
+  const counts=[8,12,14,16,16,20,22,23,26,27,28,28];
+  for(const [i,year] of mapYears.slice(1).entries()){
+    if(i)await page.clock.fastForward(2005);
+    await expect(graph).toHaveAttribute('data-year',year);
+    await expect(graph.locator('.path-edge:not(.standard)')).toHaveCount(counts[i]);
+    const count=await graph.locator('.path-edge').count();
+    await expect(wrap.locator('.path-count')).toHaveText(count+' 条连接');
+    await expect(wrap.locator('.path-inspector')).toBeHidden();
+    const field=graph.locator('[data-node=field]');
+    if(+year<2023)await expect(field).toHaveText(+year<2020?'':'NeRF');
+    else{
+      await expect(field).toHaveAttribute('aria-label','NeRF / 3DGS');
+      await expect(field.locator('tspan')).toHaveText(['NeRF','3DGS']);
+      const rows=await field.locator('tspan').evaluateAll(spans=>spans.map(el=>el.getBoundingClientRect().y));
+      expect(rows[0]).toBeLessThan(rows[1]);
+    }
+    await expect(graph.locator('[data-node=dynamic]')).toHaveText(+year<2023?'':'4DGS');
+    for(const [id,path] of Object.entries(await snapshot()))expect(path,id+' '+year).toBe(final[id]);
+  }
+  await expect(play).toHaveAttribute('aria-pressed','false');
+  await play.click();
+  await play.click();
+  await page.clock.fastForward(3000);
+  await expect(graph).toHaveAttribute('data-year','2015');
+  await play.click();
+  await years.filter({hasText:'2020'}).click();
+  await expect(play).toHaveAttribute('aria-pressed','false');
+  const image=graph.locator('[data-route=image-video]');
+  await image.press('Enter');
+  await years.filter({hasText:'2020'}).press('ArrowDown');
+  await expect(graph).toHaveAttribute('data-year','2021');
+  await expect(image).toHaveAttribute('aria-pressed','true');
+  await expect(wrap.locator('.path-brief')).toContainText('沿用 2020');
+  await graph.locator('[data-node=video]').press('Enter');
+  await years.filter({hasText:'2022'}).click();
+  await expect(graph.locator('[data-node=video]')).toHaveAttribute('aria-pressed','true');
+});
+
 test('P50 keeps controls in the corners of the full-height map and captions the examples',async({page})=>{
   await page.setViewportSize({width:1366,height:768});
   await show(page,'multimodal-paths');
@@ -188,10 +241,34 @@ test('P50 keeps controls in the corners of the full-height map and captions the 
       };
       return {height:span('bottom','top')/frame.height,width:span('right','left')/frame.width,
         title:corner('.slide-title'),year:corner('.era-tabs button'),layer:corner('.paths-all'),
-        info:corner('.path-inspector'),key:corner('.path-key')};
+        info:corner('.path-count'),key:corner('.path-key')};
     });
-    expect(Math.max(bounds.title[0],bounds.title[1],bounds.year[0],bounds.layer[0],
+    expect(Math.max(bounds.title[0],bounds.title[1],bounds.year[2],bounds.layer[0],
       bounds.info[1],bounds.info[2],bounds.key[2],bounds.key[3])).toBeLessThan(.04);
+    await expect(slide.locator('.path-count')).toHaveText(language==='zh'?'49 条连接':'49 connections');
+    const alignment=await slide.evaluate(card=>{
+      const spread=(selector,edge)=>{
+        const positions=Array.from(card.querySelectorAll(selector),node=>{
+          const range=document.createRange();
+          range.selectNodeContents(node);
+          return range.getBoundingClientRect()[edge];
+        });
+        return Math.max(...positions)-Math.min(...positions);
+      };
+      const field=card.querySelector('[data-node=field] text').getBoundingClientRect();
+      const rail=card.querySelector('.path-years button').getBoundingClientRect();
+      const years=card.querySelector('.path-years').getBoundingClientRect();
+      const legend=card.querySelector('.path-key').getBoundingClientRect();
+      return {right:spread('.path-years button,.era-tabs > button,.path-count','right'),
+        left:spread('.path-filters button:not(.paths-fit)','left'),padding:rail.left-field.right,
+        relativeHeight:years.height/card.getBoundingClientRect().height,
+        gap:legend.top-card.querySelector('.era-tabs > button:last-child').getBoundingClientRect().bottom};
+    });
+    expect(alignment.right).toBeLessThan(2);
+    expect(alignment.left).toBeLessThan(2);
+    expect(alignment.relativeHeight).toBeLessThan(.51);
+    expect(alignment.gap).toBeGreaterThan(10);
+    expect(alignment.padding).toBeGreaterThan(10);
     expect(bounds.year[1]).toBeLessThan(.15);
     expect(bounds.layer[1]).toBeGreaterThan(.7);
     expect(bounds.height).toBeGreaterThan(.78);
@@ -212,7 +289,7 @@ test('P50 keeps controls in the corners of the full-height map and captions the 
   }
 });
 
-test('P50 Pre names only conventional operations and arrow pairs stay aligned',async({page})=>{
+test('P50 Pre names only conventional operations and arrow pairs stay aligned',async({page,isMobile})=>{
   await show(page,'multimodal-paths');
   const view=page.locator('.paths-wrap');
   const svg=view.locator('.paths-frame svg');
@@ -224,8 +301,14 @@ test('P50 Pre names only conventional operations and arrow pairs stay aligned',a
     await expect(view.locator('.two-up-grid')).toBeVisible();
     await tabs.first().click();
     await expect(svg).toHaveAttribute('data-year','Pre');
+    const before=lang==='zh'?'2015前':'Previously';
+    await expect(tabs.first()).toHaveText(before);
+    await expect(svg).toHaveAccessibleName(new RegExp('^'+before+' · '));
+    await expect(mapYear(view,'2015')).toHaveText('2015');
     await expect(tabs.last()).toBeHidden();
+    await expect(view.locator('.path-key span:visible')).toHaveCount(2);
     await expect(view.locator('.path-key .mature')).toBeHidden();
+    await expect(view.locator('.path-key .early')).toBeHidden();
     await expect(svg.locator('.path-edge.standard text')).toHaveCount(23);
     await expect(view.locator('.path-key .standard')).toHaveText(lang==='zh'?'一键转换':'One click');
     await expect(arrow('text-code')).toHaveCount(0);
@@ -237,11 +320,22 @@ test('P50 Pre names only conventional operations and arrow pairs stay aligned',a
       await expect(arrow(id)).toHaveAttribute('data-via','true');
     }
     await expect(svg.locator('.path-edge:not(.standard),.path-more,[data-node=field] text,[data-node=dynamic] text')).toHaveCount(0);
-    await expect(arrow('code-audio')).toHaveText(lang==='zh'?'数字合成':'Synthesis');
+    await expect(view.locator('.path-count')).toHaveText(lang==='zh'?'23 条连接':'23 connections');
+    await expect(arrow('video-cloud')).toHaveText(lang==='zh'?'Agisoft PhotoScan · 摄影测量':'PhotoScan · Photogrammetry');
+    if(isMobile){
+      const top=(await svg.boundingBox()).y;
+      await arrow('video-cloud').locator('text').tap();
+      expect((await svg.boundingBox()).y).toBeCloseTo(top,0);
+    }else await arrow('video-cloud').press('Enter');
+    await expect(view.locator('.path-advice')).toContainText('Photogrammetry');
+    await expect(view.locator('.path-inspector a')).toHaveAttribute('href',/agisoft\.com\/pdf\/photoscan/);
+    await expect(arrow('mesh-nurbs')).toHaveText('MeshToNURB');
+    await expect(arrow('cloud-mesh')).toHaveText(lang==='zh'?'泊松重建':'Poisson');
+    await expect(arrow('code-audio')).toHaveText('Csound');
     await arrow('code-audio').press('Enter');
     await expect(view.locator('.path-advice')).toContainText(lang==='zh'?'振荡器':'oscillator');
-    for(const era of ['Pre','2018','2023','2026']){
-      await tabs.filter({hasText:era}).click();
+    for(const era of mapYears){
+      await mapYear(view,era).click();
       await expect(arrow('code-audio')).toHaveAttribute('aria-pressed','true');
       if(era!=='Pre')await expect(svg.locator('.standard text')).toHaveCount(0);
       const issues=await svg.evaluate(el=>{
@@ -286,9 +380,9 @@ test('multimodal map keeps its nodes aligned across years, examples and language
   const graph=wrap.locator('.paths-frame svg');
   const cards=wrap.locator('.two-up-grid .exhibit-card img');
   const years=[
-    ['2018',29,'facade-original','facade-carving'],
-    ['2023',43,'library-ink','library-glass'],
-    ['2026',47,'astra-plan','astra-finish']
+    ['2018',32,'facade-original','facade-carving'],
+    ['2023',47,'library-ink','library-glass'],
+    ['2026',49,'astra-plan','astra-finish']
   ];
   let positions;
   for (const [i,[year,n,left,right]] of years.entries()) {
@@ -318,9 +412,12 @@ test('multimodal map keeps its nodes aligned across years, examples and language
     if (!positions) positions=current;
     expect(current).toEqual(positions);
     if (await wrap.locator('.paths-fit').isVisible()) {
+      const fits=()=>wrap.locator('.paths-frame').evaluate(el=>el.scrollWidth<=el.clientWidth+1);
+      expect(await fits()).toBe(true);
       await wrap.locator('.paths-fit').click();
-      expect(await wrap.locator('.paths-frame').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+      expect(await fits()).toBe(false);
       await wrap.locator('.paths-fit').click();
+      expect(await fits()).toBe(true);
     }
     await tabs.last().click();
     await expect(cards).toHaveCount(2);
@@ -348,7 +445,7 @@ test('P50 keeps two placeholder dots and separates dynamic scenes from video and
   await show(page,'multimodal-paths');
   const slide=page.locator('#slide-multimodal-paths');
   const graph=slide.locator('.paths-frame svg'),info=slide.locator('.path-inspector');
-  const year=y=>slide.locator('.era-tabs button').filter({hasText:y}).click();
+  const year=y=>mapYear(slide,y).click();
   const edge=id=>graph.locator('[data-route="'+id+'"]');
   const dynamic=graph.locator('[data-node=dynamic]');
   const points=()=>graph.locator('.path-node').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('transform')));
@@ -452,8 +549,8 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
   const route=(a,b)=>graph.locator('[data-from="'+a+'"][data-to="'+b+'"]');
   const inspector=wrap.locator('.path-inspector');
   const tabs=wrap.locator('.era-tabs button');
-  for(const [i,stage] of ['early','developing','mature'].entries()) {
-    await tabs.nth(i+1).click();
+  for(const [i,stage] of ['early','early','mature'].entries()) {
+    await tabs.filter({hasText:['2018','2023','2026'][i]}).click();
     await expect(route('text','image')).toHaveAttribute('data-level',stage);
     await expect(route('image','text')).toHaveText(['YOLOv3','RT-DETR','YOLO26'][i]);
     for(const [from,to] of [['video','image'],['code','vector'],['vector','nurbs'],['nurbs','vector'],['vector','image']]) {
@@ -463,31 +560,38 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
     await expect(route('image','vector')).toHaveAttribute('data-level',stage);
     await expect(route('image','vector')).toHaveText(['笔画分割','Vectorizer.AI','Vectorizer Pro +2'][i]);
     if(i)await expect(route('text','vector')).toHaveText(i===1?'Firefly Vector':'Recraft +2');
-    else await expect(route('text','vector')).toHaveCount(0);
+    else await expect(route('text','vector')).toHaveAttribute('data-level','standard');
   }
   await expect(graph).not.toContainText(/BIM|CAD|Revit|CadQuery|Keyframes|RAFT|ZBrush/);
   await expect(graph.locator('ellipse')).toHaveCount(0);
-  const weights=await wrap.evaluate(view=>['mature','developing','early','standard'].map(level=>{
+  await expect(wrap.locator('.path-key span:visible')).toHaveText([
+    '成熟','早期 / 发展中','常规转换','直接转换','需补充输入或步骤','AI 调用软件'
+  ]);
+  const weights=await wrap.evaluate(view=>['mature','early','standard'].map(level=>{
     const line=view.querySelector('.path-edge.'+level+' .path-stroke');
     const legend=view.querySelector('.path-key .'+level);
     return [parseFloat(getComputedStyle(line).strokeWidth),parseFloat(getComputedStyle(legend).getPropertyValue('--path-weight'))];
   }));
   for(const [stroke,key] of weights)expect(stroke).toBeCloseTo(key);
-  const [mature,developing,early,standard]=weights.map(([width])=>width);
-  expect(mature).toBeGreaterThan(developing);
-  expect(developing).toBeGreaterThan(early);
+  const [mature,early,standard]=weights.map(([width])=>width);
+  expect(mature).toBeGreaterThan(early);
+  expect(early).toBeCloseTo(1.4);
   expect(early).toBeGreaterThan(standard);
   for(const dark of [false,true]){
     if(dark) await page.locator('#theme-toggle').click();
-    const contrast=await graph.evaluate(svg=>{
-      const rgb=el=>getComputedStyle(el).stroke.match(/[0-9.]+/g).slice(0,3).map(Number);
-      const [m,d,e,g]=['mature','developing','early','standard'].map(l=>rgb(svg.querySelector('.'+l+' .path-stroke')));
-      const lum=([r,g,b])=>.2126*r+.7152*g+.0722*b;
-      return [lum(m),lum(d),lum(e),Math.max(...g)-Math.min(...g)];
+    const styles=await graph.evaluate(svg=>{
+      const lines=[...svg.querySelectorAll('.path-stroke')].map(p=>getComputedStyle(p));
+      const unique=prop=>[...new Set(lines.map(style=>style[prop]))].sort();
+      const heads=[...svg.querySelectorAll('marker path')].map(p=>getComputedStyle(p).fill).sort();
+      const colors=['mature','early','standard'].map(l=>getComputedStyle(svg.querySelector('.'+l+' .path-stroke')).stroke);
+      return {colors,heads,strokes:unique('stroke'),patterns:unique('strokeDasharray')};
     });
-    const [m,d,e,gray]=contrast;
-    expect(dark?m>d&&d>e:m<d&&d<e).toBe(true);
-    expect(gray).toBeLessThan(12);
+    expect(styles.colors).toEqual(dark
+      ? ['rgb(214, 239, 255)','rgb(78, 119, 179)','rgb(113, 117, 119)']
+      : ['rgb(13, 49, 108)','rgb(118, 164, 229)','rgb(172, 174, 174)']);
+    expect(styles.strokes).toEqual(styles.colors.slice().sort());
+    expect(styles.heads).toEqual(styles.strokes);
+    expect(styles.patterns).toEqual(['10px, 4px, 2px, 4px','7px, 5px','none']);
   }
   await route('video','image').press('Enter');
   await expect(inspector).toContainText('这一帧');
@@ -512,7 +616,7 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
   await expect(inspector).toContainText('Typeless');
   await wrap.locator('.paths-space').click();
   await expect(graph).toHaveAttribute('data-layer','space');
-  await expect(graph.locator('.path-edge')).toHaveCount(33);
+  await expect(graph.locator('.path-edge')).toHaveCount(34);
   const viaRhino=route('text','nurbs');
   await expect(viaRhino).toHaveText('Rhino MCP');
   await expect(viaRhino).toHaveAttribute('data-mode','tool');
@@ -530,13 +634,13 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
   await route('field','cloud').press('Enter');
   await expect(inspector).toContainText('高斯的中心');
   await expect(route('cloud','nurbs')).toHaveText('GeoDeep');
-  await expect(route('text','cloud')).toHaveText('Tripo +3');
-  for(const input of ['text','image']){
+  for(const [input,label,example] of [['text','DVD +2','稀疏体素'],['image','MoGe-3 +2','三维坐标']]){
     const cloud=route(input,'cloud');
-    await expect(cloud).toHaveAttribute('data-via','true');
+    await expect(cloud).toHaveText(label);
+    await expect(cloud).toHaveAttribute('data-via','false');
     await cloud.press('Enter');
-    await expect(inspector).toContainText('采样');
-    await expect(inspector.getByRole('link',{name:'Open3D'})).toHaveAttribute('href',/mesh\.html#sampling$/);
+    await expect(inspector).toContainText(example);
+    await expect(inspector).not.toContainText(/Tripo|Aholo|Open3D/);
   }
   await graph.locator('[data-node="image"]').click();
   await expect(route('image','mesh')).toHaveClass(/related/);
@@ -577,8 +681,8 @@ test('P50 compares products by task in 2026 without carrying them into earlier y
     ['image-video',[video[0],'Kling 4.5 Preview',video[1],video[2],'LingBot-World 2'],'HiDream O1'],
     ['text-mesh',mesh,'Tripo'],
     ['image-mesh',[mesh[0],'World Labs Martel',...mesh.slice(1)],'Tripo'],
-    ['text-cloud',['Tripo H3.5','Aholo3D','Point-E','DVD · Discrete Voxel Diffusion'],'Tripo'],
-    ['image-cloud',['Tripo H3.5','Aholo3D','OmniPoint'],'Tripo'],
+    ['text-cloud',['DVD · Discrete Voxel Diffusion','XCube','Point-E'],'DVD'],
+    ['image-cloud',['MoGe-3','OmniPoint','DVD · Discrete Voxel Diffusion'],'MoGe-3'],
     ['audio-text',['Whisper large-v3-turbo','Doubao Streaming ASR 2.0','Qwen-Audio-3.1-ASR-Flash'],'Whisper'],
     ['text-audio',['Doubao Seed-TTS 3.0','Suno v6.1','Qwen-Audio-3.1-TTS-Plus','Doubao Music'],'Seed-TTS · Suno'],
     ['audio-code',['OpenAI Skydive','Cursor Voice Chat','Typeless'],'Skydive'],
@@ -593,7 +697,7 @@ test('P50 compares products by task in 2026 without carrying them into earlier y
   ];
   for(const language of ['zh','en']){
     if(language==='en')await page.locator('#lang-toggle').click();
-    if(isMobile)await view.locator('.paths-fit').click();
+    if(isMobile)await expect(view.locator('.paths-frame')).toHaveClass(/show-all/);
     await expect(graph.locator('.path-more')).toHaveCount(routes.length);
     for(const [id,names,cn,en=cn] of routes){
       const edge=arrow(id);
@@ -629,11 +733,14 @@ test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
   await page.setViewportSize({width:1366,height:768});
   await show(page,'multimodal-paths');
   const graph=page.locator('.paths-frame svg');
-  const tabs=page.locator('.paths-wrap .era-tabs button');
+  const wrap=page.locator('.paths-wrap');
   for(const language of ['zh','en']) {
     if(language==='en')await page.locator('#lang-toggle').click();
-    for(const index of [4,0,5,6,4,1,5,6,4,2,5,6,4,3,5,6]){
-      await tabs.nth(index).click();
+    for(const year of mapYears)for(const layer of ['all','media','space']){
+      if(layer==='all')await mapYear(wrap,year).click();
+      await wrap.locator('.paths-'+layer).click();
+      const n=await graph.locator('.path-edge').count();
+      await expect(wrap.locator('.path-count')).toHaveText(n+(language==='zh'?' 条连接':' connections'));
       const blocked=await graph.evaluate(svg=>{
         const misses=[];
         for(const label of svg.querySelectorAll('.path-edge text')){
@@ -665,7 +772,7 @@ test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
         }
         return misses;
       });
-      expect(blocked).toEqual([]);
+      expect(blocked,language+' '+year+' '+layer).toEqual([]);
     }
   }
 });
@@ -673,13 +780,13 @@ test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
 test('each task follows the arrow tangent and the map can isolate inputs and outputs',async({page})=>{
   await show(page,'multimodal-paths');
   const view=page.locator('.paths-wrap');
-  const tabs=view.locator('.era-tabs button');
   const map=view.locator('svg');
   await expect(map).toHaveAttribute('data-year','2026');
   for (const lang of ['zh','en']) {
     if(lang==='en') await page.locator('#lang-toggle').click();
-    for (const i of [4,0,5,6,4,1,5,6,4,2,5,6,4,3,6,5]) {
-      await tabs.nth(i).click();
+    for(const year of mapYears)for(const layer of ['all','space','media']){
+      if(layer==='all')await mapYear(view,year).click();
+      await view.locator('.paths-'+layer).click();
       const errors=await map.evaluate(svg=>{
         const labels=[];
         // The nodes retain the same elliptical layout without drawing its outline.
@@ -705,7 +812,8 @@ test('each task follows the arrow tangent and the map can isolate inputs and out
           const reverse=svg.querySelector('[data-from="'+end+'"][data-to="'+start+'"] .path-stroke');
           const separated=!reverse || Math.hypot(tip.x-reverse.getPointAtLength(0).x,tip.y-reverse.getPointAtLength(0).y)>6;
           if(!separated||!group.dataset.task||line.getAttribute('marker-end')!=='url(#mp-'+group.dataset.level+')') labels.push(id);
-          if((getComputedStyle(line).strokeDasharray!=='none')!==(group.dataset.via==='true'))labels.push(id+' condition');
+          const pattern=group.dataset.mode==='tool'?'10px, 4px, 2px, 4px':group.dataset.via==='true'?'7px, 5px':'none';
+          if(getComputedStyle(line).strokeDasharray!==pattern)labels.push(id+' condition');
           if(group.dataset.level==='standard'){
             if(svg.dataset.year!=='Pre'){
               if(label||group.textContent.trim())labels.push(id+' has a conventional label');
@@ -732,7 +840,7 @@ test('each task follows the arrow tangent and the map can isolate inputs and out
       expect(errors).toEqual([]);
     }
   }
-  await expect(map.locator('.path-edge')).toHaveCount(14);
+  await expect(map.locator('.path-edge')).toHaveCount(15);
   for(const name of ['Whisper','Seed-TTS','Suno','Seed Audio'])await expect(map).toContainText(name);
   await view.locator('[data-node="image"]').click();
   await expect(view.locator('[data-from="image"][data-to="text"]')).toHaveClass(/related/);
