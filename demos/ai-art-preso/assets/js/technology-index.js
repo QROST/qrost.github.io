@@ -189,7 +189,7 @@
     lingbot: 'lingbot-world-2',
     'world-model-tracks': 'happyoyster genie4 atlas',
     'astra-blender': 'astra-blender codex-agent',
-    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native',
+    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive',
     'problem-map': [
       'machine-learning cnn-lenet max-pooling alexnet vgg vit yolo mask-rcnn sam sam2',
       'deepdream sketch-rnn nst srgan swinir art-sr gan dcgan archive-dreaming moma-unsupervised biggan ganbreeder energy-model ddpm ldm dit-flow cai',
@@ -298,10 +298,7 @@
     'SHARP':'Apple SHARP', 'SDVC':'Streamlined Dense Video Captioning',
     'YOLO26n':'NMS 非极大值抑制 non maximum suppression'
   };
-  T.lanes.push(
-    {id:'sound',zh:'声音',en:'Audio',color:'var(--lane-time)'},
-    {id:'code',zh:'代码',en:'Code',color:'var(--lane-language)'}
-  );
+  T.lanes.push({id:'code',zh:'代码',en:'Code',color:'var(--lane-language)'});
   T.selections = [];
   const page = numbers.get(map.id);
   for (const {year} of map.zh.eras) {
@@ -342,7 +339,7 @@
     const terms = [n.name,n.org,n.date,n.year,...(n.aliases||[]),...(n.related||[]).map(r=>r.name)];
     for (const lang of ['zh','en']) terms.push(...Object.values(n[lang]));
     if (n.consistency) terms.push('多图一致性 不变性 等变性 consistency invariance equivariance');
-    const track = T.problems.find(p=>p.id===n.problem);
+    const track = T.indexTopics.find(p=>p.id===n.problem);
     if (track) terms.push(track.zh.short,track.en.short,track.zh.question,track.en.question);
     keywords.set(n,terms.filter(Boolean).map(normalize).join('\n'));
   }

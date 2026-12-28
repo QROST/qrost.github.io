@@ -6,6 +6,7 @@
       { id: 'perception', zh: '感知', en: 'Perception', color: 'var(--lane-perception)' },
       { id: 'generation', zh: '生成', en: 'Generation', color: 'var(--lane-generation)' },
       { id: 'language', zh: '语言', en: 'Language', color: 'var(--lane-language)' },
+      { id: 'sound', zh: '声音', en: 'Audio', color: 'var(--lane-sound)' },
       { id: 'time', zh: '时间', en: 'Time / Motion', color: 'var(--lane-time)' },
       { id: 'spatial', zh: '空间', en: 'Spatial 3D', color: 'var(--lane-spatial)' },
       { id: 'world', zh: '世界', en: 'World / Action', color: 'var(--lane-world)' }
@@ -485,6 +486,20 @@
         en: { name: 'SAM 2', summary: 'The model propagates an object mask through video frames.', delta: 'Does the mask survive cuts and occlusion?' }
       },
       {
+        id: 'moshi', year: 2024, date: '2024.09', lane: 'sound', org: 'Kyutai',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2410.00037',
+        zh: { name: 'Moshi（全双工语音）', summary: '模型同时处理两路声音，一路是你说的话，一路是自己的回答。它在说话时仍能听到你插话。', delta: '模型正在介绍屋顶，你说「等等，看门口」。试着听它什么时候停下来。' },
+        en: { name: 'Moshi (full-duplex speech)', summary: 'Two parallel audio streams carry your voice and the model’s voice. It can hear you interrupt while it speaks, or acknowledge you as you talk.', delta: 'While it describes the roof, say “Wait, look at the door.” Listen for when it stops.' },
+        aliases: ['双流语音','边说边听','插话','重叠语音','parallel speech streams','barge-in','backchannel']
+      },
+      {
+        id: 'freeze-omni', year: 2024, date: '2024.11', lane: 'sound', org: 'Xiong Wang et al.',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2411.00774',
+        zh: { name: 'Freeze-Omni（语音接话）', summary: '保持语言模型的参数不动，另训练听和说的模块。对话时还要判断什么时候该停下来让人说。', delta: '「嗯」可能只是表示听懂了，「等一下」则常常意味着要打断。' },
+        en: { name: 'Freeze-Omni (duplex dialogue)', summary: 'The language model stays frozen while speech input and output modules are trained. The system also learns when to yield the floor.', delta: '“Mm-hmm” can invite the speaker to continue. “Hold on” usually asks them to stop.' },
+        aliases: ['语音打断','冻结语言模型','turn-taking','speech-to-speech']
+      },
+      {
         id: 'trellis', year: 2024, date: '2024.12', lane: 'spatial', org: 'Xiang et al.',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2412.01506',
         zh: { name: 'TRELLIS', summary: '同一份三维表示可以解码成网格、三维高斯或辐射场。', delta: '要修改轮廓或展示表面质感，你会选择哪种形式？' },
@@ -554,6 +569,13 @@
         aliases: ["Veo","Veo 3.1","Veo3.1","Google Veo","Fake Revit","建筑镜头","视频续写","首尾帧"]
       },
       {
+        id: 'ellsa', year: 2025, date: '2025.10', lane: 'sound', org: 'Siyin Wang et al.',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2510.16756',
+        zh: { name: 'ELLSA（听、看、说与行动）', summary: '机器人一边看桌面、一边动手，还能听见你改口，停下正在做的动作。', delta: '比如手刚伸向红色积木，你说「等等，换蓝色的」。' },
+        en: { name: 'ELLSA (listen, look, speak and act)', summary: 'A robot can keep watching the table and listening as it moves. A new instruction can interrupt its current action.', delta: 'Imagine saying “Wait, the blue one” while the robot reaches for the red block.' },
+        aliases: ['动作打断','机器人操作','SA-MoE','action barge-in','robot manipulation']
+      },
+      {
         id: 'marble-atlas', year: 2025, date: '2025.11', lane: 'spatial', org: 'World Labs',
         key: true, studioWork: false, url: 'https://worldlabs.ai/blog/marble-world-model',
         zh: { name: 'Marble（可漫游场景）', summary: '根据文字、图片或视频生成可探索的三维环境。', delta: '先摆好场景，再尝试不同的机位和取景。' },
@@ -564,6 +586,13 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2601.20540',
         zh: { name: 'LingBot-World（初版）', summary: '团队发布了可交互的视频世界模型和代码。', delta: '改变镜头方向，观察空间遮挡和远处景物的变化。' },
         en: { name: 'LingBot-World', summary: 'The team released an interactive video world model and code.', delta: 'Steer the camera and watch occlusions and distant scenery change.' }
+      },
+      {
+        id: 'personaplex', year: 2026, date: '2026.01', lane: 'sound', org: 'NVIDIA',
+        key: false, studioWork: false, url: 'https://research.nvidia.com/labs/adlr/personaplex/',
+        zh: { name: 'PersonaPlex（角色与音色）', summary: '在 Moshi 上继续训练。用文字设定角色，用一段录音指定音色，对话时仍能边说边听。', delta: '同一段展览导览，换一个角色，比较讲解的口吻和停顿。' },
+        en: { name: 'PersonaPlex (role and voice)', summary: 'Fine-tuned from Moshi, it takes a role description and a voice sample. It can still listen as it speaks.', delta: 'Try the same gallery tour with two roles. Compare the pacing and pauses.' },
+        aliases: ['PersonaPlex-7B','音色控制','角色控制','voice conditioning']
       },
       {
         id: 'seedance-2', year: 2026, date: '2026.02', lane: 'time', org: 'ByteDance Seed · 字节跳动',
@@ -585,6 +614,13 @@
         en: { name: 'HappyOyster', summary: 'Users can explore a scene or direct the action as video unfolds.', delta: 'Compare steering the camera with directing an event.' }
       },
       {
+        id: 'minicpm-o-45', year: 2026, date: '2026.04', lane: 'sound', org: 'OpenBMB · Junbo Cui et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2604.27393',
+        zh: { name: 'MiniCPM-o 4.5（全双工视听）', summary: '模型一边回答，一边接收摄像头画面和声音。画面发生变化时，它可以主动开口。', delta: '把建筑模型转到背面，背面的楼梯刚出现时，助手能看到吗？' },
+        en: { name: 'MiniCPM-o 4.5 (full-duplex vision and speech)', summary: 'The model keeps processing live video and sound as it answers. A change in the scene can prompt it to speak.', delta: 'Turn a model building around. Can the assistant notice the stairs as they come into view?' },
+        aliases: ['MiniCPM o 4.5','端侧视听','实时多模态','omnimodal','streaming video']
+      },
+      {
         id: 'cosmos3', year: 2026, date: '2026.05', lane: 'world', org: 'NVIDIA',
         key: false, studioWork: false, url: 'https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai',
         zh: { name: 'Cosmos 3（动作预测）', summary: '发布演示把视觉推理、场景生成和动作预测放进同一系统。', delta: '模拟里的动作能在真实空间里完成吗？' },
@@ -595,6 +631,13 @@
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2607.07534',
         zh: { name: 'LingBot-World 2.0', summary: '加入了更多角色动作和文字触发的场景事件。', delta: '改变一个事件，检查角色和背景能否保持连贯。' },
         en: { name: 'LingBot-World 2.0', summary: 'The follow-up model supports more actions and text-driven events.', delta: 'Change one event and check continuity in the character and setting.' }
+      },
+      {
+        id: 'gpt-live', year: 2026, date: '2026.07', lane: 'sound', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/introducing-gpt-live/',
+        zh: { name: 'GPT-Live（全双工对话）', summary: '你说到一半停下来想词，模型可以等一等，或者轻声应一句「嗯」，继续听你往下说。', delta: '模型开口以后，仍然听得见你补充的新要求。' },
+        en: { name: 'GPT-Live (full-duplex conversation)', summary: 'When you pause to find a word, the model can wait or say “mm-hmm” while you finish the thought.', delta: 'It continues listening for corrections after it starts to speak.' },
+        aliases: ['GPT-Live-1','语音应答','实时语音','backchannel']
       },
       {
         id: 'astra-blender', year: 2026, date: '2026.09', lane: 'spatial', org: 'OpenAI',
@@ -662,6 +705,27 @@
         key: true, studioWork: false, url: 'https://developers.tripo3d.ai/en/models/v3-5',
         zh: { name: 'Tripo H3.5（物体网格）', summary: '输入文字、一张或多张照片，生成带材质的物体网格。关掉贴图，就能检查雕花的实际起伏。', delta: '把木雕转到侧面，分辨哪些细节来自几何形状，哪些来自贴图。' },
         en: { name: 'Tripo H3.5', summary: 'Text, one image or several views can guide a textured object mesh. Hide the texture to inspect the relief.', delta: 'Rotate the carving to see which details change its silhouette.' }
+      },
+      {
+        id: 'skydive', year: 2026, date: '2026.12', lane: 'sound', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/meet-skydive/',
+        zh: { name: 'Skydive（边听边操作电脑）', summary: '你还在说「把标题挪到右上角」，它就能开始移动。看着屏幕补一句「再往左一点」，它能接着改。', delta: '这里同时进行的是接收指令和操作桌面。你可以在动作完成前改变要求。' },
+        en: { name: 'Skydive (voice-guided desktop actions)', summary: 'It can start moving a title while you describe the layout. As you watch, say “A little farther left” to adjust the result.', delta: 'Listening and desktop actions overlap. You can change the instruction while the action is underway.' },
+        aliases: ['语音控制电脑','边听边做','桌面操作','computer use','voice control','mid-task steering']
+      },
+      {
+        id: 'gpt-live-12', year: 2026, date: '2026.12', lane: 'sound', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/introducing-gpt-live-1-2/',
+        zh: { name: 'GPT-Live-1.2（全双工视频）', summary: '在 GPT-Live 的双向语音上加入实时画面。你指着图纸时，助手能边讲边看手指移到了哪里。', delta: '从平面图切到剖面图，观察回答会怎样跟着画面变化。' },
+        en: { name: 'GPT-Live-1.2 (full-duplex video)', summary: 'Live video joins the two-way audio stream. While describing a drawing, the assistant can see where your finger moves.', delta: 'Switch from a plan to a section and listen for how the explanation changes.' },
+        aliases: ['GPT-Live 1.2','实时视频理解','边看边说','live video understanding']
+      },
+      {
+        id: 'skydive-neo', year: 2026, date: '2026.12', lane: 'sound', org: 'Qize Yu et al.',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2612.36607',
+        zh: { name: 'Skydive-Neo（开源全双工桌面操作研究）', summary: '另一支研究团队让模型持续接收声音和屏幕画面，同时执行点击或输入。', delta: '这项独立研究保留语音中的停顿和重音，用来帮助模型理解操作指令。' },
+        en: { name: 'Skydive-Neo (open-source full-duplex computer use)', summary: 'An independent research team built an agent that continues to process speech and screen updates as it clicks or types.', delta: 'Its audio representation retains pauses and emphasis that can help guide a desktop action.' },
+        aliases: ['语音智能体','GUI agent','voice computer-use agent','CUA']
       },
       {
         id: 'martel', year: 2026, date: '2026.12', lane: 'spatial', org: 'World Labs',
@@ -766,9 +830,17 @@
         consistencyNote: 'Action-conditioned equivariance & persistence: turning away and looking back must preserve painted marks (Genie 3) and arches (LingBot 2)—or delegate state to code/engines (Astra + Blender).' } }
   ];
 
+  // P51–52 can explore topics beyond the nine questions on the P50 case map.
+  T.indexTopics = T.problems.concat({
+    id: 'duplex', lane: 'sound', posedYear: '2024',
+    zh: { short: '全双工交互', question: '助手正在回答或操作电脑时，你改了主意，它还能听见吗？' },
+    en: { short: 'Full duplex', question: 'How can an assistant keep listening and watching while it speaks or acts?' }
+  });
+
   // id:o = the question is first posed here. id:e = later optimization.
   // A trailing * marks work that relies on multi-view or spatio-temporal consistency.
   const tracks = {
+    duplex: 'moshi:o freeze-omni:e ellsa:e personaplex:e minicpm-o-45:e gpt-live:e skydive:e gpt-live-12:e skydive-neo:e',
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
     'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',

@@ -133,7 +133,7 @@ const chapters = {
 assert.deepEqual(slides.map(s => [s.act.id, s.id]),
   Object.entries(chapters).flatMap(([act, list]) => list.split(' ').map(id => [act, id])));
 const byId = new Map(slides.map(s => [s.id, s]));
-const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
+const {problems,problemGroups,indexTopics} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
 const {leaves} = window.AI_ART_PROBLEMS;
 assert.equal(leaves.length,32);
@@ -192,6 +192,7 @@ for(const l of leaves){
 for(const p of problems) assert.ok(leaves.some(l=>l.problem===p.id),'No tree leaf for '+p.id);
 assert.equal(problems.length,9);
 assert.equal(new Set(problems.map(p=>p.id)).size,9);
+assert.deepEqual(indexTopics.map(t=>t.id),[...problems.map(t=>t.id),'duplex']);
 assert.ok(problemGroups.length===3 && problemGroups.every(g=>g.zh && g.en));
 for(const p of problems){
   assert.ok(lanes.some(l=>l.id===p.lane) && problemGroups.some(g=>g.id===p.group) && p.posedYear,p.id);
@@ -200,9 +201,9 @@ for(const p of problems){
 assert.equal(problemGroups.find(g=>g.consistency).id,'spatiotemporal');
 assert.ok(problems.filter(p=>p.consistency).every(p=>p.group==='spatiotemporal'));
 for(const n of nodes){
-  assert.ok(problems.some(p=>p.id===n.problem) && ['origin','evolve'].includes(n.role),'Problem missing on '+n.id);
+  assert.ok(indexTopics.some(p=>p.id===n.problem) && ['origin','evolve'].includes(n.role),'Problem missing on '+n.id);
 }
-for(const p of problems) assert.ok(nodes.some(n=>n.problem===p.id && n.role==='origin'),'No origin for '+p.id);
+for(const p of indexTopics) assert.ok(nodes.some(n=>n.problem===p.id && n.role==='origin'),'No origin for '+p.id);
 const framework = ['cover','problem-map','tech-lineage','timeline-appendix'];
 for(const s of slides){
   if(framework.includes(s.id)) assert.ok(!s.problem,s.id);
@@ -237,6 +238,12 @@ for(const year of pathYears){
   }
 }
 assert.equal(selections.length,expectedSelections);
+const duplexIds=['moshi','freeze-omni','ellsa','personaplex','minicpm-o-45','gpt-live','skydive','gpt-live-12','skydive-neo'];
+for(const term of ['全双工','full-duplex','full duplex']){
+  assert.deepEqual(nodes.filter(search(term)).map(n=>n.id).sort(),[...duplexIds].sort(),term);
+}
+assert.ok(nodes.find(n=>n.id==='skydive').pages.includes(49));
+assert.ok(nodes.filter(n=>n.problem==='duplex').every(n=>n.lane==='sound'));
 // Keep the film in Refik Anadol's gallery, outside the technical timeline.
 for(const lang of ['zh','en']){
   assert.ok(byId.get('unsupervised')[lang].tabs.some(t=>t.exhibit?.title==='Large Nature Model'));
@@ -274,6 +281,8 @@ for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
 }
 for(const [from,to,kind] of [
+  ['moshi','personaplex','series'],['moshi','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
+  ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
   ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','meshy-75','capability'],
   ['meshy-75','tripo-h35','capability'],['seedance-2','hidream-video-11','capability'],

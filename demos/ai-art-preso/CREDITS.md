@@ -422,8 +422,16 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 [混元 3D 2.0](https://arxiv.org/abs/2501.12202) 用扩散 Transformer 生成几何形状，贴图由另一模型完成。[Meshy 7.5](https://www.meshy.ai/blog/meshy-7-5-launch) 展示低面数网格与法线烘焙。与 Tripo H3.5 之间的点线表示可比较物体网格的形状与表面细节。二维分支另列 [GPT-4o 生图](https://openai.com/index/introducing-4o-image-generation/) 与 [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit)，可结合第 40 页的指令改图试验阅读。
 
+### 全双工交互
+
+[Moshi](https://arxiv.org/abs/2410.00037) 将用户和模型的声音放在两条并行的音频流中处理。[PersonaPlex](https://research.nvidia.com/labs/adlr/personaplex/) 在 Moshi 上继续训练，加入角色与音色控制，详见 [NVIDIA 模型卡](https://huggingface.co/nvidia/personaplex-7b-v1)。[GPT-Live](https://openai.com/index/introducing-gpt-live/) 支持边听边说，[GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/) 将持续接收的输入扩展到视频。两组各自用实线连接。
+
+[MiniCPM-o 4.5](https://arxiv.org/abs/2604.27393) 把实时画面、语音和回复放在同一时间线上。[ELLSA](https://arxiv.org/abs/2510.16756) 演示机器人在动作中听取新指令。[Skydive](https://openai.com/index/meet-skydive/) 允许用户在桌面操作过程中改口，点线用于比较执行中接收反馈的能力。图中未指定 Skydive 使用的语音模型。Moshi、ELLSA 与 MiniCPM-o 4.5 按所引论文的第一版月份排列。
+
 ## 第 52 页 · AI 技术年表与索引
 
 年表中的日期对应条目所引的论文、书籍、技术发布、展览或工作室作品。Tripo 绘造社插画与海螺尺度试验按作品发表月排列。页码链接指向使用或讲解相关方法的课件页面。光流、单目深度和图像补绘等条目给出代表性论文，具体作品使用的模型版本以案例本身的记录为准。
 
 多模态选例沿用第 49 页各次更新的名称、用途和来源，按选用年份分组。一个模型用于不同任务时分别列出，逐年沿用同一项选择时仅收录一次。语音识别中的 [FunASR 和 Paraformer](https://arxiv.org/abs/2305.11013) 作为相关工具单列。技术谱系中的 [Vicuna 与 LLaVA](https://llava-vl.github.io/)、[GPT-3.5 与 ChatGPT](https://openai.com/index/chatgpt/) 和 [World Models 的 MDN-RNN](https://worldmodels.github.io/) 可按组件名检索。
+
+全双工交互的年表另收录 [Freeze-Omni](https://arxiv.org/abs/2411.00774) 与 [Skydive-Neo](https://arxiv.org/abs/2612.36607)。前者在冻结语言模型参数的情况下训练语音模块，后者是 Yu 等人独立开展的开源桌面操作研究。第 51、52 页的「全双工交互」按课件所选研究从 2024 年开始，年份对应这里展示的模型与案例。

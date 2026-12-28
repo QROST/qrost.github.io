@@ -27,7 +27,9 @@
   --lane-generation-dark: #f87171;
   --lane-language-light: #7652ad;
   --lane-language-dark: #c084fc;
+  --lane-sound-light: #a23569;
   --lane-time-light: #b37511;
+  --lane-sound-dark: #f797cb;
   --lane-time-dark: #fbbf24;
   --lane-spatial-light: #167b71;
   --lane-spatial-dark: #2dd4bf;
@@ -47,6 +49,7 @@
   --lane-perception: var(--lane-perception-light);
   --lane-generation: var(--lane-generation-light);
   --lane-language: var(--lane-language-light);
+  --lane-sound: var(--lane-sound-light);
   --lane-time: var(--lane-time-light);
   --lane-spatial: var(--lane-spatial-light);
   --lane-world: var(--lane-world-light);
@@ -70,6 +73,7 @@
     --lane-perception: var(--lane-perception-dark);
     --lane-generation: var(--lane-generation-dark);
     --lane-language: var(--lane-language-dark);
+    --lane-sound: var(--lane-sound-dark);
     --lane-time: var(--lane-time-dark);
     --lane-spatial: var(--lane-spatial-dark);
     --lane-world: var(--lane-world-dark);
@@ -90,6 +94,7 @@
     --lane-perception: light-dark(var(--lane-perception-light), var(--lane-perception-dark));
     --lane-generation: light-dark(var(--lane-generation-light), var(--lane-generation-dark));
     --lane-language: light-dark(var(--lane-language-light), var(--lane-language-dark));
+    --lane-sound: light-dark(var(--lane-sound-light), var(--lane-sound-dark));
     --lane-time: light-dark(var(--lane-time-light), var(--lane-time-dark));
     --lane-spatial: light-dark(var(--lane-spatial-light), var(--lane-spatial-dark));
     --lane-world: light-dark(var(--lane-world-light), var(--lane-world-dark));
@@ -111,6 +116,7 @@
   --lane-perception: var(--lane-perception-dark);
   --lane-generation: var(--lane-generation-dark);
   --lane-language: var(--lane-language-dark);
+  --lane-sound: var(--lane-sound-dark);
   --lane-time: var(--lane-time-dark);
   --lane-spatial: var(--lane-spatial-dark);
   --lane-world: var(--lane-world-dark);
@@ -131,6 +137,7 @@
   --lane-perception: var(--lane-perception-light);
   --lane-generation: var(--lane-generation-light);
   --lane-language: var(--lane-language-light);
+  --lane-sound: var(--lane-sound-light);
   --lane-time: var(--lane-time-light);
   --lane-spatial: var(--lane-spatial-light);
   --lane-world: var(--lane-world-light);

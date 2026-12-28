@@ -2649,8 +2649,9 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(66);
+    await expect(nodes).toHaveCount(73);
     for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
+      'moshi','personaplex','ellsa','minicpm-o-45','gpt-live','gpt-live-12','skydive',
       'gpt-image-native','qwen-image-edit','seedance-1','seedance-2','veo-3-1','meshy-75','hunyuan3d-2',
       'marble-atlas','atlas','martel','frameboy','triposr','tripo-h35','hidream-video-11','hidream-a1'])
       await expect(chart.locator('[data-point="'+id+'"]')).toHaveCount(1);
@@ -3087,6 +3088,12 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   const chart=page.locator('#slide-tech-lineage');
   const select=chart.locator('.lineage-problem-select');
   const faint=key=>expect(chart.locator('[data-point="'+key+'"]'));
+  await select.selectOption('duplex');
+  await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(7);
+  await faint('skydive').not.toHaveClass(/faint/);
+  await chart.locator('[data-point="skydive"]').click();
+  await expect(chart.locator('.lineage-source')).toHaveAttribute('href','https://openai.com/index/meet-skydive/');
+  await expect(chart.locator('.lineage-detail')).toContainText('再往左一点');
   await select.selectOption('video');
   await faint('sora').not.toHaveClass(/faint/);
   await faint('gan').toHaveClass(/faint/);
@@ -3116,6 +3123,12 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await show(page,'timeline-appendix');
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
+  await toolbar.locator('select').first().selectOption('duplex');
+  await expect(nodes).toHaveCount(9);
+  await page.getByRole('searchbox').fill('P51 full duplex');
+  await expect(nodes).toHaveCount(7);
+  await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(1);
+  await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
   await expect(nodes).toHaveCount(11);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();

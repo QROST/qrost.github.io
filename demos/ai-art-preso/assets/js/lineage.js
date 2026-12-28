@@ -23,6 +23,13 @@
     const n=records.get(id);
     point(id,n.lane,y,label,n.zh.summary,n.en.summary,below,anchor);
   }
+  milestone('moshi',-195,'Moshi');
+  milestone('personaplex',-195,'PersonaPlex');
+  milestone('gpt-live',-75,'GPT-Live');
+  milestone('gpt-live-12',-75,'GPT-Live-1.2',false,'end');
+  milestone('minicpm-o-45',-15,'MiniCPM-o 4.5');
+  milestone('ellsa',43,'ELLSA',false,'start');
+  milestone('skydive',43,'Skydive',false,'end');
   point('cnn-lenet','perception',63,['早期 CNN','Early CNN'],'卷积核在图像上移动，同一组权重能识别不同位置的笔画。','A convolutional filter recognizes a stroke in different parts of a page.');
   point('alexnet','perception',63,'AlexNet','用更深的卷积网络和 GPU 训练，让机器从手写数字识别走向大规模照片分类。','Deeper convolutional networks trained on GPUs classified photos across a thousand categories.');
   point('vgg','perception',102,'VGG','加深卷积网络，学习从边缘到物体的多层特征。后来的风格迁移会读取这些特征。','Stacks of small convolutional filters capture features at multiple depths. Style transfer later reused them.');
@@ -116,6 +123,15 @@
   capability('llava','gpt4o-gemini15','H1304 C1326 -75 1314 -135 1338 -135');
   capability('chatgpt-flamingo','gemini','C1200 -75 1178 -15 1213 -15');
   edge('gemini','project-astra','',true);
+  // Two documented continuations. Comparisons do not claim shared weights
+  // or a specific speech model behind the Skydive desktop interface.
+  edge('moshi','personaplex');
+  capability('moshi','gpt-live','H1376 C1468 -195 1435 -75 1504 -75');
+  edge('gpt-live','gpt-live-12');
+  capability('project-astra','ellsa','C1408 -15 1380 43 1432 43');
+  capability('ellsa','minicpm-o-45','H1495 C1521 43 1499 -15 1523 -15');
+  capability('minicpm-o-45','gpt-live-12','H1650 C1712 -15 1692 -75 1754 -75');
+  capability('ellsa','skydive');
   edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
   edge('sam','sam2');
@@ -169,9 +185,9 @@
   const ids = new Map(points.map(p=>[p.id,p]));
   // Language rows sit above the image branches. Preserve the year axis
   // and the original drawing coordinates for the remaining branches.
-  const X=1850,top=-177,bottom=711;
+  const X=1850,top=-237,bottom=711;
   const color = lane=>'var(--lane-'+lane+')';
-  const problemList=history.problems||[];
+  const problemList=history.indexTopics;
   function mount(body,en,options={}) {
     const lang=en?'en':'zh';
     const t=(zh,eng)=>en?eng:zh;
@@ -233,6 +249,7 @@
       draw('line',{x1:x,x2:x+22,y1:y-6,y2:y-6,stroke:'currentColor','stroke-width':4},g);
       draw('text',{x:x+32,y},g,t(zh,eng));
     }
+    tag(36,-189,'sound','全双工交互 · Full duplex','Full-duplex interaction');
     tag(36,-129,'language','大语言模型 · LLM','Large language models · LLM');
     tag(36,-60,'language','视觉语言模型 · VLM','Vision-language models · VLM');
     tag(36,220,'generation','对抗生成','Adversarial training');
@@ -241,6 +258,8 @@
     tag(36,628,'world','世界模型','World models');
     tag(36,126,'perception','图像识别与风格','Recognition & style');
     const tips=[
+      [390,-189,'边说边听，边做边听。你可以随时改口。','The assistant keeps listening while it speaks or acts. You can change your mind mid-task.'],
+      [1580,28,'边听边操作','Listen and act'],
       [390,-129,'预测下一个词 → 读示例 → 多轮对话','Next-token prediction → examples → dialogue'],
       [390,-60,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
       [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels'],[742,278,'无配对转换','Unpaired translation'],

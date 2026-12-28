@@ -788,7 +788,7 @@
     var allProblemOpt = el('option', '', ui.tlAllProblems);
     allProblemOpt.value = 'all';
     problemSelect.appendChild(allProblemOpt);
-    problemList.forEach(function (p) {
+    timelineData.indexTopics.forEach(function (p) {
       var opt = el('option', '', p[state.lang].short);
       opt.value = p.id;
       problemSelect.appendChild(opt);
@@ -929,7 +929,7 @@
         metaCol.appendChild(el('span', 'tl-tag', n.date + ' · ' + (state.lang === 'en' ? lane.en : lane.zh)));
         metaCol.appendChild(el('h3', '', copy.name));
         metaCol.appendChild(el('span', 'tl-org', n.org));
-        var track = problemById(n.problem);
+        var track = timelineData.indexTopics.find(p=>p.id===n.problem);
         var badges = el('div', 'tl-badges');
         if (track) badges.appendChild(el('span', 'tl-badge is-problem', track[state.lang].short));
         if (n.role === 'origin') badges.appendChild(el('span', 'tl-badge is-origin', ui.tlOriginBadge));
