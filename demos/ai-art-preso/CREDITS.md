@@ -418,6 +418,10 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 智象的[图像接口](https://hiharness.ai/docs/hidream_o/image/image_request.html)列出 HiDream-O1-Image-2，年表采用接口文档的更新月份。[视频接口](https://hiharness.ai/docs/hidream_o/video/video_request.html)列出 HiDream-O1-Video-1.1。团队的[12 月技术报告](https://arxiv.org/abs/2612.22396)分别介绍了生成连贯视频的 O1-Video 和通过程序维护世界状态的 HiDream-A1。
 
+[Seedance 1.0 技术报告](https://arxiv.org/abs/2506.09113)记录了扩散 Transformer 和多镜头生成。[Seedance 2.0](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch) 展示文字、图片、视频与音频如何组合成参考。两代之间用实线。第 43 页的 [Veo 3.1](https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/) 与 Sora、HiDream 按视频生成任务对照。
+
+[混元 3D 2.0](https://arxiv.org/abs/2501.12202) 用扩散 Transformer 生成几何形状，贴图由另一模型完成。[Meshy 7.5](https://www.meshy.ai/blog/meshy-7-5-launch) 展示低面数网格与法线烘焙。与 Tripo H3.5 之间的点线表示可比较物体网格的形状与表面细节。二维分支另列 [GPT-4o 生图](https://openai.com/index/introducing-4o-image-generation/) 与 [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit)，可结合第 40 页的指令改图试验阅读。
+
 ## 第 52 页 · AI 技术年表与索引
 
 年表中的日期对应条目所引的论文、书籍、技术发布、展览或工作室作品。Tripo 绘造社插画与海螺尺度试验按作品发表月排列。页码链接指向使用或讲解相关方法的课件页面。光流、单目深度和图像补绘等条目给出代表性论文，具体作品使用的模型版本以案例本身的记录为准。

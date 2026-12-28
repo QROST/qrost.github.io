@@ -268,6 +268,17 @@ for(const e of tree.edges){
 for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
 }
+for(const [from,to,kind] of [
+  ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
+  ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','meshy-75','capability'],
+  ['meshy-75','tripo-h35','capability'],['seedance-2','hidream-video-11','capability'],
+  ['veo-3-1','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
+  ['qwen-image-edit','hidream-image-2','capability']
+]){
+  const link=tree.edges.find(e=>e.from===from&&e.to===to);
+  assert.ok(link,'Missing P51 connection '+from+' to '+to);
+  assert.equal(link.capability?'capability':link.related?'related':'series',kind,from+' to '+to);
+}
 assert.equal(milestones.get('gpt-63-astra').label,'GPT-6.3 Astra');
 assert.ok(tree.points.every(p=>!/blender/i.test([p.label,p.zh,p.en].join(' '))));
 const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];

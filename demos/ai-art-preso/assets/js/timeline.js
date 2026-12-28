@@ -497,6 +497,13 @@
         en: { name: 'Cosmos', summary: 'The platform uses video generation to simulate physical scenes.', delta: 'Compare visibility in simulated driving scenes under different weather conditions.' }
       },
       {
+        id: 'hunyuan3d-2', year: 2025, date: '2025.01', lane: 'spatial', org: 'Tencent · 腾讯混元',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2501.12202',
+        zh: { name: '混元 3D 2.0（形状与贴图）', summary: '看一张椅子照片，Hunyuan3D-DiT 先生成椅子的形状，Hunyuan3D-Paint 再把木纹贴到表面。', delta: '也可以把手工建好的网格交给贴图模型，单独改变表面材质。' },
+        en: { name: 'Hunyuan3D 2.0 (shape and texture)', summary: 'Given a chair photo, Hunyuan3D-DiT builds the shape. Hunyuan3D-Paint then adds the wood grain.', delta: 'The texture model can also paint a mesh made by hand.' },
+        aliases: ["混元3D","腾讯","形状生成","纹理生成"]
+      },
+      {
         id: 'vggt', year: 2025, date: '2025.03', lane: 'spatial', org: 'Oxford / Meta',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2503.11651',
         zh: { name: 'VGGT（视觉几何基础模型）', summary: '预测相机参数、深度和三维点图，跟踪同一点在各张照片里的二维位置。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
@@ -513,6 +520,13 @@
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2506.09985',
         zh: { name: 'V-JEPA 2', summary: '先看大量视频，再用机器人操作记录学习动作对场景的影响。', delta: '给定机械臂的动作，模型可以预测接下来场景特征的变化。' },
         en: { name: 'V-JEPA 2', summary: 'Video pretraining precedes action-conditioned learning on robot trajectories.', delta: 'Given a robot arm movement, the model can predict how scene features will change.' }
+      },
+      {
+        id: 'seedance-1', year: 2025, date: '2025.06', lane: 'time', org: 'ByteDance Seed · 字节跳动',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2506.09113',
+        zh: { name: 'Seedance 1.0（多镜头生成）', summary: '从一段文字或一张图出发，一次生成多个镜头。比如从建筑全景切到门口特写。', delta: '切镜前后，门框的颜色和入口的位置还能对上吗？' },
+        en: { name: 'Seedance 1.0 (multi-shot video)', summary: 'One prompt or image can guide several shots in a single clip, from a wide view of a building to a close-up of its entrance.', delta: 'Does the doorway keep its color and position across the cut?' },
+        aliases: ["多镜头","视频生成","DiT"]
       },
       {
         id: 'genie3', year: 2025, date: '2025.08', lane: 'world', org: 'Google DeepMind',
@@ -533,6 +547,13 @@
         en: { name: 'Dreamer 4', summary: 'An agent practices in a game world learned from videos.', delta: 'Test the agent in the game to see which skills transfer.' }
       },
       {
+        id: 'veo-3-1', year: 2025, date: '2025.10', lane: 'time', org: 'Google DeepMind',
+        key: true, studioWork: true, url: 'https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/',
+        zh: { name: 'Veo 3.1（参考图与视频续写）', summary: '用参考图指定画面里的对象，给出首尾两帧生成中间的动作，或让已有片段继续往下演。', delta: '在 Fake Revit 的八个镜头里，跟着镜头移动看玻璃转角和屋架的连接处。' },
+        en: { name: 'Veo 3.1 (references and video extension)', summary: 'Reference images guide subjects. A first and last frame can guide the motion between them. An existing clip can also be extended.', delta: 'In the eight Fake Revit shots, follow the glass corners and roof joints as the camera moves.' },
+        aliases: ["Veo","Veo 3.1","Veo3.1","Google Veo","Fake Revit","建筑镜头","视频续写","首尾帧"]
+      },
+      {
         id: 'marble-atlas', year: 2025, date: '2025.11', lane: 'spatial', org: 'World Labs',
         key: true, studioWork: false, url: 'https://worldlabs.ai/blog/marble-world-model',
         zh: { name: 'Marble（可漫游场景）', summary: '根据文字、图片或视频生成可探索的三维环境。', delta: '先摆好场景，再尝试不同的机位和取景。' },
@@ -543,6 +564,13 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2601.20540',
         zh: { name: 'LingBot-World（初版）', summary: '团队发布了可交互的视频世界模型和代码。', delta: '改变镜头方向，观察空间遮挡和远处景物的变化。' },
         en: { name: 'LingBot-World', summary: 'The team released an interactive video world model and code.', delta: 'Steer the camera and watch occlusions and distant scenery change.' }
+      },
+      {
+        id: 'seedance-2', year: 2026, date: '2026.02', lane: 'time', org: 'ByteDance Seed · 字节跳动',
+        key: true, studioWork: false, url: 'https://seed.bytedance.com/en/blog/seedance-2-0-official-launch',
+        zh: { name: 'Seedance 2.0（多种参考素材）', summary: '用照片定构图，用视频示范镜头怎么走，用音频给出节奏，再写一句指令生成带声音的画面。', delta: '保留同一张立面照片，换一段运镜参考，比较两次经过入口的路线。' },
+        en: { name: 'Seedance 2.0 (mixed references)', summary: 'A photo can guide composition, a video can demonstrate camera movement and audio can set the rhythm. A text instruction brings them together in a clip with sound.', delta: 'Keep the façade photo and switch the camera reference. Compare the two paths past the entrance.' },
+        aliases: ["多模态参考","运镜","音画生成"]
       },
       {
         id: 'leworldmodel', year: 2026, date: '2026.03', lane: 'world', org: 'Maes et al.',
@@ -609,6 +637,13 @@
         key: false, studioWork: false, url: 'https://hiharness.ai/docs/hidream_o/image/image_request.html',
         zh: { name: 'HiDream-O1-Image-2（文字生图）', summary: '用文字描述房间、光线和机位，生成一张静态图像。', delta: '保留房间和机位的描述，把清晨改成傍晚，对比光线。' },
         en: { name: 'HiDream-O1-Image-2', summary: 'Describe a room, its lighting and the camera position to generate a still image.', delta: 'Keep the room and viewpoint in the prompt and change morning to dusk.' }
+      },
+      {
+        id: 'meshy-75', year: 2026, date: '2026.11', lane: 'spatial', org: 'Meshy',
+        key: true, studioWork: false, url: 'https://www.meshy.ai/blog/meshy-7-5-launch',
+        zh: { name: 'Meshy 7.5（高模与低模）', summary: '开启低面数选项，一次得到精细和轻量两版网格。细小的凹凸从高模烘焙到低模的法线贴图里。', delta: '转动光源看雕花的明暗，再从侧面看低模的轮廓。哪些细节只在光影里？' },
+        en: { name: 'Meshy 7.5 (high and low poly)', summary: 'The low-poly option generates a detailed mesh and a lighter one. A baked normal map carries fine surface relief to the lighter mesh.', delta: 'Move a light across the carving, then check its silhouette. Which details appear only in the shading?' },
+        aliases: ["高低模","减面","低多边形","法线烘焙","normal map baking"]
       },
       {
         id: 'gpt-63-astra', year: 2026, date: '2026.12', lane: 'language', org: 'OpenAI',
@@ -746,8 +781,8 @@
     'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e',
     'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e hidream-image-2:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
-    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e* tripo-h35:e* martel:e*',
-    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* hidream-video-11:e*',
+    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e*',
+    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e*',
     world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));

@@ -139,13 +139,7 @@
       url:"https://openai.com/index/introducing-codex/",
       zh:{"name":"Codex（编程代理）","summary":"给出一项任务，Codex 可以阅读项目文件、修改代码，再运行程序检查结果。","delta":"在后来的 Garden House 案例里，Astra 借助 Codex 修改建模脚本，渲染后再检查房间和光线。"},
       en:{"name":"Codex (coding agent)","summary":"Given a task, Codex can read project files, edit code and run checks on the result.","delta":"In the later Garden House study, Astra used Codex to revise a modeling script and inspect the rooms and lighting in fresh renders."},
-      aliases:["Codex","OpenAI Codex","coding agent","编程代理","代码生成","代码智能体","Garden House"] },
-    { id:"veo-3-1", date:"2025.10", year:2025, lane:"time", problem:"video", role:"evolve",
-      org:"Google DeepMind", studioWork:true, consistency:true,
-      url:"https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/",
-      zh:{"name":"Veo 3.1（参考图与视频续写）","summary":"用参考图指定画面里的对象，给出首尾两帧生成中间的动作，或让已有片段继续往下演。","delta":"在 Fake Revit 的八个镜头里，跟着镜头移动看玻璃转角和屋架的连接处。"},
-      en:{"name":"Veo 3.1 (references and video extension)","summary":"Reference images guide subjects. A first and last frame can guide the motion between them. An existing clip can also be extended.","delta":"In the eight Fake Revit shots, follow the glass corners and roof joints as the camera moves."},
-      aliases:["Veo","Veo 3.1","Veo3.1","Google Veo","Fake Revit","建筑镜头","视频续写","首尾帧"] }
+      aliases:["Codex","OpenAI Codex","coding agent","编程代理","代码生成","代码智能体","Garden House"] }
   );
   T.nodes.sort((a,b)=>a.date.localeCompare(b.date));
 
@@ -201,7 +195,7 @@
     lingbot: 'lingbot-world-2',
     'world-model-tracks': 'happyoyster genie4 atlas',
     'astra-blender': 'astra-blender codex-agent',
-    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent',
+    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native',
     'problem-map': [
       'machine-learning cnn-lenet max-pooling alexnet vgg vit yolo mask-rcnn sam sam2',
       'deepdream sketch-rnn nst srgan swinir art-sr gan dcgan large-nature-model archive-dreaming moma-unsupervised biggan ganbreeder energy-model ddpm ldm dit-flow cai',

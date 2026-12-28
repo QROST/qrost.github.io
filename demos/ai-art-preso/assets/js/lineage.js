@@ -13,11 +13,11 @@
   }
   const points=[];
   // Y is the branch height. Labels sit above or below a point without altering its year.
-  function point(id,lane,y,label,zh,en,below=false,anchor='middle') {
+  function point(id,lane,y,label,zh,en,below=false,anchor='middle',dx=0) {
     const ref=records.get(id);
     if(!ref)throw new Error('Missing lineage source '+id);
     const month=Number(ref.date.split('.')[1]);
-    points.push({id,lane,x:time(ref.year,month),year:ref.year,date:ref.date,url:ref.url,y,label,zh,en,below,anchor});
+    points.push({id,lane,x:time(ref.year,month),year:ref.year,date:ref.date,url:ref.url,y,label,zh,en,below,anchor,dx});
   }
   function milestone(id,y,label,below=false,anchor='middle'){
     const n=records.get(id);
@@ -44,8 +44,8 @@
   milestone('gpt-63-astra',-135,'GPT-6.3 Astra',false,'end');
   point('chatgpt-flamingo','language',-75,'Flamingo','把视觉网络接到语言模型上。给几组图片和答案做示范，它就能照样回答下一张图的问题。','Flamingo connects a vision network to a language model. A few example images and answers guide its reply about a new image.');
   point('llava','language',-75,'LLaVA','一张图先经过 CLIP 的视觉编码器。投影层把图像特征转成 Vicuna 语言模型能读的输入，供它回答问题。','A projection layer maps features from CLIP’s image encoder into inputs that the Vicuna language model can use to answer questions.');
-  point('gemini','language',-15,'Gemini','Google 让同一个模型一起学习文字、图片、声音和视频，可以对照图表和文字回答问题。','Google trained Gemini on text, images, audio and video. It can answer questions by reading a chart alongside its caption.');
-  point('project-astra','language',-15,'Project Astra','Google 基于 Gemini 开发的助手原型。它结合连续画面和语音，能回答你刚刚把眼镜放在哪儿了。','Google’s Gemini-based assistant prototype combines live video and speech. It can recall where you just put your glasses.',false,'start');
+  point('gemini','language',-15,'Gemini','Google 让同一个模型一起学习文字、图片、声音和视频，可以对照图表和文字回答问题。','Google trained Gemini on text, images, audio and video. It can answer questions by reading a chart alongside its caption.',false,'middle',-30);
+  point('project-astra','language',-15,'Project Astra','Google 基于 Gemini 开发的助手原型。它结合连续画面和语音，能回答你刚刚把眼镜放在哪儿了。','Google’s Gemini-based assistant prototype combines live video and speech. It can recall where you just put your glasses.',false,'middle',-16);
   point('vit','language',43,'ViT','把图片切成一串小块，交给 Transformer 做图像分类。','An image becomes a sequence of patches for a Transformer classifier.');
   point('sam','perception',43,'SAM','用 ViT 提取图像特征，再用点或方框指定要分割的物体。','A ViT encodes an image. A prompt such as a point or box selects an object to segment.');
   point('sam2','perception',43,'SAM 2','加入跨帧记忆，把提示式分割从图片扩展到视频。','Memory across frames extends promptable segmentation from stills to video.');
@@ -57,13 +57,20 @@
   point('diffusion-2015','generation',388,['扩散模型','Diffusion'],'先逐步加噪，再训练模型学习逆过程，从噪声中生成样本。','Gradually add noise and learn a reverse process that generates samples from noise.');
   point('ddpm','generation',388,'DDPM','训练网络预测加入图像的噪声，再逐步去噪生成图像。','A network predicts the noise added to an image, then removes noise step by step.');
   point('ldm','generation',326,['潜空间扩散','Latent diffusion'],'先用自编码器压缩图片，再在潜空间里完成扩散去噪。','An autoencoder compresses an image before a diffusion model denoises it in latent space.');
-  point('stable-diffusion','generation',255,'Stable Diffusion','把潜空间扩散用于文字生成图片。早期公开版本使用 CLIP 的文本编码器。','Stable Diffusion uses latent diffusion for text-to-image generation. Early releases used a CLIP text encoder.');
-  point('dit-flow','generation',388,'DiT','把潜空间扩散中的 U-Net 换成处理图块的 Transformer。','DiT replaces the U-Net of a latent diffusion model with a Transformer operating on patches.');
-  point('sora','time',388,'Sora','把视频压缩为跨越空间和时间的图块，用扩散 Transformer 生成连续画面。','Sora uses a diffusion Transformer on patches spanning both space and time to generate video.');
-  milestone('hidream-image-2',255,'HiDream-O1-Image-2');
-  milestone('hidream-video-11',388,'HiDream-O1-Video-1.1',false,'end');
-  milestone('triposr',326,'TripoSR');
-  milestone('tripo-h35',326,'Tripo H3.5',false,'end');
+  point('stable-diffusion','generation',255,'Stable Diffusion','把潜空间扩散用于文字生成图片。早期公开版本使用 CLIP 的文本编码器。','Stable Diffusion uses latent diffusion for text-to-image generation. Early releases used a CLIP text encoder.',false,'middle',-60);
+  point('dit-flow','generation',374,'DiT','把潜空间扩散中的 U-Net 换成处理图块的 Transformer。','DiT replaces the U-Net of a latent diffusion model with a Transformer operating on patches.');
+  point('sora','time',374,'Sora','把视频压缩为跨越空间和时间的图块，用扩散 Transformer 生成连续画面。','Sora uses a diffusion Transformer on patches spanning both space and time to generate video.');
+  milestone('gpt-image-native',104,['GPT-4o 生图','GPT-4o Image'],false,'start');
+  milestone('qwen-image-edit',166,'Qwen-Image-Edit');
+  milestone('hidream-image-2',104,'HiDream-O1-Image-2');
+  milestone('hunyuan3d-2',235,['混元 3D 2.0','Hunyuan3D 2.0']);
+  milestone('meshy-75',235,'Meshy 7.5');
+  milestone('triposr',301,'TripoSR',true);
+  milestone('tripo-h35',301,'Tripo H3.5',true,'end');
+  milestone('veo-3-1',374,'Veo 3.1');
+  milestone('seedance-1',420,'Seedance 1.0',false,'end');
+  milestone('seedance-2',420,'Seedance 2.0',true,'start');
+  milestone('hidream-video-11',374,'HiDream-O1-Video-1.1',true,'end');
   point('photo-tour','spatial',494,'Photo Tourism','从多张照片的对应点估算相机位置，恢复稀疏的三维点。','Matching points in multiple photographs reveals the camera poses and a sparse 3D point cloud.');
   point('colmap','spatial',494,'COLMAP','同样使用运动恢复结构（SfM），从多视角照片估算相机位姿和稀疏点云。','Structure from motion (SfM) estimates camera poses and a sparse point cloud from overlapping photos.');
   point('nerf','spatial',464,'NeRF','已知照片的拍摄位姿后，用神经网络表示空间中各处的颜色和密度。','With known camera poses, a neural field describes colour and density throughout the scene.');
@@ -108,7 +115,7 @@
   capability('gpt3','chatgpt-flamingo','H1020 C1072 -135 1076 -75 1132 -75');
   edge('clip','llava','H1110 C1174 -15 1194 -75 1242 -75',true);
   capability('llava','gpt4o-gemini15','H1304 C1326 -75 1314 -135 1338 -135');
-  capability('chatgpt-flamingo','gemini','C1210 -75 1212 -15 1246 -15');
+  capability('chatgpt-flamingo','gemini','C1200 -75 1178 -15 1213 -15');
   edge('gemini','project-astra','',true);
   edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
@@ -122,15 +129,26 @@
   edge('diffusion-2015','ddpm');
   edge('ddpm','ldm','C1039 388 1039 326 1060 326');
   edge('ldm','stable-diffusion','C1124 326 1124 255 1151 255');
-  edge('stable-diffusion','lora-sd','C1218 255 1210 183 1246 183',true);
-  edge('stable-diffusion','controlnet-lora','C1201 255 1212 280 1240 280');
-  edge('ldm','dit-flow','C1124 326 1124 388 1151 388');
-  edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 388 1142 388',true);
-  edge('dit-flow','sora','',true);
-  capability('stable-diffusion','hidream-image-2','C1214 255 1197 218 1247 218 H1430 C1503 218 1492 255 1568 255');
-  capability('sora','hidream-video-11');
-  capability('3d-gan','triposr','H648 C683 220 654 299 731 299 H995 C1043 299 1038 350 1096 350 H1216 C1275 350 1264 326 1330 326',true);
+  edge('stable-diffusion','lora-sd','C1237 255 1216 183 1246 183',true);
+  edge('stable-diffusion','controlnet-lora','C1190 255 1195 280 1228 280');
+  edge('ldm','dit-flow','C1124 326 1124 374 1151 374');
+  edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 374 1142 374',true);
+  edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1422 -110 1422 -54 V81 Q1422 104 1432 104');
+  capability('gpt-image-native','hidream-image-2');
+  capability('stable-diffusion','qwen-image-edit','C1214 255 1197 218 1247 218 H1328 C1373 218 1363 166 1427 166');
+  capability('qwen-image-edit','hidream-image-2','H1550 C1627 166 1613 104 1690 104');
+  // Mesh and video peers share tasks. Only documented methods and series get arrows.
+  capability('3d-gan','triposr','H648 C683 220 654 299 731 299 H995 C1043 299 1038 333 1096 333 H1190 C1257 333 1250 301 1330 301',true);
+  edge('dit-flow','hunyuan3d-2','H1220 C1310 374 1288 235 1424 235',true);
+  capability('hunyuan3d-2','meshy-75');
   capability('triposr','tripo-h35');
+  capability('meshy-75','tripo-h35','C1758 235 1742 301 1771 301');
+  edge('dit-flow','sora','',true);
+  edge('dit-flow','seedance-1','H1212 C1288 374 1262 420 1346 420',true);
+  edge('seedance-1','seedance-2');
+  capability('sora','veo-3-1');
+  capability('veo-3-1','hidream-video-11');
+  capability('seedance-2','hidream-video-11','H1549 C1602 420 1573 374 1631 374');
   edge('photo-tour','colmap','',true);
   edge('colmap','nerf','H721 C810 494 827 464 886 464',true);
   edge('colmap','3dgs','H721 C808 494 817 523 890 523',true);
@@ -229,8 +247,8 @@
       [390,-129,'预测下一个词 → 读示例 → 多轮对话','Next-token prediction → examples → dialogue'],
       [390,-60,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
       [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels'],[742,278,'无配对转换','Unpaired translation'],
-      [773,246,'大规模训练','Scaling up'],[1290,286,'线稿控制','Line control'],[1290,189,'小样本适配','Adaptation'],
-      [1440,373,'视频生成','Video synthesis'],[1440,311,'物体网格','Object meshes']
+      [773,246,'大规模训练','Scaling up'],[1182,301,'线稿控制','Line control'],[1121,160,'小样本适配','Adaptation'],
+      [1517,359,'视频生成','Video synthesis'],[1466,286,'物体网格','Object meshes']
     ];
     for(const [x,y,zh,eng] of tips)if(zh)draw('text',{x,y,class:'lineage-hint'},labels,t(zh,eng));
     const buttons=draw('g',{},svg);
@@ -242,10 +260,10 @@
       g.style.setProperty('--tone',color(p.lane));
       draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
-      const textX=p.anchor==='end'?Math.min(p.x+40,X-10):p.anchor==='start'?p.x-14:p.x;
+      const textX=p.anchor==='end'?Math.min(p.x+40,X-10):p.anchor==='start'?p.x-14:p.x+p.dx;
       draw('text',{x:textX,y:p.y+(p.below?31:-15),'text-anchor':p.anchor},g,name);
-      const targetWidth=Math.max(56,Math.min(244,Array.from(name).reduce((n,c)=>n+(/[\u4e00-\u9fff]/.test(c)?21:12),8)));
-      const hitX=p.anchor==='end'?textX-targetWidth:p.anchor==='start'?textX:p.x-targetWidth/2;
+      const targetWidth=Math.max(56,Math.min(244,Array.from(name).reduce((n,c)=>n+(/[\u4e00-\u9fff]/.test(c)?21:/[ ._iljrt-]/.test(c)?6:12),8)));
+      const hitX=p.anchor==='end'?textX-targetWidth:p.anchor==='start'?textX:textX-targetWidth/2;
       draw('rect',{x:hitX,y:p.y-(p.below?11:37),width:targetWidth,height:50,rx:6,class:'lineage-hit'},g);
       const choose=()=>select(selected===p.id?null:p.id);
       g.addEventListener('click',choose);

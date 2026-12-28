@@ -2649,8 +2649,9 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(60);
+    await expect(nodes).toHaveCount(67);
     for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
+      'gpt-image-native','qwen-image-edit','seedance-1','seedance-2','veo-3-1','meshy-75','hunyuan3d-2',
       'marble-atlas','atlas','martel','frameboy','triposr','tripo-h35','hidream-image-2','hidream-video-11','hidream-a1'])
       await expect(chart.locator('[data-point="'+id+'"]')).toHaveCount(1);
     await expect(chart.locator('.lineage-month')).toHaveCount(4);
@@ -2697,6 +2698,11 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     for(const k of ['ddpm','ldm','transformer','sora'])await expect(pick(k)).not.toHaveClass(/faint/);
     await page.keyboard.press('Escape');
     await expect(chart.locator('.faint')).toHaveCount(0);
+    await pick('seedance-2').click();
+    for(const id of ['seedance-1','dit-flow','hidream-video-11'])await expect(pick(id)).not.toHaveClass(/faint/);
+    await pick('meshy-75').click();
+    for(const id of ['hunyuan3d-2','tripo-h35'])await expect(pick(id)).not.toHaveClass(/faint/);
+    await expect(chart.locator('.lineage-source')).toHaveAttribute('href','https://www.meshy.ai/blog/meshy-7-5-launch');
     await pick('3dgs').click();
     await expect(pick('colmap')).not.toHaveClass(/faint/);
     await expect(pick('nerf')).toHaveClass(/faint/);
@@ -3031,7 +3037,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(9);
+  await expect(page.locator('.tl-node')).toHaveCount(11);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3111,7 +3117,7 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(9);
+  await expect(nodes).toHaveCount(11);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();
