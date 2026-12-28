@@ -260,7 +260,8 @@ for(const query of [
   'P32 VQGAN','P33 SDEdit','P36 Outpainting','P38 SD1.5','P39 LineArt','P40 Qwen-Image-Edit',
   'P41 cAI','P42 Stable Diffusion','P43 海螺','P43 Veo 3.1','P44 DQN','P44 DAVE-2','P44 MDN-RNN',
   'P46 LingBot 2','P47 Atlas','P48 Codex','P49 FunASR','P49 Paraformer','P49 NMS','P49 豆包音乐',
-  'P50 VLM','P51 GPT-3.5','P51 Vicuna','P51 U-Net'
+  'P50 VLM','P51 GPT-3.5','P51 Vicuna','P51 U-Net','P51 DeepSeek-R1','P51 SAM 3.1',
+  'P51 Kling 4.0','P51 VGGT-Ω','P30 TracksTo4DGS','P51 HappyOyster 1.5'
 ])assert.ok(nodes.concat(selections).some(search(query)),'Missing index term '+query);
 for(const p of tree.points){
   assert.ok(nodes.some(n=>n.id===p.id&&n.year===p.year&&n.url===p.url),'Timeline missing source for '+p.id);
@@ -270,6 +271,19 @@ for(const p of tree.points){
   assert.ok(p.zh && p.en && p.label && new URL(p.url).protocol==='https:',p.id);
   assert.ok(lanes.some(l=>l.id===p.lane),p.id);
   assert.ok(tree.edges.some(e=>e.from===p.id||e.to===p.id),'Isolated point '+p.id);
+}
+// A date always occupies the same column, even across different branches.
+const recentMonths=new Map();
+for(const p of tree.points.filter(p=>p.year>=2025)){
+  assert.match(p.date,/^202[56]\.(0[1-9]|1[0-2])$/);
+  if(recentMonths.has(p.date))assert.equal(p.x,recentMonths.get(p.date),p.id);
+  recentMonths.set(p.date,p.x);
+}
+const firstMonth=recentMonths.get('2025.01'),pitch=recentMonths.get('2026.01')-recentMonths.get('2025.12');
+assert.ok(pitch>0);
+for(const [date,x] of recentMonths){
+  const [year,month]=date.split('.').map(Number);
+  assert.equal(x,firstMonth+pitch*((year-2025)*12+month-1),date);
 }
 for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
@@ -281,6 +295,11 @@ for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
 }
 for(const [from,to,kind] of [
+  ['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
+  ['sora','sora-2','series'],['sora-2','kling4','capability'],['dit-flow','wan22','related'],
+  ['vggt','vggt-omega','series'],['vggt-omega','tracks-4dgs','related'],['4dgt','tracks-4dgs','capability'],
+  ['lingbot-happyoyster','lingbot-world-2','series'],['happyoyster','oyster15','series'],
+  ['genie3','sima2','related'],['cosmos-1-3','cosmos3','series'],
   ['moshi','personaplex','series'],['moshi','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
   ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],

@@ -2649,13 +2649,15 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(73);
+    await expect(nodes).toHaveCount(106);
     for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
+      'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
+      'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',
       'moshi','personaplex','ellsa','minicpm-o-45','gpt-live','gpt-live-12','skydive',
       'gpt-image-native','qwen-image-edit','seedance-1','seedance-2','veo-3-1','meshy-75','hunyuan3d-2',
       'marble-atlas','atlas','martel','frameboy','triposr','tripo-h35','hidream-video-11','hidream-a1'])
       await expect(chart.locator('[data-point="'+id+'"]')).toHaveCount(1);
-    await expect(chart.locator('.lineage-month')).toHaveCount(4);
+    await expect(chart.locator('.lineage-month')).toHaveCount(24);
     await expect(chart.locator('[data-point="gpt-63-astra"] text')).toHaveText('GPT-6.3 Astra');
     for(const [from,to] of [['clip','llava'],['gemini','project-astra']])
       await expect(chart.locator('.lineage-route.related[data-from="'+from+'"][data-to="'+to+'"]')).toHaveCount(1);
@@ -2691,6 +2693,19 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     });
     expect(problems).toEqual([]);
     const pick=key=>chart.locator('[data-point="'+key+'"]');
+    const range=chart.locator('.lineage-range');
+    for(const [view,visible,hidden] of [['media','sam31','oyster15'],['space','oyster15','sam31']]){
+      await range.selectOption(view);
+      await expect(pick(visible)).toBeVisible();
+      await expect(pick(hidden)).toBeHidden();
+      await expect(pick(hidden)).toHaveAttribute('tabindex','-1');
+      await expect(pick('sora-2')).toBeVisible();
+      await expect(chart.locator('.lineage-month')).toHaveCount(24);
+      await pick(visible).click();
+      await expect(chart.locator('.lineage-detail')).toContainText('2026');
+    }
+    await chart.locator('.lineage-reset').click();
+    await expect(range).toHaveValue('all');
     await pick('gan').click();
     for(const k of ['3d-gan','cyclegan','biggan','srgan'])await expect(pick(k)).not.toHaveClass(/faint/);
     await expect(pick('ddpm')).toHaveClass(/faint/);
@@ -3038,7 +3053,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(11);
+  await expect(page.locator('.tl-node')).toHaveCount(14);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3130,7 +3145,7 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(1);
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(11);
+  await expect(nodes).toHaveCount(14);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();

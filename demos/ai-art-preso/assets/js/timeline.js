@@ -519,6 +519,13 @@
         aliases: ["混元3D","腾讯","形状生成","纹理生成"]
       },
       {
+        id: 'deepseek-r1', year: 2025, date: '2025.01', lane: 'language', org: 'DeepSeek',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2501.12948',
+        zh: { name: 'DeepSeek-R1（推理训练）', summary: '在有标准答案的题目里，模型尝试不同解法，根据能否算对得到反馈。', delta: '比如一面墙能排几块砖，算完还可以乘回去检查。' },
+        en: { name: 'DeepSeek-R1 (reasoning)', summary: 'On tasks with checkable answers, the model tries different approaches and gets feedback on which ones work.', delta: 'For a wall of bricks, multiply the result back out to check the count.' },
+        aliases: ["强化学习 RL reasoning 可验证奖励"]
+      },
+      {
         id: 'vggt', year: 2025, date: '2025.03', lane: 'spatial', org: 'Oxford / Meta',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2503.11651',
         zh: { name: 'VGGT（视觉几何基础模型）', summary: '预测相机参数、深度和三维点图，跟踪同一点在各张照片里的二维位置。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
@@ -529,6 +536,34 @@
         key: true, studioWork: false, url: 'https://openai.com/index/introducing-4o-image-generation/',
         zh: { name: 'GPT-4o 图像生成', summary: '在对话中生成图像，继续用文字描述修改要求。', delta: '每次只改一处，检查其他细节是否也发生了变化。' },
         en: { name: 'GPT-4o image generation', summary: 'Generate an image in a conversation and request revisions in later turns.', delta: 'Request one change at a time and check what else moved.' }
+      },
+      {
+        id: 'gemini-robotics', year: 2025, date: '2025.03', lane: 'world', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/',
+        zh: { name: 'Gemini Robotics（视觉语言动作）', summary: '以 Gemini 2.0 为基础，模型看着桌面听指令，还能输出控制机械臂的动作。', delta: '说「把积木放进盒子」，模型需要找到物体，再决定手爪怎样移动。' },
+        en: { name: 'Gemini Robotics (vision, language and action)', summary: 'Built on Gemini 2.0, the model takes a view of the table and an instruction and outputs robot actions.', delta: 'To put a block in a box, the robot has to locate each object and choose how to move its gripper.' },
+        aliases: ["VLA 具身智能 机器人"]
+      },
+      {
+        id: 'o3', year: 2025, date: '2025.04', lane: 'language', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/introducing-o3-and-o4-mini/',
+        zh: { name: 'o3（看图推理）', summary: '读一张图纸时，模型可以自己放大、裁切或旋转局部，再据此回答。', delta: '平面图里的尺寸太小，可以先放大那条标注。' },
+        en: { name: 'o3 (visual reasoning)', summary: 'The model can zoom, crop or rotate part of a drawing to answer a question about it.', delta: 'A tiny dimension on a plan is easier to read after a close look.' },
+        aliases: ["图像推理 thinking with images"]
+      },
+      {
+        id: 'anysplat', year: 2025, date: '2025.05', lane: 'spatial', org: 'Lihan Jiang et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2505.23716',
+        zh: { name: 'AnySplat（多图直接生成高斯）', summary: '输入几张没有标注机位的照片，网络一次推理就能预测三维高斯场景。', delta: '用几张室内照片试着补出两个机位之间的视角。' },
+        en: { name: 'AnySplat (unposed views to Gaussians)', summary: 'A single forward pass predicts a 3D Gaussian scene from a set of photos without supplied camera poses.', delta: 'Try rendering a view between two of the indoor photographs.' },
+        aliases: ["免标定 多视图 3DGS"]
+      },
+      {
+        id: 'codex-agent', year: 2025, date: '2025.05', lane: 'code', org: 'OpenAI',
+        key: false, studioWork: false, url: 'https://openai.com/index/introducing-codex/',
+        zh: { name: 'Codex（编程代理）', summary: '给出一项任务，Codex 可以阅读项目文件、修改代码，再运行程序检查结果。', delta: '在后来的 Garden House 案例里，Astra 借助 Codex 修改建模脚本，渲染后再检查房间和光线。' },
+        en: { name: 'Codex (coding agent)', summary: 'Given a task, Codex can read project files, edit code and run checks on the result.', delta: 'In the later Garden House study, Astra used Codex to revise a modeling script and inspect the rooms and lighting in fresh renders.' },
+        aliases: ["Codex","OpenAI Codex","coding agent","编程代理","代码生成","代码智能体","Garden House"]
       },
       {
         id: 'v-jepa-2', year: 2025, date: '2025.06', lane: 'world', org: 'Assran et al. / Meta',
@@ -542,6 +577,20 @@
         zh: { name: 'Seedance 1.0（多镜头生成）', summary: '从一段文字或一张图出发，一次生成多个镜头。比如从建筑全景切到门口特写。', delta: '切镜前后，门框的颜色和入口的位置还能对上吗？' },
         en: { name: 'Seedance 1.0 (multi-shot video)', summary: 'One prompt or image can guide several shots in a single clip, from a wide view of a building to a close-up of its entrance.', delta: 'Does the doorway keep its color and position across the cut?' },
         aliases: ["多镜头","视频生成","DiT"]
+      },
+      {
+        id: '4dgt', year: 2025, date: '2025.06', lane: 'spatial', org: 'Zhen Xu et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2506.08015',
+        zh: { name: '4DGT（动态高斯）', summary: '从带机位信息的单目视频预测随时间变化的高斯。可以选一个时刻，再换个角度看。', delta: '回看第 30 页的猫。猫的姿势在变，不能把每一帧都当成同一座静止雕塑。' },
+        en: { name: '4DGT (dynamic Gaussians)', summary: 'A monocular video with camera poses yields Gaussians that change over time. Pick a moment, then move the viewpoint.', delta: 'In the cat example on P30 the pose keeps changing. Each view captures a different instant.' },
+        aliases: ["4D Gaussian Transformer 4DGS 动态重建 猫"]
+      },
+      {
+        id: 'wan22', year: 2025, date: '2025.07', lane: 'time', org: 'Wan Team · Alibaba',
+        key: true, studioWork: false, url: 'https://github.com/Wan-Video/Wan2.2',
+        zh: { name: 'Wan2.2 A14B（分阶段去噪）', summary: '两个专家模型分工去噪。噪声多时先安排构图，噪声少时再刻画纹理。', delta: '把木构案例里的形体和木纹分开看，就能理解这两步的区别。' },
+        en: { name: 'Wan2.2 A14B (denoising experts)', summary: 'Two experts divide up denoising. One establishes composition at high noise levels, the other refines texture as the noise falls.', delta: 'Think of the timber study. The shape of the beams and the grain of the wood emerge at different stages.' },
+        aliases: ["通义万相 Wan 2.2 MoE 混合专家"]
       },
       {
         id: 'genie3', year: 2025, date: '2025.08', lane: 'world', org: 'Google DeepMind',
@@ -562,6 +611,13 @@
         en: { name: 'Dreamer 4', summary: 'An agent practices in a game world learned from videos.', delta: 'Test the agent in the game to see which skills transfer.' }
       },
       {
+        id: 'sora-2', year: 2025, date: '2025.09', lane: 'time', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/sora-2/',
+        zh: { name: 'Sora 2（同步生成声音和画面）', summary: '生成视频时一起生成环境声、动作音效和人物对白。', delta: '听脚步声和落脚时刻能否对上。这里记录的是 2025 年的发布。' },
+        en: { name: 'Sora 2 (synchronized sound and video)', summary: 'It generated ambient sound, sound effects and dialogue alongside video.', delta: 'Check the timing of the footsteps against the motion. This entry documents the 2025 release.' },
+        aliases: ["音画同步 对白 dialogue"]
+      },
+      {
         id: 'veo-3-1', year: 2025, date: '2025.10', lane: 'time', org: 'Google DeepMind',
         key: true, studioWork: true, url: 'https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/',
         zh: { name: 'Veo 3.1（参考图与视频续写）', summary: '用参考图指定画面里的对象，给出首尾两帧生成中间的动作，或让已有片段继续往下演。', delta: '在 Fake Revit 的八个镜头里，跟着镜头移动看玻璃转角和屋架的连接处。' },
@@ -580,6 +636,41 @@
         key: true, studioWork: false, url: 'https://worldlabs.ai/blog/marble-world-model',
         zh: { name: 'Marble（可漫游场景）', summary: '根据文字、图片或视频生成可探索的三维环境。', delta: '先摆好场景，再尝试不同的机位和取景。' },
         en: { name: 'Marble', summary: 'Text, images or video can guide the creation of a navigable 3D environment.', delta: 'Try different camera positions and framings in the same scene.' }
+      },
+      {
+        id: 'sam3', year: 2025, date: '2025.11', lane: 'perception', org: 'Meta AI',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2511.16719',
+        zh: { name: 'SAM 3（按概念分割）', summary: '说一句「所有红椅子」，或给一张椅子示例，模型就能在图像或视频里找出并分割符合条件的物体。', delta: '把条件改成「折叠椅」，对比被选中的范围。' },
+        en: { name: 'SAM 3 (concept segmentation)', summary: 'A phrase like “all red chairs” or an example image can select matching objects throughout an image or video.', delta: 'Change the prompt to “folding chairs” and compare the masks.' },
+        aliases: ["Segment Anything Model 3 概念分割"]
+      },
+      {
+        id: 'nano-pro', year: 2025, date: '2025.11', lane: 'generation', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://blog.google/innovation-and-ai/products/nano-banana-pro/',
+        zh: { name: 'Nano Banana Pro（图文排版）', summary: '用 Gemini 3 Pro Image 生成带文字的图，可以要求它安排标题、注释和图例。', delta: '同一张展览海报分别试试中英文标题，比较字距和留白。' },
+        en: { name: 'Nano Banana Pro (image and type)', summary: 'Gemini 3 Pro Image can arrange a headline, annotations and a legend in a generated illustration.', delta: 'Compare the spacing of Chinese and English titles on the same poster.' },
+        aliases: ["Gemini 3 Pro Image 香蕉 多语种文字"]
+      },
+      {
+        id: 'sima2', year: 2025, date: '2025.11', lane: 'world', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/',
+        zh: { name: 'SIMA 2（在虚拟世界里行动）', summary: '研究者让 SIMA 2 在 Genie 3 临时生成的环境里看画面、听指令、自己决定怎么走。', delta: '一个模型生成街道，另一个模型负责走到街角。' },
+        en: { name: 'SIMA 2 (acting in virtual worlds)', summary: 'Researchers tested SIMA 2 in worlds generated by Genie 3. The agent observes its surroundings and chooses actions to follow an instruction.', delta: 'One model makes the street. The other navigates to the corner.' },
+        aliases: ["agent 交互环境 智能体"]
+      },
+      {
+        id: 'qwen-layered', year: 2025, date: '2025.12', lane: 'generation', org: 'Qwen Team · Alibaba',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2512.15603',
+        zh: { name: 'Qwen-Image-Layered（拆分图层）', summary: '把一张合成图拆成带透明度的图层，前景与背景可以分开移动和修改。', delta: '拖开前面的椅子，看看原本被挡住的墙面怎样补齐。' },
+        en: { name: 'Qwen-Image-Layered (layer decomposition)', summary: 'A flattened image becomes a stack of transparent layers. Foreground and background can move independently.', delta: 'Move the chair and inspect the wall that was hidden behind it.' },
+        aliases: ["RGBA 分层 千问图像"]
+      },
+      {
+        id: 'sharp', year: 2025, date: '2025.12', lane: 'spatial', org: 'Apple',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2512.10685',
+        zh: { name: 'SHARP（单图生成邻近视角）', summary: '从一张照片预测三维高斯，向旁边挪一点机位就能看出前后的视差。', delta: '适合看原机位附近的角度。背面仍缺少观测。' },
+        en: { name: 'SHARP (nearby views from one photo)', summary: 'A single photo yields 3D Gaussians. A small camera move reveals parallax between foreground and background.', delta: 'The method targets nearby views. The back of an object remains unobserved.' },
+        aliases: ["Apple SHARP 单图重建 3DGS"]
       },
       {
         id: 'lingbot-happyoyster', year: 2026, date: '2026.01', lane: 'world', org: 'Robbyant',
@@ -608,6 +699,13 @@
         en: { name: 'LeWorldModel', summary: 'The authors train a predictive model directly from pixels.', delta: 'Predicted scene features can guide planning.' }
       },
       {
+        id: 'sam31', year: 2026, date: '2026.03', lane: 'perception', org: 'Meta AI',
+        key: true, studioWork: false, url: 'https://ai.meta.com/blog/segment-anything-model-3/',
+        zh: { name: 'SAM 3.1（多目标跟踪）', summary: '模型把多个物体放在一起处理，一次前向计算最多可以跟踪 16 个对象。', delta: '在展厅人流里观察几位观众交错走过后，标记能不能跟对人。' },
+        en: { name: 'SAM 3.1 (multi-object tracking)', summary: 'One forward pass can track up to 16 objects by processing them together.', delta: 'Watch what happens to each mask when visitors cross paths in a gallery.' },
+        aliases: ["multiplexing 目标追踪"]
+      },
+      {
         id: 'happyoyster', year: 2026, date: '2026.04', lane: 'world', org: 'Alibaba',
         key: false, studioWork: false, url: 'https://www.alibabacloud.com/blog/alibaba-launches-happyoyster-a-world-model-product-for-real-time-immersive-creation-and-interaction_603048',
         zh: { name: 'HappyOyster（漫游和导演模式）', summary: '用户可在场景中漫游，也可以在视频生成时调整情节。', delta: '比较控制视角和安排事件各自能改变什么。' },
@@ -621,10 +719,24 @@
         aliases: ['MiniCPM o 4.5','端侧视听','实时多模态','omnimodal','streaming video']
       },
       {
+        id: 'images-2', year: 2026, date: '2026.04', lane: 'generation', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/introducing-chatgpt-images-2-0/',
+        zh: { name: 'ChatGPT Images 2.0（先规划再出图）', summary: '在思考模式下，模型能先查资料、安排画面，再生成并检查图片。', delta: '比如为一组展板统一标题、配色和说明图的位置。' },
+        en: { name: 'ChatGPT Images 2.0 (planning an image)', summary: 'In thinking mode the model can look up information, plan the composition and check its output.', delta: 'Try keeping the title, colors and diagrams aligned across a series of exhibition panels.' },
+        aliases: ["GPT Image 2 thinking 图像生成"]
+      },
+      {
         id: 'cosmos3', year: 2026, date: '2026.05', lane: 'world', org: 'NVIDIA',
         key: false, studioWork: false, url: 'https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai',
         zh: { name: 'Cosmos 3（动作预测）', summary: '发布演示把视觉推理、场景生成和动作预测放进同一系统。', delta: '模拟里的动作能在真实空间里完成吗？' },
         en: { name: 'Cosmos 3', summary: 'NVIDIA presented a system combining visual reasoning, world generation and action prediction.', delta: 'Could a physical robot perform the simulated action?' }
+      },
+      {
+        id: 'vggt-omega', year: 2026, date: '2026.05', lane: 'spatial', org: 'Jianyuan Wang et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2605.15195',
+        zh: { name: 'VGGT-Ω（运动场景几何）', summary: '在 VGGT 的基础上处理有运动物体的画面，估计每帧的深度和相机位置。', delta: '镜头在走，人也在走。地面和墙面可以帮助判断相机怎么动。' },
+        en: { name: 'VGGT-Ω (dynamic scene geometry)', summary: 'VGGT-Ω extends geometric prediction to scenes with moving objects, estimating depth and camera poses across frames.', delta: 'When both camera and subject move, the floor and walls help reveal the camera motion.' },
+        aliases: ["VGGT Omega VGGTΩ 动态场景"]
       },
       {
         id: 'lingbot-world-2', year: 2026, date: '2026.07', lane: 'world', org: 'Gao et al.',
@@ -670,6 +782,13 @@
         en: { name: 'Genie 4 research preview', summary: 'Google DeepMind demonstrated interactive world simulation with sound.', delta: 'Does the sound stay in sync with visible actions as the camera moves?' }
       },
       {
+        id: 'kling4', year: 2026, date: '2026.10', lane: 'time', org: 'Kuaishou · 快手',
+        key: true, studioWork: false, url: 'https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/',
+        zh: { name: '可灵 4.0（多关键帧）', summary: '可以提供最多十张关键帧，指定镜头依次经过哪些画面。', delta: '依次放入院门、大厅、露台三张图，检查穿过门洞时的衔接。' },
+        en: { name: 'Kling 4.0 (multiple keyframes)', summary: 'Up to ten keyframes can guide the sequence of views in a shot.', delta: 'Use the gate, the hall and the terrace as anchors and inspect the transitions through the doorways.' },
+        aliases: ["Kling 4.0 可灵AI 运镜"]
+      },
+      {
         id: 'frameboy', year: 2026, date: '2026.11', lane: 'world', org: 'World Labs',
         key: false, studioWork: false, url: 'https://worldlabs.ai/blog/atlas-realtime',
         zh: { name: 'Frameboy（实时漫游）', summary: 'Frameboy 用加速版 Atlas 跟随镜头移动，边走边生成眼前的画面。', delta: '在浏览器里转动镜头，观察新视角出现的速度。' },
@@ -681,6 +800,20 @@
         zh: { name: 'Meshy 7.5（高模与低模）', summary: '开启低面数选项，一次得到精细和轻量两版网格。细小的凹凸从高模烘焙到低模的法线贴图里。', delta: '转动光源看雕花的明暗，再从侧面看低模的轮廓。哪些细节只在光影里？' },
         en: { name: 'Meshy 7.5 (high and low poly)', summary: 'The low-poly option generates a detailed mesh and a lighter one. A baked normal map carries fine surface relief to the lighter mesh.', delta: 'Move a light across the carving, then check its silhouette. Which details appear only in the shading?' },
         aliases: ["高低模","减面","低多边形","法线烘焙","normal map baking"]
+      },
+      {
+        id: 'gemini4-neon', year: 2026, date: '2026.11', lane: 'language', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://deepmind.google/models/model-cards/gemini-4-neon/',
+        zh: { name: 'Gemini 4 Neon（多模态推理）', summary: '把视频、图片和文档放在一起分析，也能根据要求写代码。', delta: '比如把现场视频和设计图放在一起，找出入口位置的变化。' },
+        en: { name: 'Gemini 4 Neon (multimodal reasoning)', summary: 'The model can analyze video, images and documents together and write code in response.', delta: 'Compare a walkthrough with a plan to locate a change in the entrance.' },
+        aliases: ["Gemini4 多模态理解"]
+      },
+      {
+        id: 'tracks-4dgs', year: 2026, date: '2026.11', lane: 'spatial', org: 'Leo Segre et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2612.00210',
+        zh: { name: 'TracksTo4DGS（从点轨迹重建运动）', summary: '跟踪视频里同一个点，用深度和机位把轨迹还原到三维空间，再让高斯沿着轨迹移动。', delta: '以猫的耳尖为例，可以分别描述它在何处、何时动了一下。' },
+        en: { name: 'TracksTo4DGS (tracks to moving Gaussians)', summary: 'Track points in a video and use depth and camera poses to lift their paths into 3D. The Gaussians move along those paths.', delta: 'Consider the tip of a cat’s ear. Its path records where it was and when it moved.' },
+        aliases: ["4DGS VGGT-Ω AllTracker 动态高斯 动猫"]
       },
       {
         id: 'gpt-63-astra', year: 2026, date: '2026.12', lane: 'language', org: 'OpenAI',
@@ -732,6 +865,20 @@
         key: true, studioWork: false, url: 'https://worldlabs.ai/blog/martel',
         zh: { name: 'Martel（三维场景生成研究）', summary: 'Martel 在 Atlas 上微调，从单图生成整片可编辑的三维场景，输出三维高斯或带材质的三角网格。', delta: '走过街角再回头，前后两次看到的窗户都来自同一份三维场景。' },
         en: { name: 'Martel (research)', summary: 'Fine-tuned from Atlas, Martel turns one image into an editable scene of Gaussian splats or textured triangles.', delta: 'Round the corner and look back. Both views are rendered from the same 3D scene.' }
+      },
+      {
+        id: 'nano-3', year: 2026, date: '2026.12', lane: 'generation', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
+        zh: { name: 'Nano Banana 3（按对象编辑）', summary: '选中画面里的一件物体，移动它或改变材质，同时保留周围的构图。', delta: '把展柜从木头换成玻璃，检查后面的字和前面的反光。' },
+        en: { name: 'Nano Banana 3 (object editing)', summary: 'Select an object to move it or change its material while preserving the surrounding composition.', delta: 'Change a display case from wood to glass, then check the lettering and reflections.' },
+        aliases: ["局部编辑 物体选择"]
+      },
+      {
+        id: 'oyster15', year: 2026, date: '2026.12', lane: 'world', org: 'Alibaba · 阿里云',
+        key: true, studioWork: false, url: 'https://help.aliyun.com/zh/model-studio/happyoyster-1-5-adventure',
+        zh: { name: 'HappyOyster 1.5 Adventure（漫游中改场景）', summary: '控制行进方向和视角时，还可以用文字改变环境或角色动作。', delta: '例如向山谷走去时，输入「开始下雪」。第 47 页的拼图作品使用早期版本。' },
+        en: { name: 'HappyOyster 1.5 Adventure', summary: 'Text instructions can change the surroundings or the character’s actions while you steer the camera.', delta: 'For example, ask for snow while walking into a valley. The puzzle piece on P47 uses an earlier version.' },
+        aliases: ["文字控制 实时交互 世界模型"]
       }
     ]
   };
@@ -842,14 +989,14 @@
   const tracks = {
     duplex: 'moshi:o freeze-omni:e ellsa:e personaplex:e minicpm-o-45:e gpt-live:e skydive:e gpt-live-12:e skydive-neo:e',
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
-    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
+    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e* sam3:e* sam31:e*',
     'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
-    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e',
-    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
-    control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
-    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e*',
-    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e*',
-    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e*'
+    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e gemini4-neon:e',
+    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e nano-pro:e images-2:e',
+    control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o codex-agent:e qwen-layered:e nano-3:e',
+    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e* anysplat:e* 4dgt:e* sharp:e* vggt-omega:e* tracks-4dgs:e*',
+    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e*',
+    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* sima2:e* oyster15:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));
   for (const [problem, list] of Object.entries(tracks)) {

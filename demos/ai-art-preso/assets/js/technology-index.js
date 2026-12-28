@@ -127,13 +127,7 @@
       url:"https://hailuoai.video/",
       zh:{"name":"海螺 AI（尺度试验）","summary":"工作室用海螺 AI 生成《What scale?》。几秒钟里，塔楼、车辆和行人依次成为判断空间大小的参照。","delta":"在车辆和行人出现时分别停一下。同一座塔看起来有多高？"},
       en:{"name":"Hailuo AI (scale study)","summary":"The studio used Hailuo AI to generate What scale? A tower, cars and pedestrians give successive clues to the size of the space.","delta":"Pause as the cars appear, then again when people come into view. How tall does the tower look each time?"},
-      aliases:["MiniMax","Hailuo","Hailuo AI","海螺","海螺 AI","海螺视频","What scale?","尺度"] },
-    { id:"codex-agent", date:"2025.05", year:2025, lane:"code", problem:"control", role:"evolve",
-      org:"OpenAI", studioWork:false, consistency:false,
-      url:"https://openai.com/index/introducing-codex/",
-      zh:{"name":"Codex（编程代理）","summary":"给出一项任务，Codex 可以阅读项目文件、修改代码，再运行程序检查结果。","delta":"在后来的 Garden House 案例里，Astra 借助 Codex 修改建模脚本，渲染后再检查房间和光线。"},
-      en:{"name":"Codex (coding agent)","summary":"Given a task, Codex can read project files, edit code and run checks on the result.","delta":"In the later Garden House study, Astra used Codex to revise a modeling script and inspect the rooms and lighting in fresh renders."},
-      aliases:["Codex","OpenAI Codex","coding agent","编程代理","代码生成","代码智能体","Garden House"] }
+      aliases:["MiniMax","Hailuo","Hailuo AI","海螺","海螺 AI","海螺视频","What scale?","尺度"] }
   );
   T.nodes.sort((a,b)=>a.date.localeCompare(b.date));
 
@@ -168,9 +162,9 @@
     'hall-frames': 'video-style flownet',
     'photogrammetry-limit': 'photo-tour colmap',
     sam: 'yolo mask-rcnn sam',
-    'capture-views': 'photo-tour nerf 3dgs',
+    'capture-views': 'photo-tour nerf 3dgs vggt sharp',
     'three-gen-3d': 'photo-tour colmap nerf 3dgs',
-    splat: '3dgs',
+    splat: '3dgs 4dgt tracks-4dgs',
     'feedforward-3d': 'triposr tripo-das',
     'vqgan-clip-venice': 'devise clip vqgan-clip vqgan',
     'energy-model': 'energy-model diffusion-2015 ncsn ddpm ldm stable-diffusion sdedit',
@@ -189,7 +183,7 @@
     lingbot: 'lingbot-world-2',
     'world-model-tracks': 'happyoyster genie4 atlas',
     'astra-blender': 'astra-blender codex-agent',
-    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive',
+    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive gemini4-neon nano-3 4dgt vggt anysplat sharp tracks-4dgs',
     'problem-map': [
       'machine-learning cnn-lenet max-pooling alexnet vgg vit yolo mask-rcnn sam sam2',
       'deepdream sketch-rnn nst srgan swinir art-sr gan dcgan archive-dreaming moma-unsupervised biggan ganbreeder energy-model ddpm ldm dit-flow cai',

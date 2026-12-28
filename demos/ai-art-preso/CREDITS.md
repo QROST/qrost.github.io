@@ -403,7 +403,11 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 ## 第 51 页 · 视觉、语言与世界模型的技术谱系
 
-谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段，2026 年 9 至 12 月按月展开。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
+谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段，2025 年 1 月至 2026 年 12 月按月展开。两个放大视图都保留 2021 至 2024 年作为参照。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
+
+近两年的节点沿用第 52 页的论文首版或产品公开月份。多模态图的年份则表示课堂选用该工具的年份。以 [Codex](https://openai.com/index/introducing-codex/) 为例，最初的 codex-1 基于 o3，所以两者之间用虚线。[SIMA 2](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) 在 Genie 3 生成的环境里行动，也用虚线标示这种输入关系。
+
+第 30 页的动猫可以参照 [4DGT](https://arxiv.org/abs/2506.08015) 与 [TracksTo4DGS](https://arxiv.org/abs/2612.00210) 理解动态重建。两篇论文提供了后来的方法，原案例使用静态 3DGS。影像分支可对照 [SAM 3](https://arxiv.org/abs/2511.16719) 的概念分割和 [Qwen-Image-Layered](https://arxiv.org/abs/2512.15603) 的图层分解。
 
 补充资料包括 [VGG](https://arxiv.org/abs/1409.1556)、[Photo Tourism](https://phototour.cs.washington.edu/)、[COLMAP](https://colmap.github.io/tutorial.html)、[V-JEPA](https://arxiv.org/abs/2404.08471) 和 [V-JEPA 2](https://arxiv.org/abs/2506.09985)。谱系图与年表共用资料链接。年表另收录 [DALL·E 2](https://arxiv.org/abs/2204.06125)。[VGGT 论文第 3、5 页](https://arxiv.org/pdf/2503.11651#page=3)区分了三维点图和各视角中的二维对应点。
 
