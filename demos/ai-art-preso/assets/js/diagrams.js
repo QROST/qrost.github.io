@@ -258,7 +258,12 @@
     // Long names need a different gap at a few crossings. The lanes stay fixed.
     if(year==='2021'||year==='2022')inset['text-field']=19;
     if(year==='2021'||year==='2025')inset['audio-video']=6;
-    if(year==='2024')inset['image-dynamic']=1;
+    if(year==='2024'){
+      inset['image-dynamic']=1;
+      // Keep the end of Copilot Edits clear of MMAudio across platform fonts.
+      inset['text-code']=1;
+      inset['video-audio']=17;
+    }
     if(year==='2025')inset['video-audio']=10;
     const rightSide=new Set(['text-audio','code-audio','text-vector','mesh-video']);
     if(year!=='Pre')rightSide.add('cloud-nurbs');

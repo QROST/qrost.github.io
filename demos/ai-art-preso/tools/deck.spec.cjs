@@ -30,6 +30,7 @@ test('both languages render all pages without remote media or missing artwork',a
   page.on('pageerror',e=>errors.push(e.message));
   page.on('requestfailed',request=>errors.push(request.url()));
   await expect(page.locator('.cover-act-btn')).toHaveCount(7);
+  await expect(page.locator('.cover-act-btn > span')).toHaveText(['02','11','20','26','33','42','45']);
   await page.locator('#mode-toggle').click();
   const count=await page.evaluate(()=>window.AI_ART_PRESO_DECK.slides.length);
   for(const lang of ['zh-CN','en']){
@@ -59,6 +60,19 @@ test('both languages render all pages without remote media or missing artwork',a
     }
   }
   expect(errors).toEqual([]);
+});
+
+test('the chapter menu and page turns connect optical flow, 3D reconstruction and diffusion',async ({page})=>{
+  await page.locator('.cover-act-btn').nth(3).click();
+  await expect(page.locator('#slide-photogrammetry-limit')).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  const sequence = ['hall-frames','photogrammetry-limit','sam','capture-views','three-gen-3d',
+    'splat','feedforward-3d','vqgan-clip-venice','energy-model'];
+  for (const [i,id] of sequence.entries()) {
+    if (i) await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#slide-'+id)).toBeVisible();
+    await expect(page.locator('#slide-counter')).toHaveText((i+25)+' / 53');
+  }
 });
 
 test('scrub, inspect a detail, dismiss overlays and filter the timeline',async ({page})=>{
@@ -715,7 +729,7 @@ test('P50 compares products by task in 2026 without carrying them into earlier y
         await expect(inspector).toContainText('HiDream O1');
         await expect(inspector).toContainText(id==='image-video'?'10':'30');
       }
-      if(id.endsWith('-mesh'))await expect(inspector.locator('.path-jump')).toContainText(id==='text-mesh'?'P49':'P44');
+      if(id.endsWith('-mesh'))await expect(inspector.locator('.path-jump')).toContainText(id==='text-mesh'?'P49':'P31');
     }
     await view.locator('.era-tabs button').filter({hasText:'2023'}).click();
     await expect(rows).toHaveCount(0);
@@ -1060,7 +1074,7 @@ async function expectPart(card,bvid,part,cid,time) {
 test.describe('Pages outside mainland China',()=>{
   test.use({timezoneId:'Europe/Paris'});
 
-  test('offers the current ZIP and switches to the right Bilibili part on failure, with MP4 retry',async({page})=>{
+  test('keeps ZIP downloads out of the outline and switches to the right Bilibili part on failure, with MP4 retry',async({page})=>{
     const requested=[];
     let disconnect;
     const pending=new Promise(resolve=>{disconnect=resolve;});
@@ -1071,10 +1085,11 @@ test.describe('Pages outside mainland China',()=>{
     });
     await openPages(page);
     await page.locator('#outline-toggle').click();
-    const zip=page.locator('#outline-body a[href$=".zip"]');
-    await expect(zip).toHaveAttribute('href',release+'AI-Art-Preso-51.zip');
-    await expect(zip).toBeVisible();
-    await expect(zip).toContainText('653 MB');
+    const outline=page.locator('#outline-body');
+    await expect(outline).toBeVisible();
+    await expect(outline.locator('.outline-mode-tabs button')).toHaveCount(2);
+    await expect(outline.locator('a[href*=".zip"]')).toHaveCount(0);
+    await expect(outline).not.toContainText(/离线包|Offline ZIP/i);
     await page.keyboard.press('Escape');
     expect(requested).toEqual([]);
     await show(page,'lora-studio');
@@ -1470,11 +1485,14 @@ test('timber and DALL·E studies retain independent positions',async({page})=>{
   await expect(slider).toHaveValue('10000');
 });
 
-test('carved room studies and synchronized five-second clips',async({page})=>{
+test('P35 carved rooms lead to outpainting and P42 Masterpiece leads to the P43 synchronized clips',async({page})=>{
   await show(page,'carved-rooms');
   const tabs=page.locator('.era-tabs button');
   await expect(tabs).toHaveCount(0);
   await expect(page.locator('.still-btn')).toHaveCount(9);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#slide-blocks')).toBeVisible();
+  await show(page,'masterpiece');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-sora-rooms')).toBeVisible();
   if (!localMedia) {
@@ -1725,7 +1743,7 @@ test('inspect the four LineArt pairs and studio LoRA training',async({page})=>{
   if (localMedia) await expect.poll(()=>page.locator('article video').evaluate(v=>v.duration)).toBeCloseTo(16,2);
 });
 
-test('P35 shows model, line art and the LoRA result and keeps one playback clock',async({page})=>{
+test('P39 shows model, line art and the LoRA result and keeps one playback clock',async({page})=>{
   await show(page,'lora-studio');
   const tabs=page.locator('article .era-tabs').first().locator('button');
   await tabs.nth(1).click();
@@ -2091,7 +2109,7 @@ test('the garden opens at the path and both ends remain reachable by dragging',a
   await expect.poll(centre).toBe('69%');
 });
 
-test('P27 keeps the still on tab 1 and both films running across tabs 2 and 3',async({page,isMobile})=>{
+test('P32 keeps the still on tab 1 and both films running across tabs 2 and 3',async({page,isMobile})=>{
   await show(page,'vqgan-clip-venice');
   const tabs=page.locator('article .era-tabs button');
   const frames=page.locator('article .clip-step figure:visible > :first-child');
@@ -2181,7 +2199,7 @@ test('local videos start muted, repeat together and stop after navigation',async
     for (const film of ['tower-assembly','tower-model']) await checkStill(page.locator('[data-film="'+film+'"]'));
     await page.click('#mode-toggle');
     await page.locator('#slide-sora').scrollIntoViewIfNeeded();
-    // Only bundled films have video elements in the preview, including the hidden P27 model.
+    // Only bundled films have video elements in the preview, including the hidden P32 model.
     await expect(page.locator('article iframe')).toHaveCount(0);
     expect(await page.locator('article video').evaluateAll(videos=>videos.map(v=>v.dataset.url))).toEqual([
       'assets/media/ganbreeder.mp4','assets/media/ruy-klein-turn.mp4','assets/media/energy-model.mp4','assets/media/deep-traffic.mp4'
@@ -2379,7 +2397,7 @@ test('dialogs freeze running films, keep manual pauses and respect the skip link
     await page.locator('.skip-link').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#deck-main')).toBeFocused();
-    await expect(page).toHaveURL(/#s35$/);
+    await expect(page).toHaveURL(/#s39$/);
     return;
   }
   const video=film.locator('video');
@@ -2395,7 +2413,7 @@ test('dialogs freeze running films, keep manual pauses and respect the skip link
   await page.locator('.skip-link').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#deck-main')).toBeFocused();
-  await expect(page).toHaveURL(/#s35$/);
+  await expect(page).toHaveURL(/#s39$/);
   await expect(video).toHaveJSProperty('paused',true);
   expect(await video.evaluate(v=>v.currentTime)).toBeCloseTo(frozen,2);
 });
@@ -2404,18 +2422,18 @@ test('scroll view keeps the visible chapter, page and language in sync',async({p
   await page.click('#mode-toggle');
   const article=page.locator('#slide-lora-studio');
   await article.evaluate(el=>el.scrollIntoView({block:'center'}));
-  await expect(page).toHaveURL(/#s35$/);
+  await expect(page).toHaveURL(/#s39$/);
   await page.keyboard.press('o');
-  await expect(page.locator('.outline-item-btn[aria-current] .outline-index')).toHaveText('35');
+  await expect(page.locator('.outline-item-btn[aria-current] .outline-index')).toHaveText('39');
   await page.keyboard.press('Escape');
   await page.locator('#lang-toggle').evaluate(b=>b.click());
   const visibleRatio=await article.evaluate(el=>Math.min(1,innerHeight/el.getBoundingClientRect().height));
   await expect(article).toBeInViewport({ratio:.8*visibleRatio});
-  await expect(page).toHaveURL(/#s35$/);
+  await expect(page).toHaveURL(/#s39$/);
   await page.keyboard.press('m');
   await expect(page.locator('article')).toHaveCount(1);
   await expect(article).toBeVisible();
-  await expect(page).toHaveURL(/#s35$/);
+  await expect(page).toHaveURL(/#s39$/);
   expect(await page.evaluate(()=>scrollY)).toBe(0);
 });
 
@@ -2506,7 +2524,7 @@ test('P24 explains the doorway motion with P25 stills and preserves manual pause
   }
 });
 
-test('P44 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
+test('P31 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
   await show(page,'feedforward-3d');
   for (const [width,height] of [[1440,900],[1280,720],[1024,600]]) {
     await page.setViewportSize({width,height});
@@ -2627,6 +2645,10 @@ test('headers name their problem and the outline can group by problem',async({pa
   const titles=page.locator('.outline-act-title');
   await expect(modes.first()).toHaveAttribute('aria-pressed','true');
   await expect(titles).toHaveCount(7);
+  await expect(titles).toHaveText([
+    '01 · 图像与观看','02 · 生成图像','03 · 深度与影像','04 · 三维重建',
+    '05 · 图文与扩散','06 · 生成视频','07 · 世界模型'
+  ]);
   await modes.last().click();
   await expect(titles).toHaveCount(10);
   await expect(titles.nth(7)).toContainText('视频生成');

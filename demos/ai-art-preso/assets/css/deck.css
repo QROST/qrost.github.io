@@ -2909,7 +2909,6 @@ html[lang=en] .paired-films .studio-remote .studio-sources::after {content:"Inde
 #slide-deep-hallucination-video .problem-pill { pointer-events:auto; }
 .notes-problem { margin:0 0 .5em; color:var(--ink); }
 .outline-mode-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.outline-mode-tabs .source-link { margin-inline-start:auto; white-space:nowrap; }
 .outline-act-note { margin:0 0 6px; font-size:.82rem; color:var(--muted); }
 .tl-badge.is-problem { color:var(--ink); }
 .tl-badge.is-origin { background:var(--accent); border-color:var(--accent); color:var(--surface); }

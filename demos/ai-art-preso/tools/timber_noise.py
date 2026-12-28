@@ -1,4 +1,4 @@
-"""Calculate the nine illustrative noise overlays for P28 (NumPy and OpenCV).
+"""Calculate the nine illustrative noise overlays for P33 (NumPy and OpenCV).
 
 Use precomputed percentages so file:// playback never needs canvas pixel access.
 The percentages express relative differences, not historical model settings.

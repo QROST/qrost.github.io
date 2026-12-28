@@ -102,15 +102,26 @@ for(const year of pathYears){
     }
   }
 }
-assert.deepEqual(slides.slice(-5).map(s=>s.id),['astra-blender','multimodal-paths','problem-map','tech-lineage','timeline-appendix']);
+// Check chapter boundaries and every page ID independently of the bilingual content.
+const chapters = {
+  seeing: 'cover huizao-comparison deepdream-2015 bricks-vs-seed sketch-rnn cnn-anatomy sciarc-nst-overview facade-study sciarc-nst-triptych relief-lens',
+  generating: 'super-resolution-studio gan-studio gan-critique cyclegan-studios cyclegan-kinch unsupervised biggan-morph 3dgan-tower 3dgan-fabrication',
+  studio: 'depth-human-vs-ai cave-views depth-cave-and-print aerial deep-hallucination-video hall-frames',
+  space: 'photogrammetry-limit sam capture-views three-gen-3d splat feedforward-3d vqgan-clip-venice',
+  language: 'energy-model latent-diffusion carved-rooms blocks stable-diffusion controlnet lora-studio multimodal-web cai-guo-qiang',
+  film: 'masterpiece sora-rooms sora',
+  world: 'deep-traffic world-model-def lingbot world-model-tracks astra-blender multimodal-paths problem-map tech-lineage timeline-appendix'
+};
+assert.deepEqual(slides.map(s => [s.act.id, s.id]),
+  Object.entries(chapters).flatMap(([act, list]) => list.split(' ').map(id => [act, id])));
+const byId = new Map(slides.map(s => [s.id, s]));
 const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
 const {leaves} = window.AI_ART_PROBLEMS;
 assert.equal(leaves.length,31);
 assert.equal(slides.length,53);
-assert.equal(slides[37].id,'cai-guo-qiang');
 for (const lang of ['zh','en']) {
-  const cai=slides[37][lang];
+  const cai=byId.get('cai-guo-qiang')[lang];
   assert.equal(cai.exhibit.src,'assets/img/works/cai-strip.webp');
   assert.equal(cai.archiveDiagram.src,'assets/img/works/cai-workflow.webp');
   assert.equal(cai.collection.length,3);
@@ -119,9 +130,8 @@ for (const lang of ['zh','en']) {
   assert.deepEqual(cai.steps.map(step=>step.position),[52,172,284,375,465,597,743,899]);
   assert.deepEqual(slides[49][lang].eras.map(item=>item.year),pathYears);
 }
-assert.equal(slides[3].id,'sketch-rnn');
 for (const lang of ['zh','en']) {
-  const {seed,birds} = slides[3][lang];
+  const {seed,birds} = byId.get('sketch-rnn')[lang];
   assert.deepEqual([seed,...birds].map(frame=>frame.src),
     Array.from({length:10},(_,i)=>'assets/img/works/sketch-bird-'+i+'.webp'));
 }
@@ -133,8 +143,7 @@ for (const [page,id,tabs] of [
   for (const lang of ['zh','en']) assert.deepEqual(slides[page-1][lang].tabs.map(t=>t.study),tabs);
 }
 for (const lang of ['zh','en']) {
-  assert.equal(slides[27].id,'energy-model');
-  const timber=slides[27][lang].tabs;
+  const timber=byId.get('energy-model')[lang].tabs;
   assert.deepEqual(timber.map(t=>t.id),['energy','diffusion','img2img','wood']);
   assert.equal(timber[1].exhibit.src,timber[3].frames[0].src);
   assert.deepEqual(timber[2].pictures,timber[3].frames);
@@ -142,7 +151,7 @@ for (const lang of ['zh','en']) {
   const levels=timber[2].noisePercent;
   assert.equal(levels.length,timber[2].pictures.length-1);
   assert.ok(levels.every(n=>Number.isInteger(n) && n>0 && n<100));
-  assert.deepEqual(slides[28][lang].tabs.map(t=>t.id),['museum','court','loquat']);
+  assert.deepEqual(byId.get('latent-diffusion')[lang].tabs.map(t=>t.id),['museum','court','loquat']);
   const [original,flow] = slides[16][lang].tabs;
   assert.equal(flow.exhibit.film,'ganbreeder-flow');
   assert.equal(original.exhibit.film,'ganbreeder');

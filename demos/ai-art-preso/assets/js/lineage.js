@@ -32,8 +32,8 @@
   point('sam2','perception',43,'SAM 2','加入跨帧记忆，把提示式分割从图片扩展到视频。','Memory across frames extends promptable segmentation from stills to video.');
   point('clip','language',112,'CLIP','用图文配对训练两个编码器。文本编码器使用 Transformer，图像端可用卷积网络或 ViT。','Paired captions and images train two encoders. A Transformer encodes text, and a CNN or ViT encodes images.');
   point('lora','language',183,'LoRA','最初用于适配大型语言模型。冻结原权重，只训练少量低秩矩阵。','Originally for adapting language models, LoRA freezes the original weights and trains small low-rank matrices.');
-  point('lora-sd','generation',183,['SD + LoRA','SD + LoRA'],'把 LoRA 用到 Stable Diffusion 上。第 35 页用一批建筑图训练画法。','LoRA can also adapt Stable Diffusion. The example on slide 35 trains on architectural drawings.');
-  point('controlnet-lora','generation',280,'ControlNet','给已有扩散模型加入空间条件。第 34 页的线稿指定了主要轮廓的位置。','A spatial condition guides a pretrained diffusion model. On slide 34, lines locate the main edges.');
+  point('lora-sd','generation',183,['SD + LoRA','SD + LoRA'],'把 LoRA 用到 Stable Diffusion 上。第 39 页用一批建筑图训练画法。','LoRA can also adapt Stable Diffusion. The example on slide 39 trains on architectural drawings.');
+  point('controlnet-lora','generation',280,'ControlNet','给已有扩散模型加入空间条件。第 38 页的线稿指定了主要轮廓的位置。','A spatial condition guides a pretrained diffusion model. On slide 38, lines locate the main edges.');
   point('vae','generation',326,'VAE','编码器把图像压缩到潜空间，解码器再把表示还原成图像。','An encoder compresses an image into a latent representation. A decoder turns it back into pixels.');
   point('diffusion-2015','generation',388,['扩散模型','Diffusion'],'先逐步加噪，再训练模型学习逆过程，从噪声中生成样本。','Gradually add noise and learn a reverse process that generates samples from noise.');
   point('ddpm','generation',388,'DDPM','训练网络预测加入图像的噪声，再逐步去噪生成图像。','A network predicts the noise added to an image, then removes noise step by step.');

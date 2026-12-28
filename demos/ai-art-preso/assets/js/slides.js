@@ -206,6 +206,15 @@
         before:plate('xinchang-satellite',t('卫星底图','Satellite image'),'Google'),after:streetBlock,start:24,inspect:true}
     ]});
 
+  page('deepdream-2015', 'sequence', '2015   ·   DeepDream',
+    t("DeepDream 如何强化图像特征","How DeepDream amplifies features"),
+    t("反复增强局部特征后，眼睛、喙和面部轮廓在画面中重复出现。","Eyes, beaks and faces recur across both images."),
+    t("DeepDream 逐步改变输入图像，使选中层的特征响应增强。这两幅图沿用原讲稿。","DeepDream adjusts the input image to increase responses in a selected network layer. Both illustrations come from the lecture archive."),
+    {start:0,sources:[link('Google Research','https://research.google/blog/inceptionism-going-deeper-into-neural-networks/')],frames: [
+      plate('deepdream-dog', t('脸部轮廓里的动物特征', 'Animal features inside a face'), archive),
+      plate('deepdream-swirl', t('漩涡里的重复形状', 'Repeating forms in a swirl'), archive)
+    ]});
+
   page('bricks-vs-seed', 'stage-switcher', t('创作方法', 'Studio methods'),
     t("手写规则与机器学习","Rules and machine learning"),
     t("手写规则告诉电脑每一步怎么做，机器学习让它从样本中找规律。","Rules specify the steps. Machine learning finds patterns in examples."),
@@ -244,15 +253,6 @@
         hint:t("每四格选出最亮的一格，16 格变成 4 格。","Pick the brightest of each four squares. Sixteen become four.")}
     ]});
 
-  page('deepdream-2015', 'sequence', '2015   ·   DeepDream',
-    t("DeepDream 如何强化图像特征","How DeepDream amplifies features"),
-    t("反复增强局部特征后，眼睛、喙和面部轮廓在画面中重复出现。","Eyes, beaks and faces recur across both images."),
-    t("DeepDream 逐步改变输入图像，使选中层的特征响应增强。这两幅图沿用原讲稿。","DeepDream adjusts the input image to increase responses in a selected network layer. Both illustrations come from the lecture archive."),
-    {start:0,sources:[link('Google Research','https://research.google/blog/inceptionism-going-deeper-into-neural-networks/')],frames: [
-      plate('deepdream-dog', t('脸部轮廓里的动物特征', 'Animal features inside a face'), archive),
-      plate('deepdream-swirl', t('漩涡里的重复形状', 'Repeating forms in a swirl'), archive)
-    ]});
-
   const alignedSheet = (name,caption) => ({
     ...plate(name,caption,studio,paper('1508.06576')),centre:image('facade-original')
   });
@@ -287,6 +287,8 @@
     t("左右两幅取自同一张合成图。倍率越高，左图红框越小，右图显示的纹理越大。再把细节放大一倍，还能看见原先看不清的刻痕吗？","Both views use the same image. Increasing the zoom shrinks the red frame and enlarges the texture at right. If we zoom in again, can we see any new grooves?"),
     {exhibit:plate('tower-transfer', t('立面合成全图','Façade synthesis'), studio)});
 
+  chapter('generating', '02 · 生成图像', '02 · Generating images', '生成图像', 'Generating images');
+
   page('super-resolution-studio', 'sr-compare', 'Super Resolution',
     t("超分辨率与纹理细节","Super-resolution and surface detail"),
     t("看右下角的木纹。原来的小图里有这么多细线吗？","Were all those fine lines at lower right in the small image?"),
@@ -296,8 +298,6 @@
       before:plate('sciarc-sr-before',t('低分辨率局部','Low-resolution detail'),studio),after:plate('sciarc-sr-after',t('超分结果','Super-resolution result'),studio),
       explanation:t('插值估算新像素的颜色，超分模型还能从样本中学到纹理。','Interpolation estimates colours. A model can also infer texture.'),
       sources:[link('SRGAN',paper('1609.04802')),link('SwinIR · 2021',paper('2108.10257'))]});
-
-  chapter('generating', '02 · 生成图像', '02 · Generating images', '生成图像', 'Generating images');
 
   page('gan-studio','interactive-steps',t('2014   ·   GAN 生成对抗网络','2014   ·   Generative adversarial networks'),
     t("GAN 的一堂评图课","A studio critique with a GAN"),
@@ -497,6 +497,8 @@
     t("三幅画面按原讲稿第 76 至 78 页排列。选帧间隔没有记录，不能据此计算移动速度。","The stills follow the order of pages 76–78 in the original lecture. Their timing is unknown, so they cannot establish speed."),
     reel(['deep-hallucination-flow','hall-middle','hall-last'],[1,2,3].map(i=>t('走廊 0'+i,'Hallway 0'+i)),'Addin Cui · SCI-Arc · 2019',paper('1604.08610')));
 
+  chapter('space', '04 · 三维重建', '04 · 3D and capture', '三维重建', '3D and capture');
+
   page('photogrammetry-limit','stage-switcher',t('摄影测量   ·   多视角重建','Photogrammetry   ·   Multiple views'),
     t("从视频帧到三维重建","From video frames to 3D"),
     t("移动相机拍到的不同帧也有视差。看蓝腿与背景网格之间的缝。","Frames from different positions show parallax. Watch the gap beside the blue leg."),
@@ -516,7 +518,70 @@
           illustration:plate('cloud-detail',t('远景 · 散落的边缘','Scattered edges'),t('AI 重绘示意','AI-redrawn illustration'))})}
     ],sources:[link('Agisoft Metashape','https://www.agisoft.com/pdf/metashape_2_3_en.pdf#page=22')]});
 
-  chapter('language', '04 · 图文与扩散', '04 · Text and diffusion', '图文与扩散', 'Text and diffusion');
+  page('sam','stage-switcher',t('2015 – 2023   ·   视觉识别','2015 – 2023   ·   Visual recognition'),
+    t("目标检测与图像分割","Object detection and segmentation"),
+    t("YOLO 检测物体的位置和类别，右图把腾空的人识别成了飞机。","YOLO labels an airborne person as a plane."),
+    t("Mask R-CNN 为同一类别的不同物体分别生成蒙版。SAM 可以接收点或框作为提示，这里展示的是自动生成的候选区域。想象把棋马放在转台上。棋马在转，后面的墙却没动。重建棋马时，可以用蒙版遮掉背景，只匹配棋马上的点。","Mask R-CNN separates individual objects within a class. SAM can take a point or a box as a prompt. The example shows automatically generated masks. Imagine the chess knight on a turntable. The knight rotates while the wall behind it stays still. Masking the background lets us match points on the knight alone."),
+    {tabs:[
+      tab('yolo',t('2015 · YOLO 目标检测','2015 · YOLO detection'),
+        plate('recognition-munch',t('《呐喊》中的人物','The figure in The Scream'),'Redmon et al. · Fig. 6'),
+        plate('recognition-flight',t('腾空的人与两辆车','A person in midair and two cars'),'Redmon et al. · Fig. 6')),
+      guided('instances',t('2017 · Mask R-CNN 实例分割','2017 · Mask R-CNN instances'),t("同一类别的每个物体都有单独的蒙版，两位行人分别标为橙色和蓝色。","Separate masks mark the pedestrians in orange and blue."),
+        plate('recognition-people',t('行人、伞与背包','People, umbrellas and a backpack'),'He et al. · Fig. 2'),
+        plate('recognition-table',t('单把椅子的蒙版','A mask for each detected chair'),'He et al. · Fig. 2')),
+      {id:'masks',label:t('2023 · SAM 选区','2023 · SAM masks'),
+        hint:t("SAM 自动生成一组候选蒙版，颜色用来区分区域。","Colours distinguish the masks proposed by SAM."),
+        before:plate('case-sam-photo',t('照片','Photograph')),after:plate('case-sam-masks',t('自动蒙版','Automatic masks'))}
+    ],sources:[link('YOLO','https://arxiv.org/pdf/1506.02640#page=8'),link('Mask R-CNN','https://arxiv.org/pdf/1703.06870#page=2'),link('SAM','https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/notebooks/automatic_mask_generator_example.ipynb')]});
+
+  const survey = 'https://isprs-archives.copernicus.org/articles/XL-5-W4/229/2015/isprsarchives-XL-5-W4-229-2015.pdf';
+  const splats = 'https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/';
+  page('capture-views','stage-switcher','NeRF / 3D Gaussian Splatting',
+    t("从多个机位合成新视角","New views from overlapping photos"),
+    t("环绕拍摄时，让相邻的两张照片都看到同一扇窗。","Keep one window in both photos."),
+    t("先从不同角度拍摄，再通过共同特征估计相机的位置和方向。以相片和机位为依据，NeRF 学习空间中每一点的密度和不同方向的颜色，3DGS 则拟合许多带颜色和透明度的三维高斯。两者都能合成没有实际拍到的机位 C。","Capture overlapping views and use shared features to estimate camera poses. NeRF learns density and view-dependent colour. 3DGS fits coloured, translucent 3D Gaussians. Both can render a new view at camera C."),
+    {tabs:[
+      {id:'shoot',label:t('01 · 环绕拍摄','01 · Capture'),diagram:'capture-orbit',step:0},
+      {id:'match',label:t('02 · 匹配机位','02 · Match views'),diagram:'capture-orbit',step:1,hint:t("相邻画面中的窗框和墙角提供对应点，用于估计相机位置和朝向。","Matching corners helps locate each camera.")},
+      {id:'fit',label:t('03 · 新视角','03 · New view'),diagram:'capture-orbit',step:2,
+        hint:t('NeRF 学习辐射场，3DGS 拟合一组三维高斯，再从机位 C 看同一栋楼。','NeRF and 3DGS both render the new view from C.')}
+    ],sources:[link('NeRF',paper('2003.08934')),link('3DGS',splats)]});
+
+  page('three-gen-3d','stage-switcher',t('三维重建   ·   点云 / NeRF','3D reconstruction   ·   Point clouds / NeRF'),
+    t("激光扫描与摄影测量","Laser scanning and photogrammetry"),
+    t("同一座建筑的两组点云，右图由 670 张航拍照片重建。","The same building from a scan and 670 photos."),
+    t("Bolognesi 等人在 2015 年发表了意大利 Verginese 庄园的测绘结果。左图为地面 Leica C10 激光扫描，右图为 Agisoft PhotoScan 处理垂直和倾斜航拍照片的结果。视点略有不同。","Bolognesi and colleagues published this survey of the Verginese estate in 2015. The Leica C10 scan is terrestrial. PhotoScan processed vertical and oblique aerial images. The viewpoints differ slightly."),
+    {tabs:[
+      tab('points',t('01 · 实测点云','01 · Point clouds'),
+        plate('verginese-leica',t('Leica C10 · 地面激光扫描','Leica C10 · Terrestrial scan'),'Bolognesi et al. · 2015 · Fig. 3',survey+'#page=2','light'),
+        plate('verginese-photoscan',t('Agisoft PhotoScan · 摄影测量','Agisoft PhotoScan · Photogrammetry'),'Bolognesi et al. · 2015 · Fig. 24',survey+'#page=6','light')),
+      {heading:t("NeRF 的新视角合成","Novel views with NeRF"),...guided('nerf','02 · NeRF',t("NeRF 从多视角照片学习场景，沿视线合成新机位的画面。","NeRF learns from photographs and renders a new view along camera rays."),{
+          ...plate('nerf-capture-1',t('实物环拍截帧','Capture stills'),'2022-04-13'),
+          angles:[plate('nerf-capture-1',t('正面','Front')),plate('nerf-capture-2',t('侧面','Side')),plate('nerf-capture-3',t('俯视','Above')),{...plate('nerf-reconstruction',t('重建','Reconstruction')),rebuilt:true}]
+        },workFilm('nerf-view',t('NeRF 新视角','NeRF novel views'),'IG · 2022-04-13'))}
+    ],sources:[link('ISPRS · 2015',survey+'#page=6'),link('NeRF','https://www.matthewtancik.com/nerf')]});
+
+  page('splat','stage-switcher',t('多视角采集与重建','Multi-view capture and reconstruction'),
+    t("环拍与 3DGS 实例","Capture and a 3DGS study"),
+    t("换个角度，看环拍时记录的场景。","Explore a captured scene from a new angle."),
+    t("手机录屏用于观察拍摄路径，应用及算法版本未核实。第二段是一次 3DGS 实验。拍摄时猫一直在动，身体轮廓无法在多视图之间对齐，这次重建没能收敛。","The phone recording shows a camera path. Its app and algorithm version are unconfirmed. In the 3DGS example the cat kept moving during capture. Its silhouette changed between views and the fit failed to converge."),
+    {tabs:[
+      {heading:t("手机环拍与重建","Phone capture and reconstruction"),...guided('capture',t('01 · 手机环拍','01 · Phone'),t("手机录屏记录了拍摄路线、点状重建和视角变化。","Follow the phone’s path through the point cloud."),workFilm('capture',t('从环拍到新视角','Capture and new views'),t('手机演示 · 00:33','Mobile demo · 00:33'),[cue(0,'采集','Capture'),cue(11,'点云','Points'),cue(17,'漫游','Explore')]))},
+      {heading:t("3DGS 为什么没能收敛","Why this 3DGS fit failed"),...guided('gs',t('02 · 失败案例','02 · Failed fit'),t("拍摄时猫一直在动，各个机位拍到的轮廓对不上，重建没有收敛。","The cat kept moving, so its outlines no longer matched."),
+        workFilm('gaussian',t('移动中的猫','Cat in motion'),'3DGS · IG · 2023-10-13',[cue(2,'侧面','Side'),cue(9,'转向','Turn')]))}
+    ],sources:[link('3DGS',splats)]});
+
+  page('feedforward-3d','stage-switcher','2024   ·   Tripo / TripoSR',
+    t("从单张插画生成三维模型","A 3D model from one illustration"),
+    t("左侧是绘造社的原画，右侧是 Tripo 生成的模型。","A DAS drawing beside the rotating Tripo model."),
+    t("转台由保存的三维模型重新渲染。工作室案例只确认使用 Tripo，TripoSR 的椅子来自独立的论文示例。","The turntable was rendered from the saved model. The studio project used Tripo. The TripoSR chair comes from a separate research example."),
+    {tabs:[
+      tab('studio',t('我的试验 · Tripo','Studio · Tripo'),{...plate('das-reference',t('绘造社 · 建筑插画','Drawing Architecture Studio'),t('原帖图 5 · @xhanqiu','Image 5 · @xhanqiu'),instagram),linkLabel:account},workFilm('das-turn',t('模型转台','Model turntable'),'Tripo · IG · 2024-10-22')),
+      {id:'das',label:t('四个视角','Four views'),hint:t("同一个模型的四个角度，包含插画中未显示的屋顶和背面。","Four views reveal the hidden roof and rear."),...workReel(['das-view-1','das-view-2','das-view-3','das-view-4'],
+        [t('仰视','Below'),t('侧面','Side'),t('斜俯视','Oblique'),t('顶视','Top')],'Tripo · IG · 2024-10-22')},
+      {id:'paper',label:t('论文案例 · TripoSR','Paper · TripoSR'),hint:t("TripoSR 论文用一张椅子照片演示单图重建。","TripoSR reconstructs a chair from one photo."),...reel(['input','1','2','3'].map(key=>'space-alt-chair-'+key),[t('输入照片','Input'),t('网格 · 斜前','Mesh · Front'),t('网格 · 侧后','Mesh · Side'),t('网格 · 背面','Mesh · Back')],
+       'D. Tochilkin et al. · TripoSR · Fig. 1 (cropped)','https://arxiv.org/pdf/2403.02151#page=1',0,'light')}
+    ],sources:[link(t('论文图 · CC BY 4.0','Paper figure · CC BY 4.0'),'https://creativecommons.org/licenses/by/4.0/')]});
 
   const bananaPrompt = t('“把博物馆用胶带粘在香蕉上。”','“The museum was taped to the banana.”');
   page('vqgan-clip-venice','stage-switcher','2021   ·   VQGAN + CLIP',
@@ -544,6 +609,8 @@
           src:image('venice-vqgan-banana')},
         note:t('设计师补上背面。模型一转，就能看出香蕉有多厚。','The designer models the back. As the banana turns, you can see how thick it is.')}
     ],sources:[link('DeViSE','https://research.google/pubs/devise-a-deep-visual-semantic-embedding-model/'),link('CLIP','https://openai.com/index/clip/'),link('VQGAN + CLIP',paper('2204.08583'))]});
+
+  chapter('language', '05 · 图文与扩散', '05 · Text and diffusion', '图文与扩散', 'Text and diffusion');
 
   const studySet = (key,zh,en,credit) => workReel(
     zh.map((_,i)=>key==='timber' ? 'studio-wood-'+String(i+1).padStart(2,'0') : 'lab-'+key+'-'+(i+1)),zh.map((label,i)=>t(label,en[i])),credit);
@@ -599,32 +666,11 @@
         ...studySet('loquat',['树荫','山水','檐角','长凳','暮色','院落'],['Shade','Hills','Eaves','Bench','Dusk','Garden'],'DALL·E 2 · IG · 2022-06-17')}
     ],sources:[link('DALL·E 2',paper('2204.06125'))]});
 
-  page('stable-diffusion','stage-switcher',t('2023   ·   Stable Diffusion 图生图','2023   ·   Stable Diffusion img2img'),
-    t("Stable Diffusion 图生图试验","Stable Diffusion image-to-image"),
-    t("输入是一张透明方块的透视图，输出将后缘处理成木盒的内壁。","The cube’s back edges become the inside of a wooden box."),
-    t("当时输入的提示词是 “a wooden block with blue sky in the back”。沿着方块后面的两条边看，原来透过正面看到的线，在生成图里成了盒口和内壁。","The prompt was “a wooden block with blue sky in the back”. Follow the two back edges of the cube. In the generated image they become the rim and inside walls of the box."),
-    {tabs:[
-      tab('block',t('输入与结果','Input and result'),
-        plate('lab-block-sketch',t('透视图 · 透过前面看后缘','Sketch · Visible rear edges'),t('录屏 · 2023-12-22','Recording · 2023-12-22')),
-        studioPlate('block-result','生成图 · 木纹与内壁','Output · Grain and inner walls','Stable Diffusion · 2023-12-22')),
-      guided('record',t('操作回放','Recording'),t("提示词是「蓝天下的木块」，方块的后缘变成了盒口。","A wooden block under a blue sky becomes an open box."),
-        workFilm('block-img2img',t('从方块到木盒','Cube to box'),t('录屏 · 2023-12-22','Recording · 2023-12-22'),[cue(0,'透视图','Sketch'),cue(4.2,'生成预览','Preview'),cue(6.3,'木盒','Box')]))
-    ],sources:[portfolio]});
-
   page('carved-rooms','sequence',t('2022   ·   DALL·E 2','2022   ·   DALL·E 2'),
     t("DALL·E 2 的九间木雕卧室","Nine carved bedrooms in DALL·E 2"),
     t("床的位置相近，天花、隔断和窗户的形状各有变化。","Ceilings, partitions and windows vary around the bed."),
     t("九间卧室往返轮播。点一张缩略图停下来，比较床架、墙面和天花之间的木纹如何衔接。","The nine rooms cycle back and forth. Pick a thumbnail to pause and compare how wood grain continues across the bed, walls and ceiling."),
     {autoReverse:true,...studySet('room',['折面','圆角','尖顶','雕纹','格栅','拱肋','梁架','曲墙','浮雕'],['Folds','Curve','Peak','Carving','Screen','Ribs','Beams','Wall','Relief'],'DALL·E 2 · IG · 2022-07-11'),sources:[portfolio]});
-
-  page('sora-rooms','two-up','2024   ·   Sora',
-    t("Sora 的两段室内镜头","Two interior shots in Sora"),
-    t("约 1.6 秒时，左侧出现亮窗，右侧的家具向外分枝。","At 1.6 s a window brightens on the left and furniture branches on the right."),
-    t("两段木雕室内短片各长 5 秒。在离线包中同步播放，可以比较镜头移动时家具和墙面发生的变化。","In the offline package, play the two five-second clips together to compare how the furniture and walls change as the camera moves."),
-    {exhibits:[
-      workFilm('room-take-1',t('亮窗与长沙发','Window and sofa'),'Sora · IG · 2024-12-17'),
-      workFilm('room-take-2',t('分枝的家具','Branching furniture'),'Sora · IG · 2024-12-17')
-    ],paired:true,sources:[portfolio]});
 
   page('blocks','stage-switcher','2022 – 2023   ·   DALL·E 2 / DreamStudio',
     t("DALL·E 2 的庭院扩图","Outpainting a garden in DALL·E 2"),
@@ -636,6 +682,18 @@
         plate('blocks-proposal',t('木块组合','Blocks'),'DreamStudio · 2023',null,'light'),
         plate('dreamstudio-curve',t('曲面','Curve'),'DreamStudio · 2023',null,'light'),
         plate('dreamstudio-opening',t('开口','Opening'),'DreamStudio · 2023',null,'light'))}
+    ],sources:[portfolio]});
+
+  page('stable-diffusion','stage-switcher',t('2023   ·   Stable Diffusion 图生图','2023   ·   Stable Diffusion img2img'),
+    t("Stable Diffusion 图生图试验","Stable Diffusion image-to-image"),
+    t("输入是一张透明方块的透视图，输出将后缘处理成木盒的内壁。","The cube’s back edges become the inside of a wooden box."),
+    t("当时输入的提示词是 “a wooden block with blue sky in the back”。沿着方块后面的两条边看，原来透过正面看到的线，在生成图里成了盒口和内壁。","The prompt was “a wooden block with blue sky in the back”. Follow the two back edges of the cube. In the generated image they become the rim and inside walls of the box."),
+    {tabs:[
+      tab('block',t('输入与结果','Input and result'),
+        plate('lab-block-sketch',t('透视图 · 透过前面看后缘','Sketch · Visible rear edges'),t('录屏 · 2023-12-22','Recording · 2023-12-22')),
+        studioPlate('block-result','生成图 · 木纹与内壁','Output · Grain and inner walls','Stable Diffusion · 2023-12-22')),
+      guided('record',t('操作回放','Recording'),t("提示词是「蓝天下的木块」，方块的后缘变成了盒口。","A wooden block under a blue sky becomes an open box."),
+        workFilm('block-img2img',t('从方块到木盒','Cube to box'),t('录屏 · 2023-12-22','Recording · 2023-12-22'),[cue(0,'透视图','Sketch'),cue(4.2,'生成预览','Preview'),cue(6.3,'木盒','Box')]))
     ],sources:[portfolio]});
 
   const modelView=plate('library-model',t('模型内景','Model interior'),'SCI-Arc · 2016');
@@ -695,22 +753,6 @@
         ...hallSet}
     ],sources:[portfolio,link('LoRA',paper('2106.09685')),link('Stable Diffusion','https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5')]});
 
-  page('sam','stage-switcher',t('2015 – 2023   ·   视觉识别','2015 – 2023   ·   Visual recognition'),
-    t("目标检测与图像分割","Object detection and segmentation"),
-    t("YOLO 检测物体的位置和类别，右图把腾空的人识别成了飞机。","YOLO labels an airborne person as a plane."),
-    t("Mask R-CNN 为同一类别的不同物体分别生成蒙版。SAM 可以接收点或框作为提示，这里展示的是自动生成的候选区域。","Mask R-CNN separates individual objects within a class. SAM can take a point or a box as a prompt. The example shows automatically generated masks."),
-    {tabs:[
-      tab('yolo',t('2015 · YOLO 目标检测','2015 · YOLO detection'),
-        plate('recognition-munch',t('《呐喊》中的人物','The figure in The Scream'),'Redmon et al. · Fig. 6'),
-        plate('recognition-flight',t('腾空的人与两辆车','A person in midair and two cars'),'Redmon et al. · Fig. 6')),
-      guided('instances',t('2017 · Mask R-CNN 实例分割','2017 · Mask R-CNN instances'),t("同一类别的每个物体都有单独的蒙版，两位行人分别标为橙色和蓝色。","Separate masks mark the pedestrians in orange and blue."),
-        plate('recognition-people',t('行人、伞与背包','People, umbrellas and a backpack'),'He et al. · Fig. 2'),
-        plate('recognition-table',t('单把椅子的蒙版','A mask for each detected chair'),'He et al. · Fig. 2')),
-      {id:'masks',label:t('2023 · SAM 选区','2023 · SAM masks'),
-        hint:t("SAM 自动生成一组候选蒙版，颜色用来区分区域。","Colours distinguish the masks proposed by SAM."),
-        before:plate('case-sam-photo',t('照片','Photograph')),after:plate('case-sam-masks',t('自动蒙版','Automatic masks'))}
-    ],sources:[link('YOLO','https://arxiv.org/pdf/1506.02640#page=8'),link('Mask R-CNN','https://arxiv.org/pdf/1703.06870#page=2'),link('SAM','https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/notebooks/automatic_mask_generator_example.ipynb')]});
-
   page('multimodal-web','stage-switcher',t('2018 – 2025   ·   图像引导','2018 – 2025   ·   Image guidance'),
     t("CNN 风格迁移","CNN style transfer"),
     t("一张风格图提供纹理，建筑照片保留立面的轮廓。","A style image supplies texture. The photograph guides the façade’s shape."),
@@ -769,7 +811,7 @@
       ],
       sources:[link('Cai Studio / E.I. Art','https://caiguoqiang.com/projects/projects-2023/'),link(t('创作记录','Studio notes'),caiDiary)]});
 
-  chapter('film', '05 · 生成视频', '05 · Video generation', '生成视频', 'Video generation');
+  chapter('film', '06 · 生成视频', '06 · Video generation', '生成视频', 'Video generation');
 
   page('masterpiece','stage-hero','2023   ·   Coca-Cola',
     t("《Masterpiece》的画风转场与合成","Compositing in Masterpiece"),
@@ -787,6 +829,15 @@
       link('Digiday','https://digiday.com/future-of-tv/future-of-tv-briefing-how-generative-ai-tools-are-speeding-up-video-production-processes/'),
       link(t('制作花絮','Making of'),'https://electrictheatre.com/work/the-coca-cola-company-the-making-of-masterpiece')
     ]});
+
+  page('sora-rooms','two-up','2024   ·   Sora',
+    t("Sora 的两段室内镜头","Two interior shots in Sora"),
+    t("约 1.6 秒时，左侧出现亮窗，右侧的家具向外分枝。","At 1.6 s a window brightens on the left and furniture branches on the right."),
+    t("两段木雕室内短片各长 5 秒。在离线包中同步播放，可以比较镜头移动时家具和墙面发生的变化。回想《Deep Hallucination》里跟着门框移动的木纹。那次镜头运动来自原片。Sora 用扩散 Transformer（DiT）处理压缩视频的时空小块，连镜头里的运动也一起生成。","In the offline package, play the two five-second clips together to compare how the furniture and walls change as the camera moves. Recall the wood grain following the door frame in Deep Hallucination. The original footage supplied the motion. Sora uses a diffusion transformer (DiT) on spacetime patches of compressed video to generate the motion as well."),
+    {exhibits:[
+      workFilm('room-take-1',t('亮窗与长沙发','Window and sofa'),'Sora · IG · 2024-12-17'),
+      workFilm('room-take-2',t('分枝的家具','Branching furniture'),'Sora · IG · 2024-12-17')
+    ],paired:true,sources:[portfolio]});
 
   const frames = (prefix, times, credit, url) => reel(times.map((_,i)=>prefix+(i+1)),times.map(time=>time+' s'),credit,url);
   const tokyo = 'https://openai.com/index/sora/';
@@ -826,57 +877,6 @@
           plate('motion-sora-shirt-2',t('53.200 秒 · 黑色宽纹','53.200 s · Wide black stripe'),t('OpenAI · 原片局部','OpenAI · Crop'),tokyo)
         ]}
     ],sources:[portfolio]});
-
-  chapter('space', '06 · 三维重建', '06 · 3D and capture', '三维重建', '3D and capture');
-
-  const survey = 'https://isprs-archives.copernicus.org/articles/XL-5-W4/229/2015/isprsarchives-XL-5-W4-229-2015.pdf';
-  const splats = 'https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/';
-  page('capture-views','stage-switcher','NeRF / 3D Gaussian Splatting',
-    t("从多个机位合成新视角","New views from overlapping photos"),
-    t("环绕拍摄时，让相邻的两张照片都看到同一扇窗。","Keep one window in both photos."),
-    t("先从不同角度拍摄，再通过共同特征估计相机的位置和方向。以相片和机位为依据，NeRF 学习空间中每一点的密度和不同方向的颜色，3DGS 则拟合许多带颜色和透明度的三维高斯。两者都能合成没有实际拍到的机位 C。","Capture overlapping views and use shared features to estimate camera poses. NeRF learns density and view-dependent colour. 3DGS fits coloured, translucent 3D Gaussians. Both can render a new view at camera C."),
-    {tabs:[
-      {id:'shoot',label:t('01 · 环绕拍摄','01 · Capture'),diagram:'capture-orbit',step:0},
-      {id:'match',label:t('02 · 匹配机位','02 · Match views'),diagram:'capture-orbit',step:1,hint:t("相邻画面中的窗框和墙角提供对应点，用于估计相机位置和朝向。","Matching corners helps locate each camera.")},
-      {id:'fit',label:t('03 · 新视角','03 · New view'),diagram:'capture-orbit',step:2,
-        hint:t('NeRF 学习辐射场，3DGS 拟合一组三维高斯，再从机位 C 看同一栋楼。','NeRF and 3DGS both render the new view from C.')}
-    ],sources:[link('NeRF',paper('2003.08934')),link('3DGS',splats)]});
-
-  page('three-gen-3d','stage-switcher',t('三维重建   ·   点云 / NeRF','3D reconstruction   ·   Point clouds / NeRF'),
-    t("激光扫描与摄影测量","Laser scanning and photogrammetry"),
-    t("同一座建筑的两组点云，右图由 670 张航拍照片重建。","The same building from a scan and 670 photos."),
-    t("Bolognesi 等人在 2015 年发表了意大利 Verginese 庄园的测绘结果。左图为地面 Leica C10 激光扫描，右图为 Agisoft PhotoScan 处理垂直和倾斜航拍照片的结果。视点略有不同。","Bolognesi and colleagues published this survey of the Verginese estate in 2015. The Leica C10 scan is terrestrial. PhotoScan processed vertical and oblique aerial images. The viewpoints differ slightly."),
-    {tabs:[
-      tab('points',t('01 · 实测点云','01 · Point clouds'),
-        plate('verginese-leica',t('Leica C10 · 地面激光扫描','Leica C10 · Terrestrial scan'),'Bolognesi et al. · 2015 · Fig. 3',survey+'#page=2','light'),
-        plate('verginese-photoscan',t('Agisoft PhotoScan · 摄影测量','Agisoft PhotoScan · Photogrammetry'),'Bolognesi et al. · 2015 · Fig. 24',survey+'#page=6','light')),
-      {heading:t("NeRF 的新视角合成","Novel views with NeRF"),...guided('nerf','02 · NeRF',t("NeRF 从多视角照片学习场景，沿视线合成新机位的画面。","NeRF learns from photographs and renders a new view along camera rays."),{
-          ...plate('nerf-capture-1',t('实物环拍截帧','Capture stills'),'2022-04-13'),
-          angles:[plate('nerf-capture-1',t('正面','Front')),plate('nerf-capture-2',t('侧面','Side')),plate('nerf-capture-3',t('俯视','Above')),{...plate('nerf-reconstruction',t('重建','Reconstruction')),rebuilt:true}]
-        },workFilm('nerf-view',t('NeRF 新视角','NeRF novel views'),'IG · 2022-04-13'))}
-    ],sources:[link('ISPRS · 2015',survey+'#page=6'),link('NeRF','https://www.matthewtancik.com/nerf')]});
-
-  page('splat','stage-switcher',t('多视角采集与重建','Multi-view capture and reconstruction'),
-    t("环拍与 3DGS 实例","Capture and a 3DGS study"),
-    t("换个角度，看环拍时记录的场景。","Explore a captured scene from a new angle."),
-    t("手机录屏用于观察拍摄路径，应用及算法版本未核实。第二段是一次 3DGS 实验。拍摄时猫一直在动，身体轮廓无法在多视图之间对齐，这次重建没能收敛。","The phone recording shows a camera path. Its app and algorithm version are unconfirmed. In the 3DGS example the cat kept moving during capture. Its silhouette changed between views and the fit failed to converge."),
-    {tabs:[
-      {heading:t("手机环拍与重建","Phone capture and reconstruction"),...guided('capture',t('01 · 手机环拍','01 · Phone'),t("手机录屏记录了拍摄路线、点状重建和视角变化。","Follow the phone’s path through the point cloud."),workFilm('capture',t('从环拍到新视角','Capture and new views'),t('手机演示 · 00:33','Mobile demo · 00:33'),[cue(0,'采集','Capture'),cue(11,'点云','Points'),cue(17,'漫游','Explore')]))},
-      {heading:t("3DGS 为什么没能收敛","Why this 3DGS fit failed"),...guided('gs',t('02 · 失败案例','02 · Failed fit'),t("拍摄时猫一直在动，各个机位拍到的轮廓对不上，重建没有收敛。","The cat kept moving, so its outlines no longer matched."),
-        workFilm('gaussian',t('移动中的猫','Cat in motion'),'3DGS · IG · 2023-10-13',[cue(2,'侧面','Side'),cue(9,'转向','Turn')]))}
-    ],sources:[link('3DGS',splats)]});
-
-  page('feedforward-3d','stage-switcher','2024   ·   Tripo / TripoSR',
-    t("从单张插画生成三维模型","A 3D model from one illustration"),
-    t("左侧是绘造社的原画，右侧是 Tripo 生成的模型。","A DAS drawing beside the rotating Tripo model."),
-    t("转台由保存的三维模型重新渲染。工作室案例只确认使用 Tripo，TripoSR 的椅子来自独立的论文示例。","The turntable was rendered from the saved model. The studio project used Tripo. The TripoSR chair comes from a separate research example."),
-    {tabs:[
-      tab('studio',t('我的试验 · Tripo','Studio · Tripo'),{...plate('das-reference',t('绘造社 · 建筑插画','Drawing Architecture Studio'),t('原帖图 5 · @xhanqiu','Image 5 · @xhanqiu'),instagram),linkLabel:account},workFilm('das-turn',t('模型转台','Model turntable'),'Tripo · IG · 2024-10-22')),
-      {id:'das',label:t('四个视角','Four views'),hint:t("同一个模型的四个角度，包含插画中未显示的屋顶和背面。","Four views reveal the hidden roof and rear."),...workReel(['das-view-1','das-view-2','das-view-3','das-view-4'],
-        [t('仰视','Below'),t('侧面','Side'),t('斜俯视','Oblique'),t('顶视','Top')],'Tripo · IG · 2024-10-22')},
-      {id:'paper',label:t('论文案例 · TripoSR','Paper · TripoSR'),hint:t("TripoSR 论文用一张椅子照片演示单图重建。","TripoSR reconstructs a chair from one photo."),...reel(['input','1','2','3'].map(key=>'space-alt-chair-'+key),[t('输入照片','Input'),t('网格 · 斜前','Mesh · Front'),t('网格 · 侧后','Mesh · Side'),t('网格 · 背面','Mesh · Back')],
-       'D. Tochilkin et al. · TripoSR · Fig. 1 (cropped)','https://arxiv.org/pdf/2403.02151#page=1',0,'light')}
-    ],sources:[link(t('论文图 · CC BY 4.0','Paper figure · CC BY 4.0'),'https://creativecommons.org/licenses/by/4.0/')]});
 
   chapter('world', '07 · 世界模型', '07 · World models', '世界模型', 'World models');
 

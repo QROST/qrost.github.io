@@ -2582,11 +2582,6 @@
       tab.setAttribute('aria-pressed', String(state.outlineMode === mode[0]));
       modes.appendChild(tab);
     });
-    if (onPages) {
-      const archive = sourceLink(state.lang === 'en' ? 'Offline ZIP · 51 slides · 653 MB' : '离线包 · 51 页 · 653 MB',
-        releaseRoot + 'AI-Art-Preso-51.zip');
-      modes.appendChild(archive);
-    }
     outlineBody.appendChild(modes);
 
     var groups = [];
