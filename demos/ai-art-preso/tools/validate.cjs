@@ -278,7 +278,7 @@ for(const [from,to,kind] of [
   ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','meshy-75','capability'],
   ['meshy-75','tripo-h35','capability'],['seedance-2','hidream-video-11','capability'],
   ['veo-3-1','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
-  ['qwen-image-edit','hidream-image-2','capability']
+  ['stable-diffusion','qwen-image-edit','capability']
 ]){
   const link=tree.edges.find(e=>e.from===from&&e.to===to);
   assert.ok(link,'Missing P51 connection '+from+' to '+to);

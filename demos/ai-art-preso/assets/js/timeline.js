@@ -633,12 +633,6 @@
         en: { name: 'Frameboy', summary: 'An optimized version of Atlas generates the next view as you steer the camera.', delta: 'Turn the camera in the browser demo and watch how quickly the view responds.' }
       },
       {
-        id: 'hidream-image-2', year: 2026, date: '2026.11', lane: 'generation', org: 'HiDream · 智象',
-        key: false, studioWork: false, url: 'https://hiharness.ai/docs/hidream_o/image/image_request.html',
-        zh: { name: 'HiDream-O1-Image-2（文字生图）', summary: '用文字描述房间、光线和机位，生成一张静态图像。', delta: '保留房间和机位的描述，把清晨改成傍晚，对比光线。' },
-        en: { name: 'HiDream-O1-Image-2', summary: 'Describe a room, its lighting and the camera position to generate a still image.', delta: 'Keep the room and viewpoint in the prompt and change morning to dusk.' }
-      },
-      {
         id: 'meshy-75', year: 2026, date: '2026.11', lane: 'spatial', org: 'Meshy',
         key: true, studioWork: false, url: 'https://www.meshy.ai/blog/meshy-7-5-launch',
         zh: { name: 'Meshy 7.5（高模与低模）', summary: '开启低面数选项，一次得到精细和轻量两版网格。细小的凹凸从高模烘焙到低模的法线贴图里。', delta: '转动光源看雕花的明暗，再从侧面看低模的轮廓。哪些细节只在光影里？' },
@@ -779,7 +773,7 @@
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
     'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
     'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e',
-    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e hidream-image-2:e',
+    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
     'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e*',
     video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e*',

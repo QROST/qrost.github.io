@@ -62,7 +62,6 @@
   point('sora','time',374,'Sora','把视频压缩为跨越空间和时间的图块，用扩散 Transformer 生成连续画面。','Sora uses a diffusion Transformer on patches spanning both space and time to generate video.');
   milestone('gpt-image-native',104,['GPT-4o 生图','GPT-4o Image'],false,'start');
   milestone('qwen-image-edit',166,'Qwen-Image-Edit');
-  milestone('hidream-image-2',104,'HiDream-O1-Image-2');
   milestone('hunyuan3d-2',235,['混元 3D 2.0','Hunyuan3D 2.0']);
   milestone('meshy-75',235,'Meshy 7.5');
   milestone('triposr',301,'TripoSR',true);
@@ -134,9 +133,7 @@
   edge('ldm','dit-flow','C1124 326 1124 374 1151 374');
   edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 374 1142 374',true);
   edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1422 -110 1422 -54 V81 Q1422 104 1432 104');
-  capability('gpt-image-native','hidream-image-2');
   capability('stable-diffusion','qwen-image-edit','C1214 255 1197 218 1247 218 H1328 C1373 218 1363 166 1427 166');
-  capability('qwen-image-edit','hidream-image-2','H1550 C1627 166 1613 104 1690 104');
   // Mesh and video peers share tasks. Only documented methods and series get arrows.
   capability('3d-gan','triposr','H648 C683 220 654 299 731 299 H995 C1043 299 1038 333 1096 333 H1190 C1257 333 1250 301 1330 301',true);
   edge('dit-flow','hunyuan3d-2','H1220 C1310 374 1288 235 1424 235',true);

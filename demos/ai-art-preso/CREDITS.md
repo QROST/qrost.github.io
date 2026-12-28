@@ -416,7 +416,7 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 [TripoSR](https://arxiv.org/abs/2403.02151) 与 [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) 都能由单张照片生成物体网格。H3.5 也支持文字和多视图输入，年表采用 [12 月 21 日正式发布](https://developers.tripo3d.ai/en/blog/h35-official-release)的月份。第 31 页保留 2024 年的原始实践。
 
-智象的[图像接口](https://hiharness.ai/docs/hidream_o/image/image_request.html)列出 HiDream-O1-Image-2，年表采用接口文档的更新月份。[视频接口](https://hiharness.ai/docs/hidream_o/video/video_request.html)列出 HiDream-O1-Video-1.1。团队的[12 月技术报告](https://arxiv.org/abs/2612.22396)分别介绍了生成连贯视频的 O1-Video 和通过程序维护世界状态的 HiDream-A1。
+智象的[视频接口](https://hiharness.ai/docs/hidream_o/video/video_request.html)列出 HiDream-O1-Video-1.1。团队的[12 月技术报告](https://arxiv.org/abs/2612.22396)分别介绍了生成连贯视频的 O1-Video 和通过程序维护世界状态的 HiDream-A1。
 
 [Seedance 1.0 技术报告](https://arxiv.org/abs/2506.09113)记录了扩散 Transformer 和多镜头生成。[Seedance 2.0](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch) 展示文字、图片、视频与音频如何组合成参考。两代之间用实线。第 43 页的 [Veo 3.1](https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/) 与 Sora、HiDream 按视频生成任务对照。
 
