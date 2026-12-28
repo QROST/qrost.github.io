@@ -185,8 +185,8 @@
       {
         id: 'world-models-2018', year: 2018, date: '2018.03', lane: 'world', org: 'Ha & Schmidhuber',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1803.10122',
-        zh: { name: 'World Models（潜空间世界模型）', summary: '先压缩画面，再预测行动之后的变化。', delta: '研究者在模型模拟的环境中训练控制器，再回到游戏测试。' },
-        en: { name: 'World Models', summary: 'A network compresses the view and predicts how it changes after an action.', delta: 'The team trained a controller inside a learned environment and tested it in the game.' }
+        zh: { name: 'World Models（潜空间世界模型）', summary: 'VAE 把路况画面压成一组数字。MDN-RNN 结合这组数字和驾驶动作，预测下一刻可能出现的几种变化。', delta: '研究者在模型模拟的环境中训练控制器，再回到游戏测试。' },
+        en: { name: 'World Models', summary: 'A VAE compresses the view. An MDN-RNN takes that representation and the driving action to predict a distribution of possible next states.', delta: 'The team trained a controller inside a learned environment and tested it in the game.' }
       },
       {
         id: 'megadepth-depth', year: 2018, date: '2018.06', lane: 'perception', org: 'Li & Snavely',
@@ -348,8 +348,8 @@
       {
         id: 'chatgpt', year: 2022, date: '2022.11', lane: 'language', org: 'OpenAI',
         key: false, studioWork: false, url: 'https://openai.com/index/chatgpt/',
-        zh: { name: 'ChatGPT（对话）', summary: '训练者示范对话，再比较不同回答。模型从这些反馈里学习如何回应指令和追问。', delta: '让它写一段展览说明，再追问「能缩成一句话吗？」' },
-        en: { name: 'ChatGPT (dialogue)', summary: 'Trainers demonstrated conversations and ranked replies. The model learned from this feedback to follow instructions and answer follow-ups.', delta: 'Ask for an exhibition label, then ask “Can you make it one sentence?”' }
+        zh: { name: 'ChatGPT（对话）', summary: '最初的 ChatGPT 基于 GPT-3.5。训练者示范对话，再比较不同回答。模型从反馈里学习如何回应追问。', delta: '让它写一段展览说明，再追问「能缩成一句话吗？」' },
+        en: { name: 'ChatGPT (dialogue)', summary: 'The original ChatGPT used GPT-3.5. Trainers demonstrated conversations and ranked replies to teach it to answer follow-up questions.', delta: 'Ask for an exhibition label, then ask “Can you make it one sentence?”' }
       },
       {
         id: 'dit-flow', year: 2022, date: '2022.12', lane: 'generation', org: 'Peebles & Xie',

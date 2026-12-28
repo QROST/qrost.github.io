@@ -772,6 +772,7 @@
 
   function renderTimelineSection(container) {
     var ui = deckData.ui[state.lang];
+    const en = state.lang === 'en';
     var laneMap = {};
     timelineData.lanes.forEach(function (l) { laneMap[l.id] = l; });
 
@@ -846,12 +847,53 @@
     var emptyMsg = el('p', 'slide-lead', ui.tlEmpty);
     emptyMsg.hidden = true;
 
-    function searchable(value) {
-      return value.normalize('NFKC').toLowerCase().replace(/[\s·・.‐‑–—-]+/g,'');
+    function pageLink(page, year) {
+      const target = deckData.slides[page-1];
+      const link = control('P'+String(page).padStart(2,'0'),()=>{
+        if (year) {
+          state.pathLayer='all';
+          state.pathExamples=false;
+          state.pathFit=true;
+          state.tabs[target.id]=String(year);
+          if (state.view==='scroll') {
+            const article=document.getElementById('slide-'+target.id);
+            article.querySelector('[data-era="'+year+'"]').click();
+          }
+        }
+        goToSlide(page-1);
+      },'tl-page');
+      link.title = (en?'Related slide · ':'关联页 · ')+target[state.lang].title+(year?' · '+year:'');
+      link.setAttribute('aria-label',link.textContent+' · '+link.title);
+      return link;
+    }
+
+    function appendYear(year, entries) {
+      const group = el('li','tl-picks');
+      const details = el('details');
+      details.open = !!state.tlQuery.trim() || state.tlLane!=='all' || state.tlProblem!=='all' || state.tlEra!=='all';
+      const label = en?'Multimodal selections':'多模态选例';
+      details.appendChild(el('summary','',year+' · '+label+' ('+entries.length+')'));
+      const body = el('ul','tl-picks-body');
+      for (const n of entries) {
+        const row = el('li','tl-pick');
+        const copy = n[state.lang];
+        const title = el('div','');
+        const localized = !en && /[一-龥]/.test(copy.display) && !n.name.includes(copy.display);
+        title.appendChild(sourceLink(localized?copy.display+' · '+n.name:n.name,n.url));
+        if (n.related.length) {
+          title.append(en?' · Related tools ':' · 相关工具 ');
+          for (const item of n.related) title.append(sourceLink(item.name,item.url),' ');
+        }
+        row.append(el('span','tl-route',copy.route),title,el('span','tl-use',copy.use));
+        body.appendChild(row);
+      }
+      details.appendChild(body);
+      group.append(details,pageLink(entries[0].pages[0],year));
+      list.appendChild(group);
     }
     function updateList() {
-      var q = searchable(state.tlQuery);
-      var matches = timelineData.nodes.filter(function (n) {
+      const search = timelineData.search(state.tlQuery);
+      function includes(n) {
         if (state.tlLane !== 'all' && n.lane !== state.tlLane) return false;
         if (state.tlStudio && !n.studioWork) return false;
         if (state.tlProblem !== 'all' && n.problem !== state.tlProblem) return false;
@@ -860,21 +902,24 @@
         if (state.tlEra === '2015-2019' && (n.year < 2015 || n.year > 2019)) return false;
         if (state.tlEra === '2020-2023' && (n.year < 2020 || n.year > 2023)) return false;
         if (state.tlEra === '2024-2026' && n.year < 2024) return false;
-        if (q) {
-          const track = problemById(n.problem);
-          const terms = [n.zh.name,n.en.name,n.org,n.date,n.zh.summary,n.en.summary,n.zh.delta,n.en.delta];
-          if (track) terms.push(track.zh.short, track.en.short, track.zh.question, track.en.question);
-          if (n.consistency) terms.push('多图一致性 不变性 等变性 consistency invariance equivariance');
-          if (!terms.some(term=>searchable(term).includes(q))) return false;
-        }
-        return true;
-      });
-
-      countEl.textContent = ui.tlCountPrefix + matches.length + ui.tlCountMid + timelineData.nodes.length + ui.tlCountSuffix;
+        return search(n);
+      }
+      const matches = timelineData.nodes.filter(includes);
+      const picks = timelineData.selections.filter(includes);
+      const years = new Map();
+      for (const n of picks) {
+        if (!years.has(n.year)) years.set(n.year,[]);
+        years.get(n.year).push(n);
+      }
+      countEl.textContent = matches.length + ui.tlCountSuffix + ' · ' + picks.length + (en?' selections':' 个选例');
       list.replaceChildren();
-      emptyMsg.hidden = matches.length > 0;
+      list.scrollTop = 0;
+      emptyMsg.hidden = matches.length + picks.length > 0;
 
-      matches.forEach(function (n) {
+      // Insert one compact disclosure after the dated entries for each year.
+      const groups = Array.from(years,([year,entries])=>({year,entries}));
+      matches.concat(groups).sort((a,b)=>a.year-b.year).forEach(function (n) {
+        if (n.entries) return appendYear(n.year,n.entries);
         var lane = laneMap[n.lane] || { color: 'var(--accent)', zh: n.lane, en: n.lane };
         var copy = n[state.lang];
         var li = el('li', 'tl-node');
@@ -891,6 +936,7 @@
         if (n.consistency) badges.appendChild(el('span', 'tl-badge is-consistency', ui.tlConsistencyBadge));
         if (n.studioWork) badges.appendChild(el('span', 'tl-badge is-studio', ui.tlStudioBadge));
         if (n.key) badges.appendChild(el('span', 'tl-badge', ui.tlKeyBadge));
+        n.pages.forEach(page=>badges.appendChild(pageLink(page)));
         if (badges.children.length) metaCol.appendChild(badges);
 
         var bodyCol = el('div', 'tl-node-body');

@@ -2714,7 +2714,7 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   await expect(chart.locator('.lineage-detail')).toContainText('2026');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(104);
+  await expect(page.locator('.tl-node')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.nodes.length));
   for (const [term,name] of [['dalle2','DALL·E 2'],['vjepa2','V-JEPA 2'],['Photo Tourism','Photo Tourism'],['colmap','COLMAP'],['vgg','VGG']]) {
     await page.getByRole('searchbox').fill(term);
     await expect(page.locator('.tl-list')).toContainText(name);
@@ -3031,7 +3031,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(6);
+  await expect(page.locator('.tl-node')).toHaveCount(9);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3111,14 +3111,14 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(6);
+  await expect(nodes).toHaveCount(9);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();
   await page.getByRole('searchbox').fill('flownet');
   await expect(nodes).toHaveCount(1);
   await toolbar.locator('button').last().click();
-  await expect(nodes).toHaveCount(104);
+  await expect(nodes).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.nodes.length));
   for(const label of ['Project Astra','GPT-6 Astra','GPT-6.3 Astra','LLaVA','Tripo H3.5','HiDream-O1-Video-1.1','Martel']) {
     await page.getByRole('searchbox').fill(label);
     await expect(nodes.filter({hasText:label})).toHaveCount(1);
@@ -3128,6 +3128,24 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await expect(nodes).toHaveCount(consistent);
   await page.getByRole('searchbox').fill('多图一致性');
   await expect(nodes).toHaveCount(consistent);
+});
+
+test('P52 indexes related pages and all annual map options, and opens the right year',async({page})=>{
+  await show(page,'timeline-appendix');
+  const search=page.getByRole('searchbox');
+  const list=page.locator('.tl-list');
+  await expect(list.locator('.tl-picks')).toHaveCount(12);
+  await expect(list.locator('.tl-pick')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.selections.length));
+  await search.fill('P11 SwinIR');
+  await expect(list.locator('.tl-node')).toHaveCount(1);
+  await expect(list.locator('.tl-page').filter({hasText:'P11'})).toBeVisible();
+  await search.fill('P49 豆包音乐');
+  await expect(list.locator('.tl-pick')).toHaveCount(1);
+  await expect(list.getByRole('link',{name:/Doubao Music/})).toBeVisible();
+  await search.fill('P49 Paraformer');
+  await expect(list.getByRole('link',{name:/Paraformer/})).toHaveAttribute('href','https://arxiv.org/abs/2305.11013');
+  await list.locator('.tl-picks .tl-page').click();
+  await expect(page.locator('.paths-frame svg')).toHaveAttribute('data-year','2023');
 });
 
 test('P05 switches ink and paper with the system and the theme button, including the lightbox',async({page})=>{

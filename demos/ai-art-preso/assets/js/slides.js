@@ -34,13 +34,11 @@
         overlayOpen: '看原理',
         overlayClose: '收起浮层',
         srCurtainLabel: '左右拖动对比超分前后细节',
-        tlSearchPlaceholder: '搜索技术、机构、年份…',
+        tlSearchPlaceholder: '搜技术、年份、页码（如 P11）',
         tlAllLanes: '全部主线',
         tlAllEras: '全部年代',
         tlStudioOnly: '只看原讲稿相关技术',
         tlReset: '重置',
-        tlCountPrefix: '显示 ',
-        tlCountMid: ' / ',
         tlCountSuffix: ' 个节点',
         tlEmpty: '没有匹配的节点。',
         tlStudioBadge: '原讲稿',
@@ -85,13 +83,11 @@
         overlayOpen: 'How it works',
         overlayClose: 'Close Overlay',
         srCurtainLabel: 'Drag to compare before & after super-resolution',
-        tlSearchPlaceholder: 'Search tech, org, year…',
+        tlSearchPlaceholder: 'Technology, year, page (P11)…',
         tlAllLanes: 'All Tracks',
         tlAllEras: 'All Eras',
         tlStudioOnly: 'Lecture archive only',
         tlReset: 'Reset',
-        tlCountPrefix: 'Showing ',
-        tlCountMid: ' / ',
         tlCountSuffix: ' nodes',
         tlEmpty: 'No matching nodes.',
         tlStudioBadge: 'Archive',
@@ -983,8 +979,8 @@
     t('早期年份压缩显示，2026 年 9 至 12 月按月展开。','Early years compressed · Sep–Dec 2026 by month'));
 
   page('timeline-appendix','timeline',t('附录   ·   1989 — 2026','Appendix   ·   1989 — 2026'),
-    t("视觉与语言技术年表","Vision and language timeline"),
-    t("1989–2026 年的论文、作品与技术发布记录。","Papers, projects and releases from 1989 to 2026."));
+    t("AI 技术年表与索引","AI timeline and index"),
+    t("点页码回看案例。多模态选例按课件选用年份分组。","Select a page to revisit a case. Multimodal examples are grouped by the year shown on the map."));
 
   // Which question each page answers. Note: [id, problem, zh, en].
   const slideProblems = [

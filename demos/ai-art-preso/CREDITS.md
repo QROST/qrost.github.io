@@ -417,3 +417,9 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 [TripoSR](https://arxiv.org/abs/2403.02151) 与 [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) 都能由单张照片生成物体网格。H3.5 也支持文字和多视图输入，年表采用 [12 月 21 日正式发布](https://developers.tripo3d.ai/en/blog/h35-official-release)的月份。第 31 页保留 2024 年的原始实践。
 
 智象的[图像接口](https://hiharness.ai/docs/hidream_o/image/image_request.html)列出 HiDream-O1-Image-2，年表采用接口文档的更新月份。[视频接口](https://hiharness.ai/docs/hidream_o/video/video_request.html)列出 HiDream-O1-Video-1.1。团队的[12 月技术报告](https://arxiv.org/abs/2612.22396)分别介绍了生成连贯视频的 O1-Video 和通过程序维护世界状态的 HiDream-A1。
+
+## 第 52 页 · AI 技术年表与索引
+
+年表中的日期对应条目所引的论文、书籍、技术发布、展览或工作室作品。Tripo 绘造社插画与海螺尺度试验按作品发表月排列。页码链接指向使用或讲解相关方法的课件页面。光流、单目深度和图像补绘等条目给出代表性论文，具体作品使用的模型版本以案例本身的记录为准。
+
+多模态选例沿用第 49 页各次更新的名称、用途和来源，按选用年份分组。一个模型用于不同任务时分别列出，逐年沿用同一项选择时仅收录一次。语音识别中的 [FunASR 和 Paraformer](https://arxiv.org/abs/2305.11013) 作为相关工具单列。技术谱系中的 [Vicuna 与 LLaVA](https://llava-vl.github.io/)、[GPT-3.5 与 ChatGPT](https://openai.com/index/chatgpt/) 和 [World Models 的 MDN-RNN](https://worldmodels.github.io/) 可按组件名检索。

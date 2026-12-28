@@ -10,6 +10,7 @@ require('../assets/js/lineage.js');
 require('../assets/js/problems.js');
 require('../assets/js/path-picks.js');
 require('../assets/js/diagrams.js');
+require('../assets/js/technology-index.js');
 const {slides} = window.AI_ART_PRESO_DECK;
 const linkedViews = new Set();
 for (const pair of window.AI_ART_PRESO_DECK.comparisons) {
@@ -213,8 +214,47 @@ for(const s of slides){
 const tree=window.AI_ART_LINEAGE;
 const milestones=new Map(tree.points.map(p=>[p.id,p]));
 assert.equal(milestones.size,tree.points.length);
+const {search,selections}=window.AI_ART_PRESO_TIMELINE;
+// Check each new recommendation, including products behind the map's +N menus.
+let expectedSelections=0;
+for(const year of pathYears){
+  for(const edge of window.AI_ART_PATH_PICKS(year,'all','en')){
+    if(edge.level==='standard'||edge.edition!==year)continue;
+    const options=edge.choices.length?edge.choices:[{name:edge.full,url:edge.refs[0]}];
+    expectedSelections+=options.length;
+    const group=selections.filter(s=>s.year===+year&&s.route===edge.id);
+    assert.equal(group.length,options.length,year+' '+edge.id);
+    for(const term of [edge.label,edge.full])assert.ok(group.some(search(term)),year+' missing '+term);
+    for(const [i,option] of options.entries()){
+      const s=group[i];
+      assert.equal(s.name,option.name);
+      assert.equal(s.url,option.url);
+      assert.ok(lanes.some(l=>l.id===s.lane));
+      assert.ok(!s.problem||problems.some(p=>p.id===s.problem));
+      assert.ok(search('P49 '+option.name)(s),option.name);
+      for(const lang of ['zh','en'])assert.ok(s[lang].route&&s[lang].use);
+    }
+  }
+}
+assert.equal(selections.length,expectedSelections);
+for(const n of nodes)assert.ok(n.pages.every(p=>Number.isInteger(p)&&p>=1&&p<slides.length),n.id);
+for(let page=1;page<slides.length;page++){
+  const found=nodes.filter(search('P'+page));
+  assert.ok(found.length&&found.every(n=>n.pages.includes(page)),'Page index P'+page);
+}
+for(const query of [
+  'P05 RNN','P06 最大池化','P11 SwinIR','P11 ART','P15 补绘','P16 Large Nature Model','P17 GANbreeder',
+  'P20 MegaDepth','P22 V-JEPA 2','P25 光流','P27 Mask R-CNN','P28 NeRF','P30 3DGS','P31 Tripo',
+  'P32 VQGAN','P33 SDEdit','P36 Outpainting','P38 SD1.5','P39 LineArt','P40 Qwen-Image-Edit',
+  'P41 cAI','P42 Stable Diffusion','P43 海螺','P43 Veo 3.1','P44 DQN','P44 DAVE-2','P44 MDN-RNN',
+  'P46 LingBot 2','P47 Atlas','P48 Codex','P49 FunASR','P49 Paraformer','P49 NMS','P49 豆包音乐',
+  'P50 VLM','P51 GPT-3.5','P51 Vicuna','P51 U-Net'
+])assert.ok(nodes.concat(selections).some(search(query)),'Missing index term '+query);
 for(const p of tree.points){
   assert.ok(nodes.some(n=>n.id===p.id&&n.year===p.year&&n.url===p.url),'Timeline missing source for '+p.id);
+  for(const label of [p.label].flat()){
+    assert.ok(nodes.some(n=>n.id===p.id&&search('P51 '+label)(n)),'Missing P51 label '+label);
+  }
   assert.ok(p.zh && p.en && p.label && new URL(p.url).protocol==='https:',p.id);
   assert.ok(lanes.some(l=>l.id===p.lane),p.id);
   assert.ok(tree.edges.some(e=>e.from===p.id||e.to===p.id),'Isolated point '+p.id);
@@ -356,7 +396,7 @@ for (const [i,n] of nodes.entries()) {
   assert.equal(new URL(n.url).protocol,'https:');
   for (const lang of ['zh','en']) for (const k of ['name','summary','delta']) assert.ok(n[lang][k]?.trim(),n.id);
 }
-const summary = [slides.length+' 页',files.size+' 张',nodes.length+' 个节点'];
+const summary = [slides.length+' 页',files.size+' 张',nodes.length+' 个节点',selections.length+' 个选例'];
 const readme = fs.readFileSync('README.md','utf8');
 for (const value of summary) assert.ok(readme.includes(value),'Update README for '+value);
 console.log(summary.join(' · '));

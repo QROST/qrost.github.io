@@ -26,6 +26,7 @@ DEMO_ASSETS = (
     "assets/js/lineage.js",
     "assets/css/lineage.css",
     "assets/js/problems.js",
+    "assets/js/technology-index.js",
     "assets/css/problems.css",
     "assets/js/slides.js",
     "assets/js/online.js",
