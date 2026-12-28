@@ -972,9 +972,10 @@ test('controls respond to input and preserve independent choices',async({page})=
   await expect(wipe).toHaveValue('30');
   await page.locator('#lang-toggle').click();
   await expect(wipe).toHaveValue('30');
-  for(const plate of await plates.all()) {
-    await plate.click();
-    await expect(page.locator('#lightbox-img')).toHaveAttribute('src',await plate.getAttribute('src'));
+  for(const button of await page.locator('.sr-study .exhibit-zoom-btn').all()) {
+    const source=await button.locator('img').evaluate(img=>img.currentSrc || img.src);
+    await button.click();
+    await expect(page.locator('#lightbox-img')).toHaveJSProperty('src',source);
     await page.keyboard.press('Escape');
   }
 });
