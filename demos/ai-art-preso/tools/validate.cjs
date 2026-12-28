@@ -237,13 +237,18 @@ for(const year of pathYears){
   }
 }
 assert.equal(selections.length,expectedSelections);
+// Keep the film in Refik Anadol's gallery, outside the technical timeline.
+for(const lang of ['zh','en']){
+  assert.ok(byId.get('unsupervised')[lang].tabs.some(t=>t.exhibit?.title==='Large Nature Model'));
+}
+assert.ok(!nodes.concat(selections).some(search('Large Nature Model')));
 for(const n of nodes)assert.ok(n.pages.every(p=>Number.isInteger(p)&&p>=1&&p<slides.length),n.id);
 for(let page=1;page<slides.length;page++){
   const found=nodes.filter(search('P'+page));
   assert.ok(found.length&&found.every(n=>n.pages.includes(page)),'Page index P'+page);
 }
 for(const query of [
-  'P05 RNN','P06 最大池化','P11 SwinIR','P11 ART','P15 补绘','P16 Large Nature Model','P17 GANbreeder',
+  'P05 RNN','P06 最大池化','P11 SwinIR','P11 ART','P15 补绘','P16 DCGAN','P17 GANbreeder',
   'P20 MegaDepth','P22 V-JEPA 2','P25 光流','P27 Mask R-CNN','P28 NeRF','P30 3DGS','P31 Tripo',
   'P32 VQGAN','P33 SDEdit','P36 Outpainting','P38 SD1.5','P39 LineArt','P40 Qwen-Image-Edit',
   'P41 cAI','P42 Stable Diffusion','P43 海螺','P43 Veo 3.1','P44 DQN','P44 DAVE-2','P44 MDN-RNN',
