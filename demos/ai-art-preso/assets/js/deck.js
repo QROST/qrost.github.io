@@ -53,8 +53,7 @@
     pathExamples: false,
     pathLayer: 'all',
     pathFit: true,
-    srMode: 'side',
-    srCurtain: 50,
+    srMode: 'compare',
     wipes: {},
     sampleSize: 128,
     house: 0,
@@ -1351,12 +1350,15 @@
     original.alt = copy.before.title;
     masks.src = copy.after.src;
     masks.alt = copy.after.title;
-    var label = en ? 'Drag the divider' : '拖动分界线';
+    const sr = copy.wipeStudy === 'sr';
+    const percentLabel = sr ? el('output','wipe-percent') : null;
+    var label = sr ? deckData.ui[state.lang].srCurtainLabel : (en ? 'Drag the divider' : '拖动分界线');
     var slider = range(label, 100, value, set);
     function set(percent) {
       state.wipes[wipeKey] = percent;
       frame.style.setProperty('--cut', percent + '%');
       slider.value = percent;
+      if (percentLabel) percentLabel.value = percent + '%';
     }
     function move(e) {
       var box = frame.getBoundingClientRect();
@@ -1366,13 +1368,15 @@
     frame.addEventListener('pointermove', function(e) { if (frame.hasPointerCapture(e.pointerId)) move(e); });
     frame.append(masks,original,el('span','wipe-line','↔'));
     var rail = el('div','sequence-rail');
-    if (copy.inspect) {
+    if (sr) {
+      rail.append(el('span','',en?'Before':'超分前'),slider,el('span','',en?'After':'超分后'),percentLabel);
+    } else if (copy.inspect) {
       rail.append(control(original.alt,()=>openLightbox(copy.before,copy.before.src),'inspect-plate'),
         slider,control(masks.alt,()=>openLightbox(copy.after,copy.after.src),'inspect-plate'));
     } else rail.append(el('span','',original.alt),slider,el('span','',masks.alt));
     wrap.append(frame, rail);
-    if (copy.depth) {
-      const comparison = el('div','depth-study');
+    if (copy.wipeStudy) {
+      const comparison = el('div','wipe-study '+copy.wipeStudy+'-study');
       comparison.append(buildExhibitCard(copy.before),wrap,buildExhibitCard(copy.after));
       body.appendChild(comparison);
     } else body.appendChild(wrap);
@@ -2395,8 +2399,7 @@
       var srContent = el('div', 'stage-hero-wrap');
 
       var srModes = [
-        ['side', ui.srSideBySide],
-        ['curtain', ui.srCurtain],
+        ['compare', en ? 'Before and after' : '超分对照'],
         ['method', en ? 'How it works' : '原理图解']
       ];
       srModes.forEach(function ([mode, label]) {
@@ -2412,79 +2415,14 @@
         srModes.forEach(function ([mode], i) {
           srTabs.children[i].setAttribute('aria-pressed', String(state.srMode === mode));
         });
-        var comparison = state.srMode === 'side' || state.srMode === 'curtain';
+        var comparison = state.srMode === 'compare';
         header.querySelector('.slide-kicker').textContent = comparison ? 'SCI-Arc   ·   2018   /   ' + copy.kicker : copy.kicker;
         srContent.replaceChildren();
         if (state.srMode === 'method') {
           window.AI_ART_SR.mount(srContent,en,setHeading);
-        } else if (state.srMode === 'side') {
-          setHeading(copy.title,copy.lead);
-          var sideGrid = el('div', 'sr-side-grid');
-          sideGrid.appendChild(buildExhibitCard(copy.before));
-          sideGrid.appendChild(el('div', 'sr-arrow-col', '→'));
-          sideGrid.appendChild(buildExhibitCard(copy.after));
-          srContent.appendChild(sideGrid);
         } else {
-          setHeading(copy.title,en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。');
-          var shell = el('div', 'sr-curtain-shell');
-          var frame = el('div', 'sr-curtain-frame');
-          frame.style.setProperty('--curtain', state.srCurtain + '%');
-
-          var imgAfter = document.createElement('img');
-          imgAfter.className = 'sr-curtain-after';
-          imgAfter.src = copy.after.src;
-          imgAfter.alt = copy.after.title || '';
-
-          var imgBefore = document.createElement('img');
-          imgBefore.src = copy.before.src;
-          imgBefore.alt = copy.before.title || '';
-          imgBefore.className = 'sr-curtain-before';
-
-          var divider = el('div', 'sr-curtain-line');
-          var tagL = el('span', 'sr-curtain-tag is-left', ui.srBeforeTag);
-          var tagR = el('span', 'sr-curtain-tag is-right', ui.srAfterTag);
-
-          frame.appendChild(imgAfter);
-          frame.appendChild(imgBefore);
-          frame.appendChild(divider);
-          frame.appendChild(tagL);
-          frame.appendChild(tagR);
-          shell.appendChild(frame);
-
-          var sRow = el('div', 'sr-slider-row');
-          var sHead = el('div', 'sr-slider-head');
-          var sId = 'sr-curtain-slider-' + idx;
-          var sLbl = el('label', 'sr-slider-label', ui.srCurtainLabel);
-          sLbl.setAttribute('for', sId);
-          var sOut = el('output', 'sr-output', state.srCurtain + '%');
-          sOut.setAttribute('for', sId);
-          sHead.appendChild(sLbl);
-          sHead.appendChild(sOut);
-
-          var sRange = document.createElement('input');
-          sRange.type = 'range';
-          sRange.id = sId;
-          sRange.className = 'sr-slider';
-          sRange.min = '0';
-          sRange.max = '100';
-          sRange.step = '1';
-          sRange.value = String(state.srCurtain);
-          sRange.addEventListener('input', function () {
-            state.srCurtain = Number(sRange.value);
-            frame.style.setProperty('--curtain', state.srCurtain + '%');
-            sOut.textContent = state.srCurtain + '%';
-          });
-          function dragCurtain(e) {
-            var box = frame.getBoundingClientRect();
-            sRange.value = Math.round(100 * (e.clientX - box.left) / box.width);
-            sRange.dispatchEvent(new Event('input'));
-          }
-          frame.addEventListener('pointerdown', e=>{frame.setPointerCapture(e.pointerId); dragCurtain(e);});
-          frame.addEventListener('pointermove', e=>{if(frame.hasPointerCapture(e.pointerId)) dragCurtain(e);});
-          sRow.appendChild(sHead);
-          sRow.appendChild(sRange);
-          shell.appendChild(sRow);
-          srContent.appendChild(shell);
+          setHeading(copy.title,copy.lead);
+          buildWipe(srContent,slide,copy,en);
         }
       }
 
@@ -3013,7 +2951,7 @@
       stage.addEventListener('touchstart', function (e) {
         touchStartX = null;
         if (state.view !== 'deck' || e.touches.length !== 1) return;
-        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .pm-view, .paths-frame, .panorama, .wipe-frame, .sr-curtain-frame')) return;
+        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .pm-view, .paths-frame, .panorama, .wipe-frame')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });

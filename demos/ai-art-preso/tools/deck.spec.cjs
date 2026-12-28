@@ -933,15 +933,29 @@ test('controls respond to input and preserve independent choices',async({page})=
   await expect(page.locator('.two-up-grid img').last()).toHaveAttribute('src',/case-edit-title/);
   await show(page,'super-resolution-studio');
   const modes=page.locator('.sr-compare-stage .era-tabs button');
-  await expect(modes).toHaveText(['并排对照','拉帘对比','原理图解']);
+  await expect(modes).toHaveText(['超分对照','原理图解']);
   await expect(modes.first()).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.sr-side-grid img')).toHaveCount(2);
-  await expect(page.locator('.sr-side-grid img').first()).toHaveAttribute('src',/sciarc-sr-before/);
-  await expect(page.locator('.sr-side-grid img').last()).toHaveAttribute('src',/sciarc-sr-after/);
+  const plates=page.locator('.sr-study .exhibit-zoom-btn img');
+  await expect(plates).toHaveCount(2);
+  await expect(plates.first()).toHaveAttribute('src',/sciarc-sr-before/);
+  await expect(plates.last()).toHaveAttribute('src',/sciarc-sr-after/);
   await expect(page.locator('.slide-kicker')).toContainText('2018');
   await expect(page.locator('article .slide-lead')).toContainText('细杆的边缘和阴影');
-  await modes.nth(1).click();
-  await expect(page.locator('.sr-curtain-frame')).toBeVisible();
+  const frame=page.locator('.sr-study .wipe-frame');
+  const wipe=page.locator('.sr-study input[type=range]');
+  await expect(frame).toHaveCSS('--cut','50%');
+  await expect(frame).toHaveCSS('overflow','hidden');
+  await expect(frame.locator('img').first()).toHaveAttribute('src',/sciarc-sr-after/);
+  await expect(frame.locator('img').first()).not.toHaveCSS('transform','none');
+  await expect(plates.last()).toHaveCSS('transform','none');
+  await wipe.press('Home');
+  await expect(frame).toHaveCSS('--cut','0%');
+  await wipe.press('End');
+  await expect(frame).toHaveCSS('--cut','100%');
+  const {width,height}=await frame.boundingBox();
+  await frame.click({position:{x:width*.3,y:height*.6}});
+  await expect(wipe).toHaveValue('30');
+  await expect(page.locator('.wipe-percent')).toHaveText('30%');
   await modes.last().click();
   const methods=page.locator('.sr-choices button');
   await expect(methods).toHaveCount(3);
@@ -954,6 +968,15 @@ test('controls respond to input and preserve independent choices',async({page})=
   await expect(page.locator('#outline-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#outline-dialog')).not.toBeVisible();
+  await modes.first().click();
+  await expect(wipe).toHaveValue('30');
+  await page.locator('#lang-toggle').click();
+  await expect(wipe).toHaveValue('30');
+  for(const plate of await plates.all()) {
+    await plate.click();
+    await expect(page.locator('#lightbox-img')).toHaveAttribute('src',await plate.getAttribute('src'));
+    await page.keyboard.press('Escape');
+  }
 });
 
 test('P11: practise drawing, count the bricks, and follow attention across the windows',async({page})=>{
@@ -1474,21 +1497,33 @@ test('the two critics and generators stay in place on every overlay',async({page
   await expect(picks.last()).toHaveAttribute('aria-pressed','true');
 });
 
-test('P11 keeps both super-resolution details side by side on desktop and phones',async({page})=>{
+test('P11 aligns the two originals with the wipe and stacks the wipe above them on phones',async({page})=>{
   await show(page,'super-resolution-studio');
-  const images=page.locator('.sr-side-grid img');
+  const images=page.locator('.sr-study .exhibit-zoom-btn img');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     await expect(images).toHaveCount(2);
     await images.evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
-    for(const width of [1440,390]){
-      await page.setViewportSize({width,height:900});
+    for(const width of [1440,1024,920,390]){
+      await page.setViewportSize({width,height:width===920?565:900});
       const [left,right]=await Promise.all([images.first().boundingBox(),images.last().boundingBox()]);
+      const centre=await page.locator('.sr-study .wipe-frame').boundingBox();
+      expect(centre.width/centre.height).toBeCloseTo(668/618,2);
       expect(left.x+left.width).toBeLessThanOrEqual(right.x);
       expect(right.x+right.width).toBeLessThanOrEqual(width+1);
       expect(Math.abs(left.y-right.y)).toBeLessThan(2);
       expect(Math.abs(left.width-right.width)).toBeLessThan(2);
-      expect(left.width).toBeGreaterThan(width*.35);
+      if(width>900){
+        expect(left.x+left.width).toBeLessThan(centre.x);
+        expect(centre.x+centre.width).toBeLessThan(right.x);
+        expect(Math.abs(centre.y-left.y)).toBeLessThan(1);
+        expect(Math.abs(centre.height-right.height)).toBeLessThan(1);
+        expect(Math.abs(centre.width-left.width)).toBeLessThan(1);
+        expect(left.width).toBeGreaterThan(width*.26);
+      }else{
+        expect(centre.y+centre.height).toBeLessThan(left.y);
+        expect(left.width).toBeGreaterThan(width*.35);
+      }
       if(width===1440){
         const [title,lead,tabs]=await Promise.all(['.slide-title','.slide-lead','.era-bar'].map(
           selector=>page.locator('article '+selector).boundingBox()));
