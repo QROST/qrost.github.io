@@ -936,14 +936,15 @@
       plate('astra-finish',t('根据反馈改代码，重新渲染','Revise the code and render again'),t('移除多余补光，点亮书架，在桌上加日记和杯子。','Remove excess fill, light the shelves and add a journal and mug.'))
     ],sources:[link('OpenAI · Garden House',astra)]});
 
-  page('multimodal-paths','interactive-multimodal',t('2018 · 2023 · 2026   /   创作工具','2018 · 2023 · 2026   /   Creative tools'),
+  page('multimodal-paths','interactive-multimodal',t('Pre · 2018 · 2023 · 2026   /   创作工具','Pre · 2018 · 2023 · 2026   /   Creative tools'),
     t('多模态转换图','Multimodal workflows'),
     t('箭头指向输出，虚线还需补充条件或中间步骤。','Arrows point to outputs. Dashed routes need extra inputs or steps.'),
-    t('先点「二维图像 → 视频」，再换年份。2018 年的 MD-GAN 研究云层怎样移动。2023 年的 SVD-XT 能把静帧变成 25 帧的片段。2026 年用可灵 4.5 预览版，可以指定首图和运镜。再从同一张图走向 LingBot，观众能边走边改变接下来的视野。每条蓝线按当时的具体任务选一个前沿方案。线宽与对比度表示课堂估计的使用成熟度。看推荐时，分清论文演示、可下载模型和在线服务。','Select 2D image → Video and switch years. In 2018, MD-GAN studied cloud motion. In 2023, SVD-XT turned a still into 25 frames. In 2026, Kling 4.5 Preview lets you specify a first frame and camera movement. Follow the same image to LingBot to steer the view live. Each pick reflects its task at the time. Width and contrast estimate workflow maturity. Distinguish research demos, downloadable models and hosted tools.'),
+    t('从 Pre 看代码怎样合成声音。切换到 2026，反过来也能用语音要求编程助手改代码。再选「二维图像 → 视频」，切换年份。2018 年的 MD-GAN 研究云层怎样移动。2023 年的 SVD-XT 能把静帧变成 25 帧的片段。2026 年用 HiDream O1，试试让镜头从第一张街景图走到第二张庭院图。同一条线里还有 LingBot。按键转向时，接下来的几帧跟着改变。再看一扇拱窗。扫描的线稿放大后能看见像素。把它转成二维矢量，就可以拖动锚点来改拱线。沿进深方向拉伸拱线，就得到拱形曲面。选中文字到 NURBS 几何的点划线，看看 AI 怎样通过 MCP 调用 Rhino 建曲面。点声音，比较讲座转写、旁白和配乐。再看图生网格，Tripo 处理一个物件，Martel 的研究演示能生成整条街。再点文字到点云的虚线。用 Tripo 或 Aholo3D 得到网格后，在它的表面取很多个点，就得到了点云。线宽与对比度表示课堂估计的使用成熟度。看推荐时，分清论文演示、可下载模型和在线服务。','Start in Pre with sound synthesis in code. In 2026 you can also ask a coding agent to make changes by voice. Select 2D image → Video and switch years. In 2018, MD-GAN studied cloud motion. In 2023, SVD-XT turned a still into 25 frames. In 2026, use HiDream O1 to move from a street view to a courtyard using two images as the first and last frames. The same arrow includes LingBot, which responds to your movements as it generates the next frames. Now consider an arched window. Zoom in on the scanned drawing to see pixels. Trace it into vector paths to edit the arch by moving anchors. Extrude the curve to form a vaulted surface. The dash-dot arrow from text to NURBS geometry shows AI using MCP to call Rhino. Select Audio to compare transcription, narration and music. Look at image-to-mesh next. Tripo builds an object, while the Martel research demo can generate an entire street. Follow the dashed text-to-point-cloud arrow. Sample points on the surface of a Tripo or Aholo3D mesh to get a point cloud. Width and contrast estimate workflow maturity. Distinguish research demos, downloadable models and hosted tools.'),
     {mediaHint:t('从声音到文字是转写，从文字到声音是合成。','Audio to text transcribes speech. Text to audio synthesizes it.'),
-      interactiveHint:t('同一张图可以生成一个镜头，也可以成为交互的起点。','One image can start a clip or an interactive experience.'),
-      spaceHint:t('从不同机位拍下的图像，可以重建点云或合成新视角。','Multiple views can yield a point cloud or a novel view.'),
+      interactiveHint:t('同一张图可以生成一段短片，也可以随操作实时生成视频。','A still can become a clip or a live video that reacts to your input.'),
+      spaceHint:t('把拱窗线稿转成矢量路径，再沿进深拉伸拱线，得到曲面。','Trace a window drawing into vector paths and extrude the arch into a surface.'),
       eras:[
+      {year:'Pre',hint:t('实线一键转换，虚线需要额外步骤。','Solid lines take one click. Dashed lines need extra steps.')},
       {year:'2018',hint:t('一张立面照片，怎样换成木雕纹理？','How does a façade photograph take on a carved texture?'),
         pair:[plate('facade-original',t('立面摄影','Façade photograph'),studio),plate('facade-carving',t('风格迁移','Style transfer'),studio)]},
       {year:'2023',hint:t('用线稿固定构图，室内的材质还能怎么变？','How does a line drawing hold the layout as materials change?'),
@@ -1018,7 +1019,7 @@
     ['world-model-def','world','世界模型的标尺：镜头转走再回来，先前刷的蓝漆还在吗。','A yardstick for world models: after the camera turns away and back, is the blue paint still there?'],
     ['lingbot','world','实时交互：观众选路线，LingBot 2 随动作持续生成连贯的秀场。','Real-time interaction: the audience picks a route and LingBot 2 keeps generating a coherent runway.'],
     ['world-model-tracks','world','世界模型的几个方向：文字漫游和导演（HappyOyster）、声画同步（Genie 4）、单图空间（Atlas）。','Several directions for world models: roaming and directing (HappyOyster), synchronized sound (Genie 4) and a space from one image (Atlas).'],
-    ['multimodal-paths','control','从同一张图出发，可以生成视频、交互世界或三维网格。','One image can lead to a clip, an interactive world or a polygon mesh.'],
+    ['multimodal-paths','control','一张图可以生成短片、实时交互视频或三维网格。','One image can lead to a clip, interactive video or a polygon mesh.'],
     ['astra-blender','world','工具闭环：写代码、用引擎建模、看渲染再改，用程序守住三维状态。','A tool loop: write code, build in an engine, review renders and revise, so a program holds the 3D state.']
   ];
   for (const [id, problem, zh, en] of slideProblems) {

@@ -1602,6 +1602,8 @@
     };
     for (const [cls,label] of Object.entries(stages)) legend.appendChild(el('span',cls,label));
     legend.appendChild(el('span','via',en?'Extra step or input':'需补充输入或步骤'));
+    const toolKey=el('span','tool',en?'AI calls software':'AI 调用软件');
+    legend.appendChild(toolKey);
     const toggle=control('',()=>{
       state.pathExamples=!state.pathExamples;
       render();
@@ -1609,25 +1611,30 @@
     const inspector=el('div','path-inspector');
     inspector.setAttribute('aria-live','polite');
     const linkNames=en?{
-      paper:'Paper',code:'Code',weights:'Weights',report:'Report',bench:'Results',api:'API',
+      paper:'Paper',code:'Code',weights:'Weights',report:'Report',bench:'Results',geometry:'Geometry',api:'API',
       guide:'Guide',product:'Product',try:'Try',demo:'Project',plugin:'Plugin',preprint:'Preprint',
-      release:'Release',status:'Status',export:'Export',modules:'Modules'
+      release:'Release',status:'Status',export:'Export',modules:'Modules',
+      genieReport:'Genie report',lingbotPaper:'LingBot paper',qwenReport:'Qwen report',qwenBench:'Qwen results',soundPaper:'Omni2Sound paper',ecoDemo:'EcoSplat demo',
+      tripoImage:'Tripo image',atlasExport:'Atlas export',dvdPaper:'DVD paper',omniPaper:'OmniPoint paper',splatPaper:'TripoSplat paper'
     }:{
-      paper:'论文',code:'代码',weights:'权重',report:'报告',bench:'评测',api:'API',
+      paper:'论文',code:'代码',weights:'权重',report:'报告',bench:'评测',geometry:'几何榜',api:'API',
       guide:'用法',product:'产品',try:'试用',demo:'项目',plugin:'插件',preprint:'预印本',
-      release:'发布',status:'状态',export:'导出',modules:'部分代码'
+      release:'发布',status:'状态',export:'导出',modules:'部分代码',
+      genieReport:'Genie 介绍',lingbotPaper:'LingBot 论文',qwenReport:'千问报告',qwenBench:'千问评测',soundPaper:'Omni2Sound 论文',ecoDemo:'EcoSplat 演示',
+      tripoImage:'Tripo 文生图',atlasExport:'Atlas 导出',dvdPaper:'DVD 论文',omniPaper:'OmniPoint 论文',splatPaper:'TripoSplat 论文'
     };
-    // Resolve the same input/output in the new snapshot, never its old model.
+    // Keep a direction selected while switching eras.
     let pinnedRoute;
-    function inspectGraph(keepRoute) {
+    function inspectGraph(keepRoute,picks,hintText) {
+      const options=new Map(picks.map(p=>[p.id,p.choices]));
       const svg=frame.querySelector('svg');
       const nodes=Array.from(svg.querySelectorAll('.path-node'));
       const edges=Array.from(svg.querySelectorAll('.path-edge'));
       const name=id=>nodes.find(n=>n.dataset.node===id).textContent;
       const items=[...edges,...nodes];
-      let locked=keepRoute?edges.find(e=>e.dataset.from===keepRoute.from&&e.dataset.to===keepRoute.to):null;
+      let locked=keepRoute?edges.find(e=>e.dataset.route===keepRoute):null;
       function inspect(item) {
-        pinnedRoute=locked?.dataset.from?locked.dataset:null;
+        pinnedRoute=locked?.dataset.route;
         const key=item?.dataset.node;
         const selected=key?edges.filter(e=>e.dataset.from===key || e.dataset.to===key):item?[item]:[];
         const targets=new Set(selected.flatMap(e=>[e.dataset.from,e.dataset.to]));
@@ -1639,8 +1646,17 @@
         }
         inspector.replaceChildren();
         if(!item) {
+          if(svg.dataset.year==='Pre'){
+            inspector.append(el('strong','path-count',en?edges.length+' paths':edges.length+' 条路径'),
+              el('span','path-hint',hintText));
+            return;
+          }
+          const compare=svg.querySelector('.path-more');
+          const hint=compare
+            ? (en?'Select a +N arrow to compare tools.':'点选带加号的箭头，对比工具。')
+            : (en?'Select a node for inputs and outputs.':'点选节点，查看输入和输出。');
           inspector.append(el('strong','path-count',en?edges.length+' paths':edges.length+' 条路径'),
-            el('span','path-hint',en?'Pick an arrow and switch years to compare recommendations.\nSelect a node for inputs and outputs.':'点选蓝线，切换年份对比推荐。\n点选节点，查看输入和输出。'));
+            el('span','path-hint',(en?'Pick a path and switch years.':'选中路径，切换年份。')+'\n'+hint));
           return;
         }
         if(key) {
@@ -1648,14 +1664,31 @@
           const count=en?inCount+' in · '+(selected.length-inCount)+' out':inCount+' 入 · '+(selected.length-inCount)+' 出';
           inspector.append(el('strong','',name(key)),el('span','',count+'　'+item.dataset.note));
         } else {
-          const {from,to,task,page,level,refs,full,kinds}=item.dataset;
-          const direction=name(from)+' → '+name(to);
-          inspector.appendChild(el('strong','',full||direction));
-          if(full)inspector.appendChild(el('span','path-brief',direction+' · '+stages[level]));
+          const {direction,task,page,level,refs,full,kinds,mode}=item.dataset;
+          const products=options.get(item.dataset.route);
+          if(products.length) {
+            inspector.appendChild(el('strong','path-comparison',direction+' · '+stages[level]));
+            const list=el('ul','path-products');
+            for(const product of products) {
+              const row=el('li');
+              const name=locked?sourceLink(product.display,product.url):el('b','',product.display);
+              name.title=product.name;
+              row.append(name,el('span','',product.use));
+              list.appendChild(row);
+            }
+            inspector.appendChild(list);
+          } else {
+            const method=item.dataset.via==='true'?(en?'Extra steps':'需额外步骤'):(en?'One click':'一键转换');
+            const title=svg.dataset.year==='Pre'?direction+' · '+method:full||direction;
+            inspector.appendChild(el('strong','',title));
+            if(full)inspector.appendChild(el('span','path-brief',direction+' · '+(mode==='tool'?toolKey.textContent+' · ':'')+stages[level]));
+          }
           inspector.appendChild(el('span','path-advice',task));
           if(locked && refs) {
             const types=kinds.split(' ');
-            refs.split(' ').forEach((url,i)=>inspector.appendChild(sourceLink(linkNames[types[i]]||types[i],url)));
+            refs.split(' ').forEach((url,i)=>{
+              if(types[i]!=='option')inspector.appendChild(sourceLink(linkNames[types[i]]||types[i],url));
+            });
           }
           if (page) {
             const index=deckData.slides.findIndex(s=>s.id===page);
@@ -1696,10 +1729,11 @@
     legend.appendChild(fit);
     const years=copy.eras.map(item=>control(item.year,()=>{
       state.tabs[slide.id]=item.year;
+      if(!item.pair)state.pathExamples=false;
       render(pinnedRoute);
     }));
     const layers=[
-      ['all',en?'All':'全部模态'],['media',en?'Media':'声画与交互'],['space',en?'3D / BIM':'三维与建筑']
+      ['all',en?'All':'全部模态'],['media',en?'Media':'声画与交互'],['space',en?'Vector / 3D':'矢量与三维']
     ].map(([id,label])=>control(label,()=>{
       state.pathLayer=id;
       state.pathExamples=false;
@@ -1713,10 +1747,12 @@
       const current=copy.eras.find(x=>x.year===state.tabs[slide.id])||copy.eras.at(-1);
       const {year}=current,layer=state.pathLayer;
       wrap.dataset.year=year;
-      const examples=state.pathExamples;
+      legend.querySelector('.standard').textContent=year==='Pre'?(en?'One click':'一键转换'):stages.standard;
+      const examples=state.pathExamples&&!!current.pair;
+      toggle.hidden=!current.pair;
       for(const btn of layers) btn.setAttribute('aria-pressed',String(!examples&&btn.classList.contains('paths-'+layer)));
       const hints={all:copy.lead,media:year==='2026'?copy.interactiveHint:copy.mediaHint,space:copy.spaceHint};
-      header.querySelector('.slide-lead').textContent=examples?current.hint:hints[layer];
+      header.querySelector('.slide-lead').textContent=examples||year==='Pre'?current.hint:hints[layer];
       inspector.hidden=examples;
       years.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(copy.eras[i]===current)));
       toggle.textContent=examples?(en?'Show map':'看转换图'):(en?'Show example':'看案例');
@@ -1731,8 +1767,10 @@
         frame.tabIndex=0;
         frame.setAttribute('aria-label',en?'Workflow diagram. Scroll sideways on small screens.':'多模态转换图，窄屏可横向滑动');
         updateFit();
-        renderSvgInto(frame,slide.diagram,{year,layer});
-        inspectGraph(keepRoute);
+        const picks=window.AI_ART_PATH_PICKS(year,layer,en?'en':'zh');
+        renderSvgInto(frame,slide.diagram,{year,layer,picks});
+        toolKey.hidden=!frame.querySelector('[data-mode="tool"]');
+        inspectGraph(keepRoute,picks,current.hint);
       }
     }
     render();

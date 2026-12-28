@@ -14,20 +14,68 @@ const {slides} = window.AI_ART_PRESO_DECK;
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
 const pathCredits=fs.readFileSync('CREDITS.md','utf8').split('## 第 50 页 · 多模态转换图')[1].split('## 第 52 页')[0];
-for(const year of ['2018','2023','2026']){
+for(const year of ['Pre','2018','2023','2026']){
   const picks=(layer,lang='zh')=>window.AI_ART_PATH_PICKS(year,layer,lang);
   const edges=picks('all');
   assert.deepEqual(edges,[...picks('media'),...picks('space')]);
-  assert.equal(new Set(edges.map(e=>e.a+'-'+e.b)).size,edges.length);
+  assert.equal(new Set(edges.map(e=>e.id)).size,edges.length);
+  const tools=edges.filter(e=>e.mode==='tool');
+  // An ordered pair identifies the one arrow for that direction, in every view.
+  assert.deepEqual(edges.map(e=>e.id),edges.map(e=>e.a+'-'+e.b));
+  assert.equal(edges.find(e=>e.id==='code-audio')?.level,'standard');
+  assert.equal(edges.some(e=>e.id==='audio-code'),year==='2026');
+  assert.equal(edges.find(e=>e.id==='field-cloud')?.level,['2023','2026'].includes(year)?'standard':undefined);
+  const dynamic=edges.filter(e=>e.a==='dynamic'||e.b==='dynamic');
+  const inputs=dynamic.filter(e=>e.b==='dynamic').map(e=>e.a).sort();
+  const outputs=dynamic.filter(e=>e.a==='dynamic');
+  assert.deepEqual(inputs,year==='2026'?['field','image','text','video']:year==='2023'?['image','video']:[]);
+  assert.deepEqual(outputs.map(e=>e.b).sort(),inputs.length?['cloud','field','image','video']:[]);
+  assert.ok(outputs.every(e=>e.level==='standard'));
+  assert.equal(edges.find(e=>e.id==='dynamic-field')?.via,inputs.length?year==='2023':undefined);
+  assert.equal(edges.find(e=>e.id==='audio-code')?.label,year==='2026'?'Skydive':undefined);
+  if(year==='Pre'){
+    assert.ok(edges.every(e=>e.level==='standard'&&e.label&&!e.choices.length));
+    assert.ok(edges.every(e=>e.a!=='field'&&e.b!=='field'));
+    assert.deepEqual(edges.filter(e=>!e.via).map(e=>e.id).sort(),[
+      'code-text','mesh-cloud','nurbs-mesh','text-audio','text-image',
+      'text-vector','vector-image','video-audio','video-image'
+    ]);
+  }
+  assert.deepEqual(tools.map(e=>e.b),year==='2026'?['nurbs']:[]);
+  assert.ok(edges.every(edge=>!['cad','bim'].includes(edge.a)&&!['cad','bim'].includes(edge.b)));
+  for(const id of ['code-vector','vector-image','vector-nurbs','nurbs-vector']){
+    assert.equal(edges.find(edge=>edge.id===id)?.level,'standard');
+  }
+  assert.equal(edges.some(edge=>edge.id==='text-vector'),year!=='2018');
+  for(const id of ['text-code','image-vector']){
+    assert.equal(edges.some(e=>e.id===id),year!=='Pre');
+  }
+  assert.ok(tools.every(e=>e.via&&e.a==='text'));
   for(const [i,edge] of picks('all','en').entries()){
-    const {task,...choice}=edge,{task:zh,...original}=edges[i];
+    const {task,choices,label,...choice}=edge,{task:zh,choices:cnChoices,label:cnLabel,...original}=edges[i];
+    if(label!==cnLabel&&choices.length){
+      assert.equal(label,choices[0].display);
+      assert.equal(cnLabel,cnChoices[0].display);
+    }
+    assert.equal(choices.length,cnChoices.length);
+    assert.equal(new Set(choices.map(c=>c.name)).size,choices.length);
+    for(const [j,product] of choices.entries()){
+      const localized=cnChoices[j];
+      assert.ok(product.display&&localized.display&&product.use&&localized.use);
+      assert.notEqual(product.use,localized.use);
+      assert.equal(product.name,localized.name);
+      assert.equal(product.url,localized.url);
+      assert.ok(edge.refs.includes(product.url));
+    }
     assert.deepEqual(choice,original);
     assert.ok(task&&zh&&task!==zh);
     if(edge.level==='standard'){
-      assert.ok(!edge.label&&!edge.refs.length);
+      assert.equal(!!label,year==='Pre');
+      assert.equal(!!cnLabel,year==='Pre');
+      assert.ok(!edge.refs.length&&!choices.length);
       continue;
     }
-    assert.ok(edge.label&&edge.full&&edge.refs.length>0);
+    assert.ok(label&&cnLabel&&edge.full&&edge.refs.length>0);
     assert.equal(edge.refs.length,edge.kinds.length);
     for(const url of edge.refs){
       assert.equal(new URL(url).protocol,'https:');
@@ -50,7 +98,7 @@ for (const lang of ['zh','en']) {
   assert.deepEqual(cai.tabs.map(t=>t.id),['process','layers','footage','screen']);
   for (const film of cai.tabs[2].exhibits) assert.ok(fs.existsSync('assets/media/'+film.clip+'.mp4'));
   assert.deepEqual(cai.steps.map(step=>step.position),[52,172,284,375,465,597,743,899]);
-  assert.deepEqual(slides[49][lang].eras.map(item=>item.year),['2018','2023','2026']);
+  assert.deepEqual(slides[49][lang].eras.map(item=>item.year),['Pre','2018','2023','2026']);
 }
 assert.equal(slides[3].id,'sketch-rnn');
 for (const lang of ['zh','en']) {

@@ -242,51 +242,95 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 第 50 页 · 多模态转换图
 
-图中按任务和年份选用技术。2018、2023 取当年年底，2026 更新至 12 月 28 日。每条蓝线选一项当时已公开、适合该用途的前沿方案。若有可比评测，优先参考对应任务的数据。建筑等缺少统一榜单的任务，重点核对输出格式、实作条件和可用入口。论文日期有时早于所选年份。项目仓库、商用服务和在线榜单可能继续更新。
+图中按任务和年份选用技术。2018、2023 取当年年底，2026 更新至 12 月 28 日。蓝线按当时的具体任务列出一种或多种方案。箭头上的「+N」表示还有 N 款工具，点选后可逐项比较。每对节点每个方向只画一条箭头。旁白与音乐、短片与实时交互在各自的方向内合并，表中按任务分列。线条的成熟度与是否需要额外步骤按第一项标注。若有可比评测，优先参考对应任务的数据。建筑等缺少统一榜单的任务，重点核对输出格式、实作条件和可用入口。论文日期有时早于所选年份。项目仓库、商用服务和在线榜单可能继续更新。
 
-点选一条蓝线，再切换年份，可以直接对照同一任务的模型、推荐理由和资料。蓝线的粗细和对比度表示对当时使用成熟度的课堂估计。成熟表示常见条件下可稳定使用，发展中表示已有可用方法但常需校正，早期以研究或受限演示为主。虚线表示还要补充输入或经过单独的中间步骤。灰线表示常规操作。表中空缺表示该年未选入这项任务。
+点选箭头再切换年份，可以对照同一对输入和输出。提取原有音轨与根据画面生成新音效的箭头方向相同，任务不同。蓝线的粗细和对比度表示对当时使用成熟度的课堂估计。成熟表示常见条件下可稳定使用，发展中表示已有可用方法但常需校正，早期以研究或受限演示为主。虚线表示还要补充输入或经过单独的中间步骤。灰线表示常规操作。表中空缺表示该年未选入这项任务。
 
-环上的 12 个节点按结果组织。线稿、深度图、蒙版和编辑结果都属于二维图像。代码与程序运行后的几何结果分列。三维部分区分可编辑的 CAD 图纸、带构件语义的 BIM、曲面、网格，以及能渲染新视角的 NeRF 和三维高斯。点云记录采样点，体素记录空间格子的值，这里合并为一组。视频和多视图共用节点，重建时要核对视差和主体运动。
+环上的 11 个节点按结果组织。照片、扫描线稿和深度图由像素组成。二维矢量用可编辑的路径表示线条和轮廓，包含 SVG 插画、建筑平面图等。NURBS 几何用非均匀有理 B 样条表示曲线或曲面。构件的属性和连接关系可以附在几何上。代码与运行后得到的几何分列。NeRF 和三维高斯能从新视角渲染画面。点云记录采样点，体素记录空间格子的值，这里合并为一组。短片和实时交互视频都输出连续画面，区别在于观众的操作能否改变下一帧。它们和多视图共用节点，重建时要核对视差和主体运动。
+
+### Pre · 传统转换
+
+Pre 展示不依赖训练模型的做法。实线表示给定现有输入，可用默认设置一步得到所示结果，例如从视频中提取当前帧。虚线表示还要编排输入、设置参数或经过中间步骤，例如把图片排成序列再编码成视频。分类按图中所示的具体操作判断。切换到年份视图后，灰线上不再标注名称。
+
+- 代码控制[振荡器](https://csound.com/docs/manual/oscil.html)即可产生声音。输入文字还可以按[发音词典与规则](https://espeak.sourceforge.net/dictionary.html)生成音素，再用[共振峰合成](https://espeak.sourceforge.net/)朗读。
+- 视频已有的音轨可以[单独导出](https://ffmpeg.org/ffmpeg.html)。反向可以把声音画成[波形动画](https://ffmpeg.org/ffmpeg-filters.html#showwaves)。静帧可以按帧率[编码成视频](https://ffmpeg.org/ffmpeg-formats.html#image2-1)。
+- 可以将代码中已有的函数签名和注释[排成文档](https://docs.python.org/3/library/pydoc.html)。按[字体轮廓](https://freetype.org/autohinting/background.html)可以把文字转成路径或像素图。图中只保留从矢量图栅格化到像素图的方向。
+- [程序绘图](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)和[三维渲染](https://www.povray.org/)按指定参数生成画面。[多视图摄影测量](https://colmap.github.io/tutorial.html)通过匹配和三角测量恢复点云。几何转换的资料见下方。
 
 ### 声画与交互
 
 | 输入 → 输出 | 2018 | 2023 | 2026 |
 |---|---|---|---|
-| 声音 → 文字 | [DFSMN](https://arxiv.org/abs/1803.05030) | [Paraformer](https://github.com/modelscope/FunASR) · [论文](https://arxiv.org/abs/2305.11013) | [Qwen-Audio-3.1-ASR-Flash](https://www.qianwenai.com/models/qwen-audio-3.1-asr-flash) · [报告](https://qwenaudio.github.io/blog/asr-languages/) |
-| 文字 → 声音 | [Tacotron 2](https://research.google/pubs/natural-tts-synthesis-by-conditioning-wavenet-on-mel-spectrogram-predictions/) | [XTTS v2](https://huggingface.co/coqui/XTTS-v2) · [发布](https://github.com/coqui-ai/TTS/discussions/3146) | [Qwen-Audio-3.1-TTS-Plus](https://www.qianwenai.com/models/qwen-audio-3.1-tts-plus) · [评测](https://qwenaudio.github.io/blog/tts-plus-artificial-analysis/) |
-| 文字 → 代码 | [TRANX](https://arxiv.org/abs/1810.02720) | [GPT-4](https://openai.com/index/gpt-4-research/) | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) |
-| 代码 → 文字 | [code2seq](https://arxiv.org/abs/1808.01400) | [CodeT5+](https://arxiv.org/abs/2305.07922) | [Claude Opus 5.6](https://code.claude.com/docs/en/common-workflows) · [发布](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) |
-| 文字 → 图像 | [AttnGAN](https://github.com/taoxugit/AttnGAN) · [论文](https://arxiv.org/abs/1711.10485) | [DALL·E 3](https://openai.com/index/dall-e-3/) · [状态](https://developers.openai.com/api/docs/models/dall-e-3) | [GPT Image 2.6 Sunburst](https://openai.com/index/introducing-images-2-6/) · [评测](https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image) |
+| 代码 → 声音 | 常规操作 | 常规操作 | [数字合成](https://csound.com/docs/manual/oscil.html) |
+| 声音 → 代码 | — | — | [Skydive](https://openai.com/index/meet-skydive/) · [Cursor Voice Chat](https://cursor.com/changelog/voice-chat) · [Typeless](https://www.typeless.com/use-cases) |
+| 声音 → 文字 | [DFSMN](https://arxiv.org/abs/1803.05030) | [Whisper large-v3](https://huggingface.co/openai/whisper-large-v3) · [Paraformer](https://github.com/modelscope/FunASR) · [论文](https://arxiv.org/abs/2305.11013) | [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) · [豆包 ASR 2.0](https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-automatic-speech-recognition-websocket?lang=zh) · [Qwen-Audio-3.1-ASR-Flash](https://www.qianwenai.com/models/qwen-audio-3.1-asr-flash) · [千问报告](https://qwenaudio.github.io/blog/asr-languages/) |
+| 文字 → 声音（旁白） | [Tacotron 2](https://research.google/pubs/natural-tts-synthesis-by-conditioning-wavenet-on-mel-spectrogram-predictions/) | [XTTS v2](https://huggingface.co/coqui/XTTS-v2) · [发布](https://github.com/coqui-ai/TTS/discussions/3146) | [豆包 Seed-TTS 3.0](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-websocket?lang=zh) · [Qwen-Audio-3.1-TTS-Plus](https://www.qianwenai.com/models/qwen-audio-3.1-tts-plus) · [千问评测](https://qwenaudio.github.io/blog/tts-plus-artificial-analysis/) |
+| 文字 → 声音（音乐） | — | [MusicGen](https://arxiv.org/abs/2306.05284) | [Suno v6.1](https://suno.com/release-notes/v6-1-based-on-your-feedback) · [豆包音乐](https://docs.volcengine.com/docs/audio-video-understanding-and-processing/product-overview-1?lang=zh) |
+| 文字 → 代码 | [TRANX](https://arxiv.org/abs/1810.02720) | [GPT-4](https://openai.com/index/gpt-4-research/) | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) · [Gemini 4 Neon](https://deepmind.google/models/model-cards/gemini-4-neon/) · [Qwen Code](https://github.com/QwenLM/qwen-code) · [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide) · [DeepSeek V4.1 Flash](https://api-docs.deepseek.com/updates/) |
+| 代码 → 文字 | [code2seq](https://arxiv.org/abs/1808.01400) | [CodeT5+](https://arxiv.org/abs/2305.07922) | [Gemini 4 Neon](https://deepmind.google/models/model-cards/gemini-4-neon/) · [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) · [Qwen Code](https://github.com/QwenLM/qwen-code) · [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide) · [DeepSeek V4.1 Flash](https://api-docs.deepseek.com/updates/) |
+| 文字 → 图像 | [AttnGAN](https://github.com/taoxugit/AttnGAN) · [论文](https://arxiv.org/abs/1711.10485) | [DALL·E 3](https://openai.com/index/dall-e-3/) · [状态](https://developers.openai.com/api/docs/models/dall-e-3) | [GPT Image 2.6 Sunburst](https://openai.com/index/introducing-images-2-6/) · [Gemini Nano Banana 3](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · [Midjourney V9](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) · [评测](https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image) |
 | 图像 → 文字 | [YOLOv3](https://pjreddie.com/darknet/yolo/) · [论文](https://arxiv.org/abs/1804.02767) | [RT-DETR](https://github.com/lyuwenyu/RT-DETR) · [论文](https://arxiv.org/abs/2304.08069) | [YOLO26n](https://docs.ultralytics.com/models/yolo26) |
-| 文字 → 视频 | [TGANs-C](https://arxiv.org/abs/1804.08264) | [VideoCrafter1](https://github.com/AILab-CVC/VideoCrafter) · [论文](https://arxiv.org/abs/2310.19512) | [Muse Video 2](https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/) · [评测](https://arena.ai/leaderboard/video/text-to-video) |
+| 文字 → 视频 | [TGANs-C](https://arxiv.org/abs/1804.08264) | [VideoCrafter1](https://github.com/AILab-CVC/VideoCrafter) · [论文](https://arxiv.org/abs/2310.19512) | [智象元一 · HiDream-O1-Video-1.1](https://hiharness.ai/docs/hidream_o/video/introduction.html) · [Seedance 2.6](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) · [MiniMax H3](https://platform.minimax.io/docs/guides/video-generation) · [Muse Video 2](https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/) · [评测](https://arena.ai/leaderboard/video/text-to-video) |
 | 视频 → 文字 | [DenseCap · Masked Transformer](https://github.com/salesforce/densecap) · [论文](https://arxiv.org/abs/1804.00819) | [Vid2Seq](https://arxiv.org/abs/2302.14115) | [Gemini 4 Neon](https://ai.google.dev/gemini-api/docs/video-understanding) · [报告](https://deepmind.google/models/model-cards/gemini-4-neon/) |
-| 图像 → 视频 | [MD-GAN](https://github.com/weixiong-ur/mdgan) · [论文](https://arxiv.org/abs/1709.07592) | [Stable Video Diffusion XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) · [论文](https://arxiv.org/abs/2311.15127) | [Kling 4.5 Preview](https://fal.ai/models/kling/v4.5-preview/image-to-video) · [评测](https://artificialanalysis.ai/video/leaderboard/image-to-video) |
+| 图像 → 视频 | [MD-GAN](https://github.com/weixiong-ur/mdgan) · [论文](https://arxiv.org/abs/1709.07592) | [Stable Video Diffusion XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) · [论文](https://arxiv.org/abs/2311.15127) | [智象元一 · HiDream-O1-Video-1.1](https://hiharness.ai/docs/hidream_o/video/introduction.html) · [Kling 4.5 Preview](https://fal.ai/models/kling/v4.5-preview/image-to-video) · [Seedance 2.6](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) · [MiniMax H3](https://platform.minimax.io/docs/guides/video-generation) · [评测](https://artificialanalysis.ai/video/leaderboard/image-to-video) |
 | 声音 → 视频 | [Temporal GAN](https://arxiv.org/abs/1805.09313) | [SadTalker](https://github.com/OpenTalker/SadTalker) · [论文](https://arxiv.org/abs/2211.12194) | [LiveAvatar 1.1](https://github.com/Alibaba-Quark/LiveAvatar) |
-| 视频 → 声音 | [Visual to Sound](https://research.adobe.com/publication/visual-to-sound-generating-natural-sound-for-videos-in-the-wild/) | [Diff-Foley](https://arxiv.org/abs/2306.17203) | [Omni2Sound](https://github.com/omni2sound/Omni2Sound) · [论文](https://arxiv.org/abs/2601.02731) |
-| 图像 → 交互世界 | — | — | [LingBot-World 2](https://github.com/robbyant/lingbot-world-v2) · [论文](https://arxiv.org/abs/2607.07534) |
-| 文字 → 交互世界 | — | — | [Genie 4](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/) · [报告](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) |
+| 视频 → 声音 | [Visual to Sound](https://research.adobe.com/publication/visual-to-sound-generating-natural-sound-for-videos-in-the-wild/) | [Diff-Foley](https://arxiv.org/abs/2306.17203) | [Seed Audio 1.5](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) · [Omni2Sound](https://github.com/omni2sound/Omni2Sound) · [Omni2Sound 论文](https://arxiv.org/abs/2601.02731) |
+| 图像 → 视频（实时交互） | — | — | [LingBot-World 2](https://github.com/robbyant/lingbot-world-v2) · [论文](https://arxiv.org/abs/2607.07534) |
+| 文字 → 视频（实时交互） | — | — | [Genie 4](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/) · [报告](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) |
 
-2026 年生成类推荐分别参照正文中链接的 Artificial Analysis 文生图、Arena 文生视频及 Artificial Analysis 图生视频偏好评测。它们比较不同任务，排名会变。语音推荐侧重中文、中英混讲和声音控制。检测路线只取类别名称。原 DALL·E 3 API 已下线。视频抽帧、游戏录屏沿用灰线。
+声音包含人声、音乐与环境音。转写可用 Whisper，讲座实时字幕可用豆包流式识别。旁白和音乐合在文字到声音的一条箭头里。字节跳动的豆包 Seed-TTS 生成旁白，豆包音乐和 Suno 可生成歌曲或器乐。Seed Audio 1.5 可以参考视频生成与动作同步的声音。
 
-### 三维与建筑
+说出修改要求时，Cursor 的语音对话能把要求交给编程助手。Skydive 可操作桌面应用并输入要求，Typeless 将口述整理成文字提示。后两种做法需要搭配编程助手完成代码修改。
+
+两条短片路径都以智象元一的 HiDream O1 为例，同时收录 Seedance 2.6 和 MiniMax H3。HiDream-O1-Video-1.1 支持纯文字、首帧、首尾帧和多素材参考。十张图的上限适用于参考模式。MiniMax H3 可以只给结束画面。展开同一箭头可以比较实时交互视频，模型随观众操作继续生成画面。
+
+2026 年生成类推荐分别参照正文中链接的 Artificial Analysis 文生图、Arena 文生视频及 Artificial Analysis 图生视频偏好评测。它们比较不同任务，排名会变。语音推荐侧重中文、中英混讲和声音控制。检测路线只取类别名称。原 DALL·E 3 API 已下线。视频抽帧沿用灰线。LingBot 和 Genie 还可输入动作，展开对应的视频箭头可跳转到课件里的演示。
+
+### 4DGS · 动态高斯
+
+图上把可换机位、可选择时间的动态高斯放在视频与 NeRF / 3DGS 之间。以舞者为例，固定时间可以绕到背面，固定机位可以继续看动作。这里包括让三维高斯随时间变形的 [4D-GS](https://arxiv.org/abs/2310.08528v1) 和直接表示时空的 [4D Gaussians](https://arxiv.org/abs/2310.10642v1)。不同方法保存运动的方式各异，文件未必能互换。Pre 和 2018 只保留两个灰点，方便对照位置。
+
+| 输入 → 输出 | 2023 | 2026 |
+|---|---|---|
+| 视频 / 多视图 → 4DGS | [4D-GS 论文](https://arxiv.org/abs/2310.08528v1) · [作者代码](https://github.com/hustvl/4DGaussians) | [Gracia 多机位制作](https://gracia.ai/4dgs) · [FreeTimeGS 多视角重建](https://zju3dv.github.io/freetimegs/) · [TracksTo4DGS 单目研究](https://research.nvidia.com/labs/par/projects/tracks-to-4dgs/) |
+| 二维图像 → 4DGS | [DreamGaussian4D](https://arxiv.org/abs/2312.17142) · [作者代码](https://github.com/jiawei-ren/dreamgaussian4d) | [TESLA](https://weiqi-zhang.github.io/TESLA/) 另需描述动作 · [推理代码](https://github.com/weiqi-zhang/TESLA) |
+| 文字 → 4DGS | — | [4DHumanDiff](https://arxiv.org/abs/2607.27634) 只演示动态人体 |
+| 静态 3DGS → 4DGS | — | [Gaussians2Life](https://wimmerth.github.io/gaussians2life.html) 将参考视频里的动作转到三维高斯 |
+
+Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，属于研究方法。TESLA、4DHumanDiff 和 Gaussians2Life 展示不同的生成任务，和实拍重建分开列出。
+
+反向的灰线表示从已有动态高斯选取结果。用选好的相机和时间线可以[渲染静帧或导出视频](https://github.com/hustvl/4DGaussians/blob/master/render.py#L40-L86)。2023 年的 4D-GS 可以求出某一时刻的三维高斯，图上用虚线表示。2026 视图以作者的[逐帧导出工具](https://github.com/hustvl/4DGaussians/blob/master/export_perframe_3DGS.py#L90-L101)为例，保存的 3DGS 仍可换视角，但不再含有运动。还可以从[动态三维高斯](https://arxiv.org/abs/2308.09713v1)中选定一个时刻，[读取高斯中心作为点云](https://github.com/JonathonLuiten/Dynamic3DGaussians/blob/main/visualize.py#L184-L194)。这些点不一定在物体表面。
+
+### 矢量与三维
 
 | 输入 → 输出 | 2018 | 2023 | 2026 |
 |---|---|---|---|
-| 文字 → NeRF / 3DGS | — | [Shap-E](https://github.com/openai/shap-e) · [论文](https://arxiv.org/abs/2305.02463) | [World Labs Atlas](https://docs.atlas.worldlabs.ai/task-overview) · [导出](https://docs.atlas.worldlabs.ai/scene-to-splats) |
-| 文字 → 点云 / 体素 | [Text2Shape](https://svl.stanford.edu/projects/text2shape/) | [XCube](https://research.nvidia.com/labs/toronto-ai/xcube/) · [论文](https://arxiv.org/abs/2312.03806) | [DVD · Discrete Voxel Diffusion](https://github.com/TeCai/DVD) · [论文](https://arxiv.org/abs/2605.07971) |
-| 文字 → 网格 | — | [Text2Room](https://github.com/lukasHoel/text2room) · [论文](https://arxiv.org/abs/2303.11989) | [Hy3D 3.6](https://cloud.tencent.com/act/pro/hy3d-3.6) |
-| 图像 → 网格 | [Pixel2Mesh](https://arxiv.org/abs/1804.01654) | [One-2-3-45](https://github.com/One-2-3-45/One-2-3-45) · [论文](https://arxiv.org/abs/2306.16928) | [Hy3D 3.6](https://cloud.tencent.com/act/pro/hy3d-3.6) |
-| 图像 → 点云 / 体素 | [Matryoshka](https://arxiv.org/abs/1804.10975) | [PC²](https://github.com/lukemelas/projection-conditioned-point-cloud-diffusion) · [论文](https://arxiv.org/abs/2302.10668) | [OmniPoint](https://botaoye.github.io/omnipoint/) · [论文](https://arxiv.org/abs/2609.09394) |
-| 图像 → NeRF / 3DGS | — | [DreamGaussian](https://github.com/dreamgaussian/dreamgaussian) · [论文](https://arxiv.org/abs/2309.16653) | [TripoSplat](https://github.com/VAST-AI-Research/TripoSplat) · [论文](https://arxiv.org/abs/2605.16355) |
+| 文字 → NeRF / 3DGS | — | [Shap-E](https://github.com/openai/shap-e) · [论文](https://arxiv.org/abs/2305.02463) | [World Labs Atlas](https://docs.atlas.worldlabs.ai/task-overview) · [Aholo World](https://labs.aholo.ai/api-docs/en/intro) · [Tripo Image to Gaussian Splat](https://developers.tripo3d.ai/en/docs/generation-image-to-splat) · [Atlas 导出](https://docs.atlas.worldlabs.ai/scene-to-splats) · [Tripo 文生图](https://developers.tripo3d.ai/en/docs/generation-text-to-image) |
+| 文字 → 点云 / 体素 | [Text2Shape](https://svl.stanford.edu/projects/text2shape/) | [XCube](https://research.nvidia.com/labs/toronto-ai/xcube/) · [论文](https://arxiv.org/abs/2312.03806) | [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) · [Aholo3D](https://labs.aholo.ai/api-docs/skills/lux3d) · [Point-E](https://github.com/openai/point-e) · [DVD · Discrete Voxel Diffusion](https://github.com/TeCai/DVD) · [Open3D](https://www.open3d.org/docs/release/tutorial/geometry/mesh.html#sampling) · [DVD 论文](https://arxiv.org/abs/2605.07971) |
+| 文字 → 网格 | — | [Text2Room](https://github.com/lukasHoel/text2room) · [论文](https://arxiv.org/abs/2303.11989) | [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) · [Meshy 7.5](https://docs.meshy.ai/en/api/v2/text-to-3d) · [Hy3D 3.6](https://cloud.tencent.com/act/pro/hy3d-3.6) · [Aholo3D](https://labs.aholo.ai/api-docs/skills/lux3d) |
+| 图像 → 网格 | [Pixel2Mesh](https://arxiv.org/abs/1804.01654) | [One-2-3-45](https://github.com/One-2-3-45/One-2-3-45) · [论文](https://arxiv.org/abs/2306.16928) | [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) · [World Labs Martel](https://worldlabs.ai/blog/martel) · [Meshy 7.5](https://docs.meshy.ai/en/api/image-to-3d) · [Hy3D 3.6](https://cloud.tencent.com/act/pro/hy3d-3.6) · [Aholo3D](https://labs.aholo.ai/api-docs/skills/lux3d) · [评测](https://www.benchmark.ai/image-to-3d) · [几何评测](https://www.top3d.ai/leaderboard?type=geometry) |
+| 图像 → 点云 / 体素 | [Matryoshka](https://arxiv.org/abs/1804.10975) | [PC²](https://github.com/lukemelas/projection-conditioned-point-cloud-diffusion) · [论文](https://arxiv.org/abs/2302.10668) | [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) · [Aholo3D](https://labs.aholo.ai/api-docs/skills/lux3d) · [OmniPoint](https://botaoye.github.io/omnipoint/) · [Open3D](https://www.open3d.org/docs/release/tutorial/geometry/mesh.html#sampling) · [OmniPoint 论文](https://arxiv.org/abs/2609.09394) |
+| 图像 → NeRF / 3DGS | — | [DreamGaussian](https://github.com/dreamgaussian/dreamgaussian) · [论文](https://arxiv.org/abs/2309.16653) | [Apple SHARP](https://github.com/apple-aiml-research/ml-sharp) · [World Labs Atlas](https://docs.atlas.worldlabs.ai/task-overview) · [World Labs Martel](https://worldlabs.ai/blog/martel) · [Tripo Image to Gaussian Splat](https://developers.tripo3d.ai/en/docs/generation-image-to-splat) · [TripoSplat](https://github.com/VAST-AI-Research/TripoSplat) · [Aholo World](https://labs.aholo.ai/api-docs/en/intro) · [Atlas 导出](https://docs.atlas.worldlabs.ai/scene-to-splats) · [TripoSplat 论文](https://arxiv.org/abs/2605.16355) |
 | 视频 → 点云 / 体素 | [MVSNet](https://github.com/YoYo000/MVSNet) · [论文](https://arxiv.org/abs/1804.02505) | [DUSt3R](https://github.com/naver/dust3r) · [论文](https://arxiv.org/abs/2312.14132v1) | [Pi4](https://github.com/yyfz/Pi4) · [论文](https://arxiv.org/abs/2611.23144) |
-| 视频 → NeRF / 3DGS | — | [3DGS](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · [代码](https://github.com/graphdeco-inria/gaussian-splatting) | [EcoSplat](https://github.com/KAIST-VICLab/EcoSplat) · [项目](https://kaist-viclab.github.io/ecosplat-site/) |
+| 视频 → NeRF / 3DGS | — | [3DGS](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · [代码](https://github.com/graphdeco-inria/gaussian-splatting) | [Postshot](https://www.jawset.com/user-guide/postshot/1.1.1596/getting-started) · [Nerfstudio Nerfacto](https://docs.nerf.studio/nerfology/methods/nerfacto.html) · [Inria 3DGS](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · [EcoSplat](https://github.com/KAIST-VICLab/EcoSplat) · [Nerfstudio 视频处理](https://docs.nerf.studio/quickstart/custom_dataset.html) · [EcoSplat 演示](https://kaist-viclab.github.io/ecosplat-site/) |
 | 点云 / 体素 → NURBS | 常规操作 | [NURBS-Diff](https://github.com/idealab-isu/NURBSDiff) · [论文](https://arxiv.org/abs/2104.14547) | [GeoDeep-NURBS](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7560354) · [NURBSFit](https://github.com/lizOnly/nurbsfit) |
-| CAD → BIM | 常规操作 | [Mask R-CNN](https://sedici.unlp.edu.ar/handle/10915/160243) | [WiseBIM AI for Revit](https://marketplace.autodesk.com/apps/ecaecc60-e0de-452d-8ccf-88c96dbe6486) |
-| 点云 / 体素 → BIM | 常规操作 | [A-Scan2BIM](https://a-scan2bim.github.io/) · [论文](https://arxiv.org/abs/2311.18166) | [BIMStruct3D](https://arxiv.org/abs/2604.24311) · [部分代码](https://github.com/humantecheu/pystruct3d) |
+| 文字 → 二维矢量 | — | [Firefly Vector Model](https://blog.adobe.com/en/publish/2023/10/10/revolutionizing-graphic-design-try-out-latest-innovative-adobe-illustrator-features) | [Recraft V4 Vector](https://www.recraft.ai/ai-models/recraft) · [Adobe Illustrator](https://www.adobe.com/products/illustrator/text-to-vector-graphic.html) · [QuiverAI Arrow 2.5](https://docs.quiver.ai/developers/models/arrow-2-5) |
+| 图像 → 二维矢量 | [Kim 等，线稿分割与矢量化](https://cgl.ethz.ch/publications/papers/paperKim18a.php) | [Vectorizer.AI](https://vectorizer.ai/) · [2023 年示例](https://gigazine.net/gsc_news/en/20230514-vectorizer-ai) | [Recraft Vectorizer Pro](https://www.recraft.ai/blog/vectorizer-pro) · [Vectorizer.AI](https://vectorizer.ai/) · [QuiverAI Arrow 2.5](https://docs.quiver.ai/developers/models/arrow-2-5) |
+| 文字 → NURBS 几何 | — | — | [Rhino MCP Platform](https://mcneel.github.io/RhinoAI/) · [Rhino 创建 NURBS 曲面](https://developer.rhino3d.com/api/rhinoscript/surface_and_polysurface_methods/addnurbssurface.htm) |
 
-图像转点云在 2026 年展示的是 OmniPoint 论文效果。CAD2BIM 在 2023 年用图纸图像做构件识别，2026 年选可导入平面图的 Revit 插件。Scan2BIM 的 BIMStruct3D 研究输出 IFC，公开仓库覆盖部分流程。GeoDeep-NURBS 是研究预印本。另列的 [NURBSFit](https://lizonly.github.io/publication/nurbsfit) 通过几何优化拟合多片曲面，可用于实际扫描点云。
+文字生成三维高斯以 Atlas 为例，先生成首图，再补相机位姿、深度和视角，最后导出 SPZ。Apple SHARP 能从单张图生成三维高斯，适合在原视角附近移动机位。绕拍视频可用 Postshot 重建三维高斯，或用 Nerfstudio 的 Nerfacto 拟合 NeRF。World Labs 在 Atlas 之后公布的 [Martel 研究演示](https://worldlabs.ai/blog/martel) 可以从一张图生成整片场景，输出带材质的三角网格或三维高斯。
 
-其余灰线覆盖从辐射场或三维高斯渲染静帧与视频、[点云重建曲面](https://www.open3d.org/docs/latest/tutorial/geometry/surface_reconstruction.html)、网格采样或[体素化](https://www.open3d.org/docs/latest/tutorial/geometry/voxelization.html)、[网格与曲面转换](https://docs.mcneel.com/rhino/8/help/en-us/commands/meshtonurb.htm)、BIM 出图、运行代码创建图纸或模型、网格渲染。将网格面转为曲面片无法直接恢复原有的光滑曲面与控制点。
+从 2023 年开始，NeRF / 3DGS 到点云 / 体素的灰线表示已有场景的几何转换。可以把 [NeRF 深度反投影成点云](https://github.com/nerfstudio-project/nerfstudio/blob/main/nerfstudio/exporter/exporter_utils.py)，或读取 [3DGS 的高斯中心坐标](https://github.com/graphdeco-inria/gaussian-splatting/blob/main/scene/gaussian_model.py#L206-L235)，再做[点云体素化](https://www.open3d.org/docs/release/tutorial/geometry/voxelization.html)。中心点不一定落在物体表面。也可以[根据高斯不透明度划分体素](https://developer.playcanvas.com/user-manual/splat-transform/collision/)。
+
+文字或图像转点云的两条虚线，以 Tripo 和 Aholo3D 为例。先生成三角网格，再用 Open3D 按表面面积采样，得到物体表面的点云。Point-E 的研究示例可以直接从文字生成点云。DVD 生成体素。OmniPoint 估计全景或鱼眼照片中可见表面的三维点。三维高斯单列，Tripo 可先从文字生成图片，再将图片转为三维高斯。Aholo World 可直接用文字或图片生成室内场景。
+
+生成网格时，Tripo、Meshy、混元和 Aholo3D 都接受文字或图片。图生网格的 [Rapidata 评测](https://www.benchmark.ai/image-to-3d) 比较单图生成物体的几何与还原度，[Top 3D 的几何榜](https://www.top3d.ai/leaderboard?type=geometry) 用去掉贴图的模型比较外形。这两项结果都不能直接推断文生网格的表现，也没有衡量布线是否便于修改。P44 的 Tripo 案例拍摄于 2024 年，未确认当时的具体版本。
+
+矢量示例用同一扇拱窗。2018 年的论文先辨认交叉处的笔画，再分别描成路径。2023 年可以从线稿描摹，也可以直接用文字生成矢量图。把拱线沿进深方向[拉伸成曲面](https://docs.mcneel.com/rhino/8/help/en-us/commands/extrudecrv.htm)，也可以把曲面[投影成二维线条](https://docs.mcneel.com/rhino/8/help/en-us/commands/make2d.htm)。这两步都是常规几何操作。矢量图的锚点可以编辑，实际尺寸仍需核对。
+
+点划线表示 AI 通过 MCP 调用 Rhino 建立可编辑曲面，需要安装连接工具并允许写入模型。GeoDeep-NURBS 是研究预印本。另列的 [NURBSFit](https://lizonly.github.io/publication/nurbsfit) 通过几何优化拟合多片曲面，可用于实际扫描点云。
+
+其余灰线覆盖从辐射场或三维高斯渲染静帧与视频、[点云重建曲面](https://www.open3d.org/docs/latest/tutorial/geometry/surface_reconstruction.html)、导出网格顶点、[体素化](https://www.open3d.org/docs/latest/tutorial/geometry/voxelization.html)、[网格与曲面转换](https://docs.mcneel.com/rhino/8/help/en-us/commands/meshtonurb.htm)、矢量图栅格化、运行代码绘制路径或创建模型、网格渲染。直接导出网格顶点得到点云。若要均匀覆盖表面，需要另行采样。将网格面转为曲面片无法直接恢复原有的光滑曲面与控制点。
 
 ## 第 52 页 · 视觉技术的分支与交汇
 

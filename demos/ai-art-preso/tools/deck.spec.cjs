@@ -196,17 +196,86 @@ test('P50 keeps controls in the corners of the full-height map and captions the 
     expect(bounds.layer[1]).toBeGreaterThan(.7);
     expect(bounds.height).toBeGreaterThan(.78);
     expect(bounds.width).toBeGreaterThan(.74);
-    await slide.locator('[data-from=image][data-to=world]').press('Enter');
-    await expect(slide.locator('.path-inspector a')).toHaveCount(2);
+    await slide.locator('[data-route=image-video]').press('Enter');
+    await expect(slide.locator('.path-products li')).toHaveCount(5);
     const info=await slide.locator('.path-inspector').boundingBox();
-    const world=await slide.locator('[data-node=world] text').boundingBox();
-    expect(info.y+info.height).toBeLessThan(world.y);
+    const video=await slide.locator('[data-node=video] text').boundingBox();
+    const field=await slide.locator('[data-node=field] text').boundingBox();
+    expect(video.x+video.width).toBeLessThan(info.x);
+    expect(info.y+info.height).toBeLessThan(field.y);
     await examples.click();
     await expect(slide.locator('.slide-lead')).toBeVisible();
     await examples.click();
     // The example button may have left the pointer on an arrow in the map.
     await page.mouse.move(1,1);
     await expect(slide.locator('.path-count')).toBeVisible();
+  }
+});
+
+test('P50 Pre names only conventional operations and arrow pairs stay aligned',async({page})=>{
+  await show(page,'multimodal-paths');
+  const view=page.locator('.paths-wrap');
+  const svg=view.locator('.paths-frame svg');
+  const tabs=view.locator('.era-tabs button');
+  const arrow=id=>svg.locator('[data-route="'+id+'"]');
+  for(const lang of ['zh','en']){
+    if(lang==='en')await page.locator('#lang-toggle').click();
+    await tabs.last().click();
+    await expect(view.locator('.two-up-grid')).toBeVisible();
+    await tabs.first().click();
+    await expect(svg).toHaveAttribute('data-year','Pre');
+    await expect(tabs.last()).toBeHidden();
+    await expect(view.locator('.path-key .mature')).toBeHidden();
+    await expect(svg.locator('.path-edge.standard text')).toHaveCount(23);
+    await expect(view.locator('.path-key .standard')).toHaveText(lang==='zh'?'一键转换':'One click');
+    await expect(arrow('text-code')).toHaveCount(0);
+    await expect(arrow('image-vector')).toHaveCount(0);
+    for(const id of ['code-text','video-audio','video-image','vector-image']){
+      await expect(arrow(id)).toHaveAttribute('data-via','false');
+    }
+    for(const id of ['video-cloud','mesh-image','image-video','code-audio']){
+      await expect(arrow(id)).toHaveAttribute('data-via','true');
+    }
+    await expect(svg.locator('.path-edge:not(.standard),.path-more,[data-node=field] text,[data-node=dynamic] text')).toHaveCount(0);
+    await expect(arrow('code-audio')).toHaveText(lang==='zh'?'数字合成':'Synthesis');
+    await arrow('code-audio').press('Enter');
+    await expect(view.locator('.path-advice')).toContainText(lang==='zh'?'振荡器':'oscillator');
+    for(const era of ['Pre','2018','2023','2026']){
+      await tabs.filter({hasText:era}).click();
+      await expect(arrow('code-audio')).toHaveAttribute('aria-pressed','true');
+      if(era!=='Pre')await expect(svg.locator('.standard text')).toHaveCount(0);
+      const issues=await svg.evaluate(el=>{
+        const errors=[];
+        const nodes=[...el.querySelectorAll('.path-node')].map(n=>n.dataset.node);
+        const strokes=new Map([...el.querySelectorAll('.path-edge')].map(g=>[
+          g.dataset.route,g.querySelector('.path-stroke')
+        ]));
+        const at=(path,f)=>path.getPointAtLength(f*path.getTotalLength());
+        for(const [id,path] of strokes){
+          const [a,b]=id.split('-');
+          const n=Math.abs(nodes.indexOf(a)-nodes.indexOf(b));
+          const outer=n===1||n===nodes.length-1;
+          const d=path.getAttribute('d');
+          if(!d.includes(outer?'L':'A'))errors.push(id+' ring');
+          const reverse=strokes.get(b+'-'+a);
+          if(!reverse||a>b)continue;
+          // The offset vectors must be normal to the path and equal in
+          // length, including on arcs, where their direction rotates.
+          for(const f of [0,.25,.5,.75,1]){
+            const p=at(path,f),q=at(reverse,1-f),dx=p.x-q.x,dy=p.y-q.y;
+            if(Math.abs(Math.hypot(dx,dy)-16)>.18)errors.push(id+' spacing');
+            if(!f||f===1)continue;
+            const lo=at(path,f-.02),hi=at(path,f+.02);
+            const tx=hi.x-lo.x,ty=hi.y-lo.y;
+            if(Math.abs(tx*dx+ty*dy)/Math.hypot(tx,ty)>.2)errors.push(id+' offset');
+          }
+        }
+        return errors;
+      });
+      expect(issues).toEqual([]);
+    }
+    await arrow('code-audio').press('Escape');
+    await expect(tabs.last()).toBeVisible();
   }
 });
 
@@ -218,19 +287,33 @@ test('multimodal map keeps its nodes aligned across years, examples and language
   const cards=wrap.locator('.two-up-grid .exhibit-card img');
   const years=[
     ['2018',29,'facade-original','facade-carving'],
-    ['2023',35,'library-ink','library-glass'],
-    ['2026',37,'astra-plan','astra-finish']
+    ['2023',43,'library-ink','library-glass'],
+    ['2026',47,'astra-plan','astra-finish']
   ];
   let positions;
   for (const [i,[year,n,left,right]] of years.entries()) {
-    await tabs.nth(i).click();
+    await tabs.filter({hasText:year}).click();
     await expect(graph).toHaveAttribute('data-year',year);
     await expect(graph.locator('.path-stroke[marker-end]')).toHaveCount(n);
     expect(await graph.locator('.path-node').evaluateAll(nodes=>nodes.map(n=>n.dataset.node))).toEqual([
-      'code','text','image','video','world','field','cloud','mesh','nurbs','bim','cad','audio'
+      'code','audio','text','image','video','dynamic','field','cloud','mesh','nurbs','vector'
     ]);
-    await expect(graph.locator('[data-from="world"][data-to="video"]')).toHaveAttribute('data-level','standard');
-    await expect(graph.locator('[data-from="video"][data-to="world"]')).toHaveCount(0);
+    await expect(graph.locator('[data-from=world],[data-to=world],[data-node=bim],[data-node=cad]')).toHaveCount(0);
+    await expect(graph.locator('[data-node=vector]')).toHaveText('二维矢量');
+    await expect(graph.locator('[data-node=nurbs]')).toHaveText('NURBS 几何');
+    const ys=await graph.evaluate(svg=>['code','audio','text'].map(id=>
+      svg.querySelector('[data-node="'+id+'"]').transform.baseVal.getItem(0).matrix.f));
+    expect(ys[0]).toBeGreaterThan(ys[1]);
+    expect(ys[1]).toBeGreaterThan(ys[2]);
+    const distance=await graph.evaluate(svg=>{
+      const pos=id=>svg.querySelector('[data-node="'+id+'"]').transform.baseVal.getItem(0).matrix;
+      const dist=(a,b)=>Math.hypot(a.e-b.e,a.f-b.f);
+      return ['nurbs','audio','mesh'].map(id=>dist(pos('vector'),pos(id)));
+    });
+    expect(distance[0]).toBeLessThan(Math.min(...distance.slice(1)));
+    await expect(graph.locator('[data-from=image][data-to=video]')).toHaveCount(1);
+    await expect(graph.locator('[data-mode=tool][data-from=text]')).toHaveCount(i===2?1:0);
+    await expect(wrap.locator('.path-key .tool')).toBeVisible({visible:i===2});
     const current=await graph.locator('.path-node').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('transform')));
     if (!positions) positions=current;
     expect(current).toEqual(positions);
@@ -252,10 +335,70 @@ test('multimodal map keeps its nodes aligned across years, examples and language
   await expect(graph).toHaveAttribute('data-year','2026');
   await expect(graph.locator('[marker-start]')).toHaveCount(0);
   await expect(graph).toContainText('Polygon mesh');
+  await expect(graph).toContainText('2D vectors');
+  await expect(graph).toContainText('NURBS geometry');
   await tabs.last().click();
   await expect(tabs.last()).toHaveText('Show map');
   await page.locator('#lang-toggle').click();
   await expect(cards.last()).toHaveAttribute('src',/astra-finish\.webp$/);
+});
+
+test('P50 keeps two placeholder dots and separates dynamic scenes from video and static splats',async({page})=>{
+  await page.setViewportSize({width:1366,height:768});
+  await show(page,'multimodal-paths');
+  const slide=page.locator('#slide-multimodal-paths');
+  const graph=slide.locator('.paths-frame svg'),info=slide.locator('.path-inspector');
+  const year=y=>slide.locator('.era-tabs button').filter({hasText:y}).click();
+  const edge=id=>graph.locator('[data-route="'+id+'"]');
+  const dynamic=graph.locator('[data-node=dynamic]');
+  const points=()=>graph.locator('.path-node').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('transform')));
+  const positions=await points();
+  expect(positions).toHaveLength(11);
+  for(const lang of ['zh','en']){
+    if(lang==='en')await page.locator('#lang-toggle').click();
+    for(const id of ['Pre','2018']){
+      await year(id);
+      expect(await points()).toEqual(positions);
+      for(const node of ['dynamic','field']){
+        const dot=graph.locator('[data-node="'+node+'"]');
+        await expect(dot.locator('.path-port')).toBeVisible();
+        await expect(dot.locator('text')).toHaveCount(0);
+        await expect(dot).toHaveAttribute('aria-hidden','true');
+        await expect(dot).not.toHaveAttribute('tabindex','0');
+        await expect(graph.locator('[data-from="'+node+'"],[data-to="'+node+'"]')).toHaveCount(0);
+      }
+    }
+    await year('2023');
+    await expect(dynamic).toHaveText('4DGS');
+    await expect(edge('video-dynamic')).toHaveText('4D-GS');
+    await expect(edge('image-dynamic')).toHaveText('DG4D');
+    await expect(edge('field-dynamic')).toHaveCount(0);
+    await expect(edge('dynamic-field')).toHaveAttribute('data-via','true');
+    await edge('video-dynamic').press('Enter');
+    await year('2026');
+    await expect(edge('video-dynamic')).toHaveAttribute('aria-pressed','true');
+    await expect(info).toContainText('TracksTo4DGS');
+    await expect(info.locator('a').first()).toHaveAttribute('href','https://gracia.ai/4dgs');
+    const panel=await info.boundingBox();
+    const label=await edge('video-dynamic').locator('text').boundingBox();
+    const title=await dynamic.locator('text').boundingBox();
+    expect(label.x+label.width).toBeLessThan(panel.x);
+    expect(panel.y+panel.height).toBeLessThan(title.y);
+    await edge('video-dynamic').press('Escape');
+    await dynamic.press('Enter');
+    await expect(graph.locator('.path-edge.related')).toHaveCount(8);
+    await expect(info).toContainText(lang==='zh'?'4 入 · 4 出':'4 in · 4 out');
+    await expect(edge('image-dynamic')).toHaveText('TESLA');
+    await expect(edge('image-dynamic')).toHaveAttribute('data-via','true');
+    await expect(edge('text-dynamic')).toHaveText('4DHumanDiff');
+    await expect(edge('field-dynamic')).toHaveText('Gaussians2Life');
+    await expect(edge('dynamic-field')).toHaveAttribute('data-via','false');
+    await edge('dynamic-field').press('Enter');
+    await expect(info).toContainText('4DGS → 3DGS');
+    await edge('audio-code').press('Enter');
+    await expect(info.locator('a').first()).toHaveAttribute('href','https://openai.com/index/meet-skydive/');
+    await edge('audio-code').press('Escape');
+  }
 });
 
 test('P50 keeps a selected task across years and swaps the model, advice and evidence',async({page})=>{
@@ -266,17 +409,28 @@ test('P50 keeps a selected task across years and swaps the model, advice and evi
   for(const lang of ['zh','en']) {
     if(lang==='en')await page.locator('#lang-toggle').click();
     await year('2018');
-    const speech=arrow('text','audio');
+    const speech=view.locator('[data-route=text-audio]');
     await speech.press('Enter');
-    for(const [y,label,src] of [['2018','Tacotron 2','research.google'],['2023','XTTS v2','huggingface.co'],['2026','Qwen-Audio-3.1-TTS-Plus','qianwenai.com']]){
+    for(const [y,label,src] of [['2018','Tacotron 2','research.google'],['2023','XTTS v2','huggingface.co'],['2026','Seed-TTS 3.0','volcengine.com']]){
       await year(y);
       await expect(speech).toHaveAttribute('aria-pressed','true');
-      await expect(info.locator('strong')).toHaveText(label);
+      if(y!=='2018'){
+        await expect(info.locator('strong')).toContainText(lang==='zh'?'声音':'Audio');
+        await expect(info.locator('.path-products a').first()).toContainText(label);
+      }else await expect(info.locator('strong')).toHaveText(label);
       await expect(info.locator('.path-advice')).toHaveText(await speech.getAttribute('data-task'));
       expect(await info.locator('a').first().getAttribute('href')).toContain(src);
     }
-    await arrow('image','world').press('Enter');
+    await expect(info).toContainText('Suno');
+    await year('2023');
+    await expect(info).toContainText('MusicGen');
+    await expect(arrow('audio','text')).toHaveText('Whisper v3');
+    await year('2026');
+    await arrow('image','video').press('Enter');
+    await expect(info).toContainText('LingBot');
     await year('2018');
+    await expect(info.locator('strong')).toHaveText('MD-GAN');
+    await arrow('image','video').press('Escape');
     await expect(view.locator('svg.is-filtered')).toHaveCount(0);
     await expect(view.locator('[data-node=field]')).toHaveAttribute('aria-disabled','true');
     await expect(info.locator('a')).toHaveCount(0);
@@ -286,7 +440,7 @@ test('P50 keeps a selected task across years and swaps the model, advice and evi
     await expect(arrow('image','video')).toHaveText('SVD-XT');
     await expect(arrow('video','field')).toHaveText('3DGS');
     await year('2026');
-    await expect(arrow('text','image')).toHaveText('GPT Image 2.6');
+    await expect(arrow('text','image')).toHaveText('GPT Image 2.6 +2');
     await expect(arrow('video','cloud')).toHaveText('Pi4');
   }
 });
@@ -299,19 +453,19 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
   const inspector=wrap.locator('.path-inspector');
   const tabs=wrap.locator('.era-tabs button');
   for(const [i,stage] of ['early','developing','mature'].entries()) {
-    await tabs.nth(i).click();
+    await tabs.nth(i+1).click();
     await expect(route('text','image')).toHaveAttribute('data-level',stage);
     await expect(route('image','text')).toHaveText(['YOLOv3','RT-DETR','YOLO26'][i]);
-    for(const [from,to] of [['video','image'],['code','bim'],['bim','cad'],['world','video']]) {
+    for(const [from,to] of [['video','image'],['code','vector'],['vector','nurbs'],['nurbs','vector'],['vector','image']]) {
       await expect(route(from,to)).toHaveAttribute('data-level','standard');
       await expect(route(from,to)).toHaveText('');
     }
-    for(const [from,labels] of [['cad',['','Mask R-CNN','WiseBIM']],['cloud',['','A-Scan2BIM','BIMStruct3D']]]){
-      await expect(route(from,'bim')).toHaveAttribute('data-level',['standard','early','developing'][i]);
-      await expect(route(from,'bim')).toHaveText(labels[i]);
-    }
+    await expect(route('image','vector')).toHaveAttribute('data-level',stage);
+    await expect(route('image','vector')).toHaveText(['笔画分割','Vectorizer.AI','Vectorizer Pro +2'][i]);
+    if(i)await expect(route('text','vector')).toHaveText(i===1?'Firefly Vector':'Recraft +2');
+    else await expect(route('text','vector')).toHaveCount(0);
   }
-  await expect(graph).not.toContainText(/Revit API|CadQuery|Keyframes|RAFT|ZBrush/);
+  await expect(graph).not.toContainText(/BIM|CAD|Revit|CadQuery|Keyframes|RAFT|ZBrush/);
   await expect(graph.locator('ellipse')).toHaveCount(0);
   const weights=await wrap.evaluate(view=>['mature','developing','early','standard'].map(level=>{
     const line=view.querySelector('.path-edge.'+level+' .path-stroke');
@@ -340,41 +494,135 @@ test('P50 distinguishes AI maturity from conventional paths and links both parts
   await route('video','image').press('Escape');
   await route('image','text').locator('text').click();
   await expect(inspector).toContainText('类别名称');
-  await expect(route('image','world')).toHaveText('LingBot-World 2');
-  await expect(route('image','world')).toHaveAttribute('data-via','true');
-  await expect(route('image','video')).toHaveText('Kling 4.5');
-  await expect(route('text','world')).toHaveText('Genie 4');
-  await expect(route('world','video')).toHaveAttribute('data-via','false');
-  await route('world','video').press('Enter');
-  await expect(inspector).toContainText('录下来');
-  await expect(inspector.locator('a')).toHaveCount(0);
-  await route('image','video').press('Enter');
-  await expect(inspector.locator('a')).toHaveCount(2);
-  await expect(inspector.locator('a').first()).toHaveAttribute('href',/fal\.ai\/models\/kling/);
-  await expect(inspector.locator('a').last()).toHaveAttribute('href',/artificialanalysis\.ai/);
+  const clip=graph.locator('[data-route=image-video]');
+  await expect(clip).toHaveText('HiDream O1 +4');
+  await expect(route('text','video')).toHaveText('HiDream O1 +4');
+  await route('text','video').press('Enter');
+  await expect(inspector).toContainText('Genie 4');
+  await expect(inspector.locator('.path-jump')).toContainText('P48');
+  await clip.press('Enter');
+  await expect(inspector).toContainText('LingBot');
+  await expect(inspector.locator('.path-products a')).toHaveCount(5);
+  await expect(inspector.locator('a').first()).toHaveAttribute('href',/hiharness\.ai\/docs\/hidream_o/);
+  await expect(inspector.locator('a[href*="artificialanalysis.ai"]')).toHaveCount(1);
+  await expect(route('code','audio')).toHaveAttribute('data-level','standard');
+  await expect(route('audio','code')).toHaveAttribute('data-via','true');
+  await route('audio','code').press('Space');
+  await expect(inspector).toContainText('Skydive');
+  await expect(inspector).toContainText('Typeless');
   await wrap.locator('.paths-space').click();
   await expect(graph).toHaveAttribute('data-layer','space');
-  await expect(graph.locator('.path-edge')).toHaveCount(22);
-  await expect(route('text','field')).toHaveText('Atlas');
-  await expect(route('video','field')).toHaveText('EcoSplat');
-  await expect(route('image','field')).toHaveText('TripoSplat');
+  await expect(graph.locator('.path-edge')).toHaveCount(33);
+  const viaRhino=route('text','nurbs');
+  await expect(viaRhino).toHaveText('Rhino MCP');
+  await expect(viaRhino).toHaveAttribute('data-mode','tool');
+  const dashes=await viaRhino.locator('.path-stroke').evaluate(p=>getComputedStyle(p).strokeDasharray);
+  expect(dashes.split(',')).toHaveLength(4);
+  await viaRhino.press('Enter');
+  await expect(inspector).toContainText('AI 调用软件');
+  await expect(inspector).toContainText('控制点');
+  await expect(inspector.locator('a')).toHaveCount(2);
+  await expect(route('text','field')).toHaveText('Atlas +2');
+  await expect(route('video','field')).toHaveText('Postshot +3');
+  await expect(route('image','field')).toHaveText('SHARP +5');
+  await expect(route('field','cloud')).toHaveAttribute('data-level','standard');
+  await expect(route('field','cloud')).toHaveText('');
+  await route('field','cloud').press('Enter');
+  await expect(inspector).toContainText('高斯的中心');
   await expect(route('cloud','nurbs')).toHaveText('GeoDeep');
-  await expect(route('text','cloud')).toHaveText('DVD');
-  await expect(route('text','cloud')).toHaveAttribute('data-via','false');
+  await expect(route('text','cloud')).toHaveText('Tripo +3');
+  for(const input of ['text','image']){
+    const cloud=route(input,'cloud');
+    await expect(cloud).toHaveAttribute('data-via','true');
+    await cloud.press('Enter');
+    await expect(inspector).toContainText('采样');
+    await expect(inspector.getByRole('link',{name:'Open3D'})).toHaveAttribute('href',/mesh\.html#sampling$/);
+  }
   await graph.locator('[data-node="image"]').click();
   await expect(route('image','mesh')).toHaveClass(/related/);
   await expect(route('image','field')).toHaveClass(/related/);
   await expect(inspector).toContainText('深度图');
-  await route('cloud','bim').press('Space');
-  await expect(inspector).toContainText('Scan2BIM');
+  await graph.locator('[data-node=vector]').press('Enter');
+  await expect(inspector).toContainText('4 入 · 2 出');
+  await expect(graph.locator('.path-edge.related')).toHaveCount(6);
+  await route('vector','nurbs').press('Space');
+  await expect(inspector).toContainText('拉伸');
+  await route('nurbs','vector').press('Space');
+  await expect(inspector).toContainText('投影');
   await page.locator('#lang-toggle').click();
   await expect(graph).toHaveAttribute('data-year','2026');
   await expect(wrap.locator('.paths-space')).toHaveAttribute('aria-pressed','true');
-  await tabs.nth(0).click();
+  await tabs.filter({hasText:'2018'}).click();
   await expect(graph).toHaveAttribute('data-layer','space');
   await expect(route('image','mesh')).toHaveText('Pixel2Mesh');
   await expect(route('video','field')).toHaveCount(0);
-  await expect(route('image','world')).toHaveCount(0);
+  await expect(graph.locator('[data-mode=live],[data-mode=tool]')).toHaveCount(0);
+  await expect(wrap.locator('.path-key .tool')).toBeHidden();
+});
+
+test('P50 compares products by task in 2026 without carrying them into earlier years',async({page,isMobile})=>{
+  await show(page,'multimodal-paths');
+  const view=page.locator('.paths-wrap');
+  const graph=view.locator('.paths-frame svg');
+  const inspector=view.locator('.path-inspector');
+  const rows=inspector.locator('.path-products li');
+  const arrow=id=>graph.locator('[data-route="'+id+'"]');
+  const video=['HiDream-O1-Video-1.1','Seedance 2.6','MiniMax H3'];
+  const mesh=['Tripo H3.5','Meshy 7.5','Hy3D 3.6','Aholo3D'];
+  const code=['Qwen Code','GitHub Copilot','DeepSeek V4.1 Flash'];
+  const routes=[
+    ['text-code',['GPT-6.3 Astra','Gemini 4 Neon',...code],'GPT-6.3'],
+    ['code-text',['Gemini 4 Neon','GPT-6.3 Astra',...code],'Gemini 4'],
+    ['text-video',[...video,'Muse Video 2','Genie 4'],'HiDream O1'],
+    ['image-video',[video[0],'Kling 4.5 Preview',video[1],video[2],'LingBot-World 2'],'HiDream O1'],
+    ['text-mesh',mesh,'Tripo'],
+    ['image-mesh',[mesh[0],'World Labs Martel',...mesh.slice(1)],'Tripo'],
+    ['text-cloud',['Tripo H3.5','Aholo3D','Point-E','DVD · Discrete Voxel Diffusion'],'Tripo'],
+    ['image-cloud',['Tripo H3.5','Aholo3D','OmniPoint'],'Tripo'],
+    ['audio-text',['Whisper large-v3-turbo','Doubao Streaming ASR 2.0','Qwen-Audio-3.1-ASR-Flash'],'Whisper'],
+    ['text-audio',['Doubao Seed-TTS 3.0','Suno v6.1','Qwen-Audio-3.1-TTS-Plus','Doubao Music'],'Seed-TTS · Suno'],
+    ['audio-code',['OpenAI Skydive','Cursor Voice Chat','Typeless'],'Skydive'],
+    ['video-audio',['Seed Audio 1.5','Omni2Sound'],'Seed Audio'],
+    ['text-field',['World Labs Atlas','Aholo World','Tripo Image to Gaussian Splat'],'Atlas'],
+    ['image-field',['Apple SHARP','World Labs Atlas','World Labs Martel','Tripo Image to Gaussian Splat','TripoSplat','Aholo World'],'SHARP'],
+    ['video-dynamic',['Gracia','FreeTimeGS','TracksTo4DGS'],'Gracia'],
+    ['video-field',['Postshot','Nerfstudio Nerfacto','Inria 3DGS','EcoSplat'],'Postshot'],
+    ['text-vector',['Recraft V4 Vector','Adobe Illustrator','QuiverAI Arrow 2.5'],'Recraft'],
+    ['image-vector',['Recraft Vectorizer Pro','Vectorizer.AI','QuiverAI Arrow 2.5'],'Vectorizer Pro'],
+    ['text-image',['GPT Image 2.6 Sunburst','Gemini Nano Banana 3','Midjourney V9'],'GPT Image 2.6']
+  ];
+  for(const language of ['zh','en']){
+    if(language==='en')await page.locator('#lang-toggle').click();
+    if(isMobile)await view.locator('.paths-fit').click();
+    await expect(graph.locator('.path-more')).toHaveCount(routes.length);
+    for(const [id,names,cn,en=cn] of routes){
+      const edge=arrow(id);
+      const count=names.length-(id==='text-audio'?2:1);
+      await expect(edge).toHaveText((language==='zh'?cn:en)+' +'+count);
+      await expect(edge.locator('.path-more')).toHaveText('+'+count);
+      if(isMobile)await edge.press('Enter');
+      else await edge.locator('text').click();
+      await expect(rows).toHaveCount(names.length);
+      expect(await rows.locator('a').evaluateAll(list=>list.map(a=>a.title))).toEqual(names);
+      const destinations=(await edge.getAttribute('data-refs')).split(' ');
+      for(const href of await rows.locator('a').evaluateAll(list=>list.map(a=>a.href)))expect(destinations).toContain(href);
+      expect(await rows.evaluateAll(list=>list.every(row=>row.scrollWidth<=row.clientWidth+1))).toBe(true);
+      if(id.endsWith('-video')){
+        await expect(inspector).toContainText('HiDream O1');
+        await expect(inspector).toContainText(id==='image-video'?'10':'30');
+      }
+      if(id.endsWith('-mesh'))await expect(inspector.locator('.path-jump')).toContainText(id==='text-mesh'?'P49':'P44');
+    }
+    await view.locator('.era-tabs button').filter({hasText:'2023'}).click();
+    await expect(rows).toHaveCount(0);
+    await expect(inspector.locator('strong')).toHaveText('DALL·E 3');
+    await expect(graph.locator('.path-more')).toHaveCount(0);
+    await view.locator('.era-tabs button').filter({hasText:'2026'}).click();
+    await expect(rows).toHaveCount(3);
+    await arrow('image-video').press('Enter');
+    await expect(rows).toHaveCount(5);
+    await expect(inspector).toContainText('LingBot');
+  }
 });
 
 test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
@@ -384,10 +632,26 @@ test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
   const tabs=page.locator('.paths-wrap .era-tabs button');
   for(const language of ['zh','en']) {
     if(language==='en')await page.locator('#lang-toggle').click();
-    for(const index of [3,0,4,5,3,1,4,5,3,2,4,5]){
+    for(const index of [4,0,5,6,4,1,5,6,4,2,5,6,4,3,5,6]){
       await tabs.nth(index).click();
       const blocked=await graph.evaluate(svg=>{
         const misses=[];
+        for(const label of svg.querySelectorAll('.path-edge text')){
+          const edge=label.closest('[data-route]'),box=label.getBoundingClientRect();
+          const x=box.left+box.width/2,y=box.top+box.height/2;
+          if(!edge.contains(document.elementFromPoint(x,y))||
+             !edge.contains(document.elementFromPoint(Math.floor(x),Math.floor(y)))){
+            misses.push(edge.dataset.route+' label');
+          }
+          // Slanted labels may share a bounding box. Check which route gets the click along the lettering.
+          const matrix=label.getScreenCTM();
+          for(let k=0;k<label.getNumberOfChars();k++){
+            const a=label.getStartPositionOfChar(k),b=label.getEndPositionOfChar(k);
+            const point=new DOMPoint((a.x+b.x)/2,(a.y+b.y)/2-4).matrixTransform(matrix);
+            const hit=document.elementFromPoint(point.x,point.y)?.closest('[data-route]');
+            if(hit&&hit!==edge)misses.push(edge.dataset.route+' under '+hit.dataset.route);
+          }
+        }
         for(const line of svg.querySelectorAll('.path-stroke')){
           const edge=line.parentNode;
           const length=line.getTotalLength(),matrix=line.getScreenCTM();
@@ -414,7 +678,7 @@ test('each task follows the arrow tangent and the map can isolate inputs and out
   await expect(map).toHaveAttribute('data-year','2026');
   for (const lang of ['zh','en']) {
     if(lang==='en') await page.locator('#lang-toggle').click();
-    for (const i of [3,0,4,5,3,1,4,5,3,2,5,4]) {
+    for (const i of [4,0,5,6,4,1,5,6,4,2,5,6,4,3,6,5]) {
       await tabs.nth(i).click();
       const errors=await map.evaluate(svg=>{
         const labels=[];
@@ -425,33 +689,42 @@ test('each task follows the arrow tangent and the map can isolate inputs and out
           if(Math.abs(radial-1)>.0001) labels.push(node.dataset.node);
         }
         const shapes=new Set();
+        const ring=[...svg.querySelectorAll('.path-node')].map(n=>n.dataset.node);
         for(const group of svg.querySelectorAll('.path-edge')) {
           const start=group.dataset.from,end=group.dataset.to;
           const line=group.querySelector('.path-stroke');
           const label=group.querySelector('text');
           const path=line.getAttribute('d'),id=start+' → '+end;
           const commands=path.match(/[MLHVCSQTAZ]/gi).join('');
-          if(!['ML','MC'].includes(commands))labels.push(id+' has corners');
+          const distance=Math.abs(ring.indexOf(start)-ring.indexOf(end));
+          const rim=distance===1||distance===ring.length-1;
+          if(commands!==(rim?'ML':'MA'))labels.push(id+' wrong geometry');
           shapes.add(commands);
           if(path!==group.querySelector('.path-hit').getAttribute('d'))labels.push(id+' hit area');
           const tip=line.getPointAtLength(line.getTotalLength());
-          const prev=line.getPointAtLength(line.getTotalLength()-.5);
           const reverse=svg.querySelector('[data-from="'+end+'"][data-to="'+start+'"] .path-stroke');
           const separated=!reverse || Math.hypot(tip.x-reverse.getPointAtLength(0).x,tip.y-reverse.getPointAtLength(0).y)>6;
           if(!separated||!group.dataset.task||line.getAttribute('marker-end')!=='url(#mp-'+group.dataset.level+')') labels.push(id);
           if((getComputedStyle(line).strokeDasharray!=='none')!==(group.dataset.via==='true'))labels.push(id+' condition');
           if(group.dataset.level==='standard'){
-            if(label||group.textContent.trim())labels.push(id+' has a conventional label');
-            continue;
-          }
-          if(!group.dataset.refs.startsWith('https://'))labels.push(id+' missing source');
+            if(svg.dataset.year!=='Pre'){
+              if(label||group.textContent.trim())labels.push(id+' has a conventional label');
+              continue;
+            }
+          }else if(!group.dataset.refs.startsWith('https://'))labels.push(id+' missing source');
           if(!label?.textContent){labels.push(id+' missing AI label');continue;}
-          const transform=label.transform.baseVal.getItem(0).matrix;
-          const rotate=label.transform.baseVal.getItem(1).matrix;
-          const distance=Math.hypot(transform.e-tip.x,transform.f-tip.y);
-          const direction=Math.atan2(tip.y-prev.y,tip.x-prev.x);
-          const angleError=Math.abs(Math.sin(direction-Math.atan2(rotate.b,rotate.a)));
-          if(angleError>Math.sin(Math.PI/180)||distance>line.getTotalLength()*.3) labels.push(label.textContent);
+          const caption=label.querySelector('textPath');
+          const guide=group.querySelector(caption.getAttribute('href'));
+          const rev=label.getAttribute('text-anchor')==='start';
+          const inset=parseFloat(caption.getAttribute('startOffset'));
+          if((rev?inset:100-inset)>30)labels.push(id+' far from tip');
+          for(const f of [0,.25,.5,.75,1]){
+            const a=line.getPointAtLength(line.getTotalLength()*f);
+            const b=guide.getPointAtLength(guide.getTotalLength()*(rev?1-f:f));
+            if(Math.hypot(a.x-b.x,a.y-b.y)>.25)labels.push(id+' off arc');
+          }
+          const n=label.getNumberOfChars();
+          if(!n||!label.getBBox().width||label.getExtentOfChar(n-1).height===0)labels.push(id+' clipped');
         }
         if(shapes.size!==2)labels.push('expected both lines and curves');
         return labels;
@@ -459,15 +732,14 @@ test('each task follows the arrow tangent and the map can isolate inputs and out
       expect(errors).toEqual([]);
     }
   }
-  await expect(map.locator('.path-edge')).toHaveCount(15);
-  await expect(map).toContainText('Qwen 3.1 ASR');
-  await expect(map).toContainText('Qwen 3.1 TTS');
+  await expect(map.locator('.path-edge')).toHaveCount(14);
+  for(const name of ['Whisper','Seed-TTS','Suno','Seed Audio'])await expect(map).toContainText(name);
   await view.locator('[data-node="image"]').click();
   await expect(view.locator('[data-from="image"][data-to="text"]')).toHaveClass(/related/);
   await expect(view.locator('[data-from="text"][data-to="image"]')).toHaveClass(/related/);
-  await view.locator('[data-from="image"][data-to="world"] text').click();
+  await view.locator('[data-route=image-video] text').click();
   await expect(view.locator('.path-inspector')).toContainText('LingBot');
-  await expect(view.locator('.path-inspector a')).toHaveCount(2);
+  await expect(view.locator('.path-inspector .path-products a')).toHaveCount(5);
   await view.locator('.path-jump').click();
   await expect(page.locator('#slide-lingbot')).toBeVisible();
 });
