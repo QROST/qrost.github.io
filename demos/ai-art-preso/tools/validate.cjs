@@ -8,16 +8,50 @@ require('../assets/js/slides.js');
 require('../assets/js/timeline.js');
 require('../assets/js/lineage.js');
 require('../assets/js/problems.js');
+require('../assets/js/path-picks.js');
 require('../assets/js/diagrams.js');
 const {slides} = window.AI_ART_PRESO_DECK;
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
-assert.deepEqual(slides.slice(-4).map(s=>s.id),['astra-blender','problem-map','tech-lineage','timeline-appendix']);
+const pathCredits=fs.readFileSync('CREDITS.md','utf8').split('## 第 50 页 · 多模态转换图')[1].split('## 第 52 页')[0];
+for(const year of ['2018','2023','2026']){
+  const picks=(layer,lang='zh')=>window.AI_ART_PATH_PICKS(year,layer,lang);
+  const edges=picks('all');
+  assert.deepEqual(edges,[...picks('media'),...picks('space')]);
+  assert.equal(new Set(edges.map(e=>e.a+'-'+e.b)).size,edges.length);
+  for(const [i,edge] of picks('all','en').entries()){
+    const {task,...choice}=edge,{task:zh,...original}=edges[i];
+    assert.deepEqual(choice,original);
+    assert.ok(task&&zh&&task!==zh);
+    if(edge.level==='standard'){
+      assert.ok(!edge.label&&!edge.refs.length);
+      continue;
+    }
+    assert.ok(edge.label&&edge.full&&edge.refs.length>0);
+    assert.equal(edge.refs.length,edge.kinds.length);
+    for(const url of edge.refs){
+      assert.equal(new URL(url).protocol,'https:');
+      assert.ok(pathCredits.includes(']('+url+')'),year+' missing reference for '+edge.full);
+    }
+  }
+}
+assert.deepEqual(slides.slice(-5).map(s=>s.id),['astra-blender','multimodal-paths','problem-map','tech-lineage','timeline-appendix']);
 const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
 const {leaves} = window.AI_ART_PROBLEMS;
-assert.equal(leaves.length,29);
-assert.equal(slides.length,51);
+assert.equal(leaves.length,31);
+assert.equal(slides.length,53);
+assert.equal(slides[37].id,'cai-guo-qiang');
+for (const lang of ['zh','en']) {
+  const cai=slides[37][lang];
+  assert.equal(cai.exhibit.src,'assets/img/works/cai-strip.webp');
+  assert.equal(cai.archiveDiagram.src,'assets/img/works/cai-workflow.webp');
+  assert.equal(cai.collection.length,3);
+  assert.deepEqual(cai.tabs.map(t=>t.id),['process','layers','footage','screen']);
+  for (const film of cai.tabs[2].exhibits) assert.ok(fs.existsSync('assets/media/'+film.clip+'.mp4'));
+  assert.deepEqual(cai.steps.map(step=>step.position),[52,172,284,375,465,597,743,899]);
+  assert.deepEqual(slides[49][lang].eras.map(item=>item.year),['2018','2023','2026']);
+}
 assert.equal(slides[3].id,'sketch-rnn');
 for (const lang of ['zh','en']) {
   const {seed,birds} = slides[3][lang];
@@ -26,7 +60,7 @@ for (const lang of ['zh','en']) {
 }
 for (const [page,id,tabs] of [
   [17,'biggan-morph',['breeder','breeder','memory']],
-  [44,'deep-traffic',['traffic','traffic-frames']]
+  [45,'deep-traffic',['traffic','traffic-frames']]
 ]) {
   assert.equal(slides[page-1].id,id);
   for (const lang of ['zh','en']) assert.deepEqual(slides[page-1][lang].tabs.map(t=>t.study),tabs);

@@ -301,17 +301,17 @@
 
   page('gan-studio','interactive-steps',t('2014   ·   GAN 生成对抗网络','2014   ·   Generative adversarial networks'),
     t("GAN 的一堂评图课","A studio critique with a GAN"),
-    t("学生画猫，老师猜哪张来自画册。两个人怎么一起进步？","One draws cats, one judges the drawings. How do both improve?"),
-    t("刚才学生拿着小图补砖缝。现在换个任务，从一团噪声开始画猫。学生是生成器，老师是判别器，两人都要学。用 1、2、3 号真画和学生的画训练老师，老师根据出处纠正判断，学生根据评分改画。对白是对分数的比喻。训练结束，再打开留出的 4、5、6 号验证，两人都不再调整。下一轮请大家来当老师。","The student started with a small picture of an arch. Now the task is to draw a cat from noise. Both networks learn. The discriminator trains on drawings 1–3 and the generator’s work, checking each source. Its scores guide the generator. The dialogue stands in for those scores. Open the held-out drawings 4–6 only after training, with both networks fixed. Now let the audience take the teacher’s seat."),
+    t("学生看 1、2、3 号学画猫，老师拿 4、5、6 号评图。","The student studies 1–3. The teacher judges with 4–6."),
+    t("先让大家记住两本画册。学生从一团墨开始，画好 A。把它夹进老师的 4、5、6 号里，遮住编号，看看谁能一眼挑出来。揭晓后指给大家看，耳朵已经像了，前腿和背还连在一起。学生回去翻自己的 1、2、3 号，照着坐姿再画 B。老师这次看走了眼，核对答案后又发现了尾巴的区别。最后让大家评 C。下一页换成真正的模型画的数字。这里的测试集是课堂猜图用的对照。实际训练 GAN 时，判别器用训练集真图和生成图练习，生成器从评分的变化中学习。测试集留作评估，不参与参数更新。","Give the class two albums. Mix drawing A into the teacher’s pictures 4–6 and hide the labels. Which picture stands out? The ears work, but the back and legs run together. The student returns to pictures 1–3 to study a seated cat and draws B. The teacher guesses wrong, checks the answer and notices the tail. Invite the audience to find C, then try the handwritten digits on the next slide. The test pictures are references for the classroom game. In GAN training the discriminator learns from real training images and generated images. The generator learns from changes in the scores. Test data is kept out of parameter updates."),
     {story:'critique',
-      stepLabels:t(["01 分画册","02 画出 A","03 第一次评图","04 换个画法","05 揭晓答案","06 换图验证"],["01 Two sets","02 Drawing A","03 Critique","04 New idea","05 Reveal","06 Validation"]),
+      stepLabels:t(["01 两本画册","02 找出 A","03 评第一稿","04 再画一张","05 揭晓 B","06 你来评图"],["01 Two albums","02 Find A","03 First critique","04 Try again","05 Reveal B","06 Your turn"]),
       hints:[
-        t("学生画猫，老师猜哪张来自画册。两个人怎么一起进步？","One draws cats, one judges the drawings. How do both improve?"),
-        t("两人都从零开始，分工决定了谁画、谁评。","Both start from scratch. One draws, the other judges."),
-        t("老师核对画的出处，学生根据评分调整画法。","The teacher checks the source. The student learns from the score."),
-        t("这一次，学生画了背景，白纸上出现了一只猫。","The student paints around the cat, leaving it white."),
-        t("新画骗过了老师。老师也要练眼力。","The new drawing fools the teacher, who has to learn too."),
-        t("打开验证集。这轮只检查，双方都不再改画法或评分规则。","Open the validation set. Both models stay fixed for this check.")
+        t("学生看 1、2、3 号学画猫，老师拿 4、5、6 号评图。","The student studies 1–3. The teacher judges with 4–6."),
+        t("A 混在 4、5、6 号里。点一张你觉得最不一样的。","A is mixed in with 4–6. Pick the one that stands out."),
+        t("把 A 和旁边三只猫比一比，哪一笔露了馅？","What gives A away next to the other three cats?"),
+        t("学生翻回训练集，照着猫的坐姿画了 B。你能找出来吗？","Back to the training set for a better pose. Can you spot B?"),
+        t("这次老师猜错了。B 和 5 号哪里像，哪里又不一样？","B fooled the teacher. How does it differ from 5?"),
+        t("点一张你觉得是学生画的猫，看看猜对了没有。","Pick the student’s cat to reveal the answer.")
       ],sources:[link('Goodfellow et al.',paper('1406.2661'))]},
     {stepCount:6});
 
@@ -333,20 +333,20 @@
   page('cyclegan-studios','interactive-steps','2017   ·   CycleGAN',
     t("CycleGAN 的两堂评图课","Two critiques with CycleGAN"),
     t("把这匹马画成斑马，怎样保留它的姿势？","How can we turn this horse into a zebra and keep its pose?"),
-    t("只看斑马画得像不像，还不知道姿势有没有变。让另一位学生接过这张画，把它画回马，再跟起点比较。G 从马出发画斑马，F 从斑马出发画马。右边两位判别器各学会辨别一种动物的真实照片与生成图。两组照片不用配对。每组 1、2、3 号用来练习，同一训练集既是一个方向的输入，又为另一方向的判别器提供真图。4、5、6 号先由老师保管，直到检查时才打开。两个方向都要这样往返一次。原图和往返图之间的差异同时影响两位学生。编号是课堂示意，验证环节用论文作者的测试样本演示，验证时不更新权重。","A convincing zebra may have changed pose. Ask a second student to turn it back into a horse and compare it with the starting photo. G turns horses into zebras, F reverses the translation, and each discriminator learns to judge one kind of image. The collections are unpaired. Each training set supplies inputs to one generator and real photos to the opposite discriminator. In both collections, 1–3 are for practice and the teachers reserve 4–6 for the final check. Run the round trip in both directions. Reconstruction errors train both generators. The numbers are classroom labels. The authors’ test examples illustrate a held-out check with no weight updates."),
+    t("两位学生各有一套训练照。G 学着把马画成斑马，F 学着把斑马画成马。老师各拿自己那一类动物的 4、5、6 号测试照评图。先把 G 画的斑马 A 混进三张斑马照，猜一张，再看条纹和眼睛。认得出是斑马，能保证姿势没变吗？让 F 接过 A，画回马，和 G 的起点比一比。再从另一头出发，让 G 接过 F 的马 B。两次往返的差异都能帮两位学生调整。最后用论文的测试照演示训练结束后的往返。四选一和老师的评语是课堂游戏。真实训练中，两位判别器分别用目标域的真实训练照和生成图学习，两组训练照无需一一配对，测试照不参与参数更新。","G learns to draw zebras from horses. F learns the reverse. Give each teacher test photos 4–6 of the animal they judge. Hide G’s zebra A among the three zebra photos and invite a guess. Look at the stripes and eyes. Does a convincing zebra still have the horse’s pose? Have F turn A back into a horse and compare it with G’s starting image. Then let G work from F’s horse B. Both students learn from the two round trips. Finish with the paper’s test examples. The four-way vote and comments are a classroom exercise. During training each discriminator learns from real training photos in its target domain and generated images. The two training collections need no pairing. Test photos stay out of training."),
     {story:'cycle',
-      stepLabels:t(["01 四份图","02 画斑马","03 辨斑马","04 传给 F","05 画马","06 辨马","07 传给 G","08 两次往返","09 换图验证"],["01 Sets","02 Zebra","03 Judge","04 To F","05 Horse","06 Judge","07 To G","08 Cycles","09 Validate"]),
+      stepLabels:t(["01 四份图","02 找斑马 A","03 评斑马","04 传给 F","05 找马 B","06 评马","07 传给 G","08 两次往返","09 测试往返"],["01 Sets","02 Find A","03 Zebra","04 To F","05 Find B","06 Horse","07 To G","08 Cycles","09 Test"]),
       cycle:[cyclePhotos('a'),cyclePhotos('b')],
       hints:[
         t("把这匹马画成斑马，怎样保留它的姿势？","How can we turn this horse into a zebra and keep its pose?"),
-        t("G 把马画成斑马，不用找一张姿势相同的斑马照。","G draws a zebra without a matching zebra photo."),
-        t("斑马老师用真实训练照片和作品 A 练习辨别来源。","The zebra critic learns from A and real training photos."),
-        t("学生 F 接过作品 A，把它画回马，再和起点比较。","F receives A, turns it back into a horse and checks the match."),
-        t("这次从斑马照片出发，学生 F 画出一匹马。","F starts with a real zebra and draws a horse."),
-        t("马老师根据真实出处修正判断，评分也帮助 F 改进。","The horse critic checks the source. Its scores help F improve."),
-        t("学生 G 接过作品 B，把它画回斑马。条纹还一样吗？","G receives B and turns it back into a zebra. Did the stripes change?"),
+        t("把 G 画的斑马 A 混进 4、5、6 号，请老师来猜。","G’s zebra A is mixed in with test zebras 4–6."),
+        t("把 A 和 4、5、6 号放在一起看，条纹画到了哪里？","Compare A with 4–6. Where do the stripes go?"),
+        t("F 接过 A，把斑马画回马。","F turns G’s zebra A back into a horse."),
+        t("把 F 画的马 B 混进 4、5、6 号，换一位老师来猜。","F’s horse B is mixed in with test horses 4–6."),
+        t("把 B 和 4、5、6 号放在一起看，斑马纹还在吗？","Compare B with 4–6. Are there any stripes left?"),
+        t("G 接过 B，把马画回斑马。","G turns F’s horse B back into a zebra."),
         t("原图和往返图越接近，循环一致性损失就越小。","Closer round trips mean a lower cycle consistency loss."),
-        t("换上没参加训练的照片，看看两位学生能不能举一反三。","Try unseen photos. Can both students handle new subjects?")
+        t("改用 4、5、6 号做起点，看看姿势和花纹保留了多少。","Start with 4–6. How much of the pose and pattern survives?")
       ],sources:[link('Zhu et al.',paper('1703.10593')),link(t('实验图','Experiments'),cycleSource)]},
     {stepCount:9});
 
@@ -726,6 +726,49 @@
         plate('case-edit-original',t('参考图 · 原海报','Reference poster'),'Canva 可画'),plate('case-edit-title',t('按指令替换标题','Revised title'),'Qwen-Image-Edit','https://github.com/QwenLM/Qwen-Image/blob/main/Qwen-Image-Edit.md'))}
     ],sources:[link('3D GAN',paper('1610.07584')),link('LoRA',paper('2106.09685')),link('ControlNet',paper('2302.05543'))]});
 
+  const caiDiary='https://mailchi.mp/caiguoqiang/aicaipressrelease';
+  const caiTokyo='https://caiguoqiang.com/projects/projects-2023/ramble-in-the-cosmos-from-primeval-fireball-onward/';
+  const caiFootage='https://www.thepaper.cn/newsDetail_forward_22806977';
+  const caiCredit='Cai Studio / E.I. Art · 2023';
+  page('cai-guo-qiang','storyboard','2017 – 2023   ·   Cai Guo-Qiang / cAI™',
+    t('蔡国强与 cAI 的《月亮上的画布》','Cai and cAI · Canvas on the Moon'),
+    t('蓝色的地球第一次出现在哪一步？','When does the blue Earth first appear?'),
+    t('2017 年蔡工作室开始研究 AI，2023 年与 E.I. Art 公开 cAI。01 的三张作品是档案示例。蔡国强提到曾把《外星人基地》的构想告诉 cAI，工作室未公布逐件训练清单。02 的四幅图是 cAI 听完构想后给出的方案。第 03 步，蔡国强把地球图像叠在 cAI 画出的镜面上。第 05 步生成的图像可以带回第 04 步，继续调整模型。到了现场，拍下的影像又成了新的输入。打开原稿，看右侧从 05 回到 04 的箭头。还可对照 2024 年 Getty 委约的另一件作品《WE ARE》。','Cai Studio began researching AI in 2017 and presented cAI with E.I. Art in 2023. Step 01 illustrates the archive. Cai cited Earth SETI Base as a reference. The studio did not list individual training samples. The four images in step 02 are cAI’s response. In step 03 Cai places an image of Earth on the mirror in cAI’s picture. A new image from step 05 can guide another model revision in step 04. Live footage then becomes a new input. Open the original diagram and follow the arrow from 05 back to 04. Compare the scale of WE ARE, a separate work commissioned by Getty in 2024.'),
+    {exhibit:plate('cai-strip',t('蔡国强与 cAI 的创作过程','Cai Guo-Qiang’s process with cAI'),'Cai Studio / E.I. Art · 2023','https://caiguoqiang.com/projects/projects-2023/'),
+      archiveDiagram:plate('cai-workflow',t('原稿 · 蔡国强与 cAI 的创作流程','Archive · Cai Guo-Qiang and cAI'),'Cai Studio / E.I. Art · 2023','https://mailchi.mp/caiguoqiang/aicaipressrelease','light'),
+      reading:link('Getty · WE ARE','https://archive.pst.art/en/events/cai'),
+      // Each archive thumbnail represents the collection, not a claim of sample membership.
+      collection:[
+        plate('cai-reference',t('《外星人基地》手稿','Earth SETI Base · Ink study'),'Cai Guo-Qiang · 1991',caiDiary),
+        plate('cai-seti',t('《外星人基地》','Earth SETI Base'),'1991 · Mengjia Zhao / Cai Studio',caiTokyo),
+        plate('cai-earth','Peaceful Earth','2020 · Wen-You Cai / Cai Studio',caiTokyo)
+      ],
+      // Units are pixels in the combined 1013 × 289 layout, including a 113 px archive column and gutter.
+      steps:[
+        [52,'用作品训练','Train on art'],[172,'文字生成图像','Generate from text'],
+        [284,'手动叠图','Layer images'],[375,'照图搭建模型','Build a model'],
+        [465,'用文字修改模型照片','Edit the photo with text'],[597,'现场火药创作','Create with gunpowder'],
+        [743,'拍摄现场','Film the event'],[899,'实时视觉反馈','Live visual feedback']
+      ].map(([position,zh,en])=>({position,title:t(zh,en),caption:t(en,zh)})),
+      tabs:[
+        {id:'process',label:t('八步流程','Process')},
+        {id:'layers',label:t('生成与叠图','Image studies'),hint:t('蔡国强贴入地球后，cAI 又给出了两种倒影。','After Cai added Earth, cAI proposed two more reflections.'),
+          exhibits:[
+            plate('cai-suggestions',t('02　cAI 给出的四个方案','02　Four proposals by cAI'),caiCredit,caiDiary),
+            plate('cai-layer',t('03　蔡国强叠入地球','03　Cai adds Earth'),caiCredit,caiDiary),
+            plate('cai-mirror-a',t('再生成　镜面中的地球','Next study　Earth in the mirror'),caiCredit,caiDiary),
+            plate('cai-mirror-b',t('再生成　破碎的镜面','Next study　The broken mirror'),caiCredit,caiDiary)
+          ]},
+        {id:'footage',label:t('现场与反馈','Live footage'),hint:t('对照视频里，下方是现场，上方是 cAI 的实时反馈。','In the paired clip, cAI’s response appears above the camera feed.'),
+          exhibits:[
+            {...plate('cai-flash',t('06　火药屏风点燃瞬间','06　Ignition of the screen'),caiCredit,caiFootage),clip:'cai-flash'},
+            {...plate('cai-live',t('07　现场拍摄　/　08　实时反馈','07　Camera feed　/　08　Live response'),caiCredit,caiFootage),clip:'cai-live'}
+          ]},
+        {id:'screen',label:t('火药屏风','The screen'),hint:t('七扇屏风，火药在玻璃和镜面上留下痕迹。','Gunpowder marks across seven panels of glass and mirror.'),
+          exhibit:plate('cai-screen',t('《月亮上的画布》','Canvas on the Moon'),'2023 · Mengjia Zhao / Cai Studio',caiTokyo)}
+      ],
+      sources:[link('Cai Studio / E.I. Art','https://caiguoqiang.com/projects/projects-2023/'),link(t('创作记录','Studio notes'),caiDiary)]});
+
   chapter('film', '05 · 生成视频', '05 · Video generation', '生成视频', 'Video generation');
 
   page('masterpiece','stage-hero','2023   ·   Coca-Cola',
@@ -893,10 +936,28 @@
       plate('astra-finish',t('根据反馈改代码，重新渲染','Revise the code and render again'),t('移除多余补光，点亮书架，在桌上加日记和杯子。','Remove excess fill, light the shelves and add a journal and mug.'))
     ],sources:[link('OpenAI · Garden House',astra)]});
 
+  page('multimodal-paths','interactive-multimodal',t('2018 · 2023 · 2026   /   创作工具','2018 · 2023 · 2026   /   Creative tools'),
+    t('多模态转换图','Multimodal workflows'),
+    t('箭头指向输出，虚线还需补充条件或中间步骤。','Arrows point to outputs. Dashed routes need extra inputs or steps.'),
+    t('先点「二维图像 → 视频」，再换年份。2018 年的 MD-GAN 研究云层怎样移动。2023 年的 SVD-XT 能把静帧变成 25 帧的片段。2026 年用可灵 4.5 预览版，可以指定首图和运镜。再从同一张图走向 LingBot，观众能边走边改变接下来的视野。每条蓝线按当时的具体任务选一个前沿方案。线宽与对比度表示课堂估计的使用成熟度。看推荐时，分清论文演示、可下载模型和在线服务。','Select 2D image → Video and switch years. In 2018, MD-GAN studied cloud motion. In 2023, SVD-XT turned a still into 25 frames. In 2026, Kling 4.5 Preview lets you specify a first frame and camera movement. Follow the same image to LingBot to steer the view live. Each pick reflects its task at the time. Width and contrast estimate workflow maturity. Distinguish research demos, downloadable models and hosted tools.'),
+    {mediaHint:t('从声音到文字是转写，从文字到声音是合成。','Audio to text transcribes speech. Text to audio synthesizes it.'),
+      interactiveHint:t('同一张图可以生成一个镜头，也可以成为交互的起点。','One image can start a clip or an interactive experience.'),
+      spaceHint:t('从不同机位拍下的图像，可以重建点云或合成新视角。','Multiple views can yield a point cloud or a novel view.'),
+      eras:[
+      {year:'2018',hint:t('一张立面照片，怎样换成木雕纹理？','How does a façade photograph take on a carved texture?'),
+        pair:[plate('facade-original',t('立面摄影','Façade photograph'),studio),plate('facade-carving',t('风格迁移','Style transfer'),studio)]},
+      {year:'2023',hint:t('用线稿固定构图，室内的材质还能怎么变？','How does a line drawing hold the layout as materials change?'),
+        pair:[guideView,views[1].after]},
+      {year:'2026',hint:t('从平面图到室内渲染，哪些步骤可以交给代码？','Which steps from plan to rendering can be scripted?'),
+        pair:[plate('astra-plan',t('庭院住宅 · 平面图','Garden House · Plan'),'OpenAI · Garden House',astra),
+          plate('astra-finish',t('修改脚本后重新渲染','Revised rendering'),'OpenAI · Garden House',astra)]}
+    ]},
+    {diagram:'multimodal-web'});
+
   page('problem-map','problem-map',t('问题树图   ·   2013 — 2026','Problem tree   ·   2013 — 2026'),
     t('九个问题，十年追问','Nine questions, ten years'),
     t('从左向右看：问题域 → 核心问题与提出年份 → 破题与优化 → 我们的作品与观察。','Read left to right: domains → problems & year posed → origin to optimization → studio works & observations.'),
-    t('整张树图从左向右展开。最左是三大问题域：二维像素、语言与控制、三维时间与世界；中间是九个核心问题及各自的提出年份，再向右是“破题 → 优化演进”的主干；最右把我们自己的工作室作品（菱形）和课堂观察（圆圈）逐一挂回对应的问题分支。三维、视频和世界模型共用底部的多图与时空一致性（不变性与等变性）。点选问题可高亮整条分支并跳到技术谱系或年表，点选作品或观察可直接打开对应课件页。','The tree reads left to right: three domains (2D pixels, language & control, and 3D/time/worlds), nine core problems with the year each was posed, an origin-to-optimization spine, and 29 studio works (diamonds) and classroom observations (circles) from P02–P48. 3D, video and world models share the shaded multi-view & spatio-temporal consistency band (invariance & equivariance). Select a problem to jump to the lineage chart or timeline, or select a work/observation to open its slide.'));
+    t('整张树图从左向右展开。最左是三大问题域：二维像素、语言与控制、三维时间与世界；中间是九个核心问题及各自的提出年份，再向右是“破题 → 优化演进”的主干；最右把我们自己的工作室作品（菱形）和课堂观察（圆圈）逐一挂回对应的问题分支。三维、视频和世界模型共用底部的多图与时空一致性（不变性与等变性）。点选问题可高亮整条分支并跳到技术谱系或年表，点选作品或观察可直接打开对应课件页。','The tree reads left to right: three domains (2D pixels, language & control, and 3D/time/worlds), nine core problems with the year each was posed, an origin-to-optimization spine, and studio works (diamonds) and classroom observations (circles). 3D, video and world models share the shaded multi-view & spatio-temporal consistency band (invariance & equivariance). Select a problem to jump to the lineage chart or timeline, or select a work/observation to open its slide.'));
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉技术的分支与交汇','Branches of visual AI'),
@@ -946,6 +1007,7 @@
     ['lora-studio','control','LoRA 降本：冻结底模，只用少量照片或轴测图定制个人画法。','LoRA cuts cost: freeze the base model and customize a style from a few photos or axonometrics.'],
     ['sam','segmentation','定位与分割的演进：2015 YOLO 框选，2017 Mask R-CNN 蒙版，2023 SAM 提示分割。','Detection and segmentation over time: YOLO boxes in 2015, Mask R-CNN masks in 2017, promptable SAM in 2023.'],
     ['multimodal-web','control','比较四种引导方式的成本：一张风格图、完整数据集、LoRA 加线稿、参考图加指令。','Compares the cost of four ways to guide a model: one style image, a dataset, LoRA with a drawing, and a reference plus instruction.'],
+    ['cai-guo-qiang','image-gen','蔡国强与 cAI 通过叠图、模型照片和现场影像，反复修改同一件作品。','Cai and cAI work with layered images, model photographs and live footage.'],
     ['masterpiece','video','端到端视频模型成熟前的商业做法：扩散生成与传统合成配合。','A commercial workaround before end-to-end video models: diffusion generation combined with conventional compositing.'],
     ['sora','video','端到端视频模型做建筑空间，东京街景逐帧检验遮挡和切镜后的一致性。','End-to-end video models explore architectural space, and Tokyo Walk is checked frame by frame for consistency after occlusion and cuts.'],
     ['capture-views','depth-3d','新视角合成的共同前提：重叠拍摄、估计机位、跨视角对应。','What novel-view synthesis shares: overlapping photos, estimated camera poses and cross-view correspondence.'],
@@ -956,6 +1018,7 @@
     ['world-model-def','world','世界模型的标尺：镜头转走再回来，先前刷的蓝漆还在吗。','A yardstick for world models: after the camera turns away and back, is the blue paint still there?'],
     ['lingbot','world','实时交互：观众选路线，LingBot 2 随动作持续生成连贯的秀场。','Real-time interaction: the audience picks a route and LingBot 2 keeps generating a coherent runway.'],
     ['world-model-tracks','world','世界模型的几个方向：文字漫游和导演（HappyOyster）、声画同步（Genie 4）、单图空间（Atlas）。','Several directions for world models: roaming and directing (HappyOyster), synchronized sound (Genie 4) and a space from one image (Atlas).'],
+    ['multimodal-paths','control','从同一张图出发，可以生成视频、交互世界或三维网格。','One image can lead to a clip, an interactive world or a polygon mesh.'],
     ['astra-blender','world','工具闭环：写代码、用引擎建模、看渲染再改，用程序守住三维状态。','A tool loop: write code, build in an engine, review renders and revise, so a program holds the 3D state.']
   ];
   for (const [id, problem, zh, en] of slideProblems) {

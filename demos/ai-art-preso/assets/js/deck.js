@@ -53,6 +53,8 @@
     triptychCase: 'opera',
     tabs: {},
     frames: {},
+    pathExamples: false,
+    pathLayer: 'all',
     srMode: 'scene',
     srCurtain: 50,
     wipes: {},
@@ -1585,6 +1587,248 @@
     stage.appendChild(wrap);
   }
 
+  function buildMultimodal(body,header,slide,copy,en) {
+    header.parentElement.setAttribute('aria-label',copy.title);
+    const wrap=el('div','stage-switcher-wrap paths-wrap');
+    const bar=el('div','era-bar');
+    const tabs=el('div','era-tabs');
+    const frame=el('div');
+    const legend=el('div','path-key');
+    const stages={
+      mature:en?'Mature':'成熟',
+      developing:en?'Developing':'发展中',
+      early:en?'Early':'早期',
+      standard:en?'Conventional':'常规转换'
+    };
+    for (const [cls,label] of Object.entries(stages)) legend.appendChild(el('span',cls,label));
+    legend.appendChild(el('span','via',en?'Extra step or input':'需补充输入或步骤'));
+    const toggle=control('',()=>{
+      state.pathExamples=!state.pathExamples;
+      render();
+    });
+    const inspector=el('div','path-inspector');
+    inspector.setAttribute('aria-live','polite');
+    const linkNames=en?{
+      paper:'Paper',code:'Code',weights:'Weights',report:'Report',bench:'Results',api:'API',
+      guide:'Guide',product:'Product',try:'Try',demo:'Project',plugin:'Plugin',preprint:'Preprint',
+      release:'Release',status:'Status',export:'Export',modules:'Modules'
+    }:{
+      paper:'论文',code:'代码',weights:'权重',report:'报告',bench:'评测',api:'API',
+      guide:'用法',product:'产品',try:'试用',demo:'项目',plugin:'插件',preprint:'预印本',
+      release:'发布',status:'状态',export:'导出',modules:'部分代码'
+    };
+    // Resolve the same input/output in the new snapshot, never its old model.
+    let pinnedRoute;
+    function inspectGraph(keepRoute) {
+      const svg=frame.querySelector('svg');
+      const nodes=Array.from(svg.querySelectorAll('.path-node'));
+      const edges=Array.from(svg.querySelectorAll('.path-edge'));
+      const name=id=>nodes.find(n=>n.dataset.node===id).textContent;
+      const items=[...edges,...nodes];
+      let locked=keepRoute?edges.find(e=>e.dataset.from===keepRoute.from&&e.dataset.to===keepRoute.to):null;
+      function inspect(item) {
+        pinnedRoute=locked?.dataset.from?locked.dataset:null;
+        const key=item?.dataset.node;
+        const selected=key?edges.filter(e=>e.dataset.from===key || e.dataset.to===key):item?[item]:[];
+        const targets=new Set(selected.flatMap(e=>[e.dataset.from,e.dataset.to]));
+        svg.classList.toggle('is-filtered',!!item);
+        svg.classList.toggle('is-arrow',!!item&&!key);
+        for (const e of items) {
+          e.classList.toggle('related',selected.includes(e)||targets.has(e.dataset.node));
+          if(e.hasAttribute('aria-pressed')) e.setAttribute('aria-pressed',String(locked===e));
+        }
+        inspector.replaceChildren();
+        if(!item) {
+          inspector.append(el('strong','path-count',en?edges.length+' paths':edges.length+' 条路径'),
+            el('span','path-hint',en?'Pick an arrow and switch years to compare recommendations.\nSelect a node for inputs and outputs.':'点选蓝线，切换年份对比推荐。\n点选节点，查看输入和输出。'));
+          return;
+        }
+        if(key) {
+          const inCount=selected.filter(e=>e.dataset.to===key).length;
+          const count=en?inCount+' in · '+(selected.length-inCount)+' out':inCount+' 入 · '+(selected.length-inCount)+' 出';
+          inspector.append(el('strong','',name(key)),el('span','',count+'　'+item.dataset.note));
+        } else {
+          const {from,to,task,page,level,refs,full,kinds}=item.dataset;
+          const direction=name(from)+' → '+name(to);
+          inspector.appendChild(el('strong','',full||direction));
+          if(full)inspector.appendChild(el('span','path-brief',direction+' · '+stages[level]));
+          inspector.appendChild(el('span','path-advice',task));
+          if(locked && refs) {
+            const types=kinds.split(' ');
+            refs.split(' ').forEach((url,i)=>inspector.appendChild(sourceLink(linkNames[types[i]]||types[i],url)));
+          }
+          if (page) {
+            const index=deckData.slides.findIndex(s=>s.id===page);
+            if(index!==-1) inspector.appendChild(control('P'+String(index+1).padStart(2,'0')+' ↗',()=>goToSlide(index),'ctrl-btn path-jump'));
+          }
+        }
+        if(locked) inspector.appendChild(control(en?'Reset':'全部',()=>{locked=null;inspect(null);},'ctrl-btn'));
+      }
+      function toggleItem(item) {
+        locked=locked===item?null:item;
+        inspect(locked);
+      }
+      svg.querySelectorAll('[role=button]').forEach(item=>{
+        item.addEventListener('pointerenter',event=>{if(!locked && event.pointerType==='mouse') inspect(item);});
+        item.addEventListener('pointerleave',()=>{if(!locked) inspect(null);});
+        item.addEventListener('click',()=>toggleItem(item));
+        item.addEventListener('focus',()=>{if(!locked) inspect(item);});
+        item.addEventListener('blur',()=>{if(!locked) inspect(null);});
+        item.addEventListener('keydown',event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleItem(item);}
+          if(event.key==='Escape'){event.stopPropagation();locked=null;inspect(null);}
+        });
+      });
+      svg.addEventListener('click',event=>{
+        if(!event.target.closest('[role=button]')) { locked=null;inspect(null); }
+      });
+      inspect(locked);
+    }
+    let fitMap=false;
+    const fit=control('',()=>{
+      fitMap=!fitMap;
+      updateFit();
+    },'ctrl-btn paths-fit');
+    function updateFit() {
+      frame.classList.toggle('show-all',fitMap);
+      fit.textContent=fitMap?(en?'Zoom in':'放大'):(en?'Fit map':'全图');
+    }
+    legend.appendChild(fit);
+    const years=copy.eras.map(item=>control(item.year,()=>{
+      state.tabs[slide.id]=item.year;
+      render(pinnedRoute);
+    }));
+    const layers=[
+      ['all',en?'All':'全部模态'],['media',en?'Media':'声画与交互'],['space',en?'3D / BIM':'三维与建筑']
+    ].map(([id,label])=>control(label,()=>{
+      state.pathLayer=id;
+      state.pathExamples=false;
+      render();
+    },'ctrl-btn paths-'+id));
+    tabs.append(...years,...layers,toggle);
+    bar.append(tabs,legend);
+    wrap.append(bar,frame,inspector);
+    body.appendChild(wrap);
+    function render(keepRoute) {
+      const current=copy.eras.find(x=>x.year===state.tabs[slide.id])||copy.eras.at(-1);
+      const {year}=current,layer=state.pathLayer;
+      wrap.dataset.year=year;
+      const examples=state.pathExamples;
+      for(const btn of layers) btn.setAttribute('aria-pressed',String(!examples&&btn.classList.contains('paths-'+layer)));
+      const hints={all:copy.lead,media:year==='2026'?copy.interactiveHint:copy.mediaHint,space:copy.spaceHint};
+      header.querySelector('.slide-lead').textContent=examples?current.hint:hints[layer];
+      inspector.hidden=examples;
+      years.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(copy.eras[i]===current)));
+      toggle.textContent=examples?(en?'Show map':'看转换图'):(en?'Show example':'看案例');
+      legend.hidden=examples;
+      frame.replaceChildren();
+      frame.className=examples?'two-up-grid':'diagram-frame paths-frame';
+      if (examples) {
+        current.pair.forEach(item=>frame.appendChild(buildExhibitCard(item)));
+        frame.removeAttribute('tabindex');
+        frame.removeAttribute('aria-label');
+      } else {
+        frame.tabIndex=0;
+        frame.setAttribute('aria-label',en?'Workflow diagram. Scroll sideways on small screens.':'多模态转换图，窄屏可横向滑动');
+        updateFit();
+        renderSvgInto(frame,slide.diagram,{year,layer});
+        inspectGraph(keepRoute);
+      }
+    }
+    render();
+  }
+
+  function buildStoryboard(body,header,slide,copy,en) {
+    const wrap=el('div','stage-switcher-wrap cai-wrap');
+    const controls=el('div','era-tabs');
+    const stage=el('div','cai-stage');
+    const story = el('div','cai-story');
+    const stack=el('div','cai-collection');
+    stack.setAttribute('role','group');
+    stack.setAttribute('aria-label',en?'Examples from the artist’s archive':'作品档案示例');
+    copy.collection.forEach(work=>{
+      const thumb=control('',()=>openLightbox(work,work.src),'cai-thumb');
+      const image=el('img');
+      image.alt=work.title;
+      image.src=work.src;
+      thumb.title=work.title+' · '+work.meta;
+      thumb.append(image);
+      stack.appendChild(thumb);
+    });
+    const ex = copy.exhibit;
+    const btn = control('',()=>openLightbox(ex,ex.src),'story-shot');
+    const img = el('img');
+    img.alt = ex.title;
+    img.width = 900;
+    img.height = 289;
+    img.src = ex.src;
+    btn.appendChild(img);
+    const labels = el('ol','story-labels');
+    // On small screens spread the labels out, keeping the same image anchors.
+    const leaders = ['above','below'].map(side=>svgNode('svg',{
+      class:'story-leaders '+side,viewBox:'0 0 1013 40',preserveAspectRatio:'none','aria-hidden':true
+    }));
+    copy.steps.forEach(({position,title,caption},i)=>{
+      const step = el('li','story-title');
+      const column = (Math.floor(i/2)+.5)/4;
+      const x = column * 1013;
+      step.style.setProperty('--anchor',position/1013*100+'%');
+      step.style.setProperty('--column',column*100+'%');
+      leaders[i%2].appendChild(svgNode('path',{d:`M${x} 0 V5 L${position} 35 V40`,'vector-effect':'non-scaling-stroke'}));
+      step.append(el('span','',String(i+1).padStart(2,'0')),el('b','',title),el('small','',caption));
+      labels.appendChild(step);
+    });
+    story.append(stack,btn,labels,...leaders);
+    const buttons=copy.tabs.map(tab=>control(tab.label,()=>display(tab)));
+    controls.append(...buttons);
+    wrap.append(controls,stage);
+    body.appendChild(wrap);
+
+    function study(work) {
+      const fig=el('figure','cai-study');
+      if (work.clip) {
+        const video=el('video');
+        video.loop=video.muted=video.defaultMuted=video.playsInline=video.controls=true;
+        video.poster=work.src;
+        video.setAttribute('aria-label',work.title);
+        let resume=true;
+        watchMotion(fig,()=>{
+          if(!video.src) video.src='assets/media/'+work.clip+'.mp4';
+          if(resume) video.play().catch(()=>{ /* Keep native controls for manual playback. */ });
+        },()=>{resume=!video.paused;video.pause();});
+        fig.appendChild(video);
+      } else {
+        const button=control('',()=>openLightbox(work,work.src),'cai-zoom');
+        const img=el('img');
+        img.alt=work.title;
+        img.src=work.src;
+        button.appendChild(img);
+        fig.appendChild(button);
+      }
+      const cap=el('figcaption');
+      cap.appendChild(el('b','',work.title));
+      if(stage.dataset.tab!=='layers') cap.appendChild(sourceLink(work.meta,work.sourceUrl));
+      fig.appendChild(cap);
+      return fig;
+    }
+    function display(tab) {
+      releaseMotion(stage);
+      stage.replaceChildren();
+      stage.dataset.tab=state.tabs[slide.id]=tab.id;
+      buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(copy.tabs[i]===tab)));
+      header.querySelector('.slide-lead').textContent=tab.hint||copy.lead;
+      if(tab.id==='process') stage.appendChild(story);
+      else if(tab.id==='layers') {
+        for(const start of [0,2]) {
+          const row=el('div','cai-pair');
+          row.append(...tab.exhibits.slice(start,start+2).map(study));
+          stage.append(row);
+        }
+      } else stage.append(...(tab.exhibits||[tab.exhibit]).map(study));
+    }
+    display(copy.tabs.find(t=>t.id===state.tabs[slide.id])||copy.tabs[0]);
+  }
+
   function buildStudioLoop(body,copy,en) {
     const board = el('div','studio-loop');
     const frame = el('div','studio-preview');
@@ -1727,7 +1971,7 @@
       var stepNextBtn = el('button', 'ctrl-btn', ui.stepNext);
       stepNextBtn.type = 'button';
 
-      const story = copy.story ? window.AI_ART_GAN.mount(stepFrame,copy,en,state.frames,openLightbox) : null;
+      const story = copy.story ? window.AI_ART_GAN.mount(stepFrame,copy,en,state.frames,openLightbox,updateStep) : null;
       function updateStep(nextStep) {
         state.steps[slide.id] = Math.max(0, Math.min(totalSteps - 1, nextStep));
         stepTabs.querySelectorAll('button').forEach(function (b, bIdx) {
@@ -2078,6 +2322,13 @@
 
       hoStage.appendChild(ovPanel);
       body.appendChild(hoStage);
+    } else if (slide.layout === 'storyboard') {
+      topRow.insertBefore(control(en?'Original diagram':'原稿图解',
+        ()=>openLightbox(copy.archiveDiagram,copy.archiveDiagram.src),'ctrl-btn archive-diagram'),
+        topRow.querySelector('.problem-pill,.act-pill'));
+      buildStoryboard(body,header,slide,copy,en);
+    } else if (slide.layout === 'interactive-multimodal') {
+      buildMultimodal(body,header,slide,copy,en);
     } else if (slide.layout === 'studio-loop') {
       buildStudioLoop(body,copy,en);
     } else if (slide.layout === 'problem-map') {
@@ -2125,6 +2376,7 @@
       }
       notes.appendChild(el('span', 'slide-notes-label', ui.notesHeading));
       notes.appendChild(document.createTextNode(copy.notes));
+      if (copy.reading) notes.append(' ',sourceLink(copy.reading.label,copy.reading.url));
       article.appendChild(notes);
     }
 
@@ -2548,7 +2800,7 @@
       stage.addEventListener('touchstart', function (e) {
         touchStartX = null;
         if (state.view !== 'deck' || e.touches.length !== 1) return;
-        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .pm-view, .panorama, .wipe-frame, .sr-curtain-frame')) return;
+        if (e.target && e.target.closest && e.target.closest('input, button, select, textarea, video, .film-stage, .lineage-view, .pm-view, .paths-frame, .panorama, .wipe-frame, .sr-curtain-frame')) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });

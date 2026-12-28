@@ -187,7 +187,123 @@
   }
 
 
+  // One fixed ring of deliverables. A layer selects routes, never a second
+  // ontology. Controls, intermediate estimates and model weights stay off it.
+  function multimodalWeb(lang,view) {
+    const en=lang==='en', t=(zh,us)=>en?us:zh;
+    const {year,layer}=view;
+    const ring={cx:608,cy:348,rx:504,ry:293};
+    const ports={
+      code:[-67,'代码','Code','可以阅读、运行和修改的程序。运行后产生的几何或图像另算。','A program can be read, run and revised. Executing it can produce geometry or pictures.'],
+      text:[-36,'文字','Text','类别标签、字幕、描述和提示词都是文字。','Labels, subtitles, descriptions and prompts are all text.'],
+      image:[-6,'二维图像','2D image','照片、线稿、深度图和蒙版都用像素表示。图像编辑、超分和风格迁移的结果仍是图像。','Photos, outlines, depth maps and masks all use pixels. Editing or upscaling still produces an image.'],
+      video:[25,'视频 / 多视图','Video / views','视频按时间排列，多视图按机位区分。重建时要选有视差、主体基本不动的画面。','Video orders images in time. For reconstruction, choose views of a mostly still subject from distinct positions.'],
+      world:[57,'交互世界','Interactive world','观众可以随时转身、前进，系统根据操作继续生成画面。录下其中一条路线就得到视频。','The viewer can change course as the system responds. Recording one trip produces a video.'],
+      field:[102,'NeRF / 3DGS','NeRF / 3DGS','NeRF 用辐射场，3DGS 用有颜色和透明度的三维高斯。两者都能从新机位渲染画面。','NeRF represents a radiance field. 3DGS uses coloured 3D Gaussians with opacity. Both render novel views.'],
+      cloud:[137,'点云 / 体素','Points / voxels','点云记录采样点的位置。体素把空间划成小格，记录每格是否被占据。','A point cloud records sample positions. A voxel grid can mark occupied cells in space.'],
+      mesh:[162,'多边形网格','Polygon mesh','顶点通过边和面连接，常见的是三角网格。','Vertices are connected by edges and faces, often triangles.'],
+      nurbs:[-173,'NURBS 曲面','NURBS surfaces','控制点、权重和节点向量共同定义连续曲面。','Control points, weights and knot vectors define a continuous parametric surface.'],
+      bim:[-150,'BIM 模型','BIM model','墙、门窗等构件除了几何，还有类别、尺寸和连接关系。','Walls, doors and windows carry types, dimensions and relationships as well as geometry.'],
+      cad:[-130,'CAD 图纸','CAD plans','这里指平面、立面或剖面的二维矢量图纸，可单独编辑线和标注。','Editable 2D vector plans, elevations or sections, with linework and annotations.'],
+      audio:[-100,'声音','Audio','口语、环境声和音效同属声音。语音转写只处理其中说出来的话。','Speech, ambience and effects share the audio node. Transcription targets spoken words.']
+    };
+    const nodes={};
+    for(const [id,[degrees]] of Object.entries(ports)) {
+      const angle=degrees*Math.PI/180;
+      nodes[id]=[ring.cx+ring.rx*Math.sin(angle),ring.cy-ring.ry*Math.cos(angle)];
+    }
+    const name=id=>ports[id][en?2:1];
+    const M='mature',R='developing',E='early',C='standard';
+    const edges=window.AI_ART_PATH_PICKS(year,layer,lang);
+
+    // Arrowheads use diagram units so line weight never obscures the other
+    // arrows that share a destination.
+    const defs=[M,R,E,C].map(level=>{
+      const size=level===C?8:level===E?10:12;
+      return '<marker id="mp-'+level+'" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" '+
+        'markerWidth="'+size+'" markerHeight="'+size+'" refX="11" refY="6" orient="auto">'+
+        '<path d="M0 1.8L12 6L0 10.2Z" fill="var(--mp-'+level+')"/></marker>';
+    }).join('');
+    // Each route sets the label inset and baseline, the two port offsets,
+    // and (for an arc) the outgoing and incoming Bézier handles.
+    const routes={
+      'world-video':[0,0,0,0,[987,117],[936,78]],
+      'field-video':[0,0,-2,-3,[868,281],[833,202]],
+      'field-image':[0,0,6,9,[804,312],[676,148]],
+      'bim-cad':[0,0,-7],
+      'code-cad':[0,0,-1,-2,[136,312],[110,445]],
+      'code-mesh':[0,0,4,6,[451,455],[625,577]],
+      'code-bim':[0,0,-6,-1,[184,254],[341,420]],
+      'mesh-image':[0,0,6,9,[450,398],[546,163]],
+      'audio-text':[46,19,6,2,[188,310],[242,224]],
+      'text-audio':[20,-8,0,2,[320,389],[265,361]],
+      'text-code':[24,18],
+      'code-text':[12,-7],
+      'text-image':[24,-7],
+      'image-text':[36,18],
+      'text-video':[52,18,6,5,[428,179],[598,127]],
+      'video-text':[86,19,0,2,[559,245],[475,197]],
+      'image-video':[48,-6],
+      'audio-video':[36,21,-9,-8,[416,648],[675,287]],
+      'video-audio':[48,17,0,2,[426,512],[284,468]],
+      'image-world':[11,-7,0,4,[567,281],[767,209]],
+      'text-world':[37,20,0,0,[473,403],[773,301]],
+      'text-field':[17,20,0,-5,[467,562],[808,488]],
+      'text-cloud':[98,20,-2,4,[508,300],[743,440]],
+      'image-mesh':[32,-9,-1,9,[559,360],[624,443]],
+      'image-cloud':[136,-6,-3,7,[682,301],[829,426]],
+      'image-field':[48,19,1,3,[829,369],[924,366]],
+      'video-cloud':[128,18,0,9,[812,240],[902,435]],
+      'video-field':[23,-7,9,9,[877,265],[944,286]],
+      'cloud-nurbs':[19,-9,3,1,[800,563],[680,607]],
+      'cad-bim':[12,17,-7],
+      'cloud-bim':[14,21,-1,-2,[522,413],[472,498]],
+      'text-mesh':[110,20,2,5,[320,302],[569,479]]
+    };
+    const links=edges.sort((a,b)=>Number(b.level===C)-Number(a.level===C)).map(({a,b,level,label,full,task,page,refs,kinds,via:indirect})=>{
+      const [ax,ay]=nodes[a],[bx,by]=nodes[b];
+      const pair=edges.some(e=>e.a===b&&e.b===a);
+      const [gap=16,offset,out=pair?7:0,into=out,c1,c2]=routes[a+'-'+b]||[];
+      const [sx,sy]=c1||nodes[b],[ex,ey]=c2||nodes[a];
+      const origin=Math.atan2(sy-ay,sx-ax),arrival=Math.atan2(by-ey,bx-ex);
+      const start=[ax+Math.cos(origin)*12+Math.sin(origin)*out,ay+Math.sin(origin)*12-Math.cos(origin)*out];
+      const end=[bx-Math.cos(arrival)*13+Math.sin(arrival)*into,by-Math.sin(arrival)*13-Math.cos(arrival)*into];
+      const segment=c1?'C'+c1.join(' ')+' '+c2.join(' ')+' ':'L';
+      const path='M'+start.join(' ')+segment+end.join(' ');
+      // A cubic's last handle gives the tangent at the arrowhead.
+      const prev=c2||start;
+      const angle=Math.atan2(end[1]-prev[1],end[0]-prev[0]);
+      const dx=Math.cos(angle),dy=Math.sin(angle);
+      const reverse=Math.abs(angle)>Math.PI/2;
+      const deg=angle*180/Math.PI-(reverse?Math.sign(angle)*180:0);
+      const ty=end[1]-gap*dy,tx=end[0]-gap*dx;
+      const baseline=offset??(into&&reverse?17:-6);
+      const title=name(a)+' → '+name(b)+' · '+(full||task)+(indirect?t(' · 需补充输入或步骤',' · Extra input or step'):'');
+      return '<g class="path-edge '+level+'" data-from="'+a+'" data-to="'+b+'" data-level="'+level+'" data-via="'+indirect+'" data-full="'+esc(full)+'" data-kinds="'+kinds.join(' ')+'" data-refs="'+esc(refs.join(' '))+'" data-task="'+esc(task)+'" data-page="'+(page||'')+'" role="button" tabindex="0" aria-pressed="false" aria-label="'+esc(title)+'">'+
+        '<path class="path-stroke" d="'+path+'" marker-end="url(#mp-'+level+')"/>'+
+        '<path class="path-hit" d="'+path+'"/>'+
+        (label?'<text transform="translate('+tx+' '+ty+') rotate('+deg+')" y="'+baseline+'" text-anchor="'+(reverse?'start':'end')+'">'+esc(label)+'</text>':'')+'</g>';
+    }).join('');
+    const blocks=Object.entries(nodes).map(([id,[x,y]])=>{
+      const live=edges.some(e=>e.a===id||e.b===id);
+      const degrees=ports[id][0],side=Math.abs(degrees);
+      const flank=side>=57 && side<=124;
+      const anchor=flank?(degrees>0?'start':'end'):'middle';
+      const ox=flank?Math.sign(degrees)*18:id==='cad'?-59:(x-ring.cx)*.065;
+      const oy=flank?6:side<90?-32:44;
+      const hitX=flank?(degrees>0?0:-59):Math.min(-18,ox/2-8);
+      const hitY=flank?-12:side<90?-36:0;
+      return '<g class="path-node" data-node="'+id+'" data-note="'+esc(ports[id][en?4:3])+'" transform="translate('+x+' '+y+')" '+
+        (live?'role="button" tabindex="0" aria-pressed="false"':'aria-disabled="true"')+'>'+
+        '<rect x="'+hitX+'" y="'+hitY+'" width="'+(flank?59:36)+'" height="'+(flank?24:36)+'" fill="transparent"/>'+
+        '<circle class="path-port" r="7"/><text x="'+ox+'" y="'+oy+'" text-anchor="'+anchor+'">'+esc(name(id))+'</text></g>';
+    }).join('');
+    return '<svg class="diagram-svg" data-layer="'+layer+'" data-year="'+year+'" viewBox="0 0 1260 696" role="group" aria-label="'+year+' · '+t('多模态转换图','Multimodal workflows')+'" xmlns="http://www.w3.org/2000/svg">'+
+      '<defs>'+defs+'</defs>'+
+      '<g class="path-edges">'+links+'</g><g>'+blocks+'</g></svg>';
+  }
   window.AI_ART_PRESO_DIAGRAMS = {
+    'multimodal-web': multimodalWeb,
     'pawn-arc': pawnArc,
     'optical-flow-bridge': opticalFlowBridge,
     'capture-orbit': captureOrbit,

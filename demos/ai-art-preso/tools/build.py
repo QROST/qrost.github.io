@@ -20,6 +20,7 @@ DEMO_ASSETS = (
     "assets/css/deck.css",
     "assets/css/pooling.css",
     "assets/js/pooling.js",
+    "assets/js/path-picks.js",
     "assets/js/diagrams.js",
     "assets/js/timeline.js",
     "assets/js/lineage.js",
@@ -44,10 +45,11 @@ EXPECTED_CANONICAL = "https://qrost.github.io/demos/ai-art-preso/"
 WORKS_DIR = DEMO_DIR / "assets/img/works"
 BUNDLED_VIDEO = tuple(DEMO_DIR / "assets/media" / name for name in (
     "ganbreeder.mp4", "ganbreeder-flow.mp4", "energy-model.mp4", "deep-traffic.mp4",
-    "ruy-klein-turn.mp4",
+    "ruy-klein-turn.mp4", "cai-flash.mp4", "cai-live.mp4",
 ))
 MAX_WEBP_BYTES = 350 * 1024
-MAX_WORKS_TOTAL_BYTES = 22 * 1024 * 1024
+# Include the published cAI studies, archival works and film posters.
+MAX_WORKS_TOTAL_BYTES = 24 * 1024 * 1024
 FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf", ".mp4", ".mov", ".webm"}
 # Avoid publishing the excluded client and project names in the checker itself.
 # Each entry records the length and SHA-256 of a lower-case ASCII substring.

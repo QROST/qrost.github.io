@@ -95,6 +95,383 @@ test('scrub, inspect a detail, dismiss overlays and filter the timeline',async (
   await expect(page.locator('.tl-node')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.nodes.length));
 });
 
+test('cAI preserves one horizontal strip with eight ordered labels outside the artwork',async({page})=>{
+  await show(page,'cai-guo-qiang');
+  for (const lang of ['zh-CN','en']) {
+    if (lang==='en') await page.locator('#lang-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.locator('.story-shot img')).toHaveCount(1);
+    await page.locator('.archive-diagram').click();
+    const archive=page.locator('#lightbox-img');
+    await expect(archive).toHaveAttribute('src',/cai-workflow\.webp$/);
+    expect(await archive.evaluate(async img=>{
+      await img.decode();
+      return [img.naturalWidth,img.naturalHeight];
+    })).toEqual([1600,900]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.slide-notes a')).toHaveAttribute('href','https://archive.pst.art/en/events/cai');
+    await expect(page.locator('.story-title span')).toHaveText(['01','02','03','04','05','06','07','08']);
+    await page.locator('.cai-story').evaluate(async story=>{
+      const img=story.querySelector('.story-shot img');
+      await img.decode();
+      const box=img.getBoundingClientRect();
+      const body=story.parentElement.getBoundingClientRect();
+      if (img.naturalWidth!==900 || img.naturalHeight!==289 || Math.abs(box.height-box.width*289/900)>1)
+        throw new Error('Incorrect image framing');
+      const collection=story.querySelector('.cai-collection').getBoundingClientRect();
+      const thumbs=Array.from(story.querySelectorAll('.cai-thumb img'));
+      await Promise.all(thumbs.map(t=>t.decode()));
+      if (thumbs.length!==3 || collection.right>=box.left || Math.abs(collection.top-box.top)>1 ||
+          Math.abs(collection.bottom-box.bottom)>1 || Math.abs(collection.left+box.right-body.left-body.right)>2)
+        throw new Error('Archive must align with and precede the intact image strip');
+      const anchors=Array.from(story.querySelectorAll('li'),item=>
+        parseFloat(item.style.getPropertyValue('--anchor'))/100*story.clientWidth+collection.left);
+      if (anchors[0]<collection.left || anchors[0]>collection.right ||
+          Math.abs(anchors[1]-box.left-box.width*59/900)>1)
+        throw new Error('Steps 01 and 02 should point to the archive and the first four outputs');
+      const labels=Array.from(story.querySelectorAll('li'),li=>li.getBoundingClientRect());
+      labels.forEach((r,i)=>{
+        if ((i%2 ? r.top<box.bottom-1 : r.bottom>box.top+1) || (i>1 && labels[i-2].right>r.left) ||
+            r.left<body.left-1 || r.right>body.right+1 || r.top<body.top-1 || r.bottom>body.bottom+1)
+          throw new Error('Misplaced cAI label '+(i+1));
+      });
+    });
+  }
+  await page.locator('.story-shot').click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-strip\.webp$/);
+  await page.keyboard.press('Escape');
+});
+
+test('cAI opens works and full studies, loops both published clips, then shows the screen',async({page})=>{
+  await show(page,'cai-guo-qiang');
+  const tabs=page.locator('.cai-wrap .era-tabs button');
+  await page.locator('.cai-thumb').first().click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-reference.webp/);
+  await page.keyboard.press('Escape');
+  await tabs.nth(1).click();
+  await expect(page.locator('.cai-zoom img')).toHaveCount(4);
+  await page.locator('.cai-zoom').nth(1).click();
+  await expect(page.locator('#lightbox-img')).toHaveAttribute('src',/cai-layer.webp/);
+  await page.keyboard.press('Escape');
+  await tabs.nth(2).click();
+  const clips=page.locator('.cai-stage video');
+  await expect(clips).toHaveCount(2);
+  await expect.poll(()=>clips.evaluateAll(vs=>vs.every(v=>v.muted&&v.loop&&v.playsInline&&!v.paused&&v.currentTime>0))).toBe(true);
+  expect(await clips.evaluateAll(vs=>vs.map(v=>Math.round(v.duration*10)))).toEqual([14,46]);
+  const motion=await clips.first().elementHandle();
+  await tabs.nth(3).click();
+  expect(await motion.evaluate(v=>v.paused)).toBe(true);
+  await expect(page.locator('.cai-zoom img')).toHaveAttribute('src',/cai-screen.webp/);
+  await page.locator('#lang-toggle').click();
+  await expect(tabs.last()).toHaveAttribute('aria-pressed','true');
+});
+
+test('P50 keeps controls in the corners of the full-height map and captions the examples',async({page})=>{
+  await page.setViewportSize({width:1366,height:768});
+  await show(page,'multimodal-paths');
+  const slide=page.locator('#slide-multimodal-paths');
+  await expect(slide).toHaveAccessibleName('多模态转换图');
+  const examples=slide.locator('.era-tabs button').last();
+  for(const language of ['zh','en']){
+    if(language==='en') await page.locator('#lang-toggle').click();
+    await expect(slide.locator('.slide-title')).toBeVisible();
+    await expect(slide.locator('.slide-lead')).toBeHidden();
+    const bounds=await slide.evaluate(card=>{
+      const size=selector=>card.querySelector(selector).getBoundingClientRect();
+      const frame=card.getBoundingClientRect();
+      const ports=Array.from(card.querySelectorAll('.path-port'),node=>node.getBoundingClientRect());
+      const span=(max,min)=>Math.max(...ports.map(p=>p[max]))-Math.min(...ports.map(p=>p[min]));
+      const corner=selector=>{
+        const r=size(selector);
+        return [r.left-frame.left,r.top-frame.top,frame.right-r.right,frame.bottom-r.bottom]
+          .map((d,i)=>d/(i%2?frame.height:frame.width));
+      };
+      return {height:span('bottom','top')/frame.height,width:span('right','left')/frame.width,
+        title:corner('.slide-title'),year:corner('.era-tabs button'),layer:corner('.paths-all'),
+        info:corner('.path-inspector'),key:corner('.path-key')};
+    });
+    expect(Math.max(bounds.title[0],bounds.title[1],bounds.year[0],bounds.layer[0],
+      bounds.info[1],bounds.info[2],bounds.key[2],bounds.key[3])).toBeLessThan(.04);
+    expect(bounds.year[1]).toBeLessThan(.15);
+    expect(bounds.layer[1]).toBeGreaterThan(.7);
+    expect(bounds.height).toBeGreaterThan(.78);
+    expect(bounds.width).toBeGreaterThan(.74);
+    await slide.locator('[data-from=image][data-to=world]').press('Enter');
+    await expect(slide.locator('.path-inspector a')).toHaveCount(2);
+    const info=await slide.locator('.path-inspector').boundingBox();
+    const world=await slide.locator('[data-node=world] text').boundingBox();
+    expect(info.y+info.height).toBeLessThan(world.y);
+    await examples.click();
+    await expect(slide.locator('.slide-lead')).toBeVisible();
+    await examples.click();
+    // The example button may have left the pointer on an arrow in the map.
+    await page.mouse.move(1,1);
+    await expect(slide.locator('.path-count')).toBeVisible();
+  }
+});
+
+test('multimodal map keeps its nodes aligned across years, examples and languages',async({page})=>{
+  await show(page,'multimodal-paths');
+  const wrap=page.locator('.paths-wrap');
+  const tabs=wrap.locator('.era-tabs button');
+  const graph=wrap.locator('.paths-frame svg');
+  const cards=wrap.locator('.two-up-grid .exhibit-card img');
+  const years=[
+    ['2018',29,'facade-original','facade-carving'],
+    ['2023',35,'library-ink','library-glass'],
+    ['2026',37,'astra-plan','astra-finish']
+  ];
+  let positions;
+  for (const [i,[year,n,left,right]] of years.entries()) {
+    await tabs.nth(i).click();
+    await expect(graph).toHaveAttribute('data-year',year);
+    await expect(graph.locator('.path-stroke[marker-end]')).toHaveCount(n);
+    expect(await graph.locator('.path-node').evaluateAll(nodes=>nodes.map(n=>n.dataset.node))).toEqual([
+      'code','text','image','video','world','field','cloud','mesh','nurbs','bim','cad','audio'
+    ]);
+    await expect(graph.locator('[data-from="world"][data-to="video"]')).toHaveAttribute('data-level','standard');
+    await expect(graph.locator('[data-from="video"][data-to="world"]')).toHaveCount(0);
+    const current=await graph.locator('.path-node').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('transform')));
+    if (!positions) positions=current;
+    expect(current).toEqual(positions);
+    if (await wrap.locator('.paths-fit').isVisible()) {
+      await wrap.locator('.paths-fit').click();
+      expect(await wrap.locator('.paths-frame').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+      await wrap.locator('.paths-fit').click();
+    }
+    await tabs.last().click();
+    await expect(cards).toHaveCount(2);
+    expect(await cards.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{
+      await img.decode();
+      return img.src.split('/').pop();
+    })))).toEqual([left+'.webp',right+'.webp']);
+    await tabs.last().click();
+    await expect(graph).toHaveAttribute('data-year',year);
+  }
+  await page.locator('#lang-toggle').click();
+  await expect(graph).toHaveAttribute('data-year','2026');
+  await expect(graph.locator('[marker-start]')).toHaveCount(0);
+  await expect(graph).toContainText('Polygon mesh');
+  await tabs.last().click();
+  await expect(tabs.last()).toHaveText('Show map');
+  await page.locator('#lang-toggle').click();
+  await expect(cards.last()).toHaveAttribute('src',/astra-finish\.webp$/);
+});
+
+test('P50 keeps a selected task across years and swaps the model, advice and evidence',async({page})=>{
+  await show(page,'multimodal-paths');
+  const view=page.locator('.paths-wrap'),info=view.locator('.path-inspector');
+  const arrow=(a,b)=>view.locator('[data-from="'+a+'"][data-to="'+b+'"]');
+  const year=key=>view.locator('.era-tabs button').filter({hasText:key}).click();
+  for(const lang of ['zh','en']) {
+    if(lang==='en')await page.locator('#lang-toggle').click();
+    await year('2018');
+    const speech=arrow('text','audio');
+    await speech.press('Enter');
+    for(const [y,label,src] of [['2018','Tacotron 2','research.google'],['2023','XTTS v2','huggingface.co'],['2026','Qwen-Audio-3.1-TTS-Plus','qianwenai.com']]){
+      await year(y);
+      await expect(speech).toHaveAttribute('aria-pressed','true');
+      await expect(info.locator('strong')).toHaveText(label);
+      await expect(info.locator('.path-advice')).toHaveText(await speech.getAttribute('data-task'));
+      expect(await info.locator('a').first().getAttribute('href')).toContain(src);
+    }
+    await arrow('image','world').press('Enter');
+    await year('2018');
+    await expect(view.locator('svg.is-filtered')).toHaveCount(0);
+    await expect(view.locator('[data-node=field]')).toHaveAttribute('aria-disabled','true');
+    await expect(info.locator('a')).toHaveCount(0);
+    await expect(arrow('text','video')).toHaveText('TGANs-C');
+    await expect(arrow('image','video')).toHaveText('MD-GAN');
+    await year('2023');
+    await expect(arrow('image','video')).toHaveText('SVD-XT');
+    await expect(arrow('video','field')).toHaveText('3DGS');
+    await year('2026');
+    await expect(arrow('text','image')).toHaveText('GPT Image 2.6');
+    await expect(arrow('video','cloud')).toHaveText('Pi4');
+  }
+});
+
+test('P50 distinguishes AI maturity from conventional paths and links both parts of the map',async({page})=>{
+  await show(page,'multimodal-paths');
+  const wrap=page.locator('.paths-wrap');
+  const graph=wrap.locator('svg');
+  const route=(a,b)=>graph.locator('[data-from="'+a+'"][data-to="'+b+'"]');
+  const inspector=wrap.locator('.path-inspector');
+  const tabs=wrap.locator('.era-tabs button');
+  for(const [i,stage] of ['early','developing','mature'].entries()) {
+    await tabs.nth(i).click();
+    await expect(route('text','image')).toHaveAttribute('data-level',stage);
+    await expect(route('image','text')).toHaveText(['YOLOv3','RT-DETR','YOLO26'][i]);
+    for(const [from,to] of [['video','image'],['code','bim'],['bim','cad'],['world','video']]) {
+      await expect(route(from,to)).toHaveAttribute('data-level','standard');
+      await expect(route(from,to)).toHaveText('');
+    }
+    for(const [from,labels] of [['cad',['','Mask R-CNN','WiseBIM']],['cloud',['','A-Scan2BIM','BIMStruct3D']]]){
+      await expect(route(from,'bim')).toHaveAttribute('data-level',['standard','early','developing'][i]);
+      await expect(route(from,'bim')).toHaveText(labels[i]);
+    }
+  }
+  await expect(graph).not.toContainText(/Revit API|CadQuery|Keyframes|RAFT|ZBrush/);
+  await expect(graph.locator('ellipse')).toHaveCount(0);
+  const weights=await wrap.evaluate(view=>['mature','developing','early','standard'].map(level=>{
+    const line=view.querySelector('.path-edge.'+level+' .path-stroke');
+    const legend=view.querySelector('.path-key .'+level);
+    return [parseFloat(getComputedStyle(line).strokeWidth),parseFloat(getComputedStyle(legend).getPropertyValue('--path-weight'))];
+  }));
+  for(const [stroke,key] of weights)expect(stroke).toBeCloseTo(key);
+  const [mature,developing,early,standard]=weights.map(([width])=>width);
+  expect(mature).toBeGreaterThan(developing);
+  expect(developing).toBeGreaterThan(early);
+  expect(early).toBeGreaterThan(standard);
+  for(const dark of [false,true]){
+    if(dark) await page.locator('#theme-toggle').click();
+    const contrast=await graph.evaluate(svg=>{
+      const rgb=el=>getComputedStyle(el).stroke.match(/[0-9.]+/g).slice(0,3).map(Number);
+      const [m,d,e,g]=['mature','developing','early','standard'].map(l=>rgb(svg.querySelector('.'+l+' .path-stroke')));
+      const lum=([r,g,b])=>.2126*r+.7152*g+.0722*b;
+      return [lum(m),lum(d),lum(e),Math.max(...g)-Math.min(...g)];
+    });
+    const [m,d,e,gray]=contrast;
+    expect(dark?m>d&&d>e:m<d&&d<e).toBe(true);
+    expect(gray).toBeLessThan(12);
+  }
+  await route('video','image').press('Enter');
+  await expect(inspector).toContainText('这一帧');
+  await route('video','image').press('Escape');
+  await route('image','text').locator('text').click();
+  await expect(inspector).toContainText('类别名称');
+  await expect(route('image','world')).toHaveText('LingBot-World 2');
+  await expect(route('image','world')).toHaveAttribute('data-via','true');
+  await expect(route('image','video')).toHaveText('Kling 4.5');
+  await expect(route('text','world')).toHaveText('Genie 4');
+  await expect(route('world','video')).toHaveAttribute('data-via','false');
+  await route('world','video').press('Enter');
+  await expect(inspector).toContainText('录下来');
+  await expect(inspector.locator('a')).toHaveCount(0);
+  await route('image','video').press('Enter');
+  await expect(inspector.locator('a')).toHaveCount(2);
+  await expect(inspector.locator('a').first()).toHaveAttribute('href',/fal\.ai\/models\/kling/);
+  await expect(inspector.locator('a').last()).toHaveAttribute('href',/artificialanalysis\.ai/);
+  await wrap.locator('.paths-space').click();
+  await expect(graph).toHaveAttribute('data-layer','space');
+  await expect(graph.locator('.path-edge')).toHaveCount(22);
+  await expect(route('text','field')).toHaveText('Atlas');
+  await expect(route('video','field')).toHaveText('EcoSplat');
+  await expect(route('image','field')).toHaveText('TripoSplat');
+  await expect(route('cloud','nurbs')).toHaveText('GeoDeep');
+  await expect(route('text','cloud')).toHaveText('DVD');
+  await expect(route('text','cloud')).toHaveAttribute('data-via','false');
+  await graph.locator('[data-node="image"]').click();
+  await expect(route('image','mesh')).toHaveClass(/related/);
+  await expect(route('image','field')).toHaveClass(/related/);
+  await expect(inspector).toContainText('深度图');
+  await route('cloud','bim').press('Space');
+  await expect(inspector).toContainText('Scan2BIM');
+  await page.locator('#lang-toggle').click();
+  await expect(graph).toHaveAttribute('data-year','2026');
+  await expect(wrap.locator('.paths-space')).toHaveAttribute('aria-pressed','true');
+  await tabs.nth(0).click();
+  await expect(graph).toHaveAttribute('data-layer','space');
+  await expect(route('image','mesh')).toHaveText('Pixel2Mesh');
+  await expect(route('video','field')).toHaveCount(0);
+  await expect(route('image','world')).toHaveCount(0);
+});
+
+test('P50 keeps every arrow reachable where several paths meet',async({page})=>{
+  await page.setViewportSize({width:1366,height:768});
+  await show(page,'multimodal-paths');
+  const graph=page.locator('.paths-frame svg');
+  const tabs=page.locator('.paths-wrap .era-tabs button');
+  for(const language of ['zh','en']) {
+    if(language==='en')await page.locator('#lang-toggle').click();
+    for(const index of [3,0,4,5,3,1,4,5,3,2,4,5]){
+      await tabs.nth(index).click();
+      const blocked=await graph.evaluate(svg=>{
+        const misses=[];
+        for(const line of svg.querySelectorAll('.path-stroke')){
+          const edge=line.parentNode;
+          const length=line.getTotalLength(),matrix=line.getScreenCTM();
+          let hits=0;
+          // Individual crossings can belong to another route. Sample the full shaft.
+          for(let i=1;i<36;i++){
+            const point=line.getPointAtLength(length*i/36).matrixTransform(matrix);
+            if(edge.contains(document.elementFromPoint(point.x,point.y)))hits++;
+          }
+          if(hits<7) misses.push(edge.dataset.from+' → '+edge.dataset.to);
+        }
+        return misses;
+      });
+      expect(blocked).toEqual([]);
+    }
+  }
+});
+
+test('each task follows the arrow tangent and the map can isolate inputs and outputs',async({page})=>{
+  await show(page,'multimodal-paths');
+  const view=page.locator('.paths-wrap');
+  const tabs=view.locator('.era-tabs button');
+  const map=view.locator('svg');
+  await expect(map).toHaveAttribute('data-year','2026');
+  for (const lang of ['zh','en']) {
+    if(lang==='en') await page.locator('#lang-toggle').click();
+    for (const i of [3,0,4,5,3,1,4,5,3,2,5,4]) {
+      await tabs.nth(i).click();
+      const errors=await map.evaluate(svg=>{
+        const labels=[];
+        // The nodes retain the same elliptical layout without drawing its outline.
+        for(const node of svg.querySelectorAll('.path-node')){
+          const {e:x,f:y}=node.transform.baseVal.getItem(0).matrix;
+          const radial=((x-608)/504)**2+((y-348)/293)**2;
+          if(Math.abs(radial-1)>.0001) labels.push(node.dataset.node);
+        }
+        const shapes=new Set();
+        for(const group of svg.querySelectorAll('.path-edge')) {
+          const start=group.dataset.from,end=group.dataset.to;
+          const line=group.querySelector('.path-stroke');
+          const label=group.querySelector('text');
+          const path=line.getAttribute('d'),id=start+' → '+end;
+          const commands=path.match(/[MLHVCSQTAZ]/gi).join('');
+          if(!['ML','MC'].includes(commands))labels.push(id+' has corners');
+          shapes.add(commands);
+          if(path!==group.querySelector('.path-hit').getAttribute('d'))labels.push(id+' hit area');
+          const tip=line.getPointAtLength(line.getTotalLength());
+          const prev=line.getPointAtLength(line.getTotalLength()-.5);
+          const reverse=svg.querySelector('[data-from="'+end+'"][data-to="'+start+'"] .path-stroke');
+          const separated=!reverse || Math.hypot(tip.x-reverse.getPointAtLength(0).x,tip.y-reverse.getPointAtLength(0).y)>6;
+          if(!separated||!group.dataset.task||line.getAttribute('marker-end')!=='url(#mp-'+group.dataset.level+')') labels.push(id);
+          if((getComputedStyle(line).strokeDasharray!=='none')!==(group.dataset.via==='true'))labels.push(id+' condition');
+          if(group.dataset.level==='standard'){
+            if(label||group.textContent.trim())labels.push(id+' has a conventional label');
+            continue;
+          }
+          if(!group.dataset.refs.startsWith('https://'))labels.push(id+' missing source');
+          if(!label?.textContent){labels.push(id+' missing AI label');continue;}
+          const transform=label.transform.baseVal.getItem(0).matrix;
+          const rotate=label.transform.baseVal.getItem(1).matrix;
+          const distance=Math.hypot(transform.e-tip.x,transform.f-tip.y);
+          const direction=Math.atan2(tip.y-prev.y,tip.x-prev.x);
+          const angleError=Math.abs(Math.sin(direction-Math.atan2(rotate.b,rotate.a)));
+          if(angleError>Math.sin(Math.PI/180)||distance>line.getTotalLength()*.3) labels.push(label.textContent);
+        }
+        if(shapes.size!==2)labels.push('expected both lines and curves');
+        return labels;
+      });
+      expect(errors).toEqual([]);
+    }
+  }
+  await expect(map.locator('.path-edge')).toHaveCount(15);
+  await expect(map).toContainText('Qwen 3.1 ASR');
+  await expect(map).toContainText('Qwen 3.1 TTS');
+  await view.locator('[data-node="image"]').click();
+  await expect(view.locator('[data-from="image"][data-to="text"]')).toHaveClass(/related/);
+  await expect(view.locator('[data-from="text"][data-to="image"]')).toHaveClass(/related/);
+  await view.locator('[data-from="image"][data-to="world"] text').click();
+  await expect(view.locator('.path-inspector')).toContainText('LingBot');
+  await expect(view.locator('.path-inspector a')).toHaveCount(2);
+  await view.locator('.path-jump').click();
+  await expect(page.locator('#slide-lingbot')).toBeVisible();
+});
+
 test('controls respond to input and preserve independent choices',async({page})=>{
   await show(page,'energy-model');
   await page.locator('.era-tabs button').last().click();
@@ -528,6 +905,63 @@ test('film posters work without media files and still selection survives tab cha
   await expect(page.locator('.sequence-image img')).toHaveAttribute('src',/motion-sora-3/);
 });
 
+test('the cat critic keeps 4–6 with the submission while the student returns to 1–3',async({page})=>{
+  await show(page,'gan-studio');
+  const steps=page.locator('.story-wrap .era-tabs').first().locator('button');
+  const student=page.locator('.critique-side').first(),teacher=page.locator('.critique-side').last();
+  const examples=side=>side.locator('[data-example]:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.example));
+  const choices=teacher.locator('.cat-choice');
+  const pictures=()=>choices.evaluateAll(nodes=>nodes.map(n=>n.querySelector('svg').innerHTML));
+  await expect.poll(()=>examples(student)).toEqual(['1','2','3']);
+  await expect.poll(()=>examples(teacher)).toEqual(['4','5','6']);
+  for(const [tab,letter] of [[1,'A'],[3,'B'],[5,'C']]){
+    await steps.nth(tab).click();
+    if(letter==='B') expect(await examples(student)).toEqual(['1','2','3']);
+    const ids=await examples(teacher);
+    expect([...ids].sort()).toEqual(['4','5','6',letter]);
+    await expect(choices.locator('span')).toHaveText(['?','?','?','?']);
+    const before=await pictures();
+    const guess=letter==='B'?'5':letter;
+    await choices.nth(ids.indexOf(guess)).click();
+    await expect(steps.nth(Math.min(5,tab+1))).toHaveAttribute('aria-pressed','true');
+    await expect(choices.locator('span')).toHaveText(ids);
+    await expect(teacher.locator('.is-answer')).toHaveAttribute('data-example',letter);
+    await expect(teacher.locator('.is-picked')).toHaveAttribute('data-example',guess);
+    expect(await pictures()).toEqual(before);
+    if(letter==='A') await expect(teacher.locator('figcaption')).toContainText('前腿');
+  }
+  await steps.nth(1).click();
+  await page.locator('#lang-toggle').click();
+  await expect(teacher.locator('.cat-board')).toHaveAttribute('aria-label','Test set 4, 5, 6 + A');
+  await steps.nth(2).click();
+  await expect(teacher.locator('.is-answer')).toHaveAttribute('data-example','A');
+});
+
+test('both CycleGAN critiques mix each translation with the three target test photos',async({page})=>{
+  await show(page,'cyclegan-studios');
+  const steps=page.locator('.story-wrap .era-tabs').first().locator('button');
+  const choices=page.locator('.cycle-board:visible .cycle-print');
+  const images=()=>choices.evaluateAll(nodes=>nodes.map(node=>node.querySelector('img').src.split('/').pop()));
+  for(const [tab,letter,start,target] of [[1,'A','a','b'],[4,'B','b','a']]){
+    for(let sample=0;sample<3;sample++){
+      await steps.nth(tab).click();
+      await page.locator('.cycle-picks button').nth(sample).click();
+      await expect(choices.locator('span')).toHaveText(['?','?','?','?']);
+      const before=await images();
+      const work='cycle-'+start+'-train-fake-'+sample+'.webp';
+      expect([...before].sort()).toEqual([work,...[0,1,2].map(i=>'cycle-'+target+'-real-'+i+'.webp')].sort());
+      await choices.nth(before.indexOf(work)).click();
+      await expect(steps.nth(tab+1)).toHaveAttribute('aria-pressed','true');
+      expect(await images()).toEqual(before);
+      await expect(choices.nth(before.indexOf(work))).toHaveText(letter);
+      expect((await choices.locator('span').allTextContents()).sort()).toEqual(['4','5','6',letter]);
+      await choices.nth(before.indexOf(work)).click();
+      await expect(page.locator('#lightbox-img')).toHaveAttribute('src',new RegExp(work+'$'));
+      await page.keyboard.press('Escape');
+    }
+  }
+});
+
 test('the two critics and generators stay in place on every overlay',async({page})=>{
   const ids=await page.evaluate(()=>AI_ART_PRESO_DECK.slides.map(s=>s.id));
   expect(ids.slice(9,20)).toEqual(['relief-lens','super-resolution-studio','gan-studio','gan-critique','cyclegan-studios','cyclegan-kinch','unsupervised','biggan-morph','3dgan-tower','3dgan-fabrication','depth-human-vs-ai']);
@@ -558,7 +992,7 @@ test('the two critics and generators stay in place on every overlay',async({page
     expect(urls).toEqual(['a-real','a-fake','b-real','b-fake'].map(type=>'cycle-'+type+'-'+i+'.webp'));
   }
   await steps.first().click();
-  await expect(page.locator('.cycle-album strong')).toHaveText(['马 · 训练集','斑马 · 验证集','斑马 · 训练集','马 · 验证集']);
+  await expect(page.locator('.cycle-album strong')).toHaveText(['马 · 训练集','斑马 · 测试集','斑马 · 训练集','马 · 测试集']);
   await expect(page.locator('.cycle-album img:visible')).toHaveCount(12);
   await steps.nth(7).click();
   await expect(validation).toHaveText(['01','02','03']);
@@ -696,8 +1130,10 @@ test('inspect the concert hall and review the Blender model',async({page})=>{
   await page.locator('.studio-return').click();
   await expect(page.locator('.studio-preview img')).toHaveAttribute('src',/astra-model/);
   await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#slide-multimodal-paths .diagram-svg')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-problem-map .pm-problem')).toHaveCount(9);
-  await expect(page.locator('#slide-problem-map .pm-leaf')).toHaveCount(29);
+  await expect(page.locator('#slide-problem-map .pm-leaf')).toHaveCount(31);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-tech-lineage .lineage-view')).toBeVisible();
   await page.keyboard.press('ArrowRight');
@@ -1483,14 +1919,14 @@ test('comparison plates use the same image bounds and start captions at the pict
   }
 });
 
-test('P50 traces predecessors, branches and technology inputs before the P51 appendix',async({page})=>{
-  await show(page,'astra-blender');
+test('P52 traces predecessors, branches and technology inputs before the P53 appendix',async({page})=>{
+  await show(page,'multimodal-paths');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-problem-map')).toBeVisible();
   await page.keyboard.press('ArrowRight');
   const chart=page.locator('#slide-tech-lineage');
   await expect(chart).toBeVisible();
-  await expect(page.locator('#slide-counter')).toHaveText('50 / 51');
+  await expect(page.locator('#slide-counter')).toHaveText('52 / 53');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
@@ -1690,7 +2126,7 @@ test('P24 explains the doorway motion with P25 stills and preserves manual pause
   }
 });
 
-test('P43 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
+test('P44 keeps Tripo and the illustration square and aligns their captions',async({page})=>{
   await show(page,'feedforward-3d');
   for (const [width,height] of [[1440,900],[1280,720],[1024,600]]) {
     await page.setViewportSize({width,height});
@@ -1719,16 +2155,16 @@ test('small English screens wrap the tree legend and allow horizontal panning in
   }
 });
 
-test('P49 draws a left-to-right tree of problems, studio works and observations',async({page})=>{
+test('P51 draws a left-to-right tree of problems, studio works and observations',async({page})=>{
   await show(page,'problem-map');
   const tree=page.locator('#slide-problem-map');
-  await expect(page.locator('#slide-counter')).toHaveText('49 / 51');
+  await expect(page.locator('#slide-counter')).toHaveText('51 / 53');
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     await page.setViewportSize({width:1440,height:900});
     await expect(tree.locator('.pm-domain')).toHaveCount(3);
     await expect(tree.locator('.pm-problem')).toHaveCount(9);
-    await expect(tree.locator('.pm-leaf')).toHaveCount(29);
+    await expect(tree.locator('.pm-leaf')).toHaveCount(31);
     await expect(tree.locator('.pm-band-title')).toContainText(lang==='zh'?'不变性与等变性':'invariance');
     const issues=await tree.evaluate(root=>{
       const misses=[],bounds=el=>el.getBoundingClientRect();
@@ -1818,7 +2254,7 @@ test('headers name their problem and the outline can group by problem',async({pa
   await expect(titles).toHaveCount(7);
 });
 
-test('P50 filters the lineage chart by problem',async({page})=>{
+test('P52 filters the lineage chart by problem',async({page})=>{
   await show(page,'tech-lineage');
   const chart=page.locator('#slide-tech-lineage');
   const select=chart.locator('.lineage-problem-select');
@@ -1844,7 +2280,7 @@ test('P50 filters the lineage chart by problem',async({page})=>{
   await expect(chart.locator('.faint')).toHaveCount(0);
 });
 
-test('P51 filters the timeline by problem, origin and consistency',async({page})=>{
+test('P53 filters the timeline by problem, origin and consistency',async({page})=>{
   await show(page,'timeline-appendix');
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');

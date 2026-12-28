@@ -57,6 +57,9 @@
     { id: 'l-ebm', problem: 'image-gen', kind: 'obs', slide: 'energy-model',
       zh: 'EBM 采样 · 扩散去噪 · 木构十图', en: 'EBM · Diffusion · Timber studies' },
 
+    { id: 'l-cai', problem: 'image-gen', kind: 'obs', slide: 'cai-guo-qiang',
+      zh: '蔡国强与 cAI · 八步创作过程', en: 'Cai Guo-Qiang · cAI in eight steps' },
+
     { id: 'l-clip', problem: 'image-to-text', kind: 'obs', slide: 'vqgan-clip-venice',
       zh: 'CLIP 怎样给图文匹配打分', en: 'CLIP image–text scoring' },
     { id: 'l-vlm', problem: 'image-to-text', kind: 'obs', slide: 'astra-blender',
@@ -75,6 +78,9 @@
       zh: '木盒图生图 · 图书馆 ControlNet', en: 'Cube img2img · Library ControlNet' },
     { id: 'l-lora', problem: 'control', kind: 'work', slide: 'lora-studio', related: ['multimodal-web'],
       zh: '绘造社 LoRA · 四种引导演变', en: 'DAS LoRA · 4 guidance modes' },
+
+    { id: 'l-paths', problem: 'control', kind: 'obs', slide: 'multimodal-paths',
+      zh: '多模态转换 · 文字、图像与模型', en: 'Multimodal workflows · Text to 3D' },
 
     { id: 'l-tower', problem: 'depth-3d', kind: 'work', slide: '3dgan-tower', related: ['3dgan-fabrication'],
       zh: '3D GAN 棋马 · 骑士木块雕塑', en: '3D GAN knight · Wood sculpture' },

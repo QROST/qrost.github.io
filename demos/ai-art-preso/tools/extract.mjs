@@ -1,7 +1,8 @@
 // Optional local rebuild of selected archive plates. Other sources and crops are in CREDITS.md.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readdirSync, statSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
@@ -13,6 +14,13 @@ function only(items) {
 }
 const pdf = only(readdirSync('source').filter(name => name.endsWith('.pdf')));
 const png = only(readdirSync('source').filter(name => statSync(join('source',name)).isDirectory()));
+
+// Verify the page before extracting the continuous strip on its right.
+const workflow = join(png, 'slide_9.png');
+const reviewed = '8daa7d121fbc6ecdd2c99ea6d453b66782ba68b26ecf6487ead436a66c057a59';
+if (createHash('sha256').update(readFileSync(workflow)).digest('hex') !== reviewed) {
+  throw new Error('Review the cAI sequence before updating its checksum');
+}
 
 function crop(file, name, filter, quality = 79) {
   const out = 'assets/img/works/' + name + '.webp';
@@ -39,6 +47,16 @@ for (const [page, plates] of [
     crop(prefix + '-00' + i + '.jpg', name, filter, quality);
   });
 }
+
+// Keep the original 1600 × 900 diagram, including the 05 → 04 return arrow.
+crop(workflow, 'cai-workflow', ['-sharp_yuv'], 95);
+
+// Turn the whole column once. Original rows now run left to right, with no
+// resampling, new gutters or independent framing of the individual pictures.
+const strip = join(work, 'cai-strip.png');
+execFileSync('ffmpeg', ['-v','error','-i',workflow,'-vf',
+  'crop=289:900:829:0,transpose=cclock','-frames:v','1',strip]);
+crop(strip, 'cai-strip', ['-lossless'], 100);
 
 const blocks = join(png, 'slide_28.png');
 const size = execFileSync('ffprobe', ['-v','error','-show_entries','stream=width,height','-of','csv=p=0',blocks], {encoding:'utf8'});
