@@ -65,10 +65,23 @@
   gap:.2em;
   transition:opacity .2s;
 }
-.cycle-role svg {display:block;width:74%;height:auto;margin-bottom:.2em;}
+.cycle-portrait {position:relative;width:74%;margin-bottom:.2em;}
+.cycle-portrait svg {display:block;width:100%;height:auto;overflow:hidden;}
+/* The teacher holds the same reference cards as the test album. */
+.cycle-deck {position:absolute;left:0;bottom:0;width:84%;height:36%;pointer-events:none;}
+.cycle-deck img {
+  position:absolute;bottom:0;width:48%;aspect-ratio:1;
+  transform-origin:center bottom;border:1px solid #fffaf1;box-shadow:0 1px 3px #202e3850;
+}
+.cycle-deck img:first-child {left:1%;transform:rotate(-12deg);}
+.cycle-deck img:nth-child(2) {left:26%;bottom:7%;}
+.cycle-deck img:last-child {left:51%;transform:rotate(11deg);}
+.cycle-deck::after {
+  content:"";position:absolute;bottom:-2%;left:35%;width:26%;height:15%;
+  border-radius:1em;background:#ffc49a;border:1px solid #202e38;transform:rotate(-16deg);
+}
 .cycle-role h3 {gap:.28em;font-size:1.16em;}
 .cycle-study {container-type:inline-size;}
-.cycle-role svg {overflow:hidden;}
 :lang(en) .cycle-role h3 {font-size:min(1.12em,1.68cqw);}
 :lang(en) .cycle-role span {font-size:min(.86em,1.42cqw);}
 :lang(en) .cycle-print {font-size:min(.94em,1.53cqw);}
@@ -95,12 +108,9 @@
 .cycle-picks {display:flex;justify-content:center;gap:.3em;}
 .cycle-picks .ctrl-btn {padding:.34em .48em;}
 .cycle-bridge.is-guess .cycle-exchange {visibility:hidden;}
-@media (min-width:761px) {
-  .cycle-bridge.is-guess .cycle-picks {grid-column:1;grid-row:1;}
-  .cycle-bridge.is-guess .cycle-exchange {grid-column:3;grid-row:1;}
-}
 .cycle-lane:not(.drawing) :is(.cycle-gen,.cycle-translation),
-.cycle-lane:not(.judging) :is(.cycle-judge,.cycle-source,.cycle-critique) {opacity:.33;}
+.cycle-lane:not(.judging) :is(.cycle-source,.cycle-critique) {opacity:.33;}
+.cycle-lane:not(.judging) .cycle-judge {opacity:.75;}
 .cycle-source,.cycle-translation,.cycle-critique {transition:opacity .22s;}
 .cycle-lane :is(.cycle-source,.cycle-translation):focus-within {opacity:1;}
 .cycle-lane.receiving .cycle-gen h3 {color:var(--accent);}
@@ -139,7 +149,7 @@
   }
   .cycle-role {display:flex;flex-wrap:wrap;gap:.24em;align-items:center;}
   .cycle-role h3 {font-size:1em;white-space:normal;}
-  .cycle-role svg {width:2.15em;margin:0;}
+  .cycle-portrait {width:2.15em;margin:0;}
   .cycle-role span {font-size:.75em;}
   .cycle-judge {grid-column:2/4;grid-row:1;justify-content:end;}
   .cycle-bridge {grid-template-columns:auto 1fr;gap:.35em;}
@@ -192,7 +202,7 @@
 .cycle-lane:is(.has-albums,.has-board) :is(.cycle-translation,.cycle-source,.cycle-critique) {visibility:hidden;}
 .cycle-study:is([data-step="7"],[data-step="8"]) .cycle-critique i+i,
 .cycle-study:is([data-step="7"],[data-step="8"]) .cycle-critique span:last-child {display:none;}
-.cycle-study:is([data-step="7"],[data-step="8"]) .cycle-judge {opacity:.33;}
+.cycle-study:is([data-step="7"],[data-step="8"]) .cycle-judge {opacity:.75;}
 .cycle-study:is([data-step="7"],[data-step="8"]) .cycle-critique {color:var(--accent);padding-block:.45em;}
 @media screen and (min-width:901px) and (min-height:561px),print {
   .critique-study {container-type:inline-size;}
@@ -205,7 +215,7 @@
 @media screen and (max-width:760px) {
   .cycle-lane.has-albums .cycle-collections,.cycle-lane.has-board .cycle-board {inset:0;grid-area:2/1/3/4;}
   .cycle-role {flex-wrap:nowrap;}
-  .cycle-role svg {flex-shrink:0;width:min(2.15em,8.5cqw);}
+  .cycle-portrait {flex-shrink:0;width:min(2.15em,8.5cqw);}
   .cycle-critique {width:100%;font-size:min(.8em,2.8cqw);line-height:1.2;}
   .cycle-role h3, :lang(en) .cycle-role h3 {font-size:min(1em,3.25cqw);white-space:nowrap;}
   .cycle-role span, :lang(en) .cycle-role span {font-size:min(.72em,2.8cqw);}
@@ -213,4 +223,32 @@
   .cycle-print, :lang(en) .cycle-print {font-size:min(.9em,3.1cqw);}
   .cycle-bridge p {font-size:.95em;min-block-size:3.85em;display:grid;align-content:center;}
   .critique-side h3 {font-size:min(1.13em,4.4vw);gap:.37em;flex-wrap:wrap;}
+}
+
+/* Keep the album assignments with the four people during the hand-offs. */
+.cycle-assignment {font-size:.76em;white-space:nowrap;font-weight:580;color:var(--role);}
+.cycle-lane.has-albums .cycle-assignment {visibility:hidden;}
+.cycle-album {padding:.5em;background:color-mix(in srgb,var(--role) 9%,transparent);}
+.cycle-album.training-set {--role:var(--accent);}
+.cycle-album.test-set {--role:var(--lane-spatial);}
+.cycle-album strong {color:var(--role);}
+@media (min-width:761px) { .cycle-portrait {width:68%;} }
+@media screen and (max-width:760px) {
+  #slide-cyclegan-studios .story-wrap .era-tabs:first-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;}
+  #slide-cyclegan-studios .story-wrap .era-tabs:last-child {margin-inline-start:auto;}
+  #slide-cyclegan-studios .story-wrap .ctrl-btn {font-size:clamp(11px,3.6cqw,15px);padding:.38em .26em;}
+  #slide-cyclegan-studios:lang(en) .slide-lead {min-height:3lh;}
+  .cycle-role {display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:0 .35em;justify-content:start;}
+  .cycle-portrait {grid-area:1/1/3/2;width:min(13cqw,3.6em);}
+  .cycle-role span {grid-area:2/2;}
+  .cycle-lane {grid-template-columns:minmax(0,2fr) minmax(0,.9fr) minmax(0,1.1fr);}
+  .cycle-bridge p {grid-column:1/-1;min-block-size:3.6em;}
+  .cycle-bridge .cycle-exchange {display:none;}
+  .cycle-bridge .cycle-picks {min-height:2em;}
+  .cycle-role h3 {align-self:end;}
+  .cycle-role h3,.cycle-role span {justify-self:start;}
+  .cycle-judge {justify-content:end;}
+  .cycle-role .cycle-assignment {grid-area:2/2;justify-self:start;font-size:min(.77em,2.9cqw);}
+  .cycle-lane:not(.has-albums) .cycle-role span {visibility:hidden;}
+  .cycle-album {padding:.3em;}
 }

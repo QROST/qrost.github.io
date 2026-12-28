@@ -2,10 +2,11 @@
 .lineage{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;gap:.3em;color:var(--ink)}
 .lineage-bar,.lineage-key,.lineage-key span{display:flex;align-items:center}
 .lineage-bar{gap:1.3cqw;min-height:3.3em;font-size:clamp(13px,1.15cqw,20px);line-height:1.45}
-.lineage-key{gap:1.5cqw;flex:none}
+.lineage-key{gap:1.1cqw;flex:none}
 .lineage-key span{gap:.5em}
 .lineage-key span:before{content:'';width:2.2em;border-top:2px solid var(--ink)}
 .lineage-key span+span:before{border-top-style:dashed}
+.lineage-key span:nth-child(3):before{border-top:3px dotted var(--ink)}
 .lineage-detail{color:var(--muted);margin-left:auto}
 .lineage-detail strong{color:var(--accent);margin-right:.8em}
 .lineage.picked .lineage-detail{margin:0;flex:1;color:var(--ink)}
@@ -20,6 +21,7 @@
 .lineage-tick{stroke:var(--muted);stroke-width:1.5;fill:none}
 .lineage-stroke{stroke:currentColor;stroke-width:3;fill:none;stroke-linejoin:round}
 .related .lineage-stroke{stroke-dasharray:7 6;stroke-width:2.6}
+.capability .lineage-stroke{stroke-dasharray:.1 7;stroke-linecap:round;stroke-width:3.2}
 .lineage-circle{stroke:var(--tone);stroke-width:3;fill:var(--surface)}
 .lineage-core{fill:var(--tone)}
 .lineage-point{cursor:pointer;outline:none}

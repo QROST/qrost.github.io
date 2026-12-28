@@ -195,6 +195,12 @@
         en: { name: 'MegaDepth', summary: 'Depth data derived from online photo collections trains a single-image depth estimator.', delta: 'Relative depth helps with relief work. Dimensions still need measuring.' }
       },
       {
+        id: 'gpt1', year: 2018, date: '2018.06', lane: 'language', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://openai.com/index/language-unsupervised/',
+        zh: { name: 'GPT-1（生成式预训练）', summary: '先让 Transformer 读大量书籍，练习预测接下来的文字，再用带答案的例子训练它做具体任务。', delta: '同一个读过书的模型，可以分别学做阅读理解和句子分类。' },
+        en: { name: 'GPT-1 (generative pretraining)', summary: 'A Transformer learned to predict the next token in books. Labeled examples then taught it specific tasks.', delta: 'The same pretrained model could be fine-tuned for reading comprehension or sentence classification.' }
+      },
+      {
         id: 'biggan', year: 2018, date: '2018.09', lane: 'generation', org: 'Brock et al.',
         key: false, studioWork: true, url: 'https://arxiv.org/abs/1809.11096',
         zh: { name: 'BigGAN（高分辨率生成）', summary: '团队分阶段验证了 128、256 和 512 像素的正方形图像生成。', delta: '在 2019 年的 GANbreeder 试验里，书柜的轮廓逐渐变成塔楼。' },
@@ -211,6 +217,12 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1901.05103',
         zh: { name: 'DeepSDF / 神经隐式几何', summary: '用神经网络表达连续符号距离场，摆脱固定分辨率体素限制。', delta: '物体表面对应符号距离为零的位置。' },
         en: { name: 'DeepSDF / Neural Implicit Geometry', summary: 'Represents 3D surfaces as continuous signed distance functions.', delta: 'The surface lies where the signed distance reaches zero.' }
+      },
+      {
+        id: 'gpt2', year: 2019, date: '2019.02', lane: 'language', org: 'OpenAI',
+        key: false, studioWork: false, url: 'https://openai.com/index/better-language-models/',
+        zh: { name: 'GPT-2（按开头续写）', summary: '扩大模型和训练文本的规模后，模型可以沿着开头的语气和内容续写一整段。', delta: '给出「推开木门，院子里……」，它会接着描写什么？' },
+        en: { name: 'GPT-2 (text completion)', summary: 'A larger model trained on more text could continue a passage in the style of its opening lines.', delta: 'Start with “I opened the wooden gate. In the courtyard…” What comes next?' }
       },
       {
         id: 'energy-model', year: 2019, date: '2019.03', lane: 'generation', org: 'Du & Mordatch',
@@ -245,8 +257,8 @@
       {
         id: 'gpt3', year: 2020, date: '2020.05', lane: 'language', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2005.14165',
-        zh: { name: 'GPT-3（少样本学习）', summary: '模型可以参考提示中提供的少量例子来完成新任务。', delta: '给出几条示例，就能让模型仿照格式续写。' },
-        en: { name: 'GPT-3', summary: 'The language model can use a handful of examples in a prompt to perform a new task.', delta: 'A few examples can establish a format for the next response.' }
+        zh: { name: 'GPT-3（少样本学习）', summary: '把几个例子写在提示里，大语言模型（LLM）就能照着做新任务，模型参数保持不变。', delta: '给两段展品介绍和各自的标题，再让它给第三段起标题。' },
+        en: { name: 'GPT-3 (few-shot learning)', summary: 'A large language model (LLM) can follow examples in a prompt without updating its weights.', delta: 'Give it two exhibition descriptions with their titles. Ask for a title for a third description.' }
       },
       {
         id: 'ddpm', year: 2020, date: '2020.06', lane: 'generation', org: 'Ho et al.',
@@ -263,8 +275,8 @@
       {
         id: 'clip', year: 2021, date: '2021.01', lane: 'language', org: 'OpenAI',
         key: true, studioWork: true, url: 'https://openai.com/index/clip/',
-        zh: { name: 'CLIP（图文匹配）', summary: '模型通过图文配对学习判断一段文字与一张图的匹配程度。', delta: '可用一句描述给候选图像排序。' },
-        en: { name: 'CLIP', summary: 'The model learns how closely an image matches a description.', delta: 'One description can rank a set of candidate images.' }
+        zh: { name: 'CLIP（图文匹配）', summary: '一个编码器读图，另一个读文字。两者用成对的图文训练，让匹配的图和描述得到更高的相似度分数。', delta: '用「院子里有一棵树」给几张照片排序。哪张分数最高？' },
+        en: { name: 'CLIP (image–text matching)', summary: 'An image encoder and a text encoder train on paired examples to score matching images and descriptions more highly.', delta: 'Rank photos by the phrase “a tree in the courtyard.” Which scores highest?' }
       },
       {
         id: 'lora', year: 2021, date: '2021.06', lane: 'language', org: 'Hu et al.',
@@ -299,8 +311,8 @@
       {
         id: 'chatgpt-flamingo', year: 2022, date: '2022.04', lane: 'language', org: 'DeepMind',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2204.14198',
-        zh: { name: 'Flamingo（图文示例学习）', summary: '在同一段输入里交替提供图片与文字。', delta: '先示范几条图注，再为新图配文。' },
-        en: { name: 'Flamingo', summary: 'Interleaved images and text give a model examples of a task.', delta: 'Show a few captioned images, then ask for a new caption.' }
+        zh: { name: 'Flamingo（图文示例学习）', summary: '这种视觉语言模型（VLM）把训练好的视觉模型和语言模型接起来，能读懂交替出现的图片和文字。', delta: '先给几张有图注的照片，再让它照着给新照片配文。' },
+        en: { name: 'Flamingo (visual few-shot learning)', summary: 'This vision-language model (VLM) connects pretrained vision and language models to read interleaved images and text.', delta: 'Show a few captioned photos, then ask for a caption for a new one.' }
       },
       {
         id: 'stable-diffusion', year: 2022, date: '2022.08', lane: 'generation', org: 'Stability AI / CompVis',
@@ -336,8 +348,8 @@
       {
         id: 'chatgpt', year: 2022, date: '2022.11', lane: 'language', org: 'OpenAI',
         key: false, studioWork: false, url: 'https://openai.com/index/chatgpt/',
-        zh: { name: 'ChatGPT（对话）', summary: '用户可以在同一段对话里追问和修正要求。', delta: '可以分几轮修改一段展览说明。' },
-        en: { name: 'ChatGPT', summary: 'Users can ask follow-up questions and revise a request in a conversation.', delta: 'Revise an exhibition label over several turns.' }
+        zh: { name: 'ChatGPT（对话）', summary: '训练者示范对话，再比较不同回答。模型从这些反馈里学习如何回应指令和追问。', delta: '让它写一段展览说明，再追问「能缩成一句话吗？」' },
+        en: { name: 'ChatGPT (dialogue)', summary: 'Trainers demonstrated conversations and ranked replies. The model learned from this feedback to follow instructions and answer follow-ups.', delta: 'Ask for an exhibition label, then ask “Can you make it one sentence?”' }
       },
       {
         id: 'dit-flow', year: 2022, date: '2022.12', lane: 'generation', org: 'Peebles & Xie',
@@ -371,6 +383,12 @@
         en: { name: 'Cai Guo-Qiang presents cAI™', summary: 'Cai and his studio trained a model on his artworks, writings and archives to explore new ideas with it.', delta: 'In the studies for Canvas on the Moon, who first added the reflection of Earth?' }
       },
       {
+        id: 'llava', year: 2023, date: '2023.04', lane: 'language', org: 'Liu, Li, Wu & Lee',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2304.08485',
+        zh: { name: 'LLaVA（视觉指令微调）', summary: '初版 LLaVA 用 CLIP 的图像编码器读图，把图像特征转换成语言模型 Vicuna 能接收的输入，再用图文问答训练。', delta: '给一张庭院照片，问「树在哪儿？它的影子落在了哪里？」' },
+        en: { name: 'LLaVA (visual instruction tuning)', summary: 'The original LLaVA projects features from the CLIP image encoder into inputs for the Vicuna LLM. It trains on instructions about images.', delta: 'Show a courtyard photo. Where is the tree, and where does its shadow fall?' }
+      },
+      {
         id: 'rt2-vla', year: 2023, date: '2023.07', lane: 'world', org: 'Google DeepMind',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2307.15818',
         zh: { name: 'RT-2（视觉语言动作模型 VLA）', summary: '将机器人动作直接编码为 Token，与互联网多模态知识共同训练。', delta: '把自然语言指令转成机器人的抓取或放置动作。' },
@@ -393,6 +411,12 @@
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2311.04400',
         zh: { name: 'LRM（单图生成三维）', summary: '从单张图像预测物体的三维辐射场。', delta: '换个角度，检查模型补出的背面。' },
         en: { name: 'LRM', summary: 'A single image guides the prediction of a 3D radiance field.', delta: 'Change the viewpoint to inspect the inferred back.' }
+      },
+      {
+        id: 'gemini', year: 2023, date: '2023.12', lane: 'language', org: 'Google DeepMind',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2312.11805',
+        zh: { name: 'Gemini 1.0（多模态训练）', summary: '在预训练阶段，模型就一起学习文字、图像、声音和视频等不同类型的数据。', delta: '给一张手绘草图和一段设计说明，哪些要求在图里能看到？' },
+        en: { name: 'Gemini 1.0 (multimodal training)', summary: 'Gemini trained jointly on text, images, audio and video during pretraining.', delta: 'Show a sketch and a design brief. Which requirements are visible in the drawing?' }
       },
       {
         id: 'dust3r', year: 2023, date: '2023.12', lane: 'spatial', org: 'Wang et al.',
@@ -439,8 +463,14 @@
       {
         id: 'gpt4o-gemini15', year: 2024, date: '2024.05', lane: 'language', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://openai.com/index/hello-gpt-4o/',
-        zh: { name: 'GPT-4o（多模态交互）', summary: '同一模型处理文字、声音和图像等输入。', delta: '可以一边展示画稿，一边用语音提问。' },
-        en: { name: 'GPT-4o', summary: 'A single model handles text, audio and visual inputs.', delta: 'Show a sketch and ask a question aloud.' }
+        zh: { name: 'GPT-4o（多模态交互）', summary: '同一个神经网络在文字、视觉和声音上一起训练，可以结合眼前的画面和听到的问题作答。', delta: '展示画稿，开口问「哪扇窗正对着院子？」' },
+        en: { name: 'GPT-4o (multimodal interaction)', summary: 'A single neural network trained across text, vision and audio can answer a spoken question about an image.', delta: 'Show a drawing and ask aloud, “Which window faces the courtyard?”' }
+      },
+      {
+        id: 'project-astra', year: 2024, date: '2024.05', lane: 'language', org: 'Google DeepMind',
+        key: false, studioWork: false, url: 'https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/',
+        zh: { name: 'Google Project Astra（实时视觉助手）', summary: '这个基于 Gemini 的研究原型把连续的摄像头画面和语音按时间排在一起，能回忆刚看到的物品。', delta: '镜头转开后，追问「刚才那副眼镜放在哪儿？」' },
+        en: { name: 'Google Project Astra (live visual assistant)', summary: 'This Gemini prototype keeps video frames and speech in a shared timeline so it can recall recent events.', delta: 'Turn the camera away and ask, “Where did you see my glasses?”' }
       },
       {
         id: 'diffusion-forcing', year: 2024, date: '2024.07', lane: 'time', org: 'MIT et al.',
@@ -541,8 +571,8 @@
       {
         id: 'astra-blender', year: 2026, date: '2026.09', lane: 'spatial', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://developers.openai.com/blog/architectural-visualization-with-astra',
-        zh: { name: 'GPT-6 Astra 与 Blender', summary: 'Astra 在 Codex 中编写脚本，调用 Blender 建模并查看渲染结果。', delta: '把客厅改得更有生活气息，你会动灯光、材质还是道具？' },
-        en: { name: 'GPT-6 Astra and Blender', summary: 'Astra scripts an editable Blender scene in Codex and inspects the renders.', delta: 'What makes a living room feel occupied? Try lighting, materials or props.' }
+        zh: { name: 'OpenAI GPT-6 Astra 与 Blender', summary: 'Astra 在 Codex 中写脚本，用 Blender 建模，看预览图检查构图和灯光，再改脚本重新渲染。', delta: '想让客厅看起来有人住，可以从沙发上的毯子、灯光和材质看起。' },
+        en: { name: 'OpenAI GPT-6 Astra and Blender', summary: 'In Codex, Astra scripts a Blender scene, inspects the composition and lighting in preview renders, then revises the script and renders again.', delta: 'What makes a living room feel occupied? Look at the throw on the sofa, the lighting and the materials.' }
       },
       {
         id: 'atlas', year: 2026, date: '2026.09', lane: 'spatial', org: 'World Labs',
@@ -610,14 +640,14 @@
         evolution: 'Sketch-RNN continues a drawing stroke by stroke. BigGAN generates larger images. Energy models adjust pixels using energy gradients. DDPM denoises at a series of noise levels.',
         bridge: 'VAE latents, VQ-VAE tokens and DiT backbones later powered text-to-image, video models and world models.' } },
     { id: 'image-to-text', lane: 'language', group: 'language', posedYear: '2013 / 2021', consistency: false,
-      zh: { short: '图像文字化', question: '机器如何把视觉画面转化为语义概念与自然语言对话？',
-        posed: '2013 DeViSE 将图像与词义放进同一空间；2021 CLIP 用大规模图文配对建起通用语义桥；2022 Flamingo 与 2023 GPT-4V 开启多模态读图对话。',
-        evolution: '从“给图配词”演化到少样本问答、长视频理解与实时语音视觉交互（GPT-3 → ChatGPT → Gemini 1.5 → GPT-4o），让模型真正拥有看图评图能力。',
-        bridge: 'CLIP 的共享嵌入解锁了文生图，VLM 的视觉审图能力支撑了 2026 Astra + Blender 的自我反思闭环。' },
-      en: { short: 'Image→Text', question: 'How do machines translate visual scenes into semantics and language?',
-        posed: '2013 DeViSE aligned images and words in one space; 2021 CLIP scaled contrastive image-text matching; 2022 Flamingo and 2023 GPT-4V enabled visual dialogue.',
-        evolution: 'Evolved from naming objects to few-shot captioning, long-video comprehension and real-time voice-vision dialogue (GPT-3 → ChatGPT → Gemini 1.5 → GPT-4o).',
-        bridge: 'CLIP embeddings unlocked text-to-image, while VLM critique enables the 2026 Astra + Blender review loop.' } },
+      zh: { short: '图像文字化', question: '语言模型怎样从续写文字，学到看图回答问题？',
+        posed: 'GPT-1 和 GPT-2 学习续写，GPT-3 能照着示例回答，用 ChatGPT 还能接着追问。与此同时，DeViSE 将图像与词义联系起来，CLIP 给图文配对打分。',
+        evolution: 'Flamingo 连接视觉与语言模型。LLaVA 把 CLIP 的图像特征送进 Vicuna。GPT-4V 能看图问答，GPT-4o 还能结合声音。Gemini 1.5 可读长视频，Google Project Astra 能回忆镜头刚扫过的物件。',
+        bridge: 'CLIP 的匹配分数能引导生成图像。到 2026 年，OpenAI GPT-6 Astra 还能检查 Blender 渲染结果，再改脚本调整画面。' },
+      en: { short: 'Image→Text', question: 'How did language models go from completing text to answering questions about images?',
+        posed: 'GPT-1 and GPT-2 learned to continue text, GPT-3 followed examples and ChatGPT handled follow-ups. In parallel, DeViSE linked pictures to words and CLIP scored image–text pairs.',
+        evolution: 'Flamingo joined vision and language models. LLaVA passed CLIP image features to Vicuna. GPT-4V could answer visual questions and GPT-4o added audio. Gemini 1.5 handled long videos and Google Project Astra recalled recent camera views.',
+        bridge: 'CLIP scores can guide image generation. In 2026 OpenAI GPT-6 Astra reviewed Blender renders and edited the script to change the image.' } },
     { id: 'text-to-image', lane: 'language', group: 'language', posedYear: '2021', consistency: false,
       zh: { short: '文生图', question: '如何仅凭自然语言描述直接生成、扩展并精准修改图像？',
         posed: '2021 VQGAN + CLIP 首次用文字匹配分数迭代引导画图；2022 DALL·E 2 与开源 Stable Diffusion 将文字条件直接嵌入扩散去噪。',
@@ -649,11 +679,11 @@
       zh: { short: '视频生成', question: '如何让生成的图像跨越时间轴连贯运动，而不是逐帧闪烁变形？',
         posed: '2015 FlowNet 提出深度学习光流估计；2016 Video Style Transfer 首次用光流与时间损失稳住连续帧纹理（2019 工作室《Deep Hallucination》的直接基础）。',
         evolution: '从“逐帧处理 + 光流稳帧 / 人工合成”（《Masterpiece》）跃迁为“时空联合扩散”（Imagen Video → Sora 时空图块 DiT → Diffusion Forcing 因果流式 → Hailuo / Veo 3.1 提升尺度与镜头稳定）。',
-        consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）要求物体与服装在运动、遮挡重现和切镜后保持同一身份。P44 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
+        consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）要求物体与服装在运动、遮挡重现和切镜后保持同一身份。P43 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
       en: { short: 'Video Gen', question: 'How to generate coherent motion across time instead of frame-by-frame flicker?',
         posed: '2015 FlowNet estimated optical flow with CNNs; 2016 Video Style Transfer added flow-warped temporal loss to stabilize frames (direct basis of our 2019 Deep Hallucination).',
         evolution: 'Shifted from per-frame transfer plus flow warping / VFX (Masterpiece) to spacetime diffusion (Imagen Video → Sora → Diffusion Forcing → Hailuo / Veo 3.1 for scale and stability).',
-        consistencyNote: 'Objects and clothing should keep their identity through movement, occlusion and cuts. Look at the trouser legs and red fabric in Tokyo Walk on P44.' } },
+        consistencyNote: 'Objects and clothing should keep their identity through movement, occlusion and cuts. Look at the trouser legs and red fabric in Tokyo Walk on P43.' } },
     { id: 'world', lane: 'world', group: 'spatiotemporal', posedYear: '2018', consistency: true,
       zh: { short: '世界模型', question: '如何在动作与指令引导下实时模拟环境，并闭环调用工具建造空间？',
         posed: '2018 World Models 提出压缩视觉状态并预测“动作→下一帧”；2019 Dreamer 在想象轨迹中规划；2023 RT-2 将动作编为 Token；2024 Genie / V-JEPA 推向交互模拟与特征预测。',
@@ -671,7 +701,7 @@
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
     'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
-    'image-to-text': 'devise:o gpt3:e clip:o chatgpt-flamingo:o chatgpt:e gpt4v:e gemini15:e gpt4o-gemini15:e',
+    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e',
     'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
     'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e*',

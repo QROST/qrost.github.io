@@ -107,15 +107,26 @@
       timberStudy(view,tab,{text,el,control,watchMotion,select});
     } else if (tab.study === 'traffic') {
       view.append(card(tab.exhibit));
-    } else if (tab.study === 'traffic-frames') {
-      for (const frame of tab.snapshots) {
-        const jump = tile(frame,()=>{
-          select('drive');
-          freeze(host,frame.time);
-        },text('回看 ','Jump to ')+frame.title);
-        jump.append(el('span','traffic-time',frame.time.toFixed(1)+' s'),el('strong','',frame.speed+' mph'));
-        view.append(jump);
+    } else if (tab.study === 'driving') {
+      const media=el('div','drive-media');
+      for(const item of tab.pictures){
+        const fig=el('figure');
+        const label=el('figcaption');
+        const source=el('a','source-link',item.meta);
+        source.href=item.sourceUrl;
+        source.target='_blank';
+        source.rel='noopener noreferrer';
+        label.append(el('strong','',item.title),source);
+        fig.append(tile(item),label);
+        media.append(fig);
       }
+      const steps=el('ol','drive-steps');
+      for(const [title,body] of tab.steps) {
+        const step=el('li');
+        step.append(el('b','',title),el('p','',body));
+        steps.append(step);
+      }
+      view.append(media,steps);
     }
   }
 

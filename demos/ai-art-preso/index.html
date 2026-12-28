@@ -26,17 +26,18 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="canonical" href="https://qrost.github.io/demos/ai-art-preso/">
-  <link rel="stylesheet" href="assets/css/lineage.css?v=274e1d0a9b">
-  <link rel="stylesheet" href="assets/css/problems.css?v=19f980a22b">
+  <link rel="stylesheet" href="assets/css/lineage.css?v=7012017ea4">
+  <link rel="stylesheet" href="assets/css/problems.css?v=2c83a8c861">
   <link rel="stylesheet" href="assets/css/pooling.css?v=7a15af451b">
-  <link rel="stylesheet" href="assets/css/deck.css?v=6f90ee30c6">
-  <link rel="stylesheet" href="assets/css/sr-diagram.css?v=d28fdbbf01">
+  <link rel="stylesheet" href="assets/css/deck.css?v=0c25c13556">
+  <link rel="stylesheet" href="assets/css/sr-diagram.css?v=9abca95add">
   <link rel="stylesheet" href="assets/css/stereo.css?v=8de41eab45">
-  <link rel="stylesheet" href="assets/css/gan-story.css?v=bece30328d">
+  <link rel="stylesheet" href="assets/css/gan-story.css?v=b6ecde9077">
   <link rel="stylesheet" href="assets/css/guidance.css?v=e1d3d12d59">
-  <link rel="stylesheet" href="assets/css/thesis.css?v=b64e110851">
+  <link rel="stylesheet" href="assets/css/thesis.css?v=40e63d38b5">
+  <link rel="stylesheet" href="assets/css/spatial-layout.css?v=304ce19d2e">
 </head>
-<body data-films="aerial-original aerial-treated banana block-img2img capture das-turn fashion-maze gaussian library-lora hailuo-scale hallucination hallucination-bts happy-oyster nerf-view room-take-1 room-take-2 sora-wood library-lineart tower-assembly tower-model unreal-light veo-1 veo-2 veo-3 veo-4 veo-5 veo-6 veo-7 veo-8" data-view="deck">
+<body data-films="aerial-original aerial-treated banana block-img2img capture das-turn fashion-maze gaussian library-lora hailuo-scale hallucination hallucination-bts happy-oyster nerf-view sora-wood library-lineart tower-assembly tower-model unreal-light veo-1 veo-2 veo-3 veo-4 veo-5 veo-6 veo-7 veo-8" data-view="deck">
   <a class="skip-link visually-hidden" href="#deck-main">跳到演示正文</a>
 
   <header class="deck-chrome">
@@ -47,11 +48,9 @@
         <span class="status-pill" data-i18n="statusBadge">设计与艺术课</span>
       </div>
       <nav class="chrome-controls" aria-label="演示控制栏">
-        <button id="mode-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="modeBtn">长卷阅读</button>
         <button id="outline-toggle" class="ctrl-btn" type="button" data-i18n="outlineBtn">目录</button>
-        <button id="notes-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="notesBtn">讲稿备注</button>
         <button id="fullscreen-toggle" class="ctrl-btn" type="button" aria-pressed="false" data-i18n="fullscreenBtn">全屏</button>
-        <button id="print-btn" class="ctrl-btn" type="button" data-i18n="printBtn">打印 / PDF</button>
+        <button id="print-btn" class="ctrl-btn" type="button" data-i18n="printBtn">打印</button>
         <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
         <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="切换深色模式" title="切换深色模式" aria-pressed="false">◐</button>
       </nav>
@@ -82,10 +81,10 @@
       </div>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="slide-counter" class="slide-counter">01 / 53</span>
-          <span>← / → · O · M · N · F</span>
+          <span id="slide-counter" class="slide-counter">01 / 52</span>
+          <span>← / → · O · F</span>
         </div>
-        <progress id="deck-progress" class="deck-progress" value="1" max="53" aria-label="演示进度"></progress>
+        <progress id="deck-progress" class="deck-progress" value="1" max="52" aria-label="演示进度"></progress>
       </div>
       <div id="slide-dots" class="slide-dots" aria-label="幻灯片页码"></div>
     </div>
@@ -104,6 +103,7 @@
   <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
     <div class="dialog-head">
       <h1 id="lightbox-title" class="dialog-title"></h1>
+      <button id="lightbox-pixels" class="ctrl-btn" type="button" aria-pressed="false" hidden>1∶1</button>
       <button id="lightbox-zoom" class="ctrl-btn" type="button" aria-pressed="false">2×</button>
       <form method="dialog">
         <button id="lightbox-close" class="ctrl-btn" value="close">关闭放大图</button>
@@ -118,19 +118,19 @@
     </div>
   </dialog>
 
-  <script src="assets/js/path-picks.js?v=56b6076fd5"></script>
-  <script src="assets/js/diagrams.js?v=2ff004fb53"></script>
-  <script src="assets/js/timeline.js?v=d82666dda6"></script>
-  <script src="assets/js/slides.js?v=80992e9891"></script>
+  <script src="assets/js/path-picks.js?v=d2f7783dbf"></script>
+  <script src="assets/js/diagrams.js?v=6cd35839c5"></script>
+  <script src="assets/js/timeline.js?v=e0d12c4ad9"></script>
+  <script src="assets/js/slides.js?v=4de520aa8d"></script>
   <script src="assets/js/pooling.js?v=70c1bb91b3"></script>
-  <script src="assets/js/online.js?v=3288a9b1b2"></script>
-  <script src="assets/js/sr-diagram.js?v=8fc4a66ce4"></script>
+  <script src="assets/js/online.js?v=2014c49676"></script>
+  <script src="assets/js/sr-diagram.js?v=24e2fac5ac"></script>
   <script src="assets/js/stereo.js?v=4074289b3d"></script>
   <script src="assets/js/guidance.js?v=0abb422b1e"></script>
-  <script src="assets/js/gan-story.js?v=0450c05589"></script>
-  <script src="assets/js/lineage.js?v=5a379ce042"></script>
-  <script src="assets/js/problems.js?v=654f3c4082"></script>
-  <script src="assets/js/thesis.js?v=865fafae1f"></script>
-  <script src="assets/js/deck.js?v=7cb5dafb47"></script>
+  <script src="assets/js/gan-story.js?v=2f07b7ff47"></script>
+  <script src="assets/js/lineage.js?v=169e0b85dd"></script>
+  <script src="assets/js/problems.js?v=def06d33de"></script>
+  <script src="assets/js/thesis.js?v=68e7de3147"></script>
+  <script src="assets/js/deck.js?v=9449fd3f28"></script>
 </body>
 </html>

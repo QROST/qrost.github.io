@@ -56,12 +56,19 @@ Addin Cui 的《Deep Architecture》（2019-04-06）收录了下列四组材料�
 | 05 | 40–41 | Addin Cui 于 2019-02-25 在 Magenta 网页中选用鸟类模型，用同一起笔测试九种续画。`sketch-bird-0` 是起笔，`sketch-bird-1` 至 `sketch-bird-9` 为同一画布的九种续画，均为 750 × 750。模型见 David Ha、Douglas Eck 的 [A Neural Representation of Sketch Drawings](https://arxiv.org/abs/1704.03477)（2017）。 |
 | 17 | 36 | Addin Cui 的 GANbreeder 建筑试验，平台作者 Joel Simon，见 [GANbreeder 与 BigGAN](https://www.joelsimon.net/ganbreeder)。课件中的 `ganbreeder.mp4` 以 10 fps 放映，时长 01:40，保留全部 1,000 帧。原片为 512 × 512、25 fps、40 秒，导出时间为洛杉矶当地 2019-03-18。AE 工程引用 `ia_10000.jpeg` 至 `ia_10141.jpeg`，原目录未见该序列。第一组右侧的 `ganbreeder-keys-1` 至 `ganbreeder-keys-6` 来自 25 fps 原始导出片，按 142 张序列的时间重映射与帧间运动转折选取。首帧为 0，末帧为 995，部分画面可能偏一帧。另存的 23 张单图修改于 2019-03-23，与视频内容有差异。`ganbreeder-1` 至 `ganbreeder-23` 从 512 × 512 等比缩至 306 × 306。用这 23 张 512 × 512 原图另制 `ganbreeder-flow.mp4`。通过建筑特征点配准和双向光流计算中间帧，每两秒经过一张原图，末张接回第一张。共 1,104 帧，24 fps，时长 00:46。论文分辨率样本另见下方「图像实验」。 |
 | 33 | 38–39 | `energy-model.mp4` 取自归档的 ImageNet 演示，原片 10 秒、512 × 512。署名 Yilun Du、Igor Mordatch，见 [Implicit Generation and Generalization in Energy-Based Models](https://arxiv.org/abs/1903.08689)（2019）。课件用这段研究演示引入迭代采样，再比较扩散模型按噪声水平逐步去噪的过程。扩散概率模型的早期研究见 [Sohl-Dickstein 等，2015](https://arxiv.org/abs/1503.03585)。 |
-| 45 | 42–43 | MIT DeepTraffic 竞赛，Addin Cui 以 Addin 参赛。仿真成绩卡日期为 2017-02-27，最高平均速度 63.12 mph。`deep-traffic.mp4` 源自 2019-03-18 归档的 960 × 540 动图，共 302 帧，每帧 0.1 秒。八张存档截图与动图中的 2.1、2.7、10.7、15.1、17.2、22.7、27.0、29.8 秒逐像素吻合。模拟环境与方法见 Lex Fridman、Jack Terwilliger、Benedikt Jenik 的 [DeepTraffic](https://arxiv.org/abs/1801.02805)（2018）。 |
+| 44 | 42–43 | MIT DeepTraffic 竞赛，Addin Cui 以 Addin 参赛。仿真成绩卡日期为 2017-02-27，最高平均速度 63.12 mph。`deep-traffic.mp4` 源自 2019-03-18 归档的 960 × 540 动图，共 302 帧，每帧 0.1 秒。模拟环境与方法见 Lex Fridman、Jack Terwilliger、Benedikt Jenik 的 [DeepTraffic](https://arxiv.org/abs/1801.02805)（2018）。 |
+
+第 44 页从 MIT 6.S094 课程的[运动规划课](https://www.youtube.com/watch?v=QDzM8r3WgBw)与[视觉驾驶课](https://www.youtube.com/watch?v=U1toUkZw6VI)展开。个人参赛回放与下列研究者发表的图版分别署名。
+
+- [DeepTraffic 图 1](https://arxiv.org/pdf/1801.02805#page=2)，Fridman、Terwilliger 和 Jenik，2018。模拟器提供七条车道的车辆位置与速度。红车的策略网络只看局部区域，另有防撞规则。[课程代码](https://github.com/lexfridman/deeptraffic)
+- [DAVE-2 图 6](https://arxiv.org/pdf/1604.07316#page=7)，Bojarski 等，NVIDIA，2016。模拟器回放道路实拍，亮区是网络输入。训练时同步采集摄像头画面与人工转向记录，运行时用前方单个摄像头判断转向。
+- [World Models 图 12、13](https://arxiv.org/pdf/1803.10122#page=6)，Ha 和 Schmidhuber，2018。两图分别记录 CarRacing 环境和模型生成的另一段赛道。RNN 根据历史、压缩的画面特征和动作预测下一步特征分布。[交互演示](https://worldmodels.github.io/)
+
 
 ## 手写数字 · GAN classroom study
 
 - `digit-0`、`digit-1`、`digit-3` 分别来自 [Keras 提供的 MNIST](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz) 测试集索引 61、134、110，均为 28 × 28。参见 [MNIST 数据说明](https://keras.io/api/datasets/mnist/)。
-- `digit-2` 取自 [TensorFlow 的 DCGAN 教程](https://www.tensorflow.org/tutorials/generative/dcgan)所附[训练动画](https://tensorflow.org/images/gan/dcgan.gif)最后一帧首行第二格，按面积采样为 28 × 28。`gan-draft-0` 至 `gan-draft-5` 为动图的第 1、5、9、14、19、25 帧，原始 4 × 4 排列，裁去外白边。序号是动图里的位置。课堂投票仅演示判别任务，不更新网络。第 12 页的 2014 年指 [GAN 论文](https://arxiv.org/abs/1406.2661)。第 13 页的 2015 年指 [DCGAN 论文](https://arxiv.org/abs/1511.06434)首次公开的年份，练字图采用 TensorFlow 教程。
+- `digit-2` 取自 [TensorFlow 的 DCGAN 教程](https://www.tensorflow.org/tutorials/generative/dcgan)所附[训练动画](https://tensorflow.org/images/gan/dcgan.gif)最后一帧首行第二格，按面积采样为 28 × 28。教程图示采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。第 13 页「训练过程」按原顺序播放全部 25 帧，裁去外白边，保留 4 × 4 排列，单独放大首行第二格并调整播放节奏。`gan-draft-0` 至 `gan-draft-5` 对应第 1、5、9、14、19、25 帧，其余帧按原编号存放于 `assets/img/detail/dcgan-XX.webp`。序号表示动图帧号，训练轮次另见教程。展示用的每个格子在不同阶段复用相同的随机输入。课堂投票仅演示判别任务，不更新网络。第 12 页的 2014 年指 [GAN 论文](https://arxiv.org/abs/1406.2661)。第 13 页的 2015 年指 [DCGAN 论文](https://arxiv.org/abs/1511.06434)首次公开的年份。
 
 ## 档案与装置 · Archives and installations
 
@@ -136,10 +143,10 @@ Addin Cui 的《Deep Architecture》（2019-04-06）收录了下列四组材料�
 
 ### 可口可乐广告的 AI 片段 · AI-assisted shots in Masterpiece
 
-课堂版设 15 个回看位置，其中三个 AI 标记对应两段有制作访谈支持的画面。时间取自本地放映版，略早于关键动作。
+六个跳转按 Yessian 展示版的画面定位。00:23 沃霍尔《可口可乐 [4]》、00:30 特纳《海难》、00:47 蒙克《呐喊》、00:56 梵高《阿尔勒的卧室》、01:20 特哈达《自然邂逅》、01:46 维米尔《戴珍珠耳环的少女》。作品信息见[可口可乐发布记录](https://www.coca-colacompany.com/media-center/coca-cola-launches-masterpiece-campaign)和 [Stefania Tejada 的创作页](https://stefaniatejada.com/Coca-Cola-Masterpiece)。Natural Encounters 中文名为意译，外部片源的片头长度可能略有不同。
 
-- **00:55.5、00:58**。人物跌入另一幅画时用 Stable Diffusion 做转场，梵高卧室的画面又经调整。制作团队在 [D&AD 访谈](https://www.dandad.org/work/annual-2023/behind-the-work/how-to-stop-worrying-and-learn-to-love-ai-according-to-the-team-behind-coca-colas-masterpiece)中讲述了这段试验。
-- **01:19.4**。Stefania Tejada 画中的人物悬空时，团队在投射的手绘脸部上叠加 Stable Diffusion 生成的油画质感。视效总监 Ryan Knowles 在 [Digiday 访谈](https://digiday.com/future-of-tv/future-of-tv-briefing-how-generative-ai-tools-are-speeding-up-video-production-processes/)中分别说明了跌入转场和脸部特写的做法。
+- **00:56**。人物跌入另一幅画时用 Stable Diffusion 做转场，梵高卧室的画面又经调整。制作团队在 [D&AD 访谈](https://www.dandad.org/work/annual-2023/behind-the-work/how-to-stop-worrying-and-learn-to-love-ai-according-to-the-team-behind-coca-colas-masterpiece)中讲述了这段试验。
+- **01:20**。Stefania Tejada 画中的人物悬空时，团队在投射的手绘脸部上叠加 Stable Diffusion 生成的油画质感。视效总监 Ryan Knowles 在 [Digiday 访谈](https://digiday.com/future-of-tv/future-of-tv-briefing-how-generative-ai-tools-are-speeding-up-video-production-processes/)中分别说明了跌入转场和脸部特写的做法。
 
 Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段落估算，无法换算为全片的时长占比。未查到逐镜头制作清单，其他跳点仅供比较画风。另见 [Electric Theatre Collective 制作花絮](https://electrictheatre.com/work/the-coca-cola-company-the-making-of-masterpiece)。
 
@@ -161,19 +168,21 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 工作室图像与视频
 
-网页为 34 段影片提供 B 站对应版本，共 18 条公开稿件。分 P 按发布顺序核对，包括[航拍对照](https://www.bilibili.com/video/BV12e2VzJExm/)的 P1 木纹版和 P2 原片。[《Deep Hallucination》正片](https://www.bilibili.com/video/BV12e2VzJEjR/)与[幕前幕后](https://www.bilibili.com/video/BV1zm2Vz6EeZ/)为两条稿件。
+网页为 32 段影片提供 B 站对应版本，共 18 条公开稿件。分 P 按发布顺序核对，包括[航拍对照](https://www.bilibili.com/video/BV12e2VzJExm/)的 P1 木纹版和 P2 原片。[《Deep Hallucination》正片](https://www.bilibili.com/video/BV12e2VzJEjR/)与[幕前幕后](https://www.bilibili.com/video/BV1zm2Vz6EeZ/)为两条稿件。
 
-第 17 页 GANbreeder 的[跳帧版](https://www.bilibili.com/video/BV1MR25zRENu/?p=1)和[光流版](https://www.bilibili.com/video/BV1MR25zRENu/?p=2)分列 P1、P2。第 32 页 [Ruy Klein 的香蕉雕塑](https://www.bilibili.com/video/BV1T925zxEXB/)和第 33 页 [Yilun Du 与 Igor Mordatch 的能量模型演示](https://www.bilibili.com/video/BV1MR25zRE2Q/)均经授权转载。第 45 页为 [MIT DeepTraffic 比赛回放](https://www.bilibili.com/video/BV1MR25zREjE/)。
+第 17 页 GANbreeder 的[跳帧版](https://www.bilibili.com/video/BV1MR25zRENu/?p=1)和[光流版](https://www.bilibili.com/video/BV1MR25zRENu/?p=2)分列 P1、P2。第 32 页 [Ruy Klein 的香蕉雕塑](https://www.bilibili.com/video/BV1T925zxEXB/)和第 33 页 [Yilun Du 与 Igor Mordatch 的能量模型演示](https://www.bilibili.com/video/BV1MR25zRE2Q/)均经授权转载。第 44 页为 [MIT DeepTraffic 比赛回放](https://www.bilibili.com/video/BV1MR25zREjE/)。
 
 [工作室作品主页 @deephallucination](https://www.instagram.com/deephallucination/) · 标为 IG 的日期取自账号导出的普通帖子、Reels 与 IGTV，指对应版本的发表日。其余工作室资料按原图、文件名或录屏日期标注。课件节选、原速片段和重新渲染的模型沿用相应作品的发表日期。作品归属以各项署名为准。
 
 | 页 | 来源及处理 |
 | --- | --- |
-| 11、24–25 | Addin Cui，Deep Hallucination，SCI-Arc，2019。第 11 页以影片画面引出超分问题，拉帘对照取自 2018 年的 SCI-Arc 试验（原稿第 34–35 页）。循环版长 08:08。另收录 [Behind the Scenes – Deep Hallucination 2019](https://www.youtube.com/watch?v=vfHuld-UCH8) 横版，2026-12-01 发表，长约 07:16，左侧为三维场景，右侧为风格迁移结果。海报选自 05:48，放映副本由 1920 × 1080、60 fps 转为 1280 × 720、30 fps。原页眉写 2018，本版按影片片头及作品配文标年。IG 节选于 2020-06-21 发表。第 24 页光流图解对照第 25 页的走廊 01、03。黄圈、箭头和基准线按门框位置手工标注，仅示意位移。原稿第 75 页的视点图可由「原稿图解」打开。 |
+| 02 | `das-yuan-center`，绘造社 Drawing Architecture Studio，快手元中心总部设计。项目夜景照片由讲者提供。 |
+| 02 | 2021 年春季 [Copied in Beijing](https://www.d-a-s.cn/en/news.php?page=16)，李涵、胡妍与雪城大学建筑学院 16 名学生。左图为绘造社与雪城大学建筑学院合作的《京师全图》，采用 [Architizer 2021 年获奖图版](https://architizer.com/blog/competitions/one-drawing-challenge-2021-special-mention-awards/)的 [5300 × 5300 完整轴测图](https://blog.architizer.com/wp-content/uploads/Complete-Map-of-Beijing-1.jpeg)。右侧《喵王寺》《故宫新府》《盘梯馆》《金刚舫》均由王洪跃摄影，取自 [ArchDaily 李涵访谈图册第 11–14 图](https://www.archdaily.com/975631/the-methodology-of-the-new-generation-they-are-architects-and-they-are-not-architects)，各 2000 × 1334。课件使用 WebP 预览，点开放大时再加载完整像素的 WebP 图版。全体绘图、模型和装置作者见[项目原页](https://www.d-a-s.cn/cn/showprojectbyitem.php?art_no=0081)。[李涵访谈](https://www.activehousechina.info/topics/557/xin-yi-dai-de-gong-zuo-fang-fa-ta-men-shi-jian-zhu-shi-ta-men-ye-bu-shi-jian-zhu-shi)刊有《喵王寺》和轴测底图。项目的[风格迁移与比例说明](https://www.world-architects.com/en/drawing-architecture-studio-beijing/project/the-complete-map-of-capital-beijing)和[读图过程](https://www.trueart.com/news/516830.html)可查。CNN 一词据讲者回忆，未查到具体网络版本。轴测底图为展览阶段绘制，未作为算法输出展示。 |
+| 24–25 | Addin Cui，Deep Hallucination，SCI-Arc，2019。循环版长 08:08。另收录 [Behind the Scenes – Deep Hallucination 2019](https://www.youtube.com/watch?v=vfHuld-UCH8) 横版，2026-12-01 发表，长约 07:16，左侧为三维场景，右侧为风格迁移结果。海报选自 05:48，放映副本由 1920 × 1080、60 fps 转为 1280 × 720、30 fps。原页眉写 2018，本版按影片片头及作品配文标年。IG 节选于 2020-06-21 发表。第 24 页光流图解对照第 25 页的走廊 01、03。黄圈、箭头和基准线按门框位置手工标注，仅示意位移。原稿第 75 页的视点图可由「原稿图解」打开。 |
 | 19 | Addin Cui 与合作团队，SCI-Arc。左侧为机械臂装配录像，海报取自 29.75 秒，另保留原讲稿中的机械臂近景。右侧为骑士木块雕塑 MD_01 的转台，IG 2023-10-12。此日期仅适用于成品展示。 |
 | 20 | Addin Cui，IG 2024-04-23。汉堡手机照片与 Depth Anything 相对深度图分别为同组第 2、1 张，均由 1440 × 1800 等比缩为 1080 × 1350。 |
 | 22 | 工作室 2018 年在 Unreal Engine 4 中体验 ZBrush 球形空间的录屏，约 50 秒。与 [V-JEPA 2](https://arxiv.org/abs/2506.09985) 的联系是今日回看时的比较。 |
-| 23 | 航拍原片前 502 帧和木纹版 251 帧。用蓝色泳池和路口确定大致进度，将右侧每帧对应左侧两帧，均为约 20.94 秒。保留原有宽高比。 |
+| 23 | 航拍原片前 502 帧和木纹版 251 帧。用蓝色泳池和路口确定大致进度，将右侧每帧对应左侧两帧，均为约 20.94 秒。右侧木纹版文件为 1024 × 768，课件内的 MP4 和预览图按原片的 16∶9 横向校正。B 站嵌入框也按同一比例显示。 |
 | 29 | 同一白色模型，2022-04-13 实拍环绕视频的 1、7、65.6 秒截帧和重建截图。未确认实际训练使用的单帧。NeRF 新视角从横版 00:02 起居中取方形，IG 2022-04-13。 |
 | 30 | 手机环拍录像取前 33 秒，用于观察机位和重建，尚无法确认应用或算法。3DGS 的猫取自 Inria 演示的浏览器录屏，IG 2023-10-13。据作者说明，被拍摄的猫持续移动，本次拟合未收敛。 |
 | 31 | Drawing Architecture Studio（绘造社）、Addin Cui，Tripo-lized DAS，IG 2024-10-22。插画取同帖第 5 张，原帖标注 Photo 5 为 @xhanqiu。四个静态视角来自同组本地 JPG。转台取保存的 GLB 几何和贴图重新渲染一周，时长 10 秒。工作室案例使用 Tripo，具体模型版本未确认。TripoSR 仅指独立的论文示例。 |
@@ -185,20 +194,19 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 | 37 | 2023-12-22 工作室录屏。透明方块与木盒取自 10.4、19.4 秒。`block-img2img` 取原 30 fps 课堂节选的第 260–448 帧、489 帧至末帧（从 0 计），保留输入、生成预览和木盒大图，共 10.3 秒。 |
 | 38、40 | Addin Cui，SCI-Arc 图书馆实体模型内景，2016 年 12 月 12 日。提取 LineArt 线稿作为 ControlNet 输入。第 38 页可叠加同一线稿。第三个标签展示每次生成过程中解码的九个中间结果和最终图。第 40 页复用模型原照和玻璃顶结果。 |
 | 39 | 原理与音乐厅使用室内摄影 LoRA。室内试验使用另行训练的绘图 LoRA。16 秒影片并排展示模型原照、LineArt 线稿和加入绘图 LoRA 的生成图。第 38、40 页保留原室内摄影试验。 |
-| 43 | Sora 两段取自第 44 页同组视频的前两段，各 150 帧，IG 2024-12-17。 |
-| 44 | Sora，IG 2024-12-17。四段各 5 秒，按导出顺序串联，文件名日期为 2024-12-16。 |
-| 44 | 海螺《What scale?》，IG 2025-05-12。竖屏原速片段约 5.6 秒，取 0.16、2.80、5.35 秒作为跳转图。 |
-| 44 | Google Veo 3.1，Fake Revit 系列，IG 2025-12-14。按发表顺序展示同组八个建筑镜头，每段约 8 秒。海螺及 Veo 素材均保留导出视频流，移除音轨。 |
-| 47 | SIGGRAPH Hackathon，The Fashion Maze，LingBot 2 / Reactor。IG 2026-07-21 发布三倍速版本。课堂节选使用 640 × 416 原速录屏 07:27 至片尾，约 76 秒。[YouTube 项目视频](https://www.youtube.com/watch?v=bJLEk9lvp_w) 由 Addin Cui 于 2026-07-21 发表，应用开发 Addin Cui，视觉 Anina Net。 |
-| 48 | HappyOyster，Alibaba / Reactor，IG 2026-07-21。原始漫游录屏约 32 秒。 |
+| 43 | Sora，IG 2024-12-17。四段各 5 秒，按导出顺序串联。前两段与[合集 P3](https://www.bilibili.com/video/BV1me2VzJEaF/?p=3) 同稿的 P1、P2 相同。文件名日期为 2024-12-16。 |
+| 43 | 海螺《What scale?》，IG 2025-05-12。竖屏原速片段约 5.6 秒，取 0.16、2.80、5.35 秒作为跳转图。 |
+| 43 | Google Veo 3.1，Fake Revit 系列，IG 2025-12-14。按发表顺序展示同组八个建筑镜头，每段约 8 秒。海螺及 Veo 素材均保留导出视频流，移除音轨。 |
+| 46 | SIGGRAPH Hackathon，The Fashion Maze，LingBot 2 / Reactor。IG 2026-07-21 发布三倍速版本。课堂节选使用 640 × 416 原速录屏 07:27 至片尾，约 76 秒。[YouTube 项目视频](https://www.youtube.com/watch?v=bJLEk9lvp_w) 由 Addin Cui 于 2026-07-21 发表，应用开发 Addin Cui，视觉 Anina Net。 |
+| 47 | HappyOyster，Alibaba / Reactor，IG 2026-07-21。原始漫游录屏约 32 秒。 |
 
 工作室放映副本采用 H.264。Deep Hallucination 正片和幕前幕后均保留原声，其余工作室片段均为静音。课件仅供本机与课堂审阅，公开再分发前需核实各作品和引用材料的许可。
 
 ## 原理图与实验图版
 
 - 第 11 页的拱廊为程序绘制的示意图。双三次插值按取样位置实时计算，参考 [Getreuer, 2011](https://www.ipol.im/pub/art/2011/g_lmii/)。GAN 练习用事先绘制的砖缝和老师的评语解释训练过程。Transformer 用图块颜色向量的余弦相似度模拟注意力，连线粗细由此计算。两种方法放大后的图均为教学插图。参阅 [SRGAN](https://arxiv.org/abs/1609.04802)、[SwinIR](https://arxiv.org/abs/2108.10257) 和 [ART](https://arxiv.org/abs/2210.01427)。
-- 第 12 页的师生和猫、第 14 页的四个角色为本课件绘制的 SVG 示意图。师生对白用于讲解 [Goodfellow 等的 GAN](https://arxiv.org/abs/1406.2661)，模型以数值传递反馈。
-- 第 14 页使用 Jun-Yan Zhu、Taesung Park、Phillip Isola、Alexei A. Efros 的 [CycleGAN 论文实验](https://junyanz.github.io/CycleGAN/)，2017。示例均选自作者公布的[往返实验](https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html)。练习时展示 Train Set 的 A、B 两组各 0、1002、1004 号的原图、生成图和还原图。四图评选的参照和最后的往返展示使用 Test Set 的 A 组 5、17、28 和 B 组 5、16、36。1–3 和 4–6 是课上编号。四选一和评语是课堂示意。测试样本只用于展示与评估，不参与训练。图片转为 WebP，原图权利归各作者所有。
+- 第 12 页的师生和猫、第 14 页的四个角色为本课件绘制的 SVG 示意图。师生对白用于讲解 [Goodfellow 等的 GAN](https://arxiv.org/abs/1406.2661)，模型以数值传递反馈。三轮盲评和学生毕业是课堂比喻。一次漏判不能证明 GAN 已收敛。
+- 第 14 页参考 Zhu、Park、Isola 和 Efros 的 [CycleGAN](https://junyanz.github.io/CycleGAN/)（2017）。猫和老虎的 36 张图卡由 `tools/cycle-cards.cjs` 绘制，横线帮助比较体型。两组训练图各编号 1–3，两组测试图各编号 4–6。课堂猜图和往返变化均为示意，实际论文结果可见[作者的往返实验](https://taesung.me/cyclegan/2017/03/25/reconstructed-images.html)。训练判别器时使用训练集的真图与生成图，测试集留作评估。
 - 第 26 页双目放大区域取自原讲稿第 64 页，局部按同一条网格线对齐。视频抽帧见 [Agisoft Metashape 手册](https://www.agisoft.com/pdf/metashape_2_3_en.pdf#page=22)。第 28 页图解对照 [NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 的多视角输入和新视角渲染。
 
 ## 图书馆模型与两组 LoRA · Model study and training references
@@ -229,18 +237,21 @@ Knowles 估计约六到八成画中段落有过 AI 参与。这个比例按段�
 
 ## 第 41 页 · 蔡国强与 cAI 的创作过程
 
-**蔡国强《月亮上的画布：为外星人作的计划第 38 号》**。第 41 页展示 [Cai Studio / E.I. Art 的 cAI™ 工作流程](https://caiguoqiang.com/projects/projects-2023/)。[蔡工作室发布的创作记录](https://mailchi.mp/caiguoqiang/aicaipressrelease)说明，第 03 步由蔡国强在镜面上叠入地球图像。「原稿图解」保留原讲稿第 9 页全幅 `cai-workflow`（1600 × 900）。讲稿延伸阅读指向 Getty 委约的另一件作品 [WE ARE（2024）](https://archive.pst.art/en/events/cai)。
+**蔡国强《月亮上的画布：为外星人作的计划第 38 号》**。第 41 页展示 [Cai Studio / E.I. Art 的 cAI™ 工作流程](https://caiguoqiang.com/projects/projects-2023/)。[蔡工作室发布的创作记录](https://mailchi.mp/caiguoqiang/aicaipressrelease)说明，第 03 步由蔡国强在镜面上叠入地球图像。「原稿图解」保留原讲稿第 9 页全幅 `cai-workflow`（1600 × 900）。另见 Getty 委约的另一件作品 [WE ARE（2024）](https://archive.pst.art/en/events/cai)。
 
-原稿右侧从 (829, 0) 开始的 289 × 900 像素图带逆时针旋转 90°，无损保存为 `cai-strip`（900 × 289）。保留原图比例和分隔。第 01 步在图带左边单独排列三幅作品，图带中的四张生成图属于第 02 步。
+原稿右侧从 (829, 0) 开始的 289 × 900 像素图带逆时针旋转 90°，无损保存为 `cai-strip`（900 × 289）。点击图带可看原图。第 01 步在图带左边排列 18 幅作品，图带中的四张生成图属于第 02 步。课件把拍摄和实时反馈移至点燃之前，原稿与图带原文件保留原序。
 
 | 位置 | 作品、图源和处理 |
 | --- | --- |
-| 01 作品档案示例 | 蔡国强在[创作记录](https://www.thepaper.cn/newsDetail_forward_22806977)中提及《外星人基地》构想，`cai-reference` 是该记录中的 1991 年墨稿。另两幅为 1991 年《外星人基地》（`cai-seti`，摄影 Mengjia Zhao）与 2020 年 Peaceful Earth（`cai-earth`，摄影 Wen-You Cai），图源为 [Cai Studio 东京展览图录](https://caiguoqiang.com/projects/projects-2023/ramble-in-the-cosmos-from-primeval-fireball-onward/)。这三张图举例说明作品库的内容。项目方未逐件公布训练样本。 |
+| 01 作品档案示例 | 蔡国强在[创作记录](https://www.thepaper.cn/newsDetail_forward_22806977)中提及《外星人基地》构想，`cai-reference` 是该记录中的 1991 年墨稿。另两幅为 1991 年《外星人基地》（`cai-seti`，摄影 Mengjia Zhao）与 2020 年 Peaceful Earth（`cai-earth`，摄影 Wen-You Cai），图源为 [Cai Studio 东京展览图录](https://caiguoqiang.com/projects/projects-2023/ramble-in-the-cosmos-from-primeval-fireball-onward/)。所有档案图仅举例说明作品库的内容。项目方未逐件公布训练样本。 |
+| 01 装置 | [古根海姆展览档案](https://caiguoqiang.com/projects/projects-2008/i-want-to-believe-srgm/)的 Inopportune: Stage One（David Heald © Solomon R. Guggenheim Foundation）和《草船借箭》（Hiro Ihara / Cai Studio）。[Falling Back to Earth](https://caiguoqiang.com/projects/project-2013/falling-back-to-earth/) 的 Heritage（© Queensland Art Gallery / Gallery of Modern Art）、Head On 和 Eucalyptus（Jon Linkins / QAGOMA）。 |
+| 01 火药与爆破 | [MOCA 展览档案](https://caiguoqiang.com/projects/projects-2012/la-moca/)的 Mystery Circle、Crop Circles，摄影 Joshua White / JWPictures.com，MOCA 提供。[蔡工作室 2015 年记录](https://caiguoqiang.com/projects/projects-2015/)的 Sky Ladder 与 Life is a Milonga。 |
+| 01 早期与近期作品 | [蔡工作室东京展图录](https://caiguoqiang.com/projects/projects-2023/ramble-in-the-cosmos-from-primeval-fireball-onward/)的 Space No. 1、Human Abode（Cai Studio）、Inverted Pyramid on the Moon（André Morin / Fondation Cartier pour l’art contemporain）、Nostalgia for Homeland 与 Frolicking on Ice in the Galaxy（Wen-You Cai）、QMoCA’s Universe（Mengjia Zhao）。 |
 | 生成与叠图 | [蔡工作室英文稿](https://mailchi.mp/caiguoqiang/aicaipressrelease)实验一中的四张图版按原图比例转码。依次为第一轮四幅方案（`cai-suggestions`，1200 × 489）、蔡国强手动叠图（`cai-layer`，1200 × 430）和再次生成的两个倒影（`cai-mirror-a`、`cai-mirror-b`）。第 04、05 步沿用连续图带的模型和照片。 |
 | 现场与反馈 | [蔡工作室供稿的中文记录](https://www.thepaper.cn/newsDetail_forward_22806977)刊登的[点燃瞬间](https://imagecloud.thepaper.cn/thepaper/image/248/625/905.gif)和[拍摄与实时反馈](https://imagecloud.thepaper.cn/thepaper/image/248/625/903.gif)。`cai-flash` 为 960 × 540、1.40 秒，`cai-live` 为 4.64 秒，原宽 563 像素，右侧补 1 像素以便编码。完整静音转码为 25 fps H.264，并保留第一帧作封面。 |
 | 火药屏风 | [《月亮上的画布》七扇屏风全幅](https://caiguoqiang.com/wp-content/uploads/2023/07/2023_Canvas-on-the-Moon_Project-for-Extraterrestrials-No.-38-scaled.jpg)，2023。摄影 Mengjia Zhao，图片由 Cai Studio 提供，`cai-screen` 保留 2048 × 705。 |
 
-## 第 50 页 · 多模态转换图
+## 第 49 页 · 多模态转换图
 
 图中按任务和年份选用技术。2015 至 2025 取当年年底，2026 更新至 12 月 28 日。蓝线按当时的具体任务列出一种或多种方案。箭头上的「+N」表示还有 N 款工具，点选后可逐项比较。每对节点每个方向只画一条箭头。旁白与音乐、短片与实时交互在各自的方向内合并，表中按任务分列。线条的成熟度与是否需要额外步骤按第一项标注。若有可比评测，优先参考对应任务的数据。建筑等缺少统一榜单的任务，重点核对输出格式、实作条件和可用入口。论文日期有时早于所选年份。项目仓库、商用服务和在线榜单可能继续更新。
 
@@ -390,10 +401,13 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 其余灰线覆盖从辐射场或三维高斯渲染静帧与视频、[点云重建曲面](https://www.open3d.org/docs/latest/tutorial/geometry/surface_reconstruction.html)、导出网格顶点、[体素化](https://www.open3d.org/docs/latest/tutorial/geometry/voxelization.html)、[网格与曲面转换](https://docs.mcneel.com/rhino/8/help/en-us/commands/meshtonurb.htm)、矢量图栅格化、运行代码绘制路径或创建模型、网格渲染。直接导出网格顶点得到点云。若要均匀覆盖表面，需要另行采样。将网格面转为曲面片无法直接恢复原有的光滑曲面与控制点。
 
-## 第 52 页 · 视觉技术的分支与交汇
+## 第 51 页 · 视觉与语言模型的分支与交汇
 
-谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段。点选节点可查看说明与原始资料。第 53 页的年表收录了谱系图中的全部节点。
+谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
 
 补充资料包括 [VGG](https://arxiv.org/abs/1409.1556)、[Photo Tourism](https://phototour.cs.washington.edu/)、[COLMAP](https://colmap.github.io/tutorial.html)、[V-JEPA](https://arxiv.org/abs/2404.08471) 和 [V-JEPA 2](https://arxiv.org/abs/2506.09985)。谱系图与年表共用资料链接。年表另收录 [DALL·E 2](https://arxiv.org/abs/2204.06125)。[VGGT 论文第 3、5 页](https://arxiv.org/pdf/2503.11651#page=3)区分了三维点图和各视角中的二维对应点。
 
 [DiT](https://arxiv.org/abs/2212.09748) 结合潜空间扩散和 Transformer。[Sora 技术报告](https://openai.com/index/video-generation-models-as-world-simulators/)描述了时空图块和扩散 Transformer。[Genie 论文](https://arxiv.org/abs/2402.15391)描述了视频编码、隐动作和动态预测。[NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 都利用标定结果合成新视角，两者的场景表示不同。
+
+
+语言模型分支从 [Transformer](https://arxiv.org/abs/1706.03762) 通向 [GPT 系列的语言训练](https://arxiv.org/abs/2005.14165)。[CLIP](https://arxiv.org/abs/2103.00020) 学习图文配对，初版 [LLaVA](https://arxiv.org/abs/2304.08485) 将 CLIP 的视觉编码器接到 Vicuna 语言模型。对照 [GPT-4o 的视觉和音频能力](https://openai.com/index/hello-gpt-4o/)与 [Astra 在 Blender 中审阅渲染的案例](https://developers.openai.com/blog/architectural-visualization-with-astra)时，图中不推断其视觉编码器的来源。[Google Project Astra](https://deepmind.google/models/project-astra/) 是另一项使用 Gemini 的研究。

@@ -305,7 +305,6 @@
       buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===mode)));
       const [,description,title,url]=methods[mode];
       const cite=`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
-      panel.classList.toggle('is-lesson',mode!==0);
       if (mode===1) {
         onHeading(t('GAN 怎么学画砖缝？','How does a GAN learn to draw?'),
           t('练习时，学生给小图补细节，老师猜哪张是真的。','A student adds detail. A teacher tries to spot the fake.'));
@@ -318,23 +317,27 @@
       }
       onHeading();
       const label=t('4 × 4 邻近像素','4 × 4 neighbors');
-      panel.innerHTML=`<div class="sr-source">
+      panel.innerHTML=`<div class="sr-lesson sr-interpolation">
+      <div class="sr-sampling">
+      <div class="sr-source">
         <div class="sr-viewport">
           <button type="button" class="sr-crop is-sampling" aria-label="${drag}">
             <canvas width="900" height="540"></canvas>
           </button>
         </div>
-        <div class="sr-note"><span>${drag}</span><button type="button"></button></div>
+        <div class="sr-note">${drag}</div>
       </div>
       <div class="sr-readout">
         <div class="sr-viewport"><svg viewBox="0 0 472 256" role="img"></svg></div>
-        <div class="sr-note"><span>${label}</span>${cite}</div>
+        <div class="sr-note">${label}</div>
       </div>
-      <p>${description}</p>`;
+      </div>
+      <div class="sr-line"><p>${description}</p><button type="button" class="sr-action"></button>${cite}</div>
+      </div>`;
 
       const crop=panel.querySelector('.sr-crop'), ctx=crop.firstElementChild.getContext('2d');
       const result=panel.querySelector('.sr-readout .sr-viewport').firstElementChild;
-      const toggle=panel.querySelector('.sr-note button');
+      const toggle=panel.querySelector('.sr-action');
       ctx.setTransform(30,0,0,30,0,0);
       function paint() {
         ctx.imageSmoothingEnabled=smooth;

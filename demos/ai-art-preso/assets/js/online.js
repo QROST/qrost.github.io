@@ -38,8 +38,6 @@
     ['energy-model',{id:'BV1MR25zRE2Q',page:1,cid:44821381695}],
     ['deep-traffic',{id:'BV1MR25zREjE',page:1,cid:44821319629}],
     ['block-img2img',{id:'BV1me2VzJETi',page:1,cid:44813387039}],
-    ['room-take-1',{id:'BV1me2VzJEaF',page:1,cid:44813386967}],
-    ['room-take-2',{id:'BV1me2VzJEaF',page:2,cid:44813453913}],
     ['sora-wood',{id:'BV1me2VzJEaF',page:3,cid:44813453807}],
     ['library-lineart',{id:'BV1Ke2VznEBx',page:1,cid:44813386983}],
     ['library-lora',{id:'BV1Ke2VznEBx',page:2,cid:44813453947}],
@@ -86,7 +84,7 @@
         if (muted) params.set('muted','1');
         return 'https://player.bilibili.com/player.html?'+params;
       }
-      case 'vimeo': return original+'?autoplay=1&dnt=1&muted=1&loop=1';
+      case 'vimeo': return original+'?autoplay=1&dnt=1&muted=1';
     }
   }
 
@@ -358,11 +356,21 @@
       if (fullFilm && location.protocol === 'file:') link.click();
       else play(0);
     });
-    picker.addEventListener('change',()=>play(player?.currentTime ?? position));
+    picker.addEventListener('change',()=>{
+      // A selection on the poster is just a preference. A pending request
+      // or active player means the viewer already pressed Play or a cue.
+      if (request) play(player?.currentTime ?? position);
+      else status.hidden = true;
+    });
     for (const cue of fullFilm ? [] : (exhibit.cues || [])) {
       const time = String(Math.floor(cue.time/60)).padStart(2,'0')+':'+
         String(Math.round(cue.time%60*100)/100).replace(/^(\d)(?=\.|$)/,'0$1');
-      const button = el('button',cue.ai?'ctrl-btn ai-cue':'ctrl-btn',time+' '+cue.label);
+      const artwork = exhibit.film === 'coke';
+      const button = el('button',cue.ai?'ctrl-btn ai-cue':'ctrl-btn',artwork ? cue.label : time+' '+cue.label);
+      if (artwork) {
+        button.title = cue.label+' · '+time+(cue.ai?' · AI':'');
+        button.setAttribute('aria-label',button.title);
+      }
       button.type = 'button';
       button.addEventListener('click',()=>{
         if (player instanceof HTMLVideoElement && player.readyState) {

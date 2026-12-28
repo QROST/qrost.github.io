@@ -10,10 +10,10 @@
   }
   const points=[];
   // Y is the branch height. Labels sit above or below a point without altering its year.
-  function point(id,lane,y,label,zh,en,below=false) {
+  function point(id,lane,y,label,zh,en,below=false,anchor='middle') {
     const ref=records.get(id);
     if(!ref)throw new Error('Missing lineage source '+id);
-    points.push({id,lane,x:time(ref.year),year:ref.year,url:ref.url,y,label,zh,en,below});
+    points.push({id,lane,x:time(ref.year),year:ref.year,url:ref.url,y,label,zh,en,below,anchor});
   }
   point('cnn-lenet','perception',63,['早期 CNN','Early CNN'],'卷积核在图像上移动，同一组权重能识别不同位置的笔画。','A convolutional filter recognizes a stroke in different parts of a page.');
   point('alexnet','perception',63,'AlexNet','用更深的卷积网络和 GPU 训练，让机器从手写数字识别走向大规模照片分类。','Deeper convolutional networks trained on GPUs classified photos across a thousand categories.');
@@ -26,11 +26,22 @@
   point('3d-gan','generation',220,'3D-GAN','把生成器和判别器换成三维卷积网络，生成体素形体。','Volumetric convolutions let the generator and discriminator work with 3D shapes.');
   point('cyclegan','generation',272,'CycleGAN','两个方向各做一次图像转换，再检查能否回到原图，因此不要求成对样本。','Two translations run in opposite directions. A round trip checks consistency without paired images.');
   point('biggan','generation',220,'BigGAN','沿着 GAN 的另一条分支，扩大模型和训练批量，按类别生成高分辨率图像。','Scaling the network and batch size enabled high-resolution class-conditional image generation.');
-  point('transformer','language',63,'Transformer','用注意力计算序列中不同位置的联系。后来图像也能切成图块，作为序列处理。','Attention connects positions in a sequence. Patches let images be treated as sequences too.');
+  point('transformer','language',63,'Transformer','用注意力计算序列中不同位置的联系。后来图像也能切成图块，作为序列处理。','Attention connects positions in a sequence. Patches let images be treated as sequences too.',false,'end');
+  point('gpt1','language',-135,'GPT-1','先让 Transformer 读大量文章，练习预测下一个词。再用带答案的例子教它做阅读理解。','A Transformer first learns to predict the next token in books. Labelled examples then teach it tasks such as reading comprehension.');
+  point('gpt2','language',-135,'GPT-2','扩大模型和训练文本的规模。只给一段开头，它就能接着写一篇故事。','A larger model trains on more text. Give it a few opening lines and it can continue the story.');
+  point('gpt3','language',-135,'GPT-3','在问题前放几个示例，它就能照着格式回答新问题。这一轮不用再训练。','A few examples in the prompt show the model how to answer a new question without updating its weights.');
+  point('chatgpt','language',-135,'ChatGPT','最初的 ChatGPT 在 GPT-3.5 上学习人写的对话和对回答的评分，让人可以接着上一句追问。','The original ChatGPT used human demonstrations and rankings to train GPT-3.5 for conversations with follow-up questions.');
+  point('gpt4v','language',-135,'GPT-4V','把照片和问题一起发给 GPT-4。你可以指着画面中的一个细节追问。','Send a photo and a question to GPT-4. You can ask a follow-up about a particular detail in the image.');
+  point('gpt4o-gemini15','language',-135,'GPT-4o','文字、画面和声音交给同一个模型。你可以一边展示草图，一边用语音提问。','One model processes text, images and audio together. Show it a sketch and ask a question aloud.');
+  point('astra-blender','language',-135,'GPT-6 Astra × Blender','OpenAI 的 Astra 在 Codex 里写脚本搭建房子，查看 Blender 渲染图，再改代码调整灯光和摆设。','OpenAI’s Astra scripts a house in Blender, inspects the renders and revises the code in Codex to adjust lighting and props.',true,'end');
+  point('chatgpt-flamingo','language',-75,'Flamingo','把视觉网络接到语言模型上。给几组图片和答案做示范，它就能照样回答下一张图的问题。','Flamingo connects a vision network to a language model. A few example images and answers guide its reply about a new image.');
+  point('llava','language',-75,'LLaVA','一张图先经过 CLIP 的视觉编码器。投影层把图像特征转成 Vicuna 语言模型能读的输入，供它回答问题。','A projection layer maps features from CLIP’s image encoder into inputs that the Vicuna language model can use to answer questions.');
+  point('gemini','language',-15,'Gemini','Google 让同一个模型一起学习文字、图片、声音和视频，可以对照图表和文字回答问题。','Google trained Gemini on text, images, audio and video. It can answer questions by reading a chart alongside its caption.');
+  point('project-astra','language',-15,'Project Astra','Google 基于 Gemini 开发的助手原型。它结合连续画面和语音，能回答你刚刚把眼镜放在哪儿了。','Google’s Gemini-based assistant prototype combines live video and speech. It can recall where you just put your glasses.',false,'start');
   point('vit','language',43,'ViT','把图片切成一串小块，交给 Transformer 做图像分类。','An image becomes a sequence of patches for a Transformer classifier.');
   point('sam','perception',43,'SAM','用 ViT 提取图像特征，再用点或方框指定要分割的物体。','A ViT encodes an image. A prompt such as a point or box selects an object to segment.');
   point('sam2','perception',43,'SAM 2','加入跨帧记忆，把提示式分割从图片扩展到视频。','Memory across frames extends promptable segmentation from stills to video.');
-  point('clip','language',112,'CLIP','用图文配对训练两个编码器。文本编码器使用 Transformer，图像端可用卷积网络或 ViT。','Paired captions and images train two encoders. A Transformer encodes text, and a CNN or ViT encodes images.');
+  point('clip','language',-15,'CLIP','给照片和一组文字，看哪句最匹配。CLIP 用图文配对训练两个编码器，图像端可以使用 ViT。','Which caption matches the photograph? CLIP trains two encoders on image–text pairs. Its image encoder can be a ViT.');
   point('lora','language',183,'LoRA','最初用于适配大型语言模型。冻结原权重，只训练少量低秩矩阵。','Originally for adapting language models, LoRA freezes the original weights and trains small low-rank matrices.');
   point('lora-sd','generation',183,['SD + LoRA','SD + LoRA'],'把 LoRA 用到 Stable Diffusion 上。第 39 页用一批建筑图训练画法。','LoRA can also adapt Stable Diffusion. The example on slide 39 trains on architectural drawings.');
   point('controlnet-lora','generation',280,'ControlNet','给已有扩散模型加入空间条件。第 38 页的线稿指定了主要轮廓的位置。','A spatial condition guides a pretrained diffusion model. On slide 38, lines locate the main edges.');
@@ -56,9 +67,10 @@
   point('genie3','world',566,'Genie 3','延续 Genie 系列，让用户实时控制生成环境里的运动。','The Genie series adds real-time navigation through generated environments.');
   point('genie4','world',566,'Genie 4','在互动环境模拟中引入声音和对话。','This generation of Genie adds sound and conversation to interactive world simulation.',true);
   const edges=[];
-  // A horizontal shared trunk is drawn once before each fork. Dashed paths
-  // indicate a shared technique or input, not descent from a particular checkpoint.
+  // Dashed edges show documented use of a method or input. Dotted edges
+  // compare capabilities without asserting an architectural dependency.
   function edge(from,to,path='',related=false,secondary=false) {edges.push({from,to,path,related,secondary});}
+  function capability(from,to,path='') {edges.push({from,to,path,capability:true});}
   edge('cnn-lenet','deepdream','H135 C185 63 172 11 224 11 H362 C408 11 414 41 456 41',true);
   edge('cnn-lenet','alexnet');
   edge('alexnet','vgg','H320 C366 63 366 102 423 102',true);
@@ -69,13 +81,26 @@
   edge('gan','3d-gan');
   edge('gan','cyclegan','H489 C540 220 536 272 587 272');
   edge('gan','biggan','H492 C533 220 532 242 565 242 H662 C701 242 715 220 760 220');
+  edge('transformer','gpt1','H756 C788 63 756 -135 791 -135');
+  edge('gpt1','gpt2');
+  edge('gpt2','gpt3');
+  edge('gpt3','chatgpt');
+  capability('chatgpt','gpt4v');
+  edge('gpt4v','gpt4o-gemini15');
+  capability('gpt4o-gemini15','astra-blender');
+  capability('gpt3','chatgpt-flamingo','H1020 C1072 -135 1076 -75 1132 -75');
+  edge('clip','llava','H1110 C1174 -15 1194 -75 1242 -75',true);
+  capability('llava','gpt4o-gemini15','H1304 C1326 -75 1314 -135 1338 -135');
+  capability('chatgpt-flamingo','gemini','C1210 -75 1212 -15 1246 -15');
+  edge('gemini','project-astra','',true);
   edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
   edge('sam','sam2');
-  edge('transformer','clip','H795 C855 63 865 112 924 112',true);
+  edge('transformer','clip','H795 C855 63 865 -15 924 -15',true);
+  edge('vit','clip','C1031 43 1030 -15 1064 -15',true);
   edge('transformer','lora','H785 C849 63 846 183 919 183',true);
   edge('lora','lora-sd');
-  edge('clip','stable-diffusion','H1110 C1150 112 1137 236 1152 250',true);
+  edge('clip','stable-diffusion','C1143 -15 1143 134 1119 173 C1101 202 1084 208 1084 223 C1084 247 1101 255 1126 255',true);
   edge('vae','ldm','',true);
   edge('diffusion-2015','ddpm');
   edge('ddpm','ldm','C1039 388 1039 326 1060 326');
@@ -101,7 +126,9 @@
   edge('genie3','genie4');
   // Route rendering follows below.
   const ids = new Map(points.map(p=>[p.id,p]));
-  const X=1600,Y=711;
+  // Language rows sit above the image branches. Preserve the year axis
+  // and the original drawing coordinates for the remaining branches.
+  const X=1600,top=-177,bottom=711;
   const color = lane=>'var(--lane-'+lane+')';
   const problemList=history.problems||[];
   function mount(body,en,options={}) {
@@ -128,19 +155,20 @@
       option.value=value;option.textContent=text;problemSelect.append(option);
     }
     const legend=html('div','lineage-key','',bar);
-    html('span','',t('方法延续或分支','Extension or branch'),legend);
+    html('span','',t('方法延续或分支','Extension'),legend);
     html('span','',t('借用技术或输入','Shared method or input'),legend);
+    html('span','',t('相近能力','Similar skills'),legend);
     const detail=html('div','lineage-detail','',bar);
     detail.setAttribute('aria-live','polite');
     const credit=html('a','lineage-source',t('资料 ↗','Source ↗'),bar);
     credit.target='_blank';credit.rel='noopener noreferrer';credit.hidden=true;
     const view=html('div','lineage-view','',wrap);
-    const svg=draw('svg',{viewBox:'0 0 '+X+' '+Y,role:'group','aria-label':t('技术谱系图，按年份从左至右排列','Technology tree by year, from left to right')},view);
+    const svg=draw('svg',{viewBox:[0,top,X,bottom-top].join(' '),role:'group','aria-label':t('技术谱系图，按年份从左至右排列','Technology tree by year, from left to right')},view);
     const guides=draw('g',{'aria-hidden':true},svg);
     const yearList=[1989,2006,...Array.from({length:15},(_,i)=>i+2012)];
     for(const year of yearList){
       const x=time(year);
-      draw('line',{x1:x,x2:x,y1:6,y2:668,class:'lineage-guide'},guides);
+      draw('line',{x1:x,x2:x,y1:top+6,y2:668,class:'lineage-guide'},guides);
       draw('line',{x1:x,x2:x,y1:664,y2:678,class:'lineage-tick'},guides);
       draw('text',{x,y:703,'text-anchor':'middle',class:'lineage-year'},guides,year);
     }
@@ -148,12 +176,12 @@
     const lines=draw('g',{'aria-hidden':true},svg);
     const routeElements=edges.map(e=>{
       const a=ids.get(e.from),b=ids.get(e.to);
-      const g=draw('g',{class:'lineage-route'+(e.related?' related':'')+(e.secondary?' secondary':''),'data-from':a.id,'data-to':b.id},lines);
+      const g=draw('g',{class:'lineage-route'+(e.related?' related':'')+(e.secondary?' secondary':'')+(e.capability?' capability':''),'data-from':a.id,'data-to':b.id},lines);
       g.style.color=color(e.related?a.lane:b.lane);
       const d='M'+a.x+' '+a.y+e.path+'L'+(b.x-16)+' '+b.y;
       draw('path',{d,class:'lineage-buffer'},g);
       draw('path',{d,class:'lineage-stroke'},g);
-      draw('path',{d:'M'+(b.x-22)+' '+(b.y-5)+'l10 5 -10 5z',fill:'currentColor'},g);
+      if(!e.capability)draw('path',{d:'M'+(b.x-22)+' '+(b.y-5)+'l10 5 -10 5z',fill:'currentColor'},g);
       return g;
     });
     const labels=draw('g',{'aria-hidden':true},svg);
@@ -163,13 +191,16 @@
       draw('line',{x1:x,x2:x+22,y1:y-6,y2:y-6,stroke:'currentColor','stroke-width':4},g);
       draw('text',{x:x+32,y},g,t(zh,eng));
     }
+    tag(36,-129,'language','大语言模型 · LLM','Large language models · LLM');
+    tag(36,-60,'language','视觉语言模型 · VLM','Vision-language models · VLM');
     tag(36,220,'generation','对抗生成','Adversarial training');
     tag(36,359,'generation','扩散与控制','Diffusion & control');
     tag(36,433,'spatial','三维重建','3D reconstruction');
     tag(36,628,'world','世界模型','World models');
     tag(36,126,'perception','图像识别与风格','Recognition & style');
-    tag(1373,125,'language','注意力与图文','Attention & text');
     const tips=[
+      [390,-129,'预测下一个词 → 读示例 → 多轮对话','Next-token prediction → examples → dialogue'],
+      [390,-60,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
       [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels'],[742,278,'无配对转换','Unpaired translation'],
       [773,246,'大规模训练','Scaling up'],[1290,286,'线稿控制','Line control'],[1290,189,'小样本适配','Adaptation'],
       [1382,394,'视频生成','Video synthesis']
@@ -184,9 +215,11 @@
       g.style.setProperty('--tone',color(p.lane));
       draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
-      draw('text',{x:p.x,y:p.y+(p.below?31:-15),'text-anchor':'middle'},g,name);
+      const textX=p.anchor==='end'?Math.min(p.x+40,X-10):p.anchor==='start'?p.x-14:p.x;
+      draw('text',{x:textX,y:p.y+(p.below?31:-15),'text-anchor':p.anchor},g,name);
       const targetWidth=Math.max(56,Math.min(196,Array.from(name).reduce((n,c)=>n+(/[\u4e00-\u9fff]/.test(c)?21:12),8)));
-      draw('rect',{x:p.x-targetWidth/2,y:p.y-(p.below?11:37),width:targetWidth,height:50,rx:6,class:'lineage-hit'},g);
+      const hitX=p.anchor==='end'?textX-targetWidth:p.anchor==='start'?textX:p.x-targetWidth/2;
+      draw('rect',{x:hitX,y:p.y-(p.below?11:37),width:targetWidth,height:50,rx:6,class:'lineage-hit'},g);
       const choose=()=>select(selected===p.id?null:p.id);
       g.addEventListener('click',choose);
       g.addEventListener('keydown',ev=>{
@@ -245,6 +278,8 @@
       problemSelect.value=problem;
       const keep=new Set(),routes=new Set();
       points.forEach(p=>{if(records.get(p.id).problem===problem)keep.add(p.id);});
+      // These shared endpoints live under recognition and world models in the appendix.
+      if(problem==='image-to-text')for(const key of ['transformer','vit','astra-blender'])keep.add(key);
       edges.forEach((edge,i)=>{if(keep.has(edge.from)&&keep.has(edge.to))routes.add(i);});
       if(keep.size<=2){
         const near=[];

@@ -39,10 +39,12 @@ DEMO_ASSETS = (
     "assets/css/guidance.css",
     "assets/js/thesis.js",
     "assets/css/thesis.css",
+    "assets/css/spatial-layout.css",
     "assets/js/deck.js",
 )
 EXPECTED_CANONICAL = "https://qrost.github.io/demos/ai-art-preso/"
 WORKS_DIR = DEMO_DIR / "assets/img/works"
+DETAIL_DIR = DEMO_DIR / "assets/img/detail"
 BUNDLED_VIDEO = tuple(DEMO_DIR / "assets/media" / name for name in (
     "ganbreeder.mp4", "ganbreeder-flow.mp4", "energy-model.mp4", "deep-traffic.mp4",
     "ruy-klein-turn.mp4", "cai-flash.mp4", "cai-live.mp4",
@@ -50,6 +52,10 @@ BUNDLED_VIDEO = tuple(DEMO_DIR / "assets/media" / name for name in (
 MAX_WEBP_BYTES = 350 * 1024
 # Include the published cAI studies, archival works and film posters.
 MAX_WORKS_TOTAL_BYTES = 24 * 1024 * 1024
+# Separate budget for responsive and on-demand detail plates. They do not
+# participate in the slide or print preload.
+MAX_DETAIL_BYTES = 8 * 1024 * 1024
+MAX_DETAIL_TOTAL_BYTES = 10 * 1024 * 1024
 FORBIDDEN_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".avif", ".bmp", ".tiff", ".pdf", ".mp4", ".mov", ".webm"}
 # Avoid publishing the excluded client and project names in the checker itself.
 # Each entry records the length and SHA-256 of a lower-case ASCII substring.
@@ -216,7 +222,7 @@ def validate() -> list[str]:
     if video_total > 24 * 1024 * 1024:
         errors.append("bundled videos exceed 24 MiB")
 
-    works_total = 0
+    works_total = detail_total = 0
     for path in (DEMO_DIR / "assets").rglob("*"):
         if not path.is_file():
             continue
@@ -224,13 +230,20 @@ def validate() -> list[str]:
         if ext in FORBIDDEN_IMAGE_EXTS and path not in BUNDLED_VIDEO:
             errors.append(f"unexpected binary asset in assets/: {path.relative_to(REPO_ROOT)}")
         elif ext == ".webp":
-            if path.parent != WORKS_DIR:
-                errors.append(f"WebP asset must live under assets/img/works/: {path.relative_to(REPO_ROOT)}")
             size = path.stat().st_size
+            if path.parent == DETAIL_DIR:
+                detail_total += size
+                if path.is_symlink() or size > MAX_DETAIL_BYTES:
+                    errors.append(f"Linked or oversized detail plate: {path.name}")
+                continue
+            if path.parent != WORKS_DIR:
+                errors.append(f"Unexpected WebP location: {path.relative_to(REPO_ROOT)}")
             works_total += size
             if size > MAX_WEBP_BYTES:
                 errors.append(f"WebP exceeds {MAX_WEBP_BYTES // 1024} KB: {path.name} ({size // 1024} KB)")
 
+    if detail_total > MAX_DETAIL_TOTAL_BYTES:
+        errors.append(f"Detail plates exceed {MAX_DETAIL_TOTAL_BYTES // 1024} KB")
     if works_total > MAX_WORKS_TOTAL_BYTES:
         errors.append(f"assets/img/works/ total exceeds {MAX_WORKS_TOTAL_BYTES // 1024} KB ({works_total // 1024} KB)")
 

@@ -66,9 +66,13 @@
 
   function catPrint(id) {
     // Reuse each drawing exactly as it appears in the student's or teacher's album.
-    const tones={'1':'#192c38','2':'#c67839','3':'#7c6d5c','4':'#84422e','5':'#445969','6':'#c67839',B:'#775247',C:'#364c59'};
+    const tones={
+      '1':'#192c38','2':'#c67839','3':'#7c6d5c','4':'#84422e','5':'#445969','6':'#c67839',
+      '7':'#624448','8':'#a25c35','9':'#324553','10':'#405561','11':'#805342','12':'#a57041',
+      B:'#775247',C:'#364c59'
+    };
     if (id==='A') return cat(2);
-    const flip=['2','4','6','C'].includes(id);
+    const flip=['2','4','6','8','11','12','C'].includes(id);
     const sitting=cat(id==='B'?3:0).replaceAll('#192c38',tones[id]);
     const stripes='<path d="M173 91l12 16M202 87l1 17M228 90l-7 14" stroke="#ffe0b0" stroke-width="9" stroke-linecap="round"/>';
     const bib='<path d="M167 183Q200 208 230 185Q214 222 186 259Z" fill="#fff7e6"/>';
@@ -78,9 +82,9 @@
       <path d="M208 280l10 2m13 0 11-3m-21 10h7m-103-31 9 11m9-11 7 11" stroke="#fff7e6" stroke-linecap="round" stroke-width="4" fill="none"/>
     </g>`;
     return `<g transform="${flip?'translate(310 0) scale(-1 1)':''}">
-      ${['3','6'].includes(id)?sleeping:sitting}
-      ${['4','5','B','C'].includes(id)?stripes:''}
-      ${['2','5','C'].includes(id)?bib:''}
+      ${['3','6','9','12'].includes(id)?sleeping:sitting}
+      ${['4','5','7','8','10','11','B','C'].includes(id)?stripes:''}
+      ${['2','5','8','10','11','C'].includes(id)?bib:''}
     </g>`;
   }
 
@@ -108,19 +112,19 @@
       <path d="M134 169h37l-10-9m10 9-10 9" stroke="#a44b2c" stroke-width="4" fill="none"/>`;
     const steps=[
       [train,'',t('我看 1、2、3 号，学学猫坐着和趴着的样子。','I study cats 1, 2 and 3. How do they sit or lie down?'),
-       t('我用另外三张评图。我的猫是 4、5、6 号。','I have three different cats for the critique. Mine are 4, 5 and 6.')],
+       t('我每次换三张没看过的猫。先用 4、5、6 号。','I’ll use three fresh cats each round, starting with 4, 5 and 6.')],
       [cat(1),t('起笔','First mark'),t('我从一团墨开始画。画完的 A 已经交给老师了。','I started with an ink blot. I’ve handed in drawing A.'),
        t('四张画的编号都遮住了。哪张和另外三张差得最远？','All four labels are hidden. Which cat looks the least like the others?')],
       [cat(2)+outline,'A',t('我的猫怎么像个毛球？我得回去看看猫的腿。','My cat looks like a ball of fur. I’ll look at the legs again.'),
        t('我一眼就认出了 A。耳朵像猫，背和前腿却连成了一团。','I spotted A. The ears look right, but the back and legs form one big blob.')],
       [train,'',t('再看 1、2 号。背是弯的，前腿是直的。我照着画了 B。','Back to 1 and 2. Curved backs, straight front legs. I tried that in B.'),
-       t('我还是用 4、5、6 号。这次哪张是学生画的？','I’m using the same three examples. Which cat did the student draw this time?')],
+       t('上次的猫我都记得了。这次换 7、8、9 号，哪张是 B？','I remember the last three. Let’s mix B in with cats 7, 8 and 9.')],
       [catPrint('B'),'B',t('我画的是 B。这回能看出它坐着了！','I drew B. Now you can tell it’s sitting down!'),
-       t('我猜的是 5 号，猜错了。再看 B，它的尾巴呢？','I picked 5 and got it wrong. Looking again, where’s B’s tail?')],
+       t('我挑中了 B。它的背和前腿都有了，可尾巴去哪儿了？','I spotted B. The back and legs look right, but where’s the tail?')],
       [drafts,t('前两稿　A → B','Earlier drawings · A → B'),t('这是我前两次画的猫。我又画了一张 C。','Here are my first two tries. I’ve drawn a third cat, C.'),
-       t('换你来评图。哪张是 C？你看的是耳朵、背，还是尾巴？','Your turn. Which is C? Did you look at the ears, the back or the tail?')]
+       t('我没挑出 C，这位同学可以毕业了！换你找找看。','I missed C. My student can graduate! Can you find it?')]
     ];
-    const rounds=[['4','A','5','6'],['5','6','4','B'],['C','4','6','5']];
+    const rounds=[['4','A','5','6'],['8','9','7','B'],['C','10','12','11']];
     const rooms=[false,true].map(teacher=>{
       const figure=document.createElement('figure');
       figure.className='critique-side';
@@ -174,12 +178,16 @@
         return;
       }
       desk.removeAttribute('aria-label');
-      const caption=t('测试集 4、5、6','Test set 4, 5, 6')+' + '+letter;
+      const refs=rounds[round].filter(id=>id!==letter).sort((a,b)=>Number(a)-Number(b));
+      const caption=t('测试集 '+refs.join('、'),'Test set '+refs.join(', '))+' + '+letter;
       group.setAttribute('aria-label',caption);
       desk.querySelector('.ink-drawing').innerHTML=`<text x="155" y="56" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="600" fill="#21655b">${caption}</text>`;
       const chosen=pick?.step===step?pick.id:null;
       pick=null;
-      if (final) report.textContent=chosen==='C'?t('你找到了 C！这次是哪一笔让你认出来的？','You spotted C! What gave it away?'):t(`你选了 ${chosen} 号。学生画的是 C，看看这两只猫的尾巴。`,`You chose ${chosen}. The student drew C. Compare their tails.`);
+      if (final) {
+        const verdict=chosen==='C'?t('你找到了 C！','You found C! '):t(`你选了 ${chosen} 号。`,`You chose ${chosen}. `);
+        report.textContent=verdict+t('我选了 11 号，没认出 C。学生毕业啦！','I chose 11 and missed C. My student graduates!');
+      }
       cards.forEach((button,i)=>{
         const id=rounds[round][i];
         button.dataset.example=id;
@@ -200,41 +208,44 @@
   // The left and right columns stay fixed. Middle pictures explain changing duties.
   function cycle(host,copy,en,state,zoom,next) {
     const t=(cn,us)=>en?us:cn;
-    const roles=[t('马 → 斑马','Horse → zebra'),t('辨斑马','Judge zebras'),t('斑马 → 马','Zebra → horse'),t('辨马','Judge horses')];
-    const animals=[t('马','Horse'),t('斑马','Zebra')];
+    const roles=[t('猫 → 老虎','Cat → tiger'),t('辨老虎','Judge tigers'),t('老虎 → 猫','Tiger → cat'),t('辨猫','Judge cats')];
+    const animals=[t('猫','Cat'),t('老虎','Tiger')];
     const art=['A','B'],authors=['G','F'];
     const lines=[
-      t('左边两位学生各拿一套训练照，右边两位老师各拿一套测试照。','Each student gets a training set. Each teacher gets a separate test set.'),
-      t('哪张斑马图是 G 画的？点一张，看看老师怎么说。','Which zebra did G draw? Pick one to hear the critique.'),
+      t('学生每轮换一张训练图。老师拿着 4、5、6 号做对照。','New drawing each round. Teachers compare it with 4–6.'),
+      t('哪只老虎是 G 画的？点一张，揭晓答案。','Which tiger did G draw? Pick one to find out.'),
       '',
-      t('G 把斑马 A 交给 F。比一比两匹马的姿势。','G passes A to F. Compare the two horses’ poses.'),
-      t('哪张马图是 F 画的？点一张，看看老师怎么说。','Which horse did F draw? Pick one to hear the critique.'),
+      t('比较起点和终点，两只猫的姿势一样吗？','Does the cat come back in the same pose?'),
+      t('哪只猫是 F 画的？点一张，揭晓答案。','Which cat did F draw? Pick one to find out.'),
       '',
-      t('F 把马 B 交给 G。画回来的斑马，条纹还一样吗？','F passes B to G. Do the stripes come back in the same places?'),
-      t('把原图和画回来的图并排看。哪一处变得最多？','Compare the original and the round trip. What changed most?'),
-      t('用测试集的照片跑一次往返。模型已经训练完了。','Run a test photo through both trained models and back.')
+      t('看画回来的老虎，尾巴和头的角度变了吗？','Did the tail or head tilt change on the return trip?'),
+      t('左右是起点和终点，中间是两位学生互相传递的画。','The students swap the middle drawings. Compare the ends.'),
+      t('这次从两位老师手里的图出发，学生练习时没见过它们。','Try a drawing the students never saw during practice.')
     ];
     const clues=[
-      [t('A 的背几乎全白，条纹只画到了脖子。','A has a nearly white back. The stripes stop at the neck.'),
-       t('A 的鼻尖有了细条纹。再找找，两只眼睛在哪儿？','A has fine stripes on its nose. Can you find both eyes?'),
-       t('看看 A 的车窗里，连人的头发上也长出了条纹！','Look inside the car in A. Even the person’s hair has stripes!')],
-      [t('B 的脸已经是棕色了，两条前腿上还留着白纹。','B has a brown face, but white stripes remain on its front legs.'),
-       t('B 的脖子上还留着几道粗黑的斑马纹。','A few thick black zebra stripes remain on B’s neck.'),
-       t('B 站得很远，几乎看不见条纹了。这次我也拿不准。','B is far away. I can hardly see any stripes. This one is tricky.')]
+      [t('A 只换了两只圆耳朵，还是一只小灰猫。','A has round ears but still looks like a small grey cat.'),
+       t('A 长大了，背上有虎纹，脸和尾巴还是灰猫的。','A grew stripes on its back but kept a grey cat’s face and tail.'),
+       t('A 有了老虎的个头，脸和尾巴上也长出了虎纹。','A now has a tiger’s size, striped face and ringed tail.')],
+      [t('B 只换了两只尖耳朵，橙色的虎纹还在。','B has pointed ears but still wears a tiger’s orange coat.'),
+       t('B 变小了，背也变灰了，脸和尾巴上还有虎纹。','B is smaller and grey, but the face and tail still have stripes.'),
+       t('B 变成了黑白小猫，脸和尾巴上的虎纹也消失了。','B looks like a little black and white cat. The stripes are gone.')]
     ];
     function actor(i) {
       const judge=i%2;
-      const badge=judge?'D<sub>'+(i===1?'Z':'H')+'</sub>':i===0?'G':'F';
+      const badge=judge?'D<sub>'+(i===1?'T':'C')+'</sub>':i===0?'G':'F';
+      const references=judge?copy.cycle[i===1?1:0][1]:null;
       return `<div class="cycle-role ${judge?'cycle-judge':'cycle-gen'}">
-        <svg viewBox="0 0 210 238" aria-hidden="true">
+        <div class="cycle-portrait" aria-hidden="true"><svg viewBox="0 0 210 238">
           <rect width="210" height="238" fill="${judge?'#d9e4db':'#f0d6ba'}"/>
-          <g transform="${judge?'translate(210 -41) scale(-1 1)':'translate(0 -41)'}">${artist(judge,i>1)}</g>
+          <g transform="${judge?'translate(204 -44) scale(-.90 .90)':'translate(0 -41)'}">${artist(judge,i>1)}</g>
         </svg>
+        ${judge?`<div class="cycle-deck">${references.map(src=>`<img alt="" src="${src}">`).join('')}</div>`:''}
+        </div>
         <h3><b>${badge}</b>${roles[i]}</h3>
         <span>${judge?t('老师 · 判别器','Discriminator'):t('学生 · 生成器','Generator')}</span></div>`;
     }
     function enlarge(button) {
-      zoom({title:button.getAttribute('aria-label'),meta:'Zhu, Park, Isola & Efros · CycleGAN · 2017',sourceUrl:copy.sources[1].url},button.firstChild.src);
+      zoom({title:button.getAttribute('aria-label'),meta:t('CycleGAN · 课堂示意图','CycleGAN · Teaching illustration')},button.firstChild.src);
     }
     function photo() {
       const button=document.createElement('button');
@@ -253,8 +264,8 @@
     function album(domain,reserved) {
       const stack=document.createElement('div');
       const species=animals[domain];
+      stack.classList.add('cycle-album',reserved?'test-set':'training-set');
       const label=species+' · '+(reserved?t('测试集','Test'):t('训练集','Training'));
-      stack.className='cycle-album';
       const title=document.createElement('strong');
       title.textContent=label;
       copy.cycle[domain][reserved?1:0].forEach((src,index)=>{
@@ -281,7 +292,17 @@
       row.querySelector('.cycle-source').append(source);
       const photos=document.createElement('div');
       photos.className='cycle-collections';
-      photos.append(album(i,false),album(1-i,true));
+      const albums=[album(i,false),album(1-i,true)];
+      row.querySelectorAll('.cycle-role').forEach((seat,index)=>{
+        // The same four assignments remain visible when the albums give way to a critique.
+        const tag=document.createElement('small');
+        tag.className='cycle-assignment';
+        tag.textContent=albums[index].querySelector('strong').textContent;
+        seat.append(tag);
+        seat.setAttribute('role','group');
+        seat.setAttribute('aria-label',seat.querySelector('h3').textContent+' · '+tag.textContent);
+      });
+      photos.append(...albums);
       const board=document.createElement('div');
       board.className='cycle-board';
       board.setAttribute('role','group');
@@ -292,32 +313,38 @@
     });
     const bridge=document.createElement('div');
     bridge.className='cycle-bridge';
-    bridge.innerHTML=`<div class="cycle-exchange" aria-hidden="true"><i>↓</i><i>↑</i></div><p role="status"></p><div class="cycle-picks" role="group" aria-label="${t('换一组照片','Photo set')}"></div>`;
+    bridge.innerHTML=`<div class="cycle-exchange" aria-hidden="true"><i>↓</i><i>↑</i></div><p role="status"></p><div class="cycle-picks" role="group"></div>`;
     host.insertBefore(bridge,rows[1].row);
     const picks=bridge.lastElementChild;
     let step=0;
     for(let n=0;n<3;n++){
       const button=document.createElement('button');
       button.type='button';button.className='ctrl-btn';
-      button.onclick=()=>{state.cycleSample=n;update(step);};
+      button.onclick=()=>{
+        if (step===8) state.cycleTest=n;
+        else state.cycleSample=n;
+        update(step);
+      };
       picks.appendChild(button);
     }
     let picked;
     function update(n) {
       step=n;
-      const index=state.cycleSample??1;
       const side=step>=4?1:0, validation=step===8;
+      const index=(validation?state.cycleTest:state.cycleSample)??0;
       const critique=[1,2,4,5].includes(step),reveal=step===2||step===5;
       const back=step===3||step===6,roundTrip=step>=7;
       const number=validation?4:1;
       bridge.classList.toggle('is-guess',critique);
+      picks.setAttribute('aria-label',validation?t('测试图','Test drawing'):t('训练轮次','Training round'));
       picks.querySelectorAll('button').forEach((el,k)=>{
         el.setAttribute('aria-pressed',String(k===index));
         el.textContent='0'+(number+k);
-        el.title=(validation?t('测试图','Test photo'):t('训练图','Training photo'))+' '+(number+k);
+        el.title=validation?t('测试图 '+(4+k),'Test drawing '+(4+k)):t('第 '+(1+k)+' 轮','Training round '+(1+k));
         el.setAttribute('aria-label',el.title);
       });
-      bridge.querySelector('p').textContent=reveal?clues[side][index]:lines[step];
+      const round=step&&!validation?t(`第 ${index+1} 轮 · `,`Round ${index+1} · `):'';
+      bridge.querySelector('p').textContent=round+(reveal?clues[side][index]:lines[step]);
       bridge.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('is-lit',roundTrip||back&&side===i));
       rows.forEach(({row,input,output,source,caption,cards,board},i)=>{
         const active=critique&&side===i;

@@ -85,31 +85,37 @@
     const windowAt = p => p(80,-14,0);
     const A = 11, B = 45, C = 28;
     const main = project(231,245,35,24,1.2);
-    const views = [project(634,274,A,6,1.21), project(907,274,B,6,1.21),project(907,274,C,6,1.17),project(634,274,C,6,1.17)];
+    const views = [project(634,274,A,6,1.21), project(907,274,B,6,1.21)];
 
     function house(p) {
       const plane = (a,b,c,art) =>
         `<g transform="matrix(${b[0]-a[0]} ${b[1]-a[1]} ${c[0]-a[0]} ${c[1]-a[1]} ${a})">${art}</g>`;
       const poly = (color,...points) => `<polygon points="${points.map(v=>p(...v)).join(' ')}" fill="${color}"/>`;
-      const front = (x,y) => p(x,y,0), side = (z,y) => p(160,y,z);
+      // At positive elevation the nearer end projects lower on the page.
+      // Draw the visible walls, the far roof slope, then the near slope.
+      const rear = p(0,0,100)[1] > p(0,0,0)[1], right = p(160,0,0)[1] > p(0,0,0)[1];
+      const end = (x,y) => p(x,y,rear?100:0), side = (z,y) => p(right?160:0,y,z);
       const arch = (x,w) => `<g transform="translate(${x} 0) scale(${w/36} 1)">
         <path fill="${slate}" d="M-18 94V41a18 18 0 0 1 36 0V94Z"/>
         <path fill="#396469" d="M-15 42H0V94H-15ZM2 47H15V69L2 79Z"/>
         <path d="M-21 94V41a21 21 0 0 1 42 0V94M-23 41H-16M16 41H23" stroke="#fcedd3" stroke-width="4" fill="none"/>
         <path d="M0 24V94M-18 42H18" stroke="#db9964" stroke-width="2"/></g>`;
+      const slope = x => poly(x>80?brick:'#913f2e',[80,-51,-6],[x,4,-6],[x,4,106],[80,-51,106]) +
+        repeat(15,i=>line('M'+p(80,-51,i*7.5-4)+'L'+p(x,4,i*7.5-4),x>80?'#dc7851':'#b95a41',2.2));
+      const eave = rear ? 106 : -6;
       return poly('#30403c30',[-9,95,-10],[170,95,-10],[192,95,124],[26,95,143]) +
         poly('#c2b5a4',[-7,94,-8],[168,94,-8],[168,94,105],[-7,94,105]) +
         plane(side(0,0),side(1,0),side(0,1),`<path fill="#b78062" d="M0 0H100V94H0Z"/>
-          ${arch(26,28)}${arch(74,28)}<path fill="#672a1c55" d="M0 0H100V15H0Z"/>`) +
-        plane(front(0,0),front(1,0),front(0,1),`<path fill="#fae6c5" d="M0 94V0L80-49L160 0V94Z"/>
+          ${right?arch(26,28)+arch(74,28):arch(50,36)}<path fill="#672a1c55" d="M0 0H100V15H0Z"/>`) +
+        plane(end(0,0),end(1,0),end(0,1),`<path fill="#fae6c5" d="M0 94V0L80-49L160 0V94Z"/>
           <path fill="${tan}" d="M0 94V9H160V94Z"/><path fill="#ad6948" d="M0 9H160V14H0Z"/>
+          ${rear?arch(47,36)+arch(113,36):`
           ${[30,80,130].map(x=>arch(x,36)).join('')}
           <circle cx="80" cy="-14" r="13" fill="${tan}"/>${dot(80,-14,10,slate)}
-          <path d="M70 -14H90M80 -24V-4" stroke="#d89868" stroke-width="1.7"/>`) +
-        poly('#813821',[-7,4,-6],[80,-51,-6],[167,4,-6],[167,9,-6],[80,-46,-6],[-7,9,-6]) +
-        poly(brick,[80,-51,-6],[167,4,-6],[167,4,106],[80,-51,106]) +
-        repeat(15,i=>line('M'+p(80,-51,i*7.5-4)+'L'+p(167,4,i*7.5-4),'#dc7851',2.2)) +
-        line('M'+p(-7,4,-6)+'L'+p(80,-51,-6)+'L'+p(167,4,-6),'#e38d66',3) +
+          <path d="M70 -14H90M80 -24V-4" stroke="#d89868" stroke-width="1.7"/>`}`) +
+        slope(right?-7:167) + slope(right?167:-7) +
+        poly('#813821',[-7,4,eave],[80,-51,eave],[167,4,eave],[167,9,eave],[80,-46,eave],[-7,9,eave]) +
+        line('M'+p(-7,4,eave)+'L'+p(80,-51,eave)+'L'+p(167,4,eave),'#e38d66',3) +
         line('M'+p(80,-51,-6)+'L'+p(80,-51,106),'#eb976c',4);
     }
     function cloud(p) {
@@ -124,6 +130,53 @@
         [30,80,130].map(x=>repeat(11,i=>dot(...p(x+18*Math.cos(i*Math.PI/10),41-18*Math.sin(i*Math.PI/10),0),1.7,'#fcedd3'))+
           [-18,18].map(dx=>span([x+dx,41,0],[x+dx,94,0],10,'#fcedd3')).join('')).join('') +
         repeat(10,i=>dot(...p(80+10*Math.cos(i*.628),-14+10*Math.sin(i*.628),0),1.8,'#ffdf65'));
+    }
+    if (phase===2) {
+      const title=t('环绕一周的视角','Views around the house');
+      const heading=t('在 A 和 B 之间补出 C','Render C between A and B');
+      const note=t('换个角度，圆窗和拱门也要对得上。','The window and arches must agree across views.');
+      const trio = [[A,'A',copper],[C,'C',blue],[B,'B',copper]];
+      const photo = (angle,mark) => {
+        const p = project(98,157,angle,6,.87);
+        return '<path fill="#c5dcd9" d="M0 0H196V182H0Z"/><path fill="#e8ddc7" d="M0 139H196V182H0Z"/>' +
+          house(p) + (mark?ring(...windowAt(p),13):'');
+      };
+      // The three nearest stations share their azimuths with the large frames.
+      const angles = [-166,-146,-117,-92,-67,-42,A-C,0,B-C,42,67,92,117,146,166];
+      const orbitPhotos = angles.map(offset=>{
+        const angle = (C+offset+360)%360;
+        const x = Math.round(209+178*Math.sin(rad(offset)));
+        const y = Math.round(218+137*Math.cos(rad(offset)));
+        const focus = trio.find(([a])=>a===angle);
+        return `<g data-angle="${angle}" transform="translate(${x} ${y})">
+          <svg x="-22" y="-20" width="44" height="40" viewBox="0 0 196 182" overflow="hidden">${photo(angle,false)}</svg>
+          <rect x="-22" y="-20" width="44" height="40" fill="none" stroke="${focus?focus[2]:'var(--line)'}" stroke-width="${focus?3:1}"/>
+          ${focus?text(0,45,focus[1],21,focus[2]):''}</g>`;
+      }).join('');
+      const frames = trio.map(([angle,name,color],i)=>{
+        const label = i===1 ? t('合成 C','Rendered C') : t('实拍 '+name,'Photo '+name);
+        return `<g data-view="${name}" data-angle="${angle}" transform="translate(${i*207+5} 0)">
+          ${text(98,87,label,21,color)}
+          <svg y="107" width="196" height="182" viewBox="0 0 196 182" overflow="hidden">${photo(angle,true)}</svg>
+          <rect y="107" width="196" height="182" fill="none" stroke="${color}" stroke-width="${i===1?4:1.5}"/>
+          ${text(98,324,angle+'°',20,color)}</g>`;
+      }).join('');
+      return `<svg xmlns="http://www.w3.org/2000/svg" class="diagram-svg capture-fit" role="img" viewBox="0 0 1060 424" preserveAspectRatio="xMidYMin meet">
+        <title>${esc(title+' · '+heading)}</title><desc>${esc(note)}</desc>
+        <g class="capture-ring">
+          ${text(209,32,title,23)}
+          <ellipse cx="209" cy="218" rx="178" ry="137" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+          <rect class="cloud-ground" x="109" y="128" width="200" height="165" fill="var(--surface)"/>
+          <g class="cloud-samples">${cloud(project(209,267,C,15,.9))}</g>
+          ${text(209,314,t('稀疏点云','Sparse point cloud'),18)}
+          ${orbitPhotos}
+        </g>
+        <g class="capture-triptych" transform="translate(440 0)">
+          ${text(310,32,heading,23)}
+          ${frames}
+          ${text(310,388,note,20)}
+        </g>
+      </svg>`;
     }
     // Camera azimuths agree with the viewing directions in the two frames.
     const station = (angle,lift=0) => [231+205*Math.sin(rad(angle-35)),245-lift+83*Math.cos(rad(angle-35))].map(Math.round);
@@ -143,28 +196,24 @@
       const d = 'M'+station(from)+'L'+windowAt(main);
       return line(d,'#2b3433',4)+line(d,'#ffe455',2);
     };
-    const card = (i,p,points) => {
+    const card = (i,p) => {
       const x=508+i*273;
-      return `<svg x="${x}" y="62" width="252" height="255" viewBox="${x} 62 252 255" overflow="hidden"><rect x="${x}" y="62" width="252" height="255" fill="${points?'#182b2f':'#c5dcd9'}"/>` +
-        (points ? cloud(p) : `<path fill="#e8ddc7" d="M${x} 245h252v72h-252Z"/>`+house(p)) +
+      return `<svg x="${x}" y="62" width="252" height="255" viewBox="${x} 62 252 255" overflow="hidden"><rect x="${x}" y="62" width="252" height="255" fill="#c5dcd9"/>` +
+        `<path fill="#e8ddc7" d="M${x} 245h252v72h-252Z"/>`+house(p) +
         (phase===1 ? ring(...windowAt(p),17) : '')+'</svg>';
     };
     const left = [
       t('绕一圈，再换高度补拍','Circle the subject at two heights'),
-      t('从两处看同一扇圆窗','One window, two viewpoints'),
-      t('走到两次拍摄之间','Move between the two shots')
+      t('从两处看同一扇圆窗','One window, two viewpoints')
     ];
     const right = [
       t('相邻照片要拍到同一片立面','Keep part of the façade in both shots'),
-      t('找出两张照片里的同一点','Match a detail across the two views'),
-      t('根据机位合成新视角','Render a view between A and B')
+      t('找出两张照片里的同一点','Match a detail across the two views')
     ];
     const note = [
       t('正面的三道拱门在两个视角下都可见。','The three arches on the façade appear in both views.'),
-      t('匹配许多这样的细节，估计相机的位置和朝向。','Many matches help locate and orient the cameras.'),
-      t('相机没在 C 拍过。两种方法都能从这里合成画面。','Both methods can render C, where no photo was taken.')
+      t('匹配许多这样的细节，估计相机的位置和朝向。','Many matches help locate and orient the cameras.')
     ];
-    const render = phase===2;
     return [
       '<svg xmlns="http://www.w3.org/2000/svg" class="diagram-svg" role="img" viewBox="0 0 1060 424">',
       '<title>'+esc(left[phase]+' · '+right[phase])+'</title>',
@@ -175,12 +224,11 @@
       orbit(0,false),orbit(56,false),house(main),orbit(56,true),orbit(0,true),
       phase===1 ? ray(A)+ray(B)+ring(...windowAt(main),17) : '',
       tag(...station(A),'A',copper),tag(...station(B),'B',copper),
-      render ? tag(...station(C),'C',blue) : '',
       line('M74 394h26',copper,3),text(110,400,t('低机位','Lower'),17,ink,'start'),
       line('M259 394h26',teal,3),text(295,400,t('高机位','Higher'),17,ink,'start'),
-      card(0,render?views[3]:views[0],render),card(1,render?views[2]:views[1],false),
-      text(634,350,render?t('稀疏点云','Sparse point cloud'):t('机位 A','Camera A'),20,render?ink:copper),
-      text(907,350,render?t('新视角 C','New view C'):t('机位 B','Camera B'),20,render?blue:copper),
+      card(0,views[0]),card(1,views[1]),
+      text(634,350,t('机位 A','Camera A'),20,copper),
+      text(907,350,t('机位 B','Camera B'),20,copper),
       text(770,400,note[phase],17),
       '</svg>'
     ].join('');

@@ -13,7 +13,7 @@ require('../assets/js/diagrams.js');
 const {slides} = window.AI_ART_PRESO_DECK;
 const {lanes,nodes} = window.AI_ART_PRESO_TIMELINE;
 const diagrams = window.AI_ART_PRESO_DIAGRAMS;
-const pathCredits=fs.readFileSync('CREDITS.md','utf8').split('## 第 50 页 · 多模态转换图')[1].split('## 第 52 页')[0];
+const pathCredits=fs.readFileSync('CREDITS.md','utf8').split('## 第 49 页 · 多模态转换图')[1].split('## 第 51 页')[0];
 const pathYears=['Pre',...Array.from({length:12},(_,i)=>String(i+2015))];
 let prior=[];
 for(const year of pathYears){
@@ -109,7 +109,7 @@ const chapters = {
   studio: 'depth-human-vs-ai cave-views depth-cave-and-print aerial deep-hallucination-video hall-frames',
   space: 'photogrammetry-limit sam capture-views three-gen-3d splat feedforward-3d vqgan-clip-venice',
   language: 'energy-model latent-diffusion carved-rooms blocks stable-diffusion controlnet lora-studio multimodal-web cai-guo-qiang',
-  film: 'masterpiece sora-rooms sora',
+  film: 'masterpiece sora',
   world: 'deep-traffic world-model-def lingbot world-model-tracks astra-blender multimodal-paths problem-map tech-lineage timeline-appendix'
 };
 assert.deepEqual(slides.map(s => [s.act.id, s.id]),
@@ -118,17 +118,17 @@ const byId = new Map(slides.map(s => [s.id, s]));
 const {problems,problemGroups} = window.AI_ART_PRESO_TIMELINE;
 assert.equal(typeof window.AI_ART_PROBLEMS.mount,'function');
 const {leaves} = window.AI_ART_PROBLEMS;
-assert.equal(leaves.length,31);
-assert.equal(slides.length,53);
+assert.equal(leaves.length,32);
+assert.equal(slides.length,52);
 for (const lang of ['zh','en']) {
   const cai=byId.get('cai-guo-qiang')[lang];
   assert.equal(cai.exhibit.src,'assets/img/works/cai-strip.webp');
   assert.equal(cai.archiveDiagram.src,'assets/img/works/cai-workflow.webp');
-  assert.equal(cai.collection.length,3);
+  assert.equal(cai.collection.length,18);
   assert.deepEqual(cai.tabs.map(t=>t.id),['process','layers','footage','screen']);
   for (const film of cai.tabs[2].exhibits) assert.ok(fs.existsSync('assets/media/'+film.clip+'.mp4'));
-  assert.deepEqual(cai.steps.map(step=>step.position),[52,172,284,375,465,597,743,899]);
-  assert.deepEqual(slides[49][lang].eras.map(item=>item.year),pathYears);
+  assert.deepEqual(cai.steps.map(step=>step.position),[75,218,330,421,511,627,783,975]);
+  assert.deepEqual(byId.get('multimodal-paths')[lang].eras.map(item=>item.year),pathYears);
 }
 for (const lang of ['zh','en']) {
   const {seed,birds} = byId.get('sketch-rnn')[lang];
@@ -136,8 +136,8 @@ for (const lang of ['zh','en']) {
     Array.from({length:10},(_,i)=>'assets/img/works/sketch-bird-'+i+'.webp'));
 }
 for (const [page,id,tabs] of [
-  [17,'biggan-morph',['breeder','breeder','memory']],
-  [45,'deep-traffic',['traffic','traffic-frames']]
+  [17,'biggan-morph',['memory','breeder','breeder']],
+  [44,'deep-traffic',['traffic','driving','driving','driving']]
 ]) {
   assert.equal(slides[page-1].id,id);
   for (const lang of ['zh','en']) assert.deepEqual(slides[page-1][lang].tabs.map(t=>t.study),tabs);
@@ -152,7 +152,7 @@ for (const lang of ['zh','en']) {
   assert.equal(levels.length,timber[2].pictures.length-1);
   assert.ok(levels.every(n=>Number.isInteger(n) && n>0 && n<100));
   assert.deepEqual(byId.get('latent-diffusion')[lang].tabs.map(t=>t.id),['museum','court','loquat']);
-  const [original,flow] = slides[16][lang].tabs;
+  const [,original,flow] = slides[16][lang].tabs;
   assert.equal(flow.exhibit.film,'ganbreeder-flow');
   assert.equal(original.exhibit.film,'ganbreeder');
   assert.equal(original.frameRate,10);
@@ -168,6 +168,7 @@ assert.equal(new Set(leaves.map(l=>l.id)).size,leaves.length);
 for(const l of leaves){
   assert.ok(problems.some(p=>p.id===l.problem),'Leaf problem missing '+l.id);
   assert.ok(slides.some(s=>s.id===l.slide),'Leaf slide missing '+l.id);
+  if(l.tab) for(const lang of ['zh','en']) assert.ok(byId.get(l.slide)[lang].tabs.some(tab=>tab.id===l.tab),l.id);
   assert.ok(['work','obs'].includes(l.kind) && l.pages && l.zh && l.en,'Invalid leaf '+l.id);
 }
 for(const p of problems) assert.ok(leaves.some(l=>l.problem===p.id),'No tree leaf for '+p.id);
@@ -205,7 +206,7 @@ for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && a.year<b.year,'Invalid chronological connection '+e.from+' to '+e.to);
 }
-const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","room-take-1","room-take-2","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
+const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
 const legacyPosters = {
   'ruy-klein-turn':'venice-vqgan-banana',
   'ganbreeder-flow':'ganbreeder-1',
@@ -216,6 +217,8 @@ const legacyPosters = {
 };
 const works = 'assets/img/works/';
 const files = new Set(fs.readdirSync(works).filter(n=>n.endsWith('.webp')).map(n=>works+n));
+const detail = 'assets/img/detail/';
+const details = new Set(fs.readdirSync(detail).filter(n=>n.endsWith('.webp')).map(n=>detail+n));
 const used = new Set();
 const ids = new Set(slides.map(slide=>slide.id));
 assert.equal(ids.size,slides.length);
@@ -245,6 +248,15 @@ function mediaManifest(lang) {
       assert.ok(item.filmLabels.every(label=>label.trim()) && item.exhibits.every(ex=>ex.film));
     }
     if (item.tabs) assert.equal(new Set(item.tabs.map(t=>t.id)).size,item.tabs.length);
+    if (item.autoAdvance) {
+      assert.ok(item.autoAdvance.length>1);
+      assert.equal(new Set(item.autoAdvance).size,item.autoAdvance.length);
+      for (const id of item.autoAdvance) {
+        const movie=item.tabs.find(tab=>tab.id===id)?.exhibit;
+        assert.ok(movie?.film && movie.sourceUrl==='https://www.instagram.com/deephallucination/',
+          'Only studio films can advance between tabs: '+id);
+      }
+    }
     Object.values(item).forEach(visit);
   }
   slides.forEach(slide=>visit(slide[lang]));
@@ -264,6 +276,10 @@ function check(obj) {
   for (const [key,value] of Object.entries(obj)) {
     if (['src','demoImage','background','centre'].includes(key)) {
       assert.ok(files.has(value), 'Missing or non-local image '+value);
+      used.add(value);
+    }
+    if (key==='detailSrc'||key==='screenSrc') {
+      assert.ok(details.has(value),'Missing detail plate '+value);
       used.add(value);
     }
     if (key==='cycle') {
@@ -297,13 +313,14 @@ for (const slide of slides) {
   check(slide);
   for (const lang of ['zh','en']) {
     const c = slide[lang];
-    for (const key of ['title','lead','notes','kicker']) assert.ok(c[key]?.trim(),slide.id+' '+lang+' '+key);
+    assert.ok(!Object.hasOwn(c,'notes'),slide.id+' '+lang+' must not contain speaker notes');
+    for (const key of ['title','lead','kicker']) assert.ok(c[key]?.trim(),slide.id+' '+lang+' '+key);
     if (slide.layout==='sequence') assert.ok(c.frames.length>=2 && c.frames[c.start]?.src);
     if (slide.stepCount) assert.equal(c.stepLabels.length,slide.stepCount);
   }
   for (const key of ['tabs','cases','frames','exhibits']) assert.equal(slide.zh[key]?.length,slide.en[key]?.length);
 }
-for (const file of files) {
+for (const file of [...files,...details]) {
   assert.ok(used.has(file),'Unreferenced plate '+file);
   const buffer = fs.readFileSync(file);
   assert.equal(buffer.toString('ascii',0,4),'RIFF');

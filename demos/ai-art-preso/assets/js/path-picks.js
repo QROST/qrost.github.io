@@ -1,4 +1,4 @@
-// P50. Each entry is a recommendation as of that year, not a release date.
+// P49. Each entry is a recommendation as of that year, not a release date.
 // Keep the brief, output, access, evidence and extra inputs with the model.
 window.AI_ART_PATH_PICKS = function (year,layer,lang) {
   'use strict';
@@ -408,7 +408,7 @@ window.AI_ART_PATH_PICKS = function (year,layer,lang) {
         {...code('lukasHoel/text2room'),...paper('2303.11989')},{via:true}),
       2024:pick(E,'Hunyuan3D','先画出物体，再合成多个角度用于网格重建。','Generate an object image and additional views before mesh reconstruction.',paper('2411.02293'),{via:true}),
       2025:pick(E,'Marble','用文字搭建可漫游的环境，再导出场景网格。','Build an explorable environment from text and export the scene mesh.',{demo:'https://worldlabs.ai/blog/marble-world-model'},{via:true}),
-      2026:compare(E,'Tripo','描述同一把椅子，比轮廓、面数和材质。建筑参数建模见 P49。','Compare a chair’s shape and materials.',[
+      2026:compare(E,'Tripo','描述同一把椅子，比轮廓、面数和材质。建筑参数建模见 P48。','Compare a chair’s shape and materials.',[
         ['tripo','高面数几何细节','Fine detail'],
         ['meshyT','先做白模再贴图','Shape first'],
         ['hy','金属度与粗糙度','PBR maps'],

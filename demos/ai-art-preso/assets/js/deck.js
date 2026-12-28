@@ -3,8 +3,6 @@
 
   var STORAGE_LANG = 'qrost-ai-art-preso-lang';
   var STORAGE_THEME = 'qrost-ai-art-preso-theme';
-  var STORAGE_VIEW = 'qrost-ai-art-preso-view';
-  var STORAGE_NOTES = 'qrost-ai-art-preso-notes';
   var EMPTY_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
   var deckData = window.AI_ART_PRESO_DECK;
@@ -21,8 +19,6 @@
   var counterEl = document.getElementById('slide-counter');
   var progressEl = document.getElementById('deck-progress');
   var dotsEl = document.getElementById('slide-dots');
-  var modeBtn = document.getElementById('mode-toggle');
-  var notesBtn = document.getElementById('notes-toggle');
   var outlineBtn = document.getElementById('outline-toggle');
   var fullscreenBtn = document.getElementById('fullscreen-toggle');
   var printBtn = document.getElementById('print-btn');
@@ -40,6 +36,8 @@
   var lightboxImg = document.getElementById('lightbox-img');
   const zoomToggle = document.getElementById('lightbox-zoom');
   const zoomFrame = lightboxImg.parentElement;
+  const pixelToggle = document.getElementById('lightbox-pixels');
+  let detailRequest = null;
   var lightboxMeta = document.getElementById('lightbox-meta');
   var lightboxSource = document.getElementById('lightbox-source');
 
@@ -47,8 +45,7 @@
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var state = {
     lang: readStorage(STORAGE_LANG) === 'en' ? 'en' : 'zh',
-    view: readStorage(STORAGE_VIEW) === 'scroll' ? 'scroll' : 'deck',
-    notes: readStorage(STORAGE_NOTES) === 'true',
+    view: 'deck',
     index: parseHashIndex(),
     triptychCase: 'opera',
     tabs: {},
@@ -56,7 +53,7 @@
     pathExamples: false,
     pathLayer: 'all',
     pathFit: true,
-    srMode: 'scene',
+    srMode: 'side',
     srCurtain: 50,
     wipes: {},
     sampleSize: 128,
@@ -116,6 +113,7 @@
     if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', override || 'light dark');
     if (override) document.documentElement.dataset.theme = override;
     else delete document.documentElement.dataset.theme;
+    document.documentElement.dataset.colorScheme = effectiveTheme();
     updateThemeButtonLabel();
   }
 
@@ -160,9 +158,11 @@
     }
   }
 
-  // Keep the selected point in view when switching between fit and 2×.
-  function setMagnification(on, x=.5, y=.5) {
-    zoomToggle.setAttribute('aria-pressed', String(on));
+  // Keep the selected point in view between fit, 2× and native pixel size.
+  function setMagnification(on, x=.5, y=.5, native=false) {
+    zoomToggle.setAttribute('aria-pressed', String(on && !native));
+    pixelToggle.setAttribute('aria-pressed', String(native));
+    lightboxImg.style.width = native ? lightboxImg.naturalWidth+'px' : '';
     zoomFrame.classList.toggle('is-magnified',on);
     zoomFrame.scrollLeft = on ? x * lightboxImg.offsetWidth - zoomFrame.clientWidth/2 : 0;
     zoomFrame.scrollTop = on ? y * lightboxImg.offsetHeight - zoomFrame.clientHeight/2 : 0;
@@ -175,7 +175,24 @@
     lightboxImg.classList.toggle('is-light-mat', exhibit.mat === 'light');
     zoomToggle.setAttribute('aria-label',state.lang==='en'?'2× detail':'放大两倍');
     setMagnification(false);
+    pixelToggle.hidden = !exhibit.pixelView;
+    pixelToggle.disabled = true;
+    pixelToggle.title = state.lang==='en'?'Actual pixels':'按原始像素查看';
+    pixelToggle.setAttribute('aria-label',pixelToggle.title);
+    // Keep the preview visible while the full plate decodes. A later selection wins.
+    detailRequest = null;
     lightboxImg.src = resolvedSrc;
+    if (exhibit.detailSrc) {
+      const detail = new Image();
+      detailRequest = detail;
+      detail.src = exhibit.detailSrc;
+      detail.decode().then(()=>{
+        if (detailRequest!==detail || !lightboxDialog.open) return;
+        lightboxImg.src = exhibit.detailSrc;
+      }).catch(()=>{
+        if (detailRequest===detail) pixelToggle.hidden = true;
+      });
+    }
     lightboxImg.alt = exhibit.title || '';
     lightboxMeta.textContent = exhibit.meta || '';
     if (exhibit.sourceUrl) {
@@ -577,6 +594,90 @@
     bar.appendChild(toggle);
   }
 
+  // Each scan has a fixed pixel grid. Repaint only its paper and annotation
+  // layer, leaving the photographs and numerical depth values untouched.
+  // Drawing known regions also works on file://, where pixel reads can fail.
+  function addPlateTheme(img) {
+    const name=img.src.split('/').pop();
+    const dark=name==='cnn-p20-swan.webp'||name==='cnn-p22-pixels.webp';
+    const depth=name==='sciarc-depth-p43-pair.webp';
+    const kinch=name.startsWith('kinch-');
+    if (!dark && !depth && !kinch) return;
+    if (!img.parentElement) return;
+    img.parentElement.querySelector('.plate-paper')?.remove();
+    const paper = el('canvas','plate-paper'+(kinch?' kinch-paper':''));
+    paper.dataset.forScheme=dark?'dark':'light';
+    paper.setAttribute('aria-hidden','true');
+    paper.width = img.naturalWidth;
+    paper.height = img.naturalHeight;
+    const ctx = paper.getContext('2d');
+    if (!ctx) return;
+    const print = (...rect) => ctx.drawImage(img,...rect,...rect);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,paper.width,paper.height);
+    if (dark || depth) {
+      ctx.globalCompositeOperation = 'difference';
+      if (dark && 'filter' in ctx) ctx.filter='hue-rotate(180deg)';
+      ctx.drawImage(img,0,0);
+      if (dark && 'filter' in ctx) ctx.filter='none';
+      if (depth) {
+        ctx.globalCompositeOperation='color-dodge';
+        ctx.fillStyle='#242424';
+        ctx.fillRect(0,0,paper.width,paper.height);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      if (name==='cnn-p20-swan.webp') {
+        print(354,143,652,436);
+      } else if (dark) {
+        print(17,406,428,270);
+        print(485,287,252,387);
+        // Keep the red, green and blue samples and their values in colour.
+        for (const [x,y] of [[865,93],[904,154],[943,217]]) print(x,y,110,109);
+        for (const [y,col] of [[100,'#ff7777'],[167,'#57e277'],[234,'#839bff']]) {
+          ctx.font='27px sans-serif';
+          ctx.fillStyle='#000';
+          ctx.fillRect(1100,y-12,150,58);
+          ctx.fillStyle=col;
+          ctx.fillText('0–255',1109,y+21);
+        }
+      } else {
+        // The label crosses the two photographs. Keep it with the arrow.
+        for (const [x,w] of [[2,596],[790,566]]) {
+          print(x,2,w,471);
+          print(x,511,w,330);
+        }
+        print(2,473,568,38);
+        print(807,473,549,38);
+      }
+    } else if (name==='kinch-p104-result.webp') {
+      print(4,4,paper.width-8,paper.height-8);
+    } else if (name==='kinch-p103-patches.webp') {
+      // Reverse the tiny captions and two white arrows, then put the
+      // unmodified colour tiles back. No pixel reads, even on file://.
+      ctx.globalCompositeOperation = 'difference';
+      ctx.drawImage(img,0,0);
+      ctx.globalCompositeOperation = 'color-dodge';
+      ctx.fillStyle = '#2a2a2a';
+      ctx.fillRect(0,0,paper.width,paper.height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#fff';
+      const grid = (left,right,rows) => {
+        for (const y of rows) for (let col=0;col<13;col++) {
+          const x = Math.round(left + col * (right-left)/12);
+          ctx.fillRect(x-2,y-2,47,47);
+          print(x,y,43,Math.min(43,paper.height-y));
+        }
+      };
+      grid(3,615,[3,66,130,194,257,321,409,473,536,600,664,727]);
+      grid(701,1314,[202,266,329,393,457,520]);
+    } else {
+      print(3,3,604,386);
+      print(3,447,604,364);
+      print(766,88,587,637);
+    }
+    img.after(paper);
+  }
+
   function buildExhibitCard(exhibit, extraClass) {
     var ui = deckData.ui[state.lang];
     var classes = 'exhibit-card' + (extraClass ? ' ' + extraClass : '') + (exhibit.mat === 'light' ? ' is-light-mat' : '');
@@ -591,6 +692,11 @@
       btn.setAttribute('aria-label', (exhibit.title || '') + ' — ' + ui.zoomHint);
 
       var img = document.createElement('img');
+      if (/\/(?:kinch-|cnn-p|sciarc-depth-p43-)/.test(imgSrc)) img.addEventListener('load',()=>addPlateTheme(img));
+      if (exhibit.screenSrc) {
+        img.sizes='(max-width:900px) 94vw, min(40vw,65vh)';
+        img.srcset=imgSrc+' 664w, '+exhibit.screenSrc+' 1500w';
+      }
       img.src = imgSrc;
       img.alt = exhibit.title || '';
       img.decoding = 'async';
@@ -614,7 +720,7 @@
       } else btn.appendChild(img);
       btn.appendChild(el('span', 'zoom-hint', ui.zoomHint));
       btn.addEventListener('click', function () {
-        openLightbox(Object.assign({},exhibit,{title:img.alt, meta:placard.querySelector('.placard-meta')?.textContent}), img.src);
+        openLightbox(Object.assign({},exhibit,{title:img.alt, meta:placard.querySelector('.placard-meta')?.textContent}), img.currentSrc || img.src);
       });
       fig.appendChild(btn);
     }
@@ -1072,6 +1178,17 @@
     select(state.frames[slide.id] ?? 0);
   }
 
+  // Advance only after real playback ends. Never time an iframe or move a hidden slide.
+  function advanceFilm(stage, next) {
+    const video = stage.querySelector('video[data-url]');
+    if (!video) return;
+    video.loop = false;
+    video.addEventListener('ended',()=>{
+      if (video.ended && video.isConnected && stage.contains(video) && !video.hidden &&
+          motionAllowed() && activities.get(video.closest('.film-stage'))?.active) next();
+    });
+  }
+
   function buildFilmShelf(stage, slide, tab) {
     const key = slide.id + ':' + tab.id;
     const shelf = el('div','film-shelf');
@@ -1091,13 +1208,7 @@
       state.frames[key] = i;
       choices.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(j===i)));
       replaceFilm(screen,tab.playlist[i]);
-      const video = screen.querySelector('video[data-url]');
-      if (video) {
-        video.loop = false;
-        video.addEventListener('ended',()=>{
-          if (video.isConnected && screen.contains(video)) select((i+1)%tab.playlist.length);
-        },{once:true});
-      }
+      advanceFilm(screen,()=>select((i+1)%tab.playlist.length));
     }
     shelf.append(screen,strip);
     stage.appendChild(shelf);
@@ -1366,8 +1477,8 @@
     meter.setAttribute('aria-hidden','true');
     const memory = el('p','memory-number');
     const note = el('p','', en
-      ? 'A photo may fit in RAM while the intermediate layers and gradients fill GPU memory. Smaller patches cost less, but hide the wider scene.'
-      : '电脑内存能装下原图，显卡还得用显存存放中间特征和梯度。切小块能省空间，代价是看不到远处的关系。');
+      ? 'In 2019, GPU memory limited our frame size. Large images still have two costs today. Features take up VRAM and source files take up RAM.'
+      : '2019 年做动画时，显存限制了我们能生成多大的图。今天做大图，显卡要装下中间特征，电脑内存要装下素材，两边都得算成本。');
     const credit = el('p','sample-credit',en
       ? 'BigGAN · One 512 px sample. Smaller views are downsampled.'
       : 'BigGAN · 同一张 512 像素原图，低分辨率由浏览器缩小。');
@@ -1404,82 +1515,6 @@
     body.appendChild(study);
     draw(state.sampleSize);
     image.src = copy.exhibit.src;
-  }
-
-  // Three grey-to-RGB examples train the output weights of a tiny network
-  // with fixed sigmoid features. SVG uses the predicted values for every pixel.
-  function learnPalette(samples) {
-    const features = x=>[1, ...[.28,.42,.58,.72].map(c=>1/(1+Math.exp(9*(c-x))))];
-    const examples = [.14,.5,.86].map(features);
-    const weights = samples[0].map(()=>[0,0,0,0,0]);
-    const predict = (row,w)=>row.reduce((sum,x,k)=>sum+x*w[k],0);
-    for (let epoch=0;epoch<180;epoch++) {
-      examples.forEach((row,i)=>weights.forEach((w,channel)=>{
-        const error = samples[i][channel]-predict(row,w);
-        row.forEach((v,k)=>{w[k]+=.2*error*v;});
-      }));
-    }
-    return Array.from({length:128},(_,i)=>{
-      const row = features(i/127);
-      return weights.map(w=>Math.max(0,Math.min(1,predict(row,w))));
-    });
-  }
-
-  function colourStudy(stage,photo,en) {
-    const study = el('div','colour-study');
-    const bar = el('div','colour-controls');
-    const choices = el('div','era-tabs');
-    const palettes = [
-      [en?'Dusk':'暮色',['15243e','c67857','ffeaba']],
-      [en?'Cyanotype':'蓝晒',['061c43','16789a','edf2d8']],
-      [en?'Moss':'苔绿',['1b302d','86a56c','fff3cd']]
-    ];
-    const captions = en ? [
-      ['Rule-based automation','Choose one colour per brightness band.'],
-      ['Neural network','Learn the colours between the samples.']
-    ] : [
-      ['规则自动化','暗、中、亮三档，每档涂一种颜色。'],
-      ['神经网络','给出三组明暗和颜色，学出中间的过渡色。']
-    ];
-    const panels = captions.map(([title,hint],i)=>{
-      const panel = el('figure','colour-panel');
-      const id = 'photo-colour-'+i;
-      const svg = svgNode('svg',{viewBox:'0 0 1000 518',role:'img','aria-label':title+' · '+photo.title});
-      const filter = svgNode('filter',{id,'color-interpolation-filters':'sRGB'});
-      filter.appendChild(svgNode('feColorMatrix',{type:'saturate',values:0}));
-      const transfer = svgNode('feComponentTransfer',{});
-      const channels = Array.from('RGB',c=>svgNode('feFunc'+c,{type:i?'table':'discrete'}));
-      transfer.append(...channels);
-      filter.appendChild(transfer);
-      svg.append(filter,svgNode('image',{href:photo.src,width:1000,height:518,filter:'url(#'+id+')'}));
-      const ramp = el('div','colour-ramp');
-      const caption = el('figcaption');
-      caption.append(el('strong','',title),el('span','',hint));
-      panel.append(caption,svg,ramp);
-      study.appendChild(panel);
-      return {channels,ramp};
-    });
-    const buttons = palettes.map(([name],i)=>{
-      const btn = control(name,()=>show(i));
-      choices.appendChild(btn);
-      return btn;
-    });
-    function show(i) {
-      state.frames.palette = i;
-      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-      const samples = palettes[i][1].map(hex=>hex.match(/../g).map(c=>parseInt(c,16)/255));
-      [samples, learnPalette(samples)].forEach((table,j)=>{
-        const {channels,ramp} = panels[j];
-        channels.forEach((node,k)=>node.setAttribute('tableValues',table.map(row=>row[k].toFixed(5)).join(' ')));
-        const colours = table.map((row,k)=>'rgb('+row.map(x=>Math.round(x*255)).join(',')+')'+
-          (j?'':' '+(k*100/3)+'% '+((k+1)*100/3)+'%'));
-        ramp.style.background = 'linear-gradient(to right,'+colours.join(',')+')';
-      });
-    }
-    bar.append(el('span','',en?'Palette':'配色样本'),choices);
-    study.appendChild(bar);
-    stage.appendChild(study);
-    show(state.frames.palette ?? 0);
   }
 
   function digitVote(stage,tab,en) {
@@ -1529,23 +1564,47 @@
     const mark = el('span','digit-mark');
     grid.append(sheet,mark);
     const desk = el('div','draft-desk');
+    const controls = el('div','draft-controls');
     const count = el('output','draft-count');
-    const slider = range(en?'Training still':'训练记录',tab.drafts.length-1,0,show);
+    count.setAttribute('aria-live','off');
+    const frames = tab.drafts;
+    let index = 0, playing = true, visible = false, timer;
+    const play = control('',()=>{ playing=!playing; sync(); },'ctrl-btn digit-play');
+    const slider = range(en?'Training still':'训练记录',frames.length-1,0,i=>{
+      playing=false;
+      show(i);
+    });
     const copy = el('div','draft-copy');
-    copy.append(el('h3','',en?'The generator draws':'生成器交稿'),
-      el('p','',en?'A low score changes how it draws next time. It never sees a tracing of the answer.':'它拿到判别器的打分，调整下一次的画法。没人替它描出正确的「8」。'),
-      el('h3','',en?'The discriminator learns too':'判别器也在练眼力'),
-      el('p','',en?'It checks its guesses against known labels. A convincing fake becomes its next lesson.':'它把判断和已知的真假标签核对。刚才骗过它的那一笔，正好成了下一次的练习。'));
+    copy.append(el('h3','',en?'The generator draws':'生成器练字'),
+      el('p','',en?'Each square starts with its own fixed noise. As the generator learns, two loops take shape in the highlighted square.':'每一格都用各自固定的噪声起笔。生成器练了几轮，框里的两道圈慢慢连成了「8」。'),
+      el('h3','',en?'The discriminator checks':'判别器评图'),
+      el('p','',en?'It compares real handwriting with generated digits and checks its guesses. Its scores guide the generator’s next attempt.':'它看手写数字和生成的数字，再核对自己有没有猜对。生成器根据它的打分调整下一次的画法。'));
+    // Follow training forwards. Hold the last result, then start a new loop.
+    // Wait for each sheet to load so a slow connection cannot skip steps.
+    function sync() {
+      clearTimeout(timer);
+      play.textContent=playing ? (en?'Pause':'暂停') : (en?'Play':'播放');
+      play.setAttribute('aria-pressed',String(playing));
+      if (!visible || !playing || !sheet.complete || !sheet.naturalWidth) return;
+      const delay=index===0 ? 1050 : index===frames.length-1 ? 2200 : 480;
+      timer=setTimeout(()=>show((index+1)%frames.length),delay);
+    }
     function show(i) {
-      const frame = tab.drafts[i];
-      sheet.src = focus.src = frame.src;
+      const frame = frames[i];
+      index = i;
+      slider.value = i;
+      sheet.src = focus.src = frame.src || frame.detailSrc;
       sheet.alt = count.value = frame.title;
       slider.setAttribute('aria-valuetext',frame.title);
+      sync();
     }
-    desk.append(detail,count,slider);
+    sheet.addEventListener('load',sync);
+    controls.append(count,play);
+    desk.append(detail,controls,slider);
     wrap.append(grid,desk,copy);
     stage.appendChild(wrap);
     show(0);
+    watchMotion(wrap,()=>{ visible=true; sync(); },()=>{ visible=false; sync(); });
   }
 
   function pawnStudy(stage,en) {
@@ -1852,16 +1911,27 @@
     img.height = 289;
     img.src = ex.src;
     btn.appendChild(img);
+    // Show the setup/feedback before the ignition. The zoom preserves the source strip.
+    for (const [start,end,offset] of [[565,900,403],[403,565,738]]) {
+      const pane=el('span','story-crop');
+      pane.setAttribute('aria-hidden','true');
+      pane.style.left=100*offset/img.width+'%';
+      pane.style.width=100*(end-start)/img.width+'%';
+      pane.style.backgroundImage='url("'+ex.src+'")';
+      pane.style.backgroundSize=100*img.width/(end-start)+'% 100%';
+      pane.style.backgroundPositionX=100*start/(img.width-end+start)+'%';
+      btn.append(pane);
+    }
     const labels = el('ol','story-labels');
     // On small screens spread the labels out, keeping the same image anchors.
     const leaders = ['above','below'].map(side=>svgNode('svg',{
-      class:'story-leaders '+side,viewBox:'0 0 1013 40',preserveAspectRatio:'none','aria-hidden':true
+      class:'story-leaders '+side,viewBox:'0 0 1059 40',preserveAspectRatio:'none','aria-hidden':true
     }));
     copy.steps.forEach(({position,title,caption},i)=>{
       const step = el('li','story-title');
       const column = (Math.floor(i/2)+.5)/4;
-      const x = column * 1013;
-      step.style.setProperty('--anchor',position/1013*100+'%');
+      const x = column * 1059;
+      step.style.setProperty('--anchor',position/1059*100+'%');
       step.style.setProperty('--column',column*100+'%');
       leaders[i%2].appendChild(svgNode('path',{d:`M${x} 0 V5 L${position} 35 V40`,'vector-effect':'non-scaling-stroke'}));
       step.append(el('span','',String(i+1).padStart(2,'0')),el('b','',title),el('small','',caption));
@@ -1885,7 +1955,15 @@
           if(!video.src) video.src='assets/media/'+work.clip+'.mp4';
           if(resume) video.play().catch(()=>{ /* Keep native controls for manual playback. */ });
         },()=>{resume=!video.paused;video.pause();});
-        fig.appendChild(video);
+        const scene=el('div','cai-scene');
+        scene.append(video);
+        for (const n of work.clip==='cai-live'?['06','07']:['08']) {
+          const mark=el('span','cai-number',n);
+          mark.setAttribute('aria-hidden','true');
+          mark.dataset.step=n;
+          scene.append(mark);
+        }
+        fig.append(scene);
       } else {
         const button=control('',()=>openLightbox(work,work.src),'cai-zoom');
         const img=el('img');
@@ -2135,8 +2213,6 @@
           gardenPanorama(swStage,tObj,en);
         } else if (tObj.comparisons) {
           compareOutlines(swStage,slide,tObj,en,header.querySelector('.slide-lead'));
-        } else if (tObj.colourStudy) {
-          colourStudy(swStage,tObj.colourStudy,en);
         } else if (tObj.quiz) {
           digitVote(swStage,tObj,en);
         } else if (tObj.drafts) {
@@ -2167,6 +2243,18 @@
             guided.append(card,list);
             swStage.appendChild(guided);
           } else swStage.appendChild(card);
+        } else if (tObj.processSteps) {
+          const flow=el('ol','studio-process');
+          for(const [title,description] of tObj.processSteps) {
+            const step=el('li');
+            step.append(el('strong','',title),el('p','',description));
+            flow.append(step);
+          }
+          const images=el('div','studio-photos');
+          images.append(...tObj.exhibits.map(item=>buildExhibitCard(item)));
+          const spread=el('div','studio-spread');
+          spread.append(images);
+          swStage.append(flow,spread);
         } else if (tObj.exhibits && tObj.exhibits.length) {
           var swTwo = el('div', tObj.exhibits.length === 2 ? 'two-up-grid' : 'gallery-grid');
           tObj.exhibits.forEach(ex=>swTwo.appendChild(buildExhibitCard(ex)));
@@ -2190,6 +2278,11 @@
           swStage.appendChild(swStack);
         }
         addDetailMarks(swStage,swBar,tObj.detailBoxes,en);
+        const group = copy.autoAdvance;
+        if (group?.includes(tObj.id)) {
+          const next = group[(group.indexOf(tObj.id)+1)%group.length];
+          advanceFilm(swStage,()=>swTabs.children[swTabsData.findIndex(tab=>tab.id===next)].click());
+        }
       }
 
       swTabsData.forEach(function (tObj) {
@@ -2201,7 +2294,7 @@
           const label=el('span','work-label',tObj.label);
           label.prepend(el('span','work-year',String(tObj.filmYear)));
           btn.replaceChildren(thumb,label);
-          btn.setAttribute('aria-label',(en?'Play ':'播放 ')+tObj.filmYear+' · '+tObj.exhibit.title);
+          btn.setAttribute('aria-label',(en?'View ':'查看 ')+tObj.filmYear+' · '+tObj.exhibit.title);
         }
         if (hasPending(tObj)) btn.appendChild(el('strong','temp-tag','TEMP'));
         btn.type = 'button';
@@ -2212,8 +2305,6 @@
             b.setAttribute('aria-pressed', String(b === btn));
           });
           renderSwStage(tObj);
-          // Only start a remote film on an explicit selection, never on page load.
-          if (tObj.filmYear) swStage.querySelector('.online-film .film-poster')?.click();
         });
         swTabs.appendChild(btn);
       });
@@ -2238,7 +2329,6 @@
       var srContent = el('div', 'stage-hero-wrap');
 
       var srModes = [
-        ['scene', en ? 'Film still' : '影片画面'],
         ['side', ui.srSideBySide],
         ['curtain', ui.srCurtain],
         ['method', en ? 'How it works' : '原理图解']
@@ -2258,23 +2348,18 @@
         });
         var comparison = state.srMode === 'side' || state.srMode === 'curtain';
         header.querySelector('.slide-kicker').textContent = comparison ? 'SCI-Arc   ·   2018   /   ' + copy.kicker : copy.kicker;
-        if (comparison) {
-          var comparisonLead = state.srMode === 'curtain' ? (en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。') : copy.comparisonLead;
-          setHeading(copy.title,comparisonLead);
-        }
         srContent.replaceChildren();
-        if (state.srMode === 'scene') {
-          setHeading(copy.title,copy.lead);
-          srContent.appendChild(buildExhibitCard(copy.scene));
-        } else if (state.srMode === 'method') {
+        if (state.srMode === 'method') {
           window.AI_ART_SR.mount(srContent,en,setHeading);
         } else if (state.srMode === 'side') {
+          setHeading(copy.title,copy.lead);
           var sideGrid = el('div', 'sr-side-grid');
           sideGrid.appendChild(buildExhibitCard(copy.before));
           sideGrid.appendChild(el('div', 'sr-arrow-col', '→'));
           sideGrid.appendChild(buildExhibitCard(copy.after));
           srContent.appendChild(sideGrid);
         } else {
+          setHeading(copy.title,en ? 'The main structure is aligned. Some edges of the rods remain offset.' : '两幅图按主体骨架对齐，细杆边缘仍有局部偏移。');
           var shell = el('div', 'sr-curtain-shell');
           var frame = el('div', 'sr-curtain-frame');
           frame.style.setProperty('--curtain', state.srCurtain + '%');
@@ -2426,7 +2511,17 @@
         timeline: timelineData,
         activeProblem: state.activeProblem,
         onSelectProblem: function (id) { state.activeProblem = id; },
-        onGoSlide: goToSlide,
+        onGoSlide: function (index, tab) {
+          const target=deckData.slides[index];
+          if (tab) {
+            state.tabs[target.id]=tab;
+            if (state.view==='scroll') {
+              const i=target[lang].tabs.findIndex(item=>item.id===tab);
+              document.getElementById('slide-'+target.id).querySelectorAll('.era-tabs button')[i]?.click();
+            }
+          }
+          goToSlide(index);
+        },
         onOpenLineage: function (id) {
           state.lineageProblem = id;
           if (lineageApi) lineageApi.selectProblem(id);
@@ -2454,21 +2549,6 @@
 
     article.appendChild(body);
 
-    if (copy.notes) {
-      var notes = el('aside', 'slide-notes');
-      notes.hidden = !state.notes;
-      if (slideProblem) {
-        var focus = el('p', 'notes-problem');
-        focus.appendChild(el('strong', '', ui.notesProblemLabel + ' · ' + slideProblem[lang].short + ' (' + ui.notesPosedLabel + ' ' + slideProblem.posedYear + ')'));
-        focus.appendChild(document.createTextNode(' ' + slideProblem[lang].question + (copy.problemNote ? ' — ' + copy.problemNote : '')));
-        notes.appendChild(focus);
-      }
-      notes.appendChild(el('span', 'slide-notes-label', ui.notesHeading));
-      notes.appendChild(document.createTextNode(copy.notes));
-      if (copy.reading) notes.append(' ',sourceLink(copy.reading.label,copy.reading.url));
-      article.appendChild(notes);
-    }
-
     return article;
   }
 
@@ -2480,9 +2560,7 @@
     var map = {
       deckLabel: ui.deckLabel,
       statusBadge: ui.statusBadge + ' · ' + deckData.slides.length + (state.lang === 'en' ? ' slides' : ' 页'),
-      modeBtn: state.view === 'scroll' ? ui.modeDeck : ui.modeScroll,
       outlineBtn: ui.outline,
-      notesBtn: ui.notes,
       fullscreenBtn: ui.fullscreen,
       printBtn: ui.print,
       prevBtn: ui.prev,
@@ -2508,8 +2586,6 @@
     if (outlineTitle) outlineTitle.textContent = ui.outlineTitle;
     if (outlineCloseBtn) outlineCloseBtn.textContent = ui.outlineClose;
     if (lightboxCloseBtn) lightboxCloseBtn.textContent = ui.lightboxClose;
-    if (modeBtn) modeBtn.setAttribute('aria-pressed', String(state.view === 'scroll'));
-    if (notesBtn) notesBtn.setAttribute('aria-pressed', String(state.notes));
     if (fullscreenBtn) {
       fullscreenBtn.hidden = !document.fullscreenEnabled;
       fullscreenBtn.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
@@ -2682,22 +2758,10 @@
   function toggleViewMode() {
     syncReadingPosition();
     state.view = state.view === 'deck' ? 'scroll' : 'deck';
-    writeStorage(STORAGE_VIEW, state.view);
     renderChromeText();
     renderStage(false);
     if (state.view === 'scroll') goToSlide(state.index);
     else { writeSlideHash(); window.scrollTo(0,0); }
-  }
-
-  function toggleNotes() {
-    const anchor = syncReadingPosition();
-    state.notes = !state.notes;
-    writeStorage(STORAGE_NOTES, String(state.notes));
-    renderChromeText();
-    document.querySelectorAll('.slide-notes').forEach(function (node) {
-      node.hidden = !state.notes;
-    });
-    restoreReadingPosition(anchor);
   }
 
   function toggleLanguage() {
@@ -2751,8 +2815,6 @@
     },{passive:true});
     if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(state.index - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(state.index + 1); });
-    if (modeBtn) modeBtn.addEventListener('click', toggleViewMode);
-    if (notesBtn) notesBtn.addEventListener('click', toggleNotes);
     if (outlineBtn) outlineBtn.addEventListener('click', toggleOutline);
     if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
     if (printBtn) printBtn.addEventListener('click', async function () {
@@ -2775,9 +2837,18 @@
       lightboxImg.addEventListener('load',()=>{
         if (lightboxImg.naturalHeight) {
           lightboxDialog.style.setProperty('--picture-ratio',lightboxImg.naturalWidth/lightboxImg.naturalHeight);
+          if (detailRequest && lightboxImg.currentSrc===detailRequest.src) pixelToggle.disabled=false;
+          addPlateTheme(lightboxImg);
         }
       });
-      zoomToggle.addEventListener('click',()=>setMagnification(!zoomFrame.classList.contains('is-magnified')));
+      function toggleDetail(button) {
+        const x=(zoomFrame.scrollLeft+zoomFrame.clientWidth/2)/lightboxImg.offsetWidth;
+        const y=(zoomFrame.scrollTop+zoomFrame.clientHeight/2)/lightboxImg.offsetHeight;
+        const on=button.getAttribute('aria-pressed')!=='true';
+        setMagnification(on,x,y,on && button===pixelToggle);
+      }
+      zoomToggle.addEventListener('click',()=>toggleDetail(zoomToggle));
+      pixelToggle.addEventListener('click',()=>toggleDetail(pixelToggle));
       // Native touch scrolling handles phones. A mouse drag pans the enlarged image.
       let drag=null, moved=false;
       lightboxImg.addEventListener('pointerdown',event=>{
@@ -2801,6 +2872,8 @@
       });
       lightboxDialog.addEventListener('close', function () {
         if (lightboxImg) {
+          detailRequest = null;
+          zoomFrame.querySelector('.plate-paper')?.remove();
           lightboxImg.classList.remove('is-light-mat');
           lightboxImg.src = EMPTY_IMG;
         }
@@ -2868,7 +2941,6 @@
       }
       if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOutline(); return; }
       if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleViewMode(); return; }
-      if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); return; }
       if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
       if (state.view !== 'deck') return;
 
@@ -2907,5 +2979,4 @@
   renderChromeText();
   renderStage(false);
   bindEvents();
-  if (state.view === 'scroll' && state.index) goToSlide(state.index);
 })();

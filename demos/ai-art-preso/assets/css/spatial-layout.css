@@ -1,0 +1,189 @@
+/* The 4:3 style transfer compressed the 16:9 drone frame horizontally.
+   Restore its width in the comparison and keep the media files unchanged. */
+#slide-aerial [data-film="aerial-treated"] :is(video:not(:fullscreen), .film-poster img) {
+  object-fit: fill;
+}
+
+/* Match the two embedded player rectangles. The processed part has the
+   same 4:3 encoded frame as its MP4, including the horizontal compression. */
+#slide-aerial .studio-remote .online-frame {top:0;height:100%;}
+#slide-aerial [data-film="aerial-treated"].studio-remote .online-frame {
+  width:75%;transform-origin:left center;transform:scaleX(calc(4 / 3));
+}
+
+/* The phone recording includes black edges around a 690 × 1024 active region
+   in the 780 × 1040 preview. Keep the filmstrip along its lower edge. */
+#slide-splat [data-film="capture"] { --frame: 690 / 1024; }
+#slide-splat [data-film="capture"] :is(video:not(:fullscreen), .film-poster img) {
+  object-fit: cover;
+  scale: 1.018;
+}
+
+@media screen and (min-width:901px) and (min-height:561px), print {
+  #slide-aerial .two-up-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+  /* Resolve the main image and the three thumbnails together. The reciprocal
+     of the summed height/width ratios gives the width of the contact strip. */
+  #slide-cave-views {
+    --main: calc(1350 / 748);
+    --strip: calc(1 / (748 / 1350 + 785 / 1250 + 784 / 1250));
+  }
+  #slide-cave-views:has(.still-btn:nth-child(2)[aria-pressed=true]) { --main: calc(1250 / 785); }
+  #slide-cave-views:has(.still-btn:nth-child(3)[aria-pressed=true]) { --main: calc(1250 / 784); }
+  #slide-hall-frames {
+    --main: calc(1360 / 767);
+    --strip: calc(1 / (767 / 1360 + 2 * 732 / 1300));
+  }
+  #slide-hall-frames:has(.still-btn:not(:first-child)[aria-pressed=true]) { --main: calc(1300 / 732); }
+  :is(#slide-cave-views,#slide-hall-frames) {
+    .slide-body { container-type: size; }
+    .sequence {
+      --footer: max(28px,2.5cqw);
+      --gap: clamp(5px,.48cqw,10px);
+      --image-height: min(100cqh - var(--footer) - var(--gap),
+        (99cqw + 2 * var(--gap) * var(--strip)) / (var(--main) + var(--strip)));
+      grid-template-columns: calc(var(--image-height) * var(--main))
+        calc((var(--image-height) - 2 * var(--gap)) * var(--strip));
+      grid-template-rows: calc(var(--image-height) + var(--gap) + var(--footer));
+      gap: 1cqw;
+      place-content: center;
+    }
+    .sequence-image, .sequence-desk {
+      grid-template-rows: minmax(0,1fr) var(--footer);
+      gap: var(--gap);
+    }
+    .sequence-image img { height: 100%; }
+    .placard { align-items: center; }
+    .contact-print { gap: var(--gap); }
+  }
+  #slide-cave-views .contact-print { grid-template-rows: minmax(0,.554074fr) minmax(0,.628fr) minmax(0,.6272fr); }
+  #slide-hall-frames .contact-print { grid-template-rows: minmax(0,.563971fr) repeat(2,minmax(0,.563077fr)); }
+
+  /* Set the height from the actual stereo image, including the shared caption
+     baseline. The SVG crops keep their original registration with the grid. */
+  #slide-photogrammetry-limit .stereo-study {
+    --stereo-height: min(100cqh - var(--stereo-caption) - 4px,72cqw * 795 / 1360);
+    height: calc(var(--stereo-height) + var(--stereo-caption) + 4px);
+    align-self: center;
+    grid-template-columns: calc(var(--stereo-height) * 1360 / 795) minmax(0,1fr);
+  }
+  #slide-photogrammetry-limit [data-tab="apple"] { container-type: size; }
+  #slide-photogrammetry-limit .apple-study {
+    --label: max(26px,2.4cqw);
+    --height: min(100cqh - var(--label),52cqw * 884 / 801);
+    grid-template-columns: calc(var(--height) * 801 / 884) auto;
+    grid-template-rows: var(--height) var(--label);
+    gap: 0 4.5cqw;
+    place-content: center;
+    .exhibit-card { grid-row: span 2; grid-template-rows: subgrid; gap: 0; }
+    .placard { align-items: center; }
+    .apple-cutouts { grid-area: 1 / 2; }
+  }
+  /* Shared-height image pairs. The two point-cloud references and the NeRF
+     reconstruction have different aspect ratios from their initial stills. */
+  #slide-photogrammetry-limit [data-tab="views"] {
+    container-type: size;
+    --left: calc(1280 / 689);
+    --right: calc(2048 / 588);
+    --caption: max(3em,3.6cqw);
+    --available: 100cqh;
+  }
+  #slide-photogrammetry-limit [data-tab="views"]:has(img[src$="cloud-detail.webp"]) {
+    --right: calc(1912 / 476);
+  }
+  #slide-three-gen-3d .slide-body:has([data-tab="nerf"]) { container-type: size; }
+  #slide-three-gen-3d .stage-switcher-wrap:has([data-tab="nerf"]) {
+    --bar: max(36px,3.2cqw);
+    --left: calc(1180 / 664);
+    --right: 1;
+    --caption: max(3.3em,3.8cqw);
+    --available: calc(100cqh - var(--bar) - .6cqw);
+    grid-template-rows: var(--bar) minmax(0,1fr);
+    gap: .6cqw;
+    .angle-actions {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: var(--bar);
+      align-items: center;
+    }
+    .exhibit-zoom-btn, .film-stage { background: transparent; }
+    .placard { column-gap: .5em; align-items: center; }
+  }
+  #slide-three-gen-3d [data-tab="nerf"]:has(img[src$="nerf-reconstruction.webp"]) {
+    --left: calc(712 / 950);
+  }
+  :is(#slide-photogrammetry-limit [data-tab="views"],#slide-three-gen-3d [data-tab="nerf"]) .two-up-grid {
+    --height: min(var(--available) - var(--caption),(99cqw / (var(--left) + var(--right))));
+    grid-template-columns: calc(var(--height) * var(--left)) calc(var(--height) * var(--right));
+    grid-template-rows: auto;
+    gap: 1cqw;
+    place-content: center;
+    height: 100%;
+    .exhibit-card { height: auto; grid-template-rows: var(--height) auto; }
+    .placard { align-content: start; }
+    .exhibit-zoom-btn img { object-fit: contain; }
+  }
+
+  /* Portrait films use the entire slide height. The heading sits on the left
+     and the two tabs, chapter marks and source form one right-hand column. */
+  #slide-splat.slide-card[data-layout] {
+    grid-template-columns: minmax(0,27fr) minmax(0,73fr);
+    grid-template-rows: minmax(0,1fr);
+    column-gap: 0;
+    .slide-header {
+      display: flex;
+      gap: 1.35cqw;
+      align-items: start;
+      justify-content: center;
+      border: 0;
+      padding: 0;
+    }
+    .slide-top-row {
+      border-top: 2px solid var(--accent);
+      padding-top: 1cqw;
+      align-items: center;
+      gap: .8cqw;
+    }
+    .problem-pill { margin-left: 0; }
+    .slide-title { font-size: clamp(1.5rem,3cqw,3.7rem); text-wrap: balance; }
+    .slide-title:lang(zh) { word-break: keep-all; }
+    .slide-lead { text-align: left; line-height: 1.52; }
+    .stage-switcher-wrap {
+      grid-template-columns: minmax(0,1fr) minmax(0,27cqw);
+      grid-template-rows: minmax(0,1fr) auto auto minmax(0,1fr);
+      gap: 0;
+    }
+    .era-bar { z-index: 1; grid-area: 2 / 2; margin-bottom: 2cqw; }
+    .era-tabs { gap: .35em; }
+    .era-tabs button { padding: .47em .56em; }
+    .stage-hero-wrap { display: contents; container-type: normal; }
+    .film-card {
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      width: 100%;
+      gap: 0;
+    }
+    .film-stage {
+      grid-area: 1 / 1 / -1 / 2;
+      height: 100%;
+      width: auto;
+      justify-self: center;
+      aspect-ratio: var(--frame);
+    }
+    .placard { grid-area: 3 / 2; gap: .78em; }
+    .film-actions { margin-block: .65em; }
+  }
+}
+
+@media screen and (max-width:900px), screen and (max-height:560px) {
+  #slide-splat .film-stage {
+    width: min(100%,calc(76svh * var(--frame)));
+    aspect-ratio: var(--frame);
+    max-height: none;
+    justify-self: center;
+  }
+  #slide-three-gen-3d [data-tab="nerf"] :is(.film-stage,.exhibit-zoom-btn) { background: transparent; }
+  #slide-three-gen-3d [data-tab="nerf"] .film-stage { width: min(100%,68svh); justify-self: center; }
+}

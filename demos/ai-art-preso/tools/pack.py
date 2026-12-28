@@ -16,7 +16,7 @@ DEMO = Path(__file__).resolve().parents[1]
 FILMS = tuple(re.search(r'data-films="([^"]+)"', (DEMO / 'index.html').read_text(encoding='utf-8'))[1].split())
 REFERENCE_FILMS = ("coke", "sora", "genie3", "atlas", "genie4")
 AVAILABLE = FILMS + tuple(f for f in REFERENCE_FILMS if (DEMO / "tmp/class-media" / f"{f}.mp4").is_file())
-ASSETS = ("assets/js/*.js", "assets/css/*.css", "assets/img/works/*.webp")
+ASSETS = ("assets/js/*.js", "assets/css/*.css", "assets/img/works/*.webp", "assets/img/detail/*.webp")
 
 
 def offline_html(html: str) -> str:

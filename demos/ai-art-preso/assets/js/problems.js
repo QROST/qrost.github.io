@@ -32,28 +32,30 @@
     return 'P' + ranges.join(',');
   }
 
-  // Each leaf opens its primary slide. Related slides share the printed label.
+  // Give every page in a range a working destination, with the main case first.
   const leaves = [
     { id: 'l-rules', problem: 'recognition', kind: 'obs', slide: 'bricks-vs-seed',
-      zh: '手写规则 vs 学习上色', en: 'Rules vs learned colour' },
+      zh: '手写规则与机器学习', en: 'Rules vs machine learning' },
     { id: 'l-cnn', problem: 'recognition', kind: 'obs', slide: 'cnn-anatomy',
       zh: '卷积明暗差与最大池化', en: 'Conv filters & max pooling' },
 
     { id: 'l-sam', problem: 'segmentation', kind: 'obs', slide: 'sam',
       zh: 'YOLO 误认飞人 · Mask R-CNN · SAM', en: 'YOLO error · Mask R-CNN · SAM' },
 
-    { id: 'l-xinchang', problem: 'image-gen', kind: 'work', slide: 'huizao-comparison',
+    { id: 'l-xinchang', problem: 'image-gen', kind: 'work', slide: 'huizao-comparison', tab: 'full',
       zh: '绘造社新场古镇 · 卫星迁移', en: 'DAS Xinchang · satellite transfer' },
+    { id: 'l-syracuse', problem: 'image-gen', kind: 'obs', slide: 'huizao-comparison', tab: 'syracuse',
+      zh: '雪城大学 · 从迁移图到《喵王寺》', en: 'Syracuse · From an image to Meow Temple' },
     { id: 'l-rnn', problem: 'image-gen', kind: 'work', slide: 'sketch-rnn',
       zh: 'Sketch-RNN · 同一起笔画九只鸟', en: 'Sketch-RNN · One line, nine birds' },
-    { id: 'l-nst', problem: 'image-gen', kind: 'work', slide: 'sciarc-nst-overview', related: ['deepdream-2015', 'facade-study', 'sciarc-nst-triptych'],
-      zh: 'DeepDream · 立面浮雕迁移', en: 'DeepDream & façade relief' },
+    { id: 'l-nst', problem: 'image-gen', kind: 'work', slide: 'sciarc-nst-overview', related: ['facade-study', 'sciarc-nst-triptych'],
+      zh: '神经风格迁移 · 立面浮雕', en: 'Neural style transfer · Façade relief' },
     { id: 'l-sr', problem: 'image-gen', kind: 'work', slide: 'super-resolution-studio', related: ['relief-lens'],
       zh: '立面放大 · 超分三法对照', en: 'Façade zoom & 3 SR methods' },
-    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', related: ['gan-critique', 'unsupervised'],
-      zh: 'GAN 评图 · 数字与档案', en: 'GAN critique · Digits & archives' },
+    { id: 'l-gan', problem: 'image-gen', kind: 'obs', slide: 'gan-studio', related: ['deepdream-2015', 'gan-critique', 'unsupervised'],
+      zh: 'DeepDream · GAN 评图与数字 · Refik Anadol', en: 'DeepDream · GAN critique & digits · Refik Anadol' },
     { id: 'l-breeder', problem: 'image-gen', kind: 'work', slide: 'biggan-morph',
-      zh: 'GANbreeder 像素流动 · BigGAN 分辨率', en: 'GANbreeder · Pixel flow & BigGAN resolution' },
+      zh: 'BigGAN 显存与 GANbreeder 像素流动', en: 'BigGAN memory & GANbreeder pixel flow' },
     { id: 'l-ebm', problem: 'image-gen', kind: 'obs', slide: 'energy-model',
       zh: 'EBM 采样 · 扩散去噪 · 木构十图', en: 'EBM · Diffusion · Timber studies' },
 
@@ -93,10 +95,10 @@
 
     { id: 'l-hall', problem: 'video', kind: 'work', slide: 'deep-hallucination-video', related: ['aerial', 'hall-frames'],
       zh: '航拍迁移 · Deep Hallucination 光流', en: 'Aerial · Deep Hallucination flow' },
-    { id: 'l-veo', problem: 'video', kind: 'work', slide: 'sora', related: ['sora-rooms', 'masterpiece'],
-      zh: 'Sora 木雕 · 海螺 · Veo · Masterpiece', en: 'Sora · Hailuo · Veo · Masterpiece' },
-    { id: 'l-tokyo', problem: 'video', kind: 'obs', slide: 'sora',
-      zh: '东京街景：遮挡与切镜失稳', en: 'Tokyo Walk: occlusion & cut drift' },
+    { id: 'l-veo', problem: 'video', kind: 'work', slide: 'sora', tab: 'work',
+      zh: 'Sora 木雕 · 海螺 · Veo 建筑', en: 'Sora · Hailuo · Veo architecture' },
+    { id: 'l-tokyo', problem: 'video', kind: 'obs', slide: 'sora', tab: 'film', related: ['masterpiece'],
+      zh: '《Masterpiece》转场 · 东京街景遮挡与切镜', en: 'Masterpiece transitions · Tokyo Walk occlusions & cuts' },
 
     { id: 'l-traffic', problem: 'world', kind: 'work', slide: 'deep-traffic',
       zh: 'DeepTraffic · 学习在车流中变道', en: 'DeepTraffic · Learning to change lanes' },
@@ -107,7 +109,7 @@
     { id: 'l-astra', problem: 'world', kind: 'obs', slide: 'astra-blender',
       zh: 'GPT-6 Astra + Blender 代码闭环', en: 'Astra + Blender code loop' }
   ].map(({ related = [], ...leaf }) => ({
-    ...leaf,
+    ...leaf, related,
     pages: pageLabel([leaf.slide, ...related])
   }));
 
@@ -121,12 +123,16 @@
     return raw.replace(/\s*\/\s*/g, '/').replace('/2016/', '/16/').replace('/2018', '/18').replace('/2012', '/12').replace('/2021', '/21');
   }
 
+  // Language and reading-mode changes rebuild the map. Keep its filter for this deck session.
+  let selectedKind = null;
   function mount(body, en, opts) {
     const lang = en ? 'en' : 'zh';
     const t = (zh, eng) => en ? eng : zh;
     const { slides, timeline } = opts;
     const problems = timeline.problems;
     const groups = timeline.problemGroups;
+    const domainOf = new Map(problems.map(p => [p.id, p.group]));
+    const kindLabels = {work:t('工作室作品', 'Studio work'),obs:t('课堂观察', 'Observation')};
     const slideById = new Map(slides.map((s, idx) => [s.id, { s, idx }]));
     const html = (tag, cls, text, parent) => {
       const e = document.createElement(tag);
@@ -179,8 +185,14 @@
     const reset = html('button', 'pm-reset', t('全部路线', 'All paths'), bar);
     reset.type = 'button';
     const legend = html('div', 'pm-key', '', bar);
-    html('span', 'pm-key-work', t('工作室作品', 'Studio work'), legend);
-    html('span', 'pm-key-obs', t('课堂观察', 'Observation'), legend);
+    legend.setAttribute('role', 'group');
+    legend.setAttribute('aria-label', t('按案例类型高亮', 'Highlight by case type'));
+    for (const [kind, label] of Object.entries(kindLabels)) {
+      const button = html('button', 'pm-key-' + kind, label, legend);
+      button.type = 'button';
+      button.dataset.kind = kind;
+      button.addEventListener('click', () => toggleKind(kind));
+    }
     const detail = html('div', 'pm-detail', '', bar);
     detail.setAttribute('aria-live', 'polite');
     const actions = html('div', 'pm-actions', '', bar);
@@ -326,12 +338,13 @@
       const ly = leafY.get(leaf.id);
       const p = problems.find(item => item.id === leaf.problem);
       const tone = `var(--lane-${p.lane})`;
-      const kindLabel = leaf.kind === 'work' ? t('工作室作品', 'Studio work') : t('课堂观察', 'Observation');
+      const kindLabel = kindLabels[leaf.kind];
       const g = draw('g', {
         class: 'pm-node pm-leaf pm-leaf-' + leaf.kind,
         role: 'button',
         tabindex: 0,
         'data-leaf': leaf.id,
+        'data-kind': leaf.kind,
         'data-slide': leaf.slide,
         'data-problem': leaf.problem,
         'aria-pressed': 'false',
@@ -358,11 +371,28 @@
     let selectedProblem = null;
     let selectedLeaf = null;
 
-    function applyHighlight(keepDomains, keepProblems, keepLeaves) {
-      const picked = !!(selectedDomain || selectedProblem || selectedLeaf);
+    function matchesBranch(leaf) {
+      return (!selectedDomain || domainOf.get(leaf.problem) === selectedDomain) &&
+        (!selectedProblem || leaf.problem === selectedProblem) &&
+        (!selectedLeaf || leaf.id === selectedLeaf);
+    }
+
+    function applyHighlight() {
+      const branch = leaves.filter(matchesBranch);
+      // A dimmed node remains selectable. Never leave an empty tree if the
+      // requested branch has no examples of the previous kind.
+      if (selectedKind && !branch.some(l => l.kind === selectedKind)) selectedKind = null;
+      const kept = selectedKind ? branch.filter(l => l.kind === selectedKind) : branch;
+      const keepLeaves = new Set(kept.map(l => l.id));
+      const keepProblems = new Set(kept.map(l => l.problem));
+      const keepDomains = new Set(kept.map(l => domainOf.get(l.problem)));
+      const picked = !!(selectedDomain || selectedProblem || selectedLeaf || selectedKind);
       wrap.classList.toggle('picked', picked);
-      legend.hidden = picked;
-      actions.hidden = !picked || !!selectedDomain;
+      wrap.classList.toggle('filtered', !!selectedKind);
+      for (const button of legend.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.kind === selectedKind));
+      }
+      actions.hidden = !selectedLeaf && !selectedProblem;
       reset.setAttribute('aria-pressed', String(!picked));
       domainEls.forEach((el, id) => {
         el.setAttribute('aria-pressed', String(id === selectedDomain));
@@ -390,6 +420,7 @@
         el.classList.toggle('active', picked && keepLeaves.has(id));
       });
       band.classList.toggle('faint', picked && !keepDomains.has('spatiotemporal'));
+      return {count: keepLeaves.size, problems: keepProblems.size};
     }
 
     function actionBtn(label, onClick) {
@@ -399,46 +430,67 @@
       return b;
     }
 
+    function toggleKind(kind) {
+      selectedKind = selectedKind === kind ? null : kind;
+      // Narrow a selected branch if possible. From an individual case or
+      // an incompatible branch, the button opens the whole category.
+      if (!selectedKind || leaves.some(l => l.kind === selectedKind && matchesBranch(l))) {
+        if (selectedDomain) return selectDomain(selectedDomain);
+        if (selectedProblem) return selectProblem(selectedProblem);
+      }
+      showOverview();
+    }
+
     function selectAll() {
+      selectedKind = null;
+      showOverview();
+    }
+
+    function showOverview() {
       selectedDomain = null;
       selectedProblem = null;
       selectedLeaf = null;
       if (opts.onSelectProblem) opts.onSelectProblem(null);
-      applyHighlight(new Set(), new Set(), new Set());
+      const shown = applyHighlight();
       detail.replaceChildren();
-      detail.textContent = t('点选左侧问题或右侧作品，追踪演进路线并跳到对应页', 'Select a problem or work node to trace its path and open its slide');
+      if (selectedKind) {
+        html('strong', '', kindLabels[selectedKind], detail);
+        detail.append(document.createTextNode(t(
+          `${shown.count} 个案例，涉及 ${shown.problems} 个问题`,
+          `${shown.count} cases across ${shown.problems} problems`
+        )));
+      } else {
+        detail.textContent = t('点选问题查看分支，点选案例打开对应页', 'Select a problem to trace its branch or a case to open its slide');
+      }
       actions.replaceChildren();
     }
 
     function selectDomain(id) {
-      if (!id) return selectAll();
+      if (!id) return showOverview();
       selectedDomain = id;
       selectedProblem = null;
       selectedLeaf = null;
       if (opts.onSelectProblem) opts.onSelectProblem(null);
-      const keepP = new Set(problems.filter(p => p.group === id).map(p => p.id));
-      const keepL = new Set(leaves.filter(l => keepP.has(l.problem)).map(l => l.id));
-      applyHighlight(new Set([id]), keepP, keepL);
+      const shown = applyHighlight();
       const gObj = groups.find(g => g.id === id);
       detail.replaceChildren();
       html('strong', '', gObj[lang], detail);
       detail.append(document.createTextNode(t(
-        `包含 ${keepP.size} 个核心问题、${keepL.size} 处作品与观察。`,
-        `${keepP.size} core problems, ${keepL.size} studio works & observations.`
+        `${shown.problems} 个核心问题，${shown.count} 个案例`,
+        `${shown.problems} core problems, ${shown.count} cases`
       )));
       actions.replaceChildren();
     }
 
     function selectProblem(id) {
-      if (!id) return selectAll();
+      if (!id) return showOverview();
       const p = problems.find(item => item.id === id);
       if (!p) return selectAll();
       selectedDomain = null;
       selectedProblem = id;
       selectedLeaf = null;
       if (opts.onSelectProblem) opts.onSelectProblem(id);
-      const keepL = new Set(leaves.filter(l => l.problem === id).map(l => l.id));
-      applyHighlight(new Set([p.group]), new Set([id]), keepL);
+      applyHighlight();
       detail.replaceChildren();
       html('strong', '', `${p.posedYear} · ${p[lang].short}`, detail);
       detail.append(document.createTextNode(
@@ -451,7 +503,7 @@
     }
 
     function selectLeaf(id) {
-      if (!id) return selectAll();
+      if (!id) return showOverview();
       const leaf = leaves.find(l => l.id === id);
       if (!leaf) return selectAll();
       const p = problems.find(item => item.id === leaf.problem);
@@ -460,22 +512,32 @@
       selectedProblem = null;
       selectedLeaf = id;
       if (opts.onSelectProblem) opts.onSelectProblem(p.id);
-      applyHighlight(new Set([p.group]), new Set([p.id]), new Set([id]));
+      applyHighlight();
       detail.replaceChildren();
       html('strong', '', `${leaf.pages} · ${leaf[lang]}`, detail);
-      html('span', 'pm-kind-tag', leaf.kind === 'work' ? t('工作室作品', 'Studio work') : t('课堂观察', 'Observation'), detail);
-      detail.append(document.createTextNode(target ? target.s[lang].problemNote : p[lang].question));
+      html('span', 'pm-kind-tag', kindLabels[leaf.kind], detail);
+      const tab = leaf.tab && target?.s[lang].tabs?.find(item => item.id === leaf.tab);
+      const note = tab?.processSteps?.map(([title]) => title).join(' → ') || target?.s[lang].problemNote || p[lang].question;
+      detail.append(document.createTextNode(note));
       actions.replaceChildren();
       if (target) {
         const pCode = 'P' + pad(target.idx + 1);
-        actionBtn(t(`打开 ${pCode} →`, `Open ${pCode} →`), () => opts.onGoSlide(target.idx));
+        actionBtn(t(`打开 ${pCode} →`, `Open ${pCode} →`), () => opts.onGoSlide(target.idx,leaf.tab)).title = tab?.label || target.s[lang].title;
+        for (const id of leaf.related) {
+          const other = slideById.get(id);
+          const code = 'P' + pad(other.idx + 1);
+          const btn = actionBtn(code, () => opts.onGoSlide(other.idx));
+          btn.title = other.s[lang].title;
+          btn.setAttribute('aria-label', code + ' · ' + btn.title);
+          btn.dataset.page = String(other.idx + 1);
+        }
       }
       actionBtn(t('在技术谱系查看 →', 'Highlight in lineage →'), () => opts.onOpenLineage(p.id));
     }
 
     reset.onclick = selectAll;
     wrap.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && (selectedDomain || selectedProblem || selectedLeaf)) {
+      if (e.key === 'Escape' && (selectedDomain || selectedProblem || selectedLeaf || selectedKind)) {
         e.stopPropagation();
         selectAll();
       }
@@ -484,10 +546,10 @@
     if (opts.activeProblem && problems.some(p => p.id === opts.activeProblem)) {
       selectProblem(opts.activeProblem);
     } else {
-      selectAll();
+      showOverview();
     }
 
-    return { select: selectProblem, selectAll, selectLeaf };
+    return { select(id) { selectedKind = null; selectProblem(id); }, selectAll, selectLeaf };
   }
 
   window.AI_ART_PROBLEMS = { mount, leaves };
