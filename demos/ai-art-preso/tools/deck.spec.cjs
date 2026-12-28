@@ -2649,9 +2649,12 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(51);
-    for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','astra-blender','chatgpt-flamingo','llava','gemini','project-astra'])
+    await expect(nodes).toHaveCount(60);
+    for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
+      'marble-atlas','atlas','martel','frameboy','triposr','tripo-h35','hidream-image-2','hidream-video-11','hidream-a1'])
       await expect(chart.locator('[data-point="'+id+'"]')).toHaveCount(1);
+    await expect(chart.locator('.lineage-month')).toHaveCount(4);
+    await expect(chart.locator('[data-point="gpt-63-astra"] text')).toHaveText('GPT-6.3 Astra');
     for(const [from,to] of [['clip','llava'],['gemini','project-astra']])
       await expect(chart.locator('.lineage-route.related[data-from="'+from+'"][data-to="'+to+'"]')).toHaveCount(1);
     await expect(chart.locator('.lineage-route.capability[data-from="llava"][data-to="gpt4o-gemini15"]')).toHaveCount(1);
@@ -2697,6 +2700,12 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     await pick('3dgs').click();
     await expect(pick('colmap')).not.toHaveClass(/faint/);
     await expect(pick('nerf')).toHaveClass(/faint/);
+    await pick('atlas').click();
+    for(const k of ['marble-atlas','frameboy','martel'])await expect(pick(k)).not.toHaveClass(/faint/);
+    await expect(pick('tripo-h35')).toHaveClass(/faint/);
+    await pick('martel').click();
+    await expect(chart.locator('.lineage-source')).toHaveAttribute('href','https://worldlabs.ai/blog/martel');
+    await expect(chart.locator('.lineage-detail')).toContainText('2026.12');
     await chart.locator('.lineage-reset').click();
   }
   await page.setViewportSize({width:390,height:844});
@@ -2705,7 +2714,7 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   await expect(chart.locator('.lineage-detail')).toContainText('2026');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(97);
+  await expect(page.locator('.tl-node')).toHaveCount(104);
   for (const [term,name] of [['dalle2','DALL·E 2'],['vjepa2','V-JEPA 2'],['Photo Tourism','Photo Tourism'],['colmap','COLMAP'],['vgg','VGG']]) {
     await page.getByRole('searchbox').fill(term);
     await expect(page.locator('.tl-list')).toContainText(name);
@@ -3022,7 +3031,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(5);
+  await expect(page.locator('.tl-node')).toHaveCount(6);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3088,6 +3097,10 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   await expect(select).toHaveValue('all');
   await expect(chart.locator('.faint')).toHaveCount(0);
   await select.selectOption('world');
+  for(const id of ['atlas','martel','frameboy','hidream-a1'])await faint(id).not.toHaveClass(/faint/);
+  await faint('hidream-video-11').toHaveClass(/faint/);
+  await select.selectOption('depth-3d');
+  for(const id of ['triposr','tripo-h35','atlas','martel'])await faint(id).not.toHaveClass(/faint/);
   await chart.locator('.lineage-reset').click();
   await expect(select).toHaveValue('all');
   await expect(chart.locator('.faint')).toHaveCount(0);
@@ -3098,15 +3111,15 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(5);
+  await expect(nodes).toHaveCount(6);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();
   await page.getByRole('searchbox').fill('flownet');
   await expect(nodes).toHaveCount(1);
   await toolbar.locator('button').last().click();
-  await expect(nodes).toHaveCount(97);
-  for(const label of ['Project Astra','GPT-6 Astra','LLaVA']) {
+  await expect(nodes).toHaveCount(104);
+  for(const label of ['Project Astra','GPT-6 Astra','GPT-6.3 Astra','LLaVA','Tripo H3.5','HiDream-O1-Video-1.1','Martel']) {
     await page.getByRole('searchbox').fill(label);
     await expect(nodes.filter({hasText:label})).toHaveCount(1);
   }

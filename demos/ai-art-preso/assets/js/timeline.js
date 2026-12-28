@@ -597,6 +597,48 @@
         key: true, studioWork: false, url: 'https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/',
         zh: { name: 'Genie 4（研究预览）', summary: 'Google DeepMind 展示了带声音的交互世界模拟。', delta: '镜头移动时，声音与可见动作是否同步？' },
         en: { name: 'Genie 4 research preview', summary: 'Google DeepMind demonstrated interactive world simulation with sound.', delta: 'Does the sound stay in sync with visible actions as the camera moves?' }
+      },
+      {
+        id: 'frameboy', year: 2026, date: '2026.11', lane: 'world', org: 'World Labs',
+        key: false, studioWork: false, url: 'https://worldlabs.ai/blog/atlas-realtime',
+        zh: { name: 'Frameboy（实时漫游）', summary: 'Frameboy 用加速版 Atlas 跟随镜头移动，边走边生成眼前的画面。', delta: '在浏览器里转动镜头，观察新视角出现的速度。' },
+        en: { name: 'Frameboy', summary: 'An optimized version of Atlas generates the next view as you steer the camera.', delta: 'Turn the camera in the browser demo and watch how quickly the view responds.' }
+      },
+      {
+        id: 'hidream-image-2', year: 2026, date: '2026.11', lane: 'generation', org: 'HiDream · 智象',
+        key: false, studioWork: false, url: 'https://hiharness.ai/docs/hidream_o/image/image_request.html',
+        zh: { name: 'HiDream-O1-Image-2（文字生图）', summary: '用文字描述房间、光线和机位，生成一张静态图像。', delta: '保留房间和机位的描述，把清晨改成傍晚，对比光线。' },
+        en: { name: 'HiDream-O1-Image-2', summary: 'Describe a room, its lighting and the camera position to generate a still image.', delta: 'Keep the room and viewpoint in the prompt and change morning to dusk.' }
+      },
+      {
+        id: 'gpt-63-astra', year: 2026, date: '2026.12', lane: 'language', org: 'OpenAI',
+        key: true, studioWork: false, url: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+        zh: { name: 'GPT-6.3 Astra', summary: '把草图和预览图一起交给模型。它能找出构图差异，再改代码调整画面。', delta: '比如窗户画得太高，可以让它对照草图修改窗台的位置。' },
+        en: { name: 'GPT-6.3 Astra', summary: 'The model can compare a sketch with a preview, spot a difference and revise the code that draws it.', delta: 'If a window looks too high, use the sketch to guide a change to the sill height.' }
+      },
+      {
+        id: 'hidream-video-11', year: 2026, date: '2026.12', lane: 'time', org: 'HiDream · 智象',
+        key: true, studioWork: false, url: 'https://hiharness.ai/docs/hidream_o/video/video_request.html',
+        zh: { name: 'HiDream-O1-Video-1.1（视频生成）', summary: '可以给一张参考图，也可以指定首尾两帧，让模型生成中间的运动。', delta: '从院门到走廊，观察镜头经过门框时，柱子的位置是否连贯。' },
+        en: { name: 'HiDream-O1-Video-1.1', summary: 'Use a reference image or specify the first and last frames to guide the motion between them.', delta: 'As the camera crosses a doorway, follow the columns on the other side.' }
+      },
+      {
+        id: 'hidream-a1', year: 2026, date: '2026.12', lane: 'world', org: 'HiDream · 智象',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/2612.22396',
+        zh: { name: 'HiDream-A1（可编程交互世界）', summary: '程序记录物体的位置和动作结果。挪走一把椅子，下一步就从椅子的新位置继续。', delta: '改变物体的重量，再施加相同的推力，看它能移动多远。' },
+        en: { name: 'HiDream-A1', summary: 'Code tracks objects and the effects of actions. Move a chair and the next step starts with the chair in its new position.', delta: 'Change the mass of an object and apply the same push again.' }
+      },
+      {
+        id: 'tripo-h35', year: 2026, date: '2026.12', lane: 'spatial', org: 'Tripo',
+        key: true, studioWork: false, url: 'https://developers.tripo3d.ai/en/models/v3-5',
+        zh: { name: 'Tripo H3.5（物体网格）', summary: '输入文字、一张或多张照片，生成带材质的物体网格。关掉贴图，就能检查雕花的实际起伏。', delta: '把木雕转到侧面，分辨哪些细节来自几何形状，哪些来自贴图。' },
+        en: { name: 'Tripo H3.5', summary: 'Text, one image or several views can guide a textured object mesh. Hide the texture to inspect the relief.', delta: 'Rotate the carving to see which details change its silhouette.' }
+      },
+      {
+        id: 'martel', year: 2026, date: '2026.12', lane: 'spatial', org: 'World Labs',
+        key: true, studioWork: false, url: 'https://worldlabs.ai/blog/martel',
+        zh: { name: 'Martel（三维场景生成研究）', summary: 'Martel 在 Atlas 上微调，从单图生成整片可编辑的三维场景，输出三维高斯或带材质的三角网格。', delta: '走过街角再回头，前后两次看到的窗户都来自同一份三维场景。' },
+        en: { name: 'Martel (research)', summary: 'Fine-tuned from Atlas, Martel turns one image into an editable scene of Gaussian splats or textured triangles.', delta: 'Round the corner and look back. Both views are rendered from the same 3D scene.' }
       }
     ]
   };
@@ -701,12 +743,12 @@
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e*',
     'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
-    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e',
-    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e',
+    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e',
+    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e hidream-image-2:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o',
-    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e*',
-    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e*',
-    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e*'
+    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* vggt:e* marble-atlas:e* atlas:e* tripo-h35:e* martel:e*',
+    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* hidream-video-11:e*',
+    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));
   for (const [problem, list] of Object.entries(tracks)) {

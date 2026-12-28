@@ -979,8 +979,8 @@
     t('点选工作室作品或课堂观察，查看它们对应的问题。','Filter studio works or class observations to trace their questions.'));
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
-    t('视觉与语言模型的分支与交汇','Vision and language models'),
-    t('沿时间轴从左向右看，前两段时间经过压缩。','Read left to right. The first two intervals are compressed.'));
+    t('视觉、语言与世界模型的技术谱系','Vision, language and world models'),
+    t('早期年份压缩显示，2026 年 9 至 12 月按月展开。','Early years compressed · Sep–Dec 2026 by month'));
 
   page('timeline-appendix','timeline',t('附录   ·   1989 — 2026','Appendix   ·   1989 — 2026'),
     t("视觉与语言技术年表","Vision and language timeline"),

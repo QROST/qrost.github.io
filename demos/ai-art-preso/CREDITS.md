@@ -401,13 +401,19 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 其余灰线覆盖从辐射场或三维高斯渲染静帧与视频、[点云重建曲面](https://www.open3d.org/docs/latest/tutorial/geometry/surface_reconstruction.html)、导出网格顶点、[体素化](https://www.open3d.org/docs/latest/tutorial/geometry/voxelization.html)、[网格与曲面转换](https://docs.mcneel.com/rhino/8/help/en-us/commands/meshtonurb.htm)、矢量图栅格化、运行代码绘制路径或创建模型、网格渲染。直接导出网格顶点得到点云。若要均匀覆盖表面，需要另行采样。将网格面转为曲面片无法直接恢复原有的光滑曲面与控制点。
 
-## 第 51 页 · 视觉与语言模型的分支与交汇
+## 第 51 页 · 视觉、语言与世界模型的技术谱系
 
-谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
+谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段，2026 年 9 至 12 月按月展开。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
 
 补充资料包括 [VGG](https://arxiv.org/abs/1409.1556)、[Photo Tourism](https://phototour.cs.washington.edu/)、[COLMAP](https://colmap.github.io/tutorial.html)、[V-JEPA](https://arxiv.org/abs/2404.08471) 和 [V-JEPA 2](https://arxiv.org/abs/2506.09985)。谱系图与年表共用资料链接。年表另收录 [DALL·E 2](https://arxiv.org/abs/2204.06125)。[VGGT 论文第 3、5 页](https://arxiv.org/pdf/2503.11651#page=3)区分了三维点图和各视角中的二维对应点。
 
 [DiT](https://arxiv.org/abs/2212.09748) 结合潜空间扩散和 Transformer。[Sora 技术报告](https://openai.com/index/video-generation-models-as-world-simulators/)描述了时空图块和扩散 Transformer。[Genie 论文](https://arxiv.org/abs/2402.15391)描述了视频编码、隐动作和动态预测。[NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 都利用标定结果合成新视角，两者的场景表示不同。
 
 
-语言模型分支从 [Transformer](https://arxiv.org/abs/1706.03762) 通向 [GPT 系列的语言训练](https://arxiv.org/abs/2005.14165)。[CLIP](https://arxiv.org/abs/2103.00020) 学习图文配对，初版 [LLaVA](https://arxiv.org/abs/2304.08485) 将 CLIP 的视觉编码器接到 Vicuna 语言模型。对照 [GPT-4o 的视觉和音频能力](https://openai.com/index/hello-gpt-4o/)与 [Astra 在 Blender 中审阅渲染的案例](https://developers.openai.com/blog/architectural-visualization-with-astra)时，图中不推断其视觉编码器的来源。[Google Project Astra](https://deepmind.google/models/project-astra/) 是另一项使用 Gemini 的研究。
+语言模型分支从 [Transformer](https://arxiv.org/abs/1706.03762) 通向 [GPT 系列的语言训练](https://arxiv.org/abs/2005.14165)。[CLIP](https://arxiv.org/abs/2103.00020) 学习图文配对，初版 [LLaVA](https://arxiv.org/abs/2304.08485) 将 CLIP 的视觉编码器接到 Vicuna 语言模型。对照 [GPT-4o 的视觉和音频能力](https://openai.com/index/hello-gpt-4o/)与 [GPT-6.3 Astra 的视觉设计和编程能力](https://developers.openai.com/api/docs/models/gpt-6.3-astra)时，点线只比较两者能完成的任务。[Google Project Astra](https://deepmind.google/models/project-astra/) 是另一项使用 Gemini 的研究。
+
+[Marble](https://worldlabs.ai/blog/marble-world-model) 可以导出三维高斯或三角网格。[Atlas](https://worldlabs.ai/blog/atlas) 从已有视角推断移动相机后看到的画面。World Labs 在同一基座上发展了两条路线。11 月的 [Frameboy](https://worldlabs.ai/blog/atlas-realtime) 让用户实时控制镜头。12 月的 [Martel](https://worldlabs.ai/blog/martel) 通过微调直接生成可编辑的三维场景。图中从 Atlas 分出的两条实线对应这两项工作。
+
+[TripoSR](https://arxiv.org/abs/2403.02151) 与 [Tripo H3.5](https://developers.tripo3d.ai/en/models/v3-5) 都能由单张照片生成物体网格。H3.5 也支持文字和多视图输入，年表采用 [12 月 21 日正式发布](https://developers.tripo3d.ai/en/blog/h35-official-release)的月份。第 31 页保留 2024 年的原始实践。
+
+智象的[图像接口](https://hiharness.ai/docs/hidream_o/image/image_request.html)列出 HiDream-O1-Image-2，年表采用接口文档的更新月份。[视频接口](https://hiharness.ai/docs/hidream_o/video/video_request.html)列出 HiDream-O1-Video-1.1。团队的[12 月技术报告](https://arxiv.org/abs/2612.22396)分别介绍了生成连贯视频的 O1-Video 和通过程序维护世界状态的 HiDream-A1。

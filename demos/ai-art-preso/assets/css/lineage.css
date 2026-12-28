@@ -16,7 +16,7 @@
 .lineage-view{min-width:0;min-height:0}
 .lineage-view svg{display:block;height:100%;width:100%;overflow:visible}
 .lineage-view text{font-family:var(--font-sans);fill:var(--ink);font-weight:650;font-size:20px;stroke:var(--surface);stroke-width:5;paint-order:stroke fill;stroke-linejoin:round}
-.lineage-view .lineage-year{font:550 17px var(--font-mono);fill:var(--muted);stroke:none}
+.lineage-view :is(.lineage-year,.lineage-month){font:550 17px var(--font-mono);fill:var(--muted);stroke:none}
 .lineage-guide{stroke:var(--line);stroke-width:1;stroke-dasharray:2 6}
 .lineage-tick{stroke:var(--muted);stroke-width:1.5;fill:none}
 .lineage-stroke{stroke:currentColor;stroke-width:3;fill:none;stroke-linejoin:round}
@@ -49,7 +49,7 @@
  .lineage.picked .lineage-detail{flex-basis:100%;order:3}
  .lineage-source{margin-left:auto}
  .lineage-view{overflow-x:auto;overscroll-behavior-x:contain}
- .lineage-view svg{width:max(100%,1130px);height:auto;overflow:hidden}
+ .lineage-view svg{width:max(100%,1310px);height:auto;overflow:hidden}
 }
 @media print{
  .lineage .faint,.lineage.picked .lineage-tag{opacity:1}

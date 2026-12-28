@@ -221,8 +221,15 @@ for(const p of tree.points){
 }
 for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
-  assert.ok(a && b && a.x<b.x && a.year<b.year,'Invalid chronological connection '+e.from+' to '+e.to);
+  assert.ok(a && b && a.x<b.x && (a.year<b.year ||
+    (a.year===b.year && /^\d{4}\.\d{2}$/.test(a.date) && /^\d{4}\.\d{2}$/.test(b.date) && a.date<b.date)),
+    'Invalid chronological connection '+e.from+' to '+e.to);
 }
+for(const id of ['frameboy','martel']){
+  assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
+}
+assert.equal(milestones.get('gpt-63-astra').label,'GPT-6.3 Astra');
+assert.ok(tree.points.every(p=>!/blender/i.test([p.label,p.zh,p.en].join(' '))));
 const studioFilms = ["aerial-original","aerial-treated","banana","block-img2img","capture","das-turn","fashion-maze","gaussian","library-lora","hailuo-scale","hallucination","hallucination-bts","happy-oyster","nerf-view","sora-wood","library-lineart","tower-assembly","tower-model","unreal-light","veo-1","veo-2","veo-3","veo-4","veo-5","veo-6","veo-7","veo-8"];
 const legacyPosters = {
   'ruy-klein-turn':'venice-vqgan-banana',
