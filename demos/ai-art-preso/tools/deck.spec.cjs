@@ -3215,6 +3215,39 @@ test('short studio studies advance only within their own group on real playback 
   }
 });
 
+test('P17 keeps the tabs and square media in place across all three views',async({page})=>{
+  await show(page,'biggan-morph');
+  const tabs=page.locator('#slide-biggan-morph .era-bar .era-tabs button');
+  for(const lang of ['zh','en']){
+    if(lang==='en') await page.locator('#lang-toggle').click();
+    for(const [width,height] of [[1440,900],[920,565],[768,1024],[390,844]]){
+      await page.setViewportSize({width,height});
+      let reference;
+      for(const i of [0,1,2,0]){
+        await tabs.nth(i).evaluate(button=>button.click());
+        const {rects,overflow}=await page.locator('#slide-biggan-morph').evaluate(article=>{
+          const rects=['.slide-title','.era-bar .era-tabs','.sample-window canvas,.film-stage','.size-copy,.breeder-grid'].map(sel=>{
+            const box=article.querySelector(sel).getBoundingClientRect();
+            return [box.left,box.top+scrollY,box.width,box.height];
+          });
+          const side=article.querySelector('.size-copy');
+          return {rects,overflow:side && side.scrollHeight>side.clientHeight+2};
+        });
+        expect(overflow).toBeFalsy();
+        expect(rects[2][2]).toBeGreaterThan(150);
+        expect(Math.abs(rects[2][2]-rects[2][3])).toBeLessThan(1);
+        reference ||= rects;
+        for(const [j,rect] of rects.entries()){
+          if(j===3 && width<=900) continue;
+          for(const [k,value] of rect.entries()){
+            expect(Math.abs(value-reference[j][k]),[lang,width,i,j,k].join('/')).toBeLessThan(1);
+          }
+        }
+      }
+    }
+  }
+});
+
 test('P17 follows all six groups of keyframes from the first GANbreeder film',async({page})=>{
   await show(page,'biggan-morph');
   const film=page.locator('.thesis-breeder video');

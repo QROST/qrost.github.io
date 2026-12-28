@@ -136,11 +136,11 @@
     justify-self:center;
     font-size:clamp(.9rem,1.36cqw,1.6rem);
   }
-  .thesis-birds,.thesis-breeder,.thesis-energy {
+  .thesis-birds,.size-study,.thesis-breeder,.thesis-energy {
     grid-template-columns:repeat(2,minmax(0,1fr));
     max-width:calc(200cqh + .75cqw);
   }
-  .thesis-breeder,.thesis-energy {
+  .size-study,.thesis-breeder,.thesis-energy {
     grid-template-rows:minmax(0,1fr) auto;
     max-width:calc(200cqh - 3.6em);
     row-gap:.3em;
@@ -148,14 +148,24 @@
   .thesis-energy {max-width:calc(211cqh - 3.6em);grid-template-columns:1fr 1.11fr;column-gap:1.6cqw;}
   :is(.thesis-breeder,.thesis-energy) .film-card {display:contents;}
   :is(.thesis-breeder,.thesis-energy) .film-stage {grid-area:1/1;background:transparent;}
-  :is(.thesis-breeder,.thesis-energy) .placard {grid-area:2/1/3/-1;}
-  :is(.thesis-breeder,.thesis-energy) .film-stage,.breeder-grid {
+  :is(.size-study,.thesis-breeder,.thesis-energy) .placard {grid-area:2/1/3/-1;}
+  :is(.thesis-breeder,.thesis-energy) .film-stage,.breeder-grid,.sample-window,.size-copy {
     align-self:start;
     aspect-ratio:1;
     width:100%;
     height:auto;
     max-height:100%;
   }
+  /* All three BigGAN views share the same two squares and caption baseline. */
+  #slide-biggan-morph .size-copy {
+    align-content:center;
+    padding-inline:1.4cqw;
+    gap:min(1.12cqw,2.6cqh);
+    font-size:clamp(.81rem,1.36cqw,1.55rem);
+  }
+  #slide-biggan-morph .size-copy .ctrl-btn {padding-inline:.46em;}
+  #slide-biggan-morph .placard {align-items:center;align-content:center;}
+  #slide-biggan-morph .era-bar button {padding-inline:.55em;}
   .energy-samples {align-self:start;width:100%;aspect-ratio:1.11;max-height:100%;gap:.6em;}
   .energy-stills {align-self:start;max-height:100%;}
   .energy-stills button {grid-template-rows:minmax(0,1fr) auto;}
@@ -213,28 +223,48 @@
   :lang(en) .thesis-birds .bird-grid {width:min(100%,40svh - 10rem);}
 }
 
-/* Keep the moving image and the highlighted thumbnail visible together. */
+/* Replace just the study panels in place. Don't animate the chrome or the video. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  #slide-biggan-morph :is(.size-copy,.breeder-grid) {animation:gan-panel-in .16s ease-out;}
+  @keyframes gan-panel-in {from {opacity:.55;} to {opacity:1;}}
+}
+
+/* Keep the group pager out of the tab row when there is not enough room. */
 @media screen and (max-width:900px),screen and (max-height:560px) {
-  #slide-biggan-morph .era-bar {justify-content:flex-start;gap:4px;}
-  #slide-biggan-morph .era-bar .era-tabs {display:contents;}
-  .key-pages {margin-left:auto;gap:.35em;}
-  .thesis-breeder {
+  body[data-view="deck"] .deck-stage:has(#slide-biggan-morph) {justify-content:flex-start;}
+  #slide-biggan-morph .era-bar {display:contents;}
+  #slide-biggan-morph .era-bar > .era-tabs {gap:4px;}
+  #slide-biggan-morph .stage-hero-wrap {grid-area:2/1;}
+  .key-pages {grid-area:3/1;justify-self:end;gap:.35em;}
+  .size-study,.thesis-breeder {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:6px;
     justify-items:center;
   }
+  .sample-window {aspect-ratio:1;width:100%;align-self:start;}
+  .size-copy .era-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .size-copy .ctrl-btn {padding-inline:2px;}
+  .size-copy {gap:.6em;line-height:1.36;}
+  .size-question {font-size:1.12em;}
   .thesis-breeder .film-card {display:contents;}
-  .thesis-breeder .placard {grid-column:1/-1;order:3;width:100%;}
+  :is(.size-study,.thesis-breeder) .placard {grid-column:1/-1;order:3;width:100%;}
   .thesis-breeder .flow-grid .breeder-credit {font-size:clamp(.66rem,2.5cqw,.9rem);}
   .flow-grid:has(.key-tile) .breeder-credit {font-size:clamp(.62rem,2.3cqw,.85rem);}
 }
-@media screen and (max-width:540px) and (min-height:741px) {
-  .thesis-breeder {
+@media screen and (max-width:600px) {
+  #slide-biggan-morph .slide-lead {min-height:2lh;}
+  #slide-biggan-morph .era-bar > .era-tabs {
+    display:grid;grid-template-columns:1fr 1.35fr 1.35fr;
+  }
+  #slide-biggan-morph .era-bar .ctrl-btn {padding-inline:3px;white-space:normal;text-wrap:balance;}
+}
+@media screen and (max-width:540px) {
+  .size-study,.thesis-breeder {
     grid-template-columns:minmax(0,1fr);
     width:min(100%,max(218px,50svh - 11.5rem));
     justify-self:center;
   }
-  .thesis-breeder .placard {display:flex;flex-wrap:wrap;gap:5px 9px;}
+  :is(.size-study,.thesis-breeder) .placard {display:flex;flex-wrap:wrap;gap:5px 9px;}
 }
 
 @media screen and (max-width:600px) {

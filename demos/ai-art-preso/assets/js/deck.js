@@ -1467,11 +1467,12 @@
   }
 
   function buildResolution(body,copy,en) {
-    const study = el('div','size-study');
+    const study = el('div','thesis-study size-study');
     const frame = el('div','sample-window');
     const image = new Image();
     const canvas = el('canvas');
     const side = el('div','size-copy');
+    const question = el('h3','size-question',copy.question);
     const choices = el('div','era-tabs');
     const count = el('output','pixel-count');
     count.setAttribute('aria-live','off');
@@ -1481,11 +1482,12 @@
     meter.setAttribute('aria-hidden','true');
     const memory = el('p','memory-number');
     const note = el('p','', en
-      ? 'In 2019, GPU memory limited our frame size. Large images still have two costs today. Features take up VRAM and source files take up RAM.'
-      : '2019 年做动画时，显存限制了我们能生成多大的图。今天做大图，显卡要装下中间特征，电脑内存要装下素材，两边都得算成本。');
-    const credit = el('p','sample-credit',en
-      ? 'BigGAN · One 512 px sample. Smaller views are downsampled.'
-      : 'BigGAN · 同一张 512 像素原图，低分辨率由浏览器缩小。');
+      ? 'VRAM limited our frame size in 2019. Large images still need VRAM for features and RAM for source files.'
+      : '2019 年，显存限制了动画的分辨率。今天做大图，显存存放中间特征，内存装素材，两边的成本都要算。');
+    const credit = el('div','placard');
+    credit.append(el('span','placard-title',copy.exhibit.title),
+      el('span','placard-meta',en?'Smaller views downsampled in the browser':'低分辨率图由浏览器缩小'),
+      sourceLink(copy.exhibit.meta,copy.exhibit.sourceUrl));
     const sizes = [128,256,512];
     const playback = framePlayback(frame,en,sizes.length,()=>sizes.indexOf(state.sampleSize),
       i=>draw(sizes[i]),'resolution-play');
@@ -1514,8 +1516,8 @@
     image.onerror = ()=>frame.replaceChildren(el('p','',copy.exhibit.title));
     canvas.setAttribute('role','img');
     frame.appendChild(canvas);
-    side.append(choices,count,meter,memory,note,credit);
-    study.append(frame,side);
+    side.append(question,choices,count,meter,memory,note);
+    study.append(frame,side,credit);
     body.appendChild(study);
     draw(state.sampleSize);
     image.src = copy.exhibit.src;

@@ -415,8 +415,8 @@
     t('和 Refik 一样，我们也试过让 GAN 生成的图像连续变化。','Like Refik, we made GAN images flow into one another.'),
     {autoAdvance:['architecture','flow'],tabs:[
       {id:'memory',label:t('分辨率与显存','Resolution & memory'),study:'memory',
-        heading:t('大图为什么更吃显存？','Why do larger images need more VRAM?'),
-        hint:t('宽和高各翻一倍，同一层的特征图就要占四倍显存。','Double the width and height to quadruple storage per channel.'),
+        question:t('大图为什么更吃显存？','Why do larger images need more VRAM?'),
+        hint:t('宽和高各翻一倍，同一层的特征图就要占四倍显存。','Double both dimensions and the layer takes 4× the memory.'),
         exhibit:plate('biggan-sample',t('论文原图 · 512 × 512','Original sample · 512 × 512'),'Brock et al. · Fig. 6','https://arxiv.org/pdf/1809.11096v1#page=12')},
       {id:'architecture',label:t('变化太大的像素流动','Pixel flow · Large changes'),study:'breeder',
         exhibit:workFilm('ganbreeder',t('成片选帧','Frames from the film'),'Addin Cui · 2019-03 · 01:40 · 10 fps'),
@@ -425,7 +425,7 @@
         sheets:Array.from({length:6},(_,i)=>({src:image('ganbreeder-keys-'+(i+1))})),
         frameRate:10,perSheet:24},
       {id:'flow',label:t('关键帧相近的像素流动','Pixel flow · Similar keyframes'),study:'breeder',
-        hint:t('看第 5 张，书柜的尖顶怎样变成钟楼？','Follow the cabinet top in image 5 as it becomes a bell tower.'),
+        hint:t('看第 5 张，书柜的尖顶怎样变成钟楼？','How does the cabinet in image 5 become a bell tower?'),
         exhibit:workFilm('ganbreeder-flow',t('书柜、钟楼与岩洞','Shelves, towers and caves'),
           'Addin Cui · 00:46 · 24 fps',[],'ganbreeder-1'),
         pictures:breederPlates,interval:2,frameRate:24}

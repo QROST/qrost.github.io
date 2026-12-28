@@ -1357,7 +1357,6 @@ dialog.lightbox-dialog:has(.is-magnified) {
 #slide-masterpiece .film-actions button:focus-visible { outline-offset: -3px; }
 #slide-masterpiece .film-actions .ai-cue { background: var(--accent); color: var(--surface); }
 #slide-masterpiece .film-actions:empty { display:none; }
-.size-study { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; align-items: stretch; height: 100%; }
 .sample-window { display: grid; place-items: center; min-height: 0; container-type: size; }
 .sample-window canvas { width: min(100cqw,100cqh); height: min(100cqw,100cqh); image-rendering: pixelated; }
 .size-copy {
@@ -1365,7 +1364,7 @@ dialog.lightbox-dialog:has(.is-magnified) {
   font-size: clamp(.88rem,1.51cqw,1.55rem); line-height: 1.55;
 }
 .size-copy p { margin: 0; }
-.sample-credit { font-size: .8em; color: var(--muted); }
+.size-question {margin:0;font:600 1.44em/1.24 var(--font-display);text-wrap:balance;}
 .pixel-count { font: 500 clamp(1.15rem,2.6cqw,3rem) var(--font-mono); }
 .memory-scale { display: flex; gap: 3px; }
 .memory-scale span { height: 1.5em; flex: 1; background: var(--line); }
@@ -1676,8 +1675,7 @@ dialog.lightbox-dialog:has(.is-magnified) {
   #slide-3dgan-tower .two-up-grid { grid-template-columns: minmax(0,2.1fr) minmax(0,1fr); }
 }
 @media screen and (max-width:900px), screen and (max-height:560px) {
-  .size-study,.studio-loop { grid-template-columns: minmax(0,1fr); height: auto; gap: 1rem; }
-  .sample-window { aspect-ratio: 1; width: min(100%,55vh); justify-self: center; }
+  .studio-loop { grid-template-columns: minmax(0,1fr); height: auto; gap: 1rem; }
   .size-copy { gap: .8em; }
   #slide-cai-guo-qiang .slide-body {display:block;}
   .cai-stage[data-tab]:not([data-tab="process"]) {grid-template-columns:minmax(0,1fr);gap:1.3rem;}
@@ -2938,23 +2936,6 @@ html[lang=en] .paired-films .studio-remote .studio-sources::after {content:"Inde
     .placard-title {font-size:clamp(12px,1.12cqw,1.45rem);}
     .placard-meta,.source-link {font-size:clamp(11px,.99cqw,1.25rem);}
     .era-tabs button {font-size:clamp(12px,1.12cqw,1.35rem);}
-  }
-  /* A square sample and a calculation, with the heading over the controls. */
-  #slide-biggan-morph.slide-card:has([data-tab="memory"]) {
-    grid-template-columns:minmax(0,51fr) minmax(0,49fr);
-    grid-template-rows:1fr auto auto auto 1fr;
-    column-gap:2.6cqw;
-    row-gap:1.45cqw;
-    .slide-body,.stage-switcher-wrap,.stage-hero-wrap,.size-study {display:contents;}
-    .slide-header {display:flex;align-items:start;grid-area:2/2;gap:.74cqw;border:0;padding:0;}
-    .slide-title {font-size:clamp(1.22rem,2.55cqw,3.1rem);text-wrap:balance;}
-    .slide-lead {text-align:left;}
-    .slide-top-row {width:100%;gap:.6cqw;}
-    .sample-window {grid-area:1/1/-1/2;}
-    .stage-switcher-wrap > .era-bar {grid-area:3/2;align-self:start;}
-    .size-copy {grid-area:4/2;gap:1cqw;font-size:clamp(.82rem,1.37cqw,1.55rem);}
-    .stage-switcher-wrap > .era-bar .era-tabs {gap:.24cqw;}
-    .stage-switcher-wrap > .era-bar button {font-size:clamp(.78rem,1.1cqw,1.28rem);padding:.55em .42em;}
   }
 }
 
