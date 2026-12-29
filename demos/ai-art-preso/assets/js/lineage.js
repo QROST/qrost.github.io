@@ -353,14 +353,11 @@
     for(const [key,name] of [['all',t('全图','Full chart')],['roots',t('1989–2024 · 早期方法','1989–2024 · Foundations')],['media',t('2025–26 · 语言与影像','2025–26 · Language & media')],['space',t('2025–26 · 三维与世界','2025–26 · 3D & worlds')]]){
       const option=html('option','',name,range);option.value=key;
     }
-    const code=html('button','lineage-open',t('■ 开源实现','■ Open code'),bar);
-    code.type='button';
-    code.title=t('1989–2024 年方法的开源代码，含独立复现和教学示例','Open implementations of 1989–2024 methods, including independent projects and examples');
-    const weights=html('button','lineage-weights',t('◆ 开放权重','◆ Open weights'),bar);
-    weights.type='button';
-    weights.title=t('突出显示 2025–26 年有公开推理代码与权重的选例，部分需要申请','Highlight selected 2025–26 releases with code and weights. Access may require approval.');
-    let access='';
-    const matchesAccess=id=>!access||!!records.get(id)[access];
+    const openButton=html('button','lineage-open',history.openLabel[lang],bar);
+    openButton.type='button';
+    openButton.title=t('高亮有开源实现或开放权重的项目，具体许可见 P52','Highlight projects with open code or weights. See P52 for licenses.');
+    let openOnly=false;
+    const matchesAccess=id=>!openOnly||history.hasOpenResource(records.get(id));
     const legend=html('div','lineage-key','',bar);
     html('span','',t('方法延续或分支','Extension'),legend);
     html('span','',t('借用技术或输入','Shared method or input'),legend);
@@ -454,14 +451,12 @@
     const buttons=draw('g',{},svg);
     let selected=null;
     const controls=points.map(p=>{
-      const name=label(p),{release,implementation}=records.get(p.id);
-      const marker=implementation?t(' · 开源实现',' · Open code'):release?t(' · 开放权重',' · Open weights'):'';
-      const g=draw('g',{class:'lineage-point'+(implementation?' with-code':release?' with-weights':''),role:'button',tabindex:0,'data-point':p.id,
+      const name=label(p),record=records.get(p.id),open=history.hasOpenResource(record);
+      const marker=record.implementation?t(' · 开源实现',' · Open code'):record.release?t(' · 开放权重',' · Open weights'):'';
+      const g=draw('g',{class:'lineage-point'+(open?' with-open':''),role:'button',tabindex:0,'data-point':p.id,
         'aria-pressed':false,'aria-label':p.date+' · '+name+marker+'。'+p[lang]},buttons);
       g.style.setProperty('--tone',color(p.lane));
-      if(implementation){
-        draw('rect',{x:p.x-8.5,y:p.y-8.5,width:17,height:17,rx:1,class:'lineage-circle'},g);
-      }else if(release){
+      if(open){
         draw('path',{d:'M'+p.x+' '+(p.y-11)+'l11 11 -11 11 -11 -11z',class:'lineage-circle'},g);
       }else draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
@@ -482,6 +477,30 @@
       });
       return g;
     });
+    // Stretch the time axis and paths, keeping each label, marker and hit area
+    // at its original aspect ratio around its anchor on the timeline.
+    const anchors=controls.map((g,i)=>[g,points[i].x]);
+    for(const item of labels.children){
+      anchors.push([item,+(item.querySelector('text')||item).getAttribute('x')]);
+    }
+    function fitWidth(){
+      const {width,height}=svg.getBoundingClientRect();
+      if(!width||!height)return;
+      const box=svg.viewBox.baseVal;
+      const scale=Math.min(1,box.width*height/(box.height*width));
+      svg.setAttribute('preserveAspectRatio',scale<1?'none':'xMidYMid meet');
+      function pin(item,x){
+        if(scale===1)item.removeAttribute('transform');
+        else item.setAttribute('transform','matrix('+scale+' 0 0 1 '+x*(1-scale)+' 0)');
+      }
+      for(const [item,x] of anchors)pin(item,x);
+      for(const item of guides.querySelectorAll('text'))pin(item,+item.getAttribute('x'));
+    }
+    const observer=new ResizeObserver(()=>{
+      if(view.isConnected)fitWidth();
+      else observer.disconnect();
+    });
+    observer.observe(svg);
     // A close-up includes earlier context only where a connection is visible.
     const visiblePoints=new Set();
     function setView(name){
@@ -499,6 +518,7 @@
       view.scrollLeft=0;
       svg.setAttribute('viewBox',[left,top,right-left,axis+61-top].join(' '));
       axisFor(views[name]);
+      fitWidth();
       for(const child of labels.children){
         const text=child.querySelector('text')||child;
         const x=+text.getAttribute('x'),y=+text.getAttribute('y');
@@ -516,9 +536,8 @@
       wrap.classList.toggle('picked',picked);
       legend.hidden=picked;credit.hidden=mode!=='node';download.hidden=true;
       repo.hidden=true;
-      code.setAttribute('aria-pressed',String(access==='implementation'));
-      weights.setAttribute('aria-pressed',String(access==='release'));
-      reset.setAttribute('aria-pressed',String(!picked&&!access&&range.value==='all'));
+      openButton.setAttribute('aria-pressed',String(openOnly));
+      reset.setAttribute('aria-pressed',String(!picked&&!openOnly&&range.value==='all'));
       controls.forEach((g,i)=>{
         const key=points[i].id;
         g.setAttribute('aria-pressed',String(mode==='node'&&key===selected));
@@ -536,11 +555,11 @@
         g.classList.toggle('active',picked&&routes.has(i)&&relevant);
       });
       detail.replaceChildren();
-      options.onViewChange?.({range:range.value,problem:problemSelect.value,point:selected,access});
+      options.onViewChange?.({range:range.value,problem:problemSelect.value,point:selected,openOnly});
     }
     function select(id){
       selected=id;
-      if(id&&!matchesAccess(id))access='';
+      if(id&&!matchesAccess(id))openOnly=false;
       problemSelect.value='all';
       const keep=new Set(),routes=new Set();
       function visit(key,direction){
@@ -585,8 +604,7 @@
           download.title=release[lang]+(release.notice?' · '+release.notice[lang]:'');
         }
       }else{
-        detail.textContent=access==='implementation'?t('点选方形查看代码','Select a square for code'):
-          access==='release'?t('许可条件见 P52','Terms on P52'):t('点选节点看分支','Select a node');
+        detail.textContent=openOnly?t('点选菱形查看资源','Select a diamond'):t('点选节点看分支','Select a node');
         credit.removeAttribute('href');
       }
     }
@@ -631,24 +649,13 @@
       if(problemSelect.value!=='all')selectProblem(problemSelect.value,manualView);
       else select(null);
     }
-    function toggleAccess(key){
-      access=access===key?'':key;
-      if((access==='release'&&range.value==='roots')||
-        (access==='implementation'&&['space','media'].includes(range.value)))setView('all');
-      refresh();
-    }
-    code.onclick=()=>toggleAccess('implementation');
-    weights.onclick=()=>toggleAccess('release');
-    range.onchange=()=>{
-      if(range.value==='roots'&&access==='release')access='';
-      setView(range.value);
-      refresh(true);
-    };
-    reset.onclick=()=>{access='';if(range.value!=='all')setView('all');select(null);};
+    openButton.onclick=()=>{openOnly=!openOnly;refresh(true);};
+    range.onchange=()=>{setView(range.value);refresh(true);};
+    reset.onclick=()=>{openOnly=false;if(range.value!=='all')setView('all');select(null);};
     problemSelect.onchange=()=>selectProblem(problemSelect.value);
-    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||access||problemSelect.value!=='all')){e.stopPropagation();access='';select(null);}});
-    function restore({problem='all',point,range:zoom='all',access:filter=''}={}){
-      access=filter;
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||openOnly||problemSelect.value!=='all')){e.stopPropagation();openOnly=false;select(null);}});
+    function restore({problem='all',point,range:zoom='all',openOnly:filter=false}={}){
+      openOnly=filter;
       setView(zoom);
       if(point&&ids.has(point)){
         select(point);

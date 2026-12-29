@@ -234,6 +234,12 @@ for(const [id,origin] of [
 ])assert.equal(nodes.find(n=>n.id===id).implementation.origin,origin,id);
 for(const id of ['gpt3','sora','fast-video-style','freeze-omni','dust3r'])assert.ok(!nodes.find(n=>n.id===id).implementation,id);
 const releases=nodes.filter(n=>n.release);
+const {hasOpenResource,openLabel}=window.AI_ART_PRESO_TIMELINE;
+const openIds=nodes.filter(hasOpenResource).map(n=>n.id);
+assert.equal(openIds.length,89);
+for(const term of ['开放资源',openLabel.zh,openLabel.en]){
+  assert.deepEqual(nodes.filter(search('P51 '+term)).map(n=>n.id),openIds);
+}
 for(const n of releases){
   const r=n.release;
   assert.ok(milestones.has(n.id)&&n.year>=2025&&n.year<=2026,n.id+' outside P51 release selection');

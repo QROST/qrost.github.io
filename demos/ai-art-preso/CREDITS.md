@@ -444,17 +444,17 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 ### 早期方法的开源实现
 
-P51 的方形表示这项方法有可查的开源代码。P52 为每个方形列出实现名称、仓库链接和代码许可。年份以方法发表时间为准，复现代码可能晚于原论文。许可只对应所链接的代码，模型权重、数据集和其他依赖各有自己的条款。
+P51 与 P52 共用「◆ 开源与开放权重」筛选。早期方法中，标为菱形的节点有可查的开源实现。P52 列出实现名称、仓库链接和代码许可。年份以方法发表时间为准，复现代码可能晚于原论文。许可只对应所链接的代码，模型权重、数据集和其他依赖各有自己的条款。
 
 - 25 项作者代码，例如 [GAN](https://github.com/goodfeli/adversarial)、[DeepDream](https://github.com/google/deepdream/blob/master/LICENSE)、[BERT](https://github.com/google-research/bert) 和 [NeRF](https://github.com/bmild/nerf)。
 - 20 项独立复现，包括 [DiT 的 Diffusers 实现](https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/transformers/dit_transformer_2d.py) 和 [3DGS 的 gsplat 实现](https://github.com/nerfstudio-project/gsplat)。原始的 [DiT](https://github.com/facebookresearch/DiT/blob/main/LICENSE.txt) 和 [3DGS](https://github.com/graphdeco-inria/gaussian-splatting/blob/main/LICENSE.md) 仓库另有许可。
 - 4 项教学示例，分别为 [Caffe 版 LeNet](https://github.com/BVLC/caffe/tree/master/examples/mnist)、[EBM 采样](https://github.com/davidkhjo/ebmkit)、[Stable Diffusion 的 LoRA 训练](https://github.com/huggingface/diffusers/blob/main/examples/text_to_image/train_text_to_image_lora.py) 和 [V-JEPA 简化实现](https://github.com/keon/jepa/blob/main/vjepa.py)。
 
-仅有公开论文或带用途限制的源码，暂不加方形，例如[多帧视频风格迁移的原作者代码](https://github.com/manuelruder/fast-artistic-videos/blob/master/LICENSE)。未标记的节点也可能有尚未收录的实现。
+仅有公开论文或带用途限制的源码，暂不标为开源实现，例如[多帧视频风格迁移的原作者代码](https://github.com/manuelruder/fast-artistic-videos/blob/master/LICENSE)。未标记的节点也可能有尚未收录的实现。
 
 ### 开放权重选例
 
-第 51 页的菱形和第 52 页的「开放权重」共用同一组选例。每项列出公开的推理代码和具体版本的权重入口。许可说明对应所列权重，代码、基础模型和配套编码器可能有各自的许可。有些项目需申请访问。未标记的节点仍可能有公开版本。课件只收录链接，未分发模型。
+菱形也标记 2025–26 年的开放权重选例。每项列出公开的推理代码和具体版本的权重入口。许可说明对应所列权重，代码、基础模型和配套编码器可能有各自的许可。有些项目需申请访问。未标记的节点仍可能有公开版本。课件只收录链接，未分发模型。
 
 视频分支中，[Wan2.1 T2V-1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) 的 8.19 GB 显存用量取自官方示例。[Wan2.2 A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)、[混元视频 1.5](https://huggingface.co/tencent/HunyuanVideo-1.5) 和 [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) 链接各自的模型卡。[MiniMax H3 发布说明](https://www.minimax.io/news/minimax-h3-open-source)区分了 H3-Base 和首发时依赖在线服务的完整 2K 流程。下载与使用须查看[社区许可的适用地区](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)。
 

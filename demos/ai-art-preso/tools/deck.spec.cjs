@@ -2717,16 +2717,17 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     await chart.locator('.lineage-reset').click();
     await expect(range).toHaveValue('all');
     await chart.locator('.lineage-open').click();
-    await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(49);
-    await expect(pick('gan')).toHaveClass(/with-code/);
+    await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(89);
+    await expect(chart.locator('.lineage-point.with-open')).toHaveCount(89);
+    for(const id of ['gan','minimax-h3'])await expect(pick(id)).toHaveClass(/with-open/);
     await expect(pick('sora')).toHaveClass(/faint/);
     await range.selectOption('roots');
     await pick('gan').click();
     await expect(chart.locator('.lineage-repo')).toHaveAttribute('href','https://github.com/goodfeli/adversarial');
     await expect(chart.locator('.lineage-repo')).toContainText('BSD-3-Clause');
     await expect(chart.locator('.lineage-checkpoint')).toBeHidden();
-    await chart.locator('.lineage-weights').click();
-    await expect(chart.locator('.lineage-open')).toHaveAttribute('aria-pressed','false');
+    await range.selectOption('all');
+    await expect(chart.locator('.lineage-open')).toHaveAttribute('aria-pressed','true');
     await expect(chart.locator('.lineage-repo')).toBeHidden();
     await expect(pick('minimax-h3')).not.toHaveClass(/faint/);
     await expect(pick('kling4')).toHaveClass(/faint/);
@@ -2756,6 +2757,15 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     await expect(chart.locator('.lineage-source')).toHaveAttribute('href','https://worldlabs.ai/blog/martel');
     await expect(chart.locator('.lineage-detail')).toContainText('2026.12');
     await chart.locator('.lineage-reset').click();
+  }
+  await page.setViewportSize({width:2300,height:990});
+  for(const view of ['roots','media','space','all']){
+    await chart.locator('.lineage-range').selectOption(view);
+    await expect.poll(()=>chart.locator('.lineage-view svg').evaluate(svg=>{
+      const axis=svg.querySelector('path.lineage-tick').getBoundingClientRect();
+      const dot=svg.querySelector('[tabindex="0"] .lineage-circle').getBoundingClientRect();
+      return axis.width>innerWidth*.9 && Math.abs(dot.width-dot.height)<.1;
+    })).toBe(true);
   }
   await page.setViewportSize({width:390,height:844});
   expect(await chart.locator('.lineage-view').evaluate(e=>e.scrollWidth>e.clientWidth&&document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -3176,27 +3186,27 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
   await toolbar.locator('.tl-open').click();
-  await expect(nodes).toHaveCount(49);
+  await expect(nodes).toHaveCount(89);
+  await expect(nodes.locator('.tl-implementation')).toHaveCount(49);
+  await expect(nodes.locator('.tl-release:not(.tl-implementation)')).toHaveCount(40);
   await expect(page.locator('[data-technology="3dgs"] .tl-implementation a')).toHaveAttribute('href','https://github.com/nerfstudio-project/gsplat');
-  await toolbar.locator('.tl-weights').click();
-  await expect(nodes).toHaveCount(40);
-  await expect(toolbar.locator('.tl-open')).toHaveAttribute('aria-pressed','false');
+  await expect(toolbar.locator('.tl-open')).toHaveAttribute('aria-pressed','true');
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('duplex');
   await expect(nodes).toHaveCount(9);
   await page.getByRole('searchbox').fill('P51 full duplex');
   await expect(nodes).toHaveCount(9);
   await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(2);
-  await toolbar.locator('.tl-weights').click();
-  await expect(nodes).toHaveCount(4);
+  await toolbar.locator('.tl-open').click();
+  await expect(nodes).toHaveCount(5);
   await expect(page.locator('[data-technology="skydive-neo"] .tl-release')).toContainText('CC0');
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
   await expect(nodes).toHaveCount(20);
-  await toolbar.locator('.tl-weights').click();
-  await expect(nodes).toHaveCount(5);
+  await toolbar.locator('.tl-open').click();
+  await expect(nodes).toHaveCount(8);
   await expect(nodes.filter({hasText:'MiniMax H3'}).locator('.tl-release')).toContainText('地区限制');
-  await toolbar.locator('.tl-weights').click();
+  await toolbar.locator('.tl-open').click();
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();

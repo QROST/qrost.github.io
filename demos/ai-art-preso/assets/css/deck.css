@@ -786,7 +786,7 @@ body[data-view="scroll"] .tl-list {
 }
 .tl-release .source-link { font-size: inherit; overflow-wrap: anywhere; }
 .tl-implementation { row-gap: .2em; }
-.tl-toolbar :is(.tl-open,.tl-weights) { white-space: nowrap; }
+.tl-toolbar .tl-open { white-space: nowrap; }
 .tl-license { font-weight: 650; color: var(--node-color); }
 .tl-terms { color: var(--muted); }
 

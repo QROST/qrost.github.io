@@ -351,6 +351,10 @@
   implementation('v-jepa','example','keon/jepa/blob/main/vjepa.py',MIT,'keon/jepa · Moving MNIST');
   implementation('genie-1-3','independent','FLAIROx/jafar',Apache);
 
+  // One filter for both pages. Each entry keeps its own license and source links.
+  T.hasOpenResource=n=>!!(n.implementation||n.release);
+  T.openLabel={zh:'◆ 开源与开放权重',en:'◆ Open code or weights'};
+
   // P51 compares tasks across research groups. P52 accepts the same terms in either language.
   const taskTerms={
     multimodal:'通用多模态 multimodal models',
@@ -529,14 +533,16 @@
     original.set(n,terms.filter(Boolean).join('\n'));
     keywords.set(n,terms.filter(Boolean).map(normalize).join('\n'));
   }
+  const openTerms = new Set(['开放资源','open resources',...Object.values(T.openLabel).map(s=>s.slice(2))].map(normalize));
   T.search = function (input) {
     const page = input.trim().match(/^(?:p\s*|第\s*)(\d{1,2})(?:\s*页)?(?:\s+|$)/i);
     const query = normalize(page ? input.trim().slice(page[0].length) : input);
+    const open = openTerms.has(query.replace(/^◆/,''));
     const abbreviation = abbreviations.get(query);
     // A combined label such as “Seed-TTS · Suno” selects both named products.
     // “Suno” alone must not match the neighboring speech model.
     return n=>(!page || n.pages.includes(Number(page[1]))) &&
-      (abbreviation ? abbreviation.test(original.get(n)) :
+      (open ? T.hasOpenResource(n) : abbreviation ? abbreviation.test(original.get(n)) :
         keywords.get(n).includes(query) || n.groupNames?.some(term=>normalize(term)===query));
   };
 })();
