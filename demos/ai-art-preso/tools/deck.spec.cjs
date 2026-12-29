@@ -3167,13 +3167,17 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   const colors=await chart.evaluate(root=>{
     const color=id=>getComputedStyle(root.querySelector('[data-point="'+id+'"] .lineage-circle')).stroke;
     const tag=lane=>getComputedStyle(root.querySelector('.lineage-tag[data-lane="'+lane+'"] text')).fill;
-    return [[tag('time'),color('flownet'),color('sora')],[tag('spatial'),color('nerf'),color('3dgs')],
+    return [[tag('perception'),color('vit'),color('clip'),color('sam'),color('unet')],
+      [tag('generation'),color('deepdream'),color('nst'),color('gan'),color('ddpm'),color('controlnet-lora')],
+      [tag('time'),color('flownet'),color('sora')],[tag('spatial'),color('nerf'),color('3dgs')],
       [tag('synthesis'),color('3d-gan'),color('tripo-h35'),color('atlas')]];
   });
   for(const row of colors)expect(new Set(row).size).toBe(1);
-  expect(new Set(colors.map(row=>row[0])).size).toBe(3);
+  expect(new Set(colors.map(row=>row[0])).size).toBe(5);
+  await expect(chart.locator('.lineage-tag[data-lane="perception"]:visible')).toHaveText('二维识别');
+  await expect(chart.locator('.lineage-tag[data-lane="generation"]:visible')).toHaveText('二维生成');
   await expect(chart.locator('.lineage-tag[data-lane="time"]')).toHaveText('视频与运动');
-  await expect(chart.locator('.lineage-tag').filter({hasText:'三维高斯'})).toHaveCount(0);
+  await expect(chart.locator('.lineage-tag').filter({hasText:/图像识别与风格|对抗生成|扩散与控制|三维高斯/})).toHaveCount(0);
   await select.selectOption('recognition');
   await faint('bert').not.toHaveClass(/faint/);
   await expect(route('transformer','vit')).toHaveCount(0);
@@ -3206,6 +3210,8 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   await expect(select).toHaveValue('all');
   await expect(chart.locator('.faint')).toHaveCount(0);
   await chart.locator('.lineage-range').selectOption('media');
+  await expect(chart.locator('.lineage-tag[data-lane="perception"]:visible')).toHaveText('二维识别');
+  await expect(chart.locator('.lineage-tag[data-lane="generation"]:visible')).toHaveText('二维生成');
   await select.selectOption('world');
   for(const id of ['atlas','martel','frameboy','hidream-a1','matrix-game-2','matrix-game-3']){
     await faint(id).toBeVisible();
@@ -3213,6 +3219,7 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   }
   await faint('hidream-video-11').toHaveClass(/faint/);
   for(const [group,n,example,other,label] of [
+    ['recognition-2d',12,'vit','nst','二维识别'],['generation-2d',28,'cyclegan','3d-gan','二维生成'],
     ['reconstruction-3d',13,'3dgs','tripo-h35','三维重建'],['generation-3d',9,'atlas','nerf','三维生成']
   ]){
     await select.selectOption(group);
@@ -3309,7 +3316,7 @@ test('P52 indexes related pages and all annual map options, and opens the right 
   const list=page.locator('.tl-list');
   await expect(list.locator('.tl-picks')).toHaveCount(12);
   await expect(list.locator('.tl-pick')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.selections.length));
-  for(const [term,n] of [['三维重建',13],['三维生成',9],['视频与运动',16]]){
+  for(const [term,n] of [['二维识别',12],['二维生成',28],['三维重建',13],['三维生成',9],['视频与运动',16]]){
     await search.fill('P51 '+term);
     await expect(list.locator('.tl-node')).toHaveCount(n);
   }

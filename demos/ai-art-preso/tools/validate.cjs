@@ -352,13 +352,21 @@ for(const [date,x] of recentMonths){
   const [year,month]=date.split('.').map(Number);
   assert.equal(x,firstMonth+pitch*((year-2025)*12+month-1),date);
 }
+const imageRecognition=['cnn-lenet','alexnet','vgg','vit','clip','siglip2','unet','sam','sam2','sa2va','sam3','sam31'];
+const imageGeneration=['deepdream','nst','ffn-style','gan','srgan','cyclegan','biggan','lora-sd','controlnet-lora',
+  'vae','ebm-framework','energy-model','ncsn','diffusion-2015','ddpm','ldm','stable-diffusion','dit-flow','rae',
+  ...tree.tasks.image,'qwen-image-edit','qwen-layered','vqvae'];
 const spatialGeneration=['3d-gan',...tree.tasks.mesh,'marble-atlas','atlas','martel'];
 const spatialReconstruction=['photo-tour','colmap','nerf','instant-ngp','dust3r','vggt','da3-base','vggt-omega',
   '3dgs','anysplat','sharp','4dgt','tracks-4dgs'];
-for(const [branch,ids] of [['generation-3d',spatialGeneration],['reconstruction-3d',spatialReconstruction]]){
-  assert.deepEqual(tree.points.filter(p=>p.spatialTopic?.id===branch).map(p=>p.id).sort(),[...ids].sort());
+for(const [branch,ids] of [
+  ['recognition-2d',imageRecognition],['generation-2d',imageGeneration],
+  ['generation-3d',spatialGeneration],['reconstruction-3d',spatialReconstruction]
+]){
+  assert.deepEqual(tree.points.filter(p=>p.visualTopic?.id===branch).map(p=>p.id).sort(),[...ids].sort());
 }
 for(const [terms,ids] of [
+  [['二维识别','2D recognition'],imageRecognition],[['二维生成','2D generation'],imageGeneration],
   [['三维生成','3D generation'],spatialGeneration],[['三维重建','3D reconstruction'],spatialReconstruction],
   [['视频与运动','Video & motion'],['flownet','flownet-2','video-style','fast-video-style',...tree.tasks.video]]
 ]){

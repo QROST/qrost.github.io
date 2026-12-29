@@ -46,8 +46,8 @@
   point('cnn-lenet','perception',63,['早期 CNN','Early CNN'],'卷积核在图像上移动，同一组权重能识别不同位置的笔画。','A convolutional filter recognizes a stroke in different parts of a page.');
   point('alexnet','perception',63,'AlexNet','用更深的卷积网络和 GPU 训练，让机器从手写数字识别走向大规模照片分类。','Deeper convolutional networks trained on GPUs classified photos across a thousand categories.');
   point('vgg','perception',102,'VGG','加深卷积网络，学习从边缘到物体的多层特征。后来的风格迁移会读取这些特征。','Stacks of small convolutional filters capture features at multiple depths. Style transfer later reused them.');
-  point('deepdream','perception',41,'DeepDream','把识别网络找到的特征放大，反复修改输入图像。','DeepDream amplifies the features a trained classifier sees by changing the input image.');
-  point('nst','perception',102,['风格迁移','Style transfer'],'在卷积网络里，分别用一张图的内容和另一张图的特征统计来引导生成。','A CNN supplies the content features of one image and the style statistics of another.',true,'middle',-34);
+  point('deepdream','generation',41,'DeepDream','把识别网络找到的特征放大，反复修改输入图像。','DeepDream amplifies the features a trained classifier sees by changing the input image.');
+  point('nst','generation',102,['风格迁移','Style transfer'],'在卷积网络里，分别用一张图的内容和另一张图的特征统计来引导生成。','A CNN supplies the content features of one image and the style statistics of another.',true,'middle',-34);
   milestone('flownet',-19,'FlowNet');
   milestone('flownet-2',-19,'FlowNet 2.0',false,'middle',28);
   point('ffn-style','generation',49,'FFN','前馈网络先学会一种画风。给它一张新照片，跑一遍就能换画风。逐帧处理视频时，笔触仍可能闪烁。','A feed-forward network learns one style and applies it to a new photo in one pass. Brushstrokes can still flicker if each video frame is processed separately.');
@@ -79,14 +79,14 @@
   point('llava','language',-54,'LLaVA','一张图先经过 CLIP 的视觉编码器。投影层把图像特征转成 Vicuna 语言模型能读的输入，供它回答问题。','A projection layer maps features from CLIP’s image encoder into inputs that the Vicuna language model can use to answer questions.');
   point('gemini','language',-135,'Gemini','Google 让同一个模型一起学习文字、图片、声音和视频，可以对照图表和文字回答问题。','Google trained Gemini on text, images, audio and video. It can answer questions by reading a chart alongside its caption.',true);
   point('project-astra','language',-15,'Project Astra','Google 基于 Gemini 开发的助手原型。它结合连续画面和语音，能回答你刚刚把眼镜放在哪儿了。','Google’s Gemini-based assistant prototype combines live video and speech. It can recall where you just put your glasses.',false,'middle',-16);
-  point('vit','language',43,'ViT','把图像切成图块，再像 BERT 一样放一个分类标记，汇总整幅图的信息。','ViT splits images into patches and borrows a classification token from BERT to summarize the image.');
+  point('vit','perception',43,'ViT','把图像切成图块，再像 BERT 一样放一个分类标记，汇总整幅图的信息。','ViT splits images into patches and borrows a classification token from BERT to summarize the image.');
   point('sam','perception',43,'SAM','用 ViT 提取图像特征，再用点或方框指定要分割的物体。','A ViT encodes an image. A prompt such as a point or box selects an object to segment.');
   point('sam2','perception',43,'SAM 2','加入跨帧记忆，把提示式分割从图片扩展到视频。','Memory across frames extends promptable segmentation from stills to video.');
   milestone('siglip2',-15,'SigLIP 2');
   milestone('sa2va',43,'Sa2VA 1B',false,'middle',24);
   milestone('sam3',43,'SAM 3');
   milestone('sam31',43,'SAM 3.1');
-  point('clip','language',-15,'CLIP','给照片和一组文字，看哪句最匹配。CLIP 用图文配对训练两个编码器，图像端可以使用 ViT。','Which caption matches the photograph? CLIP trains two encoders on image–text pairs. Its image encoder can be a ViT.');
+  point('clip','perception',-15,'CLIP','给照片和一组文字，看哪句最匹配。CLIP 用图文配对训练两个编码器，图像端可以使用 ViT。','Which caption matches the photograph? CLIP trains two encoders on image–text pairs. Its image encoder can be a ViT.');
   point('lora','language',183,'LoRA','最初用于适配大型语言模型。冻结原权重，只训练少量低秩矩阵。','Originally for adapting language models, LoRA freezes the original weights and trains small low-rank matrices.');
   point('lora-sd','generation',183,['SD + LoRA','SD + LoRA'],'把 LoRA 用到 Stable Diffusion 上。第 39 页用一批建筑图训练画法。','LoRA can also adapt Stable Diffusion. The example on slide 39 trains on architectural drawings.');
   point('controlnet-lora','generation',280,'ControlNet','给已有扩散模型加入空间条件。第 38 页的线稿指定了主要轮廓的位置。','A spatial condition guides a pretrained diffusion model. On slide 38, lines locate the main edges.');
@@ -319,25 +319,27 @@
   };
   const actionIds=new Set(tasks.action);
   const color = lane=>'var(--lane-'+(lane==='code'?'language':lane)+')';
-  // Classify the task demonstrated here. Meshes and Gaussians can both
-  // describe a reconstructed subject or a newly generated one.
+  // P51 groups examples by the task shown. P50 links still address the
+  // more specific questions, which can include supporting methods.
   const sceneModels=['marble-atlas','atlas','martel'];
   const generation3D=new Set(['3d-gan',...tasks.mesh,...sceneModels]);
-  const spatialTopics=[
-    {id:'reconstruction-3d',lane:'spatial',posedYear:'2006',
+  const visualTopics=[
+    {id:'recognition-2d',lane:'perception',y:126,
+      zh:{short:'二维识别',question:'画面里有什么？它在哪里，轮廓是什么样的？'},
+      en:{short:'2D recognition',question:'What is in the image, where is it, and what is its outline?'}},
+    {id:'generation-2d',lane:'generation',y:220,
+      zh:{short:'二维生成',question:'怎样从文字、噪声或参考图出发，生成或修改一张图像？'},
+      en:{short:'2D generation',question:'How can we create or edit an image using text, noise or a reference image?'}},
+    {id:'reconstruction-3d',lane:'spatial',y:541,
       zh:{short:'三维重建',question:'从照片或视频里，怎样还原拍到的物体和空间？'},
       en:{short:'3D reconstruction',question:'How can we recover the shape of an object or scene from photos or video?'}},
-    {id:'generation-3d',lane:'synthesis',posedYear:'2016',
+    {id:'generation-3d',lane:'synthesis',y:285,
       zh:{short:'三维生成',question:'怎样用文字或参考图生成三维物体，或补出画面以外的场景？'},
       en:{short:'3D generation',question:'How can a prompt or reference image guide the creation of a 3D object or an unseen part of a scene?'}}
   ];
-  for(const p of points){
-    if(records.get(p.id).problem==='depth-3d'){
-      p.spatialTopic=generation3D.has(p.id)?spatialTopics[1]:spatialTopics[0];
-    }
-  }
-  const tone=p=>p.spatialTopic?.lane||p.lane;
-  const problemList=history.indexTopics.flatMap(track=>track.id==='depth-3d'?[track,...spatialTopics]:[track]);
+  const tone=p=>generation3D.has(p.id)?'synthesis':p.lane;
+  for(const p of points)p.visualTopic=visualTopics.find(topic=>topic.lane===tone(p));
+  const problemList=[...visualTopics,...history.indexTopics];
   function mount(body,en,options={}) {
     const lang=en?'en':'zh';
     const t=(zh,eng)=>en?eng:zh;
@@ -356,14 +358,19 @@
     const reset=html('button','lineage-reset',t('全部路线','All paths'),bar);
     reset.type='button';
     const problemSelect=html('select','lineage-problem-select','',bar);
-    problemSelect.setAttribute('aria-label',t('按核心问题筛选','Filter by core problem'));
+    problemSelect.setAttribute('aria-label',t('按任务或问题筛选','Filter by task or question'));
     const videoLabel=t('视频与运动','Video & motion');
     const videoQuestion=t('怎样估计两帧之间的位移，又怎样在视频生成时让动作连贯？',
       'How can we estimate motion between frames and generate a video with consistent movement?');
-    const optionsByTopic=problemList.map(p=>[p.id,(p.id==='video'?videoLabel:p[lang].short)+' ('+p.posedYear+')']);
-    for(const [value,text] of [['all',t('全部问题','All problems')],...optionsByTopic]){
-      const option=document.createElement('option');
-      option.value=value;option.textContent=text;problemSelect.append(option);
+    const topicName=topic=>topic.id==='video'?videoLabel:topic[lang].short;
+    html('option','',t('全部任务','All tasks'),problemSelect).value='all';
+    for(const [heading,items] of [[t('视觉任务','Visual tasks'),visualTopics],[t('具体问题','Questions'),history.indexTopics]]){
+      const group=html('optgroup','','',problemSelect);
+      group.label=heading;
+      for(const topic of items){
+        const year=topic.posedYear?' ('+topic.posedYear+')':'';
+        html('option','',topicName(topic)+year,group).value=topic.id;
+      }
     }
     const range=html('select','lineage-range','',bar);
     range.setAttribute('aria-label',t('放大谱系图局部','Magnify a branch'));
@@ -446,16 +453,14 @@
     tag(36,-129,'language','大语言模型 · LLM','Large language models · LLM');
     tag(36,-77,'language','视觉语言模型 · VLM','Vision-language models · VLM');
     tag(36,-15,'time',videoLabel,videoLabel);
-    tag(36,126,'perception','图像识别与风格','Recognition & style');
-    tag(36,220,'generation','对抗生成','Adversarial training');
-    tag(36,359,'generation','扩散与控制','Diffusion & control');
     tag(36,715,'world','世界模型','World models');
-    for(const topic of spatialTopics){
-      const y=topic.lane==='spatial'?541:285;
-      tag(36,y,topic.lane,topic.zh.short,topic.en.short);
+    for(const topic of visualTopics)tag(36,topic.y,topic.lane,topic.zh.short,topic.en.short);
+    // Close-ups crop the main legend. Label the visible branches in place.
+    const detailTags=new Map();
+    for(const [lane,x,y,viewName] of [['perception',1544,29,'media'],['generation',1950,220,'media'],['spatial',1020,554,'space']]){
+      const topic=visualTopics.find(item=>item.lane===lane);
+      detailTags.set(tag(x,y,lane,topic.zh.short,topic.en.short),viewName);
     }
-    // The 2025–26 detail crops the left margin. Keep its task labels in frame.
-    const detailReconstruction=tag(1020,554,'spatial','三维重建','3D reconstruction');
     const tips=[
       [650,-189,'拖动标题时说「再往左一点」，助手能接着改。','Say “a little farther left” while the assistant is moving a title.'],
       [650,-249,'模型说话时，也能听见你插话。','The model can listen even while it speaks.'],
@@ -552,7 +557,8 @@
         const text=child.querySelector('text')||child;
         const x=+text.getAttribute('x'),y=+text.getAttribute('y');
         const within=x>=left&&x<right-110&&y>=top+17&&y<limit;
-        child.setAttribute('display',within&&(child!==detailReconstruction||name==='space')?'inline':'none');
+        const specific=detailTags.get(child);
+        child.setAttribute('display',within&&(!specific||name===specific)?'inline':'none');
       }
       controls.forEach((g,i)=>{
         const show=visiblePoints.has(points[i].id);
@@ -616,7 +622,7 @@
       if(options.onProblemChange)options.onProblemChange('all');
       if(id){
         const p=ids.get(id),record=records.get(id);
-        const track=p.spatialTopic||problemList.find(item=>item.id===record.problem);
+        const track=p.visualTopic||problemList.find(item=>item.id===record.problem);
         html('strong','',p.date+' · '+label(p),detail);
         if(actionIds.has(id))html('span','lineage-role-tag',t('动作驱动视频生成','Action-conditioned video'),detail);
         else if(track){
@@ -653,7 +659,7 @@
       selected=null;
       problemSelect.value=problem;
       const keep=new Set(),routes=new Set();
-      points.forEach(p=>{if(records.get(p.id).problem===problem||p.spatialTopic?.id===problem)keep.add(p.id);});
+      points.forEach(p=>{if(records.get(p.id).problem===problem||p.visualTopic?.id===problem)keep.add(p.id);});
       // These branches also address a second question in the lecture.
       if(problem==='recognition')for(const key of ['bert','clip'])keep.add(key);
       if(problem==='image-gen')keep.add('unet');
@@ -678,7 +684,7 @@
       if(range.value!=='all'&&(!matches.some(id=>visiblePoints.has(id))||
         (!manualView&&range.value!=='roots'&&matches.some(id=>ids.get(id).year>=2025&&!visiblePoints.has(id)))))setView('all');
       paint(keep,routes,'problem');
-      html('strong','',track.posedYear+' · '+(problem==='video'?videoLabel:track[lang].short),detail);
+      html('strong','',(track.posedYear?track.posedYear+' · ':'')+topicName(track),detail);
       detail.append(document.createTextNode(problem==='video'?videoQuestion:track[lang].question));
       credit.removeAttribute('href');
       if(options.onProblemChange)options.onProblemChange(problem);
