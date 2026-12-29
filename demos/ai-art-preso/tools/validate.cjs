@@ -216,6 +216,22 @@ const tree=window.AI_ART_LINEAGE;
 const milestones=new Map(tree.points.map(p=>[p.id,p]));
 assert.equal(milestones.size,tree.points.length);
 const {search,selections}=window.AI_ART_PRESO_TIMELINE;
+const releases=nodes.filter(n=>n.release);
+for(const n of releases){
+  const r=n.release;
+  assert.ok(milestones.has(n.id)&&n.year>=2025&&n.year<=2026,n.id+' outside P51 release selection');
+  assert.ok(r.zh.trim()&&r.en.trim()&&r.code!==r.weights,n.id+' missing model license or distinct resources');
+  for(const url of [r.code,r.weights,...(r.terms?[r.terms]:[])])assert.equal(new URL(url).protocol,'https:',n.id);
+  if(r.notice)assert.ok(r.notice.zh.trim()&&r.notice.en.trim(),n.id+' missing translation');
+}
+for(const topic of indexTopics)assert.ok(releases.some(n=>n.problem===topic.id),'Missing open weights for '+topic.id);
+for(const term of ['P51 开放权重','P51 open weights']){
+  assert.deepEqual(nodes.filter(search(term)).map(n=>n.id),releases.map(n=>n.id));
+}
+for(const [id,term] of [['wan21','Wan2.1'],['minimax-h3','MiniMax H3'],['trellis-2','TRELLIS.2']]){
+  assert.ok(releases.some(n=>n.id===id&&search('P51 '+term)(n)),'Missing '+term);
+}
+assert.deepEqual(tree.tasks.video.filter(id=>releases.some(n=>n.id===id)),['wan21','wan22','hyvideo15','ltx23','minimax-h3']);
 // Check each new recommendation, including products behind the map's +N menus.
 let expectedSelections=0;
 for(const year of pathYears){
@@ -309,8 +325,10 @@ for(const [from,to,kind] of [
   ['moshi','personaplex','series'],['moshi','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
   ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
-  ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','meshy-75','capability'],
-  ['meshy-75','tripo-h35','capability'],['seedance-2','kling4','capability'],
+  ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','trellis-2','capability'],['trellis-2','meshy-75','capability'],
+  ['meshy-75','tripo-h35','capability'],['seedance-2','ltx23','capability'],['ltx23','minimax-h3','capability'],
+  ['minimax-h3','kling4','capability'],['qwen3-vl','minimax-h3','related'],
+  ['clip','siglip2','capability'],['dit-flow','rae','related'],
   ['kling4','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
   ['stable-diffusion','qwen-image-edit','capability']
 ]){

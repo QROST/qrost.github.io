@@ -23,10 +23,10 @@
   }
   // Each row compares a task across models. Series and technical inputs are separate edges.
   const tasks={
-    multimodal:['gpt4v','gemini','gpt4o-gemini15','o3','astra-blender','gemini4-neon','gpt-63-astra'],
-    image:['gpt-image-native','nano-pro','images-2','nano-3'],
-    mesh:['triposr','hunyuan3d-2','meshy-75','tripo-h35'],
-    video:['sora','seedance-1','wan22','sora-2','veo-3-1','seedance-2','kling4','hidream-video-11'],
+    multimodal:['gpt4v','gemini','gpt4o-gemini15','o3','qwen3-vl','qwen38','astra-blender','gemini4-neon','gpt-63-astra'],
+    image:['gpt-image-native','qwen-image','nano-pro','flux-klein','images-2','nano-3'],
+    mesh:['triposr','hunyuan3d-2','trellis-2','meshy-75','tripo-h35'],
+    video:['sora','wan21','seedance-1','wan22','sora-2','veo-3-1','hyvideo15','seedance-2','ltx23','minimax-h3','kling4','hidream-video-11'],
     action:['genie-1-3','cosmos-1-3','genie3','dreamer4','lingbot-happyoyster','happyoyster','cosmos3','lingbot-world-2','genie4','frameboy','oyster15'],
     program:['hybrid-programmable','matrix-game-4','hidream-a1']
   };
@@ -66,7 +66,10 @@
   point('gpt4o-gemini15','language',-135,'GPT-4o','文字、画面和声音交给同一个模型。你可以一边展示草图，一边用语音提问。','One model processes text, images and audio together. Show it a sketch and ask a question aloud.');
   milestone('deepseek-r1',-57,'DeepSeek-R1',false,'middle',20);
   milestone('o3',-135,'o3');
-  milestone('codex-agent',-75,'Codex',true);
+  milestone('codex-agent',-62,'Codex',true);
+  milestone('qwen-coder-next',-62,'Qwen3-Coder-Next',true);
+  milestone('qwen3-vl',-135,'Qwen3-VL 32B',false,'middle',48);
+  milestone('qwen38',-135,'Qwen3.8 27B',true,'middle',-61);
   point('astra-blender','language',-135,'GPT-6 Astra','在 Codex 里，Astra 写脚本搭模型，检查预览图中的构图和灯光，再改脚本重画。','In Codex, Astra writes a modeling script, checks composition and light in a preview, then revises the script and renders again.',false,'middle',-63);
   milestone('gemini4-neon',-135,'Gemini 4 Neon',true,'middle',-20);
   milestone('gpt-63-astra',-135,'GPT-6.3 Astra',false,'end');
@@ -77,6 +80,8 @@
   point('vit','language',43,'ViT','把图像切成图块，再像 BERT 一样放一个分类标记，汇总整幅图的信息。','ViT splits images into patches and borrows a classification token from BERT to summarize the image.');
   point('sam','perception',43,'SAM','用 ViT 提取图像特征，再用点或方框指定要分割的物体。','A ViT encodes an image. A prompt such as a point or box selects an object to segment.');
   point('sam2','perception',43,'SAM 2','加入跨帧记忆，把提示式分割从图片扩展到视频。','Memory across frames extends promptable segmentation from stills to video.');
+  milestone('siglip2',-15,'SigLIP 2');
+  milestone('sa2va',43,'Sa2VA 1B',false,'middle',24);
   milestone('sam3',43,'SAM 3');
   milestone('sam31',43,'SAM 3.1');
   point('clip','language',-15,'CLIP','给照片和一组文字，看哪句最匹配。CLIP 用图文配对训练两个编码器，图像端可以使用 ViT。','Which caption matches the photograph? CLIP trains two encoders on image–text pairs. Its image encoder can be a ViT.');
@@ -93,22 +98,30 @@
   point('stable-diffusion','generation',255,'Stable Diffusion','把潜空间扩散用于文字生成图片。早期公开版本使用 CLIP 的文本编码器。','Stable Diffusion uses latent diffusion for text-to-image generation. Early releases used a CLIP text encoder.',false,'middle',-60);
   point('dit-flow','generation',374,'DiT','把潜空间扩散中的 U-Net 换成处理图块的 Transformer。','DiT replaces the U-Net of a latent diffusion model with a Transformer operating on patches.');
   point('sora','time',390,'Sora','DiT 处理图块，Sora 把时间也切进图块。第 25 页追踪已有门框的位移，这里连门框接下来怎么动也一起生成。','DiT works on image patches. Sora extends patches through time. On P25 we track a doorway in existing frames. Here the model generates the motion too.');
-  milestone('gpt-image-native',104,['GPT-4o 生图','GPT-4o Image'],false,'start');
-  milestone('images-2',104,'ChatGPT Images 2.0');
-  milestone('nano-pro',104,'Nano Banana Pro',false,'middle',-13);
+  milestone('rae',237,'RAE');
+  milestone('gpt-image-native',104,['GPT-4o 生图','GPT-4o Image']);
+  milestone('qwen-image',104,'Qwen-Image',false,'middle',-43);
+  milestone('flux-klein',104,'FLUX.2 klein 4B',true);
+  milestone('images-2',104,'ChatGPT Images 2.0',false,'middle',27);
+  milestone('nano-pro',104,'Nano Banana Pro',false,'middle',6);
   milestone('nano-3',104,'Nano Banana 3',false,'end');
-  milestone('qwen-image-edit',166,'Qwen-Image-Edit',false,'middle',-24);
-  milestone('qwen-layered',166,['Qwen 图层分解','Qwen Layered']);
+  milestone('qwen-image-edit',192,'Qwen-Image-Edit',false,'middle',-24);
+  milestone('qwen-layered',192,['Qwen 图层分解','Qwen Layered']);
   milestone('triposr',285,'TripoSR');
   milestone('hunyuan3d-2',285,['混元 3D 2.0','Hunyuan3D 2.0'],true);
+  milestone('trellis-2',285,'TRELLIS.2');
   milestone('meshy-75',285,'Meshy 7.5');
   milestone('tripo-h35',285,'Tripo H3.5',true,'end');
+  milestone('wan21',390,'Wan2.1');
   milestone('seedance-1',390,'Seedance 1.0',false,'middle',-12);
   milestone('wan22',390,'Wan2.2',true);
-  milestone('sora-2',390,'Sora 2');
+  milestone('sora-2',390,'Sora 2',false,'middle',-7);
   milestone('veo-3-1',390,'Veo 3.1',true);
-  milestone('seedance-2',390,'Seedance 2.0');
-  milestone('kling4',390,['可灵 4.0','Kling 4.0']);
+  milestone('hyvideo15',390,['混元视频 1.5','HYVideo 1.5'],false,'middle',37);
+  milestone('seedance-2',390,'Seedance 2.0',false,'middle',59);
+  milestone('ltx23',390,'LTX-2.3',true);
+  milestone('minimax-h3',390,'MiniMax H3',false,'middle',-22);
+  milestone('kling4',390,['可灵 4.0','Kling 4.0'],false,'middle',24);
   milestone('hidream-video-11',390,'HiDream-O1-Video-1.1',true,'end');
   point('photo-tour','spatial',494,'Photo Tourism','从多张照片的对应点估算相机位置，恢复稀疏的三维点。','Matching points in multiple photographs reveals the camera poses and a sparse 3D point cloud.');
   point('colmap','spatial',494,'COLMAP','同样使用运动恢复结构（SfM），从多视角照片估算相机位姿和稀疏点云。','Structure from motion (SfM) estimates camera poses and a sparse point cloud from overlapping photos.');
@@ -117,6 +130,7 @@
   point('3dgs','spatial',608,'3DGS','从相机标定产生的稀疏点出发，优化可直接投影的三维高斯。','Starting from sparse points from camera calibration, 3DGS optimizes Gaussian primitives for rendering.');
   milestone('dust3r',508,'DUSt3R');
   milestone('vggt',508,'VGGT');
+  milestone('da3-base',508,'DA3 Base');
   milestone('vggt-omega',508,'VGGT-Ω');
   milestone('4dgt',558,'4DGT');
   milestone('tracks-4dgs',558,'TracksTo4DGS');
@@ -124,6 +138,7 @@
   milestone('sharp',608,'SHARP');
   milestone('rt2-vla',658,'RT-2');
   milestone('gemini-robotics',658,'Gemini Robotics');
+  milestone('smolvla',658,'SmolVLA',false,'middle',38);
   milestone('marble-atlas',658,'Marble');
   point('atlas','spatial',658,'Atlas','在庭院里换一个机位，Atlas 会参考已有照片和相机位置，补出新视角下的景物。','Move the camera in a courtyard. Atlas uses the known views and camera poses to fill in the new view.',true);
   milestone('frameboy',806,'Frameboy',true,'middle',30);
@@ -183,7 +198,10 @@
   capability('chatgpt','gpt4v');
   edge('gpt4v','gpt4o-gemini15','',false,true);
   capability('deepseek-r1','o3');
-  edge('o3','codex-agent','H1568 Q1572 -135 1572 -126 V-85 Q1572 -75 1581 -75',true);
+  edge('o3','codex-agent','H1568 Q1572 -135 1572 -126 V-72 Q1572 -62 1581 -62',true);
+  capability('codex-agent','qwen-coder-next');
+  // H3 uses Qwen3-VL-32B as its encoder.
+  edge('qwen3-vl','minimax-h3','',true,true);
   edge('codex-agent','astra-blender','',true);
   edge('astra-blender','gpt-63-astra','',false,true);
   capability('gpt3','chatgpt-flamingo');
@@ -206,7 +224,9 @@
   edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
   edge('sam','sam2');
-  edge('sam2','sam3');
+  edge('sam2','sa2va','',true);
+  edge('sam2','sam3','',false,true);
+  capability('sa2va','sam3');
   edge('sam3','sam31');
   edge('transformer','clip','H795 C855 63 865 -15 924 -15',true);
   edge('vit','clip','C1031 43 1030 -15 1064 -15',true);
@@ -225,17 +245,20 @@
   edge('ldm','dit-flow','C1124 326 1124 374 1151 374');
   edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 374 1142 374',true);
   edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1422 -110 1422 -54 V81 Q1422 104 1432 104');
-  capability('stable-diffusion','qwen-image-edit','C1214 255 1197 218 1247 218 H1328 C1373 218 1363 166 1427 166');
+  capability('stable-diffusion','qwen-image-edit','C1214 255 1197 218 1247 218 H1328 C1373 218 1363 192 1427 192');
   // Longer family links appear on selection. Neighbours on the overview share a task.
   edge('gpt-image-native','images-2','',false,true);
   edge('nano-pro','nano-3','',false,true);
   capability('qwen-image-edit','qwen-layered');
   capability('qwen-layered','nano-3');
   capability('3d-gan','triposr','H648 C683 220 654 299 731 299 H995 C1043 299 1038 333 1096 333 H1190 C1257 333 1250 285 1330 285',true);
+  capability('clip','siglip2','H1130 C1210 -15 1220 7 1270 7 H1410 C1440 7 1444 -15 1468 -15');
+  edge('dit-flow','rae','H1220 C1360 374 1320 237 1490 237',true);
   edge('dit-flow','hunyuan3d-2','H1250 C1380 374 1360 285 1430 285',true);
   edge('dit-flow','sora','',true);
   edge('dit-flow','seedance-1','',true,true);
   edge('dit-flow','wan22','',true,true);
+  edge('wan21','wan22','',false,true);
   edge('seedance-1','seedance-2','',false,true);
   edge('sora','sora-2','',false,true);
   edge('photo-tour','colmap','',true);
@@ -244,7 +267,9 @@
   edge('nerf','instant-ngp');
   capability('colmap','dust3r');
   capability('dust3r','vggt');
-  edge('vggt','vggt-omega');
+  capability('vggt','da3-base');
+  capability('da3-base','vggt-omega');
+  edge('vggt','vggt-omega','',false,true);
   edge('vggt-omega','tracks-4dgs','',true);
   edge('3dgs','4dgt','',true);
   capability('4dgt','tracks-4dgs');
@@ -263,6 +288,7 @@
   edge('v-jepa','v-jepa-2');
   capability('v-jepa-2','leworldmodel','H1660 C1710 708 1710 720 1750 720 H1890 C1920 720 1920 708 1950 708');
   capability('rt2-vla','gemini-robotics');
+  capability('gemini-robotics','smolvla');
   capability('gemini-robotics','sima2','',true);
   edge('world-models-2018','muzero-dreamer','',true);
   edge('muzero-dreamer','dreamer4','H1320 C1580 958 1480 806 1734 806');
@@ -315,6 +341,10 @@
     for(const [key,name] of [['all',t('全图','Full chart')],['roots',t('1989–2024 · 早期方法','1989–2024 · Foundations')],['media',t('2025–26 · 语言与影像','2025–26 · Language & media')],['space',t('2025–26 · 三维与世界','2025–26 · 3D & worlds')]]){
       const option=html('option','',name,range);option.value=key;
     }
+    const weights=html('button','lineage-weights',t('◆ 开放权重','◆ Open weights'),bar);
+    weights.type='button';
+    weights.title=t('突出显示 2025–26 年有公开推理代码与权重的选例，部分需要申请','Highlight selected 2025–26 releases with code and weights. Access may require approval.');
+    let weightsOnly=false;
     const legend=html('div','lineage-key','',bar);
     html('span','',t('方法延续或分支','Extension'),legend);
     html('span','',t('借用技术或输入','Shared method or input'),legend);
@@ -323,6 +353,8 @@
     detail.setAttribute('aria-live','polite');
     const credit=html('a','lineage-source',t('资料 ↗','Source ↗'),bar);
     credit.target='_blank';credit.rel='noopener noreferrer';credit.hidden=true;
+    const download=html('a','lineage-checkpoint',t('权重 ↗','Weights ↗'),bar);
+    download.target='_blank';download.rel='noopener noreferrer';download.hidden=true;
     const view=html('div','lineage-view','',wrap);
     const svg=draw('svg',{role:'group','aria-label':t('技术谱系图，按年份从左至右排列','Technology tree by year, from left to right')},view);
     const guides=draw('g',{'aria-hidden':true},svg);
@@ -395,7 +427,7 @@
       [390,-77,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
       [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels'],[742,278,'无配对转换','Unpaired translation'],
       [773,246,'大规模训练','Scaling up'],[1182,301,'线稿控制','Line control'],[1121,160,'小样本适配','Adaptation'],
-      [1670,-149,'通用多模态','Multimodal models'],[1420,376,'视频生成','Video generation'],[1630,271,'网格生成','Mesh generation'],
+      [1610,-148,'通用多模态','Multimodal'],[1420,421,'视频生成','Video generation'],[1630,271,'网格生成','Mesh generation'],
       [969,653,'看图执行动作','Vision to action'],[920,704,'预测特征','Feature prediction'],
       [1030,790,'动作驱动视频生成','Action-conditioned video'],[1670,881,'程序模拟与视频渲染','Simulation and rendering'],
       [920,953,'在模拟中学习','Learning in simulation']
@@ -404,11 +436,13 @@
     const buttons=draw('g',{},svg);
     let selected=null;
     const controls=points.map(p=>{
-      const name=label(p);
-      const g=draw('g',{class:'lineage-point',role:'button',tabindex:0,'data-point':p.id,
-        'aria-pressed':false,'aria-label':p.date+' · '+name+'。'+p[en?'en':'zh']},buttons);
+      const name=label(p),release=records.get(p.id).release;
+      const g=draw('g',{class:'lineage-point'+(release?' with-weights':''),role:'button',tabindex:0,'data-point':p.id,
+        'aria-pressed':false,'aria-label':p.date+' · '+name+(release?t(' · 开放权重',' · Open weights'):'')+'。'+p[lang]},buttons);
       g.style.setProperty('--tone',color(p.lane));
-      draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
+      if(release){
+        draw('path',{d:'M'+p.x+' '+(p.y-11)+'l11 11 -11 11 -11 -11z',class:'lineage-circle'},g);
+      }else draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
       const textX=p.anchor==='end'?Math.min(p.x+40,X-10):p.anchor==='start'?p.x-14:p.x+p.dx;
       if(Math.abs(p.dx)>40){
@@ -460,16 +494,18 @@
     function paint(keep,routes,mode){
       const picked=!!mode;
       wrap.classList.toggle('picked',picked);
-      legend.hidden=picked;credit.hidden=mode!=='node';
-      reset.setAttribute('aria-pressed',String(!picked&&range.value==='all'));
+      legend.hidden=picked;credit.hidden=mode!=='node';download.hidden=true;
+      weights.setAttribute('aria-pressed',String(weightsOnly));
+      const inactive=id=>weightsOnly&&!records.get(id).release;
+      reset.setAttribute('aria-pressed',String(!picked&&!weightsOnly&&range.value==='all'));
       controls.forEach((g,i)=>{
         const key=points[i].id;
         g.setAttribute('aria-pressed',String(mode==='node'&&key===selected));
-        g.classList.toggle('faint',picked&&!keep.has(key));
+        g.classList.toggle('faint',inactive(key)||(picked&&!keep.has(key)));
       });
       routeElements.forEach((g,i)=>{
-        g.classList.toggle('faint',picked&&!routes.has(i));
         const e=edges[i];
+        g.classList.toggle('faint',inactive(e.from)||inactive(e.to)||(picked&&!routes.has(i)));
         const relevant=!e.secondary||selected===e.from||selected===e.to;
         g.classList.toggle('active',picked&&routes.has(i)&&relevant);
       });
@@ -477,6 +513,7 @@
     }
     function select(id){
       selected=id;
+      if(id&&!records.get(id).release)weightsOnly=false;
       problemSelect.value='all';
       const keep=new Set(),routes=new Set();
       function visit(key,direction){
@@ -504,8 +541,18 @@
         else if(track)html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+track[lang].short,detail);
         detail.append(document.createTextNode(p[en?'en':'zh']));
         credit.href=p.url;
+        const release=record.release;
+        credit.textContent=release&&release.code===p.url?t('代码 ↗','Code ↗'):t('资料 ↗','Source ↗');
+        if(release){
+          download.hidden=false;
+          const sourceIsWeights=release.weights===p.url;
+          if(sourceIsWeights)credit.textContent=t('权重 ↗','Weights ↗');
+          download.textContent=sourceIsWeights?t('代码 ↗','Code ↗'):t('权重 ↗','Weights ↗');
+          download.href=sourceIsWeights?release.code:release.weights;
+          download.title=release[lang]+(release.notice?' · '+release.notice[lang]:'');
+        }
       }else{
-        detail.textContent=t('点选节点，查看它的来路和分支','Select a node to trace its inputs and branches');
+        detail.textContent=weightsOnly?t('2025–26 选例，许可条件见 P52','2025–26 selection · terms on P52'):t('点选节点看分支','Select a node');
         credit.removeAttribute('href');
       }
     }
@@ -531,21 +578,30 @@
         });
         near.forEach(id=>keep.add(id));
       }
-      if(range.value!=='all'&&![...keep].some(id=>visiblePoints.has(id)))setView('all');
+      if(range.value!=='all'&&![...keep].some(id=>visiblePoints.has(id)&&(!weightsOnly||records.get(id).release)))setView('all');
       paint(keep,routes,'problem');
       html('strong','',track.posedYear+' · '+track[lang].short,detail);
       detail.append(document.createTextNode(track[lang].question));
       credit.removeAttribute('href');
       if(options.onProblemChange)options.onProblemChange(problem);
     }
-    range.onchange=()=>{
-      setView(range.value);
+    function refresh(){
       if(problemSelect.value!=='all')selectProblem(problemSelect.value);
       else select(null);
+    }
+    weights.onclick=()=>{
+      weightsOnly=!weightsOnly;
+      if(weightsOnly&&range.value==='roots')setView('all');
+      refresh();
     };
-    reset.onclick=()=>{if(range.value!=='all')setView('all');select(null);};
+    range.onchange=()=>{
+      if(range.value==='roots')weightsOnly=false;
+      setView(range.value);
+      refresh();
+    };
+    reset.onclick=()=>{weightsOnly=false;if(range.value!=='all')setView('all');select(null);};
     problemSelect.onchange=()=>selectProblem(problemSelect.value);
-    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||problemSelect.value!=='all')){e.stopPropagation();select(null);}});
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||weightsOnly||problemSelect.value!=='all')){e.stopPropagation();weightsOnly=false;select(null);}});
     if(options.initialProblem&&options.initialProblem!=='all')selectProblem(options.initialProblem);
     else select(null);
     return {selectProblem};

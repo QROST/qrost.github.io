@@ -183,7 +183,7 @@
     lingbot: 'lingbot-world-2',
     'world-model-tracks': 'happyoyster genie4 atlas',
     'astra-blender': 'astra-blender codex-agent',
-    'multimodal-paths': 'nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive gemini4-neon nano-3 4dgt vggt anysplat sharp tracks-4dgs',
+    'multimodal-paths': 'minimax-h3 nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive gemini4-neon nano-3 4dgt vggt anysplat sharp tracks-4dgs',
     'problem-map': [
       'machine-learning cnn-lenet max-pooling alexnet vgg vit yolo mask-rcnn sam sam2',
       'deepdream sketch-rnn nst srgan swinir art-sr gan dcgan archive-dreaming moma-unsupervised biggan ganbreeder energy-model ddpm ldm dit-flow cai',
@@ -196,6 +196,77 @@
   for (const [slide,ids] of Object.entries(topics)) {
     for (const id of new Set(ids.split(' '))) records.get(id).pages.push(numbers.get(slide));
   }
+  // Curated inference releases, not a closed/open classification. License refers to the listed weights.
+  // The date on the timeline may be earlier than the release of the inference package.
+  const Apache='Apache-2.0', community=['腾讯混元社区许可 · 地区限制','Hunyuan community · territorial limits'];
+  const apply=['需申请','Request access'];
+  function release(id, repo, checkpoint, license, note, terms){
+    const n=records.get(id);
+    const code=repo.startsWith('https:')?repo:'https://github.com/'+repo;
+    const weights=checkpoint.startsWith('https:')?checkpoint:'https://huggingface.co/'+checkpoint;
+    const [zh,en]=Array.isArray(license)?license:[license,license];
+    n.release={code,weights,terms,zh,en,notice:note?{zh:note[0],en:note[1]}:null};
+    n.aliases=(n.aliases||[]).concat('开放权重 公开权重 推理代码 open weights inference code',zh,en,checkpoint.split('/').pop());
+  }
+  // Speech, vision, language and code
+  release('ellsa','bytedance/SALMONN/tree/ELLSA','tsinghua-ee/ELLSA',Apache,
+    ['2026.04 发布权重，底模另需申请','Weights released Apr 2026. Base model requires access.']);
+  release('personaplex','NVIDIA/personaplex','nvidia/personaplex-7b-v1','NVIDIA Open Model',
+    ['需登录并同意许可','Sign in and accept terms']);
+  release('minicpm-o-45','OpenBMB/MiniCPM-o','openbmb/MiniCPM-o-4_5',Apache);
+  release('deepseek-r1','deepseek-ai/DeepSeek-V3/blob/main/inference/generate.py','deepseek-ai/DeepSeek-R1','MIT',
+    ['原版 R1，蒸馏版另计','Original R1. Distilled variants differ.']);
+  release('qwen3-vl','QwenLM/Qwen3-VL','Qwen/Qwen3-VL-32B-Instruct',Apache);
+  release('qwen38','huggingface/transformers/blob/main/src/transformers/models/qwen3_5/modeling_qwen3_5.py','Qwen/Qwen3.8-27B',Apache);
+  release('qwen-coder-next','huggingface/transformers/blob/main/src/transformers/models/qwen3_next/modeling_qwen3_next.py','Qwen/Qwen3-Coder-Next',Apache);
+  release('siglip2','huggingface/transformers/blob/main/src/transformers/models/siglip2/modeling_siglip2.py','google/siglip2-base-patch16-224',Apache);
+  release('sa2va','bytedance/Sa2VA','ByteDance/Sa2VA-1B',Apache);
+  for(const [id,name] of [['sam3','sam3'],['sam31','sam3.1']]){
+    release(id,'facebookresearch/sam3','facebook/'+name,'SAM License',apply,'https://github.com/facebookresearch/sam3/blob/main/LICENSE');
+  }
+  // Image generation and editing
+  release('rae','bytetriper/RAE','nyu-visionx/RAE-collections','MIT',['预训练编码器另有许可','Encoder terms vary by checkpoint']);
+  const qwenPipeline='huggingface/diffusers/tree/main/src/diffusers/pipelines/qwenimage';
+  release('qwen-image',qwenPipeline,'Qwen/Qwen-Image',Apache);
+  release('qwen-image-edit',qwenPipeline,'Qwen/Qwen-Image-Edit',Apache);
+  release('qwen-layered',qwenPipeline,'Qwen/Qwen-Image-Layered',Apache);
+  release('flux-klein','black-forest-labs/flux2','black-forest-labs/FLUX.2-klein-4B',Apache);
+  // Video
+  release('wan21','Wan-Video/Wan2.1','Wan-AI/Wan2.1-T2V-1.3B',Apache);
+  release('wan22','Wan-Video/Wan2.2','Wan-AI/Wan2.2-T2V-A14B',Apache);
+  release('hyvideo15','Tencent-Hunyuan/HunyuanVideo-1.5','tencent/HunyuanVideo-1.5',community,null,
+    'https://huggingface.co/tencent/HunyuanVideo-1.5/blob/main/LICENSE');
+  release('ltx23','Lightricks/LTX-2','Lightricks/LTX-2.3','LTX Community',
+    ['商用有条件，Gemma 编码器另有许可','Commercial conditions apply. Separate Gemma terms.'],
+    'https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2');
+  release('minimax-h3','MiniMax-AI/MiniMax-H3','MiniMaxAI/MiniMax-H3','MiniMax H3 Community',
+    ['基础模型 · 有地区限制','Base model · territorial limits'],'https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE');
+  // Mesh, geometry and reconstruction
+  release('hunyuan3d-2','Tencent-Hunyuan/Hunyuan3D-2','tencent/Hunyuan3D-2',community,null,
+    'https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE');
+  release('trellis-2','microsoft/TRELLIS.2','microsoft/TRELLIS.2-4B','MIT');
+  release('vggt','facebookresearch/vggt','facebook/VGGT-1B','CC BY-NC 4.0',['原版 · 非商用','Original · noncommercial']);
+  release('da3-base','ByteDance-Seed/Depth-Anything-3','depth-anything/DA3-BASE',Apache);
+  release('vggt-omega','facebookresearch/vggt-omega','facebook/VGGT-Omega',['FAIR 非商业研究','FAIR noncommercial research'],apply);
+  release('anysplat','Sage-PhysicalAI/AnySplat','lhjiang/anysplat','MIT');
+  release('4dgt','facebookresearch/4DGT','projectaria/4DGT','CC BY-NC-SA 4.0',
+    ['非商用 · 代码另有许可','Noncommercial · separate code terms']);
+  release('sharp','apple-aiml-research/ml-sharp','https://github.com/apple-aiml-research/ml-sharp#using-the-cli',
+    ['Apple 非商业科研许可','Apple noncommercial research'],null,'https://github.com/apple-aiml-research/ml-sharp/blob/main/LICENSE_MODEL');
+  // Robotics and world models
+  release('smolvla','huggingface/lerobot/tree/main/src/lerobot/policies/smolvla','lerobot/smolvla_base',Apache);
+  release('v-jepa-2','facebookresearch/vjepa2','facebook/vjepa2-vitl-fpc64-256','MIT',
+    ['ViT-L 视频编码器','ViT-L video encoder']);
+  release('leworldmodel','lucas-maes/le-wm','quentinll/lewm-pusht','MIT',['PushT 环境','PushT environment']);
+  release('cosmos-1-3','nvidia-cosmos/cosmos-predict1','nvidia/Cosmos-Predict1-7B-Video2World','NVIDIA Open Model');
+  release('cosmos3','NVIDIA/cosmos','nvidia/Cosmos3-Nano','OpenMDW 1.1');
+  release('lingbot-happyoyster','robbyant/lingbot-world','robbyant/lingbot-world-base-act-preview',Apache,
+    ['动作控制预览版','Action-control preview']);
+  release('lingbot-world-2','robbyant/lingbot-world-v2','robbyant/lingbot-world-v2-14b-causal-fast','CC BY-NC-SA 4.0',
+    ['非商用 · 14B 推理版','Noncommercial · 14B inference']);
+  release('matrix-game-4','SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4','Skywork/Matrix-Game-4.0',Apache,
+    ['场景权重，游戏素材另有许可','Scene weights. Game assets have separate terms.']);
+
   // P51 compares tasks across research groups. P52 accepts the same terms in either language.
   const taskTerms={
     multimodal:'通用多模态 multimodal models',

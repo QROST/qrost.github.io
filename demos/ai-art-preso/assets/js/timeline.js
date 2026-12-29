@@ -550,6 +550,27 @@
         aliases: ["强化学习 RL reasoning 可验证奖励"]
       },
       {
+        id: 'sa2va', year: 2025, date: '2025.01', lane: 'perception', org: 'ByteDance',
+        key: false, studioWork: false, url: 'https://github.com/bytedance/Sa2VA/blob/main/projects/sa2va/README.md',
+        zh: { name: 'Sa2VA 1B（文字指定分割对象）', summary: '用一句「走向门口的那个人」，让模型在视频中逐帧标出目标。', delta: '把语言模型和 SAM 2 结合起来，可以用描述代替点选。' },
+        en: { name: 'Sa2VA 1B (segmentation by description)', summary: 'Ask for “the person walking towards the door” to mark that person in each frame.', delta: 'A language model works with SAM 2 to find an object from a description.' },
+        aliases: ['Sa2VA-1B 文本分割 指代分割']
+      },
+      {
+        id: 'wan21', year: 2025, date: '2025.02', lane: 'time', org: 'Wan Team · Alibaba',
+        key: false, studioWork: false, url: 'https://github.com/Wan-Video/Wan2.1',
+        zh: { name: 'Wan2.1 T2V-1.3B（小型文生视频）', summary: '输入一句描述，生成一段 480p 视频。团队公布的 1.3B 版推理显存用量为 8.19 GB。', delta: '同一段提示词，先用小模型试运动，再决定是否要提高分辨率。显存数字来自官方示例，设置不同会有变化。' },
+        en: { name: 'Wan2.1 T2V-1.3B (compact text-to-video)', summary: 'A text prompt generates a 480p clip. The team reports 8.19 GB of GPU memory for its 1.3B example.', delta: 'Try the motion at low resolution before scaling up. Memory use depends on the settings.' },
+        aliases: ['通义万相 文生视频 Wan 2.1 1.3B']
+      },
+      {
+        id: 'siglip2', year: 2025, date: '2025.02', lane: 'perception', org: 'Google DeepMind',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2502.14786',
+        zh: { name: 'SigLIP 2（图文匹配）', summary: '给一张照片，比较「拱门」「楼梯」「天窗」三个词和照片的匹配程度。', delta: '可以临时换一组分类词，直接用多种语言检索图片。这里列出 Base 版。' },
+        en: { name: 'SigLIP 2 (image–text matching)', summary: 'Compare a photograph with three labels — arch, staircase and skylight.', delta: 'Change the labels without retraining the classifier. The Base checkpoint also supports multilingual image search.' },
+        aliases: ['SigLIP2 Base 视觉编码器 零样本分类 zero-shot classification']
+      },
+      {
         id: 'vggt', year: 2025, date: '2025.03', lane: 'spatial', org: 'Oxford / Meta',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2503.11651',
         zh: { name: 'VGGT（视觉几何基础模型）', summary: '预测相机参数、深度和三维点图，跟踪同一点在各张照片里的二维位置。', delta: '检查照片里的同一个点如何在多个视角中对应。' },
@@ -610,6 +631,13 @@
         aliases: ["4D Gaussian Transformer 4DGS 动态重建 猫"]
       },
       {
+        id: 'smolvla', year: 2025, date: '2025.06', lane: 'world', org: 'Hugging Face · LeRobot',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2506.01844',
+        zh: { name: 'SmolVLA（小型视觉语言动作模型）', summary: '把相机画面、机械臂的当前位置和一句指令放在一起，预测接下来一小段动作。', delta: '小型机械臂可以用自己采集的示范，继续训练已经公开的模型。' },
+        en: { name: 'SmolVLA (compact vision-language-action model)', summary: 'A camera view, the current robot state and an instruction guide a short sequence of actions.', delta: 'A small robot arm can use local demonstrations to fine-tune the released model.' },
+        aliases: ['VLA 机器人 机械臂 LeRobot']
+      },
+      {
         id: 'wan22', year: 2025, date: '2025.07', lane: 'time', org: 'Wan Team · Alibaba',
         key: true, studioWork: false, url: 'https://github.com/Wan-Video/Wan2.2',
         zh: { name: 'Wan2.2 A14B（分阶段去噪）', summary: '两个专家模型分工去噪。噪声多时先安排构图，噪声少时再刻画纹理。', delta: '把木构案例里的形体和木纹分开看，就能理解这两步的区别。' },
@@ -623,10 +651,17 @@
         en: { name: 'Genie 3', summary: 'Users navigate a world generated from text in this research demo.', delta: 'Turn a corner and return. Which objects are still there?' }
       },
       {
+        id: 'qwen-image', year: 2025, date: '2025.08', lane: 'generation', org: 'Qwen · Alibaba',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2508.02324',
+        zh: { name: 'Qwen-Image（中文图文生成）', summary: '生成海报时，可以把展名、日期和地址一并画进画面。', delta: '先看字写得对不对，再检查标题的位置与留白。' },
+        en: { name: 'Qwen-Image (image and text generation)', summary: 'The model can place an exhibition title, date and address in a poster, including Chinese text.', delta: 'Check the lettering first, then look at the position and spacing of the title.' },
+        aliases: ['千问 图文排版 中文海报 文生图']
+      },
+      {
         id: 'qwen-image-edit', year: 2025, date: '2025.08', lane: 'generation', org: 'Qwen Team / Alibaba',
         key: true, studioWork: false, url: 'https://huggingface.co/Qwen/Qwen-Image-Edit',
-        zh: { name: 'Qwen-Image-Edit（图像编辑）', summary: '根据文字要求修改画面，也可以替换图中的中英文文字。', delta: '修改海报标题后，检查字形、字间距和背景。' },
-        en: { name: 'Qwen-Image-Edit', summary: 'Instructions can change the image or replace Chinese and English lettering within it.', delta: 'After changing a poster title, inspect the letterforms, spacing and background.' }
+        zh: { name: 'Qwen-Image-Edit（图像编辑）', summary: '在 Qwen-Image 的基础上，根据文字修改画面，也能替换图中的中英文文字。', delta: '修改海报标题后，检查字形、字间距和背景。' },
+        en: { name: 'Qwen-Image-Edit', summary: 'This model extends Qwen-Image to edit images and replace Chinese or English lettering.', delta: 'After changing a poster title, inspect the letterforms, spacing and background.' }
       },
       {
         id: 'dreamer4', year: 2025, date: '2025.09', lane: 'world', org: 'Hafner, Yan & Lillicrap',
@@ -656,6 +691,20 @@
         aliases: ['动作打断','机器人操作','SA-MoE','action barge-in','robot manipulation']
       },
       {
+        id: 'qwen3-vl', year: 2025, date: '2025.10', lane: 'language', org: 'Qwen · Alibaba',
+        key: false, studioWork: false, url: 'https://github.com/QwenLM/Qwen3-VL#news',
+        zh: { name: 'Qwen3-VL 32B（图文与视频理解）', summary: '读一段走廊视频，找到镜头经过门口的时刻，指出是哪一帧。', delta: 'MiniMax H3 用 Qwen3-VL-32B 编码参考材料，再交给音视频生成网络。' },
+        en: { name: 'Qwen3-VL 32B (image and video understanding)', summary: 'Ask when the camera passes a doorway in a corridor video and locate the frame.', delta: 'MiniMax H3 uses Qwen3-VL-32B to encode reference material before generating sound and video.' },
+        aliases: ['Qwen3-VL-32B-Instruct Qwen VL 视觉语言模型']
+      },
+      {
+        id: 'rae', year: 2025, date: '2025.10', lane: 'generation', org: 'Boyang Zheng et al. · NYU',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/2510.11690',
+        zh: { name: 'RAE（表征自编码器）', summary: '让擅长认图的模型提取特征，再训练解码器把这些特征还原成图。', delta: 'DiT 可以直接在这些特征上学习去噪。论文比较了 DINO、SigLIP 和 MAE 等编码器。' },
+        en: { name: 'RAE (representation autoencoders)', summary: 'A vision encoder extracts features. A trained decoder turns those features back into an image.', delta: 'DiT can learn to denoise in this feature space. The paper compares DINO, SigLIP and MAE encoders.' },
+        aliases: ['表征自编码器 DiT RAE Representation Autoencoders']
+      },
+      {
         id: 'marble-atlas', year: 2025, date: '2025.11', lane: 'spatial', org: 'World Labs',
         key: true, studioWork: false, url: 'https://worldlabs.ai/blog/marble-world-model',
         zh: { name: 'Marble（可漫游场景）', summary: '根据文字、图片或视频生成可探索的三维环境。', delta: '先摆好场景，再尝试不同的机位和取景。' },
@@ -683,6 +732,20 @@
         aliases: ["agent 交互环境 智能体"]
       },
       {
+        id: 'hyvideo15', year: 2025, date: '2025.11', lane: 'time', org: 'Tencent Hunyuan',
+        key: false, studioWork: false, url: 'https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5',
+        zh: { name: '混元视频 1.5（文生与图生视频）', summary: '给一张室内照片，加一句「镜头向窗边移动」，生成沿途的画面。', delta: '8.3B 模型支持从文字或首帧出发。比较两种输入下窗框的位置。' },
+        en: { name: 'HunyuanVideo 1.5 (text and image to video)', summary: 'Start with a room photograph and ask the camera to move towards the window.', delta: 'The 8.3B model accepts text or a starting frame. Compare the position of the window in both clips.' },
+        aliases: ['HunyuanVideo-1.5 HYVideo 1.5 腾讯混元视频']
+      },
+      {
+        id: 'da3-base', year: 2025, date: '2025.11', lane: 'spatial', org: 'ByteDance Seed',
+        key: false, studioWork: false, url: 'https://github.com/ByteDance-Seed/Depth-Anything-3',
+        zh: { name: 'Depth Anything 3 Base（多视角深度）', summary: '给出几张建筑照片，估计画面中各处的相对远近和拍摄机位。', delta: '换一张照片看同一扇窗。两次估计能否放进同一个坐标系？' },
+        en: { name: 'Depth Anything 3 Base (multi-view depth)', summary: 'From several photographs of a building, estimate relative depth and the camera poses.', delta: 'Can the same window in two views be placed in one coordinate system?' },
+        aliases: ['DA3-BASE 相对深度 相机位姿']
+      },
+      {
         id: 'qwen-layered', year: 2025, date: '2025.12', lane: 'generation', org: 'Qwen Team · Alibaba',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2512.15603',
         zh: { name: 'Qwen-Image-Layered（拆分图层）', summary: '把一张合成图拆成带透明度的图层，前景与背景可以分开移动和修改。', delta: '拖开前面的椅子，看看原本被挡住的墙面怎样补齐。' },
@@ -695,6 +758,13 @@
         zh: { name: 'SHARP（单图生成邻近视角）', summary: '从一张照片预测三维高斯，向旁边挪一点机位就能看出前后的视差。', delta: '适合看原机位附近的角度。背面仍缺少观测。' },
         en: { name: 'SHARP (nearby views from one photo)', summary: 'A single photo yields 3D Gaussians. A small camera move reveals parallax between foreground and background.', delta: 'The method targets nearby views. The back of an object remains unobserved.' },
         aliases: ["Apple SHARP 单图重建 3DGS"]
+      },
+      {
+        id: 'trellis-2', year: 2025, date: '2025.12', lane: 'spatial', org: 'Microsoft Research',
+        key: false, studioWork: false, url: 'https://github.com/microsoft/TRELLIS.2',
+        zh: { name: 'TRELLIS.2 4B（带材质的网格）', summary: '从一张物体照片生成三维网格，同时估计颜色、粗糙度和金属感。', delta: '转动光源，区分跟着光线移动的反光和物体表面固定的纹理。' },
+        en: { name: 'TRELLIS.2 4B (textured mesh)', summary: 'A single object image guides a mesh with color, roughness and metallic properties.', delta: 'Move the light to distinguish reflections from fixed surface markings.' },
+        aliases: ['TRELLIS.2-4B PBR 网格材质']
       },
       {
         id: 'lingbot-happyoyster', year: 2026, date: '2026.01', lane: 'world', org: 'Robbyant',
@@ -710,11 +780,33 @@
         aliases: ['PersonaPlex-7B','音色控制','角色控制','voice conditioning']
       },
       {
+        id: 'flux-klein', year: 2026, date: '2026.01', lane: 'generation', org: 'Black Forest Labs',
+        key: false, studioWork: false, url: 'https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence',
+        zh: { name: 'FLUX.2 [klein] 4B（轻量图像生成与编辑）', summary: '输入文字生成图像，也可以用参考图改局部。这里选用 4B 版。', delta: '把沙发的面料从皮革换成亚麻，比较接缝、褶皱和反光。4B 和 9B 的许可不同。' },
+        en: { name: 'FLUX.2 [klein] 4B (generation and editing)', summary: 'Use a prompt to generate an image or references to edit part of it. This entry uses the 4B model.', delta: 'Try changing leather upholstery to linen. Compare seams, folds and highlights. The 4B and 9B licenses differ.' },
+        aliases: ['FLUX 2 klein 4B Flux2 klein']
+      },
+      {
+        id: 'minicpm-o-45', year: 2026, date: '2026.02', lane: 'sound', org: 'OpenBMB · Junbo Cui et al.',
+        key: true, studioWork: false, url: 'https://openbmb.cn/newsroom/minicpm-o-4-5-full-duplex-open-source',
+        sources: [{ label: 'arXiv', url: 'https://arxiv.org/abs/2604.27393' }],
+        zh: { name: 'MiniCPM-o 4.5（全双工视听）', summary: '模型一边回答，一边接收摄像头画面和声音。画面发生变化时，它可以主动开口。', delta: '把建筑模型转到背面，背面的楼梯刚出现时，助手能看到吗？' },
+        en: { name: 'MiniCPM-o 4.5 (full-duplex vision and speech)', summary: 'The model keeps processing live video and sound as it answers. A change in the scene can prompt it to speak.', delta: 'Turn a model building around. Can the assistant notice the stairs as they come into view?' },
+        aliases: ['MiniCPM o 4.5','端侧视听','实时多模态','omnimodal','streaming video']
+      },
+      {
         id: 'seedance-2', year: 2026, date: '2026.02', lane: 'time', org: 'ByteDance Seed · 字节跳动',
         key: true, studioWork: false, url: 'https://seed.bytedance.com/en/blog/seedance-2-0-official-launch',
         zh: { name: 'Seedance 2.0（多种参考素材）', summary: '用照片定构图，用视频示范镜头怎么走，用音频给出节奏，再写一句指令生成带声音的画面。', delta: '保留同一张立面照片，换一段运镜参考，比较两次经过入口的路线。' },
         en: { name: 'Seedance 2.0 (mixed references)', summary: 'A photo can guide composition, a video can demonstrate camera movement and audio can set the rhythm. A text instruction brings them together in a clip with sound.', delta: 'Keep the façade photo and switch the camera reference. Compare the two paths past the entrance.' },
         aliases: ["多模态参考","运镜","音画生成"]
+      },
+      {
+        id: 'qwen-coder-next', year: 2026, date: '2026.02', lane: 'code', org: 'Qwen · Alibaba',
+        key: false, studioWork: false, url: 'https://github.com/QwenLM/Qwen3-Coder',
+        zh: { name: 'Qwen3-Coder-Next（编程模型）', summary: '让模型改一段绘图程序，运行后根据报错继续修改。', delta: '模型每次计算只用到一部分参数，装载完整权重还需要考虑整体大小。' },
+        en: { name: 'Qwen3-Coder-Next (coding model)', summary: 'Ask the model to change a drawing program, run it and revise it in response to errors.', delta: 'Only some parameters are active at a time. Loading the full model still takes memory.' },
+        aliases: ['Qwen Coder Next 编程智能体 代码生成']
       },
       {
         id: 'leworldmodel', year: 2026, date: '2026.03', lane: 'world', org: 'Maes et al.',
@@ -730,17 +822,17 @@
         aliases: ["multiplexing 目标追踪"]
       },
       {
+        id: 'ltx23', year: 2026, date: '2026.03', lane: 'time', org: 'Lightricks',
+        key: false, studioWork: false, url: 'https://docs.ltx.io/changelog/2026/3/5',
+        zh: { name: 'LTX-2.3（同步音画生成）', summary: '给一张街景照片，生成车辆穿过画面的视频和同步声音。', delta: '有完整模型和八步蒸馏版。先听发动机的声音是否跟得上车的位置。' },
+        en: { name: 'LTX-2.3 (joint audio and video)', summary: 'Generate passing vehicles and synchronized sound from a street photograph.', delta: 'Compare the full model with the eight-step distilled version. Does the engine sound follow the vehicle?' },
+        aliases: ['LTX 2.3 同步音画 蒸馏']
+      },
+      {
         id: 'happyoyster', year: 2026, date: '2026.04', lane: 'world', org: 'Alibaba',
         key: false, studioWork: false, url: 'https://www.alibabacloud.com/blog/alibaba-launches-happyoyster-a-world-model-product-for-real-time-immersive-creation-and-interaction_603048',
         zh: { name: 'HappyOyster（漫游和导演模式）', summary: '用户可在场景中漫游，也可以在视频生成时调整情节。', delta: '比较控制视角和安排事件各自能改变什么。' },
         en: { name: 'HappyOyster', summary: 'Users can explore a scene or direct the action as video unfolds.', delta: 'Compare steering the camera with directing an event.' }
-      },
-      {
-        id: 'minicpm-o-45', year: 2026, date: '2026.04', lane: 'sound', org: 'OpenBMB · Junbo Cui et al.',
-        key: true, studioWork: false, url: 'https://arxiv.org/abs/2604.27393',
-        zh: { name: 'MiniCPM-o 4.5（全双工视听）', summary: '模型一边回答，一边接收摄像头画面和声音。画面发生变化时，它可以主动开口。', delta: '把建筑模型转到背面，背面的楼梯刚出现时，助手能看到吗？' },
-        en: { name: 'MiniCPM-o 4.5 (full-duplex vision and speech)', summary: 'The model keeps processing live video and sound as it answers. A change in the scene can prompt it to speak.', delta: 'Turn a model building around. Can the assistant notice the stairs as they come into view?' },
-        aliases: ['MiniCPM o 4.5','端侧视听','实时多模态','omnimodal','streaming video']
       },
       {
         id: 'images-2', year: 2026, date: '2026.04', lane: 'generation', org: 'OpenAI',
@@ -774,6 +866,20 @@
         zh: { name: 'GPT-Live（全双工对话）', summary: '你说到一半停下来想词，模型可以等一等，或者轻声应一句「嗯」，继续听你往下说。', delta: '模型开口以后，仍然听得见你补充的新要求。' },
         en: { name: 'GPT-Live (full-duplex conversation)', summary: 'When you pause to find a word, the model can wait or say “mm-hmm” while you finish the thought.', delta: 'It continues listening for corrections after it starts to speak.' },
         aliases: ['GPT-Live-1','语音应答','实时语音','backchannel']
+      },
+      {
+        id: 'minimax-h3', year: 2026, date: '2026.08', lane: 'time', org: 'MiniMax · 海螺',
+        key: false, studioWork: false, url: 'https://www.minimax.io/news/minimax-h3-open-source',
+        zh: { name: 'MiniMax H3（多模态参考与同步音画）', summary: '给首尾两帧，或用图片、视频和声音作参考。H3-Base 一起生成 768p 画面和立体声。', delta: '公开权重对应基础模型。首发时，完整 2K 流程里的指令处理和超分仍需在线服务。' },
+        en: { name: 'MiniMax H3 (multimodal references and sound)', summary: 'Supply first and last frames or combine images, video and sound as references. H3-Base generates 768p video and stereo audio together.', delta: 'The published weights cover the base model. At launch, prompt processing and upscaling in the full 2K workflow used hosted services.' },
+        aliases: ['MiniMax-H3 海螺 H3 Hailuo H3 Ref2VA FL2VA H3-Base']
+      },
+      {
+        id: 'qwen38', year: 2026, date: '2026.08', lane: 'language', org: 'Qwen · Alibaba',
+        key: false, studioWork: false, url: 'https://github.com/QwenLM/Qwen3.8#news',
+        zh: { name: 'Qwen3.8 27B（多模态推理）', summary: '把设计说明、平面图和现场视频放在一起，找出门窗位置的差异。', delta: '用图纸上的编号核对它指出的房间。' },
+        en: { name: 'Qwen3.8 27B (multimodal reasoning)', summary: 'Compare a design brief, floor plan and walkthrough video to locate discrepancies in door and window placement.', delta: 'Check the room it identifies against the labels on the plan.' },
+        aliases: ['Qwen3.8-27B 千问 多模态推理']
       },
       {
         id: 'astra-blender', year: 2026, date: '2026.09', lane: 'spatial', org: 'OpenAI',
@@ -984,11 +1090,11 @@
     { id: 'video', lane: 'time', group: 'spatiotemporal', posedYear: '2015–2016', consistency: true,
       zh: { short: '视频生成', question: '如何让生成的图像跨越时间轴连贯运动，而不是逐帧闪烁变形？',
         posed: '2015 年的 FlowNet 学习估计位移。2016 年的视频风格迁移用光流对齐笔触。后续的多帧方法结合了 FlowNet 2.0 和前馈风格迁移。',
-        evolution: '从“逐帧处理 + 光流稳帧 / 人工合成”（《Masterpiece》）跃迁为“时空联合扩散”（Imagen Video → Sora 时空图块 DiT → Diffusion Forcing 因果流式 → Hailuo / Veo 3.1 提升尺度与镜头稳定）。',
+        evolution: '《Masterpiece》结合逐帧处理和特效合成。Imagen Video 与 Sora 在时间和空间上联合生成，Sora 用 DiT 处理时空图块。Diffusion Forcing 可以逐段续写。海螺和 Veo 3.1 用于观察尺度与镜头稳定性。Wan2.1、混元视频 1.5、LTX-2.3 和 MiniMax H3 都有公开权重，后两者还可以同时生成声音。',
         consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）要求物体与服装在运动、遮挡重现和切镜后保持同一身份。P43 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
       en: { short: 'Video Gen', question: 'How to generate coherent motion across time instead of frame-by-frame flicker?',
         posed: 'FlowNet learned motion in 2015. Video style transfer used optical flow to align strokes in 2016. The later multi-frame approach combined FlowNet 2.0 with feed-forward stylization.',
-        evolution: 'Shifted from per-frame transfer plus flow warping / VFX (Masterpiece) to spacetime diffusion (Imagen Video → Sora → Diffusion Forcing → Hailuo / Veo 3.1 for scale and stability).',
+        evolution: 'Masterpiece combines frame processing and VFX. Imagen Video and Sora generate across space and time, with Sora applying DiT to spacetime patches. Diffusion Forcing supports streaming. Compare scale and shot stability in Hailuo and Veo 3.1. Wan2.1, HunyuanVideo 1.5, LTX-2.3 and MiniMax H3 have public weights. The last two generate sound as well.',
         consistencyNote: 'Objects and clothing should keep their identity through movement, occlusion and cuts. Look at the trouser legs and red fabric in Tokyo Walk on P43.' } },
     { id: 'world', lane: 'world', group: 'spatiotemporal', posedYear: '2018', consistency: true,
       zh: { short: '世界模型', question: '如何在动作与指令引导下实时模拟环境，并闭环调用工具建造空间？',
@@ -1012,15 +1118,15 @@
   // A trailing * marks work that relies on multi-view or spatio-temporal consistency.
   const tracks = {
     duplex: 'moshi:o freeze-omni:e ellsa:e personaplex:e minicpm-o-45:e gpt-live:e skydive:e gpt-live-12:e skydive-neo:e',
-    recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
-    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e* sam3:e* sam31:e*',
-    'image-gen': 'ebm-framework:e vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
-    'image-to-text': 'devise:o gpt1:e bert:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e gemini4-neon:e',
-    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e nano-pro:e images-2:e',
-    control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o codex-agent:e qwen-layered:e nano-3:e',
-    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e* anysplat:e* 4dgt:e* sharp:e* vggt-omega:e* tracks-4dgs:e*',
-    video: 'flownet:o* video-style:o* flownet-2:e* fast-video-style:e* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e*',
-    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* sima2:e* oyster15:e*'
+    recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o siglip2:e',
+    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e* sa2va:e* sam3:e* sam31:e*',
+    'image-gen': 'ebm-framework:e vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e rae:e',
+    'image-to-text': 'devise:o gpt1:e bert:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e qwen3-vl:e qwen38:e gemini4-neon:e',
+    'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image:e qwen-image-edit:e nano-pro:e flux-klein:e images-2:e',
+    control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o codex-agent:e qwen-coder-next:e qwen-layered:e nano-3:e',
+    'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e* anysplat:e* 4dgt:e* sharp:e* vggt-omega:e* tracks-4dgs:e* da3-base:e* trellis-2:e*',
+    video: 'flownet:o* video-style:o* flownet-2:e* fast-video-style:e* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e* wan21:e* hyvideo15:e* ltx23:e* minimax-h3:e*',
+    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* smolvla:e* sima2:e* oyster15:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));
   for (const [problem, list] of Object.entries(tracks)) {

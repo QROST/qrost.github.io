@@ -66,6 +66,7 @@
     lineageProblem: 'all',
     tlProblem: 'all',
     tlOrigins: false,
+    tlWeights: false,
     outlineMode: 'chapter'
   };
   var problemList = timelineData.problems || [];
@@ -830,6 +831,11 @@
     originsBtn.type = 'button';
     originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
 
+    const weightsBtn = el('button','ctrl-btn tl-weights',en?'◆ Open weights':'◆ 开放权重');
+    weightsBtn.type='button';
+    weightsBtn.title=en?'Selected inference code and weights from 2025–26':'2025–26 年推理代码和权重选例';
+    weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
+
     var resetBtn = el('button', 'ctrl-btn', ui.tlReset);
     resetBtn.type = 'button';
 
@@ -840,6 +846,7 @@
     toolbar.appendChild(eraSelect);
     toolbar.appendChild(studioBtn);
     toolbar.appendChild(originsBtn);
+    toolbar.appendChild(weightsBtn);
     toolbar.appendChild(resetBtn);
     toolbar.appendChild(countEl);
 
@@ -895,6 +902,7 @@
       const search = timelineData.search(state.tlQuery);
       function includes(n) {
         if (state.tlLane !== 'all' && n.lane !== state.tlLane) return false;
+        if (state.tlWeights && !n.release) return false;
         if (state.tlStudio && !n.studioWork) return false;
         if (state.tlProblem !== 'all' && n.problem !== state.tlProblem) return false;
         if (state.tlOrigins && n.role !== 'origin') return false;
@@ -911,7 +919,7 @@
         if (!years.has(n.year)) years.set(n.year,[]);
         years.get(n.year).push(n);
       }
-      countEl.textContent = matches.length + ui.tlCountSuffix + ' · ' + picks.length + (en?' selections':' 个选例');
+      countEl.textContent = matches.length + ui.tlCountSuffix + (state.tlWeights?' · 2025–26':' · ' + picks.length + (en?' selections':' 个选例'));
       list.replaceChildren();
       list.scrollTop = 0;
       emptyMsg.hidden = matches.length + picks.length > 0;
@@ -923,6 +931,7 @@
         var lane = laneMap[n.lane] || { color: 'var(--accent)', zh: n.lane, en: n.lane };
         var copy = n[state.lang];
         var li = el('li', 'tl-node');
+        li.dataset.technology=n.id;
         li.style.setProperty('--node-color', lane.color);
 
         var metaCol = el('div', 'tl-node-meta');
@@ -942,13 +951,26 @@
         var bodyCol = el('div', 'tl-node-body');
         bodyCol.appendChild(el('p', '', copy.summary));
         bodyCol.appendChild(el('p', 'tl-delta', copy.delta));
-        if (n.url) {
+        const release=n.release;
+        if(release){
+          const info=el('div','tl-release');
+          const license=release[state.lang];
+          info.append(el('span','tl-license',en?'◆ Weights':'◆ 权重许可'),
+            release.terms?sourceLink(license,release.terms):el('span','',license));
+          if(release.notice)info.appendChild(el('span','tl-terms',release.notice[state.lang]));
+          bodyCol.appendChild(info);
+        }
+        if (n.url && (!release||![release.code,release.weights].includes(n.url))) {
           var a = el('a', 'source-link', ui.sourceLinkLabel + ' ↗');
           a.href = n.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           bodyCol.appendChild(a);
-          (n.sources || []).forEach(function (s) { bodyCol.append(' ', sourceLink(s.label,s.url)); });
+        }
+        (n.sources || []).forEach(function (s) { bodyCol.append(' ', sourceLink(s.label,s.url)); });
+        if(release){
+          bodyCol.append(' ',sourceLink(en?'Inference code':'推理代码',release.code),
+            ' ',sourceLink(en?'Model weights':'模型权重',release.weights));
         }
 
         li.appendChild(metaCol);
@@ -971,11 +993,17 @@
       originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
       updateList();
     });
+    weightsBtn.addEventListener('click', function () {
+      state.tlWeights=!state.tlWeights;
+      weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
+      updateList();
+    });
     resetBtn.addEventListener('click', function () {
       state.tlLane = 'all';
       state.tlEra = 'all';
       state.tlStudio = false;
       state.tlOrigins = false;
+      state.tlWeights = false;
       state.tlProblem = 'all';
       state.tlQuery = '';
       timelineSync();
@@ -986,6 +1014,7 @@
       problemSelect.value = state.tlProblem;
       laneSelect.value = state.tlLane;
       eraSelect.value = state.tlEra;
+      weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
       studioBtn.setAttribute('aria-pressed', String(state.tlStudio));
       originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
       updateList();
@@ -2575,6 +2604,7 @@
           state.tlEra = 'all';
           state.tlStudio = false;
           state.tlOrigins = false;
+          state.tlWeights = false;
           state.tlQuery = '';
           if (timelineSync) timelineSync();
           goToSlide(slideIndex('timeline-appendix'));

@@ -438,7 +438,15 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 [Moshi](https://arxiv.org/abs/2410.00037) 将用户和模型的声音放在两条并行的音频流中处理。[PersonaPlex](https://research.nvidia.com/labs/adlr/personaplex/) 在 Moshi 上继续训练，加入角色与音色控制，详见 [NVIDIA 模型卡](https://huggingface.co/nvidia/personaplex-7b-v1)。[GPT-Live](https://openai.com/index/introducing-gpt-live/) 支持边听边说，[GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/) 将持续接收的输入扩展到视频。两组各自用实线连接。
 
-[MiniCPM-o 4.5](https://arxiv.org/abs/2604.27393) 把实时画面、语音和回复放在同一时间线上。[ELLSA](https://arxiv.org/abs/2510.16756) 演示机器人在动作中听取新指令。[Skydive](https://openai.com/index/meet-skydive/) 允许用户在桌面操作过程中改口，点线用于比较执行中接收反馈的能力。图中未指定 Skydive 使用的语音模型。Moshi、ELLSA 与 MiniCPM-o 4.5 按所引论文的第一版月份排列。
+[MiniCPM-o 4.5](https://arxiv.org/abs/2604.27393) 把实时画面、语音和回复放在同一时间线上。[ELLSA](https://arxiv.org/abs/2510.16756) 演示机器人在动作中听取新指令。[Skydive](https://openai.com/index/meet-skydive/) 允许用户在桌面操作过程中改口，点线用于比较执行中接收反馈的能力。图中未指定 Skydive 使用的语音模型。Moshi 和 ELLSA 按论文第一版月份排列。MiniCPM-o 4.5 采用 [OpenBMB 发布模型的月份](https://openbmb.cn/newsroom/minicpm-o-4-5-full-duplex-open-source)。
+
+### 开放权重选例
+
+第 51 页的菱形和第 52 页的「开放权重」共用同一组选例。每项列出公开的推理代码和具体版本的权重入口。许可说明对应所列权重，代码、基础模型和配套编码器可能有各自的许可。有些项目需申请访问。未标记的节点仍可能有公开版本。课件只收录链接，未分发模型。
+
+视频分支中，[Wan2.1 T2V-1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) 的 8.19 GB 显存用量取自官方示例。[Wan2.2 A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)、[混元视频 1.5](https://huggingface.co/tencent/HunyuanVideo-1.5) 和 [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) 链接各自的模型卡。[MiniMax H3 发布说明](https://www.minimax.io/news/minimax-h3-open-source)区分了 H3-Base 和首发时依赖在线服务的完整 2K 流程。下载与使用须查看[社区许可的适用地区](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)。
+
+[SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) 和 CLIP 可用同一组图文做匹配对照。[RAE](https://arxiv.org/abs/2510.11690) 展示识别模型提取的特征如何用于扩散生成，另有[作者发布的权重](https://huggingface.co/nyu-visionx/RAE-collections)。
 
 ## 第 52 页 · AI 技术年表与索引
 

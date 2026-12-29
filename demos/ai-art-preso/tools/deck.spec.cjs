@@ -2649,7 +2649,7 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(114);
+    await expect(nodes).toHaveCount(129);
     for (const id of ['bert','flownet','flownet-2','ffn-style','fast-video-style','ebm-framework','energy-model','ncsn','gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
       'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
       'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',
@@ -2716,6 +2716,12 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     }
     await chart.locator('.lineage-reset').click();
     await expect(range).toHaveValue('all');
+    await chart.locator('.lineage-weights').click();
+    await expect(pick('minimax-h3')).not.toHaveClass(/faint/);
+    await expect(pick('kling4')).toHaveClass(/faint/);
+    await pick('minimax-h3').click();
+    await expect(chart.locator('.lineage-checkpoint')).toHaveAttribute('href','https://huggingface.co/MiniMaxAI/MiniMax-H3');
+    await chart.locator('.lineage-reset').click();
     await pick('gan').click();
     for(const k of ['3d-gan','cyclegan','biggan','srgan'])await expect(pick(k)).not.toHaveClass(/faint/);
     await expect(pick('ddpm')).toHaveClass(/faint/);
@@ -3063,7 +3069,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(16);
+  await expect(page.locator('.tl-node')).toHaveCount(20);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3155,7 +3161,11 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(1);
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(16);
+  await expect(nodes).toHaveCount(20);
+  await toolbar.locator('.tl-weights').click();
+  await expect(nodes).toHaveCount(5);
+  await expect(nodes.filter({hasText:'MiniMax H3'}).locator('.tl-release')).toContainText('地区限制');
+  await toolbar.locator('.tl-weights').click();
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();

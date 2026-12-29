@@ -776,6 +776,18 @@ body[data-view="scroll"] .tl-list {
   border-bottom: 1px solid var(--line);
 }
 
+.tl-release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .65em;
+  font-size: .78rem;
+  margin: .25em 0;
+}
+.tl-release .source-link { font-size: inherit; }
+.tl-license { font-weight: 650; color: var(--node-color); }
+.tl-terms { color: var(--muted); }
+
 .tl-node-meta {
   min-width: 0;
 }
