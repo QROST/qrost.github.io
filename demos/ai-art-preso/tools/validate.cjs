@@ -429,6 +429,13 @@ for(const [task,row] of Object.entries(tree.tasks)){
     assert.ok(tree.edges.some(e=>e.from===row[i-1]&&e.to===to&&e.capability&&!e.secondary),'Missing task comparison '+to);
   }
 }
+const rowY=id=>milestones.get(id).y;
+const visualRows=['sam31','kling4','gpt-image-native','qwen-image-edit','rae','vggt','4dgt','3dgs','meshy-75','atlas'];
+for(const [i,id] of visualRows.entries())if(i){
+  assert.ok(rowY(visualRows[i-1])<rowY(id),'P51 row order: '+visualRows[i-1]+' above '+id);
+}
+assert.equal(rowY('fast-video-style'),rowY('kling4'));
+assert.equal(rowY('sharp'),rowY('3dgs'));
 for(const [key,ids] of Object.entries({
   multimodal:['gpt4v','gemini','gpt4o-gemini15','gemini4-neon','gpt-63-astra'],
   mesh:['triposr','hunyuan3d-2','meshy-75','tripo-h35'],

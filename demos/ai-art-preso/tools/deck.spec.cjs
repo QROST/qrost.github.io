@@ -2733,6 +2733,8 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
       await expect(pick(hidden)).toBeHidden();
       await expect(pick(hidden)).toHaveAttribute('tabindex','-1');
       await expect(pick('sora-2')).toBeVisible();
+      for(const id of ['kling4','gpt-image-native','qwen-image-edit'])await expect(pick(id)).toBeVisible();
+      for(const id of ['3dgs','meshy-75','tripo-h35','atlas'])await expect(pick(id)).toBeVisible({visible:view==='space'});
       await expect(chart.locator('.lineage-month')).toHaveCount(24);
       await pick(visible).click();
       await expect(chart.locator('.lineage-detail')).toContainText('2026');

@@ -12,6 +12,11 @@
     return 265+(year-2012)*91;
   }
   const points=[];
+  // One baseline per task, shared with route geometry and captions.
+  const rows={
+    video:104, image:220, edit:312, denoising:374,
+    geometry:432, dynamic:480, splats:528, mesh:582, scenes:662
+  };
   // Separate points sharing a time column and task. Monthly pairs straddle the tick.
   const splitColumn={gpt4v:-4,gemini:32,'energy-model':-34,ncsn:28,'freeze-omni':49,genie3:-14,'matrix-game-2':14,skydive:-14,'skydive-neo':14};
   // Y is the branch height. Labels sit above or below a point without altering its year.
@@ -51,13 +56,13 @@
   milestone('flownet',-19,'FlowNet');
   milestone('flownet-2',-19,'FlowNet 2.0',false,'middle',28);
   point('ffn-style','generation',49,'FFN','前馈网络先学会一种画风。给它一张新照片，跑一遍就能换画风。逐帧处理视频时，笔触仍可能闪烁。','A feed-forward network learns one style and applies it to a new photo in one pass. Brushstrokes can still flicker if each video frame is processed separately.');
-  milestone('fast-video-style',104,['多帧 FFN','Video FFN'],true,'start');
-  point('video-style','time',104,['视频风格迁移','Video style'],'加上光流和时间约束，让相邻帧中移动的物体保持相近的笔触。','Optical flow and a temporal constraint keep brushstrokes consistent on moving objects.',true);
-  point('gan','generation',220,'GAN','生成器负责造样本，判别器学习区分真实和生成样本。两者在训练中互相影响。','A generator makes samples. A discriminator learns to tell them from real ones. Both learn during training.');
+  milestone('fast-video-style',rows.video,['多帧 FFN','Video FFN'],true,'start');
+  point('video-style','time',rows.video,['视频风格迁移','Video style'],'加上光流和时间约束，让相邻帧中移动的物体保持相近的笔触。','Optical flow and a temporal constraint keep brushstrokes consistent on moving objects.',true);
+  point('gan','generation',rows.image,'GAN','生成器负责造样本，判别器学习区分真实和生成样本。两者在训练中互相影响。','A generator makes samples. A discriminator learns to tell them from real ones. Both learn during training.');
   point('srgan','generation',178,'SRGAN','把对抗训练用于放大图像，生成可能存在的纹理细节。','Adversarial training adds plausible texture when increasing image resolution.');
-  point('3d-gan','generation',220,'3D-GAN','把生成器和判别器换成三维卷积网络，生成体素形体。','Volumetric convolutions let the generator and discriminator work with 3D shapes.');
+  point('3d-gan','generation',rows.image,'3D-GAN','把生成器和判别器换成三维卷积网络，生成体素形体。','Volumetric convolutions let the generator and discriminator work with 3D shapes.');
   point('cyclegan','generation',272,'CycleGAN','两个方向各做一次图像转换，再检查能否回到原图，因此不要求成对样本。','Two translations run in opposite directions. A round trip checks consistency without paired images.');
-  point('biggan','generation',220,'BigGAN','沿着 GAN 的另一条分支，扩大模型和训练批量，按类别生成高分辨率图像。','Scaling the network and batch size enabled high-resolution class-conditional image generation.');
+  point('biggan','generation',rows.image,'BigGAN','沿着 GAN 的另一条分支，扩大模型和训练批量，按类别生成高分辨率图像。','Scaling the network and batch size enabled high-resolution class-conditional image generation.');
   milestone('transformer',63,'Transformer');
   milestone('bert',-64,'BERT',false,'middle',16);
   point('gpt1','language',-135,'GPT-1','给 GPT-1 看「阳光从窗户」，让它接着写。训练时它只能看前面的词，预测下一个词。','Given “Sunlight came through the window”, GPT-1 predicts what comes next using only the preceding words.');
@@ -99,53 +104,53 @@
   point('ddpm','generation',388,'DDPM','模型学习估计每一步混进来的噪声。论文把逐步去噪和不同噪声强度下的得分估计联系起来。','Predict the noise mixed into an image. DDPM connects gradual denoising to score estimation at different noise levels.');
   point('ldm','generation',326,['潜空间扩散','Latent diffusion'],'先用自编码器压缩图片，再在潜空间里完成扩散去噪。','An autoencoder compresses an image before a diffusion model denoises it in latent space.');
   point('stable-diffusion','generation',255,'Stable Diffusion','把潜空间扩散用于文字生成图片。早期公开版本使用 CLIP 的文本编码器。','Stable Diffusion uses latent diffusion for text-to-image generation. Early releases used a CLIP text encoder.',false,'middle',-60);
-  point('dit-flow','generation',374,'DiT','把潜空间扩散中的 U-Net 换成处理图块的 Transformer。','DiT replaces the U-Net of a latent diffusion model with a Transformer operating on patches.');
-  point('sora','time',390,'Sora','DiT 处理图块，Sora 把时间也切进图块。第 25 页追踪已有门框的位移，这里连门框接下来怎么动也一起生成。','DiT works on image patches. Sora extends patches through time. On P25 we track a doorway in existing frames. Here the model generates the motion too.');
-  milestone('rae',237,'RAE');
-  milestone('gpt-image-native',104,['GPT-4o 生图','GPT-4o Image']);
-  milestone('qwen-image',104,'Qwen-Image',false,'middle',-43);
-  milestone('flux-klein',104,'FLUX.2 klein 4B',true);
-  milestone('images-2',104,'ChatGPT Images 2.0',false,'middle',27);
-  milestone('nano-pro',104,'Nano Banana Pro',false,'middle',6);
-  milestone('nano-3',104,'Nano Banana 3',false,'end');
-  milestone('qwen-image-edit',192,'Qwen-Image-Edit',false,'middle',-24);
-  milestone('qwen-layered',192,['Qwen 图层分解','Qwen Layered']);
-  milestone('triposr',285,'TripoSR');
-  milestone('hunyuan3d-2',285,['混元 3D 2.0','Hunyuan3D 2.0'],true);
-  milestone('trellis-2',285,'TRELLIS.2');
-  milestone('meshy-75',285,'Meshy 7.5');
-  milestone('tripo-h35',285,'Tripo H3.5',true,'end');
-  milestone('wan21',390,'Wan2.1');
-  milestone('seedance-1',390,'Seedance 1.0',false,'middle',-12);
-  milestone('wan22',390,'Wan2.2',true);
-  milestone('sora-2',390,'Sora 2',false,'middle',-7);
-  milestone('veo-3-1',390,'Veo 3.1',true);
-  milestone('hyvideo15',390,['混元视频 1.5','HYVideo 1.5'],false,'middle',37);
-  milestone('seedance-2',390,'Seedance 2.0',false,'middle',59);
-  milestone('ltx23',390,'LTX-2.3',true);
-  milestone('minimax-h3',390,'MiniMax H3',false,'middle',-22);
-  milestone('kling4',390,['可灵 4.0','Kling 4.0'],false,'middle',24);
-  milestone('hidream-video-11',390,'HiDream-O1-Video-1.1',true,'end');
+  point('dit-flow','generation',rows.denoising,'DiT','把潜空间扩散中的 U-Net 换成处理图块的 Transformer。','DiT replaces the U-Net of a latent diffusion model with a Transformer operating on patches.');
+  point('sora','time',rows.video,'Sora','DiT 处理图块，Sora 把时间也切进图块。第 25 页追踪已有门框的位移，这里连门框接下来怎么动也一起生成。','DiT works on image patches. Sora extends patches through time. On P25 we track a doorway in existing frames. Here the model generates the motion too.');
+  milestone('rae',rows.denoising,'RAE');
+  milestone('gpt-image-native',rows.image,['GPT-4o 生图','GPT-4o Image']);
+  milestone('qwen-image',rows.image,'Qwen-Image',false,'middle',-43);
+  milestone('flux-klein',rows.image,'FLUX.2 klein 4B',true);
+  milestone('images-2',rows.image,'ChatGPT Images 2.0',false,'middle',27);
+  milestone('nano-pro',rows.image,'Nano Banana Pro',false,'middle',6);
+  milestone('nano-3',rows.image,'Nano Banana 3',false,'end');
+  milestone('qwen-image-edit',rows.edit,'Qwen-Image-Edit',false,'middle',-24);
+  milestone('qwen-layered',rows.edit,['Qwen 图层分解','Qwen Layered']);
+  milestone('triposr',rows.mesh,'TripoSR');
+  milestone('hunyuan3d-2',rows.mesh,['混元 3D 2.0','Hunyuan3D 2.0'],true);
+  milestone('trellis-2',rows.mesh,'TRELLIS.2');
+  milestone('meshy-75',rows.mesh,'Meshy 7.5');
+  milestone('tripo-h35',rows.mesh,'Tripo H3.5',true,'end');
+  milestone('wan21',rows.video,'Wan2.1');
+  milestone('seedance-1',rows.video,'Seedance 1.0',false,'middle',-12);
+  milestone('wan22',rows.video,'Wan2.2',true);
+  milestone('sora-2',rows.video,'Sora 2',false,'middle',-7);
+  milestone('veo-3-1',rows.video,'Veo 3.1',true);
+  milestone('hyvideo15',rows.video,['混元视频 1.5','HYVideo 1.5'],false,'middle',37);
+  milestone('seedance-2',rows.video,'Seedance 2.0',false,'middle',59);
+  milestone('ltx23',rows.video,'LTX-2.3',true);
+  milestone('minimax-h3',rows.video,'MiniMax H3',false,'middle',-22);
+  milestone('kling4',rows.video,['可灵 4.0','Kling 4.0'],false,'middle',24);
+  milestone('hidream-video-11',rows.video,'HiDream-O1-Video-1.1',true,'end');
   point('photo-tour','spatial',494,'Photo Tourism','从多张照片的对应点估算相机位置，恢复稀疏的三维点。','Matching points in multiple photographs reveals the camera poses and a sparse 3D point cloud.');
   point('colmap','spatial',494,'COLMAP','同样使用运动恢复结构（SfM），从多视角照片估算相机位姿和稀疏点云。','Structure from motion (SfM) estimates camera poses and a sparse point cloud from overlapping photos.');
   point('nerf','spatial',476,'NeRF','已知照片的拍摄位姿后，用神经网络表示空间中各处的颜色和密度。','With known camera poses, a neural field describes colour and density throughout the scene.');
   point('instant-ngp','spatial',476,'Instant-NGP','用多分辨率哈希网格编码空间坐标，加快 NeRF 等神经场的训练。','A multiresolution hash grid encodes coordinates to accelerate training of fields such as NeRF.');
-  point('3dgs','spatial',608,'3DGS','从相机标定产生的稀疏点出发，优化可直接投影的三维高斯。','Starting from sparse points from camera calibration, 3DGS optimizes Gaussian primitives for rendering.');
-  milestone('dust3r',508,'DUSt3R');
-  milestone('vggt',508,'VGGT');
-  milestone('da3-base',508,'DA3 Base');
-  milestone('vggt-omega',508,'VGGT-Ω');
-  milestone('4dgt',558,'4DGT');
-  milestone('tracks-4dgs',558,'TracksTo4DGS');
-  milestone('anysplat',608,'AnySplat');
-  milestone('sharp',608,'SHARP');
+  point('3dgs','spatial',rows.splats,'3DGS','从相机标定产生的稀疏点出发，优化可直接投影的三维高斯。','Starting from sparse points from camera calibration, 3DGS optimizes Gaussian primitives for rendering.');
+  milestone('dust3r',rows.geometry,'DUSt3R');
+  milestone('vggt',rows.geometry,'VGGT');
+  milestone('da3-base',rows.geometry,'DA3 Base');
+  milestone('vggt-omega',rows.geometry,'VGGT-Ω');
+  milestone('4dgt',rows.dynamic,'4DGT');
+  milestone('tracks-4dgs',rows.dynamic,'TracksTo4DGS');
+  milestone('anysplat',rows.splats,'AnySplat');
+  milestone('sharp',rows.splats,'SHARP');
   milestone('rt2-vla',658,'RT-2');
   milestone('gemini-robotics',658,'Gemini Robotics');
   milestone('smolvla',658,'SmolVLA',false,'middle',38);
-  milestone('marble-atlas',658,'Marble');
-  point('atlas','spatial',658,'Atlas','在庭院里换一个机位，Atlas 会参考已有照片和相机位置，补出新视角下的景物。','Move the camera in a courtyard. Atlas uses the known views and camera poses to fill in the new view.',true);
+  milestone('marble-atlas',rows.scenes,'Marble');
+  point('atlas','spatial',rows.scenes,'Atlas','在庭院里换一个机位，Atlas 会参考已有照片和相机位置，补出新视角下的景物。','Move the camera in a courtyard. Atlas uses the known views and camera poses to fill in the new view.',true);
   milestone('frameboy',806,'Frameboy',true,'middle',30);
-  milestone('martel',658,'Martel');
+  milestone('martel',rows.scenes,'Martel');
   point('vqvae','generation',566,'VQ-VAE','用离散编码表示图像。Genie 借用这种做法，把视频转成可预测的符号序列。','A discrete codebook represents an image. Genie uses this idea to encode videos as token sequences.');
   point('v-jepa','world',708,'V-JEPA','用视频中可见片段的特征，预测被遮住的时空区域的特征。','A video encoder predicts the features of missing regions from the visible parts of a video.',true);
   point('v-jepa-2','world',708,'V-JEPA 2','先用视频学会预测特征，再用机器人数据训练带动作条件的模型。','Video pretraining is followed by action-conditioned learning from robot data.',true);
@@ -157,7 +162,7 @@
   milestone('cosmos-1-3',806,'Cosmos',true);
   milestone('genie3',806,'Genie 3',true,'middle',-60);
   milestone('matrix-game-2',806,'Matrix-Game 2.0',false,'middle',-100);
-  milestone('dreamer4',806,'Dreamer 4',true);
+  milestone('dreamer4',806,'Dreamer 4',true,'middle',62);
   milestone('lingbot-happyoyster',806,'LingBot-World',false,'middle',-110);
   milestone('matrix-game-3',806,'Matrix-Game 3.0',false,'middle',-24);
   milestone('happyoyster',806,'HappyOyster',true,'middle',-30);
@@ -172,27 +177,31 @@
   const edges=[];
   // Dashed edges show documented use of a method or input. Dotted edges
   // compare capabilities without asserting an architectural dependency.
-  function edge(from,to,path='',related=false,secondary=false) {edges.push({from,to,path,related,secondary});}
+  function edge(from,to,path='',related=false,secondary=false) {
+    const route={from,to,path,related,secondary};
+    edges.push(route);
+    return route;
+  }
   function capability(from,to,path='',secondary=false) {edges.push({from,to,path,capability:true,secondary});}
   // Separate long connections from the dotted task rows. The bend height
   // is in chart coordinates, so links stay aligned in every zoom view.
-  function bridge(from,to,y,kind='series'){
+  function bridge(from,to,y){
     const a=ids.get(from),b=ids.get(to),end=b.x-16;
     const bend=Math.min(42,(end-a.x)*.46);
     const shoulder=Math.min(12,bend*.35);
     const path=`C${a.x+shoulder} ${a.y} ${a.x+shoulder*.6} ${y} ${a.x+bend} ${y}`
       +`H${end-bend} C${end-shoulder*.6} ${y} ${end-shoulder} ${b.y} ${end} ${b.y}`;
-    edge(from,to,path,kind==='input',true);
+    edge(from,to,path,false,true);
   }
   for(const row of Object.values(tasks)){
     row.slice(1).forEach((id,i)=>capability(row[i],id));
   }
-  edge('cnn-lenet','deepdream','H135 C185 63 172 11 224 11 H362 C408 11 414 41 456 41',true);
+  edge('cnn-lenet','deepdream','H190 C248 63 223 19 304 19 H362 C408 19 414 41 456 41',true);
   edge('cnn-lenet','alexnet');
   edge('alexnet','vgg','H320 C366 63 366 102 423 102',true);
   edge('vgg','nst','',true);
   edge('vgg','srgan','C467 102 471 178 535 178',true,true);
-  edge('cnn-lenet','flownet','H110 C165 63 145 -19 217 -19',true);
+  edge('cnn-lenet','flownet','H190 C250 63 224 -19 298 -19',true);
   edge('flownet','flownet-2');
   edge('nst','ffn-style','H553 C575 102 579 49 610 49');
   edge('nst','video-style','H556 C577 102 577 104 607 104');
@@ -200,7 +209,7 @@
   edge('ffn-style','fast-video-style','H645 C666 49 661 104 697 104',true);
   edge('video-style','fast-video-style');
   // The two approaches share the goal of temporal consistency.
-  capability('fast-video-style','sora','H891 C1051 104 976 413 1142 413 H1250 C1290 413 1290 390 1336 390');
+  capability('fast-video-style','sora');
   edge('gan','srgan','H489 C540 220 536 178 587 178');
   edge('gan','3d-gan');
   edge('gan','cyclegan','H489 C540 220 536 272 587 272');
@@ -216,8 +225,8 @@
   edge('o3','codex-agent','H1568 Q1572 -135 1572 -126 V-72 Q1572 -62 1581 -62',true);
   capability('codex-agent','qwen-coder-next');
   // H3 uses Qwen3-VL-32B as its encoder.
-  edge('qwen3-vl','minimax-h3','H1852 C1995 -135 2140 -61 2140 62 V216 C2140 299 2080 263 2080 335 S2093 390 2156 390',true,true);
-  edge('codex-agent','astra-blender','',true);
+  edge('qwen3-vl','minimax-h3','H1880 C2090 -135 1990 104 2156 104',true,true);
+  edge('codex-agent','astra-blender','H1668 C1740 -62 1775 -82 1850 -82 H2154 C2196 -82 2181 -135 2194 -135',true);
   capability('gpt3','chatgpt-flamingo');
   edge('clip','llava','',true);
   capability('llava','gpt4o-gemini15','H1310 C1340 -54 1320 -135 1340 -135',true);
@@ -256,26 +265,26 @@
   edge('stable-diffusion','controlnet-lora','C1190 255 1195 280 1228 280');
   edge('ldm','dit-flow','C1124 326 1124 374 1151 374');
   edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 374 1142 374',true);
-  edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1422 -110 1422 -54 V81 Q1422 104 1432 104');
-  capability('stable-diffusion','qwen-image-edit','C1214 255 1197 218 1247 218 H1328 C1373 218 1363 192 1427 192');
-  // Same-series continuations sit on either side of the image task row.
-  bridge('gpt-image-native','images-2',145);
-  bridge('nano-pro','nano-3',154);
+  edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1412 -110 1412 -54 V153 Q1412 220 1479 220');
+  capability('stable-diffusion','qwen-image-edit','C1218 255 1196 218 1246 218 H1318 C1412 218 1356 312 1460 312');
+  // Keep family links in the gaps below each row.
+  bridge('gpt-image-native','images-2',rows.image+41);
+  bridge('nano-pro','nano-3',rows.image+50);
   capability('qwen-image-edit','qwen-layered');
   capability('qwen-layered','nano-3');
-  capability('3d-gan','triposr','H648 C704 220 641 334 777 334 H1020 C1070 334 1038 354 1104 354 C1287 354 1275 285 1330 285',true);
+  capability('3d-gan','triposr','H646 C700 220 649 322 721 322 C827 322 678 582 933 582',true);
   capability('clip','siglip2','H1130 C1210 -15 1220 7 1270 7 H1410 C1440 7 1444 -15 1468 -15');
-  edge('dit-flow','rae','H1220 C1360 374 1320 237 1490 237',true);
-  edge('dit-flow','hunyuan3d-2','H1250 C1380 374 1360 285 1430 285',true);
-  edge('dit-flow','sora','',true);
-  bridge('dit-flow','seedance-1',341,'input');
-  bridge('seedance-1','seedance-2',445);
-  bridge('sora','sora-2',457);
+  edge('dit-flow','rae','',true);
+  edge('dit-flow','hunyuan3d-2','H1228 C1446 374 1356 582 1434 582',true);
+  edge('dit-flow','sora','H1235 C1318 374 1321 327 1321 269 V155 C1321 120 1324 104 1341 104',true);
+  edge('dit-flow','seedance-1','H1265 C1364 374 1340 270 1340 209 Q1340 149 1405 149 H1550 C1616 149 1570 104 1624 104',true,true);
+  bridge('seedance-1','seedance-2',rows.video+55);
+  bridge('sora','sora-2',rows.video+67);
   edge('photo-tour','colmap','',true);
   edge('colmap','nerf','H721 C810 494 827 476 886 476',true);
   edge('colmap','3dgs','',true);
   edge('nerf','instant-ngp');
-  capability('colmap','dust3r');
+  capability('colmap','dust3r','H1208 C1266 494 1214 432 1250 432');
   capability('dust3r','vggt');
   capability('vggt','da3-base');
   capability('da3-base','vggt-omega');
@@ -284,9 +293,9 @@
   capability('4dgt','tracks-4dgs');
   edge('3dgs','anysplat','',true);
   capability('anysplat','sharp');
-  edge('3dgs','marble-atlas','H1340 C1380 608 1360 622 1420 622 H1710 C1750 622 1750 658 1790 658',true);
+  edge('3dgs','marble-atlas','H1320 C1370 528 1360 542 1415 542 H1650 C1771 542 1705 662 1814 662',true);
   capability('marble-atlas','atlas');
-  edge('atlas','frameboy','H2224 C2276 658 2268 765 2270 806',false,true);
+  edge('atlas','frameboy','H2224 C2276 662 2268 765 2270 806',false,true);
   edge('atlas','martel');
   edge('vae','vqvae','H380 C450 326 421 566 537 566');
   edge('vae','world-models-2018','H378 C417 326 386 958 635 958',true);
@@ -294,16 +303,17 @@
   edge('transformer','genie-1-3','H758 C892 63 837 331 888 381 C921 414 870 562 1038 611 S1085 741 1210 741 H1250 C1310 741 1295 806 1341 806',true,true);
   edge('vit','v-jepa','H1013 C1110 43 1020 140 1020 237 V267 C1020 312 1038 434 1081 509 S1190 708 1341 708',true,true);
   edge('v-jepa','v-jepa-2');
-  capability('v-jepa-2','leworldmodel','H1660 C1710 708 1710 720 1750 720 H1890 C1920 720 1920 708 1950 708');
+  capability('v-jepa-2','leworldmodel','H1660 C1710 708 1710 726 1750 726 H1890 C1920 726 1920 708 1950 708');
   capability('rt2-vla','gemini-robotics');
   capability('gemini-robotics','smolvla');
   capability('gemini-robotics','sima2','C1543 658 1534 675 1575 675 H1710 C1791 675 1755 708 1814 708',true);
   edge('world-models-2018','muzero-dreamer','',true);
-  edge('muzero-dreamer','dreamer4','H1320 C1580 958 1480 806 1734 806');
+  // Matrix-Game 2.0 sits immediately to the left of Dreamer 4.
+  edge('muzero-dreamer','dreamer4','H1490 C1660 958 1754 921 1754 822').fromBelow=true;
   bridge('genie3','genie4',743);
   bridge('matrix-game-2','matrix-game-3',766);
   edge('matrix-game-3','matrix-game-4','C1988 806 1990 850 2044 850 H2183 C2234 850 2229 874 2232 895',false,true);
-  edge('genie3','sima2','H1757 C1790 806 1781 708 1810 708',true);
+  edge('genie3','sima2','C1720 786 1700 708 1814 708',true);
   bridge('lingbot-happyoyster','lingbot-world-2',845);
   bridge('happyoyster','oyster15',756);
   bridge('cosmos-1-3','cosmos3',859);
@@ -314,8 +324,8 @@
   const views={
     all:{left:0,top:-296,axis:1006},
     roots:{left:0,top:-178,right:1440,axis:482,limit:450},
-    media:{left:997,top:-296,axis:480},
-    space:{left:997,top:195,axis:1006}
+    media:{left:997,top:-296,axis:rows.denoising+55,limit:rows.geometry-35},
+    space:{left:997,top:rows.video-46,axis:1006}
   };
   const actionIds=new Set(tasks.action);
   const color = lane=>'var(--lane-'+(lane==='code'?'language':lane)+')';
@@ -324,16 +334,16 @@
   const sceneModels=['marble-atlas','atlas','martel'];
   const generation3D=new Set(['3d-gan',...tasks.mesh,...sceneModels]);
   const visualTopics=[
-    {id:'recognition-2d',lane:'perception',y:126,
+    {id:'recognition-2d',lane:'perception',y:3,
       zh:{short:'二维识别',question:'画面里有什么？它在哪里，轮廓是什么样的？'},
       en:{short:'2D recognition',question:'What is in the image, where is it, and what is its outline?'}},
-    {id:'generation-2d',lane:'generation',y:220,
+    {id:'generation-2d',lane:'generation',y:rows.image+6,
       zh:{short:'二维生成',question:'怎样从文字、噪声或参考图出发，生成或修改一张图像？'},
       en:{short:'2D generation',question:'How can we create or edit an image using text, noise or a reference image?'}},
-    {id:'reconstruction-3d',lane:'spatial',y:541,
+    {id:'reconstruction-3d',lane:'spatial',y:rows.splats,
       zh:{short:'三维重建',question:'从照片或视频里，怎样还原拍到的物体和空间？'},
       en:{short:'3D reconstruction',question:'How can we recover the shape of an object or scene from photos or video?'}},
-    {id:'generation-3d',lane:'synthesis',y:285,
+    {id:'generation-3d',lane:'synthesis',y:rows.mesh+6,
       zh:{short:'三维生成',question:'怎样用文字或参考图生成三维物体，或补出画面以外的场景？'},
       en:{short:'3D generation',question:'How can a prompt or reference image guide the creation of a 3D object or an unseen part of a scene?'}}
   ];
@@ -433,10 +443,12 @@
       g.style.color=color(tone(e.related?a:b));
       const mid=(a.x+b.x-16)/2;
       const path=e.path||(a.y===b.y?'':'C'+mid+' '+a.y+' '+mid+' '+b.y+' '+(b.x-16)+' '+b.y);
-      const d='M'+a.x+' '+a.y+path+'L'+(b.x-16)+' '+b.y;
+      const endX=e.fromBelow?b.x:b.x-16,endY=e.fromBelow?b.y+16:b.y;
+      const d='M'+a.x+' '+a.y+path+'L'+endX+' '+endY;
       draw('path',{d,class:'lineage-buffer'},g);
       draw('path',{d,class:'lineage-stroke'},g);
-      if(!e.capability)draw('path',{d:'M'+(b.x-22)+' '+(b.y-5)+'l10 5 -10 5z',fill:'currentColor'},g);
+      if(!e.capability)draw('path',{d:'M-6 -5l10 5 -10 5z',fill:'currentColor',
+        transform:'translate('+endX+' '+endY+')'+(e.fromBelow?' rotate(-90)':'')},g);
       return g;
     });
     const labels=draw('g',{'aria-hidden':true},svg);
@@ -452,12 +464,12 @@
     tag(345,-189,'sound','边做边听','Listening while acting');
     tag(36,-129,'language','大语言模型 · LLM','Large language models · LLM');
     tag(36,-77,'language','视觉语言模型 · VLM','Vision-language models · VLM');
-    tag(36,-15,'time',videoLabel,videoLabel);
+    tag(36,rows.video+12,'time',videoLabel,videoLabel);
     tag(36,715,'world','世界模型','World models');
     for(const topic of visualTopics)tag(36,topic.y,topic.lane,topic.zh.short,topic.en.short);
     // Close-ups crop the main legend. Label the visible branches in place.
     const detailTags=new Map();
-    for(const [lane,x,y,viewName] of [['perception',1544,29,'media'],['generation',1950,220,'media'],['spatial',1020,554,'space']]){
+    for(const [lane,x,y,viewName] of [['perception',1544,29,'media'],['generation',1970,rows.edit+22,'media'],['spatial',1020,rows.geometry-8,'space']]){
       const topic=visualTopics.find(item=>item.lane===lane);
       detailTags.set(tag(x,y,lane,topic.zh.short,topic.en.short),viewName);
     }
@@ -468,11 +480,11 @@
       [390,-77,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
       [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels','synthesis'],[742,278,'无配对转换','Unpaired translation'],
       [773,246,'大规模训练','Scaling up'],[1182,301,'线稿控制','Line control'],[1121,160,'小样本适配','Adaptation'],
-      [1610,-148,'通用多模态','Multimodal'],[1420,421,'视频生成','Video generation','time'],
-      [1580,271,'三维生成 · 网格','3D generation · Meshes','synthesis'],[1928,644,'三维生成 · 场景','3D generation · Scenes','synthesis'],
+      [1610,-148,'通用多模态','Multimodal'],[1429,rows.video+31,'视频生成','Video generation','time'],
+      [1518,rows.mesh-14,'三维生成 · 网格','3D generation · Meshes','synthesis'],[1928,rows.scenes-14,'三维生成 · 场景','3D generation · Scenes','synthesis'],
       [969,653,'看图执行动作','Vision to action'],[920,704,'预测特征','Feature prediction'],
-      [1030,790,'动作驱动视频生成','Action-conditioned video'],[1670,881,'程序模拟与视频渲染','Simulation and rendering'],
-      [920,953,'在模拟中学习','Learning in simulation']
+      [1030,790,'动作驱动视频生成','Action-conditioned video'],[1458,881,'程序模拟与视频渲染','Simulation and rendering'],
+      [920,943,'在模拟中学习','Learning in simulation']
     ];
     for(const [x,y,zh,eng,lane] of tips){
       const hint=draw('text',{x,y,class:'lineage-hint'},labels,t(zh,eng));
