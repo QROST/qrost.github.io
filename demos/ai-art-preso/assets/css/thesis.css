@@ -33,13 +33,14 @@
   z-index:1;
 }
 .bird-grid button,.flow-grid button,.energy-stills button {cursor:pointer;}
-.thesis-birds button {background:black;}
+.thesis-birds button {background:var(--surface);}
+.thesis-birds img {mix-blend-mode:lighten;}
 .bird-board {isolation:isolate;}
 .bird-board img {position:absolute;inset:0;pointer-events:none;}
-.bird-board .bird-layer {mix-blend-mode:lighten;}
 .bird-board .bird-layer[hidden] {display:none;}
 /* Keep both the seed and continuation visible when the ink turns black. */
-:root[data-color-scheme="light"] .thesis-birds button {background:white;}
+:root[data-color-scheme="light"] .thesis-birds button {background:var(--surface);}
+:root[data-color-scheme="light"] .thesis-birds img {mix-blend-mode:multiply;}
 :root[data-color-scheme="light"] .thesis-birds img,
 :root[data-color-scheme="light"] #lightbox-img[src*="/sketch-bird-"] {filter:invert(1);}
 :root[data-color-scheme="light"] .bird-board .bird-layer {mix-blend-mode:darken;}

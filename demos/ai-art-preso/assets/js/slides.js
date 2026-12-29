@@ -52,6 +52,9 @@
         tlOriginsOnly: '只看问题提出',
         tlOriginBadge: '问题提出',
         tlConsistencyBadge: '多图一致性',
+        outlineProblemTitle: '课程目录 · 九大问题',
+        outlineSearchPlaceholder: '筛选标题或输入页码（如 31）',
+        swipeHint: '← 左右滑动查看完整图谱 →',
         slideAnnouncePrefix: '第',
         slideAnnounceMid: '页，共',
         slideAnnounceSuffix: '页：'
@@ -101,6 +104,9 @@
         tlOriginsOnly: 'Origins only',
         tlOriginBadge: 'Origin',
         tlConsistencyBadge: 'Consistency',
+        outlineProblemTitle: 'Lecture outline · Nine problems',
+        outlineSearchPlaceholder: 'Filter title or slide # (e.g. 31)',
+        swipeHint: '← Swipe sideways to view full chart →',
         slideAnnouncePrefix: 'Slide',
         slideAnnounceMid: 'of',
         slideAnnounceSuffix: ':'

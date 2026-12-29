@@ -67,7 +67,8 @@
     tlProblem: 'all',
     tlOrigins: false,
     tlOpen: false,
-    outlineMode: 'chapter'
+    outlineMode: 'chapter',
+    outlineQuery: ''
   };
   var problemList = timelineData.problems || [];
   var problemById = function (id) { return problemList.find(function (p) { return p.id === id; }); };
@@ -2209,7 +2210,11 @@
       pill.title = ui.problemPillAria + slideProblem[lang].short;
       topRow.appendChild(pill);
     }
-    if (slide.act) topRow.appendChild(el('span', 'act-pill', slide.act[lang] + '  /  ' + String(idx + 1).padStart(2,'0')));
+    if (slide.act) {
+      var isFramework = slide.id === 'multimodal-paths' || slide.id === 'problem-map' || slide.id === 'tech-lineage' || slide.id === 'timeline-appendix';
+      var actLabel = isFramework ? ui.outlineFramework : slide.act[lang];
+      topRow.appendChild(el('span', 'act-pill', actLabel + '  /  ' + String(idx + 1).padStart(2,'0')));
+    }
     if (hasPending(copy)) topRow.appendChild(el('strong','temp-tag','TEMP'));
     header.appendChild(topRow);
     header.appendChild(el(useH1 ? 'h1' : 'h2', 'slide-title', copy.title));
@@ -2673,6 +2678,7 @@
       fullscreenBtn.hidden = !document.fullscreenEnabled;
       fullscreenBtn.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
     }
+    document.body.classList.toggle('is-fullscreen', Boolean(document.fullscreenElement));
     updateThemeButtonLabel();
   }
 
@@ -2719,7 +2725,9 @@
     if (dotsEl) {
       dotsEl.replaceChildren();
       deckData.slides.forEach(function (slide, idx) {
-        var btn = el('button', 'dot-btn');
+        var prev = idx > 0 ? deckData.slides[idx - 1] : null;
+        var chapterStart = prev && (slide.act?.id !== prev.act?.id || slide.id === 'multimodal-paths');
+        var btn = el('button', 'dot-btn' + (chapterStart ? ' is-chapter-start' : ''));
         btn.type = 'button';
         var title = slide[state.lang].title;
         btn.setAttribute('aria-label', (idx + 1) + '. ' + title);
@@ -2735,6 +2743,7 @@
     if (!outlineBody) return;
     outlineBody.replaceChildren();
     var ui = deckData.ui[state.lang];
+    if (outlineTitle) outlineTitle.textContent = state.outlineMode === 'problem' ? ui.outlineProblemTitle : ui.outlineTitle;
 
     var modes = el('div', 'outline-mode-tabs');
     [['chapter', ui.outlineByChapter], ['problem', ui.outlineByProblem]].forEach(function (mode) {
@@ -2742,61 +2751,105 @@
       tab.setAttribute('aria-pressed', String(state.outlineMode === mode[0]));
       modes.appendChild(tab);
     });
+    var search = el('input', 'outline-search');
+    search.type = 'search';
+    search.value = state.outlineQuery;
+    search.placeholder = ui.outlineSearchPlaceholder;
+    search.setAttribute('aria-label', ui.outlineSearchPlaceholder);
+    modes.appendChild(search);
     outlineBody.appendChild(modes);
 
-    var groups = [];
-    var groupMap = {};
-    if (state.outlineMode === 'problem') {
-      problemList.forEach(function (p, order) {
-        var copy = p[state.lang];
-        groupMap[p.id] = {
-          title: String(order + 1).padStart(2, '0') + ' · ' + copy.short + ' (' + p.posedYear + ')',
-          note: copy.question,
-          items: []
-        };
-        groups.push(groupMap[p.id]);
-      });
-      groupMap.other = { title: ui.outlineFramework, items: [] };
-      groups.push(groupMap.other);
-      deckData.slides.forEach(function (slide, idx) {
-        groupMap[slide.problem || 'other'].items.push({ slide: slide, idx: idx });
-      });
-    } else {
-      deckData.slides.forEach(function (slide, idx) {
-        var actId = slide.act ? slide.act.id : 'other';
-        if (!groupMap[actId]) {
-          groupMap[actId] = { title: slide.act ? slide.act[state.lang] : '', items: [] };
-          groups.push(groupMap[actId]);
-        }
-        groupMap[actId].items.push({ slide: slide, idx: idx });
+    var groupsHost = el('div', 'outline-groups');
+    outlineBody.appendChild(groupsHost);
+    var firstMatchIdx = null;
+
+    function fillGroups() {
+      groupsHost.replaceChildren();
+      var raw = state.outlineQuery.trim();
+      var q = raw.toLowerCase();
+      var numMatch = /^p?0*(\d+)$/i.exec(raw);
+      var targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
+      var matches = function (slide, idx) {
+        if (!q) return true;
+        // A valid slide number takes precedence over partial matches in dates.
+        if (targetNum >= 1 && targetNum <= deckData.slides.length) return idx + 1 === targetNum;
+        var copy = slide[state.lang];
+        return (copy.title || '').toLowerCase().includes(q) ||
+          (copy.kicker || '').toLowerCase().includes(q) ||
+          (slide.act ? slide.act[state.lang] : '').toLowerCase().includes(q) ||
+          ('p' + String(idx + 1).padStart(2, '0')).includes(q);
+      };
+      firstMatchIdx = null;
+
+      var groups = [];
+      var groupMap = {};
+      if (state.outlineMode === 'problem') {
+        problemList.forEach(function (p, order) {
+          var copy = p[state.lang];
+          groupMap[p.id] = {
+            title: String(order + 1).padStart(2, '0') + ' · ' + copy.short + ' (' + p.posedYear + ')',
+            note: copy.question,
+            items: []
+          };
+          groups.push(groupMap[p.id]);
+        });
+        groupMap.other = { title: ui.outlineFramework, items: [] };
+        groups.push(groupMap.other);
+        deckData.slides.forEach(function (slide, idx) {
+          if (matches(slide, idx)) groupMap[slide.problem || 'other'].items.push({ slide: slide, idx: idx });
+        });
+      } else {
+        deckData.slides.forEach(function (slide, idx) {
+          var actId = slide.act ? slide.act.id : 'other';
+          if (!groupMap[actId]) {
+            groupMap[actId] = { title: slide.act ? slide.act[state.lang] : '', items: [] };
+            groups.push(groupMap[actId]);
+          }
+          if (matches(slide, idx)) groupMap[actId].items.push({ slide: slide, idx: idx });
+        });
+      }
+
+      groups.forEach(function (grp) {
+        if (q && !grp.items.length) return;
+        var sec = el('section', '');
+        if (grp.title) sec.appendChild(el('h2', 'outline-act-title', grp.title));
+        if (grp.note) sec.appendChild(el('p', 'outline-act-note', grp.note));
+        var ul = el('ol', 'outline-list');
+        grp.items.forEach(function (entry) {
+          if (firstMatchIdx === null) firstMatchIdx = entry.idx;
+          var li = document.createElement('li');
+          var btn = el('button', 'outline-item-btn');
+          btn.type = 'button';
+          if (entry.idx === state.index) btn.setAttribute('aria-current', 'step');
+          var num = entry.idx + 1 < 10 ? '0' + (entry.idx + 1) : String(entry.idx + 1);
+          btn.appendChild(el('span', 'outline-index', num));
+          var name = el('span', 'outline-name', entry.slide[state.lang].title);
+          if (hasPending(entry.slide[state.lang])) name.appendChild(el('strong','temp-tag','TEMP'));
+          btn.appendChild(name);
+          btn.addEventListener('click', function () {
+            if (outlineDialog && outlineDialog.open) outlineDialog.close();
+            goToSlide(entry.idx);
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+        groupsHost.appendChild(sec);
       });
     }
 
-    groups.forEach(function (grp) {
-      var sec = el('section', '');
-      if (grp.title) sec.appendChild(el('h2', 'outline-act-title', grp.title));
-      if (grp.note) sec.appendChild(el('p', 'outline-act-note', grp.note));
-      var ul = el('ol', 'outline-list');
-      grp.items.forEach(function (entry) {
-        var li = document.createElement('li');
-        var btn = el('button', 'outline-item-btn');
-        btn.type = 'button';
-        if (entry.idx === state.index) btn.setAttribute('aria-current', 'step');
-        var num = entry.idx + 1 < 10 ? '0' + (entry.idx + 1) : String(entry.idx + 1);
-        btn.appendChild(el('span', 'outline-index', num));
-        var name = el('span', 'outline-name', entry.slide[state.lang].title);
-        if (hasPending(entry.slide[state.lang])) name.appendChild(el('strong','temp-tag','TEMP'));
-        btn.appendChild(name);
-        btn.addEventListener('click', function () {
-          if (outlineDialog && outlineDialog.open) outlineDialog.close();
-          goToSlide(entry.idx);
-        });
-        li.appendChild(btn);
-        ul.appendChild(li);
-      });
-      sec.appendChild(ul);
-      outlineBody.appendChild(sec);
+    search.addEventListener('input', function () {
+      state.outlineQuery = search.value;
+      fillGroups();
     });
+    search.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && !ev.isComposing && firstMatchIdx !== null && state.outlineQuery.trim()) {
+        ev.preventDefault();
+        if (outlineDialog && outlineDialog.open) outlineDialog.close();
+        goToSlide(firstMatchIdx);
+      }
+    });
+    fillGroups();
   }
 
   function goToSlide(nextIdx) {
@@ -3057,6 +3110,9 @@
 
     installClosedByFallback(outlineDialog);
     installClosedByFallback(lightboxDialog);
+    if (outlineDialog) {
+      outlineDialog.addEventListener('close', function () { state.outlineQuery = ''; });
+    }
   }
 
   applyTheme();

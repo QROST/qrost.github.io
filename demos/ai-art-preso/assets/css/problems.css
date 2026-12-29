@@ -11,7 +11,7 @@
 }
 .pm-key button:hover,.pm-reset:hover{border-color:var(--ink)}
 .pm-key button[aria-pressed=true],.pm-reset[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.pm-key-work:before{content:'';width:.61em;height:.61em;background:currentColor;transform:rotate(45deg)}
+.pm-key-work:before{content:'';width:.64em;height:.64em;background:currentColor;border-radius:1.5px}
 .pm-key-obs:before{content:'';width:.75em;height:.75em;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
 .pm-detail{color:var(--muted);margin-left:auto;min-width:0}
 .pm-detail strong{color:var(--accent);margin-right:.65em}
@@ -29,7 +29,7 @@
 .pm-edge{fill:none;stroke:currentColor;stroke-width:2}
 .pm-dom-edge{stroke:var(--muted)}
 .pm-edge.active{stroke-width:3.2}
-.pm-evo{font:500 13.5px var(--font-mono);fill:var(--muted)}
+.pm-evo{font:500 13px var(--font-mono);fill:var(--muted)}
 .pm-node{cursor:pointer;outline:none}
 .pm-hit{stroke:none;fill:transparent}
 .pm-dom-dot{fill:var(--surface);stroke:var(--muted);stroke-width:2.5}
@@ -39,10 +39,10 @@
 .pm-dom-sub{font:500 13px var(--font-sans);fill:var(--muted)}
 .pm-ring{fill:var(--surface);stroke:var(--tone);stroke-width:2.8}
 .pm-core{fill:var(--tone)}
-.pm-prob-label{font:700 15.5px var(--font-sans);fill:var(--ink)}
+.pm-prob-label{font:700 16px var(--font-sans);fill:var(--ink)}
 .pm-diamond{fill:var(--tone);stroke:var(--surface);stroke-width:1.4}
 .pm-obs-dot{fill:var(--surface);stroke:var(--tone);stroke-width:2.4}
-.pm-leaf-label{font:500 15px var(--font-sans);fill:var(--ink)}
+.pm-leaf-label{font:500 15.5px var(--font-sans);fill:var(--ink)}
 .pm-leaf-page{font:700 13.5px var(--font-mono);fill:var(--tone)}
 .pm-node:is(:hover,:focus-visible,[aria-pressed=true]) :is(.pm-ring,.pm-dom-dot){stroke-width:4.4;fill:var(--tone,var(--accent))}
 .pm-node:is(:hover,:focus-visible,[aria-pressed=true]) :is(.pm-obs-dot){stroke-width:3.8;fill:var(--tone)}
@@ -53,11 +53,20 @@
 .pm-tree .pm-node.faint:is(:hover,:focus-visible){opacity:1}
 .pm-tree.filtered .pm-leaf:not(.faint) .pm-leaf-label{font-weight:650}
 .pm-bar [hidden]{display:none}
-@media screen and (min-width:901px) and (min-height:561px),print{
- #slide-problem-map .slide-header{display:grid;grid-template-columns:auto 1fr;column-gap:1.4em;row-gap:.25em;align-items:baseline;padding-bottom:.45em}
- #slide-problem-map .slide-top-row{grid-column:1/-1}
- #slide-problem-map .slide-lead{text-align:right;font-size:clamp(13px,1.25cqw,22px)}
+@media screen and (min-width:901px) and (min-height:561px){
+ body[data-view="deck"] .deck-main:has(#slide-problem-map){max-width:none}
+ body[data-view="deck"] #slide-problem-map{width:100%;max-width:none;aspect-ratio:auto;height:calc(100dvh - 108px)}
+ #slide-problem-map .slide-title{font-size:clamp(1.28rem,min(2.65cqw,4dvh),3rem)}
 }
+@media screen and (min-width:901px) and (min-height:561px),print{
+ #slide-problem-map .slide-header{display:grid;grid-template-columns:fit-content(55%) minmax(0,1fr);column-gap:1.8em;row-gap:.25em;align-items:baseline;padding-bottom:.45em}
+ #slide-problem-map .slide-top-row{grid-column:1/-1}
+ #slide-problem-map .slide-lead{text-align:left;justify-self:start;font-size:clamp(13px,min(1.25cqw,2dvh),22px)}
+}
+@property --fade-start{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fade-end{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes chart-reveal-fade-start{to{--fade-start:var(--fade-size)}}
+@keyframes chart-hide-fade-end{from{--fade-end:var(--fade-size)}}
 @media screen and (max-width:900px),screen and (max-height:560px){
  .pm-tree{height:auto;display:block}
  .pm-bar{gap:.45em;flex-wrap:wrap;margin:8px 0}
@@ -67,6 +76,19 @@
  .pm-actions{margin-left:auto;flex-wrap:wrap;max-width:100%}
  .pm-view{overflow-x:auto;overscroll-behavior-x:contain}
  .pm-view svg{width:max(100%,1180px);height:auto;overflow:hidden}
+}
+@supports (animation-timeline:scroll()){
+ @media screen and (max-width:900px),screen and (max-height:560px){
+  .pm-view{
+   --fade-size:2.5rem;
+   mask:linear-gradient(black,black) no-clip subtract,
+        linear-gradient(to right,black,transparent) 0 0/var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right,transparent,black) 100% 0/var(--fade-end) 100% no-repeat no-clip;
+   animation:chart-reveal-fade-start linear both,chart-hide-fade-end linear both;
+   animation-timeline:scroll(self inline);
+   animation-range:0 var(--fade-size),calc(100% - var(--fade-size)) 100%;
+  }
+ }
 }
 @media print{
  .pm-tree .faint{opacity:1}

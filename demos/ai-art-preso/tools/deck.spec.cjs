@@ -641,8 +641,8 @@ test('P49 distinguishes AI maturity from conventional paths and links both parts
       return {colors,heads,strokes:unique('stroke'),patterns:unique('strokeDasharray')};
     });
     expect(styles.colors).toEqual(dark
-      ? ['rgb(214, 239, 255)','rgb(78, 119, 179)','rgb(113, 117, 119)']
-      : ['rgb(13, 49, 108)','rgb(118, 164, 229)','rgb(172, 174, 174)']);
+      ? ['rgb(217, 240, 255)','rgb(118, 166, 235)','rgb(143, 147, 149)']
+      : ['rgb(13, 49, 108)','rgb(61, 111, 184)','rgb(138, 141, 141)']);
     expect(styles.strokes).toEqual(styles.colors.slice().sort());
     expect(styles.heads).toEqual(styles.strokes);
     expect(styles.patterns).toEqual(['10px, 4px, 2px, 4px','7px, 5px','none']);
@@ -3137,6 +3137,28 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   }
 });
 
+test('outline search prioritizes page numbers over dates in both grouping modes',async({page})=>{
+  const search=page.locator('.outline-search');
+  const matches=page.locator('.outline-item-btn .outline-index');
+  await page.locator('#outline-toggle').click();
+  await search.fill('20');
+  await expect(matches).toHaveText(['20']);
+  await search.press('Enter');
+  await expect(page).toHaveURL(/#s20$/);
+  await page.locator('#outline-toggle').click();
+  await expect(search).toHaveValue('');
+  await search.fill('GAN');
+  await expect(matches).toContainText(['12','13','14']);
+  await page.locator('.outline-mode-tabs button').last().click();
+  await expect(search).toHaveValue('GAN');
+  await search.fill('2019');
+  await expect(matches).toContainText(['05']);
+  await search.fill('P05');
+  await expect(matches).toHaveText(['05']);
+  await search.press('Enter');
+  await expect(page).toHaveURL(/#s5$/);
+});
+
 test('headers name their problem and the outline can group by problem',async({page})=>{
   await show(page,'sora');
   const pill=page.locator('#slide-sora .problem-pill');
@@ -3353,7 +3375,7 @@ test('P05 switches ink and paper with the system and the theme button, including
     await expect(board.locator('.bird-seed')).toHaveCSS('filter',filter);
     await expect(layer).toHaveCSS('filter',filter);
     await expect(layer).toHaveCSS('mix-blend-mode',light?'darken':'lighten');
-    await expect(board).toHaveCSS('background-color',light?'rgb(255, 255, 255)':'rgb(0, 0, 0)');
+    await expect(board).toHaveCSS('background-color',light?'rgb(251, 250, 246)':'rgb(30, 29, 26)');
     expect(await thumbs.evaluateAll(imgs=>imgs.map(img=>getComputedStyle(img).filter))).toEqual(Array(9).fill(filter));
   }
   await checkDrawing(true);

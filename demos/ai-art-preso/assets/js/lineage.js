@@ -404,6 +404,8 @@
     repo.target='_blank';repo.rel='noopener noreferrer';repo.hidden=true;
     const download=html('a','lineage-checkpoint',t('权重 ↗','Weights ↗'),bar);
     download.target='_blank';download.rel='noopener noreferrer';download.hidden=true;
+    const hintText=window.AI_ART_PRESO_DECK?.ui?.[lang]?.swipeHint||t('← 左右滑动查看完整图谱 →','← Swipe sideways to view full chart →');
+    html('p','chart-swipe-hint',hintText,wrap).setAttribute('aria-hidden','true');
     const view=html('div','lineage-view','',wrap);
     const svg=draw('svg',{role:'group','aria-label':t('技术谱系图，按年份从左至右排列','Technology tree by year, from left to right')},view);
     const guides=draw('g',{'aria-hidden':true},svg);
@@ -486,13 +488,13 @@
       [1030,790,'动作驱动视频生成','Action-conditioned video'],[1458,881,'程序模拟与视频渲染','Simulation and rendering'],
       [920,943,'在模拟中学习','Learning in simulation']
     ];
-    for(const [x,y,zh,eng,lane] of tips){
-      const hint=draw('text',{x,y,class:'lineage-hint'},labels,t(zh,eng));
+    tips.forEach(([x,y,zh,eng,lane],i)=>{
+      const hint=draw('text',{x,y,class:'lineage-hint'+(i<4?' is-prose':'')},labels,t(zh,eng));
       if(lane){
         hint.dataset.lane=lane;
         hint.style.fill=color(lane);
       }
-    }
+    });
     const buttons=draw('g',{},svg);
     let selected=null;
     const controls=points.map(p=>{
@@ -502,7 +504,7 @@
         'aria-pressed':false,'aria-label':p.date+' · '+name+marker+'。'+p[lang]},buttons);
       g.style.setProperty('--tone',color(tone(p)));
       if(open){
-        draw('path',{d:'M'+p.x+' '+(p.y-11)+'l11 11 -11 11 -11 -11z',class:'lineage-circle'},g);
+        draw('path',{d:'M'+p.x+' '+(p.y-9.5)+'l9.5 9.5 -9.5 9.5 -9.5 -9.5z',class:'lineage-circle'},g);
       }else draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
       const textX=p.anchor==='end'?Math.min(p.x+40,X-10):p.anchor==='start'?p.x-14:p.x+p.dx;

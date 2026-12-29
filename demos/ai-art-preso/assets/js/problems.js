@@ -198,6 +198,9 @@
     const actions = html('div', 'pm-actions', '', bar);
     actions.hidden = true;
 
+    const hintText = window.AI_ART_PRESO_DECK?.ui?.[lang]?.swipeHint || t('← 左右滑动查看完整图谱 →', '← Swipe sideways to view full chart →');
+    const swipeHint = html('p', 'chart-swipe-hint', hintText, wrap);
+    swipeHint.setAttribute('aria-hidden', 'true');
     const view = html('div', 'pm-view', '', wrap);
     const svg = draw('svg', {
       viewBox: `0 0 ${W} ${H}`,
@@ -217,7 +220,7 @@
     draw('text', { x: 48, y: 18, class: 'pm-col-head' }, headers, t('问题域', 'DOMAINS'));
     draw('text', { x: 278, y: 18, class: 'pm-col-head' }, headers, t('九大核心问题（提出年份）', 'NINE PROBLEMS (POSED)'));
     draw('text', { x: 610, y: 18, class: 'pm-col-head' }, headers, t('破题 → 优化演进', 'ORIGIN → OPTIMIZATION'));
-    draw('text', { x: 1044, y: 18, class: 'pm-col-head' }, headers, t('工作室作品 ◆ 与课堂观察 ○', 'WORKS ◆ & OBSERVATIONS ○'));
+    draw('text', { x: 1044, y: 18, class: 'pm-col-head' }, headers, t('工作室作品 ■ 与课堂观察 ○', 'WORKS ■ & OBSERVATIONS ○'));
 
     // Vertical root spine connecting the three domain groups.
     const edgesLayer = draw('g', { 'aria-hidden': true }, svg);
@@ -353,8 +356,8 @@
       g.style.setProperty('--tone', tone);
       if (leaf.kind === 'work') {
         draw('polygon', {
-          points: `1028,${ly - 6.5} 1034.5,${ly} 1028,${ly + 6.5} 1021.5,${ly}`,
-          class: 'pm-diamond'
+          points: `${1028 - 5.2},${ly - 5.2} ${1028 + 5.2},${ly - 5.2} ${1028 + 5.2},${ly + 5.2} ${1028 - 5.2},${ly + 5.2}`,
+          class: 'pm-diamond pm-square'
         }, g);
       } else {
         draw('circle', { cx: 1028, cy: ly, r: 5.5, class: 'pm-obs-dot' }, g);
