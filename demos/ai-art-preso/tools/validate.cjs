@@ -352,6 +352,9 @@ for(const [date,x] of recentMonths){
   const [year,month]=date.split('.').map(Number);
   assert.equal(x,firstMonth+pitch*((year-2025)*12+month-1),date);
 }
+assert.equal(tree.edges.length,173);
+assert.equal(new Set(tree.edges.map(e=>e.from+'→'+e.to)).size,173);
+assert.equal(tree.edges.filter(e=>e.secondary).length,36);
 for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && (a.year<b.year ||
