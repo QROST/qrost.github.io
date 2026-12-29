@@ -2716,7 +2716,18 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     }
     await chart.locator('.lineage-reset').click();
     await expect(range).toHaveValue('all');
+    await chart.locator('.lineage-open').click();
+    await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(49);
+    await expect(pick('gan')).toHaveClass(/with-code/);
+    await expect(pick('sora')).toHaveClass(/faint/);
+    await range.selectOption('roots');
+    await pick('gan').click();
+    await expect(chart.locator('.lineage-repo')).toHaveAttribute('href','https://github.com/goodfeli/adversarial');
+    await expect(chart.locator('.lineage-repo')).toContainText('BSD-3-Clause');
+    await expect(chart.locator('.lineage-checkpoint')).toBeHidden();
     await chart.locator('.lineage-weights').click();
+    await expect(chart.locator('.lineage-open')).toHaveAttribute('aria-pressed','false');
+    await expect(chart.locator('.lineage-repo')).toBeHidden();
     await expect(pick('minimax-h3')).not.toHaveClass(/faint/);
     await expect(pick('kling4')).toHaveClass(/faint/);
     await pick('minimax-h3').click();
@@ -3164,6 +3175,13 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await show(page,'timeline-appendix');
   const toolbar=page.locator('.tl-toolbar');
   const nodes=page.locator('.tl-node');
+  await toolbar.locator('.tl-open').click();
+  await expect(nodes).toHaveCount(49);
+  await expect(page.locator('[data-technology="3dgs"] .tl-implementation a')).toHaveAttribute('href','https://github.com/nerfstudio-project/gsplat');
+  await toolbar.locator('.tl-weights').click();
+  await expect(nodes).toHaveCount(40);
+  await expect(toolbar.locator('.tl-open')).toHaveAttribute('aria-pressed','false');
+  await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('duplex');
   await expect(nodes).toHaveCount(9);
   await page.getByRole('searchbox').fill('P51 full duplex');

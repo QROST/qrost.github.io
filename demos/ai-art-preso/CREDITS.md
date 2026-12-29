@@ -442,6 +442,16 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 [Freeze-Omni](https://arxiv.org/abs/2411.00774) 与 Moshi 都处理对话中的接话和打断。[Skydive-Neo](https://arxiv.org/abs/2612.36607) 是独立研究，和 Skydive 之间的点线只比较全双工桌面操作。[作者的推理说明](https://github.com/Skywalker-yqz/Skydive-Neo)与[模型卡](https://huggingface.co/Skywalker0410/Skydive-Neo)区分了 OSS 和 Internal。这里链接 OSS 版，CC0 适用于作者自有贡献，上游组件各有许可。
 
+### 早期方法的开源实现
+
+P51 的方形表示这项方法有可查的开源代码。P52 为每个方形列出实现名称、仓库链接和代码许可。年份以方法发表时间为准，复现代码可能晚于原论文。许可只对应所链接的代码，模型权重、数据集和其他依赖各有自己的条款。
+
+- 25 项作者代码，例如 [GAN](https://github.com/goodfeli/adversarial)、[DeepDream](https://github.com/google/deepdream/blob/master/LICENSE)、[BERT](https://github.com/google-research/bert) 和 [NeRF](https://github.com/bmild/nerf)。
+- 20 项独立复现，包括 [DiT 的 Diffusers 实现](https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/transformers/dit_transformer_2d.py) 和 [3DGS 的 gsplat 实现](https://github.com/nerfstudio-project/gsplat)。原始的 [DiT](https://github.com/facebookresearch/DiT/blob/main/LICENSE.txt) 和 [3DGS](https://github.com/graphdeco-inria/gaussian-splatting/blob/main/LICENSE.md) 仓库另有许可。
+- 4 项教学示例，分别为 [Caffe 版 LeNet](https://github.com/BVLC/caffe/tree/master/examples/mnist)、[EBM 采样](https://github.com/davidkhjo/ebmkit)、[Stable Diffusion 的 LoRA 训练](https://github.com/huggingface/diffusers/blob/main/examples/text_to_image/train_text_to_image_lora.py) 和 [V-JEPA 简化实现](https://github.com/keon/jepa/blob/main/vjepa.py)。
+
+仅有公开论文或带用途限制的源码，暂不加方形，例如[多帧视频风格迁移的原作者代码](https://github.com/manuelruder/fast-artistic-videos/blob/master/LICENSE)。未标记的节点也可能有尚未收录的实现。
+
 ### 开放权重选例
 
 第 51 页的菱形和第 52 页的「开放权重」共用同一组选例。每项列出公开的推理代码和具体版本的权重入口。许可说明对应所列权重，代码、基础模型和配套编码器可能有各自的许可。有些项目需申请访问。未标记的节点仍可能有公开版本。课件只收录链接，未分发模型。

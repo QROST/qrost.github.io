@@ -353,10 +353,14 @@
     for(const [key,name] of [['all',t('全图','Full chart')],['roots',t('1989–2024 · 早期方法','1989–2024 · Foundations')],['media',t('2025–26 · 语言与影像','2025–26 · Language & media')],['space',t('2025–26 · 三维与世界','2025–26 · 3D & worlds')]]){
       const option=html('option','',name,range);option.value=key;
     }
+    const code=html('button','lineage-open',t('■ 开源实现','■ Open code'),bar);
+    code.type='button';
+    code.title=t('1989–2024 年方法的开源代码，含独立复现和教学示例','Open implementations of 1989–2024 methods, including independent projects and examples');
     const weights=html('button','lineage-weights',t('◆ 开放权重','◆ Open weights'),bar);
     weights.type='button';
     weights.title=t('突出显示 2025–26 年有公开推理代码与权重的选例，部分需要申请','Highlight selected 2025–26 releases with code and weights. Access may require approval.');
-    let weightsOnly=false;
+    let access='';
+    const matchesAccess=id=>!access||!!records.get(id)[access];
     const legend=html('div','lineage-key','',bar);
     html('span','',t('方法延续或分支','Extension'),legend);
     html('span','',t('借用技术或输入','Shared method or input'),legend);
@@ -365,6 +369,8 @@
     detail.setAttribute('aria-live','polite');
     const credit=html('a','lineage-source',t('资料 ↗','Source ↗'),bar);
     credit.target='_blank';credit.rel='noopener noreferrer';credit.hidden=true;
+    const repo=html('a','lineage-repo','',bar);
+    repo.target='_blank';repo.rel='noopener noreferrer';repo.hidden=true;
     const download=html('a','lineage-checkpoint',t('权重 ↗','Weights ↗'),bar);
     download.target='_blank';download.rel='noopener noreferrer';download.hidden=true;
     const view=html('div','lineage-view','',wrap);
@@ -448,11 +454,14 @@
     const buttons=draw('g',{},svg);
     let selected=null;
     const controls=points.map(p=>{
-      const name=label(p),release=records.get(p.id).release;
-      const g=draw('g',{class:'lineage-point'+(release?' with-weights':''),role:'button',tabindex:0,'data-point':p.id,
-        'aria-pressed':false,'aria-label':p.date+' · '+name+(release?t(' · 开放权重',' · Open weights'):'')+'。'+p[lang]},buttons);
+      const name=label(p),{release,implementation}=records.get(p.id);
+      const marker=implementation?t(' · 开源实现',' · Open code'):release?t(' · 开放权重',' · Open weights'):'';
+      const g=draw('g',{class:'lineage-point'+(implementation?' with-code':release?' with-weights':''),role:'button',tabindex:0,'data-point':p.id,
+        'aria-pressed':false,'aria-label':p.date+' · '+name+marker+'。'+p[lang]},buttons);
       g.style.setProperty('--tone',color(p.lane));
-      if(release){
+      if(implementation){
+        draw('rect',{x:p.x-8.5,y:p.y-8.5,width:17,height:17,rx:1,class:'lineage-circle'},g);
+      }else if(release){
         draw('path',{d:'M'+p.x+' '+(p.y-11)+'l11 11 -11 11 -11 -11z',class:'lineage-circle'},g);
       }else draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
       draw('circle',{r:3.9,cx:p.x,cy:p.y,class:'lineage-core'},g);
@@ -506,17 +515,18 @@
       const picked=!!mode;
       wrap.classList.toggle('picked',picked);
       legend.hidden=picked;credit.hidden=mode!=='node';download.hidden=true;
-      weights.setAttribute('aria-pressed',String(weightsOnly));
-      const inactive=id=>weightsOnly&&!records.get(id).release;
-      reset.setAttribute('aria-pressed',String(!picked&&!weightsOnly&&range.value==='all'));
+      repo.hidden=true;
+      code.setAttribute('aria-pressed',String(access==='implementation'));
+      weights.setAttribute('aria-pressed',String(access==='release'));
+      reset.setAttribute('aria-pressed',String(!picked&&!access&&range.value==='all'));
       controls.forEach((g,i)=>{
         const key=points[i].id;
         g.setAttribute('aria-pressed',String(mode==='node'&&key===selected));
-        g.classList.toggle('faint',inactive(key)||(picked&&!keep.has(key)));
+        g.classList.toggle('faint',!matchesAccess(key)||(picked&&!keep.has(key)));
       });
       routeElements.forEach((g,i)=>{
         const e=edges[i];
-        g.classList.toggle('faint',inactive(e.from)||inactive(e.to)||(picked&&!routes.has(i)));
+        g.classList.toggle('faint',!matchesAccess(e.from)||!matchesAccess(e.to)||(picked&&!routes.has(i)));
         const linkContext=mode==='problem'&&(
           (problemSelect.value==='depth-3d'&&['3d-gan','atlas'].includes(e.from)) ||
           (problemSelect.value==='duplex'&&e.from==='moshi'&&e.to==='personaplex') ||
@@ -526,11 +536,11 @@
         g.classList.toggle('active',picked&&routes.has(i)&&relevant);
       });
       detail.replaceChildren();
-      options.onViewChange?.({range:range.value,problem:problemSelect.value,point:selected,weightsOnly});
+      options.onViewChange?.({range:range.value,problem:problemSelect.value,point:selected,access});
     }
     function select(id){
       selected=id;
-      if(id&&!records.get(id).release)weightsOnly=false;
+      if(id&&!matchesAccess(id))access='';
       problemSelect.value='all';
       const keep=new Set(),routes=new Set();
       function visit(key,direction){
@@ -558,7 +568,13 @@
         else if(track)html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+track[lang].short,detail);
         detail.append(document.createTextNode(p[en?'en':'zh']));
         credit.href=p.url;
-        const release=record.release;
+        const {release,implementation}=record;
+        if(implementation){
+          repo.hidden=false;
+          repo.href=implementation.code;
+          repo.textContent=implementation[lang]+' · '+implementation.license+' ↗';
+          repo.title=implementation.project;
+        }
         credit.textContent=release&&release.code===p.url?t('代码 ↗','Code ↗'):t('资料 ↗','Source ↗');
         if(release){
           download.hidden=false;
@@ -569,7 +585,8 @@
           download.title=release[lang]+(release.notice?' · '+release.notice[lang]:'');
         }
       }else{
-        detail.textContent=weightsOnly?t('2025–26 选例，许可条件见 P52','2025–26 selection · terms on P52'):t('点选节点看分支','Select a node');
+        detail.textContent=access==='implementation'?t('点选方形查看代码','Select a square for code'):
+          access==='release'?t('许可条件见 P52','Terms on P52'):t('点选节点看分支','Select a node');
         credit.removeAttribute('href');
       }
     }
@@ -601,7 +618,7 @@
         near.forEach(id=>keep.add(id));
       }
       // A single shared node, such as Astra, must not strand the rest of a new topic off screen.
-      const matches=[...keep].filter(id=>!weightsOnly||records.get(id).release);
+      const matches=[...keep].filter(matchesAccess);
       if(range.value!=='all'&&(!matches.some(id=>visiblePoints.has(id))||
         (!manualView&&range.value!=='roots'&&matches.some(id=>ids.get(id).year>=2025&&!visiblePoints.has(id)))))setView('all');
       paint(keep,routes,'problem');
@@ -614,21 +631,24 @@
       if(problemSelect.value!=='all')selectProblem(problemSelect.value,manualView);
       else select(null);
     }
-    weights.onclick=()=>{
-      weightsOnly=!weightsOnly;
-      if(weightsOnly&&range.value==='roots')setView('all');
+    function toggleAccess(key){
+      access=access===key?'':key;
+      if((access==='release'&&range.value==='roots')||
+        (access==='implementation'&&['space','media'].includes(range.value)))setView('all');
       refresh();
-    };
+    }
+    code.onclick=()=>toggleAccess('implementation');
+    weights.onclick=()=>toggleAccess('release');
     range.onchange=()=>{
-      if(range.value==='roots')weightsOnly=false;
+      if(range.value==='roots'&&access==='release')access='';
       setView(range.value);
       refresh(true);
     };
-    reset.onclick=()=>{weightsOnly=false;if(range.value!=='all')setView('all');select(null);};
+    reset.onclick=()=>{access='';if(range.value!=='all')setView('all');select(null);};
     problemSelect.onchange=()=>selectProblem(problemSelect.value);
-    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||weightsOnly||problemSelect.value!=='all')){e.stopPropagation();weightsOnly=false;select(null);}});
-    function restore({problem='all',point,range:zoom='all',weightsOnly:open=false}={}){
-      weightsOnly=open;
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||access||problemSelect.value!=='all')){e.stopPropagation();access='';select(null);}});
+    function restore({problem='all',point,range:zoom='all',access:filter=''}={}){
+      access=filter;
       setView(zoom);
       if(point&&ids.has(point)){
         select(point);

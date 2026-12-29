@@ -976,11 +976,11 @@
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉、语言与世界模型的技术谱系','Vision, language and world models'),
-    t('同类任务排在一条线上。菱形标出 2025–26 年的开放权重选例。','Rows group tasks. Diamonds mark selected 2025–26 open weights.'));
+    t('按任务分行。方形表示早期方法的开源实现，菱形表示 2025–26 年的开放权重。','Rows group tasks. ■ Open code through 2024　◆ Open weights in 2025–26'));
 
   page('timeline-appendix','timeline',t('附录   ·   1989 — 2026','Appendix   ·   1989 — 2026'),
     t("AI 技术年表与索引","AI timeline and index"),
-    t("点页码回看案例。筛选开放权重可查看推理代码与许可。","Select a page to revisit a case. Filter open weights for code and licenses."));
+    t("点页码回看案例。筛选开源实现或开放权重，查看代码和许可。","Follow page links to examples. Filter by open code or open weights to check licenses."));
 
   // Which question each page answers. Note: [id, problem, zh, en].
   const slideProblems = [

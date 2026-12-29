@@ -217,6 +217,22 @@ const milestones=new Map(tree.points.map(p=>[p.id,p]));
 assert.equal(milestones.size,tree.points.length);
 assert.deepEqual(nodes.filter(n=>n.pages.includes(51)).map(n=>n.id).sort(),[...milestones.keys()].sort());
 const {search,selections}=window.AI_ART_PRESO_TIMELINE;
+const implementations=nodes.filter(n=>n.implementation);
+for(const n of implementations){
+  const code=n.implementation;
+  assert.ok(milestones.has(n.id)&&n.year<=2024&&!n.release,n.id+' outside the early implementation selection');
+  assert.ok(code.project&&code.license&&code.zh&&code.en&&['authors','independent','example'].includes(code.origin),n.id);
+  assert.match(code.code,/^https:\/\/github\.com\/[^/]+\/[^/]+/);
+}
+for(const term of ['P51 开源实现','P51 open source']){
+  assert.deepEqual(nodes.filter(search(term)).map(n=>n.id),implementations.map(n=>n.id));
+}
+for(const [id,origin] of [
+  ['cnn-lenet','example'],['ebm-framework','example'],['gan','authors'],['cyclegan','authors'],
+  ['transformer','authors'],['bert','authors'],['flownet','independent'],['dit-flow','independent'],
+  ['3dgs','independent'],['nerf','authors'],['moshi','authors'],['v-jepa','example']
+])assert.equal(nodes.find(n=>n.id===id).implementation.origin,origin,id);
+for(const id of ['gpt3','sora','fast-video-style','freeze-omni','dust3r'])assert.ok(!nodes.find(n=>n.id===id).implementation,id);
 const releases=nodes.filter(n=>n.release);
 for(const n of releases){
   const r=n.release;

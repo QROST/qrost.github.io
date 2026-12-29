@@ -1,8 +1,8 @@
 #slide-tech-lineage .slide-body{overflow:visible}
 .lineage{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;gap:.3em;color:var(--ink)}
 .lineage-bar,.lineage-key,.lineage-key span{display:flex;align-items:center}
-.lineage-bar{gap:1cqw;min-height:3.3em;font-size:clamp(13px,1.15cqw,20px);line-height:1.45}
-.lineage-key{gap:1cqw;flex-shrink:1}
+.lineage-bar{gap:.7cqw;min-height:3.3em;font-size:clamp(13px,1.15cqw,20px);line-height:1.45}
+.lineage-key{gap:.8cqw;flex-shrink:1}
 .lineage-key span{gap:.5em}
 .lineage-key span:before{content:'';flex-shrink:0;width:1.8em;border-top:2px solid var(--ink)}
 .lineage-key span+span:before{border-top-style:dashed}
@@ -10,9 +10,9 @@
 .lineage-detail{color:var(--muted);margin-left:auto}
 .lineage-detail strong{color:var(--accent);margin-right:.8em}
 .lineage.picked .lineage-detail{margin:0;flex:1;color:var(--ink)}
-.lineage-checkpoint,.lineage-source{color:var(--accent);white-space:nowrap;text-underline-offset:.22em}
-.lineage-weights,.lineage-reset{font:inherit;font-weight:600;color:var(--ink);background:transparent;cursor:pointer;border:1px solid var(--line);padding:.3em .7em;white-space:nowrap}
-.lineage-weights[aria-pressed=true],.lineage-reset[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.lineage-repo,.lineage-checkpoint,.lineage-source{color:var(--accent);white-space:nowrap;text-underline-offset:.22em}
+.lineage-open,.lineage-weights,.lineage-reset{font:inherit;font-weight:600;color:var(--ink);background:transparent;cursor:pointer;border:1px solid var(--line);padding:.3em .7em;white-space:nowrap}
+.lineage-open[aria-pressed=true],.lineage-weights[aria-pressed=true],.lineage-reset[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .lineage-view{min-width:0;min-height:0}
 .lineage-view svg{display:block;height:100%;width:100%;overflow:hidden}
 .lineage-view text{font-family:var(--font-sans);fill:var(--ink);font-weight:650;font-size:20px;stroke:var(--surface);stroke-width:5;paint-order:stroke fill;stroke-linejoin:round}
@@ -25,9 +25,9 @@
 .capability .lineage-stroke{stroke-dasharray:.1 7;stroke-linecap:round;stroke-width:3.2}
 .lineage-circle{stroke:var(--tone);stroke-width:3;fill:var(--surface)}
 .lineage-core{fill:var(--tone)}
-.lineage-point.with-weights .lineage-circle{fill:var(--tone);stroke-width:2}
-.lineage-point.with-weights .lineage-core{fill:var(--surface);r:2.7px}
-.lineage-point.with-weights:is(:hover,:focus-visible,[aria-pressed=true]) .lineage-circle{stroke-width:5}
+.lineage-point:is(.with-code,.with-weights) .lineage-circle{fill:var(--tone);stroke-width:2}
+.lineage-point:is(.with-code,.with-weights) .lineage-core{fill:var(--surface);r:2.7px}
+.lineage-point:is(.with-code,.with-weights):is(:hover,:focus-visible,[aria-pressed=true]) .lineage-circle{stroke-width:5}
 .lineage-point{cursor:pointer;outline:none}
 .lineage-leader{stroke:var(--tone);stroke-opacity:.65;stroke-width:1.5}
 .lineage-hit{stroke:none;fill:transparent}
@@ -40,6 +40,9 @@
 .lineage.picked .lineage-tag{opacity:.42}
 .lineage-bar [hidden]{display:none}
 @media screen and (min-width:901px) and (min-height:561px),print{
+ .lineage.picked .lineage-bar{flex-wrap:wrap;row-gap:.25em}
+ .lineage.picked .lineage-source{margin-left:auto}
+ .lineage.picked .lineage-detail{order:1;flex:1 0 100%;line-height:1.35}
  #slide-tech-lineage .slide-header{display:grid;grid-template-columns:auto 1fr;column-gap:1.4em;row-gap:.25em;align-items:baseline;padding-bottom:.5em}
  #slide-tech-lineage .slide-top-row{grid-column:1/-1}
  #slide-tech-lineage .slide-lead{text-align:right;font-size:clamp(13px,1.3cqw,24px)}
@@ -59,7 +62,7 @@
 }
 @media print{
  .lineage .faint,.lineage.picked .lineage-tag{opacity:1}
- .lineage .lineage-weights,.lineage .lineage-range,.lineage .lineage-reset,.lineage .lineage-problem-select,.lineage .lineage-detail,.lineage .lineage-source,.lineage .lineage-checkpoint,.lineage .secondary{display:none}
+ .lineage .lineage-open,.lineage .lineage-repo,.lineage .lineage-weights,.lineage .lineage-range,.lineage .lineage-reset,.lineage .lineage-problem-select,.lineage .lineage-detail,.lineage .lineage-source,.lineage .lineage-checkpoint,.lineage .secondary{display:none}
  .lineage .lineage-key[hidden]{display:flex}
 }
 .lineage-view .lineage-hint {font-size:16px;font-weight:500;fill:var(--muted)}

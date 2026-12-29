@@ -66,7 +66,7 @@
     lineageView: {},
     tlProblem: 'all',
     tlOrigins: false,
-    tlWeights: false,
+    tlAccess: '',
     outlineMode: 'chapter'
   };
   var problemList = timelineData.problems || [];
@@ -837,10 +837,18 @@
     originsBtn.type = 'button';
     originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
 
-    const weightsBtn = el('button','ctrl-btn tl-weights',en?'◆ Open weights':'◆ 开放权重');
-    weightsBtn.type='button';
-    weightsBtn.title=en?'Selected inference code and weights from 2025–26':'2025–26 年推理代码和权重选例';
-    weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
+    const accessButtons=[
+      ['implementation','tl-open',en?'■ Open code':'■ 开源实现',en?'Implementations of methods through 2024':'截至 2024 年的方法，含作者代码、独立复现和教学示例'],
+      ['release','tl-weights',en?'◆ Open weights':'◆ 开放权重',en?'Selected inference code and weights from 2025–26':'2025–26 年推理代码和权重选例']
+    ].map(([key,cls,label,title])=>{
+      const button=control(label,()=>{
+        state.tlAccess=state.tlAccess===key?'':key;
+        updateList();
+      },'ctrl-btn '+cls);
+      button.title=title;
+      button.dataset.access=key;
+      return button;
+    });
 
     var resetBtn = el('button', 'ctrl-btn', ui.tlReset);
     resetBtn.type = 'button';
@@ -852,7 +860,7 @@
     toolbar.appendChild(eraSelect);
     toolbar.appendChild(studioBtn);
     toolbar.appendChild(originsBtn);
-    toolbar.appendChild(weightsBtn);
+    toolbar.append(...accessButtons);
     toolbar.appendChild(resetBtn);
     toolbar.appendChild(countEl);
 
@@ -911,7 +919,7 @@
       const search = timelineData.search(state.tlQuery);
       function includes(n) {
         if (state.tlLane !== 'all' && n.lane !== state.tlLane) return false;
-        if (state.tlWeights && !n.release) return false;
+        if (state.tlAccess && !n[state.tlAccess]) return false;
         if (state.tlStudio && !n.studioWork) return false;
         if (state.tlProblem !== 'all' && n.problem !== state.tlProblem) return false;
         if (state.tlOrigins && n.role !== 'origin') return false;
@@ -928,7 +936,9 @@
         if (!years.has(n.year)) years.set(n.year,[]);
         years.get(n.year).push(n);
       }
-      countEl.textContent = matches.length + ui.tlCountSuffix + (state.tlWeights?' · 2025–26':' · ' + picks.length + (en?' selections':' 个选例'));
+      for(const button of accessButtons)button.setAttribute('aria-pressed',String(state.tlAccess===button.dataset.access));
+      const edition=state.tlAccess==='implementation'?'1989–2024':state.tlAccess==='release'?'2025–26':null;
+      countEl.textContent = matches.length + ui.tlCountSuffix + ' · ' + (edition || picks.length + (en?' selections':' 个选例'));
       list.replaceChildren();
       list.scrollTop = 0;
       emptyMsg.hidden = matches.length + picks.length > 0;
@@ -960,7 +970,14 @@
         var bodyCol = el('div', 'tl-node-body');
         bodyCol.appendChild(el('p', '', copy.summary));
         bodyCol.appendChild(el('p', 'tl-delta', copy.delta));
-        const release=n.release;
+        const {release,implementation}=n;
+        if(implementation){
+          const info=el('div','tl-release tl-implementation');
+          info.append(el('span','tl-license','■ '+implementation[state.lang]),
+            sourceLink(implementation.project,implementation.code),
+            el('span','tl-terms',(en?'Code license · ':'代码许可 · ')+implementation.license));
+          bodyCol.appendChild(info);
+        }
         if(release){
           const info=el('div','tl-release');
           const license=release[state.lang];
@@ -1002,17 +1019,13 @@
       originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
       updateList();
     });
-    weightsBtn.addEventListener('click', function () {
-      state.tlWeights=!state.tlWeights;
-      weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
-      updateList();
-    });
+
     resetBtn.addEventListener('click', function () {
       state.tlLane = 'all';
       state.tlEra = 'all';
       state.tlStudio = false;
       state.tlOrigins = false;
-      state.tlWeights = false;
+      state.tlAccess = '';
       state.tlProblem = 'all';
       state.tlQuery = '';
       timelineSync();
@@ -1023,7 +1036,6 @@
       problemSelect.value = state.tlProblem;
       laneSelect.value = state.tlLane;
       eraSelect.value = state.tlEra;
-      weightsBtn.setAttribute('aria-pressed',String(state.tlWeights));
       studioBtn.setAttribute('aria-pressed', String(state.tlStudio));
       originsBtn.setAttribute('aria-pressed', String(state.tlOrigins));
       updateList();
@@ -2611,7 +2623,7 @@
           state.tlEra = 'all';
           state.tlStudio = false;
           state.tlOrigins = false;
-          state.tlWeights = false;
+          state.tlAccess = '';
           state.tlQuery = '';
           if (timelineSync) timelineSync();
           goToSlide(slideIndex('timeline-appendix'));

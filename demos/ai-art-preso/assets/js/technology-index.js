@@ -281,6 +281,76 @@
   release('matrix-game-4','SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4','Skywork/Matrix-Game-4.0',Apache,
     ['场景权重，游戏素材另有许可','Scene weights. Game assets have separate terms.']);
 
+  // The date belongs to the method. Its linked implementation can be newer.
+  // Only the listed code is covered here, not training data, checkpoints or an entire product.
+  const codeOrigins={
+    authors:['作者开源','Authors’ code'],
+    independent:['开源复现','Reimplementation'],
+    example:['开源示例','Code example']
+  };
+  function implementation(id,origin,repo,license,name){
+    const n=records.get(id);
+    const [zh,en]=codeOrigins[origin];
+    const project=name||repo.split('/').slice(0,2).join('/');
+    n.implementation={code:'https://github.com/'+repo,license,project,origin,zh,en};
+    n.aliases=(n.aliases||[]).concat('开源实现 开源代码 open source implementation open-source code',zh,en,project,license);
+  }
+  const BSD='BSD-3-Clause', MIT='MIT';
+  // Recognition, motion and style
+  implementation('cnn-lenet','example','BVLC/caffe/tree/master/examples/mnist','BSD-2-Clause','Caffe · LeNet');
+  implementation('alexnet','independent','pytorch/vision/blob/main/torchvision/models/alexnet.py',BSD,'Torchvision · AlexNet');
+  implementation('vgg','independent','pytorch/vision/blob/main/torchvision/models/vgg.py',BSD,'Torchvision · VGG');
+  implementation('deepdream','authors','google/deepdream',Apache);
+  implementation('nst','independent','jcjohnson/neural-style',MIT);
+  implementation('unet','independent','milesial/Pytorch-UNet','GPL-3.0');
+  implementation('flownet','independent','ClementPinard/FlowNetPytorch',MIT);
+  implementation('flownet-2','independent','NVIDIA/flownet2-pytorch',Apache);
+  implementation('ffn-style','independent','pytorch/examples/tree/main/fast_neural_style',BSD,'PyTorch · Fast Neural Style');
+  implementation('video-style','independent','cysmith/neural-style-tf','GPL-3.0');
+  implementation('vit','authors','google-research/vision_transformer',Apache);
+  implementation('sam','authors','facebookresearch/segment-anything',Apache);
+  implementation('sam2','authors','facebookresearch/sam2',Apache);
+  // Generative models and control
+  implementation('ebm-framework','example','davidkhjo/ebmkit',MIT);
+  implementation('energy-model','independent','chrku/TF2-Energy-Based-Models',MIT);
+  implementation('vae','independent','pytorch/examples/tree/main/vae',BSD,'PyTorch · VAE');
+  implementation('gan','authors','goodfeli/adversarial',BSD);
+  implementation('diffusion-2015','authors','Sohl-Dickstein/Diffusion-Probabilistic-Models',MIT);
+  implementation('srgan','independent','Lornatang/srgan',Apache);
+  implementation('3d-gan','independent','meetps/tf-3dgan',MIT);
+  implementation('cyclegan','authors','junyanz/CycleGAN','BSD-2-Clause');
+  implementation('vqvae','authors','google-deepmind/sonnet/blob/v2/sonnet/src/nets/vqvae.py',Apache,'DeepMind · Sonnet VQ-VAE');
+  implementation('biggan','authors','ajbrock/BigGAN-PyTorch',MIT);
+  implementation('ncsn','authors','ermongroup/ncsn','GPL-3.0');
+  implementation('ddpm','independent','tqch/ddpm-torch',MIT);
+  implementation('ldm','authors','CompVis/latent-diffusion',MIT);
+  const diffusers='huggingface/diffusers/blob/main/';
+  implementation('stable-diffusion','independent',diffusers+'src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion.py',Apache,'Diffusers · Stable Diffusion');
+  implementation('dit-flow','independent',diffusers+'src/diffusers/models/transformers/dit_transformer_2d.py',Apache,'Diffusers · DiT');
+  implementation('lora','authors','microsoft/LoRA',MIT);
+  implementation('lora-sd','example',diffusers+'examples/text_to_image/train_text_to_image_lora.py',Apache,'Diffusers · LoRA');
+  implementation('controlnet-lora','authors','lllyasviel/ControlNet',Apache);
+  // Language, multimodal models and interaction
+  implementation('transformer','authors','tensorflow/tensor2tensor/blob/master/tensor2tensor/models/transformer.py',Apache,'Tensor2Tensor · Transformer');
+  implementation('bert','authors','google-research/bert',Apache);
+  implementation('gpt1','authors','openai/finetune-transformer-lm',MIT);
+  implementation('gpt2','authors','openai/gpt-2','Modified MIT');
+  implementation('clip','authors','openai/CLIP',MIT);
+  implementation('chatgpt-flamingo','independent','mlfoundations/open_flamingo',MIT);
+  implementation('llava','authors','haotian-liu/LLaVA',Apache);
+  implementation('moshi','authors','kyutai-labs/moshi#license',MIT,'Kyutai · Moshi Python');
+  // Geometry, reconstruction and world models
+  implementation('photo-tour','authors','snavely/bundler_sfm','GPL-2.0-or-later','Bundler · SfM');
+  implementation('colmap','authors','colmap/colmap',BSD);
+  implementation('nerf','authors','bmild/nerf',MIT);
+  implementation('instant-ngp','independent','nerfstudio-project/nerfstudio/blob/main/nerfstudio/models/instant_ngp.py',Apache,'Nerfstudio · Instant-NGP');
+  implementation('3dgs','independent','nerfstudio-project/gsplat',Apache);
+  implementation('triposr','authors','VAST-AI-Research/TripoSR',MIT);
+  implementation('world-models-2018','independent','ctallec/world-models',MIT);
+  implementation('muzero-dreamer','authors','danijar/dreamer',MIT);
+  implementation('v-jepa','example','keon/jepa/blob/main/vjepa.py',MIT,'keon/jepa · Moving MNIST');
+  implementation('genie-1-3','independent','FLAIROx/jafar',Apache);
+
   // P51 compares tasks across research groups. P52 accepts the same terms in either language.
   const taskTerms={
     multimodal:'通用多模态 multimodal models',
