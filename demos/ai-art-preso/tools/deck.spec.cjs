@@ -2656,15 +2656,15 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
       return getComputedStyle(g).display!=='none' && +getComputedStyle(g).opacity>0 &&
         getComputedStyle(stroke).stroke!=='none' && stroke.getScreenCTM() && stroke.getTotalLength()>0;
     }).length);
-    expect(await visibleRoutes()).toBe(160);
-    await expect(chart.locator('.lineage-route.secondary')).toHaveCount(25);
+    expect(await visibleRoutes()).toBe(149);
+    await expect(chart.locator('.lineage-route.secondary')).toHaveCount(14);
     await expect(chart.locator('.lineage-key span')).toHaveText(lang==='zh'?['延续','借用','同类任务']:['Lineage','Reuse','Similar tasks']);
-    const link=chart.locator('[data-from="sora"][data-to="sora-2"]');
+    const link=chart.locator('[data-from="atlas"][data-to="frameboy"]');
     const style=()=>link.evaluate(g=>[+getComputedStyle(g).opacity,parseFloat(getComputedStyle(g.querySelector('.lineage-stroke')).strokeWidth)]);
     const [opacity,width]=await style();
     expect(opacity).toBeGreaterThan(0);
     expect(opacity).toBeLessThan(1);
-    await chart.locator('[data-point="sora"]').click();
+    await chart.locator('[data-point="atlas"]').click();
     await expect(link).toHaveClass(/direct/);
     const [highlight,weight]=await style();
     expect(highlight).toBe(1);
@@ -2672,7 +2672,15 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     await expect(chart.locator('[data-from="gan"][data-to="srgan"]')).toHaveClass(/faint/);
     await chart.locator('.lineage-reset').click();
     expect(await style()).toEqual([opacity,width]);
-    expect(await visibleRoutes()).toBe(160);
+    expect(await visibleRoutes()).toBe(149);
+    for(const [id,peer,name] of [['genie3','genie4','Genie 4'],['sora-2','sora','Sora'],['seedance-1','dit-flow','DiT']]){
+      await chart.locator('[data-point="'+id+'"]').click();
+      await expect(chart.locator('[data-point="'+peer+'"]')).toHaveClass(/lineage-peer/);
+      await expect(chart.locator('.lineage-detail')).toContainText(name);
+      await expect(chart.locator('.lineage-route')).toHaveCount(149);
+      await chart.locator('.lineage-reset').click();
+      await expect(chart.locator('.lineage-peer,.lineage-reference')).toHaveCount(0);
+    }
     for (const id of ['bert','flownet','flownet-2','ffn-style','fast-video-style','ebm-framework','energy-model','ncsn','gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
       'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
       'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',

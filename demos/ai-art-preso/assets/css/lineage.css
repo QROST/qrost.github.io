@@ -13,6 +13,7 @@
 .lineage-key span:nth-child(3):before{border-top:3px dotted var(--ink)}
 .lineage-detail{color:var(--muted);margin-left:auto}
 .lineage-detail strong{color:var(--accent);margin-right:.8em}
+.lineage-reference{margin-inline-start:.8em;color:var(--muted);white-space:nowrap}
 .lineage.picked .lineage-detail{margin:0;flex:1;color:var(--ink)}
 .lineage-repo,.lineage-checkpoint,.lineage-source{color:var(--accent);white-space:nowrap;text-underline-offset:.22em}
 .lineage-open,.lineage-reset{font:inherit;font-weight:600;color:var(--ink);background:transparent;cursor:pointer;border:1px solid var(--line);border-radius:3px;padding:.3em .7em;white-space:nowrap}
@@ -38,6 +39,7 @@
 .lineage-hit{stroke:none;fill:transparent}
 .lineage-point:is(:hover,:focus-visible,[aria-pressed=true]) .lineage-circle{fill:var(--tone);stroke-width:5}
 .lineage-point:is(:hover,:focus-visible,[aria-pressed=true]) text{fill:var(--tone)}
+.lineage-peer text{fill:var(--tone);text-decoration:underline;text-underline-offset:.18em}
 .lineage-point:focus-visible .lineage-hit{stroke:var(--tone);stroke-width:1.7;stroke-dasharray:5 3}
 .lineage-tag text{fill:currentColor;font-size:18px;letter-spacing:.02em}
 .lineage-route.secondary:not(.active){opacity:.6}

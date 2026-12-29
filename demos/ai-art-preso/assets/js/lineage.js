@@ -149,7 +149,7 @@
   milestone('smolvla',658,'SmolVLA',false,'middle',38);
   milestone('marble-atlas',rows.scenes,'Marble');
   point('atlas','spatial',rows.scenes,'Atlas','在庭院里换一个机位，Atlas 会参考已有照片和相机位置，补出新视角下的景物。','Move the camera in a courtyard. Atlas uses the known views and camera poses to fill in the new view.',true);
-  milestone('frameboy',806,'Frameboy',true,'middle',30);
+  milestone('frameboy',806,'Frameboy',false,'middle',56);
   milestone('martel',rows.scenes,'Martel');
   point('vqvae','generation',566,'VQ-VAE','用离散编码表示图像。Genie 借用这种做法，把视频转成可预测的符号序列。','A discrete codebook represents an image. Genie uses this idea to encode videos as token sequences.');
   point('v-jepa','world',708,'V-JEPA','用视频中可见片段的特征，预测被遮住的时空区域的特征。','A video encoder predicts the features of missing regions from the visible parts of a video.',true);
@@ -159,40 +159,30 @@
   milestone('sima2',708,'SIMA 2');
   milestone('leworldmodel',708,'LeWorldModel');
   point('genie-1-3','world',806,'Genie','从没有操作标签的视频里学习动作。换一个动作，模型就会生成不同的下一帧。','Genie learns latent actions from unlabeled video. Choose another action to change the next frame.');
-  milestone('cosmos-1-3',806,'Cosmos',true);
+  milestone('cosmos-1-3',806,'Cosmos',true,'middle',20);
   milestone('genie3',806,'Genie 3',true,'middle',-60);
-  milestone('matrix-game-2',806,'Matrix-Game 2.0',false,'middle',-100);
-  milestone('dreamer4',806,'Dreamer 4',true,'middle',62);
-  milestone('lingbot-happyoyster',806,'LingBot-World',false,'middle',-110);
-  milestone('matrix-game-3',806,'Matrix-Game 3.0',false,'middle',-24);
-  milestone('happyoyster',806,'HappyOyster',true,'middle',-30);
-  milestone('cosmos3',806,'Cosmos 3',false,'middle',36);
-  milestone('lingbot-world-2',806,'LingBot-World 2.0',true,'middle',16);
-  milestone('genie4',806,'Genie 4',false,'middle',-58);
-  milestone('oyster15',806,'HappyOyster 1.5',false,'middle',-8);
-  milestone('hybrid-programmable',895,['可编程世界模型','Programmable WM'],false,'middle',-61);
-  milestone('matrix-game-4',895,'Matrix-Game 4.0',true,'end');
-  milestone('hidream-a1',895,'HiDream-A1',false,'end');
+  milestone('matrix-game-2',806,'Matrix-Game 2.0',false,'middle',-133);
+  milestone('dreamer4',806,'Dreamer 4',false,'middle',25);
+  milestone('lingbot-happyoyster',806,'LingBot-World',true);
+  milestone('matrix-game-3',806,'Matrix-Game 3.0',false,'middle',-62);
+  milestone('happyoyster',806,'HappyOyster',true,'middle',41);
+  milestone('cosmos3',806,'Cosmos 3',false,'middle',-5);
+  milestone('lingbot-world-2',806,'LingBot-World 2.0',false,'middle',60);
+  milestone('genie4',806,'Genie 4',true,'middle',-68);
+  milestone('oyster15',806,'HappyOyster 1.5',true,'middle',-8);
+  milestone('hybrid-programmable',918,['可编程世界模型','Programmable WM'],false,'middle',-61);
+  milestone('matrix-game-4',918,'Matrix-Game 4.0',true,'middle',-90);
+  milestone('hidream-a1',918,'HiDream-A1',true,'end');
   const ids = new Map(points.map(p=>[p.id,p]));
-  const edges=[];
+  const relations=[];
   // Dashed edges show documented use of a method or input. Dotted edges
   // compare capabilities without asserting an architectural dependency.
   function edge(from,to,path='',related=false,secondary=false) {
     const route={from,to,path,related,secondary};
-    edges.push(route);
+    relations.push(route);
     return route;
   }
-  function capability(from,to,path='',secondary=false) {edges.push({from,to,path,capability:true,secondary});}
-  // Separate long connections from the dotted task rows. The bend height
-  // is in chart coordinates, so links stay aligned in every zoom view.
-  function bridge(from,to,y){
-    const a=ids.get(from),b=ids.get(to),end=b.x-16;
-    const bend=Math.min(42,(end-a.x)*.46);
-    const shoulder=Math.min(12,bend*.35);
-    const path=`C${a.x+shoulder} ${a.y} ${a.x+shoulder*.6} ${y} ${a.x+bend} ${y}`
-      +`H${end-bend} C${end-shoulder*.6} ${y} ${end-shoulder} ${b.y} ${end} ${b.y}`;
-    edge(from,to,path,false,true);
-  }
+  function capability(from,to,path='',secondary=false) {relations.push({from,to,path,capability:true,secondary});}
   for(const row of Object.values(tasks)){
     row.slice(1).forEach((id,i)=>capability(row[i],id));
   }
@@ -232,7 +222,7 @@
   capability('llava','gpt4o-gemini15','H1310 C1340 -54 1320 -135 1340 -135',true);
   capability('chatgpt-flamingo','gemini','C1200 -54 1219 -98 1238 -105 S1281 -115 1282 -135',true);
   edge('gemini','project-astra','H1325 Q1340 -135 1340 -110 V-32 Q1340 -15 1341 -15',true);
-  bridge('gemini','gemini4-neon',-93);
+  edge('gemini','gemini4-neon');
   // Task comparisons do not imply shared weights or an underlying model.
   capability('moshi','freeze-omni');
   capability('freeze-omni','personaplex');
@@ -267,9 +257,8 @@
   edge('transformer','dit-flow','H780 C892 63 870 346 958 346 H1045 C1075 346 1098 374 1142 374',true);
   edge('gpt4o-gemini15','gpt-image-native','C1416 -135 1412 -110 1412 -54 V153 Q1412 220 1479 220');
   capability('stable-diffusion','qwen-image-edit','C1218 255 1196 218 1246 218 H1318 C1412 218 1356 312 1460 312');
-  // Keep family links in the gaps below each row.
-  bridge('gpt-image-native','images-2',rows.image+41);
-  bridge('nano-pro','nano-3',rows.image+50);
+  edge('gpt-image-native','images-2');
+  edge('nano-pro','nano-3');
   capability('qwen-image-edit','qwen-layered');
   capability('qwen-layered','nano-3');
   capability('3d-gan','triposr','H646 C700 220 649 322 721 322 C827 322 678 582 933 582',true);
@@ -277,9 +266,9 @@
   edge('dit-flow','rae','',true);
   edge('dit-flow','hunyuan3d-2','H1228 C1446 374 1356 582 1434 582',true);
   edge('dit-flow','sora','H1235 C1318 374 1321 327 1321 269 V155 C1321 120 1324 104 1341 104',true);
-  edge('dit-flow','seedance-1','H1265 C1364 374 1340 270 1340 209 Q1340 149 1405 149 H1550 C1616 149 1570 104 1624 104',true,true);
-  bridge('seedance-1','seedance-2',rows.video+55);
-  bridge('sora','sora-2',rows.video+67);
+  edge('dit-flow','seedance-1','',true);
+  edge('seedance-1','seedance-2');
+  edge('sora','sora-2');
   edge('photo-tour','colmap','',true);
   edge('colmap','nerf','H721 C810 494 827 476 886 476',true);
   edge('colmap','3dgs','',true);
@@ -295,13 +284,13 @@
   capability('anysplat','sharp');
   edge('3dgs','marble-atlas','H1320 C1370 528 1360 542 1415 542 H1650 C1771 542 1705 662 1814 662',true);
   capability('marble-atlas','atlas');
-  edge('atlas','frameboy','H2224 C2276 662 2268 765 2270 806',false,true);
+  edge('atlas','frameboy','C2264 662 2286 690 2286 744 V790',false,true).fromAbove=true;
   edge('atlas','martel');
   edge('vae','vqvae','H380 C450 326 421 566 537 566');
   edge('vae','world-models-2018','H378 C417 326 386 958 635 958',true);
   edge('vqvae','genie-1-3','H740 C910 566 764 806 1040 806',true);
-  edge('transformer','genie-1-3','H758 C892 63 837 331 888 381 C921 414 870 562 1038 611 S1085 741 1210 741 H1250 C1310 741 1295 806 1341 806',true,true);
-  edge('vit','v-jepa','H1013 C1110 43 1020 140 1020 237 V267 C1020 312 1038 434 1081 509 S1190 708 1341 708',true,true);
+  edge('transformer','genie-1-3','H758 C870 63 900 132 900 254 C900 322 887 366 887 425 C887 530 935 578 1038 611 S1085 741 1210 741 H1250 C1310 741 1295 806 1341 806',true,true);
+  edge('vit','v-jepa','H1013 C1110 43 991 160 991 267 V293 C991 345 1035 326 1035 388 S1056 471 1081 509 S1190 708 1341 708',true,true);
   edge('v-jepa','v-jepa-2');
   capability('v-jepa-2','leworldmodel','H1660 C1710 708 1710 726 1750 726 H1890 C1920 726 1920 708 1950 708');
   capability('rt2-vla','gemini-robotics');
@@ -310,15 +299,31 @@
   edge('world-models-2018','muzero-dreamer','',true);
   // Matrix-Game 2.0 sits immediately to the left of Dreamer 4.
   edge('muzero-dreamer','dreamer4','H1490 C1660 958 1754 921 1754 822').fromBelow=true;
-  bridge('genie3','genie4',743);
-  bridge('matrix-game-2','matrix-game-3',766);
-  edge('matrix-game-3','matrix-game-4','C1988 806 1990 850 2044 850 H2183 C2234 850 2229 874 2232 895',false,true);
+  edge('genie3','genie4');
+  edge('matrix-game-2','matrix-game-3');
+  edge('matrix-game-3','matrix-game-4','C1982 839 2006 862 2040 862 H2192 C2227 862 2248 878 2248 902',false,true).fromAbove=true;
   edge('genie3','sima2','C1720 786 1700 708 1814 708',true);
-  bridge('lingbot-happyoyster','lingbot-world-2',845);
-  bridge('happyoyster','oyster15',756);
-  bridge('cosmos-1-3','cosmos3',859);
-  capability('genie-1-3','hybrid-programmable','H1390 C1420 806 1400 895 1518 895 H2188');
-  capability('genie4','hidream-a1','C2274 806 2262 895 2308 895',true);
+  edge('lingbot-happyoyster','lingbot-world-2');
+  edge('happyoyster','oyster15');
+  edge('cosmos-1-3','cosmos3');
+  capability('genie-1-3','hybrid-programmable','H1370 C1422 806 1402 918 1518 918');
+  capability('genie4','hidream-a1','C2220 829 2233 842 2260 859 S2281 918 2308 918',true);
+
+  // Transitive reduction of the chronological graph. A long path may cross
+  // competing models. Show its direct meaning in the selected node's details.
+  const edges=[],selectionLinks=[];
+  const outgoing=new Map(points.map(p=>[p.id,[]]));
+  for(const link of relations)outgoing.get(link.from).push(link);
+  for(const link of relations){
+    const reachable=new Set([link.from]);
+    for(const id of reachable){
+      for(const next of outgoing.get(id)){
+        if(next!==link)reachable.add(next.to);
+      }
+      if(reachable.has(link.to))break;
+    }
+    (reachable.has(link.to)?selectionLinks:edges).push(link);
+  }
   // Each close-up includes enough of the preceding years to show how the branches meet.
   const X=2394;
   const views={
@@ -445,12 +450,13 @@
       g.style.color=color(tone(e.related?a:b));
       const mid=(a.x+b.x-16)/2;
       const path=e.path||(a.y===b.y?'':'C'+mid+' '+a.y+' '+mid+' '+b.y+' '+(b.x-16)+' '+b.y);
-      const endX=e.fromBelow?b.x:b.x-16,endY=e.fromBelow?b.y+16:b.y;
+      const vertical=e.fromBelow?-1:e.fromAbove?1:0;
+      const endX=vertical?b.x:b.x-16,endY=b.y-vertical*16;
       const d='M'+a.x+' '+a.y+path+'L'+endX+' '+endY;
       draw('path',{d,class:'lineage-buffer'},g);
       draw('path',{d,class:'lineage-stroke'},g);
       if(!e.capability)draw('path',{d:'M-6 -5l10 5 -10 5z',fill:'currentColor',
-        transform:'translate('+endX+' '+endY+')'+(e.fromBelow?' rotate(-90)':'')},g);
+        transform:'translate('+endX+' '+endY+') rotate('+vertical*90+')'},g);
       return g;
     });
     const labels=draw('g',{'aria-hidden':true},svg);
@@ -485,7 +491,7 @@
       [1610,-148,'通用多模态','Multimodal'],[1429,rows.video+31,'视频生成','Video generation','time'],
       [1518,rows.mesh-14,'三维生成 · 网格','3D generation · Meshes','synthesis'],[1928,rows.scenes-14,'三维生成 · 场景','3D generation · Scenes','synthesis'],
       [969,653,'看图执行动作','Vision to action'],[920,704,'预测特征','Feature prediction'],
-      [1030,790,'动作驱动视频生成','Action-conditioned video'],[1458,881,'程序模拟与视频渲染','Simulation and rendering'],
+      [1030,790,'动作驱动视频生成','Action-conditioned video'],[1496,903,'程序模拟与视频渲染','Simulation and rendering'],
       [920,943,'在模拟中学习','Learning in simulation']
     ];
     tips.forEach(([x,y,zh,eng,lane],i)=>{
@@ -581,7 +587,7 @@
       });
     }
     // mode: 'node' for one milestone, 'problem' for a problem track, null for all paths.
-    function paint(keep,routes,mode){
+    function paint(keep,routes,mode,peers=new Map()){
       const picked=!!mode;
       wrap.classList.toggle('picked',picked);
       const lanes=new Set(points.filter(p=>keep.has(p.id)).map(tone));
@@ -594,6 +600,7 @@
       reset.setAttribute('aria-pressed',String(!picked&&!openOnly&&range.value==='all'));
       controls.forEach((g,i)=>{
         const key=points[i].id;
+        g.classList.toggle('lineage-peer',peers.has(key)&&matchesAccess(key));
         g.setAttribute('aria-pressed',String(mode==='node'&&key===selected));
         g.classList.toggle('faint',!matchesAccess(key)||(picked&&!keep.has(key)));
       });
@@ -616,7 +623,7 @@
       selected=id;
       if(id&&!matchesAccess(id))openOnly=false;
       problemSelect.value='all';
-      const keep=new Set(),routes=new Set();
+      const keep=new Set(),routes=new Set(),peers=new Map();
       function visit(key,direction){
         keep.add(key);
         edges.forEach((edge,i)=>{
@@ -626,13 +633,17 @@
       }
       if(id){
         visit(id,'to');visit(id,'from');
+        for(const e of selectionLinks){
+          if(id===e.from)peers.set(e.to,e);
+          if(id===e.to)peers.set(e.from,e);
+        }
         // Keep the DiT input visible when comparing stylization with generated motion.
         if(['flownet','flownet-2','ffn-style','video-style','fast-video-style'].includes(id)){
           keep.add('dit-flow');
           routes.add(edges.findIndex(e=>e.from==='dit-flow'&&e.to==='sora'));
         }
       }
-      paint(keep,routes,id?'node':null);
+      paint(keep,routes,id?'node':null,peers);
       if(options.onProblemChange)options.onProblemChange('all');
       if(id){
         const p=ids.get(id),record=records.get(id);
@@ -643,7 +654,12 @@
           const task=p.lane==='time'&&!tasks.video.includes(id)?videoLabel:track[lang].short;
           html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+task,detail);
         }
-        detail.append(document.createTextNode(p[en?'en':'zh']));
+        detail.append(document.createTextNode(p[lang]));
+        for(const [peer,e] of peers){
+          const kind=e.related?(id===e.from?t('用于','Used by'):t('借用','Uses')):
+            e.capability?t('同类任务','Similar task'):t('同系列','Same family');
+          html('span','lineage-reference',kind+' · '+label(ids.get(peer)),detail);
+        }
         credit.href=p.url;
         const {release,implementation}=record;
         if(implementation){
@@ -729,5 +745,5 @@
     restore(options.initialView||{problem:options.initialProblem});
     return {selectProblem,restore};
   }
-  window.AI_ART_LINEAGE={mount,points,edges,tasks};
+  window.AI_ART_LINEAGE={mount,points,edges,selectionLinks,tasks};
 })();

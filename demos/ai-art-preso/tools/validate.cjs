@@ -372,25 +372,34 @@ for(const [terms,ids] of [
 ]){
   for(const term of terms)assert.deepEqual(nodes.filter(search('P51 '+term)).map(n=>n.id).sort(),[...ids].sort(),term);
 }
-assert.equal(tree.edges.length,160);
-assert.equal(tree.edges.filter(e=>e.secondary).length,25);
+assert.equal(tree.edges.length,149);
+assert.equal(tree.edges.filter(e=>e.secondary).length,14);
+assert.equal(tree.selectionLinks.length,11);
+const relations=[...tree.edges,...tree.selectionLinks];
 const outgoing=new Map(tree.points.map(p=>[p.id,new Set()]));
-for(const {from,to} of tree.edges){
-  assert.ok(!outgoing.get(from).has(to),'Duplicate P51 link '+from+' → '+to);
-  outgoing.get(from).add(to);
-}
-// Keep A → B → C without the shortcut A → C. Longer cross-links are intentional.
-for(const {from,to} of tree.edges){
-  for(const next of outgoing.get(to)){
-    assert.ok(!outgoing.get(from).has(next),'Redundant P51 shortcut across '+[from,to,next].join(' → '));
-  }
-}
-for(const e of tree.edges){
+assert.equal(new Set(relations.map(e=>e.from+'→'+e.to)).size,relations.length,'Duplicate P51 link');
+for(const e of relations){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && (a.year<b.year ||
     (a.year===b.year && /^\d{4}\.\d{2}$/.test(a.date) && /^\d{4}\.\d{2}$/.test(b.date) &&
       (a.date<b.date || (a.date===b.date&&a.year>=2025&&e.capability&&a.y===b.y)))),
     'Invalid chronological connection '+e.from+' to '+e.to);
+}
+// Walk the rendered graph in reverse time. No displayed link may have
+// another path of any length, and each detail reference must still be reachable.
+for(const {from,to} of tree.edges)outgoing.get(from).add(to);
+const descendants=new Map();
+for(const {id} of [...tree.points].sort((a,b)=>b.x-a.x)){
+  const direct=outgoing.get(id);
+  const all=new Set(direct);
+  for(const child of direct)for(const next of descendants.get(child)){
+    assert.ok(!direct.has(next),'Redundant P51 link '+id+' → '+next+' via '+child);
+    all.add(next);
+  }
+  descendants.set(id,all);
+}
+for(const {from,to} of tree.selectionLinks){
+  assert.ok(descendants.get(from).has(to),'Lost P51 path '+from+' → '+to);
 }
 for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
@@ -419,7 +428,7 @@ for(const [from,to,kind] of [
   ['kling4','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
   ['stable-diffusion','qwen-image-edit','capability']
 ]){
-  const link=tree.edges.find(e=>e.from===from&&e.to===to);
+  const link=relations.find(e=>e.from===from&&e.to===to);
   assert.ok(link,'Missing P51 connection '+from+' to '+to);
   assert.equal(link.capability?'capability':link.related?'related':'series',kind,from+' to '+to);
 }
