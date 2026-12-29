@@ -2656,8 +2656,8 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
       return getComputedStyle(g).display!=='none' && +getComputedStyle(g).opacity>0 &&
         getComputedStyle(stroke).stroke!=='none' && stroke.getScreenCTM() && stroke.getTotalLength()>0;
     }).length);
-    expect(await visibleRoutes()).toBe(173);
-    await expect(chart.locator('.lineage-route.secondary')).toHaveCount(36);
+    expect(await visibleRoutes()).toBe(160);
+    await expect(chart.locator('.lineage-route.secondary')).toHaveCount(25);
     await expect(chart.locator('.lineage-key span')).toHaveText(lang==='zh'?['延续','借用','同类任务']:['Lineage','Reuse','Similar tasks']);
     const link=chart.locator('[data-from="sora"][data-to="sora-2"]');
     const style=()=>link.evaluate(g=>[+getComputedStyle(g).opacity,parseFloat(getComputedStyle(g.querySelector('.lineage-stroke')).strokeWidth)]);
@@ -2672,7 +2672,7 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     await expect(chart.locator('[data-from="gan"][data-to="srgan"]')).toHaveClass(/faint/);
     await chart.locator('.lineage-reset').click();
     expect(await style()).toEqual([opacity,width]);
-    expect(await visibleRoutes()).toBe(173);
+    expect(await visibleRoutes()).toBe(160);
     for (const id of ['bert','flownet','flownet-2','ffn-style','fast-video-style','ebm-framework','energy-model','ncsn','gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
       'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
       'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',
@@ -3163,6 +3163,17 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   const chart=page.locator('#slide-tech-lineage');
   const select=chart.locator('.lineage-problem-select');
   const faint=key=>expect(chart.locator('[data-point="'+key+'"]'));
+  const route=(a,b)=>chart.locator('[data-from="'+a+'"][data-to="'+b+'"]');
+  await select.selectOption('recognition');
+  await faint('bert').not.toHaveClass(/faint/);
+  await expect(route('transformer','vit')).toHaveCount(0);
+  await expect(route('transformer','bert')).toHaveClass(/active/);
+  await expect(route('bert','vit')).toHaveClass(/active/);
+  await chart.locator('[data-point="transformer"]').click();
+  await expect(route('transformer','clip')).toHaveCount(0);
+  await expect(route('transformer','bert')).toHaveClass(/direct/);
+  await expect(route('bert','vit')).toHaveClass(/active/);
+  await expect(route('vit','clip')).toHaveClass(/active/);
   await select.selectOption('duplex');
   await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(9);
   await faint('skydive').not.toHaveClass(/faint/);

@@ -352,9 +352,19 @@ for(const [date,x] of recentMonths){
   const [year,month]=date.split('.').map(Number);
   assert.equal(x,firstMonth+pitch*((year-2025)*12+month-1),date);
 }
-assert.equal(tree.edges.length,173);
-assert.equal(new Set(tree.edges.map(e=>e.from+'→'+e.to)).size,173);
-assert.equal(tree.edges.filter(e=>e.secondary).length,36);
+assert.equal(tree.edges.length,160);
+assert.equal(tree.edges.filter(e=>e.secondary).length,25);
+const outgoing=new Map(tree.points.map(p=>[p.id,new Set()]));
+for(const {from,to} of tree.edges){
+  assert.ok(!outgoing.get(from).has(to),'Duplicate P51 link '+from+' → '+to);
+  outgoing.get(from).add(to);
+}
+// Keep A → B → C without the shortcut A → C. Longer cross-links are intentional.
+for(const {from,to} of tree.edges){
+  for(const next of outgoing.get(to)){
+    assert.ok(!outgoing.get(from).has(next),'Redundant P51 shortcut across '+[from,to,next].join(' → '));
+  }
+}
 for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && (a.year<b.year ||
@@ -366,20 +376,21 @@ for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
 }
 for(const [from,to,kind] of [
-  ['transformer','bert','series'],['bert','vit','related'],['transformer','gpt1','series'],
+  ['transformer','bert','series'],['bert','vit','related'],['vit','clip','related'],['transformer','gpt1','series'],
+  ['3dgs','anysplat','related'],['anysplat','sharp','capability'],
   ['nst','ffn-style','series'],['flownet','flownet-2','series'],['flownet-2','fast-video-style','related'],
   ['ffn-style','fast-video-style','related'],['video-style','fast-video-style','series'],
   ['fast-video-style','sora','capability'],['dit-flow','sora','related'],
   ['ebm-framework','energy-model','series'],['energy-model','ncsn','capability'],['ncsn','ddpm','related'],
-  ['unet','ddpm','related'],['diffusion-2015','ddpm','series'],['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
-  ['sora','sora-2','series'],['sora-2','veo-3-1','capability'],['dit-flow','wan22','related'],
-  ['vggt','vggt-omega','series'],['vggt-omega','tracks-4dgs','related'],['4dgt','tracks-4dgs','capability'],
+  ['unet','ddpm','related'],['diffusion-2015','ddpm','series'],['o3','codex-agent','related'],['sam2','sa2va','related'],['sa2va','sam3','capability'],['sam3','sam31','series'],
+  ['sora','sora-2','series'],['sora-2','veo-3-1','capability'],['seedance-1','wan22','capability'],
+  ['vggt','da3-base','capability'],['da3-base','vggt-omega','capability'],['vggt-omega','tracks-4dgs','related'],['4dgt','tracks-4dgs','capability'],
   ['lingbot-happyoyster','lingbot-world-2','series'],['happyoyster','oyster15','series'],
   ['genie3','sima2','related'],['cosmos-1-3','cosmos3','series'],
   ['moshi','freeze-omni','capability'],['skydive','skydive-neo','capability'],
   ['matrix-game-2','matrix-game-3','series'],['matrix-game-3','matrix-game-4','series'],
-  ['moshi','personaplex','series'],['moshi','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
-  ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
+  ['freeze-omni','personaplex','capability'],['personaplex','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
+  ['ellsa','minicpm-o-45','capability'],['minicpm-o-45','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
   ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','trellis-2','capability'],['trellis-2','meshy-75','capability'],
   ['meshy-75','tripo-h35','capability'],['seedance-2','ltx23','capability'],['ltx23','minimax-h3','capability'],

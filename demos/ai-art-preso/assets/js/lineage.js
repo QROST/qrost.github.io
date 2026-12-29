@@ -182,8 +182,7 @@
     const shoulder=Math.min(12,bend*.35);
     const path=`C${a.x+shoulder} ${a.y} ${a.x+shoulder*.6} ${y} ${a.x+bend} ${y}`
       +`H${end-bend} C${end-shoulder*.6} ${y} ${end-shoulder} ${b.y} ${end} ${b.y}`;
-    if(kind==='task')capability(from,to,path,true);
-    else edge(from,to,path,kind==='input',true);
+    edge(from,to,path,kind==='input',true);
   }
   for(const row of Object.values(tasks)){
     row.slice(1).forEach((id,i)=>capability(row[i],id));
@@ -213,26 +212,21 @@
   edge('gpt2','gpt3');
   edge('gpt3','chatgpt');
   capability('chatgpt','gpt4v');
-  bridge('gpt4v','gpt4o-gemini15',-173);
   capability('deepseek-r1','o3');
   edge('o3','codex-agent','H1568 Q1572 -135 1572 -126 V-72 Q1572 -62 1581 -62',true);
   capability('codex-agent','qwen-coder-next');
   // H3 uses Qwen3-VL-32B as its encoder.
   edge('qwen3-vl','minimax-h3','H1852 C1995 -135 2140 -61 2140 62 V216 C2140 299 2080 263 2080 335 S2093 390 2156 390',true,true);
   edge('codex-agent','astra-blender','',true);
-  bridge('astra-blender','gpt-63-astra',-181);
   capability('gpt3','chatgpt-flamingo');
   edge('clip','llava','',true);
   capability('llava','gpt4o-gemini15','H1310 C1340 -54 1320 -135 1340 -135',true);
   capability('chatgpt-flamingo','gemini','C1200 -54 1219 -98 1238 -105 S1281 -115 1282 -135',true);
   edge('gemini','project-astra','H1325 Q1340 -135 1340 -110 V-32 Q1340 -15 1341 -15',true);
   bridge('gemini','gemini4-neon',-93);
-  // Two documented continuations. Comparisons do not claim shared weights
-  // or a specific speech model behind the Skydive desktop interface.
+  // Task comparisons do not imply shared weights or an underlying model.
   capability('moshi','freeze-omni');
   capability('freeze-omni','personaplex');
-  edge('moshi','personaplex','C1390 -255 1395 -291 1483 -291 H1760 C1830 -291 1825 -255 1890 -255',false,true);
-  bridge('moshi','gpt-live',-240,'task');
   capability('personaplex','gpt-live');
   edge('gpt-live','gpt-live-12');
   capability('project-astra','ellsa','H1382 C1411 -15 1382 -179 1515 -179 H1690 C1750 -179 1743 -195 1776 -195',true);
@@ -240,15 +234,11 @@
   capability('minicpm-o-45','gpt-live-12','',true);
   capability('minicpm-o-45','skydive');
   capability('skydive','skydive-neo');
-  bridge('ellsa','skydive',-178,'task');
-  edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
   edge('sam','sam2');
   edge('sam2','sa2va','',true);
-  edge('sam2','sam3','C1407 43 1419 -1 1477 -1 H1715 C1778 -1 1768 43 1814 43',false,true);
   capability('sa2va','sam3');
   edge('sam3','sam31');
-  edge('transformer','clip','H795 C855 63 865 -15 924 -15',true);
   edge('vit','clip','C1031 43 1030 -15 1064 -15',true);
   edge('transformer','lora','H785 C849 63 846 183 919 183',true);
   edge('lora','lora-sd');
@@ -279,8 +269,6 @@
   edge('dit-flow','hunyuan3d-2','H1250 C1380 374 1360 285 1430 285',true);
   edge('dit-flow','sora','',true);
   bridge('dit-flow','seedance-1',341,'input');
-  bridge('dit-flow','wan22',330,'input');
-  bridge('wan21','wan22',434);
   bridge('seedance-1','seedance-2',445);
   bridge('sora','sora-2',457);
   edge('photo-tour','colmap','',true);
@@ -291,12 +279,10 @@
   capability('dust3r','vggt');
   capability('vggt','da3-base');
   capability('da3-base','vggt-omega');
-  edge('vggt','vggt-omega','C1582 508 1575 467 1650 467 H1910 C2000 467 1980 508 2042 508',false,true);
   edge('vggt-omega','tracks-4dgs','',true);
   edge('3dgs','4dgt','',true);
   capability('4dgt','tracks-4dgs');
   edge('3dgs','anysplat','',true);
-  edge('3dgs','sharp','C1326 608 1318 569 1410 569 H1540 C1600 569 1626 574 1662 574 H1736 C1790 574 1796 608 1852 608',true,true);
   capability('anysplat','sharp');
   edge('3dgs','marble-atlas','H1340 C1380 608 1360 622 1420 622 H1710 C1750 622 1750 658 1790 658',true);
   capability('marble-atlas','atlas');
@@ -314,7 +300,6 @@
   capability('gemini-robotics','sima2','C1543 658 1534 675 1575 675 H1710 C1791 675 1755 708 1814 708',true);
   edge('world-models-2018','muzero-dreamer','',true);
   edge('muzero-dreamer','dreamer4','H1320 C1580 958 1480 806 1734 806');
-  bridge('genie-1-3','genie3',755);
   bridge('genie3','genie4',743);
   bridge('matrix-game-2','matrix-game-3',766);
   edge('matrix-game-3','matrix-game-4','C1988 806 1990 850 2044 850 H2183 C2234 850 2229 874 2232 895',false,true);
@@ -473,7 +458,7 @@
         const x2=textX-Math.sign(p.dx)*Math.min(28,Math.abs(p.dx)/2);
         draw('line',{x1:p.x,y1:p.y+(p.below?8:-8),x2,y2:p.y+(p.below?16:-14),class:'lineage-leader'},g);
       }
-      const labelY=p.y+(p.id==='freeze-omni'?40:p.below?31:-15);
+      const labelY=p.y+(p.below?31:-15);
       draw('text',{x:textX,y:labelY,'text-anchor':p.anchor},g,name);
       const targetWidth=Math.max(56,Math.min(244,Array.from(name).reduce((n,c)=>n+(/[\u4e00-\u9fff]/.test(c)?21:/[ ._iljrt-]/.test(c)?6:12),8)));
       const hitX=p.anchor==='end'?textX-targetWidth:p.anchor==='start'?textX:textX-targetWidth/2;
@@ -627,7 +612,7 @@
       const keep=new Set(),routes=new Set();
       points.forEach(p=>{if(records.get(p.id).problem===problem)keep.add(p.id);});
       // These branches also address a second question in the lecture.
-      if(problem==='recognition')keep.add('clip');
+      if(problem==='recognition')for(const key of ['bert','clip'])keep.add(key);
       if(problem==='image-gen')keep.add('unet');
       if(problem==='segmentation')keep.add('cnn-lenet');
       if(problem==='image-to-text')for(const key of ['transformer','vit',...tasks.multimodal])keep.add(key);
