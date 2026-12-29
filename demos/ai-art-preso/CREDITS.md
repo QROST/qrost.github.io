@@ -403,7 +403,15 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 ## 第 51 页 · 视觉、语言与世界模型的技术谱系
 
-谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线表示可比较的能力。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段，2025 年 1 月至 2026 年 12 月按月展开。两个放大视图都保留 2021 至 2024 年作为参照。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
+谱系图采用代表性节点，实线表示方法延续、同系列版本或分支，虚线表示借用技术、架构或输入。无箭头的点线连接可比较的任务。不同团队的模型可在同一条线上。点选节点后显示跨越其他节点的版本连线。节点的年份按相应论文或公开演示标注。图上的时间轴压缩了 1989 至 2006 年和 2006 至 2012 年两段，2025 年 1 月至 2026 年 12 月按月展开。「早期方法」放大截至 2024 年的主要方法，两个近期视图保留 2021 至 2024 年作为参照。点选节点可查看说明与原始资料。第 52 页的年表收录了谱系图中的全部节点。
+
+[GPT-1](https://openai.com/index/language-unsupervised/) 于 2018 年 6 月公开，[BERT](https://arxiv.org/abs/1810.04805) 于 10 月公开。两者从 [Transformer](https://arxiv.org/abs/1706.03762) 分出，分别演示续写与双向填空。[ViT 的第 3.1 节](https://arxiv.org/pdf/2010.11929) 说明了它借用 BERT 分类标记的做法。
+
+[FlowNet](https://arxiv.org/abs/1504.06852) 估计像素如何移动。[2016 年视频风格迁移论文第 4 页](https://arxiv.org/pdf/1604.08610#page=4) 采用 DeepFlow 和 EpicFlow。[后续多帧论文](https://arxiv.org/abs/1708.04538) 把 [Johnson 等人的前馈风格迁移](https://arxiv.org/abs/1603.08155) 扩展到视频，[作者代码说明](https://github.com/manuelruder/fast-artistic-videos) 明确了实验使用 [FlowNet 2.0](https://arxiv.org/abs/1612.01925)。这里的 FFN 指一次前向计算完成换风格的网络，在 Transformer 内则指逐位置前馈网络。视频风格迁移与 Sora 的点线表示二者都要保持跨帧连贯。第 17 页的插帧使用 OpenCV DIS。
+
+[2006 年能量模型教程](https://yann.lecun.org/exdb/publis/pdf/lecun-06.pdf) 介绍如何用能量描述匹配程度。第 33 页展示 [Du 与 Mordatch 的图像采样](https://arxiv.org/abs/1903.08689)。[NCSN](https://arxiv.org/abs/1907.05600) 直接学习不同噪声水平的得分。[DDPM](https://arxiv.org/abs/2006.11239) 把去噪得分匹配与[早期扩散模型](https://arxiv.org/abs/1503.03585)联系起来。早期扩散和能量采样分别入图。
+
+动作驱动视频生成按输入和输出归类。[Cosmos 第 6 节](https://arxiv.org/html/2501.03575v1) 和 [Cosmos 3 的动作前向动力学示例](https://huggingface.co/nvidia/Cosmos3-Nano#action-forward-dynamics) 包含镜头位姿或机械臂动作控制。[Dreamer 4](https://arxiv.org/html/2509.24527v1) 根据键鼠动作预测画面，[Frameboy](https://worldlabs.ai/blog/atlas-realtime) 用相机移动控制新视角。[Matrix-Game 4.0](https://arxiv.org/abs/2610.27999) 与 [HiDream-A1](https://arxiv.org/abs/2612.22396) 先由程序更新场景状态，再根据结果生成视频，列入程序模拟与视频渲染。
 
 近两年的节点沿用第 52 页的论文首版或产品公开月份。多模态图的年份则表示课堂选用该工具的年份。以 [Codex](https://openai.com/index/introducing-codex/) 为例，最初的 codex-1 基于 o3，所以两者之间用虚线。[SIMA 2](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) 在 Genie 3 生成的环境里行动，也用虚线标示这种输入关系。
 

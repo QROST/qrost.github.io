@@ -976,7 +976,7 @@
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉、语言与世界模型的技术谱系','Vision, language and world models'),
-    t('2025–2026 按月展开，可放大语言与影像、三维与世界两组分支。','2025–26 by month · Zoom in on media or 3D and worlds'));
+    t('同类任务排在同一条线上。点选节点查看技术来源。','Models share a row by task. Select one to trace its sources.'));
 
   page('timeline-appendix','timeline',t('附录   ·   1989 — 2026','Appendix   ·   1989 — 2026'),
     t("AI 技术年表与索引","AI timeline and index"),

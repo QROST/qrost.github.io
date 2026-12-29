@@ -2649,8 +2649,8 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(106);
-    for (const id of ['gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
+    await expect(nodes).toHaveCount(114);
+    for (const id of ['bert','flownet','flownet-2','ffn-style','fast-video-style','ebm-framework','energy-model','ncsn','gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
       'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
       'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',
       'moshi','personaplex','ellsa','minicpm-o-45','gpt-live','gpt-live-12','skydive',
@@ -2694,6 +2694,16 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
     expect(problems).toEqual([]);
     const pick=key=>chart.locator('[data-point="'+key+'"]');
     const range=chart.locator('.lineage-range');
+    await range.selectOption('roots');
+    await expect(pick('bert')).toBeVisible();
+    await expect(pick('meshy-75')).toBeHidden();
+    await pick('bert').click();
+    for(const id of ['transformer','vit'])await expect(pick(id)).not.toHaveClass(/faint/);
+    await expect(chart.locator('.lineage-detail')).toContainText('2018.10');
+    await pick('flownet').click();
+    for(const id of ['flownet-2','fast-video-style','dit-flow','sora'])await expect(pick(id)).not.toHaveClass(/faint/);
+    await pick('energy-model').click();
+    for(const id of ['ncsn','ddpm','dit-flow'])await expect(pick(id)).not.toHaveClass(/faint/);
     for(const [view,visible,hidden] of [['media','sam31','oyster15'],['space','oyster15','sam31']]){
       await range.selectOption(view);
       await expect(pick(visible)).toBeVisible();
@@ -3053,7 +3063,7 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   await show(page,'problem-map');
   await tree.getByRole('button',{name:/在年表筛选/}).click();
   await expect(page.locator('#slide-timeline-appendix')).toBeVisible();
-  await expect(page.locator('.tl-node')).toHaveCount(14);
+  await expect(page.locator('.tl-node')).toHaveCount(16);
   await show(page,'problem-map');
   await tree.locator('.pm-leaf[data-leaf="l-hall"]').click();
   await expect(tree.locator('.pm-detail')).toContainText('Deep Hallucination');
@@ -3145,7 +3155,7 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(1);
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
-  await expect(nodes).toHaveCount(14);
+  await expect(nodes).toHaveCount(16);
   await toolbar.getByRole('button',{name:'只看问题提出'}).click();
   await expect(nodes).toHaveCount(4);
   await expect(nodes.first().locator('.is-origin')).toBeVisible();
@@ -3170,6 +3180,10 @@ test('P52 indexes related pages and all annual map options, and opens the right 
   const list=page.locator('.tl-list');
   await expect(list.locator('.tl-picks')).toHaveCount(12);
   await expect(list.locator('.tl-pick')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.selections.length));
+  await search.fill('P51 动作驱动视频生成');
+  await expect(list.locator('.tl-node')).toHaveCount(11);
+  await search.fill('P51 FFN');
+  await expect(list.locator('.tl-node')).toHaveCount(3);
   await search.fill('P11 SwinIR');
   await expect(list.locator('.tl-node')).toHaveCount(1);
   await expect(list.locator('.tl-page').filter({hasText:'P11'})).toBeVisible();

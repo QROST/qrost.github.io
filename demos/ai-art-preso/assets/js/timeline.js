@@ -27,6 +27,12 @@
         en: { name: 'LeNet-5', summary: 'A convolutional network reads handwritten digits.', delta: 'Reading documents also means separating digits in a string.' }
       },
       {
+        id: 'ebm-framework', year: 2006, date: '2006', lane: 'generation', org: 'LeCun et al.',
+        key: true, studioWork: false, url: 'https://yann.lecun.org/exdb/publis/pdf/lecun-06.pdf',
+        zh: { name: 'EBM（能量模型）', summary: '给同一张照片配几句说明。模型给每一对图文打一个能量值，越匹配，能量越低。', delta: '2006 年的教程总结了这种方法。第 33 页把它用到图像生成，沿能量降低的方向一点点改图。' },
+        en: { name: 'Energy-based models (EBM)', summary: 'Pair a photograph with several captions. The model assigns lower energy to pairs that fit better.', delta: 'A 2006 tutorial surveys this idea. On P33 a sampler uses the direction of decreasing energy to change an image.' }
+      },
+      {
         id: 'photo-tour', year: 2006, date: '2006', lane: 'spatial', org: 'Snavely, Seitz & Szeliski',
         key: false, studioWork: false, url: 'https://phototour.cs.washington.edu/',
         zh: { name: 'Photo Tourism', summary: '从旅行照片估算各张照片的拍摄位置，重建稀疏点云。', delta: '不同游客拍到的同一扇窗，能把两个视角连起来。' },
@@ -71,8 +77,8 @@
       {
         id: 'flownet', year: 2015, date: '2015.04', lane: 'time', org: 'Dosovitskiy et al.',
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1504.06852',
-        zh: { name: 'FlowNet（深度光流估计）', summary: '用 CNN 直接预测相邻帧之间的像素运动矢量场。', delta: '观察一个点在前后两帧里移动了多远。' },
-        en: { name: 'FlowNet', summary: 'Predicts dense optical flow fields between frames using CNNs.', delta: 'Track how far a point moves between two frames.' }
+        zh: { name: 'FlowNet（深度光流估计）', summary: '给卷积网络两帧画面，估计每个像素往哪儿移、移了多远。', delta: '第 25 页可以跟着门框看位移。第 17 页的变体插帧用的是另一种光流算法 DIS。' },
+        en: { name: 'FlowNet', summary: 'A convolutional network takes two frames and estimates the direction and distance each pixel moves.', delta: 'Follow the doorway on P25. The interpolation on P17 uses a different optical flow algorithm, DIS.' }
       },
       {
         id: 'yolo', year: 2015, date: '2015.06', lane: 'perception', org: 'Redmon et al.',
@@ -101,14 +107,14 @@
       {
         id: 'ffn-style', year: 2016, date: '2016.03', lane: 'generation', org: 'Johnson et al.',
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1603.08155',
-        zh: { name: 'FFN Style Transfer（前馈风格迁移）', summary: '预先训练一个网络，让不同照片一次通过就能换上同一画风。', delta: '同一画风可以快速应用到整组照片。' },
-        en: { name: 'Feed-Forward Style Transfer', summary: 'A trained network applies a particular style to new photos in one pass.', delta: 'A series of photos can share a visual treatment.' }
+        zh: { name: 'FFN Style Transfer（前馈风格迁移）', summary: '预先训练一个前馈网络，让不同照片一次通过就能换上同一画风。', delta: '换一张照片只需跑一遍网络。把视频拆开逐帧处理，笔触仍可能闪烁。' },
+        en: { name: 'Feed-Forward Style Transfer', summary: 'A trained network applies a particular style to new photos in one pass.', delta: 'Each image takes one pass, but applying the network independently to video frames can still cause flicker.' }
       },
       {
         id: 'video-style', year: 2016, date: '2016.04', lane: 'time', org: 'Ruder et al.',
         key: true, studioWork: true, url: 'https://arxiv.org/abs/1604.08610',
-        zh: { name: 'Video Style Transfer（光流风格视频）', summary: '用光流对齐相邻帧，减少笔触在画面间闪烁。', delta: '物体被遮挡后重新出现，笔触还能接上吗？' },
-        en: { name: 'Video Style Transfer', summary: 'Applies optical flow warping and temporal loss to stabilize stylized video.', delta: 'Do brushstrokes stay consistent when an object reappears?' }
+        zh: { name: '视频风格迁移（光流对齐）', summary: '用光流对齐相邻帧，减少笔触在画面间闪烁。', delta: '2016 年的实验使用 DeepFlow 和 EpicFlow。物体被挡住再出现时，笔触还能接上吗？' },
+        en: { name: 'Video Style Transfer', summary: 'Applies optical flow warping and temporal loss to stabilize stylized video.', delta: 'The 2016 experiments used DeepFlow and EpicFlow. Do strokes stay consistent when an object reappears?' }
       },
       {
         id: 'colmap', year: 2016, date: '2016', lane: 'spatial', org: 'Schönberger et al.',
@@ -133,6 +139,12 @@
         key: false, studioWork: false, url: 'https://arxiv.org/abs/1611.07004',
         zh: { name: 'pix2pix（配对图像翻译）', summary: '条件 GAN 学习草图、语义分割图与照片间的配对映射。', delta: '让线稿与色块直接驱动图像合成。' },
         en: { name: 'pix2pix', summary: 'Conditional GAN mapping paired sketches or label maps to photos.', delta: 'Enables direct sketch- and layout-driven image synthesis.' }
+      },
+      {
+        id: 'flownet-2', year: 2016, date: '2016.12', lane: 'time', org: 'Ilg et al.',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/1612.01925',
+        zh: { name: 'FlowNet 2.0（逐步修正光流）', summary: '先估计门框移了多远，把两帧对齐。下一个网络再看哪里没对上，修正位移。', delta: 'Ruder 团队用它计算视频光流，给后续的前馈网络提供笔触移动的依据。' },
+        en: { name: 'FlowNet 2.0 (refining motion)', summary: 'Estimate how far the door moved and align the frames. The next network uses the remaining differences to refine the motion.', delta: 'Ruder and colleagues used it to estimate flow for their feed-forward video stylization experiments.' }
       },
       {
         id: 'pointnet', year: 2016, date: '2016.12', lane: 'spatial', org: 'Stanford',
@@ -168,8 +180,14 @@
       {
         id: 'transformer', year: 2017, date: '2017.06', lane: 'language', org: 'Google',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1706.03762',
-        zh: { name: 'Transformer（自注意力架构）', summary: '用全局自注意力替代串行循环，实现大规模并行训练。', delta: '翻译一个词时，模型可以参考句中相距很远的词。' },
-        en: { name: 'Transformer', summary: 'Replaces sequential recurrence with parallel global self-attention.', delta: 'A word can draw on distant words in a sentence during translation.' }
+        zh: { name: 'Transformer（自注意力架构）', summary: '注意力让不同位置交换信息，前馈网络（FFN）再用同一套规则分别处理各个位置。', delta: '翻译一个词时，模型可以参考句中相距很远的词。' },
+        en: { name: 'Transformer', summary: 'Attention exchanges information between positions. A feed-forward network (FFN) applies the same transformation to each position separately.', delta: 'A word can draw on distant words in a sentence during translation.' }
+      },
+      {
+        id: 'fast-video-style', year: 2017, date: '2017.08', lane: 'time', org: 'Ruder, Dosovitskiy & Brox',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/1708.04538',
+        zh: { name: '前馈视频风格迁移（多帧 FFN）', summary: '按光流把上一帧的笔触移到新位置，再把它和当前画面一起交给前馈网络。', delta: '论文实验使用 FlowNet 2.0。看第 25 页的门框，再看第 43 页的行人，都可以追踪同一处细节有没有跳动。' },
+        en: { name: 'Feed-forward video style transfer (multi-frame FFN)', summary: 'Optical flow moves the last frame’s brushstrokes into place. A feed-forward network sees both those strokes and the new frame.', delta: 'The paper used FlowNet 2.0. Compare the moving door frame on P25 with pedestrians on P43 to check continuity.' }
       },
       {
         id: 'vqvae', year: 2017, date: '2017.11', lane: 'generation', org: 'DeepMind',
@@ -208,6 +226,12 @@
         en: { name: 'BigGAN', summary: 'The team trained models at 128, 256 and 512 pixels square.', delta: 'In our 2019 GANbreeder study, the outline of a bookcase gradually became a tower.' }
       },
       {
+        id: 'bert', year: 2018, date: '2018.10', lane: 'language', org: 'Devlin et al. · Google',
+        key: true, studioWork: false, url: 'https://arxiv.org/abs/1810.04805',
+        zh: { name: 'BERT（双向预训练）', summary: '把「阳光从窗户照进来」里的「窗户」遮住。BERT 同时读前后文，猜中间缺了什么。', delta: '同年的 GPT-1 根据左边的词续写。BERT 用 Transformer 编码器读两边，ViT 后来借用了它汇总全局信息的分类标记。' },
+        en: { name: 'BERT (bidirectional pretraining)', summary: 'Hide “window” in “Sunlight came through the window into the room.” BERT uses both sides of the gap to predict the missing word.', delta: 'GPT-1 predicts what comes next from preceding text. BERT reads both ways with a Transformer encoder. ViT later borrowed its classification token.' }
+      },
+      {
         id: 'stylegan', year: 2018, date: '2018.12', lane: 'generation', org: 'NVIDIA',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/1812.04948',
         zh: { name: 'StyleGAN（分层潜空间风格调制）', summary: '分层控制人像的姿态、发型与细部纹理。', delta: '交换不同层的风格，观察脸型和发色各自怎样变化。' },
@@ -228,8 +252,8 @@
       {
         id: 'energy-model', year: 2019, date: '2019.03', lane: 'generation', org: 'Du & Mordatch',
         key: false, studioWork: true, url: 'https://arxiv.org/abs/1903.08689',
-        zh: { name: '能量模型的图像生成（EBM）', summary: '模型给每幅图一个能量值。越符合训练数据的图像，能量往往越低。', delta: '生成时，反复朝能量降低的方向调整像素，每次也加入一点随机变化。' },
-        en: { name: 'Energy-based image generation (EBM)', summary: 'The model tends to assign lower energy to images that resemble the training data.', delta: 'Each sampling step nudges pixels toward lower energy and adds a little randomness.' }
+        zh: { name: '能量模型的图像生成（EBM）', summary: '模型给每幅图一个能量值。越符合训练数据的图像，能量往往越低。', delta: '第 33 页的朗之万采样每次朝低能量方向调一点像素，再加一点随机扰动。' },
+        en: { name: 'Energy-based image generation (EBM)', summary: 'The model tends to assign lower energy to images that resemble the training data.', delta: 'Each Langevin step on P33 nudges pixels toward lower energy and adds a little randomness.' }
       },
       {
         id: 'ncsn', year: 2019, date: '2019.07', lane: 'generation', org: 'Song & Ermon',
@@ -270,8 +294,8 @@
       {
         id: 'vit', year: 2020, date: '2020.10', lane: 'perception', org: 'Google',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2010.11929',
-        zh: { name: 'ViT（视觉 Transformer）', summary: '把图像切分为 Patch Token 送入标准 Transformer 编码。', delta: '图块之间可以交换信息，用于识别整幅画面。' },
-        en: { name: 'ViT (Vision Transformer)', summary: 'Tokenizes image patches for standard Transformer attention.', delta: 'Patches share information to classify a whole image.' }
+        zh: { name: 'ViT（视觉 Transformer）', summary: '把图像切分为 Patch Token 送入标准 Transformer 编码。', delta: '借用 BERT 的分类标记，把各图块的信息汇总起来，判断整张图画的是什么。' },
+        en: { name: 'ViT (Vision Transformer)', summary: 'Tokenizes image patches for standard Transformer attention.', delta: 'A classification token, as in BERT, collects information from the patches for image classification.' }
       },
       {
         id: 'clip', year: 2021, date: '2021.01', lane: 'language', org: 'OpenAI',
@@ -434,8 +458,8 @@
       {
         id: 'sora', year: 2024, date: '2024.02', lane: 'time', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://openai.com/index/video-generation-models-as-world-simulators/',
-        zh: { name: 'Sora（研究演示）', summary: '扩散模型处理跨越空间与时间的图块，生成视频。', delta: '检查物体被遮挡后是否仍保持原样。' },
-        en: { name: 'Sora research preview', summary: 'A diffusion model generates video using patches across space and time.', delta: 'Check if an object stays consistent after it goes out of sight.' }
+        zh: { name: 'Sora（研究演示）', summary: '图像 DiT 在图块上去噪，Sora 用扩散 Transformer 一起处理跨越空间和时间的图块。', delta: '第 25 页用光流对齐已有画面。这里要生成连贯的运动，观察行人经过遮挡后是否仍保持原样。' },
+        en: { name: 'Sora research preview', summary: 'An image DiT denoises image patches. Sora uses a diffusion Transformer to process patches spanning space and time.', delta: 'Check if an object stays consistent after it goes out of sight.' }
       },
       {
         id: 'v-jepa', year: 2024, date: '2024.02', lane: 'world', org: 'Bardes et al. / Meta',
@@ -508,8 +532,8 @@
       {
         id: 'cosmos-1-3', year: 2025, date: '2025.01', lane: 'world', org: 'NVIDIA',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2501.03575',
-        zh: { name: 'Cosmos（世界模型平台）', summary: '团队用视频生成模型模拟物理场景。', delta: '设计无人车场景时，可以比较不同天气下的能见度。' },
-        en: { name: 'Cosmos', summary: 'The platform uses video generation to simulate physical scenes.', delta: 'Compare visibility in simulated driving scenes under different weather conditions.' }
+        zh: { name: 'Cosmos（世界模型平台）', summary: '给定镜头移动的方向，预测换个角度会看到什么。机器人做出动作后，也可以预测下一帧。', delta: '设计无人车场景时，可以比较不同天气下的能见度。' },
+        en: { name: 'Cosmos', summary: 'Move the virtual camera or give a robot an action. A fine-tuned model predicts the next view.', delta: 'Compare visibility in simulated driving scenes under different weather conditions.' }
       },
       {
         id: 'hunyuan3d-2', year: 2025, date: '2025.01', lane: 'spatial', org: 'Tencent · 腾讯混元',
@@ -607,8 +631,8 @@
       {
         id: 'dreamer4', year: 2025, date: '2025.09', lane: 'world', org: 'Hafner, Yan & Lillicrap',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2509.24527',
-        zh: { name: 'Dreamer 4（模拟练习）', summary: '从视频学习环境变化，让智能体在模拟的游戏世界中练习。', delta: '回到实际游戏测试，才能知道练习效果。' },
-        en: { name: 'Dreamer 4', summary: 'An agent practices in a game world learned from videos.', delta: 'Test the agent in the game to see which skills transfer.' }
+        zh: { name: 'Dreamer 4（模拟练习）', summary: '把游戏画面和键鼠动作放在一起学，预测按键后会看到什么。智能体可以在这个模拟环境里练习。', delta: '回到实际游戏测试，才能知道练习效果。' },
+        en: { name: 'Dreamer 4', summary: 'The model predicts how the screen changes with keyboard and mouse input. An agent practices in that simulated game.', delta: 'Test the agent in the game to see which skills transfer.' }
       },
       {
         id: 'sora-2', year: 2025, date: '2025.09', lane: 'time', org: 'OpenAI',
@@ -675,7 +699,7 @@
       {
         id: 'lingbot-happyoyster', year: 2026, date: '2026.01', lane: 'world', org: 'Robbyant',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2601.20540',
-        zh: { name: 'LingBot-World（初版）', summary: '团队发布了可交互的视频世界模型和代码。', delta: '改变镜头方向，观察空间遮挡和远处景物的变化。' },
+        zh: { name: 'LingBot-World（初版）', summary: '按下前进或转向键，模型就根据操作接着生成眼前的画面。', delta: '改变镜头方向，观察空间遮挡和远处景物的变化。' },
         en: { name: 'LingBot-World', summary: 'The team released an interactive video world model and code.', delta: 'Steer the camera and watch occlusions and distant scenery change.' }
       },
       {
@@ -727,9 +751,9 @@
       },
       {
         id: 'cosmos3', year: 2026, date: '2026.05', lane: 'world', org: 'NVIDIA',
-        key: false, studioWork: false, url: 'https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai',
-        zh: { name: 'Cosmos 3（动作预测）', summary: '发布演示把视觉推理、场景生成和动作预测放进同一系统。', delta: '模拟里的动作能在真实空间里完成吗？' },
-        en: { name: 'Cosmos 3', summary: 'NVIDIA presented a system combining visual reasoning, world generation and action prediction.', delta: 'Could a physical robot perform the simulated action?' }
+        key: false, studioWork: false, url: 'https://huggingface.co/nvidia/Cosmos3-Nano#action-forward-dynamics',
+        zh: { name: 'Cosmos 3（按动作预测画面）', summary: '给模型一张起始画面和机械臂接下来的一串动作，生成机械臂执行动作时的视频。', delta: '模拟里的动作能在真实空间里完成吗？' },
+        en: { name: 'Cosmos 3', summary: 'The model takes an initial frame and a sequence of robot arm actions, then generates video of the arm performing them.', delta: 'Could a physical robot perform the simulated action?' }
       },
       {
         id: 'vggt-omega', year: 2026, date: '2026.05', lane: 'spatial', org: 'Jianyuan Wang et al.',
@@ -842,8 +866,8 @@
       {
         id: 'skydive', year: 2026, date: '2026.12', lane: 'sound', org: 'OpenAI',
         key: true, studioWork: false, url: 'https://openai.com/index/meet-skydive/',
-        zh: { name: 'Skydive（边听边操作电脑）', summary: '你还在说「把标题挪到右上角」，它就能开始移动。看着屏幕补一句「再往左一点」，它能接着改。', delta: '这里同时进行的是接收指令和操作桌面。你可以在动作完成前改变要求。' },
-        en: { name: 'Skydive (voice-guided desktop actions)', summary: 'It can start moving a title while you describe the layout. As you watch, say “A little farther left” to adjust the result.', delta: 'Listening and desktop actions overlap. You can change the instruction while the action is underway.' },
+        zh: { name: 'Skydive（全双工桌面交互）', summary: '你还在说「把标题挪到右上角」，它就能开始移动。看着屏幕补一句「再往左一点」，它能接着改。', delta: '这里同时进行的是接收指令和操作桌面。你可以在动作完成前改变要求。' },
+        en: { name: 'Skydive (full-duplex desktop interaction)', summary: 'It can start moving a title while you describe the layout. As you watch, say “A little farther left” to adjust the result.', delta: 'Listening and desktop actions overlap. You can change the instruction while the action is underway.' },
         aliases: ['语音控制电脑','边听边做','桌面操作','computer use','voice control','mid-task steering']
       },
       {
@@ -914,20 +938,20 @@
         bridge: 'Clean object masks underpin local editing, video rotoscoping and object-level scene manipulation.' } },
     { id: 'image-gen', lane: 'generation', group: '2d', posedYear: '2013–2015', consistency: false,
       zh: { short: '图像生成', question: '怎样从几笔线条、噪声或参考图出发生成图像？',
-        posed: '2013 年的 VAE 学习压缩和重建图像，2014 年的 GAN 让两个网络一起训练，2015 年的扩散模型学习逆转加噪过程。',
-        evolution: 'Sketch-RNN 逐笔续画。BigGAN 直接生成更大的图。能量模型根据能量值的变化调整像素，DDPM 则在不同噪声强度下逐步去噪。',
+        posed: '能量模型给图像评分。2013 年的 VAE 学习压缩和重建图像，2014 年的 GAN 让两个网络一起训练，2015 年的扩散模型学习逆转加噪过程。',
+        evolution: 'Sketch-RNN 逐笔续画。BigGAN 直接生成更大的图。EBM 采样沿着能量下降的方向调整像素。NCSN 学习不同噪声水平下调整的方向，DDPM 把这个问题和逐步去噪联系起来。',
         bridge: 'VAE 潜空间、VQ-VAE 离散码本与 DiT 架构向上支撑了文生图、视频生成与世界模型。' },
       en: { short: 'Image Gen', question: 'How can we generate an image from a few strokes, noise or a reference?',
-        posed: 'VAEs learned to compress and reconstruct images in 2013. GANs trained two networks together in 2014. Diffusion models learned to reverse the addition of noise in 2015.',
-        evolution: 'Sketch-RNN continues a drawing stroke by stroke. BigGAN generates larger images. Energy models adjust pixels using energy gradients. DDPM denoises at a series of noise levels.',
+        posed: 'Energy models score images. VAEs learned to compress and reconstruct images in 2013. GANs trained two networks together in 2014. Diffusion models learned to reverse the addition of noise in 2015.',
+        evolution: 'Sketch-RNN continues a drawing stroke by stroke. BigGAN generates larger images. EBM sampling follows energy gradients. NCSN learns directions at several noise levels. DDPM connects these estimates to denoising.',
         bridge: 'VAE latents, VQ-VAE tokens and DiT backbones later powered text-to-image, video models and world models.' } },
     { id: 'image-to-text', lane: 'language', group: 'language', posedYear: '2013 / 2021', consistency: false,
       zh: { short: '图像文字化', question: '语言模型怎样从续写文字，学到看图回答问题？',
-        posed: 'GPT-1 和 GPT-2 学习续写，GPT-3 能照着示例回答，用 ChatGPT 还能接着追问。与此同时，DeViSE 将图像与词义联系起来，CLIP 给图文配对打分。',
+        posed: 'GPT-1 和 GPT-2 学习续写，BERT 根据前后文填空。GPT-3 能照着示例回答，用 ChatGPT 还能接着追问。与此同时，DeViSE 将图像与词义联系起来，CLIP 给图文配对打分。',
         evolution: 'Flamingo 连接视觉与语言模型。LLaVA 把 CLIP 的图像特征送进 Vicuna。GPT-4V 能看图问答，GPT-4o 还能结合声音。Gemini 1.5 可读长视频，Google Project Astra 能回忆镜头刚扫过的物件。',
         bridge: 'CLIP 的匹配分数能引导生成图像。到 2026 年，OpenAI GPT-6 Astra 还能检查 Blender 渲染结果，再改脚本调整画面。' },
       en: { short: 'Image→Text', question: 'How did language models go from completing text to answering questions about images?',
-        posed: 'GPT-1 and GPT-2 learned to continue text, GPT-3 followed examples and ChatGPT handled follow-ups. In parallel, DeViSE linked pictures to words and CLIP scored image–text pairs.',
+        posed: 'GPT-1 and GPT-2 continued text. BERT filled gaps using both sides. GPT-3 followed examples and ChatGPT handled follow-ups. In parallel, DeViSE linked pictures to words and CLIP scored image–text pairs.',
         evolution: 'Flamingo joined vision and language models. LLaVA passed CLIP image features to Vicuna. GPT-4V could answer visual questions and GPT-4o added audio. Gemini 1.5 handled long videos and Google Project Astra recalled recent camera views.',
         bridge: 'CLIP scores can guide image generation. In 2026 OpenAI GPT-6 Astra reviewed Blender renders and edited the script to change the image.' } },
     { id: 'text-to-image', lane: 'language', group: 'language', posedYear: '2021', consistency: false,
@@ -959,11 +983,11 @@
         consistencyNote: 'Multi-view consistency assumes fixed geometry and projections that change with camera pose. The moving cat on P30 breaks this assumption.' } },
     { id: 'video', lane: 'time', group: 'spatiotemporal', posedYear: '2015–2016', consistency: true,
       zh: { short: '视频生成', question: '如何让生成的图像跨越时间轴连贯运动，而不是逐帧闪烁变形？',
-        posed: '2015 FlowNet 提出深度学习光流估计；2016 Video Style Transfer 首次用光流与时间损失稳住连续帧纹理（2019 工作室《Deep Hallucination》的直接基础）。',
+        posed: '2015 年的 FlowNet 学习估计位移。2016 年的视频风格迁移用光流对齐笔触。后续的多帧方法结合了 FlowNet 2.0 和前馈风格迁移。',
         evolution: '从“逐帧处理 + 光流稳帧 / 人工合成”（《Masterpiece》）跃迁为“时空联合扩散”（Imagen Video → Sora 时空图块 DiT → Diffusion Forcing 因果流式 → Hailuo / Veo 3.1 提升尺度与镜头稳定）。',
         consistencyNote: '跨帧与跨镜头一致性（不变性与等变性）要求物体与服装在运动、遮挡重现和切镜后保持同一身份。P43 东京街景的裤腿与红衣饰纹正是典型失稳处。' },
       en: { short: 'Video Gen', question: 'How to generate coherent motion across time instead of frame-by-frame flicker?',
-        posed: '2015 FlowNet estimated optical flow with CNNs; 2016 Video Style Transfer added flow-warped temporal loss to stabilize frames (direct basis of our 2019 Deep Hallucination).',
+        posed: 'FlowNet learned motion in 2015. Video style transfer used optical flow to align strokes in 2016. The later multi-frame approach combined FlowNet 2.0 with feed-forward stylization.',
         evolution: 'Shifted from per-frame transfer plus flow warping / VFX (Masterpiece) to spacetime diffusion (Imagen Video → Sora → Diffusion Forcing → Hailuo / Veo 3.1 for scale and stability).',
         consistencyNote: 'Objects and clothing should keep their identity through movement, occlusion and cuts. Look at the trouser legs and red fabric in Tokyo Walk on P43.' } },
     { id: 'world', lane: 'world', group: 'spatiotemporal', posedYear: '2018', consistency: true,
@@ -980,8 +1004,8 @@
   // P51–52 can explore topics beyond the nine questions on the P50 case map.
   T.indexTopics = T.problems.concat({
     id: 'duplex', lane: 'sound', posedYear: '2024',
-    zh: { short: '全双工交互', question: '助手正在回答或操作电脑时，你改了主意，它还能听见吗？' },
-    en: { short: 'Full duplex', question: 'How can an assistant keep listening and watching while it speaks or acts?' }
+    zh: { short: '全双工交互', question: '助手说话、看图或拖动窗口时，你说「停一下，往左挪」，它能听见并调整动作吗？' },
+    en: { short: 'Full duplex', question: 'While replying or dragging a window, can the assistant hear “stop, move left” and adjust its action?' }
   });
 
   // id:o = the question is first posed here. id:e = later optimization.
@@ -990,12 +1014,12 @@
     duplex: 'moshi:o freeze-omni:e ellsa:e personaplex:e minicpm-o-45:e gpt-live:e skydive:e gpt-live-12:e skydive-neo:e',
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o',
     segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e* sam3:e* sam31:e*',
-    'image-gen': 'vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
-    'image-to-text': 'devise:o gpt1:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e gemini4-neon:e',
+    'image-gen': 'ebm-framework:e vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e',
+    'image-to-text': 'devise:o gpt1:e bert:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e gemini4-neon:e',
     'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image-edit:e nano-pro:e images-2:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o codex-agent:e qwen-layered:e nano-3:e',
     'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e* anysplat:e* 4dgt:e* sharp:e* vggt-omega:e* tracks-4dgs:e*',
-    video: 'flownet:o* video-style:o* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e*',
+    video: 'flownet:o* video-style:o* flownet-2:e* fast-video-style:e* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e*',
     world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* sima2:e* oyster15:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));

@@ -26,6 +26,7 @@
 .lineage-circle{stroke:var(--tone);stroke-width:3;fill:var(--surface)}
 .lineage-core{fill:var(--tone)}
 .lineage-point{cursor:pointer;outline:none}
+.lineage-leader{stroke:var(--tone);stroke-opacity:.65;stroke-width:1.5}
 .lineage-hit{stroke:none;fill:transparent}
 .lineage-point:is(:hover,:focus-visible,[aria-pressed=true]) .lineage-circle{fill:var(--tone);stroke-width:5}
 .lineage-point:is(:hover,:focus-visible,[aria-pressed=true]) text{fill:var(--tone)}

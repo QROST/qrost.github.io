@@ -261,7 +261,8 @@ for(const query of [
   'P41 cAI','P42 Stable Diffusion','P43 海螺','P43 Veo 3.1','P44 DQN','P44 DAVE-2','P44 MDN-RNN',
   'P46 LingBot 2','P47 Atlas','P48 Codex','P49 FunASR','P49 Paraformer','P49 NMS','P49 豆包音乐',
   'P50 VLM','P51 GPT-3.5','P51 Vicuna','P51 U-Net','P51 DeepSeek-R1','P51 SAM 3.1',
-  'P51 Kling 4.0','P51 VGGT-Ω','P30 TracksTo4DGS','P51 HappyOyster 1.5'
+  'P51 BERT','P51 FFN','P51 FlowNet 2.0','P25 光流','P33 EBM','P33 NCSN','P51 EBM','P43 DiT',
+  'P51 全双工交互','P51 动作驱动视频生成','P51 action-conditioned video','P51 Kling 4.0','P51 VGGT-Ω','P30 TracksTo4DGS','P51 HappyOyster 1.5'
 ])assert.ok(nodes.concat(selections).some(search(query)),'Missing index term '+query);
 for(const p of tree.points){
   assert.ok(nodes.some(n=>n.id===p.id&&n.year===p.year&&n.url===p.url),'Timeline missing source for '+p.id);
@@ -295,8 +296,13 @@ for(const id of ['frameboy','martel']){
   assert.ok(tree.edges.some(e=>e.from==='atlas' && e.to===id && !e.capability && !e.related),id);
 }
 for(const [from,to,kind] of [
-  ['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
-  ['sora','sora-2','series'],['sora-2','kling4','capability'],['dit-flow','wan22','related'],
+  ['transformer','bert','series'],['bert','vit','related'],['transformer','gpt1','series'],
+  ['nst','ffn-style','series'],['flownet','flownet-2','series'],['flownet-2','fast-video-style','related'],
+  ['ffn-style','fast-video-style','related'],['video-style','fast-video-style','series'],
+  ['fast-video-style','sora','capability'],['dit-flow','sora','related'],
+  ['ebm-framework','energy-model','series'],['energy-model','ncsn','capability'],['ncsn','ddpm','related'],
+  ['diffusion-2015','ddpm','series'],['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
+  ['sora','sora-2','series'],['sora-2','veo-3-1','capability'],['dit-flow','wan22','related'],
   ['vggt','vggt-omega','series'],['vggt-omega','tracks-4dgs','related'],['4dgt','tracks-4dgs','capability'],
   ['lingbot-happyoyster','lingbot-world-2','series'],['happyoyster','oyster15','series'],
   ['genie3','sima2','related'],['cosmos-1-3','cosmos3','series'],
@@ -304,13 +310,29 @@ for(const [from,to,kind] of [
   ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
   ['dit-flow','hunyuan3d-2','related'],['hunyuan3d-2','meshy-75','capability'],
-  ['meshy-75','tripo-h35','capability'],['seedance-2','hidream-video-11','capability'],
-  ['veo-3-1','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
+  ['meshy-75','tripo-h35','capability'],['seedance-2','kling4','capability'],
+  ['kling4','hidream-video-11','capability'],['gpt4o-gemini15','gpt-image-native','series'],
   ['stable-diffusion','qwen-image-edit','capability']
 ]){
   const link=tree.edges.find(e=>e.from===from&&e.to===to);
   assert.ok(link,'Missing P51 connection '+from+' to '+to);
   assert.equal(link.capability?'capability':link.related?'related':'series',kind,from+' to '+to);
+}
+for(const [task,row] of Object.entries(tree.tasks)){
+  assert.equal(new Set(row.map(id=>milestones.get(id).y)).size,1,'Shared P51 row for '+task);
+  for(const [i,to] of row.entries())if(i){
+    assert.ok(tree.edges.some(e=>e.from===row[i-1]&&e.to===to&&e.capability&&!e.secondary),'Missing task comparison '+to);
+  }
+}
+for(const [key,ids] of Object.entries({
+  multimodal:['gpt4v','gemini','gpt4o-gemini15','gemini4-neon','gpt-63-astra'],
+  mesh:['triposr','hunyuan3d-2','meshy-75','tripo-h35'],
+  video:['sora','sora-2','veo-3-1','seedance-2','kling4','hidream-video-11'],
+  action:['genie3','lingbot-world-2','dreamer4','cosmos3','happyoyster','frameboy','oyster15'],
+  program:['matrix-game-4','hidream-a1']
+}))for(const id of ids)assert.ok(tree.tasks[key].includes(id),key+' missing '+id);
+for(const term of ['P51 动作驱动视频生成','P51 action-conditioned video generation']){
+  assert.deepEqual(nodes.filter(search(term)).map(n=>n.id).sort(),[...tree.tasks.action].sort());
 }
 assert.equal(milestones.get('gpt-63-astra').label,'GPT-6.3 Astra');
 assert.ok(tree.points.every(p=>!/blender/i.test([p.label,p.zh,p.en].join(' '))));

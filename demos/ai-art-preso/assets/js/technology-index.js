@@ -157,9 +157,9 @@
     'depth-human-vs-ai': 'megadepth-depth depth-anything',
     'cave-views': 'megadepth-depth',
     'depth-cave-and-print': 'megadepth-depth world-models-2018 v-jepa-2',
-    aerial: 'nst video-style',
+    aerial: 'nst ffn-style video-style fast-video-style',
     'deep-hallucination-video': 'nst srgan video-style flownet',
-    'hall-frames': 'video-style flownet',
+    'hall-frames': 'video-style flownet flownet-2 fast-video-style',
     'photogrammetry-limit': 'photo-tour colmap',
     sam: 'yolo mask-rcnn sam',
     'capture-views': 'photo-tour nerf 3dgs vggt sharp',
@@ -167,7 +167,7 @@
     splat: '3dgs 4dgt tracks-4dgs',
     'feedforward-3d': 'triposr tripo-das',
     'vqgan-clip-venice': 'devise clip vqgan-clip vqgan',
-    'energy-model': 'energy-model diffusion-2015 ncsn ddpm ldm stable-diffusion sdedit',
+    'energy-model': 'ebm-framework energy-model diffusion-2015 ncsn ddpm ldm stable-diffusion sdedit',
     'latent-diffusion': 'dalle-2 clip',
     'carved-rooms': 'dalle-2',
     blocks: 'ldm dalle-2 stable-diffusion dreamstudio dalle-2-outpainting',
@@ -177,7 +177,7 @@
     'multimodal-web': 'ldm cnn-lenet nst gan 3d-gan stable-diffusion controlnet-lora lora lora-sd qwen-image-edit unet sd-15 controlnet-lineart',
     'cai-guo-qiang': 'cai',
     masterpiece: 'gan stable-diffusion',
-    sora: 'sora sora-turbo hailuo-scale veo-3-1',
+    sora: 'dit-flow sora sora-turbo hailuo-scale veo-3-1',
     'deep-traffic': 'deep-traffic world-models-2018 vae cnn-lenet elman-rnn dqn dave-2',
     'world-model-def': 'genie3',
     lingbot: 'lingbot-world-2',
@@ -196,6 +196,24 @@
   for (const [slide,ids] of Object.entries(topics)) {
     for (const id of new Set(ids.split(' '))) records.get(id).pages.push(numbers.get(slide));
   }
+  // P51 compares tasks across research groups. P52 accepts the same terms in either language.
+  const taskTerms={
+    multimodal:'通用多模态 multimodal models',
+    mesh:'网格生成 物体网格 mesh generation',
+    image:'图像生成 image generation',
+    video:'视频生成 video generation',
+    action:'动作驱动视频生成 动作条件视频生成 action-conditioned video generation',
+    program:'程序模拟与视频渲染 simulation and rendering'
+  };
+  for(const [key,row] of Object.entries(window.AI_ART_LINEAGE.tasks)){
+    for(const id of row){
+      const n=records.get(id);
+      n.aliases=(n.aliases||[]).concat(taskTerms[key]);
+    }
+  }
+  for(const n of T.nodes)if(n.problem==='duplex'){
+    n.aliases=(n.aliases||[]).concat('全双工交互 full-duplex interaction');
+  }
   // Include labels and terms that are only visible on hover or inside a tab.
   const aliases = {
     'cnn-lenet':'CNN 卷积神经网络 卷积核 局部特征 共享权重 卷积明暗差 convolutional neural network shared weights',
@@ -203,7 +221,7 @@
     nst:'NST CNN 风格迁移 绘造社 DAS 新场古镇 雪城大学 喵王寺 立面 浮雕 SCI-Arc style transfer',
     'sketch-rnn':'RNN 循环神经网络 下一笔 画鸟 Magenta',
     srgan:'SR 超分辨率 GAN 超分 双三次插值对照 bicubic baseline 感知损失 perceptual loss',
-    transformer:'Attention 自注意力 注意力机制 余弦相似度 cosine similarity',
+    transformer:'FFN position-wise feed-forward network 逐位置前馈网络 Attention 自注意力 注意力机制 余弦相似度 cosine similarity',
     gan:'生成器 判别器 generator discriminator 训练集 测试集 评图课',
     dcgan:'TensorFlow 手写数字 MNIST SALT',
     cyclegan:'循环一致性损失 cycle consistency 无配对图像翻译 猫与老虎 Kinch 博斯 人间乐园',
@@ -214,7 +232,13 @@
     'megadepth-depth':'单目深度估计 相对深度 深度图 浮雕 球面位移 ZBrush Unreal Engine UE4',
     'depth-anything':'单图深度 汉堡',
     'v-jepa-2':'JEPA 视觉特征预测',
-    flownet:'双向光流 帧间位移 optical flow',
+    flownet:'双向光流 帧间位移 optical flow DIS 光流',
+    'flownet-2':'FlowNet2 FlowNet 2 光流 optical flow',
+    'ffn-style':'FFN feedforward style transfer 快速风格迁移 前馈神经网络',
+    'fast-video-style':'FFN FlowNet2 fast artistic videos 视频风格迁移 时间一致性 temporal consistency',
+    'ebm-framework':'EBM energy based learning 能量模型 能量函数',
+    ncsn:'score matching denoising score matching 得分匹配 朗之万采样 Langevin',
+    bert:'Bidirectional Encoder Representations from Transformers MLM masked language model 掩码语言模型 双向编码器 填空',
     'video-style':'Deep Hallucination 视频风格迁移 光流 时间损失 帧间一致性 航拍试验 temporal loss',
     'photo-tour':'SfM 运动恢复结构 摄影测量 Agisoft PhotoScan Metashape 视差 photogrammetry structure from motion',
     colmap:'SfM MVS 多视图立体重建 摄影测量',
@@ -228,7 +252,7 @@
     clip:'VLM 图文匹配 图文对齐 对比学习 contrastive learning',
     llava:'VLM 视觉问答 图文问答 VQA vision language model',
     'vqgan-clip':'香蕉 博物馆 安迪沃霍尔 Warhol Ruy Klein',
-    'energy-model':'EBM 能量函数 采样 木构 ImageNet',
+    'energy-model':'EBM 能量函数 朗之万采样 Langevin dynamics 木构 ImageNet',
     'diffusion-2015':'扩散模型 前向加噪 反向去噪',
     'dalle-2':'文生图 木雕卧室 枇杷树 庭院 木块 扩图 outpainting',
     'stable-diffusion':'SD 图生图 img2img image to image 木构接力 木盒 可口可乐 Masterpiece Coca-Cola 画风转场 油画质感',
