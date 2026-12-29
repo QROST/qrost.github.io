@@ -3164,6 +3164,16 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   const select=chart.locator('.lineage-problem-select');
   const faint=key=>expect(chart.locator('[data-point="'+key+'"]'));
   const route=(a,b)=>chart.locator('[data-from="'+a+'"][data-to="'+b+'"]');
+  const colors=await chart.evaluate(root=>{
+    const color=id=>getComputedStyle(root.querySelector('[data-point="'+id+'"] .lineage-circle')).stroke;
+    const tag=lane=>getComputedStyle(root.querySelector('.lineage-tag[data-lane="'+lane+'"] text')).fill;
+    return [[tag('time'),color('flownet'),color('sora')],[tag('spatial'),color('nerf'),color('3dgs')],
+      [tag('synthesis'),color('3d-gan'),color('tripo-h35'),color('atlas')]];
+  });
+  for(const row of colors)expect(new Set(row).size).toBe(1);
+  expect(new Set(colors.map(row=>row[0])).size).toBe(3);
+  await expect(chart.locator('.lineage-tag[data-lane="time"]')).toHaveText('视频与运动');
+  await expect(chart.locator('.lineage-tag').filter({hasText:'三维高斯'})).toHaveCount(0);
   await select.selectOption('recognition');
   await faint('bert').not.toHaveClass(/faint/);
   await expect(route('transformer','vit')).toHaveCount(0);
@@ -3202,6 +3212,16 @@ test('P51 filters the lineage chart by problem',async({page})=>{
     await faint(id).not.toHaveClass(/faint/);
   }
   await faint('hidream-video-11').toHaveClass(/faint/);
+  for(const [group,n,example,other,label] of [
+    ['reconstruction-3d',13,'3dgs','tripo-h35','三维重建'],['generation-3d',9,'atlas','nerf','三维生成']
+  ]){
+    await select.selectOption(group);
+    await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(n);
+    await faint(example).not.toHaveClass(/faint/);
+    await faint(other).toHaveClass(/faint/);
+    await chart.locator('[data-point="'+example+'"]').click();
+    await expect(chart.locator('.lineage-role-tag')).toContainText(label);
+  }
   await select.selectOption('depth-3d');
   for(const id of ['triposr','tripo-h35','atlas','martel'])await faint(id).not.toHaveClass(/faint/);
   await chart.locator('.lineage-range').selectOption('space');
@@ -3289,6 +3309,10 @@ test('P52 indexes related pages and all annual map options, and opens the right 
   const list=page.locator('.tl-list');
   await expect(list.locator('.tl-picks')).toHaveCount(12);
   await expect(list.locator('.tl-pick')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.selections.length));
+  for(const [term,n] of [['三维重建',13],['三维生成',9],['视频与运动',16]]){
+    await search.fill('P51 '+term);
+    await expect(list.locator('.tl-node')).toHaveCount(n);
+  }
   await search.fill('P51 动作驱动视频生成');
   await expect(list.locator('.tl-node')).toHaveCount(13);
   await search.fill('P51 FFN');

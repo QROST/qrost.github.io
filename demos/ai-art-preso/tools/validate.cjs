@@ -352,6 +352,18 @@ for(const [date,x] of recentMonths){
   const [year,month]=date.split('.').map(Number);
   assert.equal(x,firstMonth+pitch*((year-2025)*12+month-1),date);
 }
+const spatialGeneration=['3d-gan',...tree.tasks.mesh,'marble-atlas','atlas','martel'];
+const spatialReconstruction=['photo-tour','colmap','nerf','instant-ngp','dust3r','vggt','da3-base','vggt-omega',
+  '3dgs','anysplat','sharp','4dgt','tracks-4dgs'];
+for(const [branch,ids] of [['generation-3d',spatialGeneration],['reconstruction-3d',spatialReconstruction]]){
+  assert.deepEqual(tree.points.filter(p=>p.spatialTopic?.id===branch).map(p=>p.id).sort(),[...ids].sort());
+}
+for(const [terms,ids] of [
+  [['三维生成','3D generation'],spatialGeneration],[['三维重建','3D reconstruction'],spatialReconstruction],
+  [['视频与运动','Video & motion'],['flownet','flownet-2','video-style','fast-video-style',...tree.tasks.video]]
+]){
+  for(const term of terms)assert.deepEqual(nodes.filter(search('P51 '+term)).map(n=>n.id).sort(),[...ids].sort(),term);
+}
 assert.equal(tree.edges.length,160);
 assert.equal(tree.edges.filter(e=>e.secondary).length,25);
 const outgoing=new Map(tree.points.map(p=>[p.id,new Set()]));

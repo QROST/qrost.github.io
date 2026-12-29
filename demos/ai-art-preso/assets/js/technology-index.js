@@ -370,6 +370,11 @@
       n.aliases=(n.aliases||[]).concat(taskTerms[key]);
     }
   }
+  for(const p of window.AI_ART_LINEAGE.points){
+    const n=records.get(p.id);
+    if(p.spatialTopic)n.aliases=(n.aliases||[]).concat(p.spatialTopic.zh.short,p.spatialTopic.en.short);
+    if(p.lane==='time')n.aliases=(n.aliases||[]).concat('视频与运动 Video & motion');
+  }
   for(const n of T.nodes)if(n.problem==='duplex'){
     n.aliases=(n.aliases||[]).concat('全双工交互 full-duplex interaction');
   }

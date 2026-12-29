@@ -976,7 +976,7 @@
 
   page('tech-lineage','lineage',t('技术谱系   ·   1989 — 2026','Lineage   ·   1989 — 2026'),
     t('视觉、语言与世界模型的技术谱系','Vision, language and world models'),
-    t('同类任务排在一行。菱形表示有开源实现或开放权重。','Rows group tasks. Diamonds mark open code or weights.'));
+    t('颜色区分任务，菱形表示有开源实现或开放权重。','Colors group tasks. Diamonds mark open code or weights.'));
 
   page('timeline-appendix','timeline',t('附录   ·   1989 — 2026','Appendix   ·   1989 — 2026'),
     t("AI 技术年表与索引","AI timeline and index"),

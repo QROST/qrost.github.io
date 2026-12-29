@@ -319,7 +319,25 @@
   };
   const actionIds=new Set(tasks.action);
   const color = lane=>'var(--lane-'+(lane==='code'?'language':lane)+')';
-  const problemList=history.indexTopics;
+  // Classify the task demonstrated here. Meshes and Gaussians can both
+  // describe a reconstructed subject or a newly generated one.
+  const sceneModels=['marble-atlas','atlas','martel'];
+  const generation3D=new Set(['3d-gan',...tasks.mesh,...sceneModels]);
+  const spatialTopics=[
+    {id:'reconstruction-3d',lane:'spatial',posedYear:'2006',
+      zh:{short:'三维重建',question:'从照片或视频里，怎样还原拍到的物体和空间？'},
+      en:{short:'3D reconstruction',question:'How can we recover the shape of an object or scene from photos or video?'}},
+    {id:'generation-3d',lane:'synthesis',posedYear:'2016',
+      zh:{short:'三维生成',question:'怎样用文字或参考图生成三维物体，或补出画面以外的场景？'},
+      en:{short:'3D generation',question:'How can a prompt or reference image guide the creation of a 3D object or an unseen part of a scene?'}}
+  ];
+  for(const p of points){
+    if(records.get(p.id).problem==='depth-3d'){
+      p.spatialTopic=generation3D.has(p.id)?spatialTopics[1]:spatialTopics[0];
+    }
+  }
+  const tone=p=>p.spatialTopic?.lane||p.lane;
+  const problemList=history.indexTopics.flatMap(track=>track.id==='depth-3d'?[track,...spatialTopics]:[track]);
   function mount(body,en,options={}) {
     const lang=en?'en':'zh';
     const t=(zh,eng)=>en?eng:zh;
@@ -339,7 +357,11 @@
     reset.type='button';
     const problemSelect=html('select','lineage-problem-select','',bar);
     problemSelect.setAttribute('aria-label',t('按核心问题筛选','Filter by core problem'));
-    for(const [value,text] of [['all',t('全部问题','All problems')],...problemList.map(p=>[p.id,p[lang].short+' ('+p.posedYear+')'])]){
+    const videoLabel=t('视频与运动','Video & motion');
+    const videoQuestion=t('怎样估计两帧之间的位移，又怎样在视频生成时让动作连贯？',
+      'How can we estimate motion between frames and generate a video with consistent movement?');
+    const optionsByTopic=problemList.map(p=>[p.id,(p.id==='video'?videoLabel:p[lang].short)+' ('+p.posedYear+')']);
+    for(const [value,text] of [['all',t('全部问题','All problems')],...optionsByTopic]){
       const option=document.createElement('option');
       option.value=value;option.textContent=text;problemSelect.append(option);
     }
@@ -401,7 +423,7 @@
     const routeElements=edges.map(e=>{
       const a=ids.get(e.from),b=ids.get(e.to);
       const g=draw('g',{class:'lineage-route'+(e.related?' related':'')+(e.secondary?' secondary':'')+(e.capability?' capability':''),'data-from':a.id,'data-to':b.id},e.secondary?secondary:lines);
-      g.style.color=color(e.related?a.lane:b.lane);
+      g.style.color=color(tone(e.related?a:b));
       const mid=(a.x+b.x-16)/2;
       const path=e.path||(a.y===b.y?'':'C'+mid+' '+a.y+' '+mid+' '+b.y+' '+(b.x-16)+' '+b.y);
       const d='M'+a.x+' '+a.y+path+'L'+(b.x-16)+' '+b.y;
@@ -412,35 +434,48 @@
     });
     const labels=draw('g',{'aria-hidden':true},svg);
     function tag(x,y,lane,zh,eng){
-      const g=draw('g',{class:'lineage-tag'},labels);
+      const g=draw('g',{class:'lineage-tag','data-lane':lane},labels);
       g.style.color=color(lane);
       draw('line',{x1:x,x2:x+22,y1:y-6,y2:y-6,stroke:'currentColor','stroke-width':4},g);
       draw('text',{x:x+32,y},g,t(zh,eng));
+      return g;
     }
     tag(36,-219,'sound','全双工交互 · Full duplex','Full-duplex interaction');
     tag(345,-249,'sound','边说边听','Listening while speaking');
     tag(345,-189,'sound','边做边听','Listening while acting');
     tag(36,-129,'language','大语言模型 · LLM','Large language models · LLM');
     tag(36,-77,'language','视觉语言模型 · VLM','Vision-language models · VLM');
+    tag(36,-15,'time',videoLabel,videoLabel);
+    tag(36,126,'perception','图像识别与风格','Recognition & style');
     tag(36,220,'generation','对抗生成','Adversarial training');
     tag(36,359,'generation','扩散与控制','Diffusion & control');
-    tag(36,541,'spatial','三维重建','3D reconstruction');
     tag(36,715,'world','世界模型','World models');
-    tag(36,612,'spatial','三维高斯','Gaussian splatting');
-    tag(36,126,'perception','图像识别与风格','Recognition & style');
+    for(const topic of spatialTopics){
+      const y=topic.lane==='spatial'?541:285;
+      tag(36,y,topic.lane,topic.zh.short,topic.en.short);
+    }
+    // The 2025–26 detail crops the left margin. Keep its task labels in frame.
+    const detailReconstruction=tag(1020,554,'spatial','三维重建','3D reconstruction');
     const tips=[
       [650,-189,'拖动标题时说「再往左一点」，助手能接着改。','Say “a little farther left” while the assistant is moving a title.'],
       [650,-249,'模型说话时，也能听见你插话。','The model can listen even while it speaks.'],
       [390,-129,'预测下一个词 → 读示例 → 多轮对话','Next-token prediction → examples → dialogue'],
       [390,-77,'匹配图文 → 看图问答 → 语音交互','Match captions → answer questions → talk'],
-      [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels'],[742,278,'无配对转换','Unpaired translation'],
+      [681,172,'超分辨率','Upscaling'],[675,219,'体素生成','Voxels','synthesis'],[742,278,'无配对转换','Unpaired translation'],
       [773,246,'大规模训练','Scaling up'],[1182,301,'线稿控制','Line control'],[1121,160,'小样本适配','Adaptation'],
-      [1610,-148,'通用多模态','Multimodal'],[1420,421,'视频生成','Video generation'],[1630,271,'网格生成','Mesh generation'],
+      [1610,-148,'通用多模态','Multimodal'],[1420,421,'视频生成','Video generation','time'],
+      [1580,271,'三维生成 · 网格','3D generation · Meshes','synthesis'],[1928,644,'三维生成 · 场景','3D generation · Scenes','synthesis'],
       [969,653,'看图执行动作','Vision to action'],[920,704,'预测特征','Feature prediction'],
       [1030,790,'动作驱动视频生成','Action-conditioned video'],[1670,881,'程序模拟与视频渲染','Simulation and rendering'],
       [920,953,'在模拟中学习','Learning in simulation']
     ];
-    for(const [x,y,zh,eng] of tips)if(zh)draw('text',{x,y,class:'lineage-hint'},labels,t(zh,eng));
+    for(const [x,y,zh,eng,lane] of tips){
+      const hint=draw('text',{x,y,class:'lineage-hint'},labels,t(zh,eng));
+      if(lane){
+        hint.dataset.lane=lane;
+        hint.style.fill=color(lane);
+      }
+    }
     const buttons=draw('g',{},svg);
     let selected=null;
     const controls=points.map(p=>{
@@ -448,7 +483,7 @@
       const marker=record.implementation?t(' · 开源实现',' · Open code'):record.release?t(' · 开放权重',' · Open weights'):'';
       const g=draw('g',{class:'lineage-point'+(open?' with-open':''),role:'button',tabindex:0,'data-point':p.id,
         'aria-pressed':false,'aria-label':p.date+' · '+name+marker+'。'+p[lang]},buttons);
-      g.style.setProperty('--tone',color(p.lane));
+      g.style.setProperty('--tone',color(tone(p)));
       if(open){
         draw('path',{d:'M'+p.x+' '+(p.y-11)+'l11 11 -11 11 -11 -11z',class:'lineage-circle'},g);
       }else draw('circle',{r:9,cx:p.x,cy:p.y,class:'lineage-circle'},g);
@@ -516,7 +551,8 @@
       for(const child of labels.children){
         const text=child.querySelector('text')||child;
         const x=+text.getAttribute('x'),y=+text.getAttribute('y');
-        child.setAttribute('display',x>=left&&x<right-110&&y>=top+17&&y<limit?'inline':'none');
+        const within=x>=left&&x<right-110&&y>=top+17&&y<limit;
+        child.setAttribute('display',within&&(child!==detailReconstruction||name==='space')?'inline':'none');
       }
       controls.forEach((g,i)=>{
         const show=visiblePoints.has(points[i].id);
@@ -528,6 +564,10 @@
     function paint(keep,routes,mode){
       const picked=!!mode;
       wrap.classList.toggle('picked',picked);
+      const lanes=new Set(points.filter(p=>keep.has(p.id)).map(tone));
+      for(const tag of labels.querySelectorAll('[data-lane]')){
+        tag.classList.toggle('highlight',picked&&lanes.has(tag.dataset.lane));
+      }
       legend.hidden=picked;credit.hidden=mode!=='node';download.hidden=true;
       repo.hidden=true;
       openButton.setAttribute('aria-pressed',String(openOnly));
@@ -576,10 +616,13 @@
       if(options.onProblemChange)options.onProblemChange('all');
       if(id){
         const p=ids.get(id),record=records.get(id);
-        const track=problemList.find(item=>item.id===record.problem);
+        const track=p.spatialTopic||problemList.find(item=>item.id===record.problem);
         html('strong','',p.date+' · '+label(p),detail);
         if(actionIds.has(id))html('span','lineage-role-tag',t('动作驱动视频生成','Action-conditioned video'),detail);
-        else if(track)html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+track[lang].short,detail);
+        else if(track){
+          const task=p.lane==='time'&&!tasks.video.includes(id)?videoLabel:track[lang].short;
+          html('span','lineage-role-tag',(record.role==='origin'?t('问题提出','Origin'):t('优化演进','Iteration'))+' · '+task,detail);
+        }
         detail.append(document.createTextNode(p[en?'en':'zh']));
         credit.href=p.url;
         const {release,implementation}=record;
@@ -610,7 +653,7 @@
       selected=null;
       problemSelect.value=problem;
       const keep=new Set(),routes=new Set();
-      points.forEach(p=>{if(records.get(p.id).problem===problem)keep.add(p.id);});
+      points.forEach(p=>{if(records.get(p.id).problem===problem||p.spatialTopic?.id===problem)keep.add(p.id);});
       // These branches also address a second question in the lecture.
       if(problem==='recognition')for(const key of ['bert','clip'])keep.add(key);
       if(problem==='image-gen')keep.add('unet');
@@ -619,7 +662,7 @@
       if(problem==='text-to-image')for(const key of tasks.image)keep.add(key);
       if(problem==='control')for(const key of ['gan','stable-diffusion'])keep.add(key);
       if(problem==='video')for(const key of ['nst','ffn-style','dit-flow'])keep.add(key);
-      if(problem==='world')for(const key of ['marble-atlas','atlas','martel'])keep.add(key);
+      if(problem==='world')for(const key of sceneModels)keep.add(key);
       if(problem==='depth-3d')keep.add('frameboy');
       edges.forEach((edge,i)=>{if(keep.has(edge.from)&&keep.has(edge.to))routes.add(i);});
       if(keep.size<=2){
@@ -635,8 +678,8 @@
       if(range.value!=='all'&&(!matches.some(id=>visiblePoints.has(id))||
         (!manualView&&range.value!=='roots'&&matches.some(id=>ids.get(id).year>=2025&&!visiblePoints.has(id)))))setView('all');
       paint(keep,routes,'problem');
-      html('strong','',track.posedYear+' · '+track[lang].short,detail);
-      detail.append(document.createTextNode(track[lang].question));
+      html('strong','',track.posedYear+' · '+(problem==='video'?videoLabel:track[lang].short),detail);
+      detail.append(document.createTextNode(problem==='video'?videoQuestion:track[lang].question));
       credit.removeAttribute('href');
       if(options.onProblemChange)options.onProblemChange(problem);
     }
