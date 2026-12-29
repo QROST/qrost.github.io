@@ -215,6 +215,7 @@ for(const s of slides){
 const tree=window.AI_ART_LINEAGE;
 const milestones=new Map(tree.points.map(p=>[p.id,p]));
 assert.equal(milestones.size,tree.points.length);
+assert.deepEqual(nodes.filter(n=>n.pages.includes(51)).map(n=>n.id).sort(),[...milestones.keys()].sort());
 const {search,selections}=window.AI_ART_PRESO_TIMELINE;
 const releases=nodes.filter(n=>n.release);
 for(const n of releases){
@@ -259,6 +260,24 @@ for(const term of ['全双工','full-duplex','full duplex']){
   assert.deepEqual(nodes.filter(search(term)).map(n=>n.id).sort(),[...duplexIds].sort(),term);
 }
 assert.ok(nodes.find(n=>n.id==='skydive').pages.includes(49));
+assert.deepEqual(nodes.filter(search('P51 full duplex')).map(n=>n.id).sort(),[...duplexIds].sort());
+assert.ok(nodes.find(n=>n.id==='skydive-neo').release.weights.endsWith('/Skywalker0410/Skydive-Neo'));
+for(const label of ['CNN 1989','YOLO 2015','DeViSE 2013','VQGAN+CLIP 2021','FlowNet 2015','World Models 2018']){
+  assert.ok(nodes.some(search('P50 '+label)),label);
+}
+for(const n of nodes.filter(n=>n.pages.includes(49))){
+  const era=byId.get('multimodal-paths').zh.eras.find(item=>item.year===n.mapTarget.year);
+  assert.ok(era&&(!n.mapTarget.example||era.pair?.length===2),'P49 missing target '+n.id);
+}
+for(const id of ['lora','lora-sd','nerf','3dgs','dalle-2','dreamfusion','instant-ngp','dust3r','gemini15','triposr','trellis',
+  'gpt4o-gemini15','marble-atlas','gpt-63-astra','hidream-video-11','genie4','lingbot-world-2','atlas','tripo-h35','martel']){
+  assert.ok(nodes.find(n=>n.id===id).pages.includes(49),'Missing P49 link for '+id);
+}
+for(const [term,expected] of [
+  ['P49 lora',['lora','lora-sd']], ['P49 摄影 LoRA',['lora-sd']],['P51 SAM',['sam','sam2','sa2va','sam3','sam31']],
+  ['P51 DiT',['dit-flow','sora','hunyuan3d-2','seedance-1','rae']], ['P11 SR',['srgan','swinir','art-sr']],
+  ['P49 SR',['triposr','TripoSR']],['P51 开放权重',releases.map(n=>n.id)]
+]) assert.deepEqual(nodes.concat(selections).filter(search(term)).map(n=>n.id||n.name).sort(),expected.sort(),term);
 assert.ok(nodes.filter(n=>n.problem==='duplex').every(n=>n.lane==='sound'));
 // Keep the film in Refik Anadol's gallery, outside the technical timeline.
 for(const lang of ['zh','en']){
@@ -289,12 +308,21 @@ for(const p of tree.points){
   assert.ok(lanes.some(l=>l.id===p.lane),p.id);
   assert.ok(tree.edges.some(e=>e.from===p.id||e.to===p.id),'Isolated point '+p.id);
 }
-// A date always occupies the same column, even across different branches.
-const recentMonths=new Map();
+// Two points in one month on one row straddle the tick. All other points sit on the tick.
+const recentMonths=new Map(),rowsByMonth=new Map();
 for(const p of tree.points.filter(p=>p.year>=2025)){
   assert.match(p.date,/^202[56]\.(0[1-9]|1[0-2])$/);
-  if(recentMonths.has(p.date))assert.equal(p.x,recentMonths.get(p.date),p.id);
-  recentMonths.set(p.date,p.x);
+  const row=p.date+'@'+p.y;
+  if(!rowsByMonth.has(row))rowsByMonth.set(row,[]);
+  rowsByMonth.get(row).push(p);
+}
+for(const pair of rowsByMonth.values()){
+  const date=pair[0].date;
+  assert.ok(pair.length<=2,date+' crowding');
+  if(pair.length===2)assert.equal(Math.abs(pair[0].x-pair[1].x),28,date+' same-month separation');
+  const x=pair.reduce((sum,p)=>sum+p.x,0)/pair.length;
+  if(recentMonths.has(date))assert.equal(x,recentMonths.get(date),date);
+  recentMonths.set(date,x);
 }
 const firstMonth=recentMonths.get('2025.01'),pitch=recentMonths.get('2026.01')-recentMonths.get('2025.12');
 assert.ok(pitch>0);
@@ -305,7 +333,8 @@ for(const [date,x] of recentMonths){
 for(const e of tree.edges){
   const a=milestones.get(e.from), b=milestones.get(e.to);
   assert.ok(a && b && a.x<b.x && (a.year<b.year ||
-    (a.year===b.year && /^\d{4}\.\d{2}$/.test(a.date) && /^\d{4}\.\d{2}$/.test(b.date) && a.date<b.date)),
+    (a.year===b.year && /^\d{4}\.\d{2}$/.test(a.date) && /^\d{4}\.\d{2}$/.test(b.date) &&
+      (a.date<b.date || (a.date===b.date&&a.year>=2025&&e.capability&&a.y===b.y)))),
     'Invalid chronological connection '+e.from+' to '+e.to);
 }
 for(const id of ['frameboy','martel']){
@@ -317,11 +346,13 @@ for(const [from,to,kind] of [
   ['ffn-style','fast-video-style','related'],['video-style','fast-video-style','series'],
   ['fast-video-style','sora','capability'],['dit-flow','sora','related'],
   ['ebm-framework','energy-model','series'],['energy-model','ncsn','capability'],['ncsn','ddpm','related'],
-  ['diffusion-2015','ddpm','series'],['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
+  ['unet','ddpm','related'],['diffusion-2015','ddpm','series'],['o3','codex-agent','related'],['sam2','sam3','series'],['sam3','sam31','series'],
   ['sora','sora-2','series'],['sora-2','veo-3-1','capability'],['dit-flow','wan22','related'],
   ['vggt','vggt-omega','series'],['vggt-omega','tracks-4dgs','related'],['4dgt','tracks-4dgs','capability'],
   ['lingbot-happyoyster','lingbot-world-2','series'],['happyoyster','oyster15','series'],
   ['genie3','sima2','related'],['cosmos-1-3','cosmos3','series'],
+  ['moshi','freeze-omni','capability'],['skydive','skydive-neo','capability'],
+  ['matrix-game-2','matrix-game-3','series'],['matrix-game-3','matrix-game-4','series'],
   ['moshi','personaplex','series'],['moshi','gpt-live','capability'],['gpt-live','gpt-live-12','series'],
   ['ellsa','skydive','capability'],['minicpm-o-45','gpt-live-12','capability'],
   ['dit-flow','seedance-1','related'],['seedance-1','seedance-2','series'],
@@ -346,7 +377,7 @@ for(const [key,ids] of Object.entries({
   multimodal:['gpt4v','gemini','gpt4o-gemini15','gemini4-neon','gpt-63-astra'],
   mesh:['triposr','hunyuan3d-2','meshy-75','tripo-h35'],
   video:['sora','sora-2','veo-3-1','seedance-2','kling4','hidream-video-11'],
-  action:['genie3','lingbot-world-2','dreamer4','cosmos3','happyoyster','frameboy','oyster15'],
+  action:['genie3','matrix-game-2','matrix-game-3','lingbot-world-2','dreamer4','cosmos3','happyoyster','frameboy','oyster15'],
   program:['matrix-game-4','hidream-a1']
 }))for(const id of ids)assert.ok(tree.tasks[key].includes(id),key+' missing '+id);
 for(const term of ['P51 动作驱动视频生成','P51 action-conditioned video generation']){

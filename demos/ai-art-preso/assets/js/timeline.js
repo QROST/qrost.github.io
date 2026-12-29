@@ -81,6 +81,13 @@
         en: { name: 'FlowNet', summary: 'A convolutional network takes two frames and estimates the direction and distance each pixel moves.', delta: 'Follow the doorway on P25. The interpolation on P17 uses a different optical flow algorithm, DIS.' }
       },
       {
+        id: 'unet', year: 2015, date: '2015.05', lane: 'perception', org: 'Ronneberger, Fischer & Brox',
+        key: false, studioWork: false, url: 'https://arxiv.org/abs/1505.04597',
+        zh: { name: 'U-Net（图像分割网络）', summary: '先缩小画面看整体，再逐层放大，把前面保留的边缘细节接回来。最早用来勾出显微照片里的细胞。', delta: 'DDPM 和 Stable Diffusion 1.5 用类似的结构预测噪声。图书馆实验把摄影 LoRA 训练在这部分网络上。' },
+        en: { name: 'U-Net (image segmentation)', summary: 'The network reduces resolution to see the whole image, then restores detail through connections to earlier layers. It first traced cells in microscope images.', delta: 'DDPM and Stable Diffusion 1.5 use related networks to predict noise. The library study trained a photography LoRA on that part of the model.' },
+        aliases: ['U-Net','UNet','U Net','跳跃连接','skip connections','语义分割','去噪网络']
+      },
+      {
         id: 'yolo', year: 2015, date: '2015.06', lane: 'perception', org: 'Redmon et al.',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/1506.02640',
         zh: { name: 'YOLO（实时目标检测）', summary: '单次前馈即可完成场景对象定位与分类。', delta: '物体框标出大致位置，边界仍需细化。' },
@@ -532,7 +539,7 @@
       {
         id: 'cosmos-1-3', year: 2025, date: '2025.01', lane: 'world', org: 'NVIDIA',
         key: true, studioWork: false, url: 'https://arxiv.org/abs/2501.03575',
-        zh: { name: 'Cosmos（世界模型平台）', summary: '给定镜头移动的方向，预测换个角度会看到什么。机器人做出动作后，也可以预测下一帧。', delta: '设计无人车场景时，可以比较不同天气下的能见度。' },
+        zh: { name: 'Cosmos（世界模型平台）', summary: '用相机轨迹或机器人动作微调后，模型可以预测镜头转动、机械臂伸出时的下一帧。', delta: '设计无人车场景时，可以比较不同天气下的能见度。' },
         en: { name: 'Cosmos', summary: 'Move the virtual camera or give a robot an action. A fine-tuned model predicts the next view.', delta: 'Compare visibility in simulated driving scenes under different weather conditions.' }
       },
       {
@@ -649,6 +656,13 @@
         key: true, studioWork: false, url: 'https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/',
         zh: { name: 'Genie 3（交互漫游）', summary: '研究演示中，用户可在文字生成的环境里实时改变行进方向。', delta: '走过拐角再折返，看看之前的物体还在不在。' },
         en: { name: 'Genie 3', summary: 'Users navigate a world generated from text in this research demo.', delta: 'Turn a corner and return. Which objects are still there?' }
+      },
+      {
+        id: 'matrix-game-2', year: 2025, date: '2025.08', lane: 'world', org: 'Skywork AI',
+        key: false, studioWork: false, url: 'https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-2',
+        zh: { name: 'Matrix-Game 2.0（键鼠控制）', summary: '给一张起始图，按键前进、用鼠标转头，模型跟着操作生成接下来的画面。', delta: '同一张起始图，先试左转，再试右转。比较两个方向出现的空间。' },
+        en: { name: 'Matrix-Game 2.0 (keyboard and mouse)', summary: 'Start with one image. Press a key to walk and move the mouse to turn as the model generates the next frames.', delta: 'Start from the same picture twice. Compare the views after turning left and right.' },
+        aliases: ['Matrix Game 2 键鼠交互 interactive video']
       },
       {
         id: 'qwen-image', year: 2025, date: '2025.08', lane: 'generation', org: 'Qwen · Alibaba',
@@ -829,6 +843,13 @@
         aliases: ['LTX 2.3 同步音画 蒸馏']
       },
       {
+        id: 'matrix-game-3', year: 2026, date: '2026.03', lane: 'world', org: 'Skywork AI',
+        key: false, studioWork: false, url: 'https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3',
+        zh: { name: 'Matrix-Game 3.0（视角记忆）', summary: '走出一间屋子再折返，模型根据相机位置找回之前的画面，帮助它记住门窗的位置。', delta: '这里的实验是回到同一处，检查转身后再出现的物体有没有变化。' },
+        en: { name: 'Matrix-Game 3.0 (camera-aware memory)', summary: 'Leave a room and return. The model uses the camera pose to recall earlier views and keep features such as windows in place.', delta: 'Revisit a known viewpoint and look for objects that changed while out of sight.' },
+        aliases: ['Matrix Game 3 长时记忆 long-horizon memory']
+      },
+      {
         id: 'happyoyster', year: 2026, date: '2026.04', lane: 'world', org: 'Alibaba',
         key: false, studioWork: false, url: 'https://www.alibabacloud.com/blog/alibaba-launches-happyoyster-a-world-model-product-for-real-time-immersive-creation-and-interaction_603048',
         zh: { name: 'HappyOyster（漫游和导演模式）', summary: '用户可在场景中漫游，也可以在视频生成时调整情节。', delta: '比较控制视角和安排事件各自能改变什么。' },
@@ -986,9 +1007,9 @@
       {
         id: 'skydive-neo', year: 2026, date: '2026.12', lane: 'sound', org: 'Qize Yu et al.',
         key: false, studioWork: false, url: 'https://arxiv.org/abs/2612.36607',
-        zh: { name: 'Skydive-Neo（开源全双工桌面操作研究）', summary: '另一支研究团队让模型持续接收声音和屏幕画面，同时执行点击或输入。', delta: '这项独立研究保留语音中的停顿和重音，用来帮助模型理解操作指令。' },
-        en: { name: 'Skydive-Neo (open-source full-duplex computer use)', summary: 'An independent research team built an agent that continues to process speech and screen updates as it clicks or types.', delta: 'Its audio representation retains pauses and emphasis that can help guide a desktop action.' },
-        aliases: ['语音智能体','GUI agent','voice computer-use agent','CUA']
+        zh: { name: 'Skydive-Neo（全双工桌面操作）', summary: '另一支研究团队让模型持续接收声音和屏幕画面，同时执行点击或输入。', delta: '语音里的停顿和重音也能帮助理解指令。OSS 版提供完整推理权重，作者示例使用两张 80 GB 级显卡。' },
+        en: { name: 'Skydive-Neo (full-duplex computer use)', summary: 'An independent research team built an agent that continues to process speech and screen updates as it clicks or types.', delta: 'Pauses and emphasis help guide an action. The OSS version provides complete inference weights. The authors show a setup with two 80 GB-class GPUs.' },
+        aliases: ['Skydive-Neo-OSS','语音智能体','GUI agent','voice computer-use agent','CUA']
       },
       {
         id: 'martel', year: 2026, date: '2026.12', lane: 'spatial', org: 'World Labs',
@@ -1119,14 +1140,14 @@
   const tracks = {
     duplex: 'moshi:o freeze-omni:e ellsa:e personaplex:e minicpm-o-45:e gpt-live:e skydive:e gpt-live-12:e skydive-neo:e',
     recognition: 'cnn-lenet:o lenet5:e alexnet:o vgg:e transformer:o vit:o siglip2:e',
-    segmentation: 'yolo:o mask-rcnn:o sam:o sam2:e* sa2va:e* sam3:e* sam31:e*',
+    segmentation: 'unet:o yolo:o mask-rcnn:o sam:o sam2:e* sa2va:e* sam3:e* sam31:e*',
     'image-gen': 'ebm-framework:e vae:o gan:o diffusion-2015:o deepdream:o nst:o dcgan:e ffn-style:e srgan:o sketch-rnn:e archive-dreaming:e vqvae:o biggan:e stylegan:e energy-model:e ncsn:e ddpm:e ldm:e flow-matching:e moma-unsupervised:e dit-flow:e cai:e rae:e',
     'image-to-text': 'devise:o gpt1:e bert:e gpt2:e gpt3:e clip:o chatgpt-flamingo:o chatgpt:e llava:e gpt4v:e gemini:e gemini15:e gpt4o-gemini15:e project-astra:e gpt-63-astra:e deepseek-r1:e o3:e qwen3-vl:e qwen38:e gemini4-neon:e',
     'text-to-image': 'vqgan-clip:o dalle-2:e stable-diffusion:e gpt-image-native:e qwen-image:e qwen-image-edit:e nano-pro:e flux-klein:e images-2:e',
     control: 'pix2pix:o cyclegan:o lora:o lora-sd:e controlnet-lora:o codex-agent:e qwen-coder-next:e qwen-layered:e nano-3:e',
     'depth-3d': 'photo-tour:o* colmap:e* 3d-gan:o pointnet:o megadepth-depth:o deepsdf:o nerf:o* instant-ngp:e* dreamfusion:o* 3dgs:e* lrm-dust3r:o* dust3r:e* depth-anything:e triposr:e* trellis:e* hunyuan3d-2:e* vggt:e* marble-atlas:e* atlas:e* meshy-75:e* tripo-h35:e* martel:e* anysplat:e* 4dgt:e* sharp:e* vggt-omega:e* tracks-4dgs:e* da3-base:e* trellis-2:e*',
     video: 'flownet:o* video-style:o* flownet-2:e* fast-video-style:e* imagen-video:o* sora:o* diffusion-forcing:e* seedance-1:e* veo-3-1:e* seedance-2:e* hidream-video-11:e* wan22:e* sora-2:e* kling4:e* wan21:e* hyvideo15:e* ltx23:e* minimax-h3:e*',
-    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* smolvla:e* sima2:e* oyster15:e*'
+    world: 'deep-traffic:e world-models-2018:o* muzero:e* muzero-dreamer:o* rt2-vla:o* v-jepa:o* genie-1-3:o* cosmos-1-3:e* v-jepa-2:e* genie3:e* matrix-game-2:e* dreamer4:e* lingbot-happyoyster:e* leworldmodel:e* matrix-game-3:e* happyoyster:e* cosmos3:e* lingbot-world-2:e* astra-blender:o* hybrid-programmable:o* matrix-game-4:e* genie4:e* frameboy:e* hidream-a1:e* gemini-robotics:e* smolvla:e* sima2:e* oyster15:e*'
   };
   const records = new Map(T.nodes.map(n => [n.id, n]));
   for (const [problem, list] of Object.entries(tracks)) {

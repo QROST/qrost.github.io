@@ -38,12 +38,6 @@
       zh:{"name":"GoogLeNet（Inception）","summary":"同一块图像经过不同大小的卷积核，网络把各个尺度的特征合在一起。","delta":"Google 的 DeepDream 示例用这个识别网络放大画面里的特征。"},
       en:{"name":"GoogLeNet (Inception)","summary":"Parallel filters of different sizes let the network combine features at several scales.","delta":"Google’s DeepDream example uses this classifier to amplify features in a picture."},
       aliases:["Inception v1","Inceptionism","DeepDream","CNN","卷积神经网络","多尺度卷积"] },
-    { id:"unet", date:"2015.05", year:2015, lane:"perception", problem:"segmentation", role:"origin",
-      org:"Ronneberger, Fischer & Brox", studioWork:false, consistency:false,
-      url:"https://arxiv.org/abs/1505.04597",
-      zh:{"name":"U-Net（图像分割网络）","summary":"先缩小画面看整体，再逐层放大，把前面保留的边缘细节接回来。最早用来勾出显微照片里的细胞。","delta":"Stable Diffusion 1.5 用类似的结构预测噪声。图书馆实验把摄影 LoRA 训练在这部分网络上。"},
-      en:{"name":"U-Net (image segmentation)","summary":"The network reduces resolution to see the whole image, then restores detail through connections to earlier layers. It first traced cells in microscope images.","delta":"Stable Diffusion 1.5 uses a related network to predict noise. The library study trained a photography LoRA on that part of the model."},
-      aliases:["U-Net","UNet","U Net","跳跃连接","skip connections","语义分割","去噪网络"] },
     { id:"dave-2", date:"2016.04", year:2016, lane:"world", problem:"world", role:"evolve",
       org:"Bojarski et al. / NVIDIA", studioWork:false, consistency:false,
       url:"https://arxiv.org/abs/1604.07316",
@@ -183,18 +177,31 @@
     lingbot: 'lingbot-world-2',
     'world-model-tracks': 'happyoyster genie4 atlas',
     'astra-blender': 'astra-blender codex-agent',
-    'multimodal-paths': 'minimax-h3 nst controlnet-lora astra-blender photo-tour controlnet-lineart codex-agent hunyuan3d-2 seedance-1 meshy-75 gpt-image-native skydive gemini4-neon nano-3 4dgt vggt anysplat sharp tracks-4dgs',
+    'multimodal-paths': [
+      'nst photo-tour controlnet-lora controlnet-lineart lora lora-sd astra-blender',
+      'nerf dalle-2 dreamfusion instant-ngp dust3r 3dgs triposr gemini15 trellis',
+      'gpt4o-gemini15 codex-agent hunyuan3d-2 seedance-1 gpt-image-native 4dgt vggt anysplat sharp marble-atlas',
+      'skydive gemini4-neon gpt-63-astra nano-3 minimax-h3 hidream-video-11 lingbot-world-2 genie4',
+      'atlas meshy-75 tripo-h35 martel tracks-4dgs'
+    ].join(' '),
     'problem-map': [
       'machine-learning cnn-lenet max-pooling alexnet vgg vit yolo mask-rcnn sam sam2',
       'deepdream sketch-rnn nst srgan swinir art-sr gan dcgan archive-dreaming moma-unsupervised biggan ganbreeder energy-model ddpm ldm dit-flow cai',
       'devise clip gpt4v gpt4o-gemini15 vqgan vqgan-clip dalle-2-outpainting sdedit controlnet-lineart dalle-2 stable-diffusion gpt-image-native pix2pix cyclegan controlnet-lora lora lora-sd qwen-image-edit',
       'photo-tour 3d-gan megadepth-depth nerf 3dgs triposr tripo-das hailuo-scale veo-3-1 video-style flownet sora deep-traffic world-models-2018 muzero-dreamer genie-1-3 genie3 genie4 lingbot-world-2 happyoyster astra-blender'
     ].join(' '),
-    'tech-lineage': window.AI_ART_LINEAGE.points.map(p=>p.id).concat('unet').join(' ')
+    'tech-lineage': window.AI_ART_LINEAGE.points.map(p=>p.id).join(' ')
   };
   for (const n of T.nodes) n.pages = [];
   for (const [slide,ids] of Object.entries(topics)) {
     for (const id of new Set(ids.split(' '))) records.get(id).pages.push(numbers.get(slide));
+  }
+  // Map examples have their own dates. A paper may predate the work shown in class.
+  const examplesByYear={'2018':['nst'],'2023':['lora','lora-sd','controlnet-lora','controlnet-lineart'],'2026':['astra-blender']};
+  for(const n of T.nodes.filter(n=>n.pages.includes(numbers.get(map.id)))){
+    const example=Object.keys(examplesByYear).find(year=>examplesByYear[year].includes(n.id));
+    const edition={'photo-tour':'Pre','gpt4o-gemini15':'2025'}[n.id];
+    n.mapTarget={year:example||edition||String(n.year),example:!!example};
   }
   // Curated inference releases, not a closed/open classification. License refers to the listed weights.
   // The date on the timeline may be earlier than the release of the inference package.
@@ -214,6 +221,10 @@
   release('personaplex','NVIDIA/personaplex','nvidia/personaplex-7b-v1','NVIDIA Open Model',
     ['需登录并同意许可','Sign in and accept terms']);
   release('minicpm-o-45','OpenBMB/MiniCPM-o','openbmb/MiniCPM-o-4_5',Apache);
+  release('skydive-neo','Skywalker-yqz/Skydive-Neo','Skywalker0410/Skydive-Neo',
+    ['OSS 版自有贡献 · CC0-1.0','OSS original contributions · CC0-1.0'],
+    ['上游权重另有许可，Internal 版另需授权','Upstream terms apply. Internal requires separate access.'],
+    'https://github.com/Skywalker-yqz/Skydive-Neo/blob/main/LICENSES.md');
   release('deepseek-r1','deepseek-ai/DeepSeek-V3/blob/main/inference/generate.py','deepseek-ai/DeepSeek-R1','MIT',
     ['原版 R1，蒸馏版另计','Original R1. Distilled variants differ.']);
   release('qwen3-vl','QwenLM/Qwen3-VL','Qwen/Qwen3-VL-32B-Instruct',Apache);
@@ -256,14 +267,17 @@
   // Robotics and world models
   release('smolvla','huggingface/lerobot/tree/main/src/lerobot/policies/smolvla','lerobot/smolvla_base',Apache);
   release('v-jepa-2','facebookresearch/vjepa2','facebook/vjepa2-vitl-fpc64-256','MIT',
-    ['ViT-L 视频编码器','ViT-L video encoder']);
+    ['ViT-L 视频编码器 · 动作条件预测另用基于 ViT-g 的 2-AC','ViT-L encoder · action conditioning uses the separate ViT-g based 2-AC']);
   release('leworldmodel','lucas-maes/le-wm','quentinll/lewm-pusht','MIT',['PushT 环境','PushT environment']);
-  release('cosmos-1-3','nvidia-cosmos/cosmos-predict1','nvidia/Cosmos-Predict1-7B-Video2World','NVIDIA Open Model');
+  release('cosmos-1-3','nvidia-cosmos/cosmos-predict1','nvidia/Cosmos-Predict1-7B-Video2World','NVIDIA Open Model',
+    ['7B Video2World 输入为文字加图片或视频','7B Video2World takes text plus images or video']);
   release('cosmos3','NVIDIA/cosmos','nvidia/Cosmos3-Nano','OpenMDW 1.1');
   release('lingbot-happyoyster','robbyant/lingbot-world','robbyant/lingbot-world-base-act-preview',Apache,
-    ['动作控制预览版','Action-control preview']);
+    ['动作控制预览版 · 3 月发布权重，4 月发布推理脚本','Action preview · weights in March, inference script in April']);
   release('lingbot-world-2','robbyant/lingbot-world-v2','robbyant/lingbot-world-v2-14b-causal-fast','CC BY-NC-SA 4.0',
     ['非商用 · 14B 推理版','Noncommercial · 14B inference']);
+  release('matrix-game-2','SkyworkAI/Matrix-Game/tree/main/Matrix-Game-2','Skywork/Matrix-Game-2.0','MIT');
+  release('matrix-game-3','SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3','Skywork/Matrix-Game-3.0',Apache);
   release('matrix-game-4','SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4','Skywork/Matrix-Game-4.0',Apache,
     ['场景权重，游戏素材另有许可','Scene weights. Game assets have separate terms.']);
 
@@ -287,7 +301,7 @@
   }
   // Include labels and terms that are only visible on hover or inside a tab.
   const aliases = {
-    'cnn-lenet':'CNN 卷积神经网络 卷积核 局部特征 共享权重 卷积明暗差 convolutional neural network shared weights',
+    'cnn-lenet':'CNN 1989 卷积神经网络 卷积核 局部特征 共享权重 卷积明暗差 convolutional neural network shared weights',
     deepdream:'Inceptionism 特征放大 深度梦境',
     nst:'NST CNN 风格迁移 绘造社 DAS 新场古镇 雪城大学 喵王寺 立面 浮雕 SCI-Arc style transfer',
     'sketch-rnn':'RNN 循环神经网络 下一笔 画鸟 Magenta',
@@ -303,7 +317,7 @@
     'megadepth-depth':'单目深度估计 相对深度 深度图 浮雕 球面位移 ZBrush Unreal Engine UE4',
     'depth-anything':'单图深度 汉堡',
     'v-jepa-2':'JEPA 视觉特征预测',
-    flownet:'双向光流 帧间位移 optical flow DIS 光流',
+    flownet:'FlowNet 2015 双向光流 帧间位移 optical flow DIS 光流',
     'flownet-2':'FlowNet2 FlowNet 2 光流 optical flow',
     'ffn-style':'FFN feedforward style transfer 快速风格迁移 前馈神经网络',
     'fast-video-style':'FFN FlowNet2 fast artistic videos 视频风格迁移 时间一致性 temporal consistency',
@@ -313,29 +327,30 @@
     'video-style':'Deep Hallucination 视频风格迁移 光流 时间损失 帧间一致性 航拍试验 temporal loss',
     'photo-tour':'SfM 运动恢复结构 摄影测量 Agisoft PhotoScan Metashape 视差 photogrammetry structure from motion',
     colmap:'SfM MVS 多视图立体重建 摄影测量',
-    yolo:'目标检测 bounding box 误认飞人',
+    yolo:'YOLO 2015 目标检测 bounding box 误认飞人',
     sam:'提示式分割 遮挡 抠图 segment anything',
     sam2:'跨帧记忆与追踪 视频分割 tracking',
     nerf:'神经辐射场 新视角合成 多视图一致性 novel view synthesis',
     '3dgs':'三维高斯泼溅 高斯溅射 新视角合成 环拍 移动的猫 多视图一致性 gaussian splatting',
     'instant-ngp':'多分辨率哈希网格 multiresolution hash grid',
     vqvae:'离散码本 codebook', vit:'图块注意力 patch attention',
+    devise:'DeViSE 2013',
     clip:'VLM 图文匹配 图文对齐 对比学习 contrastive learning',
     llava:'VLM 视觉问答 图文问答 VQA vision language model',
-    'vqgan-clip':'香蕉 博物馆 安迪沃霍尔 Warhol Ruy Klein',
+    'vqgan-clip':'VQGAN+CLIP 2021 香蕉 博物馆 安迪沃霍尔 Warhol Ruy Klein',
     'energy-model':'EBM 能量函数 朗之万采样 Langevin dynamics 木构 ImageNet',
     'diffusion-2015':'扩散模型 前向加噪 反向去噪',
     'dalle-2':'文生图 木雕卧室 枇杷树 庭院 木块 扩图 outpainting',
     'stable-diffusion':'SD 图生图 img2img image to image 木构接力 木盒 可口可乐 Masterpiece Coca-Cola 画风转场 油画质感',
     'controlnet-lora':'线稿引导 LineArt 轮廓控制 图书馆',
     lora:'低秩微调 冻结底座 low rank adaptation',
-    'lora-sd':'摄影 LoRA 绘图 LoRA 绘造社 DAS 本地训练 室内试验 风格微调',
+    'lora-sd':'摄影 LoRA photo LoRA 绘图 LoRA 绘造社 DAS 本地训练 室内试验 风格微调',
     'qwen-image-edit':'QwenLM 通义千问',
     cai:'月亮上的画布 蔡国强 cAI 爆炸 实时反馈 E.I. Art',
     sora:'时空图块 spacetime patches 东京街景 遮挡 木雕 Tokyo Walk',
     'diffusion-forcing':'因果流式 causal streaming',
     'deep-traffic':'强化学习 自动驾驶 MIT 6.S094 变道 reinforcement learning',
-    'world-models-2018':'世界模型 world models VAE MDN-RNN CarRacing',
+    'world-models-2018':'世界模型 World Models 2018 VAE MDN-RNN CarRacing',
     'muzero-dreamer':'想象轨迹 imagined trajectories',
     'rt2-vla':'动作 token action tokens',
     'lingbot-world-2':'LingBot 2 时装秀 The Fashion Maze',
@@ -423,21 +438,35 @@
 
   // Keep text normalization and page matching identical in both languages.
   const normalize = s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s·・.,‐‑–—-]+/g,'');
-  const keywords = new Map();
+  // Read short names in their original case before removing word boundaries.
+  // This keeps CycleGAN and TripoSR while excluding "same", "editing" and "color and".
+  const abbreviations = new Map([
+    'AI','SAM','GAN','DiT','LoRA','CLIP','CNN','RNN','FFN','VAE','EBM',
+    'VLM','LLM','ViT','ASR','TTS','SfM','MVS','MCP','DQN','DDPM','LDM','VQA'
+  ].map(name=>[name.toLowerCase(),new RegExp(name)]));
+  abbreviations.set('unet',/\bU[ -]?Net\b/i);
+  abbreviations.set('sr',/\bSR|TripoSR|ESRGAN/);
+  abbreviations.set('art',/\bART\b/);
+  abbreviations.set('ml',/\bML\b/);
+  abbreviations.set('sd',/\bSD(?![A-Z])/);
+  const keywords = new Map(), original = new Map();
   for (const n of [...T.nodes,...T.selections]) {
     const terms = [n.name,n.org,n.date,n.year,...(n.aliases||[]),...(n.related||[]).map(r=>r.name)];
     for (const lang of ['zh','en']) terms.push(...Object.values(n[lang]));
     if (n.consistency) terms.push('多图一致性 不变性 等变性 consistency invariance equivariance');
     const track = T.indexTopics.find(p=>p.id===n.problem);
     if (track) terms.push(track.zh.short,track.en.short,track.zh.question,track.en.question);
+    original.set(n,terms.filter(Boolean).join('\n'));
     keywords.set(n,terms.filter(Boolean).map(normalize).join('\n'));
   }
   T.search = function (input) {
     const page = input.trim().match(/^(?:p\s*|第\s*)(\d{1,2})(?:\s*页)?(?:\s+|$)/i);
     const query = normalize(page ? input.trim().slice(page[0].length) : input);
+    const abbreviation = abbreviations.get(query);
     // A combined label such as “Seed-TTS · Suno” selects both named products.
     // “Suno” alone must not match the neighboring speech model.
     return n=>(!page || n.pages.includes(Number(page[1]))) &&
-      (keywords.get(n).includes(query) || n.groupNames?.some(term=>normalize(term)===query));
+      (abbreviation ? abbreviation.test(original.get(n)) :
+        keywords.get(n).includes(query) || n.groupNames?.some(term=>normalize(term)===query));
   };
 })();

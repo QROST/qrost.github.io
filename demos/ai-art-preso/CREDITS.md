@@ -419,7 +419,7 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 补充资料包括 [VGG](https://arxiv.org/abs/1409.1556)、[Photo Tourism](https://phototour.cs.washington.edu/)、[COLMAP](https://colmap.github.io/tutorial.html)、[V-JEPA](https://arxiv.org/abs/2404.08471) 和 [V-JEPA 2](https://arxiv.org/abs/2506.09985)。谱系图与年表共用资料链接。年表另收录 [DALL·E 2](https://arxiv.org/abs/2204.06125)。[VGGT 论文第 3、5 页](https://arxiv.org/pdf/2503.11651#page=3)区分了三维点图和各视角中的二维对应点。
 
-[DiT](https://arxiv.org/abs/2212.09748) 结合潜空间扩散和 Transformer。[Sora 技术报告](https://openai.com/index/video-generation-models-as-world-simulators/)描述了时空图块和扩散 Transformer。[Genie 论文](https://arxiv.org/abs/2402.15391)描述了视频编码、隐动作和动态预测。[NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 都利用标定结果合成新视角，两者的场景表示不同。
+[U-Net](https://arxiv.org/abs/1505.04597) 最初用于生物医学图像分割。[DDPM 第 5 页](https://arxiv.org/pdf/2006.11239#page=5) 说明了逆过程所用的 U-Net 主干。[DiT](https://arxiv.org/abs/2212.09748) 结合潜空间扩散和 Transformer。[Sora 技术报告](https://openai.com/index/video-generation-models-as-world-simulators/)描述了时空图块和扩散 Transformer。[Genie 论文](https://arxiv.org/abs/2402.15391)描述了视频编码、隐动作和动态预测。[NeRF](https://arxiv.org/abs/2003.08934) 与 [3D Gaussian Splatting](https://arxiv.org/abs/2308.04079) 都利用标定结果合成新视角，两者的场景表示不同。
 
 
 语言模型分支从 [Transformer](https://arxiv.org/abs/1706.03762) 通向 [GPT 系列的语言训练](https://arxiv.org/abs/2005.14165)。[CLIP](https://arxiv.org/abs/2103.00020) 学习图文配对，初版 [LLaVA](https://arxiv.org/abs/2304.08485) 将 CLIP 的视觉编码器接到 Vicuna 语言模型。对照 [GPT-4o 的视觉和音频能力](https://openai.com/index/hello-gpt-4o/)与 [GPT-6.3 Astra 的视觉设计和编程能力](https://developers.openai.com/api/docs/models/gpt-6.3-astra)时，点线只比较两者能完成的任务。[Google Project Astra](https://deepmind.google/models/project-astra/) 是另一项使用 Gemini 的研究。
@@ -440,6 +440,8 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 
 [MiniCPM-o 4.5](https://arxiv.org/abs/2604.27393) 把实时画面、语音和回复放在同一时间线上。[ELLSA](https://arxiv.org/abs/2510.16756) 演示机器人在动作中听取新指令。[Skydive](https://openai.com/index/meet-skydive/) 允许用户在桌面操作过程中改口，点线用于比较执行中接收反馈的能力。图中未指定 Skydive 使用的语音模型。Moshi 和 ELLSA 按论文第一版月份排列。MiniCPM-o 4.5 采用 [OpenBMB 发布模型的月份](https://openbmb.cn/newsroom/minicpm-o-4-5-full-duplex-open-source)。
 
+[Freeze-Omni](https://arxiv.org/abs/2411.00774) 与 Moshi 都处理对话中的接话和打断。[Skydive-Neo](https://arxiv.org/abs/2612.36607) 是独立研究，和 Skydive 之间的点线只比较全双工桌面操作。[作者的推理说明](https://github.com/Skywalker-yqz/Skydive-Neo)与[模型卡](https://huggingface.co/Skywalker0410/Skydive-Neo)区分了 OSS 和 Internal。这里链接 OSS 版，CC0 适用于作者自有贡献，上游组件各有许可。
+
 ### 开放权重选例
 
 第 51 页的菱形和第 52 页的「开放权重」共用同一组选例。每项列出公开的推理代码和具体版本的权重入口。许可说明对应所列权重，代码、基础模型和配套编码器可能有各自的许可。有些项目需申请访问。未标记的节点仍可能有公开版本。课件只收录链接，未分发模型。
@@ -447,6 +449,10 @@ Gracia 需要多机位拍摄。TracksTo4DGS 从单目视频估计三维轨迹，
 视频分支中，[Wan2.1 T2V-1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) 的 8.19 GB 显存用量取自官方示例。[Wan2.2 A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)、[混元视频 1.5](https://huggingface.co/tencent/HunyuanVideo-1.5) 和 [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) 链接各自的模型卡。[MiniMax H3 发布说明](https://www.minimax.io/news/minimax-h3-open-source)区分了 H3-Base 和首发时依赖在线服务的完整 2K 流程。下载与使用须查看[社区许可的适用地区](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)。
 
 [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) 和 CLIP 可用同一组图文做匹配对照。[RAE](https://arxiv.org/abs/2510.11690) 展示识别模型提取的特征如何用于扩散生成，另有[作者发布的权重](https://huggingface.co/nyu-visionx/RAE-collections)。
+
+[Matrix-Game 2.0](https://huggingface.co/Skywork/Matrix-Game-2.0) 和 [3.0](https://huggingface.co/Skywork/Matrix-Game-3.0) 放在动作驱动视频一行。[3.0 的技术说明](https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3)讨论了相机位置与长期记忆。[4.0](https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4) 由游戏引擎维护状态，仍归入程序模拟与视频渲染。同月同一行的两个节点对称分列在月份刻度两侧。
+
+[Cosmos 7B Video2World](https://huggingface.co/nvidia/Cosmos-Predict1-7B-Video2World) 接收文字和图像或视频，图上的动作条件实验涉及微调。[V-JEPA 2 的动作条件预测](https://github.com/facebookresearch/vjepa2#v-jepa-2-ac)需要独立的 2-AC 权重。[LingBot-World](https://github.com/robbyant/lingbot-world#news) 的初版日期与动作版推理代码的发布时间分开标注。
 
 ## 第 52 页 · AI 技术年表与索引
 

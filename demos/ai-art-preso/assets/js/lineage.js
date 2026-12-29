@@ -12,8 +12,8 @@
     return 265+(year-2012)*91;
   }
   const points=[];
-  // Distinguish two releases in the same yearly column. The date still comes from P52.
-  const splitColumn={gpt4v:-4,gemini:32,'energy-model':-34,ncsn:28};
+  // Separate points sharing a time column and task. Monthly pairs straddle the tick.
+  const splitColumn={gpt4v:-4,gemini:32,'energy-model':-34,ncsn:28,'freeze-omni':49,genie3:-14,'matrix-game-2':14,skydive:-14,'skydive-neo':14};
   // Y is the branch height. Labels sit above or below a point without altering its year.
   function point(id,lane,y,label,zh,en,below=false,anchor='middle',dx=0) {
     const ref=records.get(id);
@@ -27,7 +27,7 @@
     image:['gpt-image-native','qwen-image','nano-pro','flux-klein','images-2','nano-3'],
     mesh:['triposr','hunyuan3d-2','trellis-2','meshy-75','tripo-h35'],
     video:['sora','wan21','seedance-1','wan22','sora-2','veo-3-1','hyvideo15','seedance-2','ltx23','minimax-h3','kling4','hidream-video-11'],
-    action:['genie-1-3','cosmos-1-3','genie3','dreamer4','lingbot-happyoyster','happyoyster','cosmos3','lingbot-world-2','genie4','frameboy','oyster15'],
+    action:['genie-1-3','cosmos-1-3','genie3','matrix-game-2','dreamer4','lingbot-happyoyster','matrix-game-3','happyoyster','cosmos3','lingbot-world-2','genie4','frameboy','oyster15'],
     program:['hybrid-programmable','matrix-game-4','hidream-a1']
   };
   function milestone(id,y,label,below=false,anchor='middle',dx=0){
@@ -35,12 +35,14 @@
     point(id,n.lane,y,label,n.zh.summary,n.en.summary,below,anchor,dx);
   }
   milestone('moshi',-255,'Moshi');
+  milestone('freeze-omni',-255,'Freeze-Omni',true);
   milestone('personaplex',-255,'PersonaPlex');
   milestone('gpt-live',-255,'GPT-Live');
   milestone('gpt-live-12',-255,'GPT-Live-1.2',false,'end');
   milestone('ellsa',-195,'ELLSA');
   milestone('minicpm-o-45',-195,'MiniCPM-o 4.5');
-  milestone('skydive',-195,'Skydive',false,'end');
+  milestone('skydive',-195,'Skydive',false,'middle',-112);
+  milestone('skydive-neo',-195,'Skydive-Neo',false,'end');
   point('cnn-lenet','perception',63,['早期 CNN','Early CNN'],'卷积核在图像上移动，同一组权重能识别不同位置的笔画。','A convolutional filter recognizes a stroke in different parts of a page.');
   point('alexnet','perception',63,'AlexNet','用更深的卷积网络和 GPU 训练，让机器从手写数字识别走向大规模照片分类。','Deeper convolutional networks trained on GPUs classified photos across a thousand categories.');
   point('vgg','perception',102,'VGG','加深卷积网络，学习从边缘到物体的多层特征。后来的风格迁移会读取这些特征。','Stacks of small convolutional filters capture features at multiple depths. Style transfer later reused them.');
@@ -93,6 +95,7 @@
   milestone('energy-model',444,['EBM 采样','EBM sampling'],false,'middle',-51);
   milestone('ncsn',444,'NCSN',false,'middle',-9);
   point('diffusion-2015','generation',388,['扩散模型','Diffusion'],'先逐步加噪，再训练模型学习逆过程，从噪声中生成样本。','Gradually add noise and learn a reverse process that generates samples from noise.');
+  point('unet','perception',304,'U-Net','把缩小前的细节接回放大后的画面。早期用它勾细胞轮廓，DDPM 用它估计噪声。','U-Net brings earlier details back as it upsamples. It first traced cell outlines. DDPM uses it to estimate noise.');
   point('ddpm','generation',388,'DDPM','模型学习估计每一步混进来的噪声。论文把逐步去噪和不同噪声强度下的得分估计联系起来。','Predict the noise mixed into an image. DDPM connects gradual denoising to score estimation at different noise levels.');
   point('ldm','generation',326,['潜空间扩散','Latent diffusion'],'先用自编码器压缩图片，再在潜空间里完成扩散去噪。','An autoencoder compresses an image before a diffusion model denoises it in latent space.');
   point('stable-diffusion','generation',255,'Stable Diffusion','把潜空间扩散用于文字生成图片。早期公开版本使用 CLIP 的文本编码器。','Stable Diffusion uses latent diffusion for text-to-image generation. Early releases used a CLIP text encoder.',false,'middle',-60);
@@ -152,14 +155,16 @@
   milestone('leworldmodel',708,'LeWorldModel');
   point('genie-1-3','world',806,'Genie','从没有操作标签的视频里学习动作。换一个动作，模型就会生成不同的下一帧。','Genie learns latent actions from unlabeled video. Choose another action to change the next frame.');
   milestone('cosmos-1-3',806,'Cosmos',true);
-  milestone('genie3',806,'Genie 3');
+  milestone('genie3',806,'Genie 3',true,'middle',-60);
+  milestone('matrix-game-2',806,'Matrix-Game 2.0',false,'middle',-100);
   milestone('dreamer4',806,'Dreamer 4',true);
-  milestone('lingbot-happyoyster',806,'LingBot-World',false,'middle',-26);
+  milestone('lingbot-happyoyster',806,'LingBot-World',false,'middle',-110);
+  milestone('matrix-game-3',806,'Matrix-Game 3.0',false,'middle',-24);
   milestone('happyoyster',806,'HappyOyster',true,'middle',-30);
-  milestone('cosmos3',806,'Cosmos 3',false,'middle',-31);
+  milestone('cosmos3',806,'Cosmos 3',false,'middle',36);
   milestone('lingbot-world-2',806,'LingBot-World 2.0',true,'middle',16);
-  milestone('genie4',806,'Genie 4',false,'middle',-81);
-  milestone('oyster15',806,'HappyOyster 1.5',false,'middle',-26);
+  milestone('genie4',806,'Genie 4',false,'middle',-58);
+  milestone('oyster15',806,'HappyOyster 1.5',false,'middle',-8);
   milestone('hybrid-programmable',895,['可编程世界模型','Programmable WM'],false,'middle',-61);
   milestone('matrix-game-4',895,'Matrix-Game 4.0',true,'end');
   milestone('hidream-a1',895,'HiDream-A1',false,'end');
@@ -212,7 +217,9 @@
   edge('gemini','gemini4-neon','',false,true);
   // Two documented continuations. Comparisons do not claim shared weights
   // or a specific speech model behind the Skydive desktop interface.
-  edge('moshi','personaplex');
+  capability('moshi','freeze-omni');
+  capability('freeze-omni','personaplex');
+  edge('moshi','personaplex','',false,true);
   capability('moshi','gpt-live','',true);
   capability('personaplex','gpt-live');
   edge('gpt-live','gpt-live-12');
@@ -220,6 +227,7 @@
   capability('ellsa','minicpm-o-45');
   capability('minicpm-o-45','gpt-live-12','',true);
   capability('minicpm-o-45','skydive');
+  capability('skydive','skydive-neo');
   capability('ellsa','skydive','',true);
   edge('transformer','vit','H795 C847 63 855 43 906 43');
   edge('vit','sam','',true);
@@ -237,6 +245,8 @@
   edge('ebm-framework','energy-model');
   capability('energy-model','ncsn');
   edge('ncsn','ddpm','H944 C990 444 954 388 975 388',true);
+  edge('cnn-lenet','unet','H210 C311 63 235 304 393 304',true,true);
+  edge('unet','ddpm','H681 C805 304 766 352 860 352 H923 C958 352 958 388 977 388',true);
   edge('diffusion-2015','ddpm');
   edge('ddpm','ldm','C1039 388 1039 326 1060 326');
   edge('ldm','stable-diffusion','C1124 326 1124 255 1151 255');
@@ -294,6 +304,8 @@
   edge('muzero-dreamer','dreamer4','H1320 C1580 958 1480 806 1734 806');
   edge('genie-1-3','genie3','',false,true);
   edge('genie3','genie4','',false,true);
+  edge('matrix-game-2','matrix-game-3','',false,true);
+  edge('matrix-game-3','matrix-game-4','',false,true);
   edge('genie3','sima2','H1757 C1790 806 1781 708 1810 708',true);
   edge('lingbot-happyoyster','lingbot-world-2','',false,true);
   edge('happyoyster','oyster15','',false,true);
@@ -489,7 +501,6 @@
         g.setAttribute('tabindex',show?0:-1);
       });
     }
-    setView('all');
     // mode: 'node' for one milestone, 'problem' for a problem track, null for all paths.
     function paint(keep,routes,mode){
       const picked=!!mode;
@@ -506,10 +517,16 @@
       routeElements.forEach((g,i)=>{
         const e=edges[i];
         g.classList.toggle('faint',inactive(e.from)||inactive(e.to)||(picked&&!routes.has(i)));
-        const relevant=!e.secondary||selected===e.from||selected===e.to;
+        const linkContext=mode==='problem'&&(
+          (problemSelect.value==='depth-3d'&&['3d-gan','atlas'].includes(e.from)) ||
+          (problemSelect.value==='duplex'&&e.from==='moshi'&&e.to==='personaplex') ||
+          (problemSelect.value==='segmentation'&&e.to==='unet')
+        );
+        const relevant=!e.secondary||selected===e.from||selected===e.to||linkContext;
         g.classList.toggle('active',picked&&routes.has(i)&&relevant);
       });
       detail.replaceChildren();
+      options.onViewChange?.({range:range.value,problem:problemSelect.value,point:selected,weightsOnly});
     }
     function select(id){
       selected=id;
@@ -557,7 +574,7 @@
       }
     }
     // A problem track keeps its own milestones. A track with one or two points also shows its neighbours.
-    function selectProblem(problem){
+    function selectProblem(problem,manualView=false){
       const track=problemList.find(item=>item.id===problem);
       if(!track)return select(null);
       selected=null;
@@ -565,7 +582,12 @@
       const keep=new Set(),routes=new Set();
       points.forEach(p=>{if(records.get(p.id).problem===problem)keep.add(p.id);});
       // These branches also address a second question in the lecture.
-      if(problem==='image-to-text')for(const key of ['transformer','vit'])keep.add(key);
+      if(problem==='recognition')keep.add('clip');
+      if(problem==='image-gen')keep.add('unet');
+      if(problem==='segmentation')keep.add('cnn-lenet');
+      if(problem==='image-to-text')for(const key of ['transformer','vit',...tasks.multimodal])keep.add(key);
+      if(problem==='text-to-image')for(const key of tasks.image)keep.add(key);
+      if(problem==='control')for(const key of ['gan','stable-diffusion'])keep.add(key);
       if(problem==='video')for(const key of ['nst','ffn-style','dit-flow'])keep.add(key);
       if(problem==='world')for(const key of ['marble-atlas','atlas','martel'])keep.add(key);
       if(problem==='depth-3d')keep.add('frameboy');
@@ -578,15 +600,18 @@
         });
         near.forEach(id=>keep.add(id));
       }
-      if(range.value!=='all'&&![...keep].some(id=>visiblePoints.has(id)&&(!weightsOnly||records.get(id).release)))setView('all');
+      // A single shared node, such as Astra, must not strand the rest of a new topic off screen.
+      const matches=[...keep].filter(id=>!weightsOnly||records.get(id).release);
+      if(range.value!=='all'&&(!matches.some(id=>visiblePoints.has(id))||
+        (!manualView&&range.value!=='roots'&&matches.some(id=>ids.get(id).year>=2025&&!visiblePoints.has(id)))))setView('all');
       paint(keep,routes,'problem');
       html('strong','',track.posedYear+' · '+track[lang].short,detail);
       detail.append(document.createTextNode(track[lang].question));
       credit.removeAttribute('href');
       if(options.onProblemChange)options.onProblemChange(problem);
     }
-    function refresh(){
-      if(problemSelect.value!=='all')selectProblem(problemSelect.value);
+    function refresh(manualView=false){
+      if(problemSelect.value!=='all')selectProblem(problemSelect.value,manualView);
       else select(null);
     }
     weights.onclick=()=>{
@@ -597,14 +622,27 @@
     range.onchange=()=>{
       if(range.value==='roots')weightsOnly=false;
       setView(range.value);
-      refresh();
+      refresh(true);
     };
     reset.onclick=()=>{weightsOnly=false;if(range.value!=='all')setView('all');select(null);};
     problemSelect.onchange=()=>selectProblem(problemSelect.value);
     wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&(selected||weightsOnly||problemSelect.value!=='all')){e.stopPropagation();weightsOnly=false;select(null);}});
-    if(options.initialProblem&&options.initialProblem!=='all')selectProblem(options.initialProblem);
-    else select(null);
-    return {selectProblem};
+    function restore({problem='all',point,range:zoom='all',weightsOnly:open=false}={}){
+      weightsOnly=open;
+      setView(zoom);
+      if(point&&ids.has(point)){
+        select(point);
+        // A P52 link can land to the right of the phone viewport.
+        requestAnimationFrame(()=>{
+          if(!view.isConnected||view.scrollWidth<=view.clientWidth||selected!==point)return;
+          const dot=controls[points.indexOf(ids.get(point))].querySelector('.lineage-core').getBoundingClientRect();
+          view.scrollLeft+=dot.left+dot.width/2-view.getBoundingClientRect().left-view.clientWidth/2;
+        });
+      }else if(problem!=='all')selectProblem(problem,true);
+      else select(null);
+    }
+    restore(options.initialView||{problem:options.initialProblem});
+    return {selectProblem,restore};
   }
   window.AI_ART_LINEAGE={mount,points,edges,tasks};
 })();

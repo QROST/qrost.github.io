@@ -63,7 +63,7 @@
     tlStudio: false,
     tlQuery: '',
     activeProblem: null,
-    lineageProblem: 'all',
+    lineageView: {},
     tlProblem: 'all',
     tlOrigins: false,
     tlWeights: false,
@@ -771,6 +771,12 @@
     return fig;
   }
 
+  function openLineage(view) {
+    state.lineageView=view;
+    if(state.view==='scroll'&&lineageApi)lineageApi.restore(view);
+    goToSlide(slideIndex('tech-lineage'));
+  }
+
   function renderTimelineSection(container) {
     var ui = deckData.ui[state.lang];
     const en = state.lang === 'en';
@@ -854,12 +860,15 @@
     var emptyMsg = el('p', 'slide-lead', ui.tlEmpty);
     emptyMsg.hidden = true;
 
-    function pageLink(page, year) {
+    function pageLink(page, year, record) {
       const target = deckData.slides[page-1];
+      const mapTarget=target.id==='multimodal-paths'&&record?.mapTarget;
+      if(mapTarget)year=mapTarget.year;
       const link = control('P'+String(page).padStart(2,'0'),()=>{
+        if(target.id==='tech-lineage'&&record)return openLineage({point:record.id});
         if (year) {
           state.pathLayer='all';
-          state.pathExamples=false;
+          state.pathExamples=!!mapTarget?.example;
           state.pathFit=true;
           state.tabs[target.id]=String(year);
           if (state.view==='scroll') {
@@ -945,7 +954,7 @@
         if (n.consistency) badges.appendChild(el('span', 'tl-badge is-consistency', ui.tlConsistencyBadge));
         if (n.studioWork) badges.appendChild(el('span', 'tl-badge is-studio', ui.tlStudioBadge));
         if (n.key) badges.appendChild(el('span', 'tl-badge', ui.tlKeyBadge));
-        n.pages.forEach(page=>badges.appendChild(pageLink(page)));
+        n.pages.forEach(page=>badges.appendChild(pageLink(page,null,n)));
         if (badges.children.length) metaCol.appendChild(badges);
 
         var bodyCol = el('div', 'tl-node-body');
@@ -2594,9 +2603,7 @@
         onSelectProblem: function (id) { state.activeProblem = id; },
         onGoSlide: goToExample,
         onOpenLineage: function (id) {
-          state.lineageProblem = id;
-          if (lineageApi) lineageApi.selectProblem(id);
-          goToSlide(slideIndex('tech-lineage'));
+          openLineage({problem:id});
         },
         onOpenTimeline: function (id) {
           state.tlProblem = id;
@@ -2612,8 +2619,8 @@
       });
     } else if (slide.layout === 'lineage') {
       lineageApi = window.AI_ART_LINEAGE.mount(body, en, {
-        initialProblem: state.lineageProblem,
-        onProblemChange: function (id) { state.lineageProblem = id; }
+        initialView: state.lineageView,
+        onViewChange: function (view) { state.lineageView = view; }
       });
     } else if (slide.layout === 'timeline') {
       renderTimelineSection(body);

@@ -2649,11 +2649,11 @@ test('P51 traces predecessors, branches and technology inputs before the P52 app
   for(const lang of ['zh','en']){
     if(lang==='en')await page.locator('#lang-toggle').click();
     const nodes=chart.locator('[data-point]');
-    await expect(nodes).toHaveCount(129);
+    await expect(nodes).toHaveCount(134);
     for (const id of ['bert','flownet','flownet-2','ffn-style','fast-video-style','ebm-framework','energy-model','ncsn','gpt1','gpt2','gpt3','chatgpt','gpt4v','gpt4o-gemini15','gpt-63-astra','chatgpt-flamingo','llava','gemini','project-astra',
       'deepseek-r1','o3','codex-agent','nano-pro','qwen-layered','images-2','sam3','sam31','wan22','sora-2','kling4',
       'vggt','vggt-omega','4dgt','tracks-4dgs','cosmos3','sima2','lingbot-world-2','oyster15',
-      'moshi','personaplex','ellsa','minicpm-o-45','gpt-live','gpt-live-12','skydive',
+      'matrix-game-2','matrix-game-3','freeze-omni','skydive-neo','moshi','personaplex','ellsa','minicpm-o-45','gpt-live','gpt-live-12','skydive',
       'gpt-image-native','qwen-image-edit','seedance-1','seedance-2','veo-3-1','meshy-75','hunyuan3d-2',
       'marble-atlas','atlas','martel','frameboy','triposr','tripo-h35','hidream-video-11','hidream-a1'])
       await expect(chart.locator('[data-point="'+id+'"]')).toHaveCount(1);
@@ -3120,7 +3120,7 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   const select=chart.locator('.lineage-problem-select');
   const faint=key=>expect(chart.locator('[data-point="'+key+'"]'));
   await select.selectOption('duplex');
-  await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(7);
+  await expect(chart.locator('[data-point]:not(.faint)')).toHaveCount(9);
   await faint('skydive').not.toHaveClass(/faint/);
   await chart.locator('[data-point="skydive"]').click();
   await expect(chart.locator('.lineage-source')).toHaveAttribute('href','https://openai.com/index/meet-skydive/');
@@ -3140,11 +3140,21 @@ test('P51 filters the lineage chart by problem',async({page})=>{
   await page.keyboard.press('Escape');
   await expect(select).toHaveValue('all');
   await expect(chart.locator('.faint')).toHaveCount(0);
+  await chart.locator('.lineage-range').selectOption('media');
   await select.selectOption('world');
-  for(const id of ['atlas','martel','frameboy','hidream-a1'])await faint(id).not.toHaveClass(/faint/);
+  for(const id of ['atlas','martel','frameboy','hidream-a1','matrix-game-2','matrix-game-3']){
+    await faint(id).toBeVisible();
+    await faint(id).not.toHaveClass(/faint/);
+  }
   await faint('hidream-video-11').toHaveClass(/faint/);
   await select.selectOption('depth-3d');
   for(const id of ['triposr','tripo-h35','atlas','martel'])await faint(id).not.toHaveClass(/faint/);
+  await chart.locator('.lineage-range').selectOption('space');
+  await select.selectOption('image-to-text');
+  await faint('astra-blender').toBeVisible();
+  await faint('astra-blender').not.toHaveClass(/faint/);
+  await select.selectOption('text-to-image');
+  await faint('nano-3').not.toHaveClass(/faint/);
   await chart.locator('.lineage-reset').click();
   await expect(select).toHaveValue('all');
   await expect(chart.locator('.faint')).toHaveCount(0);
@@ -3157,8 +3167,11 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await toolbar.locator('select').first().selectOption('duplex');
   await expect(nodes).toHaveCount(9);
   await page.getByRole('searchbox').fill('P51 full duplex');
-  await expect(nodes).toHaveCount(7);
-  await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(1);
+  await expect(nodes).toHaveCount(9);
+  await expect(nodes.filter({hasText:'Skydive'})).toHaveCount(2);
+  await toolbar.locator('.tl-weights').click();
+  await expect(nodes).toHaveCount(4);
+  await expect(page.locator('[data-technology="skydive-neo"] .tl-release')).toContainText('CC0');
   await toolbar.locator('button').last().click();
   await toolbar.locator('select').first().selectOption('video');
   await expect(nodes).toHaveCount(20);
@@ -3184,6 +3197,30 @@ test('P52 filters the timeline by problem, origin and consistency',async({page})
   await expect(nodes).toHaveCount(consistent);
 });
 
+test('P52 opens the correct example, year or lineage point',async({page})=>{
+  const search=page.getByRole('searchbox');
+  const link=(key,label)=>page.locator('[data-technology="'+key+'"] .tl-page').filter({hasText:label});
+  await show(page,'timeline-appendix');
+  await search.fill('P49 LoRA');
+  await expect(page.locator('.tl-node')).toHaveCount(2);
+  await expect(page.locator('.tl-pick')).toHaveCount(0);
+  await link('lora-sd','P49').click();
+  await expect(page.locator('[data-era="2023"]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#slide-multimodal-paths .two-up-grid')).toBeVisible();
+  await show(page,'timeline-appendix');
+  await search.fill('P49 Atlas');
+  await link('atlas','P49').click();
+  await expect(page.locator('.paths-frame svg')).toHaveAttribute('data-year','2026');
+  await show(page,'timeline-appendix');
+  await search.fill('P51 MiniMax H3');
+  await link('minimax-h3','P51').click();
+  const selected=page.locator('[data-point="minimax-h3"]');
+  await expect(selected).toHaveAttribute('aria-pressed','true');
+  await expect(selected).toBeInViewport();
+  await page.locator('#lang-toggle').click();
+  await expect(selected).toHaveAttribute('aria-pressed','true');
+});
+
 test('P52 indexes related pages and all annual map options, and opens the right year',async({page})=>{
   await show(page,'timeline-appendix');
   const search=page.getByRole('searchbox');
@@ -3191,7 +3228,7 @@ test('P52 indexes related pages and all annual map options, and opens the right 
   await expect(list.locator('.tl-picks')).toHaveCount(12);
   await expect(list.locator('.tl-pick')).toHaveCount(await page.evaluate(()=>AI_ART_PRESO_TIMELINE.selections.length));
   await search.fill('P51 动作驱动视频生成');
-  await expect(list.locator('.tl-node')).toHaveCount(11);
+  await expect(list.locator('.tl-node')).toHaveCount(13);
   await search.fill('P51 FFN');
   await expect(list.locator('.tl-node')).toHaveCount(3);
   await search.fill('P11 SwinIR');
