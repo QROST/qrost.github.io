@@ -75,7 +75,7 @@
       return;
     }
     const rows = [
-      { label: t('colCategory'), fn: (p) => `${p.category_l1} / ${p.category_l2}` },
+      { label: t('colCategory'), fn: (p) => `${I18N().categoryLabel(p.category_l1)} / ${I18N().categoryLabel(p.category_l2)}` },
       { label: t('colOrigin'), fn: (p) => I18N().originLabel(p.origin) },
       { label: t('colMaturity'), fn: (p) => I18N().maturityLabel(p.maturity) },
       { label: t('colLocDepth'), fn: (p) => I18N().locLabel(p.localization_depth) },

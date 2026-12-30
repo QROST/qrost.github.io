@@ -2524,6 +2524,11 @@
     const focused = document.activeElement?.dataset;
     const focusedId = focused?.listingDetail || focused?.cmpadd;
     const cols = displayCols();
+    // A desktop sort must be visible even after loading a phone's preference.
+    if (!isMobileTable() && !cols.some(c => c.key === tstate.sortKey)) {
+      tstate.sortKey = 'id';
+      tstate.sortDir = 1;
+    }
     const rows = tableView();
     const dk = isDark();
     const thActCls = dk ? 'text-slate-100' : 'text-slate-900';
@@ -2623,6 +2628,7 @@
     document.querySelectorAll('[data-group]').forEach((b) => {
       if (b.dataset.group === 'avoid') b.textContent = t('gAvoid');
       const on = tstate.groups.has(b.dataset.group);
+      b.setAttribute('aria-pressed', String(on));
       b.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors ' +
         (on
           ? (dk ? 'bg-emerald-700 text-white' : 'bg-emerald-600 text-white')
@@ -3981,7 +3987,7 @@
 
       if (Array.isArray(p.groups)) {
         const gs = p.groups.filter((k) => UI_GROUP_KEYS.has(k));
-        if (gs.length) tstate.groups = new Set(gs);
+        if (gs.length || !p.groups.length) tstate.groups = new Set(gs);
         // One-time migration: surface the new 'avoid' (环境规避) group for users
         // whose stored prefs predate it. After the next save the avoidSeen flag
         // is set, so an explicit toggle-off then persists normally.

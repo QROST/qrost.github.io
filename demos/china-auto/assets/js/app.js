@@ -368,9 +368,13 @@
     if (status !== 'verified') value += '<br>' + statusCell(status, o, 'plants');
     return scopedValue(value, ctx);
   }
+  function badgeLabels(vals, group) {
+    return (vals || []).map(function (v) { return I18N.enumLabel(group, v); });
+  }
   function tinyBadges(vals, group) {
-    if (!vals || !vals.length) return dash();
-    return vals.map(function (v) { return '<span class="badge" style="background:var(--bg-elev)">' + esc(I18N.enumLabel(group, v)) + '</span>'; }).join(' ');
+    return badgeLabels(vals, group).map(function (label) {
+      return '<span class="badge" style="background:var(--bg-elev)">' + esc(label) + '</span>';
+    }).join(' ') || dash();
   }
   function enrichOf(o) { return (o && o.enrich) || {}; }
   function confBadge(c) {
@@ -723,7 +727,16 @@
         return compareNumbers(pa && pa.value.total, pb && pb.value.total, dir);
       }
       if (k === 'children') return (D.childrenOf(a.id).length - D.childrenOf(b.id).length) * dir;
-      if (k === 'export') return (enrichOf(a).export_role || '').localeCompare(enrichOf(b).export_role || '') * dir;
+      if (k === 'powertrain' || k === 'segment') {
+        var tagsA = badgeLabels(enrichOf(a)[k], k).join(' ');
+        var tagsB = badgeLabels(enrichOf(b)[k], k).join(' ');
+        if (!!tagsA !== !!tagsB) return tagsA ? -1 : 1;
+        return tagsA.localeCompare(tagsB, I18N.isEn() ? 'en' : 'zh') * dir || localeName(a, b);
+      }
+      if (k === 'export') {
+        var levels = { none: 0, some: 1, major: 2 };
+        return compareNumbers(levels[enrichOf(a).export_role], levels[enrichOf(b).export_role], dir) || localeName(a, b);
+      }
       return localeName(a, b) * dir;
     });
     return list;
@@ -843,6 +856,9 @@
     renderOrgChips();
     renderOrgGroupChips();
     var cols = orgCols();
+    if (!cols.some(function (c) { return c.key === state.org.sort; })) {
+      state.org.sort = 'type'; state.org.dir = 1;
+    }
     $('orgs-head').innerHTML = cols.map(function (c) {
       var arrow = state.org.sort === c.key ? (state.org.dir > 0 ? ' ▲' : ' ▼') : '';
       var ariaSort = state.org.sort === c.key ? (state.org.dir > 0 ? 'ascending' : 'descending') : 'none';
@@ -1466,12 +1482,14 @@
       var b = e.target.closest('[data-org-type]'); if (!b) return;
       state.org.type = b.getAttribute('data-org-type') || '';
       renderOrgs();
+      $('org-type-chips').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     });
     $('org-col-groups').addEventListener('click', function (e) {
       var b = e.target.closest('[data-org-group]'); if (!b) return;
       var g = b.getAttribute('data-org-group');
       state.org.groups[g] = !state.org.groups[g];
       renderOrgs();
+      $('org-col-groups').querySelector('[data-org-group="' + g + '"]').focus({ preventScroll: true });
     });
     $('orgs-head').addEventListener('click', function (e) {
       var th = e.target.closest('th[data-sort]'); if (!th) return;

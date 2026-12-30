@@ -79,3 +79,32 @@ test('china-auto: city output keeps separate evidence, periods and source links'
   await page.locator('#overview-chart [data-city="baoding"]').click();
   expect(await page.locator('#city-modal-body').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
 });
+
+test('china-auto: organization product columns sort displayed labels and hidden sorts reset', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/china-auto/');
+  for (const key of ['powertrain', 'segment', 'export']) {
+    const header = page.locator('#orgs-head [data-sort="' + key + '"]');
+    for (const direction of [1, -1]) {
+      await header.press('Enter');
+      await expect(header).toBeFocused();
+      const ordered = await header.evaluate((th, dir) => {
+        const values = Array.from(document.querySelectorAll('#orgs-body tr'), r => r.cells[th.cellIndex].textContent.trim());
+        const en = window.CHINA_AUTO_I18N.isEn();
+        const levels = en ? ['Low', 'Some', 'Major'] : ['低', '中', '高'];
+        const isLevel = th.dataset.sort === 'export';
+        const known = v => isLevel ? levels.includes(v) : v !== '—';
+        const display = values.filter(known);
+        const compare = (x, y) => isLevel ? levels.indexOf(x) - levels.indexOf(y) : x.localeCompare(y, en ? 'en' : 'zh');
+        return new Set(display).size > 1 && display.every((v, i) =>
+          v === values[i] && (!i || compare(display[i - 1], v) * dir <= 0));
+      }, direction);
+      expect(ordered).toBe(true);
+    }
+  }
+  const product = page.locator('[data-org-group="product"]');
+  await product.press('Enter');
+  await expect(product).toBeFocused();
+  await expect(page.locator('#orgs-head [data-sort="export"]')).toHaveCount(0);
+  await expect(page.locator('#orgs-head [data-sort="type"]')).toHaveAttribute('aria-sort', 'ascending');
+});

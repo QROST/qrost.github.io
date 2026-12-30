@@ -5,6 +5,35 @@ test.use({ locale: 'zh-CN' });
 
 // Verify the user-visible calculations and evidence. The independent SQLite
 // checks in audit_snapshot.py cover the complete archive, including the CSV.
+test('housing column choices survive reload and the sort remains visible across breakpoints', async ({ page }) => {
+  await offline(page);
+  await page.setViewportSize({width: 1152, height: 820});
+  await page.goto('/demos/china-housing/#table');
+  const live = page.locator('[data-group="live"]');
+  const selected = page.locator('#table-columns [aria-pressed="true"]');
+  const current = page.locator('#table-head [aria-sort]:not([aria-sort="none"])');
+  await expect(live).toHaveAttribute('aria-pressed', 'true');
+  await expect(current).toHaveAttribute('data-col', 'comfortMonths');
+  await live.click();
+  await expect(current).toHaveAttribute('data-col', 'id');
+  await expect(current).toHaveAttribute('aria-sort', 'ascending');
+  for (const group of ['infra', 'risk', 'avoid']) {
+    await page.locator('[data-group="' + group + '"]').click();
+  }
+  await expect(selected).toHaveCount(0);
+  await page.reload();
+  await expect(live).toHaveAttribute('aria-pressed', 'false');
+  await expect(selected).toHaveCount(0);
+  await page.setViewportSize({width: 360, height: 760});
+  await expect(page.locator('#table-columns')).toBeHidden();
+  const picker = page.getByRole('combobox', {name: '样本排序'});
+  await picker.selectOption('comfortMonths:-1');
+  await expect(picker).toHaveValue('comfortMonths:-1');
+  await page.setViewportSize({width: 1152, height: 820});
+  await expect(current).toHaveAttribute('data-col', 'id');
+  await expect(selected).toHaveCount(0);
+});
+
 test('housing evidence keeps historical prices separate from dated quotes and estimates', async ({ page }, testInfo) => {
   await offline(page);
   await page.goto('/demos/china-housing/');

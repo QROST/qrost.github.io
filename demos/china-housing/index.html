@@ -301,7 +301,7 @@
         /* Mobile card list replaces the wide table below sm (640px) */
         #table-cards { display: none; }
         @media (max-width: 639px) {
-            #table-scroll table { display: none; }
+            #table-columns, #table-scroll table { display: none; }
             #table-cards { display: block; }
         }
         @media (max-width: 639px), (pointer: coarse), (any-pointer: coarse) {
@@ -562,7 +562,7 @@
             <h2 id="sec-table-h">住房样本</h2>
             <p id="sec-table-p">点小区名称查看记录月份、价格口径和补充报价。点表头排序。</p>
             <p id="source-rollup"></p>
-            <div class="flex flex-wrap items-center gap-2 mb-3">
+            <div id="table-columns" role="group" aria-labelledby="show-cols-label" class="flex flex-wrap items-center gap-2 mb-3">
                 <span id="show-cols-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">显示列</span>
                 <button data-group="live" class="group-chip">宜居</button>
                 <button data-group="infra" class="group-chip">基础设施</button>
@@ -962,7 +962,7 @@
     <script src="assets/data/field.js?v=9616ef1a3e"></script>
     <script src="assets/data/loc-pinyin.js?v=3e643d0b40"></script>
     <script src="assets/data/geo-en.js?v=d47debd4fb"></script>
-    <script src="assets/js/i18n.js?v=4b0c03a302"></script>
+    <script src="assets/js/i18n.js?v=06b7df35b0"></script>
     <script src="assets/js/touch-gate.js?v=90324415cc"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"
@@ -977,7 +977,7 @@
     <script src="assets/js/market.js?v=0ad951b118"></script>
     <script src="assets/data/nbs-index.js?v=d2f7637f6d"></script>
     <script src="assets/js/nbs-index.js?v=72daf1f3b8"></script>
-    <script src="assets/js/app.js?v=1fec1e8cd1"></script>
+    <script src="assets/js/app.js?v=e3b8e134d3"></script>
 
 </body>
 

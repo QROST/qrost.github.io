@@ -2002,6 +2002,8 @@ html.dark #matrix .matrix-partial { color: #f5c571; }
     #timeline .timeline-row { gap: .4rem; }
     .modal-panel { max-width: 100%; }
     .sticky-scroll table :is(th,td).col-sticky { min-width: 7rem; max-width: 38vw; overflow-wrap: anywhere; white-space: normal; }
+}
+@media (max-width:920px) {
     .site-nav #mobile-menu { max-height: calc(100dvh - 4rem); overflow-y: auto; }
 }
 @media (prefers-reduced-motion:reduce) {

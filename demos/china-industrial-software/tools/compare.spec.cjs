@@ -202,6 +202,18 @@ test('CIS: keyboard sorts catalog, kernels and capability matrix without losing 
   await expect(catalogRows.first()).toHaveText(firstName);
   await expect(catalogName).toHaveAttribute('aria-sort', 'ascending');
 
+  for (const [key, labels] of [
+    ['maturity', ['试验', '成熟', '主流', '关键']],
+    ['localization_depth', ['无', '试点', '部分', '核心']],
+  ]) {
+    const header = catalog.locator('th[data-sort="' + key + '"]');
+    await header.locator('button').press('Enter');
+    const order = await header.evaluate(th => Array.from(new Set(
+      Array.from(th.closest('table').tBodies[0].rows, row => row.cells[th.cellIndex].textContent.trim())
+    )));
+    expect(order).toEqual(labels);
+  }
+
   const kernels = page.locator('.kernels-table');
   const kernelCount = kernels.getByRole('columnheader', { name: '国产产品', exact: true });
   const kernelSort = kernelCount.getByRole('button', { name: '国产产品', exact: true });
@@ -339,4 +351,39 @@ test('CIS: revenue request failure keeps products and keyboard tab navigation av
   await expect(page.locator('#tab-milestones')).toContainText('Revit 2027.4');
   await page.keyboard.press('Escape');
   await expect(page.locator('#init-error')).toBeHidden();
+});
+
+test('CIS: compact navigation and product comparison restore focus', async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 730 });
+  await page.goto('/demos/china-industrial-software/');
+  await expect(page.locator('#catalog-tbody tr').first()).toBeVisible();
+  const toggle = page.locator('#nav-menu-toggle');
+  const menu = page.locator('#mobile-menu');
+  await toggle.press('Enter');
+  await expect(menu.locator('a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await menu.locator('a[href="#catalog"]').click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#catalog')).toBeFocused();
+
+  const entry = page.locator('tr[data-product-id="solidworks"] .catalog-open-detail');
+  await entry.press('Enter');
+  await page.locator('#modal-compare-add').press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(entry).toBeFocused();
+  await page.setViewportSize({ width: 820, height: 440 });
+  await toggle.click();
+  await page.locator('#nav-compare-btn-mobile').click();
+  await expect(page.locator('#compare-modal')).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await page.setViewportSize({ width: 1152, height: 720 });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });

@@ -210,18 +210,22 @@
       });
     }
     const key = state.sortKey;
+    // Order the two level columns by their published scale, not by enum spelling.
+    const scale = {
+      maturity: ['experimental', 'mid', 'high', 'mission_critical'],
+      localization_depth: ['none', 'pilot', 'partial', 'core'],
+    }[key];
+    const labels = {
+      vendor_id: (p) => I18N().vendorName(CAT().getVendor(p.vendor_id)) || p.vendor_id,
+      category_l2: (p) => I18N().categoryLabel(p.category_l2),
+      origin: (p) => I18N().originLabel(p.origin),
+      name: I18N().productName,
+    };
+    const collator = new Intl.Collator(I18N().isEn() ? 'en' : 'zh', { numeric: true });
     list = list.slice().sort((a, b) => {
-      let va, vb;
-      if (key === 'name') {
-        va = I18N().productName(a);
-        vb = I18N().productName(b);
-      } else {
-        va = a[key] || '';
-        vb = b[key] || '';
-      }
-      if (va < vb) return -1 * state.sortDir;
-      if (va > vb) return 1 * state.sortDir;
-      return 0;
+      const delta = scale ? scale.indexOf(a[key]) - scale.indexOf(b[key])
+        : collator.compare(labels[key](a), labels[key](b));
+      return delta * state.sortDir;
     });
     filtered = list;
     return list;
@@ -1383,7 +1387,13 @@
     CMP().renderTable(document.getElementById('compare-table'), prods);
     updateCompareFab();
     if (modalProductId) updateProductModalCompareBtn();
-    renderCatalogTable();
+    // Preserve the row that opened a dialog and the current keyboard focus.
+    const selected = CMP().getSlots();
+    document.querySelectorAll('#catalog-tbody .compare-add-btn').forEach((button) => {
+      const active = selected.includes(button.dataset.id);
+      button.classList.toggle('added', active);
+      button.textContent = t(active ? 'removeCompare' : 'addCompare');
+    });
   }
 
   function updateVisuals() {
@@ -1396,6 +1406,7 @@
     if (window.__policies) populatePolicyTypeFilter(window.__policies);
     renderSunburstChart();
     renderKernelsTable();
+    renderCatalogTable();
     refreshCompare();
 
     if (window.INDUSTRIAL_MATRIX && window.INDUSTRIAL_MATRIX.render) {
@@ -1444,7 +1455,7 @@
     document.getElementById('compare-modal')?.addEventListener('click', (e) => {
       if (e.target.id === 'compare-modal') closeCompareModal();
     });
-    ['nav-compare-btn', 'nav-compare-btn-mobile', 'catalog-compare-btn', 'compare-fab'].forEach((id) => {
+    ['nav-compare-btn', 'catalog-compare-btn', 'compare-fab'].forEach((id) => {
       document.getElementById(id)?.addEventListener('click', () => openCompareModal());
     });
     document.addEventListener('keydown', (e) => {
@@ -1553,12 +1564,43 @@
     const menuToggle = document.getElementById('nav-menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     if (menuToggle && mobileMenu) {
-      menuToggle.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('hidden');
-        menuToggle.setAttribute('aria-expanded', String(!open));
+      const isOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+      function setMenuOpen(open, restore = false) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        if (open) mobileMenu.querySelector('[data-mobile-nav-link]')?.focus({ preventScroll: true });
+        else if (restore) menuToggle.focus({ preventScroll: true });
+      }
+      menuToggle.addEventListener('click', () => setMenuOpen(!isOpen(), true));
+      mobileMenu.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-mobile-nav-link]');
+        if (!link) return;
+        if (link.id === 'nav-compare-btn-mobile') {
+          setMenuOpen(false, true);
+          openCompareModal();
+          return;
+        }
+        setMenuOpen(false);
+        const section = document.getElementById(link.hash.slice(1));
+        if (section) {
+          section.tabIndex = -1;
+          section.focus({ preventScroll: true });
+        }
       });
-      mobileMenu.querySelectorAll('[data-mobile-nav-link]').forEach((a) => {
-        a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      document.addEventListener('keydown', (event) => {
+        if (isOpen() && event.key === 'Escape') {
+          event.preventDefault();
+          setMenuOpen(false, true);
+        }
+      });
+      const closeOutside = (event) => {
+        if (isOpen() && !menuToggle.contains(event.target) && !mobileMenu.contains(event.target)) setMenuOpen(false);
+      };
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+      // The compact navigation remains visible through 920px, including tablets.
+      window.matchMedia?.('(min-width: 921px)')?.addEventListener?.('change', (event) => {
+        if (event.matches && isOpen()) setMenuOpen(false);
       });
     }
     // Theme toggle: persist the preference and refresh the sunburst

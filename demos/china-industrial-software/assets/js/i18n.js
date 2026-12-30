@@ -562,6 +562,7 @@
       toggle.textContent = t('langToggle');
       toggle.setAttribute('aria-label', t('langToggleAria'));
     }
+    document.getElementById('nav-menu-toggle')?.setAttribute('aria-label', isEn() ? 'Menu' : '目录');
     if (onChangeCb) onChangeCb();
   }
 
