@@ -3,37 +3,257 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found · CuriousArc Lab</title>
-  <meta name="description" content="This CuriousArc Lab page could not be found. Return to the public research and interactive-demo index.">
+  <title>404 · Page not found · CuriousArc Lab</title>
+  <meta name="description" content="Return to the CuriousArc Lab index or open a research project.">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://qrost.github.io/404.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    // Use the lab's preference on a missing URL, even if storage is unavailable.
+    (function () {
+      const root = document.documentElement;
+      let lang, theme;
+      try {
+        lang = localStorage.getItem('qrost-home-lang');
+        theme = localStorage.getItem('qrost-home-theme');
+      } catch (_) {}
+      const zh = lang === 'zh' || (lang !== 'en' && /^zh/i.test(navigator.language));
+      root.lang = zh ? 'zh-CN' : 'en';
+      if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      if (location.protocol === 'file:') document.querySelector('link[rel="icon"]').href = 'favicon.svg';
+    })();
+  </script>
   <style>
-    :root { color-scheme: light dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #f8fafc; color: #0f172a; }
-    main { width: min(34rem, calc(100% - 2rem)); }
-    .code { margin: 0 0 .75rem; color: #64748b; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.5rem); letter-spacing: -.04em; }
-    p { color: #475569; line-height: 1.7; }
-    a { display: inline-block; margin-top: .75rem; padding: .75rem 1rem; border: 1px solid #cbd5e1; border-radius: .75rem; color: inherit; font-weight: 650; text-decoration: none; }
-    a:hover { background: #fff; }
-    a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
-    .zh { margin-top: 1rem; font-size: .95rem; }
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef; --ink: #1e2221; --sub: #5c615f; --line: #d1d2c9; --accent: #9c4328;
+      --display: "Iowan Old Style", "Palatino Linotype", Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", STSong, serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #161613; --ink: #f3f0e9; --sub: #b7b7ad; --line: #3c3b36; --accent: #f6a77e;
+    }
     @media (prefers-color-scheme: dark) {
-      body { background: #020617; color: #f8fafc; }
-      p, .code { color: #94a3b8; }
-      a { border-color: #334155; }
-      a:hover { background: #0f172a; }
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #161613; --ink: #f3f0e9; --sub: #b7b7ad; --line: #3c3b36; --accent: #f6a77e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { color: var(--paper); background: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a { text-decoration: none; color: inherit; }
+    a:hover, a:focus-visible, button:hover, .brand svg, .door { color: var(--accent); }
+    header { border-bottom: 1px solid var(--line); }
+    .bar { width: min(1300px, 89%); min-height: 66px; margin: auto; display: flex; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: .54rem; font-size: 1.2rem; font-weight: 660; letter-spacing: -.038em; margin-right: auto; min-height: 44px; }
+    button { padding: 0; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: .89rem; font-weight: 600; color: inherit; background: none; border: 0; }
+    button svg { vertical-align: middle; }
+    [data-dark] svg { transform: rotate(180deg); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 8vw, 9rem);
+      width: min(1180px, 89%);
+      margin: auto;
+      padding-block: clamp(2rem, 7vh, 5rem) clamp(3rem, 11vh, 9rem);
+    }
+    .plate { width: 100%; display: block; }
+    .marks { stroke: var(--sub); opacity: .7; }
+    .draft { stroke: var(--line); }
+    .eyebrow, h2 {
+      margin: 0;
+      font: 500 .78rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      letter-spacing: .095em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--accent); display: flex; align-items: center; gap: .7rem; }
+    .eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+    h1 { margin: 1rem 0 .6rem; font: 500 clamp(2.45rem, 4.55vw, 4.75rem)/1.13 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    h1:lang(zh) { font-weight: 600; font-size: clamp(2rem, 4.5vw, 4.4rem); }
+    .note { margin: 0 0 1rem; color: var(--sub); text-wrap: pretty; }
+    .home { display: inline-flex; gap: .65rem; min-height: 44px; align-items: center; font-weight: 650; color: var(--accent); }
+    .home:hover span, .home:focus-visible span { text-decoration: underline; text-underline-offset: .22em; }
+    nav { margin-top: clamp(2rem, 5.5vh, 4.5rem); }
+    h2 { padding-bottom: .85rem; border-bottom: 1px solid; }
+    h2:lang(zh) { font-size: .9rem; }
+    nav a { display: flex; gap: .5rem; justify-content: space-between; align-items: center; min-height: 48px; padding-block: .85rem; border-bottom: 1px solid var(--line); font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 540; }
+    nav svg, .home svg { flex: none; }
+    noscript { color: var(--sub); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .bar, main { width: min(33rem, calc(100% - 2.5rem)); }
+      .bar { min-height: 57px; }
+      .brand { font-size: 1.05rem; gap: .35rem; }
+      .brand svg { width: 24px; }
+      main { grid-template-columns: 1fr; gap: 1.55rem; padding-block: 1.6rem 2.2rem; }
+      .plate { max-height: min(28svh, 12.5rem); }
+      .eyebrow { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      h1 { margin-top: 0; }
+      nav { margin-top: 1.4rem; }
+      nav a { padding-block: .7rem; }
+      .note { margin-bottom: .45rem; }
+    }
+    @media (min-width: 561px) and (max-height: 465px) {
+      .bar { min-height: 48px; }
+      .bar, main { width: calc(100% - 3rem); max-width: 62rem; }
+      main { grid-template-columns: 1fr 1fr; gap: .75rem 5vw; padding-block: 1rem; }
+      .content { display: contents; }
+      .plate { width: min(100%, 16rem, 44svh); }
+      .intro { grid-column: 1; }
+      .eyebrow { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      h1, h1:lang(zh) { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 .4rem; }
+      .note { font-size: .9rem; margin: 0; }
+      nav { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+      nav a { font-size: 1rem; min-height: 44px; padding-block: .65rem; }
+    }
+    @media (max-width: 560px) and (max-height: 570px) {
+      main { display: block; }
+      .eyebrow { position: static; width: auto; height: auto; clip-path: none; }
+      h1 { margin-top: .65rem; font-size: 2rem; }
+      .plate { display: none; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">
+        <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 29V16a14 14 0 0 1 28 0v13M8 29V16a8 8 0 0 1 16 0v13M14 29V16a2 2 0 0 1 4 0v13"/>
+        </svg>CuriousArc
+      </a>
+      <button type="button" id="lang-toggle" hidden>中</button>
+      <button type="button" id="theme-toggle" hidden>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+          <circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
   <main>
-    <p class="code">404 · CuriousArc</p>
-    <h1>Page not found.</h1>
-    <p>The address may have changed, or this page is no longer public.</p>
-    <p class="zh" lang="zh-Hans">找不到这个页面。地址可能已经变更，或者内容已不再公开。</p>
-    <a href="/">Back to the lab · 返回实验室</a>
+    <svg class="plate" viewBox="0 0 560 318" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path class="marks" d="M2 18V2H18 M542 2H558V18 M2 300V316H18 M542 316H558V300"/>
+      <path class="draft" d="M14 61H546 M14 255H546 M14 208H546 M280 20V302 M140 41V276 M420 41V276"/>
+      <g stroke-width="1.8">
+        <path id="four" d="M112 61H140V181H166V208H140V255H110V208H25V184L112 61ZM110 110 60 181H110Z"/>
+        <use href="#four" x="369"/>
+        <g class="door">
+          <path d="M205 255V136a75 75 0 0 1 150 0v119ZM222 255V136a58 58 0 0 1 116 0v119M239 255V136a41 41 0 0 1 82 0v119"/>
+          <path d="M256 255V136a24 24 0 0 1 48 0v119Z" fill="currentColor"/>
+        </g>
+      </g>
+      <path class="door" d="M256 255 192 293M304 255 368 293 M244 262H316 M228 272H332 M206 285H354"/>
+    </svg>
+
+    <div class="content">
+      <div class="intro">
+        <p class="eyebrow">404</p>
+        <h1 data-zh="找不到这个页面">Page not found.</h1>
+        <p class="note" data-zh="这个地址可能已经变更，或页面已不再公开。">The address may have changed, or the page may no longer be public.</p>
+        <noscript lang="zh-Hans">找不到页面。请返回首页或浏览专题。<br></noscript>
+        <a class="home" href="/">
+          <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h16M10 3l-7 7 7 7"/></svg>
+          <span data-zh="返回首页">Back to the lab</span><noscript lang="zh-Hans">返回首页</noscript>
+        </a>
+      </div>
+      <nav aria-labelledby="projects">
+        <h2 id="projects" data-zh="浏览专题">Explore projects</h2>
+        <a href="/demos/architecture-history/">
+          <span data-zh="建筑谱系">Architecture Lineages</span><noscript lang="zh-Hans">建筑谱系</noscript>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path id="arrow" d="M4 16 16 4M4 4h12v12"/></svg>
+        </a>
+        <a href="/demos/china-housing/">
+          <span data-zh="房价与宜居度">Housing in China</span><noscript lang="zh-Hans">房价与宜居度</noscript>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="/demos/pebble-beach-2027/">
+          <span>Pebble Beach 2027</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </nav>
+    </div>
   </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const lang = document.getElementById('lang-toggle');
+      const theme = document.getElementById('theme-toggle');
+      const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      const nav = document.querySelector('nav');
+
+      // On a broken deep link, put the matching public project first.
+      const extra = new Map([
+        ['china-auto', ['China’s auto cities', '中国汽车城市']],
+        ['china-industrial-software', ['Industrial software in China', '中国工业软件']],
+        ['pharm-companies', ['The pharmaceutical atlas', '全球医药产业']],
+        ['wfoe-china', ['Starting a company in China', '在中国设立公司']],
+        ['visual-page', ['Data Abyss', '数渊']],
+        ['neon-abyss', ['Neon Abyss', '霓虹渊']],
+        ['shelter-cats', ['Shelter Cats', '收容所里的猫']],
+        ['cat-and-mouse', ['Cat & Mouse', '猫与鼠标']],
+      ]);
+      const match = /^\/demos\/([a-z0-9-]+)\//i.exec(location.pathname);
+      if (match) {
+        const id = match[1].toLowerCase();
+        const path = '/demos/' + id + '/';
+        let project = Array.from(nav.querySelectorAll('a')).find(a => a.getAttribute('href') === path);
+        if (!project && extra.has(id)) {
+          const [en, zh] = extra.get(id);
+          project = nav.lastElementChild.cloneNode(true);
+          const name = project.querySelector('span');
+          name.textContent = en;
+          name.dataset.zh = zh;
+          project.href = path;
+        }
+        if (project) nav.querySelector('h2').after(project);
+      }
+      if (location.protocol === 'file:') {
+        for (const a of document.links) a.href = a.getAttribute('href').slice(1) + 'index.html';
+      }
+
+      const labels = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
+      function save(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      }
+      function render() {
+        const zh = root.lang === 'zh-CN';
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : Boolean(system && system.matches);
+        document.title = zh ? '404 · 找不到这个页面 · CuriousArc Lab' : '404 · Page not found · CuriousArc Lab';
+        for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
+        lang.textContent = zh ? 'EN' : '中';
+        lang.title = zh ? 'English' : '中文';
+        lang.setAttribute('aria-label', zh ? '切换到英文（EN）' : 'Switch to 中文');
+        theme.title = zh ? (dark ? '浅色模式' : '深色模式') : (dark ? 'Light mode' : 'Dark mode');
+        theme.setAttribute('aria-label', zh ? '切换' + theme.title : 'Switch to ' + theme.title.toLowerCase());
+        theme.toggleAttribute('data-dark', dark);
+      }
+      lang.addEventListener('click', () => {
+        root.lang = root.lang === 'en' ? 'zh-CN' : 'en';
+        save('qrost-home-lang', root.lang === 'en' ? 'en' : 'zh');
+        render();
+      });
+      theme.addEventListener('click', () => {
+        root.dataset.theme = theme.hasAttribute('data-dark') ? 'light' : 'dark';
+        save('qrost-home-theme', root.dataset.theme);
+        render();
+      });
+      if (system && system.addEventListener) system.addEventListener('change', render);
+      else if (system && system.addListener) system.addListener(render);
+      render();
+      lang.hidden = theme.hidden = false;
+    })();
+  </script>
 </body>
 </html>
