@@ -8,6 +8,7 @@ The revision in each link is the statement subject, including reverse relations.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -58,11 +59,13 @@ SELECT ?work ?person ?rev ?opened WHERE {
 }"""
 
 
-def more_batches(data, works):
+def more_batches(data, works, extra_works=()):
     people, _, _ = data
     for topic, query, ids in [
         ('ties', MORE_PEOPLE, sorted(p["external_ids"]["wikidata"] for p in people.values())),
         ('authors', MORE_PROJECTS, sorted(w["id"][8:].upper() for w in works)),
+        # A separate namespace preserves previously archived batch IDs.
+        ('type-authors', MORE_PROJECTS, sorted(w["id"][8:].upper() for w in extra_works)),
     ]:
         for start in range(0, len(ids), BATCH):
             group = ids[start:start+BATCH]
@@ -75,6 +78,30 @@ def more_batches(data, works):
 def require(condition, detail):
     if not condition:
         raise ValueError(detail)
+
+
+def type_authorities():
+    """Only concrete building types reviewed for this supplemental index.
+
+    The catalogue's pinned classification and coverage matrix stay unchanged.
+    Keep both the type definition revision and the individual P84 claim revision.
+    """
+    excluded = {item["qid"] for item in CONFIG["excluded_discovery_classes"]}
+    # Business/educational institutions, design concepts and artworks alone do
+    # not identify a physical building. Their building-specific types may do so.
+    excluded.update({"Q27686", "Q3914", "Q860861", "Q1076486", "Q43229", "Q25447168",
+                     "Q20437094", "Q575759", "Q179700", "Q811683", "Q811102"})
+    found = set()
+    with Path(__file__).with_name("reading-building-types.tsv").open(encoding="utf-8") as fd:
+        for row in csv.DictReader(fd, delimiter="\t"):
+            key = row["qid"]
+            require(re.fullmatch(r"Q[1-9][0-9]*", key), "invalid building type")
+            require(key not in found | TYPES | excluded, f"duplicate or excluded type {key}")
+            require(row["label"].strip() and re.fullmatch(r"[1-9][0-9]*", row["revision"]),
+                    f"missing label/revision for {key}")
+            found.add(key)
+    require(found, "empty building-type authority")
+    return found
 
 
 def catalog():
@@ -155,7 +182,7 @@ def chronology(teacher, student):
     return not (end and birth and end < birth)
 
 
-def project(scratch, jobs, data):
+def project(scratch, jobs, data, *, types=TYPES):
     people, credited, relations = data
     have = existing_study(relations)
     groups, study = defaultdict(list), defaultdict(list)
@@ -171,7 +198,7 @@ def project(scratch, jobs, data):
             if topic == "works":
                 work_qid = qid(row, "work")
                 wid = "work-wd-" + work_qid.lower()
-                if qid(row, "kind") not in TYPES or (wid, pid) in credited:
+                if qid(row, "kind") not in types or (wid, pid) in credited:
                     continue
                 groups[work_qid].append(row)
             else:
@@ -248,6 +275,14 @@ def plausible(people, a, b, kind):
     return True
 
 
+def additional_works(scratch, jobs, data, payload):
+    """Never import the same building a second time through a narrower P31."""
+    works_only = [job for job in jobs if job[0] == "works"]
+    projected = project(scratch, works_only, data, types=type_authorities())
+    assigned = {wid for wid, _ in data[1]} | {w["id"] for w in payload["works"]}
+    return [w for w in projected["works"] if w["id"] not in assigned]
+
+
 def extend(scratch, jobs, payload, data):
     people, base_credits, base_relations = data
     have = {signature(r["from_id"], r["to_id"], r["relation_type"])
@@ -259,10 +294,10 @@ def extend(scratch, jobs, payload, data):
         require(batch["query"] == query and len(batch["rows"]) < MAX_RESULTS, "unexpected batch")
         subjects = set(re.findall(r"wd:(Q[0-9]+)\b", query))
         for row in batch["rows"]:
-            q = qid(row, "work" if topic == "authors" else "person")
+            q = qid(row, "person" if topic == "ties" else "work")
             require(q in subjects, "unexpected subject")
             url = url_for(q, row["rev"]["value"])
-            if topic == "authors":
+            if topic in ("authors", "type-authors"):
                 wid = "work-wd-" + q.lower()
                 if works[wid]["url"] != url:
                     continue  # Never silently attach facts from a different revision.
@@ -307,13 +342,17 @@ def check(payload, data):
     credited = set(credited)
     have = {signature(r["from_id"], r["to_id"], r["relation_type"]) for r in relations}
     used, new_people = set(), set()
+    extra_types = type_authorities()
     works_in_base = {wid for wid, _ in credited}
     for w in payload["works"]:
         wid = w["id"]
         require(wid not in used and re.fullmatch("work-wd-q[1-9][0-9]*", wid), "duplicate/invalid building")
         used.add(wid)
         require(w["credits"] and w["name_en"].strip(), "missing label or credit")
-        require(w["instance_of"] and set(w["instance_of"]) <= TYPES, "non-architecture item")
+        types = set(w["instance_of"])
+        require(types and (types <= TYPES or types <= extra_types), "unapproved or mixed building type")
+        if types <= extra_types:
+            require(wid not in works_in_base, "reimported building through a narrower type")
         require(w["url"] == url_for(wid[8:].upper(), w["url"].split("=")[-1]), "work revision mismatch")
         if "opened" in w:
             require(type(w["opened"]) is int and 0 < w["opened"] <= 2026, "unexpected opening year")
@@ -369,8 +408,11 @@ def main():
     if args.fetch:
         download(args.scratch, jobs)
     payload = project(args.scratch, jobs, data)
+    primary = payload["works"]
+    extra = additional_works(args.scratch, jobs, data, payload)
+    payload["works"] = primary + extra
     if args.extend:
-        more = list(more_batches(data, payload["works"]))
+        more = list(more_batches(data, primary, extra))
         if args.fetch:
             if any(not (args.scratch / f"{t}-{i:03}.json").exists() for t, i, _ in more):
                 time.sleep(INTERVAL)

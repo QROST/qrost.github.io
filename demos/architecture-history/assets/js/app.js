@@ -345,7 +345,9 @@
         pieces.push(i18n.pick(entity.reading.cityZh, entity.reading.cityEn));
         if (entity.readingYears?.length) pieces.push(entity.readingYears.join(' / '));
       }
-      if (entity.opened) pieces.push(i18n.t('guideOpened', { year: entity.opened }));
+      if (entity.opened && !entity.readingYears?.includes(entity.opened)) {
+        pieces.push(i18n.t('guideOpened', { year: entity.opened }));
+      }
       if (place && !entity.reading) pieces.push(i18n.name(place));
       if ((entity.credits || []).length) {
         pieces.push(i18n.t('creditsCount', { count: entity.credits.length }));
@@ -1004,6 +1006,9 @@
         entity.readingYears?.join(' / ')].filter(Boolean).join(' · ');
       content = '<p>' + escapeHtml(note) + '</p>';
     }
+    if (entity.opened && !entity.readingYears?.includes(entity.opened)) {
+      content += '<p>' + escapeHtml(i18n.t('guideOpened', { year: entity.opened })) + '</p>';
+    }
     if (entity.correction) {
       content += '<p class="guide-flag">' + escapeHtml(i18n.t(entity.correction)) + '</p>';
     }
@@ -1069,7 +1074,8 @@
         const source = phase?.ref && window.ARCH_READING.sources[phase.ref];
         const ref = source && safeUrl(source.url);
         const selected = work.reading?.authors.includes(credit.entity_id);
-        const role = phase ? i18n.pick(phase.zh, phase.en) :
+        const timing = work.phaseNotes?.[credit.entity_id];
+        const role = timing ? i18n.t(timing) : phase ? i18n.pick(phase.zh, phase.en) :
           selected ? i18n.t('guideCreditSource') : credit.source ? i18n.t('guideCreditCandidate') :
             [i18n.enumLabel('role', credit.role), i18n.enumLabel('verification_status', credit.credit_status)].join(' · ');
         const name = escapeHtml(i18n.name(contributor));
@@ -1118,9 +1124,12 @@
     }
     return '<section class="detail-section"><h3>' + escapeHtml(i18n.t('detailWorks')) + '</h3>' +
       '<ul class="detail-list">' + works.map(function (work) {
+        const phase = work.reading?.phases?.[entity.id];
+        const timing = work.phaseNotes?.[entity.id];
+        const description = phase ? i18n.pick(phase.zh, phase.en) : timing ? i18n.t(timing) :
+          i18n.enumLabel('verification_status', work.verification_status);
         return '<li><button type="button" data-open-entity="' + escapeHtml(work.id) + '">' +
-          escapeHtml(i18n.name(work)) + '</button> · ' +
-          escapeHtml(i18n.enumLabel('verification_status', work.verification_status)) +
+          escapeHtml(i18n.name(work)) + '</button> · ' + escapeHtml(description) +
         '</li>';
       }).join('') + '</ul></section>';
   }
@@ -1137,8 +1146,8 @@
       detailFact(i18n.t('detailConfidence'), Math.round((entity.confidence || 0) * 100) + '%'),
       detailFact(i18n.t('detailExternalId'), external ? external[0] + ': ' + external[1] : i18n.t('noData')),
     ];
-    if (label && !entity.supplement) {
-      const names = [i18n.name(entity), i18n.secondaryName(entity)].filter(value =>
+    if ((label || entity.readingProfile) && !entity.supplement) {
+      const names = [...new Set([entity.name_zh, entity.name_en, entity.name_native])].filter(value =>
         value && value !== primary && value !== secondary);
       if (names.length) facts.push(detailFact(i18n.t('creditOriginalTitle'), names.join(' · ')));
     }

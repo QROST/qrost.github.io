@@ -79,7 +79,7 @@ for (const row of index.relations) {
         assert.ok(index.references.get(id).includes(reading.sources[key]), key);
       }
     }
-    assert.equal(row.undirected, ['project', 'founders', 'teaching'].includes(row.relation_type));
+    assert.equal(row.undirected, ['project', 'founders', 'teaching', 'professional_collaborator'].includes(row.relation_type));
   }
   if (row.group === 'fresh') {
     const kinds = { P1066: 'student_of_recorded', P802: 'student_of_recorded',
@@ -168,6 +168,35 @@ assert.ok(index.references.get(zedek.id).some(r => r.url.includes('michiganmoder
 const opera = work('work-wd-q312576');
 assert.deepEqual(opera.readingYears, [1742, 1787, 1844, 1928, 1942, 1955, 2017]);
 assert.deepEqual(work('work-wd-q2027162').readingYears, [1948, 1965]);
+// Work histories stay searchable without borrowing a different person's date or role.
+assert.deepEqual(work('work-reading-tsinghua-library').readingYears, [1919, 1931, 1991, 2016]);
+assert.deepEqual(work('work-wd-q244877').readingYears, [2003, 2008, 2022]);
+assert.deepEqual(work('work-wd-q188740').readingYears, [1939, 1964, 1984, 2004, 2019]);
+assert.deepEqual(work('work-wd-q1156823').readingYears, [2007, 2026]);
+assert.equal(index.entities['person-reading-zhangM'], undefined);
+assert.equal(person('zhangM'), 'person-wd-q108117558');
+const osaka = work('work-wd-q10938355');
+assert.equal(osaka.credits.length, 3);
+assert.match(osaka.reading.phases[person('okadaS')].en, /competition/);
+assert.match(osaka.reading.phases[person('kataoka')].en, /detailed design/);
+assert.equal(work('work-wd-q14708175').phaseNotes['person-wd-q8016129'], 'guideOpenedBeforeBirth');
+assert.equal(work('work-wd-q107640860').phaseNotes['person-wd-q12023838'], 'guideOpenedEarly');
+assert.equal(work('work-wd-q102155962').phaseNotes['person-wd-q3629653'], 'guideOpenedAfterDeath');
+assert.equal(work('work-wd-q102155962').phaseNotes['person-wd-q50354315'], undefined);
+const types = fs.readFileSync(path.join(__dirname, 'reading-building-types.tsv'), 'utf8');
+assert.doesNotMatch(types, /^Q(?:27686|3914|43229|811979)\t/m, 'an organization or broad structure is not a building type');
+assert.deepEqual(index.connect(person('pei'), person('yip'), approved).map(step => step.to),
+  [person('thaiKer'), person('yip')]);
+assert.equal(index.connect(person('bawa'), person('guna'), approved)[0].link.undirected, true);
+assert.equal(index.connect(person('mangun'), person('matin'), approved)[0].link.relation_type, 'influence');
+assert.equal(index.connect(person('voNghia'), person('naito'), approved)[0].link.from_id, person('naito'));
+assert.equal(work('work-wd-q14874437').credits.length, 5);
+assert.equal(work('work-wd-q3272625').credits.filter(c => c.entity_id === person('nostvik')).length, 1);
+assert.match(work('work-wd-q3272625').reading.phases[person('mutiso')].en, /early design/);
+assert.ok(!work('work-wd-q558496').credits.some(c => c.entity_id === person('razaDada')));
+assert.ok(!work('work-reading-tangalle-bay').credits.some(c => c.entity_id === person('bawa')));
+assert.ok(!work('work-reading-granite-jo').credits.some(c => c.entity_id === person('mpahlwa')));
+
 assert.equal(index.connect(person('kaiji'), person('chang'), approved)[0].link.moreRefs[0], 'kaijiInfluence');
 assert.equal(index.connect(person('diller'), person('renfro'), approved)[0].link.relation_type, 'office');
 assert.equal(index.sharedWorks(person('diller'), person('renfro'), false).length, 8);

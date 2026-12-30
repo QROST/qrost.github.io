@@ -31,8 +31,14 @@ verification status, invents a coordinate, or writes to the published JSON.
   advising (P184, P185), influences (P737) and professional collaborators
   (P1327). Each record links to a Wikidata revision. The base release remains
   available if the candidate file is unavailable. Opening dates are labeled
-  separately from design and completion. Coverage of projects and people is
-  incomplete, especially for non-European architects and early periods.
+  separately from design and completion. An opening before a contributor’s
+  birth, before their 16th birthday or after death flags the phase for review.
+  A later extension or posthumous opening can explain an apparent mismatch.
+  The supplement uses the original exact building types and a separate
+  [revision-pinned type list](tools/reading-building-types.tsv). It adds
+  9,738 candidate works and 10,492 credits, including 632 opening years.
+  Some work IDs also have editorial readings, so totals are deduplicated.
+  Early periods and non-European architects remain underrepresented.
 - To rebuild the supplemental projection, use
   `python3 tools/reading_candidates.py --scratch PATH --fetch --extend`.
   A refresh resolves new Wikidata revisions. Use the same raw responses without
@@ -41,19 +47,19 @@ verification status, invents a coordinate, or writes to the published JSON.
   Regenerate the home counts with `node tools/test_reading_index.js --write`,
   refresh the HTML asset tokens, and run `python3 tools/build.py` at the site root.
 
-The [current joined index](tools/reading-summary.json) covers 23,216 works,
-11,502 people and 27,092 credit records. Of these people, 8,975 have at
-least one linked project. There are 3,636 person-to-person records across
-3,481 pairs. The 5,754 pairs with a shared project are counted separately.
-These totals include candidates. The editorial selection links 259 people
-to 341 projects through 554 credits. It also documents 252 relationships.
-Its [336 sources](assets/js/reading.js) include archives, institutional
+The [current joined index](tools/reading-summary.json) covers 27,075 works,
+11,514 people and 31,364 credit records. Of these people, 10,021 have at
+least one linked project. There are 3,684 person-to-person records across
+3,520 pairs. The 6,135 pairs with a shared project are counted separately.
+These totals include candidates. The editorial selection links 331 people
+to 390 projects through 637 credits. It also documents 300 relationships.
+Its [436 sources](assets/js/reading.js) include archives, institutional
 histories and interviews.
 
 ## Looking up a project or a person
 
 - Search can combine a name with a building, place or recorded phase year.
-  For example, try “Paulick 1955 Berlin”. Each person’s selected projects
+  Try “Paulick 1955 Berlin” or “Taniguchi MoMA 2004”. Selected projects
   use their own intervention date when available. Pick a named result
   to distinguish people who share a surname. Project details can be shared
   even when there is no map point. A count of zero mapped results leaves

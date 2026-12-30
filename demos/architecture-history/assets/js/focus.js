@@ -114,12 +114,15 @@ window.ARCH_FOCUS = (function () {
         const terms = query.split(/\s+/);
         const dates = terms.filter(term => /^\d{4}$/.test(term)).map(Number);
         const credits = row.credits.map(credit => index.entities[credit.entity_id]).filter(Boolean);
-        const phaseMatches = dates.length ? credits.filter(person =>
-          dates.includes(row.reading?.phases?.[person.id]?.year)) : [];
+        const phaseMatches = dates.length ? credits.filter(person => {
+          const phase = row.reading?.phases?.[person.id];
+          return phase && dates.some(year => year === phase.year || phase.otherYears?.includes(year));
+        }) : [];
         const pool = phaseMatches.length ? phaseMatches : credits;
         const author = pool.find(person => terms.some(term => term.length > 1 &&
           normalize(display(person)).includes(term))) || pool[0];
         bits.push(locationAndDate(row), author && display(author));
+        if (author && row.phaseNotes?.[author.id]) bits.push(t(row.phaseNotes[author.id]));
       } else {
         bits.push(i18n.secondaryName(row));
         const born = row.birth?.earliest;
@@ -177,7 +180,8 @@ window.ARCH_FOCUS = (function () {
     ]);
     function fromParam(key, kind) {
       const raw = query.get(key);
-      const value = kind === 'work' ? priorWorks.get(raw) || raw : raw;
+      const value = kind === 'work' ? priorWorks.get(raw) || raw :
+        raw === 'person-reading-zhangM' ? 'zhangM' : raw;
       if (!value) return '';
       const id = kind === 'person' && Object.prototype.hasOwnProperty.call(profiles, value)
         ? profiles[value].id : value;
@@ -325,7 +329,9 @@ window.ARCH_FOCUS = (function () {
     function sharedProjects(works, expanded) {
       const phase = (work, id) => {
         const note = work.reading?.phases?.[id];
-        return note && personName(id) + ' · ' + i18n.pick(note.zh, note.en);
+        const timing = work.phaseNotes?.[id];
+        const description = note ? i18n.pick(note.zh, note.en) : timing && t(timing);
+        return description && personName(id) + ' · ' + description;
       };
       const rows = works.map(work => {
         const selected = index.sharedReading(work, current, target);
@@ -514,7 +520,8 @@ window.ARCH_FOCUS = (function () {
       const buildings = drawer(t('guideBuildings'), works, work => {
         const note = work.reading;
         const phase = note?.phases?.[current];
-        const kind = phase ? i18n.pick(phase.zh, phase.en) :
+        const kind = work.phaseNotes?.[current] ? t(work.phaseNotes[current]) :
+          phase ? i18n.pick(phase.zh, phase.en) :
           note ? [note.year, i18n.pick(note.cityZh, note.cityEn)].filter(Boolean).join(' · ') :
           work.opened ? t('guideOpened', { year: work.opened }) : i18n.enumLabel('region', work.region);
         return '<li' + (work.id === selectedWork ? ' class="guide-selected"' : '') + '>' +

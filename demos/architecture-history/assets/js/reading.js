@@ -22,10 +22,10 @@ window.ARCH_READING = (function () {
     works.push({ id: typeof key === 'number' ? 'work-wd-q' + key : 'work-reading-' + key,
       ref, year, region, zh, en, cityZh, cityEn, authors: authors.map(code => people[code].id) });
   }
-  function phase(code, zh, en, ref, year) {
+  function phase(code, zh, en, ref, year, ...otherYears) {
     const item = works.at(-1);
     if (!item.phases) item.phases = {};
-    item.phases[people[code].id] = { zh, en, ref, year };
+    item.phases[people[code].id] = { zh, en, ref, year, otherYears };
   }
   function institution(qid) {
     works.at(-1).institution = 'work-wd-q' + qid;
@@ -35,6 +35,137 @@ window.ARCH_READING = (function () {
   }
   const east = 'east_asia', south = 'south_asia', eu = 'europe', us = 'north_america';
   const latin = 'latin_america_caribbean', africa = 'africa';
+  const southeast = 'southeast_asia', oceania = 'oceania';
+
+  // Contributors to original buildings, later interventions and spatial installations.
+  person('nakai', 11362933, '中井正清', 'Masakiyo Nakai', 'Nakai Masakiyo');
+  person('kobori', 541040, '小堀政一', 'Kobori Enshū', '小堀远州 小堀遠州 Enshu Kobori Kobori Masakazu');
+  person('motono', 11520921, '本野精吾', 'Seigo Motono');
+  person('yokogawa', 11542812, '横河民辅', 'Tamisuke Yokogawa', '横河民輔');
+  person('suzukiT', null, '铃木祯次', 'Teiji Suzuki', '鈴木禎次');
+  person('takeda', 3514289, '武田斐三郎', 'Ayasaburō Takeda', 'Takeda Ayasaburo');
+  person('abeM', 6849900, '阿部美树志', 'Mikishi Abe', '阿部美樹志');
+  person('kataoka', 8050094, '片冈安', 'Yasushi Kataoka', '片岡安');
+  person('tatsuno', 1186865, '辰野金吾', 'Kingo Tatsuno', 'Tatsuno Kingo');
+  person('okadaS', 11261704, '冈田信一郎', 'Shin’ichirō Okada', '岡田信一郎 Shinichiro Okada');
+  person('yokoo', 3513688, '横尾忠则', 'Tadanori Yokoo', '横尾忠則');
+  person('nagayama', 11550012, '永山祐子', 'Yuko Nagayama', '永山佑子');
+  person('kusama', 231121, '草间弥生', 'Yayoi Kusama', '草間彌生');
+  person('fornes', null, '马克·福尔内斯', 'Marc Fornes', 'THEVERYMANY');
+  person('miyake', 469027, '三宅一生', 'Issey Miyake');
+  person('nakaya', 5507426, '中谷芙二子', 'Fujiko Nakaya');
+  person('franko', null, '理查德·弗兰科', 'Richard Franko', 'Mithun');
+  person('okadaM', 3787367, '冈田茂吉', 'Mokichi Okada', '岡田茂吉');
+  person('yoshidaI', 3155639, '吉田五十八', 'Isoya Yoshida');
+  person('nishiyama', 11627824, '西山夘三', 'Uzō Nishiyama', '西山卯三 Uzo Nishiyama');
+  person('seung', 12603866, '承孝相', 'Seung H-Sang', '승효상 Seung Hyo-sang 履露斋 IROJE');
+  person('kimSG', 497301, '金寿根', 'Kim Swoo-geun', '김수근 金壽根 Kim Swoo Geun');
+  person('shigematsu', 27150755, '重松象平', 'Shohei Shigematsu', 'OMA 重松象平');
+  person('linZhu', 60994444, '林洙', 'Lin Zhu', 'Zhu Lin');
+  person('ryu', 18347454, '柳春秀', 'Choon-Soo Ryu', '류춘수 Ryu Choon Soo');
+  person('kimJC', null, '김정철', 'Kim Jung Chul', 'Junglim Kim Jung-chul 정림건축');
+  person('cai', 930462, '蔡国强', 'Cai Guo-Qiang', '蔡國強 Cai Guoqiang');
+  person('yiSang', 486028, '李箱', 'Yi Sang', '金海卿 김해경 이상 Lee Sang');
+  person('stuler', 61256, '弗里德里希·奥古斯特·施蒂勒', 'Friedrich August Stüler', '施图勒 施蒂勒 Stueler');
+  person('schinkel', 151759, '卡尔·弗里德里希·申克尔', 'Karl Friedrich Schinkel', '申克尔 辛克尔 辛克爾');
+  person('yTaniguchi', 1396719, '谷口吉生', 'Yoshio Taniguchi', 'Taniguchi Yoshio');
+  person('edStone', 3048508, '爱德华·杜雷尔·斯通', 'Edward Durell Stone');
+  person('plGoodwin', 21289656, '菲利普·古德温', 'Philip Lippincott Goodwin', 'Philip L. Goodwin');
+  person('pelli', 309483, '西萨·佩里', 'César Pelli', '塞萨尔·佩里 西萨佩里 Pelli Clarke');
+  source('nagoya', '名古屋城 · 天守营建', 'Nagoya Castle · Construction of the keep',
+    'https://www.nagoyajo.city.nagoya.jp/learn/construction/tenshu/');
+  source('motonoVilla', '京都工艺纤维大学 · 本野精吾自宅', 'Kyoto Institute of Technology · Former residence of Seigo Motono',
+    'https://www.d-lab.kit.ac.jp/news/2020/open-house-motono/');
+  source('oldMitsui', '三井广报委员会 · 骏河町旧三井本馆', 'Mitsui Public Relations Committee · The former Mitsui headquarters',
+    'https://www.mitsuipr.com/history/meiji/07/');
+  source('yokogawaSuzuki', 'INAX REPORT 180 · 铃木祯次', 'INAX REPORT 180 · Teiji Suzuki',
+    'https://www.biz-lixil.com/resource/pic/column/inaxreport/IR180/IR180_p04-16.pdf#page=1');
+  source('goryokaku', '函馆市 · 五棱郭的历史', 'Hakodate City · History of Goryōkaku',
+    'https://www.city.hakodate.hokkaido.jp/docs/2014011700352/');
+  source('goryokakuStages', '箱馆奉行所 · 五棱郭的营建', 'Hakodate Magistrate’s Office · Building the fort',
+    'https://hakodate-bugyosho.jp/history/goryokaku-and-hakodate-magistrates-office/');
+  source('kobeHankyu', '久米设计 · 神户阪急大楼', 'Kume Sekkei · Kobe Hankyu Building',
+    'https://www.kumesekkei.co.jp/project/0142.html');
+  source('osakaHall', '文化遗产在线 · 大阪市中央公会堂', 'Cultural Heritage Online · Osaka City Central Public Hall',
+    'https://online.bunka.go.jp/index.php/heritages/detail/191603');
+  source('yokoo', 'SCAI · 丰岛横尾馆开馆公告', 'SCAI · Opening of Teshima Yokoo House',
+    'https://www.scaithebathhouse.com/ja/news/2013/07/post_86/');
+  source('nagayama', '永山祐子建筑设计 · 丰岛横尾馆', 'Yuko Nagayama & Associates · Teshima Yokoo House',
+    'https://www.yukonagayama.co.jp/works/46/');
+  source('kusama', 'THEVERYMANY · 塞尔福里奇快闪店', 'THEVERYMANY · Louis Vuitton – Yayoi Kusama',
+    'https://theverymany.com/12-louis-vuitton-yayoi-kusama');
+  source('kusamaEngineer', 'Tyréns AKT · 快闪店结构与艺术分工', 'Tyréns AKT · Louis Vuitton, Selfridges',
+    'https://tyrensakt.com/projects/louis-vuitton-selfridges/');
+  source('sight', '21_21 DESIGN SIGHT · 建筑', '21_21 DESIGN SIGHT · Architecture',
+    'https://2121designsight.jp/en/designsight/architecture.html');
+  source('sightCreation', '21_21 DESIGN SIGHT · 安藤忠雄谈建馆', '21_21 DESIGN SIGHT · Tadao Ando on the project',
+    'https://www.2121designsight.jp/en/gallery3/ando2017/');
+  source('nakaya', 'Mithun · 儿童博物馆的户外空间', 'Mithun · Louisiana Children’s Museum takes learning outside',
+    'https://mithun.com/2020/04/21/louisiana-childrens-museum-takes-learning-outside/');
+  source('franko', '博物馆协会 · 建筑师分工，第 9 页', 'Building Museums · Project roles, p. 9',
+    'https://midatlanticmuseums.org/wp-content/uploads/2021/02/2021-Building-Museums-Program-WEB-2.pdf#page=9');
+  source('nakayaFog', '赫利斯基金会 · 雾雕塑', 'The Helis Foundation · Fog Sculpture',
+    'https://www.thehelisfoundation.org/projects/fog-sculpture');
+  source('hakone', '箱根美术馆 · 本馆', 'Hakone Museum of Art · Main building',
+    'https://moaart.or.jp/hakone/map/tenji/');
+  source('kanzantei', '神仙乡 · 观山亭建筑史', 'Shinsenkyo · Architectural history of Kanzantei',
+    'https://shinsenkyo.jp/seminar/seminar03.php');
+  source('kanzanteiYoshida', '文化遗产在线 · 观山亭', 'Cultural Heritage Online · Kanzantei',
+    'https://online.bunka.go.jp/heritages/detail/600752');
+  source('osakaPlan', '大阪府 · 世博会场基本规划，第 8 页', 'Osaka Prefecture · Expo site planning, p. 8',
+    'https://www.pref.osaka.lg.jp/documents/14684/vision2040.pdf#page=8');
+  source('osakaPlans', '国立国会图书馆 · 1966 年会场方案研究', 'National Diet Library · Research on the 1966 plans',
+    'https://ndlsearch.ndl.go.jp/books/R000000004-I030226710');
+  source('welcomm', 'IROJE · Welcomm City', 'IROJE · Welcomm City',
+    'https://iroje.com/project/welcomm-city/');
+  source('seungWelcomm', 'YÉOL · 承孝相建筑导览', 'YÉOL · Architectural tour with Seung H-Sang',
+    'https://eng.yeol.org/m/notification/notice/read.jsp?no=30&reqPageNo=1');
+  source('fanZengOpen', '南通大学 · 范曾艺术馆开馆', 'Nantong University · Opening of the Fan Zeng Art Gallery',
+    'https://fanzengyishuguan.ntu.edu.cn/2014/1128/c4946a136310/page.htm');
+  source('zhangLead', '同济大学 · 章明主持范曾艺术馆设计', 'Tongji University · The Fan Zeng Art Gallery',
+    'https://caup.tongji.edu.cn/c1/4b/c33419a311627/page.htm');
+  source('fanZeng', '原作设计工作室 · 范曾艺术馆', 'Original Design Studio · Fan Zeng Art Gallery',
+    'https://www.gooood.cn/fan-zend-art-gallery-by-original-design-studio.htm');
+  source('ryuYear', '首尔设施公团 · 体育场开放记录', 'Seoul Facilities Corporation · Stadium opening',
+    'https://www.sisul.or.kr/open_content/publicity/bbs/bbsMsgDetail.do?bcd=pub_story&msg_seq=620');
+  source('ryuStadium', '韩国建筑与城市研究院 · 首尔世界杯体育场', 'AURUM · Seoul World Cup Stadium',
+    'https://www.aurum.re.kr/Bits/BuildingDoc.aspx?num=212&page=1&tb=S');
+  source('hangye', '空间集团 · 寒溪岭休息站', 'SPACE Group · Hangyeryeong Rest Area',
+    'https://www.spacea.com/renew/works_detail.html?idx=151&p_gbn=all');
+  source('ryuKim', '韩国国际交流财团 · 柳春秀与金寿根', 'Koreana · Choon-Soo Ryu and Kim Swoo-geun',
+    'https://koreana.or.kr/koreana/na/ntt/selectNttInfo.do?bbsId=1120&nttSn=118627');
+  source('caiKiln', '大地艺术祭 · 龙现代美术馆', 'Echigo-Tsumari Art Triennale · Dragon Museum of Contemporary Art',
+    'https://www.echigo-tsumari.jp/zh-cn/art/artwork/dmocadrago/');
+  source('yiProject', '韩国国家档案院 · 专卖机构建筑图档', 'National Archives of Korea · Monopoly office buildings',
+    'https://theme.archives.go.kr/next/place/monopolyOffice.do?flag=16');
+  source('yiWork', '《恐怖的记录》 · 李箱年谱', 'Yi Sang · Author chronology in Record of Terror',
+    'https://www.yes24.com/product/goods/109902741');
+  source('linDule', '北京晚报 · 梁思成与独乐寺', 'Beijing Evening News · Liang Sicheng and Dule Temple',
+    'https://bjwb-app.bjd.com.cn/content/s6a0aa1cce4b03fa51a7e6541.html');
+  source('nagoyaTour', '名古屋城 · 天守沿革', 'Nagoya Castle · History of Nagoya Castle',
+    'https://www.nagoyajo.city.nagoya.jp/save/tenshu/outline/');
+  source('osakaOffice', '日本国立国会图书馆 · 辰野金吾', 'National Diet Library · Kingo Tatsuno',
+    'https://www.ndl.go.jp/portrait/datas/289');
+  source('seungOffice', '履露斋 · 承孝相履历', 'IROJE · Seung H-Sang',
+    'https://iroje.com/iroje/seung-h-sang/');
+  source('newMuseumArup', '奥雅纳 · 新美术馆扩建开放', 'Arup · Opening of the New Museum extension',
+    'https://www.arup.com/en-us/news/arup-engineered-new-museums-oma-designed-building-in-new-york-city/');
+  source('newMuseumSpace', '空间 · 新美术馆扩建设计团队', 'SPACE · Design team for the New Museum expansion',
+    'https://vmspace.com/eng/project/project_view.html?base_seq=MzgyOQ%3D%3D&page=1');
+  source('linZhu', '清华校友总会 · 林洙回忆编纂小组', 'Tsinghua Alumni Association · Lin Zhu on the research team',
+    'https://www.tsinghua.org.cn/info/1954/21348.htm');
+  source('island', '柏林国家博物馆 · 博物馆岛建筑沿革', 'Staatliche Museen zu Berlin · Museum Island buildings',
+    'https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/museum-buildings/overview/');
+  source('momaYears', '纽约现代艺术博物馆 · 建馆大事记，第 4 页', 'MoMA · Building chronology, p. 4',
+    'https://press.moma.org/wp-content/uploads/2019/10/1_MoMA_FactSheet_Final.pdf#page=4');
+  source('momaExt', '纽约现代艺术博物馆 · 历次扩建', 'MoMA · Building information',
+    'https://press.moma.org/wp-content/uploads/2019/10/2_MoMA_BuildingInformation_October2019_AH-FINAL.pdf#page=1');
+  source('momaFacade', '纽约现代艺术博物馆 · 1939 年馆舍', 'MoMA · The 1939 Goodwin/Stone Building',
+    'https://www.moma.org/momaorg/shared/pdfs/docs/press_archives/6668/releases/MOMA_1989_0035_35.pdf#page=2');
+  source('taniguchiOffice', '纽约现代艺术博物馆 · 谷口吉生履历', 'MoMA · Yoshio Taniguchi biography',
+    'https://press.moma.org/wp-content/press-archives/PRESS_RELEASE_ARCHIVE/Glenn_Yoshio_Bios.pdf#page=1');
+  source('pelliOffice', '佩里事务所 · 西萨·佩里', 'Pelli Clarke & Partners · César Pelli',
+    'https://pcparch.com/firm/cesar-pelli');
 
   person('zongjiang', null, '莫宗江', 'Mo Zongjiang');
   person('liu', 132988850, '刘家琨', 'Liu Jiakun', '劉家琨 Jiakun Liu 家琨建筑 Jiakun Architects');
@@ -165,15 +296,15 @@ window.ARCH_READING = (function () {
   work(232771, 'conservation', null, east, '少林寺扩建工程', 'Shaolin Monastery · Extension', '登封', 'Dengfeng', 'guo');
   phase('guo', '扩建', 'Extension');
   work('tsinghua-library', 'library', null, east, '清华大学图书馆', 'Tsinghua University Library', '北京', 'Beijing', 'murphy', 'yang', 'guan');
-  phase('murphy', '1919 · 一期', '1919 · Phase I');
-  phase('yang', '1931 · 二期扩建', '1931 · Phase II extension');
-  phase('guan', '1991 · 逸夫馆，2016 · 李文正馆', '1991 · West Wing, 2016 · North Wing');
+  phase('murphy', '1919 · 一期', '1919 · Phase I', null, 1919);
+  phase('yang', '1931 · 二期扩建', '1931 · Phase II extension', null, 1931);
+  phase('guan', '1991 · 逸夫馆，2016 · 李文正馆', '1991 · West Wing, 2016 · North Wing', null, 2016, 1991);
   work('tsinghua-science', 'guan', null, east, '清华大学理学院建筑群', 'Tsinghua University · School of Sciences', '北京', 'Beijing', 'guan');
   work('pku-library', 'guan', null, east, '北京大学图书馆新馆', 'Peking University · New Library', '北京', 'Beijing', 'guan');
   work('xuzhou', 'guan', null, east, '徐州博物馆', 'Xuzhou Museum', '徐州', 'Xuzhou', 'guan');
   work('helou', 'helou', 1986, east, '松江方塔园何陋轩', 'Helou Pavilion, Fangta Garden', '上海', 'Shanghai', 'feng', 'yiru');
   phase('feng', '1986 · 原设计', '1986 · Original design');
-  phase('yiru', '2023 · 主持修缮', '2023 · Restoration lead');
+  phase('yiru', '2023 · 主持修缮', '2023 · Restoration lead', null, 2023);
   link('helou', 'feng', 'teacher', 'yiru', '黄一如是冯纪忠的学生，后来主持了老师作品何陋轩的修缮。', 'Huang studied under Feng and later led the restoration of his teacher’s Helou Pavilion.');
   link('tongji', 'dai', 'project', 'wuls', '戴复东、吴庐生为同济校园教学楼共同做过方案设计，也合作参加了杭州华侨旅馆竞赛。', 'Dai and Wu worked on teaching buildings at Tongji and collaborated on the Hangzhou Overseas Chinese Hotel competition.');
   work('tongji-ruian', 'ruian', 2000, east, '同济大学瑞安楼', 'Tongji University · Rui’an Building', '上海', 'Shanghai', 'dai', 'wuls');
@@ -258,7 +389,12 @@ window.ARCH_READING = (function () {
   work(3242206, 'sanaa', 2004, east, '金泽 21 世纪美术馆', '21st Century Museum of Contemporary Art', '金泽', 'Kanazawa', 'sejima', 'nishi');
   work('zollverein', 'sanaa', 2006, eu, '关税同盟管理与设计学院', 'Zollverein School of Management and Design', '埃森', 'Essen', 'sejima', 'nishi');
   work(117348202, 'sanaa', 2006, us, '托莱多美术馆玻璃馆', 'Toledo Museum of Art · Glass Pavilion', '托莱多', 'Toledo', 'sejima', 'nishi');
-  work(1156823, 'sanaa', 2007, us, '新美术馆', 'New Museum', '纽约', 'New York', 'sejima', 'nishi');
+  work(1156823, 'sanaa', 2007, us, '新美术馆', 'New Museum', '纽约', 'New York', 'sejima', 'nishi', 'shigematsu', 'rem');
+  for (const code of ['sejima', 'nishi']) {
+    phase(code, 'SANAA · 2007 年原馆', 'SANAA · original museum building, 2007', 'sanaa', 2007);
+  }
+  phase('shigematsu', 'OMA · 2026 年扩建', 'OMA · 2026 expansion', 'newMuseumArup', 2026);
+  phase('rem', 'OMA · 2026 年扩建', 'OMA · 2026 expansion', 'newMuseumSpace', 2026);
   work('rolex', 'sanaa', 2009, eu, '劳力士学习中心', 'Rolex Learning Center', '洛桑', 'Lausanne', 'sejima', 'nishi');
   link('isozaki', 'tange', 'apprentice', 'isozaki', '矶崎新从东京大学毕业后，在丹下健三指导下开始实践。', 'Isozaki began his career as an apprentice to Tange after graduating from the University of Tokyo.');
   work(11400956, 'isozaki', 1974, east, '北九州市立中央图书馆', 'Kitakyushu Central Library', '北九州', 'Kitakyushu', 'isozaki');
@@ -341,7 +477,9 @@ window.ARCH_READING = (function () {
   link('david', 'foster', 'office', 'david', '奇普菲尔德独立开业前曾为福斯特工作。', 'Chipperfield worked for Foster before opening his practice.');
   work(178065, 'rogers', 1977, eu, '蓬皮杜中心', 'Centre Pompidou', '巴黎', 'Paris', 'rogers', 'piano');
   work('river-rowing', 'david', 1997, eu, '河流与赛艇博物馆', 'River and Rowing Museum', '亨利', 'Henley-on-Thames', 'david');
-  work(157316, 'david', 2009, eu, '柏林新博物馆修复', 'Neues Museum · Reconstruction', '柏林', 'Berlin', 'david');
+  work(157316, 'island', 1855, eu, '柏林新博物馆', 'Neues Museum', '柏林', 'Berlin', 'stuler', 'david');
+  phase('stuler', '原馆设计 · 1843–1855 年营建', 'Original building · constructed 1843–1855', 'island', 1855);
+  phase('david', '柏林新博物馆修复 · 2009 年重新开放', 'Neues Museum · Reconstruction, reopened 2009', 'david', 2009);
   work('turner', 'david', 2011, eu, '特纳当代美术馆', 'Turner Contemporary', '马盖特', 'Margate', 'david');
   source('jumex', '奇普菲尔德事务所 · 胡梅克斯博物馆', 'David Chipperfield Architects · Museo Jumex', 'https://davidchipperfield.com/projects/museo-jumex');
   work(5142722, 'jumex', 2013, latin, '胡梅克斯博物馆', 'Museo Jumex', '墨西哥城', 'Mexico City', 'david');
@@ -430,8 +568,8 @@ window.ARCH_READING = (function () {
   work(986382, 'swan', 1983, east, '白天鹅宾馆', 'White Swan Hotel', '广州', 'Guangzhou', 'mo', 'she');
   link('swan', 'she', 'project', 'mo', '佘畯南与莫伯治共同主持设计了广州沙面的白天鹅宾馆。', 'She and Mo co-led the design of the White Swan Hotel on Guangzhou’s Shamian Island.');
   work(244877, 'water', 2008, east, '国家游泳中心 · 水立方', 'National Aquatics Center · Water Cube', '北京', 'Beijing', 'wangMin', 'zhao', 'shang', 'zheng');
-  for (const name of ['wangMin', 'zhao', 'shang']) phase(name, '2003 · 中方概念设计组', '2003 · Chinese concept design team');
-  phase('zheng', '2008 · 场馆设计，2022 · 冰立方改造', '2008 · Venue design, 2022 · Ice Cube conversion', 'zheng');
+  for (const name of ['wangMin', 'zhao', 'shang']) phase(name, '2003 · 中方概念设计组', '2003 · Chinese concept design team', null, 2003);
+  phase('zheng', '2008 · 场馆设计，2022 · 冰立方改造', '2008 · Venue design, 2022 · Ice Cube conversion', 'zheng', 2022, 2008);
   link('water', 'wangMin', 'project', 'zhao', '王敏与赵小钧、商宏在悉尼与澳方设计师共同完成水立方概念设计。', 'Wang, Zhao and Shang worked with the Australian team in Sydney on the Water Cube concept.');
   link('water', 'wangMin', 'project', 'shang', '王敏、商宏和赵小钧是水立方概念设计阶段的中方设计师。', 'Wang, Shang and Zhao were the Chinese designers on the Water Cube concept team.');
   link('water', 'zhao', 'project', 'shang', '赵小钧、商宏和王敏于 2003 年赴悉尼，参与水立方概念设计。', 'Zhao, Shang and Wang travelled to Sydney in 2003 to develop the Water Cube concept.');
@@ -452,8 +590,8 @@ window.ARCH_READING = (function () {
   // Q130608380 identifies the building. Q32659772 identifies its museum.
   work(130608380, 'neue', 1968, eu, '柏林新国家美术馆馆舍', 'Neue Nationalgalerie · Museum Building', '柏林', 'Berlin', 'mies', 'david');
   institution(32659772);
-  phase('mies', '1968 · 原设计', '1968 · Original design');
-  phase('david', '2021 · 事务所主持修复', '2021 · Refurbishment by his practice', 'david');
+  phase('mies', '1968 · 原设计', '1968 · Original design', null, 1968);
+  phase('david', '2021 · 事务所主持修复', '2021 · Refurbishment by his practice', 'david', 2021);
   link('neue', 'mies', 'successor', 'david', '密斯设计的美术馆于 1968 年建成，奇普菲尔德事务所于 2015 至 2021 年间主持修复。', 'Mies’s building was completed in 1968. Chipperfield’s practice led its refurbishment from 2015 to 2021.');
 
   person('mckim', 657848, '查尔斯·福伦·麦金', 'Charles Follen McKim');
@@ -487,8 +625,8 @@ window.ARCH_READING = (function () {
   work('guowei', 'guowei', 1929, east, '王国维纪念碑', 'Wang Guowei Monument', '北京', 'Beijing', 'liang');
   phase('liang', '碑式设计', 'Monument design');
   work('jianzhen', 'jianzhen', 1973, east, '大明寺鉴真纪念堂', 'Jianzhen Memorial Hall · Daming Temple', '扬州', 'Yangzhou', 'liang', 'congzhou', 'zhizhong');
-  phase('liang', '主持方案设计', 'Led the design proposal');
-  phase('congzhou', '1963 · 实地勘察与总图研究', '1963 · Site survey and layout study');
+  phase('liang', '主持方案设计 · 1963 年现场勘察', 'Led the design proposal · site visit in 1963', 'jianzhen', 1963);
+  phase('congzhou', '1963 · 实地勘察与总图研究', '1963 · Site survey and layout study', null, 1963);
   phase('zhizhong', '与扬州建设局完成技术设计和施工图', 'Technical design and working drawings with Yangzhou’s construction bureau');
   link('jianzhen', 'liang', 'project', 'congzhou', '1963 年，两人到大明寺实地核对测绘图，共同研究纪念堂总图。', 'They compared survey drawings with the site at Daming Temple in 1963 and studied the layout together.');
   link('jianzhen', 'liang', 'successor', 'zhizhong', '梁思成主持方案设计。张致中与扬州建设局完成技术设计及施工图，纪念堂于 1973 年建成。', 'Liang led the design. Zhang and the municipal bureau produced the technical drawings for the hall completed in 1973.');
@@ -570,7 +708,7 @@ window.ARCH_READING = (function () {
   work('nanjing-fa', 'nanjingfa', 1935, east, '国民政府外交部旧址', 'Former Ministry of Foreign Affairs', '南京', 'Nanjing', 'yang', 'zhaoshen', 'tongjun', 'chenzhi');
   phase('yang', '早期方案', 'Initial proposal');
   for (const architect of ['zhaoshen', 'tongjun', 'chenzhi']) {
-    phase(architect, '1932 · 华盖事务所重新设计', '1932 · Redesign by Huagai Architects');
+    phase(architect, '1932 · 华盖事务所重新设计', '1932 · Redesign by Huagai Architects', null, 1932);
   }
   link('huagai', 'tongjun', 'founders', 'zhaoshen', '童寯、赵深与陈植在上海共同创办华盖建筑事务所。', 'Tong, Zhao and Chen established Huagai Architects in Shanghai.');
   link('huagai', 'chenzhi', 'founders', 'tongjun', '陈植与宾大校友童寯、赵深在上海共同创办华盖建筑事务所。', 'Chen co-founded Huagai with fellow Penn alumni Tong and Zhao.');
@@ -585,7 +723,7 @@ window.ARCH_READING = (function () {
   link('njold', 'jingzhi', 'project', 'liang', '徐敬直与李惠伯负责设计，梁思成与刘敦桢担任顾问。', 'Xu and Li led the design. Liang and Liu advised on the project.');
   link('cheng', 'yang', 'teacher', 'cheng', '程泰宁就读于南京工学院建筑系时师从杨廷宝。', 'Cheng studied under Yang at Nanjing Institute of Technology.');
   work('nj-museum-new', 'cheng', 2013, east, '南京博物院新馆', 'Nanjing Museum · New Building', '南京', 'Nanjing', 'cheng');
-  phase('cheng', '2008 · 设计，2013 · 竣工', 'Designed in 2008, completed in 2013');
+  phase('cheng', '2008 · 设计，2013 · 竣工', 'Designed in 2008, completed in 2013', null, 2013, 2008);
   work('zhejiang-art', 'cheng', 2008, east, '浙江美术馆', 'Zhejiang Art Museum', '杭州', 'Hangzhou', 'cheng');
   work('huanglong-hotel', 'cheng', 1984, east, '黄龙饭店 · 设计方案', 'Huanglong Hotel · Design', '杭州', 'Hangzhou', 'cheng');
 
@@ -664,9 +802,16 @@ window.ARCH_READING = (function () {
   work('zaryadye', 'dsrZaryadye', 2017, eu, '扎里亚季耶公园', 'Zaryadye Park', '莫斯科', 'Moscow', 'diller', 'scofidio', 'renfro', 'gilmartin');
   for (const id of ['diller', 'scofidio', 'renfro', 'gilmartin']) phase(id, 'DS+R 项目合伙人', 'DS+R project partner');
   work('ny-the-shed', 'dsrShed', 2019, us, 'The Shed 艺术中心', 'The Shed · Bloomberg Building', '纽约', 'New York', 'diller', 'scofidio', 'renfro', 'gilmartin');
-  work(188740, 'dsrMoma', 2019, us, '纽约现代艺术博物馆 · 2019 年扩建', 'MoMA · 2019 Renovation and Expansion', '纽约', 'New York', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  work(188740, 'momaYears', 1939, us, '纽约现代艺术博物馆 · MoMA', 'Museum of Modern Art · MoMA', '纽约', 'New York',
+    'plGoodwin', 'edStone', 'johnson', 'pelli', 'yTaniguchi', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  for (const id of ['plGoodwin', 'edStone']) {
+    phase(id, '西 53 街馆舍设计 · 1939 年开放', 'West 53rd Street building · opened 1939', 'momaFacade', 1939);
+  }
+  phase('johnson', '1964 年扩建', '1964 extension', 'momaYears', 1964);
+  phase('pelli', '1984 年扩建', '1984 expansion', 'momaExt', 1984);
+  phase('yTaniguchi', '2004 年改扩建', '2004 renovation and expansion', 'momaYears', 2004);
   for (const id of ['diller', 'scofidio', 'renfro', 'gilmartin']) {
-    phase(id, '2019 年改扩建 · DS+R 合伙人', '2019 renovation and expansion · DS+R partner');
+    phase(id, '2019 年改扩建 · DS+R 合伙人', '2019 renovation and expansion · DS+R partner', 'dsrMoma', 2019);
   }
 
   work('tianjin-juilliard', 'dsrJuilliard', 2020, east, '天津茱莉亚学院', 'The Tianjin Juilliard School', '天津', 'Tianjin', 'diller', 'renfro', 'gilmartin');
@@ -1106,7 +1251,7 @@ window.ARCH_READING = (function () {
   person('daoZeng', null, '李道增', 'Li Daozeng', 'Daozeng Li');
   person('mengZz', null, '孟兆祯', 'Meng Zhaozhen', '孟兆禎');
   person('luoXw', null, '罗小未', 'Luo Xiaowei', '羅小未');
-  person('zhangM', null, '章明', 'Zhang Ming', '同济 原作设计工作室 Original Design Studio');
+  person('zhangM', 108117558, '章明', 'Zhang Ming', '同济 原作设计工作室 Original Design Studio');
   person('zhangZi', null, '张姿', 'Zhang Zi', '張姿 原作设计工作室');
   person('bertin', null, '柏庭卫', 'Vito Bertin', '柏庭衛');
   person('zhangBo', 11067739, '张镈', 'Zhang Bo', '張鎛');
@@ -1716,7 +1861,7 @@ window.ARCH_READING = (function () {
   work(1201549, 'diaReopen', 1927, us, '底特律美术馆', 'Detroit Institute of Arts', '底特律', 'Detroit', 'cret', 'pilafian', 'birkerts', 'graves');
   phase('cret', '伍德沃德大道主楼设计 · 1927 年迁入', 'Original Woodward Avenue building · occupied in 1927', 'diaCret', 1927);
   phase('pilafian', '里维拉庭院地坪和喷泉改造 · 1958', 'Rivera Court floor and fountain renovation · 1958', 'diaCourt', 1958);
-  phase('birkerts', '南翼 1966 年，北翼 1971 年', 'South wing in 1966 and north wing in 1971', 'diaWings', 1971);
+  phase('birkerts', '南翼 1966 年，北翼 1971 年', 'South wing in 1966 and north wing in 1971', 'diaWings', 1971, 1966);
   phase('graves', '事务所负责改扩建 · 馆方 2007 年重开，事务所列 2008 年完工', 'Renovation and expansion · reopened 2007, firm lists completion in 2008', 'diaGraves', 2007);
   link('acropolisBuilding', 'tschumi', 'project', 'photiadis', '卫城博物馆由屈米主创，福蒂亚迪斯担任雅典合作建筑师。', 'Tschumi led the design of the Acropolis Museum with Photiadis as associate architect in Athens.');
   link('acropolisBuilding', 'tschumi', 'project', 'rutten', '在屈米团队里，鲁滕担任卫城博物馆的项目建筑师。', 'Rutten was project architect on Tschumi’s team for the Acropolis Museum.');
@@ -1797,6 +1942,328 @@ window.ARCH_READING = (function () {
   link('otto', 'behnisch', 'project', 'leonhardt', '贝尼施、奥托和莱昂哈特共同设计了慕尼黑奥运场馆屋盖。', 'Behnisch, Otto and Leonhardt worked together on the roofs for the Munich Olympics.');
   link('gilOffice', 'diller', 'office', 'gilmartin', '吉尔马丁于 2004 年加入 DS+R，与迪勒合作设计，2015 年成为合伙人。', 'Gilmartin joined DS+R in 2004, collaborated with Diller and became a partner in 2015.', 'renfroOffice');
   link('gilOffice', 'scofidio', 'office', 'gilmartin', '吉尔马丁在 DS+R 与斯科菲迪奥合作，2015 年成为合伙人。', 'Gilmartin worked with Scofidio at DS+R and became a partner in 2015.');
+
+  work(648629, 'nagoya', 1612, east, '名古屋城 · 原天守', 'Nagoya Castle · Original Keep', '名古屋', 'Nagoya', 'nakai', 'kobori');
+  phase('nakai', '大工棟梁，主持天守营建 · 1612 年完工', 'Master carpenter in charge of building the keep · completed 1612', 'nagoya', 1612);
+  phase('kobori', '作事奉行，负责原天守营建事务 · 现天守为战后重建', 'Construction commissioner for the original keep · the present structure is a postwar reconstruction', 'nagoya', 1612);
+  work('motono-house', 'motonoVilla', 1924, east, '本野精吾自宅', 'Former Seigo Motono Residence', '京都', 'Kyoto', 'motono');
+  phase('motono', '自宅设计 · 1924 年竣工', 'Designed his own house · completed 1924');
+  work('old-mitsui', 'oldMitsui', 1902, east, '骏河町旧三井本馆', 'Former Mitsui Main Building, Surugachō', '东京', 'Tokyo', 'yokogawa', 'suzukiT');
+  phase('yokogawa', '主持 1902 年原馆设计 · 震后拆除，现馆建于 1929 年', 'Lead architect of the 1902 building · replaced after the earthquake by the present 1929 building', 'oldMitsui', 1902);
+  phase('suzukiT', '应横河民辅邀请，参与东京总店设计', 'Assisted Yokogawa on the Tokyo headquarters design', 'yokogawaSuzuki');
+  work(1196357, 'goryokaku', 1864, east, '五棱郭 · 星形城防', 'Fort Goryōkaku', '函馆', 'Hakodate', 'takeda');
+  phase('takeda', '城防设计 · 1864 年奉行所迁入，附属建筑陆续完工', 'Fortification design · the magistrate moved in during 1864, before all outbuildings were finished', 'goryokakuStages', 1864);
+  work('old-kobe-hankyu', 'kobeHankyu', 1936, east, '旧神户阪急大楼东馆', 'Former Kobe Hankyu Building, East Wing', '神户', 'Kobe', 'abeM');
+  phase('abeM', '1936 年原东馆设计 · 新楼低层参考了原作', 'Architect of the 1936 east wing · the later building recalls it at street level');
+  work(10938355, 'osakaHall', 1918, east, '大阪市中央公会堂', 'Osaka City Central Public Hall', '大阪', 'Osaka', 'okadaS', 'tatsuno', 'kataoka');
+  phase('okadaS', '竞赛首奖 · 实施设计以此方案为基础', 'First prize in the design competition · basis of the executed scheme', 'osakaHall');
+  phase('tatsuno', '与片冈安主持实施设计 · 1918 年竣工', 'Led detailed design with Kataoka · completed 1918', 'osakaHall', 1918);
+  phase('kataoka', '与辰野金吾主持实施设计 · 1918 年竣工', 'Led detailed design with Tatsuno · completed 1918', 'osakaHall', 1918);
+  work(17217541, 'yokoo', 2013, east, '丰岛横尾馆', 'Teshima Yokoo House', '丰岛 · 土庄町', 'Teshima, Tonoshō', 'nagayama', 'yokoo');
+  phase('nagayama', '建筑设计 · 三栋旧民居改造与局部扩建', 'Architect · conversion of three houses and a small addition', 'nagayama');
+  phase('yokoo', '庭园、塔等空间的概念与艺术作品', 'Concept for the garden, tower and other spaces, and artwork', 'yokoo');
+  work('kusama-selfridges', 'kusama', 2012, eu, '路易威登 × 草间弥生 · 塞尔福里奇快闪店', 'Louis Vuitton × Yayoi Kusama · Selfridges Pop-Up', '伦敦', 'London', 'kusama', 'fornes');
+  phase('kusama', '艺术与零售空间概念 · 圆点图案和展示装置', 'Art and retail concept · polka dots and display installations', 'kusamaEngineer');
+  phase('fornes', 'THEVERYMANY · 执行建筑师', 'Executive architect · THEVERYMANY', 'kusama');
+  work(863044, 'sight', 2007, east, '21_21 DESIGN SIGHT 设计馆', '21_21 DESIGN SIGHT', '东京', 'Tokyo', 'ando', 'miyake');
+  phase('ando', '建筑设计 · 从「一块布」到折叠钢板屋面', 'Architect · interpreted “A Piece of Cloth” as a folded steel roof', 'sight');
+  phase('miyake', '创办人，参与前期构想与讨论', 'Founder · helped shape the brief and early concept', 'sightCreation');
+  work('louisiana-childrens', 'nakaya', 2019, us, '路易斯安那儿童博物馆 · 入口步桥', 'Louisiana Children’s Museum · Entry Bridge', '新奥尔良', 'New Orleans', 'franko', 'nakaya');
+  phase('franko', 'Mithun 项目建筑师与主创 · 馆舍于 2019 年开放', 'Mithun · architect and lead designer for the museum, opened 2019', 'franko');
+  phase('nakaya', '入口步桥的永久雾雕塑', 'Permanent fog sculpture on the entry bridge', 'nakayaFog');
+  work('hakone-main', 'hakone', 1952, east, '箱根美术馆本馆', 'Hakone Museum of Art · Main Building', '箱根町', 'Hakone', 'okadaM');
+  phase('okadaM', '创办人兼本馆设计者 · 1952 年竣工', 'Museum founder and designer of the main building · completed 1952');
+  work('kanzantei', 'kanzantei', 1946, east, '神仙乡 · 观山亭', 'Shinsenkyo · Kanzantei', '箱根町', 'Hakone', 'okadaM', 'yoshidaI');
+  phase('okadaM', '起居室设计 · 初建于 1946 年', 'Living room design · original residence completed 1946', 'kanzantei', 1946);
+  phase('yoshidaI', '竹之间与书斋增建 · 1950', 'Extension with the Bamboo Room and study · 1950', 'kanzanteiYoshida', 1950);
+  work('expo70-plan', 'osakaPlan', 1970, east, '大阪世博会 · 会场基本规划', 'Expo ’70 · Site Master Plan', '吹田市', 'Suita', 'nishiyama', 'tange');
+  phase('nishiyama', '京都大学团队 · 负责前期原案，1966 年', 'Kyoto University team · early planning proposals in 1966', 'osakaPlan', 1966);
+  phase('tange', '东京大学团队 · 接续规划方案，1970 年会场启用', 'University of Tokyo team · subsequent planning proposals for the 1970 exposition', 'osakaPlans', 1966);
+  work('welcomm-city', 'welcomm', 2000, east, 'Welcomm City 广告公司总部', 'Welcomm City', '首尔', 'Seoul', 'seung');
+  phase('seung', '承孝相与履露斋 · 2000 年竣工', 'Seung H-Sang and IROJE · completed 2000', 'seungWelcomm');
+  work('fan-zeng', 'fanZengOpen', 2014, east, '南通大学范曾艺术馆新馆', 'Fan Zeng Art Gallery, Nantong University', '南通', 'Nantong', 'zhangM', 'zhangZi');
+  phase('zhangM', '同济原作设计工作室 · 领衔设计', 'Lead architect · Original Design Studio, Tongji University', 'zhangLead');
+  phase('zhangZi', '原作设计工作室主创团队成员', 'Member of the lead design team · Original Design Studio', 'fanZeng');
+  work('seoul-world-cup', 'ryuYear', 2001, east, '首尔世界杯体育场', 'Seoul World Cup Stadium', '首尔', 'Seoul', 'ryu', 'kimJC');
+  phase('ryu', '建筑师 · 体育场于 2001 年 11 月开放', 'Architect · stadium opened November 2001', 'ryuStadium');
+  phase('kimJC', '建筑设计 · 2001 年开放', 'Architect · opened in 2001', 'ryuStadium');
+  work('hangyeryeong', 'hangye', 1982, east, '寒溪岭休息站', 'Hangyeryeong Rest Area', '襄阳郡 · 江原道', 'Yangyang County, Gangwon', 'kimSG', 'ryu');
+  phase('kimSG', '共同设计 · 雪岳山公路山口', 'Co-designer · mountain pass on the Seoraksan road', 'ryuKim');
+  phase('ryu', '共同设计 · 1979–1982', 'Co-designer · 1979–1982', 'ryuKim');
+  work('dmoca', 'caiKiln', 2000, east, '龙现代美术馆 · 德化龙窑移建', 'Dragon Museum of Contemporary Art · DMoCA', '津南町 · 新潟县', 'Tsunan, Niigata', 'cai');
+  phase('cai', '空间创作 · 2000 年将福建德化旧窑移建到津南町', 'Spatial installation · relocated a climbing kiln from Dehua, Fujian, to Tsunan in 2000', 'caiKiln', 2000);
+  work('uijutong', 'yiProject', 1929, east, '京城专卖支局义州通工厂 · 复建工程', 'Uijutong Factory · Gyeongseong Monopoly Bureau', '今首尔', 'Present-day Seoul', 'yiSang');
+  phase('yiSang', '建筑技术员 · 1929 年参与工程现场工作', 'Architectural technician · site work in 1929', 'yiWork', 1929);
+  work('dule-survey', 'linDule', 1932, east, '独乐寺 · 观音阁与山门调查', 'Dule Temple · Guanyin Pavilion and Gate Survey', '蓟州 · 天津', 'Jizhou, Tianjin', 'liang', 'lin', 'linZhu');
+  phase('liang', '现场测绘与研究报告 · 1932', 'Measured survey and research report · 1932', 'linDule', 1932);
+  phase('lin', '协助文献考证与报告撰写 · 1932', 'Historical research and help in preparing the report · 1932', 'linDule', 1932);
+  phase('linZhu', '1964 年陪同赴蓟县，为复测做准备', 'Visited Ji County with Liang in preparation for a new survey · 1964', 'linDule', 1964);
+  work(156722, 'island', 1830, eu, '柏林老博物馆', 'Altes Museum', '柏林', 'Berlin', 'schinkel');
+  phase('schinkel', '建筑设计 · 1823–1830 年营建', 'Architect · built between 1823 and 1830', 'island', 1830);
+  link('nagoya', 'nakai', 'project', 'kobori', '名古屋城原天守由中井正清主持营造，小堀政一负责营建事务。两人此前也共同参与过骏府城。', 'Nakai oversaw carpentry and Kobori managed construction of Nagoya Castle’s original keep. They had also worked together on Sunpu Castle.', 'nagoyaTour');
+  link('yokogawaSuzuki', 'yokogawa', 'project', 'suzukiT', '横河民辅邀请研究抗震技术的铃木祯次参加三井东京总店的设计。', 'Yokogawa brought Suzuki, who studied earthquake-resistant construction, into the Mitsui headquarters design team.');
+  link('osakaOffice', 'tatsuno', 'founders', 'kataoka', '1905 年，辰野金吾与片冈安共同成立辰野片冈建筑事务所。', 'In 1905, Tatsuno and Kataoka founded the Tatsuno–Kataoka architectural practice.');
+  link('osakaHall', 'tatsuno', 'project', 'kataoka', '两人以冈田信一郎的竞赛首奖方案为基础，主持大阪市中央公会堂的实施设计。', 'The pair led the detailed design of Osaka City Central Public Hall based on Shin’ichirō Okada’s winning proposal.');
+  link('yokoo', 'yokoo', 'project', 'nagayama', '横尾负责庭园、塔等空间概念及艺术作品，永山把丰岛的三栋旧民居改造成美术馆。', 'Yokoo developed the garden, tower and artwork while Nagayama converted three houses on Teshima into the museum.', 'nagayama');
+  link('kusamaEngineer', 'kusama', 'project', 'fornes', '伦敦塞尔福里奇快闪店由草间弥生构思艺术与陈列，福尔内斯和 THEVERYMANY 担任执行建筑师。', 'Kusama developed the artistic concept for the Selfridges pop-up. Fornes and THEVERYMANY were executive architects.', 'kusama');
+  link('sightCreation', 'miyake', 'project', 'ando', '三宅一生与安藤忠雄在建馆初期讨论设计方向。三宅的「一块布」启发了安藤的钢板屋顶。', 'Miyake and Ando discussed the project at its outset. Miyake’s concept of a single piece of cloth inspired Ando’s steel roof.', 'sight');
+  link('nakaya', 'nakaya', 'project', 'franko', '弗兰科所在的 Mithun 团队请中谷芙二子为儿童博物馆的入口步桥设计雾雕塑。', 'Franko’s design team at Mithun invited Fujiko Nakaya to create a fog sculpture for the museum’s entry bridge.', 'franko', 'nakayaFog');
+  link('seungOffice', 'kimSG', 'office', 'seung', '承孝相于 1974 年加入金寿根的事务所，1989 年独立创办履露斋。', 'Seung joined Kim’s practice in 1974 and founded his own office, IROJE, in 1989.');
+  link('seungWelcomm', 'kimSG', 'mentor', 'seung', '承孝相是金寿根的学生。Welcomm City 是他独立执业后的项目。', 'Seung studied under Kim. He designed Welcomm City in his own practice.', 'seungOffice');
+  link('newMuseumArup', 'shigematsu', 'project', 'rem', '重松象平与库哈斯共同主持纽约新美术馆的 OMA 扩建方案，扩建部分于 2026 年 3 月 21 日开放。', 'Shigematsu and Koolhaas led OMA’s expansion of the New Museum in New York. The addition opened on March 21, 2026.', 'newMuseumSpace');
+  link('ryuKim', 'kimSG', 'project', 'ryu', '金寿根和柳春秀共同设计了雪岳山公路上的寒溪岭休息站。', 'Kim and Ryu designed the Hangyeryeong rest area on the road through Seoraksan.', 'hangye');
+  link('linZhu', 'liang', 'project', 'linZhu', '1953 年，林洙在梁思成主持的清华大学中国建筑史编纂小组担任绘图员。', 'In 1953, Lin Zhu worked as a drafter on the Chinese architectural history team led by Liang Sicheng at Tsinghua University.');
+  link('island', 'schinkel', 'teacher', 'stuler', '柏林老博物馆的设计者申克尔是施蒂勒的老师。施蒂勒后来设计了同在博物馆岛上的新博物馆。', 'Schinkel designed the Altes Museum. His pupil Stüler later designed the Neues Museum on the same island.');
+  link('momaFacade', 'plGoodwin', 'project', 'edStone', '古德温和斯通合作设计了纽约现代艺术博物馆 1939 年启用的馆舍。', 'Goodwin and Stone designed MoMA’s 1939 building together.', 'momaYears');
+  link('pelliOffice', 'eero', 'office', 'pelli', '佩里在美国求学后进入埃罗·沙里宁的事务所工作。', 'Pelli joined Eero Saarinen’s office after studying in the United States.');
+  link('taniguchiOffice', 'tange', 'office', 'yTaniguchi', '1964 至 1972 年，谷口吉生在丹下健三的事务所工作。', 'Taniguchi worked in Kenzō Tange’s studio from 1964 to 1972.');
+
+  // South Asian practices, teachers and shared commissions.
+  person('deSilva', 6868764, '明内特·德席尔瓦', 'Minnette de Silva', '明内特·德·席尔瓦');
+  person('kundoo', 21174063, '阿努帕玛·昆杜', 'Anupama Kundoo');
+  person('anger', 3438651, '罗歇·安热', 'Roger Anger');
+  person('jain', 859940, '比乔伊·贾恩', 'Bijoy Jain', 'Studio Mumbai 孟买工作室');
+  person('somaya', 4968188, '布琳达·索马亚', 'Brinda Somaya', 'Somaya and Kalappa Consultants SNK');
+  person('sampat', null, '南迪妮·桑帕特', 'Nandini Sampat');
+  person('hossain', 13060129, '赛义德·迈努尔·侯赛因', 'Syed Mainul Hossain');
+  person('rahman', 25202937, '哈比卜·拉赫曼', 'Habib Rahman');
+  person('dada', 1972516, '奈亚尔·阿里·达达', 'Nayyar Ali Dada');
+  person('razaDada', null, '拉扎·阿里·达达', 'Raza Ali Dada');
+  person('ghazanfar', null, '加赞法尔·阿里', 'Ghazanfar Ali');
+  person('guna', 7910967, '瓦伦丁·古纳塞卡拉', 'Valentine Gunasekara', 'Valentine Gunasekera');
+  person('saram', null, '克里斯托弗·德萨拉姆', 'Christopher de Saram');
+  source('kandyEstate', '斯里兰卡现代与当代艺术博物馆 · 瓦塔普卢瓦住宅区', 'MMCA Sri Lanka · Watapuluwa Housing Scheme',
+    'https://mmca-srilanka.org/on-view/88-acres-the-watapuluwa-housing-scheme-by-minnette-de-silva/');
+  source('kandyOffice', '英国皇家建筑师学会 · 纪念明内特·德席尔瓦', 'RIBA · Remembering Minnette de Silva',
+    'https://www.riba.org/about-us/equity-diversity-and-inclusion/remembering-minnette-de-silva/');
+  source('bawaEarly', '戴维·罗布森 · 巴瓦早年的合伙人与同事', 'David Robson · Remembering Bawa',
+    'https://www.archdaily.com/460721/remembering-bawa');
+  source('wallHouse', '昆杜事务所 · 墙宅', 'Anupama Kundoo Architects · Wall House',
+    'https://anupamakundoo.com/portfolio-item/wall-house/');
+  source('kundooAnger', 'Construmat · 昆杜谈黎明之城规划', 'Construmat · Kundoo on planning Auroville',
+    'https://www.construmat.com/en/anupama-kundoo-interview/');
+  source('matriModels', '黎明之城 · 母亲殿的方案与模型', 'Auroville · Conception of Matrimandir',
+    'https://auroville.org/page/brief-history-of-matrimandir%E2%80%99s-conception');
+  source('melbPavilion', 'MPavilion · 2016 年展亭', 'MPavilion · 2016 by Bijoy Jain of Studio Mumbai',
+    'https://artsandculture.google.com/story/mpavilion-2016-by-bijoy-jain-of-studio-mumbai-mpavilion/QgWRlE8_g2AULg?hl=en');
+  source('jainBio', '卡地亚当代艺术基金会 · 比乔伊·贾恩', 'Fondation Cartier · Bijoy Jain',
+    'https://www.fondationcartier.com/en/collection/artists/bijoy-jain');
+  source('thomasHouse', '芝加哥雅典娜博物馆 · 托马斯楼修复', 'Chicago Athenaeum · Restoration of Thomas House',
+    'https://www.chi-athenaeum.org/international-architecture-award-winners-2024/2024/08/16/restoration-and-adaptive-reuse-of-thomas-house-mumbai-maharashtra-india-2023/');
+  source('savar', '孟加拉国旅游局 · 国家烈士纪念碑', 'Bangladesh Tourism Board · National Martyrs’ Memorial',
+    'https://beautifulbangladesh.gov.bd/cat/landmarks/93');
+  source('gandhiGhat', '纽约现代艺术博物馆 · 甘地纪念河阶，第 31–32 页', 'MoMA · Gandhi Ghat, pp. 31–32',
+    'https://press.moma.org/wp-content/uploads/2021/03/MoMA_Project-of-Independence_Press-Checklist_FINAL.pdf#page=31');
+  source('rahmanBio', '拉姆·拉赫曼 · 父亲的建筑与求学生涯', 'Bauhaus Imaginista · Ram Rahman on his father’s practice',
+    'https://bauhaus-imaginista.org/articles/6220/habib-rahman/index.html');
+  source('alhamra', '阿迦汗建筑奖 · 阿尔罕布拉艺术中心', 'Aga Khan Award for Architecture · Alhamra Arts Council',
+    'https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/alhamra-arts-council');
+  source('bahriaMosque', '阿尔福赞清真寺建筑奖 · 拉合尔巴赫里亚大清真寺', 'Abdullatif Al Fozan Award · Bahria Grand Mosque, Lahore',
+    'https://alfozanaward.org/short-list/bahria-grand-mosque-lahore/');
+  source('bahriaStart', '快报论坛 · 大清真寺揭幕', 'The Express Tribune · Inauguration in Bahria Town',
+    'https://tribune.com.pk/story/775536/unparalleled-achievement-zardari-inaugurates-pakistans-largest-mosque');
+  source('tangalleMoma', '纽约现代艺术博物馆 · 唐加勒湾酒店，第 24–25 页', 'MoMA · Tangalle Bay Hotel, pp. 24–25',
+    'https://press.moma.org/wp-content/uploads/2021/03/MoMA_Project-of-Independence_Press-Checklist_FINAL.pdf#page=24');
+  source('tangalleTeam', 'World-Architects · 唐加勒湾酒店模型与设计者', 'World-Architects · Models of Independence',
+    'https://world-architects.com/en/architecture-news/insight/models-of-independence');
+  work('watapuluwa', 'kandyEstate', 1958, south, '瓦塔普卢瓦住宅区', 'Watapuluwa Housing Scheme', '康提', 'Kandy', 'deSilva');
+  phase('deSilva', '建筑设计，住户参与设计过程', 'Architect, with residents participating in the design');
+  work('wall-house', 'wallHouse', 2000, south, '墙宅', 'Wall House', '黎明之城近郊', 'Auromodèle, near Auroville', 'kundoo');
+  phase('kundoo', '1997–2000 年自宅设计与低环境影响建造实验', 'Own house and experiments in low-impact construction, 1997–2000', 'wallHouse', 2000, 1997);
+  work('matrimandir', 'matriModels', 1971, south, '母亲殿 · 早期方案', 'Matrimandir · Early designs', '黎明之城', 'Auroville', 'anger');
+  phase('anger', '1970 年提交模型，1971 年新方案获准并奠基', 'Presented models in 1970. A revised model was approved and the foundation stone laid in 1971.', 'matriModels', 1970, 1971);
+  work('mpavilion-mumbai', 'melbPavilion', 2016, oceania, '维多利亚女王花园 · MPavilion 2016', 'MPavilion 2016 · Queen Victoria Gardens', '墨尔本', 'Melbourne', 'jain');
+  phase('jain', '孟买工作室设计的临时展亭，2016 年 10 月开放', 'Temporary pavilion by Studio Mumbai, opened October 2016');
+  work('thomas-mumbai', 'thomasHouse', 2023, south, '托马斯楼 · 修复与再利用', 'Thomas House · Restoration and adaptive reuse', '孟买', 'Mumbai', 'somaya', 'sampat');
+  phase('somaya', '修复及改造主创之一', 'Co-lead on restoration and conversion');
+  phase('sampat', '修复及改造主创之一', 'Co-lead on restoration and conversion');
+  work('savar-memorial', 'savar', 1982, south, '国家烈士纪念碑', 'National Martyrs’ Memorial · Jatiya Smriti Saudha', '萨瓦尔', 'Savar', 'hossain');
+  phase('hossain', '纪念碑主体设计，1978 年竞赛中选，1982 年揭幕', 'Monument design selected in 1978 and inaugurated in 1982', 'savar', 1978, 1982);
+  work('gandhi-ghat', 'gandhiGhat', 1949, south, '甘地纪念河阶', 'Gandhi Ghat', '巴拉克普尔', 'Barrackpore', 'rahman');
+  phase('rahman', '1948 年受托设计，1949 年揭幕', 'Design commissioned in 1948, inaugurated in 1949', 'rahmanBio', 1948, 1949);
+  work(558496, 'alhamra', 1992, south, '阿尔罕布拉艺术中心', 'Alhamra Arts Council', '拉合尔', 'Lahore', 'dada');
+  work('bahria-lahore', 'bahriaStart', 2014, south, '巴赫里亚大清真寺', 'Bahria Grand Mosque', '拉合尔', 'Lahore', 'dada', 'ghazanfar', 'razaDada');
+  phase('dada', '共同设计，2014 年揭幕', 'Co-architect, inaugurated in 2014', 'bahriaMosque', 2014);
+  phase('ghazanfar', '共同设计', 'Co-architect');
+  phase('razaDada', '共同设计', 'Co-architect');
+  work('tangalle-bay', 'tangalleMoma', 1972, south, '唐加勒湾酒店', 'Tangalle Bay Hotel', '唐加勒', 'Tangalle', 'guna', 'saram');
+  phase('guna', '1969–1972 年共同设计', 'Co-architect, 1969–1972', 'tangalleMoma', 1972, 1969);
+  phase('saram', '共同设计', 'Co-architect', 'tangalleTeam', 1972);
+  link('kandyOffice', 'deSilva', 'office', 'plesner', '普莱斯纳在加入巴瓦团队前曾受雇于德席尔瓦。', 'Plesner worked for de Silva before joining Bawa’s practice.', 'bawaEarly');
+  link('bawaEarly', 'bawa', 'office', 'plesner', '巴瓦在 1958 年底聘用普莱斯纳，两人共事至 1966 年底。', 'Bawa hired Plesner in late 1958. They worked together through 1966.');
+  link('bawaEarly', 'bawa', 'professional_collaborator', 'guna', '两人曾同为 Edwards, Reid and Begg 的合伙人。古纳塞卡拉于 1967 年离开，另立事务所。', 'They were partners in Edwards, Reid and Begg. Gunasekara left to set up his own practice in 1967.');
+  link('tangalleTeam', 'guna', 'project', 'saram', '两人共同设计了唐加勒湾酒店。', 'They designed Tangalle Bay Hotel together.', 'tangalleMoma');
+  link('kundooAnger', 'anger', 'project', 'kundoo', '两人共同研究黎明之城的远景规划并推动总规报批，昆杜负责深化中心区等片区。', 'They worked on Auroville’s Perspective Plan and approval of the Masterplan. Kundoo developed detailed plans for the city centre and other areas.');
+  link('jainBio', 'meier', 'office', 'jain', '1995 年回印度前，贾恩曾在洛杉矶和伦敦与迈耶共事。', 'Jain worked with Meier in Los Angeles and London before returning to India in 1995.');
+  link('thomasHouse', 'somaya', 'project', 'sampat', '两人共同主持孟买托马斯楼的修复和再利用。', 'They co-led the restoration and reuse of Thomas House in Mumbai.');
+  link('rahmanBio', 'gropius', 'teacher', 'rahman', '拉赫曼在麻省理工学院读书时到哈佛听格罗皮乌斯讲课和评图，毕业后经他介绍参加预制住宅项目。', 'While at MIT, Rahman attended Gropius’s lectures and critiques at Harvard. Gropius later helped him join a prefabricated housing project.');
+  link('rahmanBio', 'breuer', 'office', 'rahman', '拉赫曼曾在布劳耶处短期实习。', 'Rahman briefly interned with Breuer.');
+  link('bahriaMosque', 'dada', 'project', 'ghazanfar', '两人同为拉合尔巴赫里亚大清真寺的建筑师。', 'Both are listed as architects of the Bahria Grand Mosque in Lahore.', 'bahriaStart');
+  link('bahriaMosque', 'dada', 'project', 'razaDada', '两人同为拉合尔巴赫里亚大清真寺的建筑师。', 'Both are listed as architects of the Bahria Grand Mosque in Lahore.', 'bahriaStart');
+  link('bahriaMosque', 'ghazanfar', 'project', 'razaDada', '两人同为拉合尔巴赫里亚大清真寺的建筑师。', 'Both are listed as architects of the Bahria Grand Mosque in Lahore.', 'bahriaStart');
+
+  // Southeast Asian buildings and connections to other regions.
+  person('jimmyLim', 110633771, '林倬生', 'Jimmy C. S. Lim', 'Jimmy Lim CSL Associates');
+  person('matin', 16167102, '安德拉·马丁', 'Andra Matin', 'andramatin');
+  person('thaiKer', 19561233, '刘太格', 'Liu Thai Ker', '劉太格');
+  person('roxas', 19574363, '费利克斯·罗哈斯', 'Félix Roxas y Arroyo', 'Felix Roxas Sr.');
+  person('voNghia', 20687524, '武重义', 'Võ Trọng Nghĩa', 'Vo Trong Nghia VTN Architects 武重義');
+  person('nguyenDat', null, 'Nguyen Tat Dat', 'Nguyen Tat Dat');
+  person('mangun', 2725529, '芒贡维贾亚', 'Y. B. Mangunwijaya', 'Romo Mangun Yusuf Bilyarta Mangunwijaya Yousef B. Mangunwijaya');
+  person('tayKheng', 65685745, '郑庆顺', 'Tay Kheng Soon', '鄭慶順');
+  person('williamLim', 8017900, '林少伟', 'William Lim Siew Wai', 'William S.W. Lim 林少偉');
+  person('ganEng', null, 'Gan Eng Oon', 'Gan Eng Oon');
+  person('kohSeow', null, 'Koh Seow Chuan', 'Koh Seow Chuan');
+  person('chanSui', null, 'Chan Sui Him', 'Chan Sui Him');
+  person('limChong', 26712362, '林苍吉', 'Lim Chong Keat', '林蒼吉');
+  person('yip', null, '叶润康', 'Yip Yuen Hong', 'ip:li architects 葉潤康');
+  person('naito', 11394499, '内藤广', 'Hiroshi Naito', '內藤廣 内藤廣 Naito Hiroshi');
+  source('salinger', 'Archnet · 萨林格住宅', 'Archnet · Salinger Residence',
+    'https://www.archnet.org/sites/1205');
+  source('banyuAga', '阿迦汗建筑奖 · 外南梦国际机场', 'Aga Khan Award for Architecture · Banyuwangi International Airport',
+    'https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/banyuwangi-international-airport');
+  source('banyuOpen', 'Archnet · 航站楼建筑师与启用年份', 'Archnet · Terminal architect and occupancy',
+    'https://www.archnet.org/sites/20935');
+  source('sgCulture', '新加坡中国文化中心 · 中心简介', 'China Cultural Centre in Singapore · About the centre',
+    'https://cccsingapore.org/about-2/');
+  source('liuPei', '联合早报 · 刘太格忆贝聿铭', 'Lianhe Zaobao · Liu Thai Ker remembers I. M. Pei',
+    'https://www.zaobao.com.sg/znews/singapore/story20190518-957387');
+  source('ignacio', '菲律宾国家历史委员会 · 圣依纳爵教堂铭文', 'National Historical Commission of the Philippines · San Ignacio marker',
+    'https://philhistoricsites.nhcp.gov.ph/registry_database/jesuit-church-of-san-ignacio/');
+  source('casamia', 'VTN 事务所 · Casamia 社区会所', 'VTN Architects · Casamia Community House',
+    'https://vtnarchitects.net/casamia-community-house-pe268.html');
+  source('voNaito', '日本国际交流基金 · 武重义谈建筑与教育', 'Japan Foundation · Interview with Võ Trọng Nghĩa',
+    'https://asiawa.jpf.go.jp/en/culture/features/f-ah-icf2016-vo-trong-nghia/');
+  source('tobaHistory', '鸟羽市立海之博物馆 · 馆史与建筑', 'Toba Sea-Folk Museum · Museum history',
+    'https://www.umihaku.com/about/');
+  source('tobaBuildings', '内藤广建筑设计事务所 · 海之博物馆', 'Hiroshi Naito & Associates · Sea-Folk Museum',
+    'https://www.naitoaa.co.jp/090701/works/umi/side.html');
+  source('kaliCode', 'Archnet · 科德河畔聚落', 'Archnet · Kampung Kali Cho-de',
+    'https://www.archnet.org/sites/752');
+  source('matinBooks', 'Media Indonesia · 马丁谈通风与芒贡的著作', 'Media Indonesia · Matin on ventilation and Romo Mangun',
+    'https://mediaindonesia.com/weekend/357898/arsitektur-pandemi-pilih-banyak-bukaan-ketimbang-ac');
+  source('goldenMile', '新加坡市区重建局 · 黄金坊', 'Urban Redevelopment Authority · Golden Mile Complex',
+    'https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/gmc-00001/');
+  source('sgFounders', '新加坡国家图书馆 · 林少伟与 Design Partnership', 'National Library Singapore · William Lim and Design Partnership',
+    'https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-4-jan-mar-2024-william-lim-archictect-w-associates/');
+  source('tayMentor', '新加坡建筑师学会 · 郑庆顺金奖介绍', 'Singapore Institute of Architects · Tay Kheng Soon',
+    'https://sia.org.sg/sia-gold-medallists');
+  source('komtarRecord', 'M+ · 光大大厦项目档案', 'M+ · KOMTAR project archive',
+    'https://www.mplus.org.hk/tc/collection/archives/photographic-and-printed-material-central-area-redevelopment-plan-for-penang-komtar-19621986-george-town-malaysia-ca29-2-10/');
+  source('komtarLecture', '槟城古迹信托会 · 林苍吉与光大', 'Penang Heritage Trust · Lim Chong Keat and KOMTAR',
+    'https://pht.org.my/penang-story-lecture-komtar-and-the-buckminster-fuller-connection/');
+  source('sgYip', '新加坡总统设计奖 · 叶润康与日落坊 19 号', 'President’s Design Award Singapore · 19 Sunset Place',
+    'https://pda.designsingapore.org/award-recipients/2012/19-sunset-place/');
+  source('sgSunset', 'ArchDaily · 日落坊 19 号', 'ArchDaily · 19 Sunset Place',
+    'https://www.archdaily.com/771365/19-sunset-place-ipli-architects');
+  work('salinger', 'salinger', 1992, southeast, '萨林格住宅', 'Salinger Residence', '加影', 'Kajang', 'jimmyLim');
+  phase('jimmyLim', '与 CSL Associates 同列主创', 'Credited as lead architect alongside CSL Associates');
+  work('banyuwangi', 'banyuAga', 2018, southeast, '外南梦国际机场 · 新航站楼', 'Banyuwangi International Airport · New terminal', '外南梦', 'Banyuwangi', 'matin');
+  phase('matin', '新航站楼建筑设计。Archnet 记载 2017 年投入使用，阿迦汗奖记载 2018 年完工。', 'Terminal architect. Archnet records occupancy in 2017 and the Aga Khan Award records completion in 2018.', 'banyuOpen', 2018, 2017);
+  work('cccs', 'sgCulture', 2015, southeast, '新加坡中国文化中心', 'China Cultural Centre in Singapore', '新加坡', 'Singapore', 'thaiKer');
+  phase('thaiKer', '主持中心大楼建筑设计，2015 年 11 月揭牌', 'Led the building design. Inaugurated in November 2015.');
+  work('san-ignacio-manila', 'ignacio', 1889, southeast, '圣依纳爵教堂 · 原堂', 'Jesuit Church of San Ignacio · Original church', '马尼拉王城', 'Intramuros, Manila', 'roxas');
+  phase('roxas', '负责原堂建筑设计，1878 年奠基，1889 年祝圣', 'Designed the original church. Cornerstone laid in 1878, blessed in 1889.', 'ignacio', 1878, 1889);
+  work('casamia', 'casamia', 2021, southeast, 'Casamia 社区会所', 'Casamia Community House', '会安', 'Hội An', 'voNghia', 'nguyenDat');
+  phase('voNghia', '共同主创 · VTN Architects', 'Co-principal architect · VTN Architects');
+  phase('nguyenDat', '共同主创 · VTN Architects', 'Co-principal architect · VTN Architects');
+  work('toba-sea-museum', 'tobaHistory', 1992, east, '鸟羽市立海之博物馆', 'Toba Sea-Folk Museum', '鸟羽', 'Toba', 'naito');
+  phase('naito', '建筑设计，1989 年藏品库，1992 年展馆', 'Architect of the storage buildings (1989) and exhibition halls (1992)', 'tobaBuildings', 1992, 1989);
+  work('kali-code', 'kaliCode', 1985, southeast, '科德河畔聚落更新', 'Kampung Kali Cho-de · Kali Code', '日惹', 'Yogyakarta', 'mangun');
+  phase('mangun', '建筑与规划，和居民一起改造河畔聚落', 'Architect and planner of the community-led riverside redevelopment');
+  work(14874437, 'goldenMile', 1973, southeast, '黄金坊', 'Golden Mile Complex · Woh Hup Complex', '新加坡', 'Singapore', 'ganEng', 'williamLim', 'tayKheng', 'kohSeow', 'chanSui');
+  phase('ganEng', '主创建筑师 · Design Partnership', 'Principal architect · Design Partnership');
+  phase('williamLim', '主创建筑师 · Design Partnership', 'Principal architect · Design Partnership');
+  phase('tayKheng', '主创建筑师 · Design Partnership', 'Principal architect · Design Partnership');
+  phase('kohSeow', '项目核心团队成员', 'Core project team member');
+  phase('chanSui', '项目核心团队成员', 'Core project team member');
+  work(3305737, 'komtarRecord', 1984, southeast, '光大大厦 · 槟城中心区重建', 'KOMTAR · Penang central area redevelopment', '乔治市', 'George Town', 'limChong');
+  phase('limChong', '参与光大大厦设计与实施。M+ 的档案把大厦工程记作 1972–1984 年。', 'Involved in design and implementation. M+ dates the tower project to 1972–1984.', 'komtarLecture', 1984, 1972);
+  work('sunset-19', 'sgSunset', 2011, southeast, '日落坊 19 号 · 旧宅改造', '19 Sunset Place · House conversion', '新加坡', 'Singapore', 'yip');
+  phase('yip', '在原砖房外加设混凝土外壳。项目年份为 2011 年，次年获总统设计奖。', 'Added a concrete shell around the brick house. The 2011 project received the President’s Design Award in 2012.', 'sgYip', 2011);
+  link('matinBooks', 'mangun', 'influence', 'matin', '马丁谈住宅通风时，提到曾从芒贡的著作中读到让风穿过开放空间的做法。', 'Discussing home ventilation, Matin recalled reading Romo Mangun on how open spaces let air pass through.');
+  link('liuPei', 'pei', 'office', 'thaiKer', '1965–1969 年，刘太格在贝聿铭事务所工作，受贝聿铭指导。', 'Liu worked in Pei’s office under his guidance from 1965 to 1969.');
+  link('voNaito', 'naito', 'teacher', 'voNghia', '武重义在东京大学读研究生期间受内藤广指导。', 'Naito supervised Võ during his graduate studies at the University of Tokyo.');
+  link('casamia', 'voNghia', 'project', 'nguyenDat', '事务所将两人并列为会安 Casamia 社区会所的主创建筑师。', 'VTN names them as co-principals on the Casamia Community House in Hội An.');
+  link('goldenMile', 'ganEng', 'project', 'williamLim', '新加坡市区重建局把两人列在黄金坊的三位主创建筑师之中。', 'The Urban Redevelopment Authority names both among the three principal architects of Golden Mile Complex.');
+  link('goldenMile', 'ganEng', 'project', 'tayKheng', '新加坡市区重建局把两人列在黄金坊的三位主创建筑师之中。', 'The Urban Redevelopment Authority names both among the three principal architects of Golden Mile Complex.');
+  link('goldenMile', 'williamLim', 'project', 'tayKheng', '新加坡市区重建局把两人列在黄金坊的三位主创建筑师之中。', 'The Urban Redevelopment Authority names both among the three principal architects of Golden Mile Complex.');
+  link('sgFounders', 'williamLim', 'founders', 'tayKheng', '林少伟、郑庆顺与 Koh Seow Chuan 于 1967 年共同创立 Design Partnership，事务所在 1975 年更名为 DP Architects。', 'William Lim, Tay Kheng Soon and Koh Seow Chuan co-founded Design Partnership in 1967. It became DP Architects in 1975.');
+  link('sgFounders', 'williamLim', 'founders', 'kohSeow', '林少伟、郑庆顺与 Koh Seow Chuan 于 1967 年共同创立 Design Partnership，事务所在 1975 年更名为 DP Architects。', 'William Lim, Tay Kheng Soon and Koh Seow Chuan co-founded Design Partnership in 1967. It became DP Architects in 1975.');
+  link('sgFounders', 'tayKheng', 'founders', 'kohSeow', '林少伟、郑庆顺与 Koh Seow Chuan 于 1967 年共同创立 Design Partnership，事务所在 1975 年更名为 DP Architects。', 'William Lim, Tay Kheng Soon and Koh Seow Chuan co-founded Design Partnership in 1967. It became DP Architects in 1975.');
+  link('tayMentor', 'limChong', 'mentor', 'tayKheng', '新加坡建筑师学会记载，林苍吉是郑庆顺的老师和导师。', 'The Singapore Institute of Architects identifies Lim Chong Keat as Tay’s teacher and mentor.');
+  link('sgYip', 'williamLim', 'mentor', 'yip', '总统设计奖的人物资料提到叶润康曾受林少伟、郑庆顺和刘太格指导。', 'The President’s Design Award profile names William Lim, Tay Kheng Soon and Liu Thai Ker as mentors to Yip.');
+  link('sgYip', 'tayKheng', 'mentor', 'yip', '总统设计奖的人物资料提到叶润康曾受林少伟、郑庆顺和刘太格指导。', 'The President’s Design Award profile names William Lim, Tay Kheng Soon and Liu Thai Ker as mentors to Yip.');
+  link('sgYip', 'thaiKer', 'mentor', 'yip', '总统设计奖的人物资料提到叶润康曾受林少伟、郑庆顺和刘太格指导。', 'The President’s Design Award profile names William Lim, Tay Kheng Soon and Liu Thai Ker as mentors to Yip.');
+
+  // Acknowledging early design, project leads and later interventions in Africa.
+  person('koffi', 30728727, '纪尧姆·科菲', 'Guillaume Koffi', 'Koffi & Diabaté Architectes');
+  person('diabate', 30728734, '伊萨·迪亚巴特', 'Issa Diabaté', 'Koffi & Diabaté Architectes');
+  person('nwoko', 5255093, '德马斯·恩沃科', 'Demas Nwoko');
+  person('oshinowo', 57017047, '托辛·奥希诺沃', 'Tosin Oshinowo', 'cmDesign Atelier Oshinowo Studio');
+  person('otten', 6375707, '凯特·奥滕', 'Kate Otten');
+  person('morojele', 111606652, '姆费蒂·莫罗杰莱', 'Mphethi Morojele', 'MMA Architects MMA Design Studio');
+  person('mpahlwa', 137338212, '卢扬达·姆帕尔瓦', 'Luyanda Mpahlwa', 'MMA Architects DesignSpaceAfrica');
+  person('mutiso', 111285373, '戴维·穆蒂索', 'David Mutiso');
+  person('nostvik', 11980252, '卡尔·亨里克·内斯特维克', 'Karl Henrik Nøstvik', 'Karl Henrik Nostvik');
+  person('fahmy', 16124071, '沙希拉·法赫米', 'Shahira Fahmy');
+  source('ovDelivery', 'Koffi & Diabaté · Orange 科特迪瓦总部', 'Koffi & Diabaté · Siège Orange Côte d’Ivoire',
+    'https://koffi-diabate.com/portfolio/siege-orange-cote-divoire/');
+  source('ovDetails', 'Architecture MasterPrize · Orange Village 设计团队', 'Architecture MasterPrize · Orange Village credits',
+    'https://architectureprize.com/winners/winner.php?compID=12798&id=4992&mode=hm');
+  source('ovOffice', 'Koffi & Diabaté · 事务所合伙人', 'Koffi & Diabaté · Partners',
+    'https://koffi-diabate.com/architecte-abidjan/');
+  source('ovDaily', 'ArchDaily · Orange Village 项目署名', 'ArchDaily · Orange Village credits',
+    'https://www.archdaily.com/985543/orange-village-koffi-and-diabate-architectes');
+  source('dominicanIbadan', '多明我会 · 伊巴丹礼拜堂与恩沃科', 'Dominican Order · Nwoko and the chapel in Ibadan',
+    'https://op.idoms.org/article/20006');
+  source('lanternLagos', 'Oshinowo Studio · 灯笼住宅', 'Oshinowo Studio · The Lantern House',
+    'https://www.oshinowostudio.com/projects/lantern-house/');
+  source('lanternTeam', 'ArchDaily · 灯笼住宅主创', 'ArchDaily · The Lantern House, design credits',
+    'https://www.archdaily.com/999044/the-lantern-house-cmdesign-atelier');
+  source('omaLagos', 'Oshinowo Studio · 在 OMA 的经历', 'Oshinowo Studio · Apprenticeship in Rotterdam',
+    'https://www.oshinowostudio.com/research/calculated-risks-apprenticeship-and-moving-forward/');
+  source('domeWits', '金山大学 · 数字穹顶的修复改造', 'Wits University · Restoration of the Digital Dome',
+    'https://www.wits.ac.za/news/latest-news/research-news/2025/2025-07/the-wits-anglo-american-digital-dome-recognised-for-its-academic-and-cultural-heritage.html');
+  source('domeLaunch', '金山大学 · 2024 年 11 月启用公告', 'Wits University · November 2024 launch',
+    'https://www.wits.ac.za/future/stories/2024/seeing-stars-in-a-whole-new-light.html');
+  source('graniteJoburg', 'ArchDaily · 花岗岩住宅', 'ArchDaily · Granite House',
+    'https://www.archdaily.com/799973/granite-house-mma-design-studio');
+  source('mmaHouse', 'Design Network · 10×10 住宅', 'Design Network · Design Indaba 10×10',
+    'https://www.designnetwork.co.za/index/design-indaba-10-x-10-z7dzs');
+  source('mmaPrincipals', 'Design Indaba · MMA 的两位负责人', 'Design Indaba · The principals of MMA Architects',
+    'https://www.designindaba.com/articles/design-indaba-news/design-indaba-10x10-solution-wins-100-000-humanitarian-design-prize');
+  source('kiccHistory', '肯雅塔国际会议中心 · 建筑沿革', 'KICC · History of the building',
+    'https://kicc.co.ke/kicc-history/');
+  source('kiccDrawings', 'Africa Check · 公共工程部与设计图纸', 'Africa Check · The Ministry of Works and the KICC plans',
+    'https://africacheck.org/fact-checks/blog/analysis-inspiration-behind-kenyas-architectural-icon-kicc');
+  source('kiccInterview', 'BUILDesign · 穆蒂索访谈', 'BUILDesign · Interview with David Mutiso',
+    'https://buildesign.co.ke/david-mutiso-the-architect-who-designed-kicc/');
+  source('alfy', 'Archnet · 阿尔菲住宅', 'Archnet · Al Alfy House',
+    'https://www.archnet.org/sites/7118');
+  work('orange-abidjan', 'ovDelivery', 2022, africa, 'Orange 科特迪瓦总部', 'Orange Village · Siège Orange Côte d’Ivoire', '阿比让', 'Abidjan', 'koffi', 'diabate');
+  phase('koffi', '主创建筑师，按 Architecture MasterPrize 署名', 'Lead architect in the Architecture MasterPrize credits', 'ovDetails', 2022);
+  phase('diabate', '奖项档案列为设计团队成员，ArchDaily 并列两人为主创', 'On the design team in the award record, co-lead in ArchDaily', 'ovDaily', 2022);
+  work('ibadan-chapel', 'dominicanIbadan', 1973, africa, '多明我会礼拜堂', 'Dominican Chapel · Dominican Institute', '伊巴丹', 'Ibadan', 'nwoko');
+  phase('nwoko', '建筑与细部设计，1973 年祝圣', 'Architecture and detailing, consecrated in 1973');
+  work('lantern-lagos', 'lanternLagos', 2022, africa, '灯笼住宅', 'The Lantern House', '拉各斯', 'Lagos', 'oshinowo');
+  phase('oshinowo', '主创建筑师，2022 年 10 月竣工', 'Lead architect, completed in October 2022', 'lanternTeam', 2022);
+  work('wits-digital-dome', 'domeLaunch', 2024, africa, '金山大学天文馆 · 数字穹顶改造', 'Wits Anglo American Digital Dome · Conversion', '约翰内斯堡', 'Johannesburg', 'otten');
+  phase('otten', '主持原天文馆修复改造，2024 年 11 月启用', 'Led the restoration of the planetarium, relaunched in November 2024', 'domeWits', 2024);
+  work('granite-jo', 'graniteJoburg', 2016, africa, '花岗岩住宅', 'Granite House', '约翰内斯堡', 'Johannesburg', 'morojele');
+  phase('morojele', '主创建筑师 · MMA Design Studio', 'Lead architect · MMA Design Studio');
+  work('mma-10x10', 'mmaHouse', 2009, africa, '自由公园 · 10×10 低成本住宅', 'Freedom Park · Design Indaba 10×10 Housing', '开普敦', 'Cape Town', 'mpahlwa');
+  phase('mpahlwa', '带领设计团队，2009 年 8 月完工', 'Led the design team. Completed in August 2009.');
+  work(3272625, 'kiccHistory', 1973, africa, '肯雅塔国际会议中心 · KICC', 'Kenyatta International Convention Centre · KICC', '内罗毕', 'Nairobi', 'nostvik', 'mutiso');
+  phase('nostvik', '签署设计图纸。1970 年底离开公共工程部后，由其事务所接手，1973 年启用。', 'Signed the plans. His practice took over after he left the ministry in late 1970. The centre opened in 1973.', 'kiccDrawings', 1970, 1973);
+  phase('mutiso', '公共工程部首席建筑师，参与前期设计，具体贡献仍有不同记载。', 'Chief architect at the Ministry of Works. Accounts differ on the extent of his early design input.', 'kiccDrawings', null);
+  work('alfy', 'alfy', 2011, africa, '阿尔菲住宅 · 东侧扩建', 'Al Alfy House · Eastern extension', '阿拉曼', 'Al ‘Alamayn', 'fahmy');
+  phase('fahmy', '设计既有住宅东侧的扩建部分', 'Designed the extension to the east of the existing house');
+  link('ovOffice', 'koffi', 'professional_collaborator', 'diabate', '两人是阿比让 Koffi & Diabaté Architectes 的合伙人。', 'The two are partners in Koffi & Diabaté Architectes in Abidjan.');
+  link('ovDetails', 'koffi', 'project', 'diabate', '两人都参与了 Orange 总部设计。奖项档案将科菲列为主创，项目报道把两人并列。', 'Both designed the Orange headquarters. The award archive names Koffi as lead, while ArchDaily lists both as leads.', 'ovDaily');
+  link('omaLagos', 'rem', 'office', 'oshinowo', '奥希诺沃于 2007 年毕业时认识库哈斯，随后到鹿特丹 OMA 任职。', 'Oshinowo met Koolhaas on graduating in 2007 and later joined OMA in Rotterdam.');
+  link('mmaPrincipals', 'morojele', 'professional_collaborator', 'mpahlwa', '两人同为 MMA Architects 负责人，曾代表事务所领取 10×10 住宅方案的奖项。', 'As principals of MMA Architects, they accepted the prize for the practice’s 10×10 housing scheme.');
+  link('kiccDrawings', 'mutiso', 'project', 'nostvik', '会议中心设计前期，内斯特维克在穆蒂索主管的公共工程部团队工作并签署图纸。后来设计转到他的事务所。', 'Nøstvik worked under Mutiso at the Ministry of Works and signed KICC plans in the early phase. The project later moved to Nøstvik’s practice.', 'kiccInterview', 'kiccHistory');
 
   return { people, sources, works, relations };
 })();

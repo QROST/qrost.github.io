@@ -2,7 +2,7 @@
  * its claim arrays stay intact. A reading never promotes a source record. */
 window.ARCH_INDEX = (function () {
   'use strict';
-  const symmetric = new Set(['founders', 'project', 'teaching']);
+  const symmetric = new Set(['founders', 'project', 'teaching', 'professional_collaborator']);
   const instruction = new Set(['formal_teacher', 'master_of_apprentice']);
   const excludedRelation = 'relation-res-master-of-apprentice-q243240-q1866958';
 
@@ -116,7 +116,8 @@ window.ARCH_INDEX = (function () {
       const work = { ...prev, credits };
       if (kind === 'reading') {
         work.reading = item;
-        const dates = [item.year, ...Object.values(item.phases || {}).map(phase => phase.year)];
+        const dates = [item.year, ...Object.values(item.phases || {}).flatMap(phase =>
+          [phase.year, ...(phase.otherYears || [])])];
         work.readingYears = [...new Set(dates.filter(Number.isInteger))].sort((a, b) => a - b);
         if (item.institution && entities[item.institution]) {
           add(related, item.institution, id);
@@ -125,7 +126,20 @@ window.ARCH_INDEX = (function () {
         aliases.set(id, [item.zh, item.en, item.cityZh, item.cityEn]);
         featured.add(id);
       } else {
-        if (item.opened) work.opened = item.opened;
+        if (item.opened) {
+          work.opened = item.opened;
+          // A building may have reopened, or acquired a new wing or facade.
+          // Never assign its opening year to a person as their design date.
+          for (const id of authors) {
+            if (work.reading?.authors.includes(id)) continue;
+            const author = entities[id];
+            const born = author?.birth?.earliest, died = author?.death?.latest;
+            const flag = born && item.opened < born ? 'guideOpenedBeforeBirth' :
+              born && item.opened < born + 16 ? 'guideOpenedEarly' :
+                died && item.opened > died ? 'guideOpenedAfterDeath' : '';
+            if (flag) (work.phaseNotes ||= {})[id] = flag;
+          }
+        }
         if (work.supplement) work.external_ids = { wikidata: id.slice(8).toUpperCase() };
         donated.add(id);
       }
@@ -135,6 +149,13 @@ window.ARCH_INDEX = (function () {
       for (const year of work.readingYears || []) periods.add(period(year));
       if (periods.size > 1) periods.delete('unknown');
       work.catalogPeriods = [...periods];
+      if (work.reading?.phases) {
+        const dateOf = credit => {
+          const role = work.reading.phases[credit.entity_id];
+          return role?.year ?? (role ? work.reading.year : null) ?? Infinity;
+        };
+        credits.sort((a, b) => dateOf(a) - dateOf(b));
+      }
       add(references, id, source);
       entities[id] = work;
     }
@@ -170,7 +191,7 @@ window.ARCH_INDEX = (function () {
     for (const [personId, list] of worksByPerson) {
       // A recent renovation belongs with this contributor’s recent work.
       const priority = work => work.reading?.authors.includes(personId) ? 2 : (work.reading ? 1 : 0);
-      const year = work => work.reading?.phases?.[personId]?.year ?? work.reading?.year ?? work.opened ?? 0;
+      const year = work => work.reading?.phases?.[personId]?.year ?? work.reading?.year ?? 0;
       list.sort((a, b) => priority(b) - priority(a) || year(b) - year(a));
     }
 

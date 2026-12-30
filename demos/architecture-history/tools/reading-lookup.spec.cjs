@@ -145,3 +145,19 @@ test('phase dates and distinct publications survive person, pair and work lookup
   await expect(detail).toContainText('1955 年重开');
   await expect(detail).toContainText('2010–2017');
 });
+
+test('multi-phase reading keeps old person links and warns about uncertain openings', async ({ page }) => {
+  await offline(page);
+  await page.goto(root + '?architect=person-reading-zhangM');
+  await expect(page.locator('#guide-name')).toHaveText('章明');
+  const search = page.locator('#guide-search');
+  await search.fill('谷口吉生 MoMA 2004');
+  await page.locator('#guide-matches [data-guide-hit="work-wd-q188740"]').click();
+  const detail = page.locator('#detail-content');
+  await expect(detail).toContainText('1939 / 1964 / 1984 / 2004 / 2019');
+  await expect(detail).toContainText('谷口吉生');
+  await page.locator('#detail-close').click();
+  await page.goto(root + '?work=work-wd-q14708175');
+  await expect(detail).toContainText('开放早于出生');
+  await expect(detail).toContainText('参与阶段待核');
+});
