@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="QROST">
-  <rect width="32" height="32" rx="6" fill="#0f172a"/>
-  <text x="16" y="21" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" letter-spacing="1">Q</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CuriousArc">
+  <rect width="32" height="32" rx="7" fill="#111111"/>
+  <path d="M7 21 Q16 7 25 21" fill="none" stroke="#e8e8e8" stroke-width="2.25" stroke-linecap="round"/>
+  <circle cx="7" cy="21" r="2.75" fill="#e8e8e8"/>
+  <circle cx="25" cy="21" r="2.75" fill="#e8e8e8"/>
 </svg>

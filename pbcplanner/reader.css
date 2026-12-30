@@ -74,8 +74,8 @@ a:hover, a:focus-visible { color: var(--accent); }
 .masthead nav { min-height: var(--bar); font-size: .9rem; }
 .masthead a, .links a, .button { display: inline-flex; align-items: center; min-height: 44px; }
 .masthead a { text-decoration: none; color: inherit; }
-.brand { margin-right: auto; gap: .5rem; font-size: 1.18rem; font-weight: 680; letter-spacing: -.033em; }
-.brand svg { width: 1.58rem; color: var(--accent); }
+.brand { margin-right: auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; gap: .42rem; font-size: 1.37rem; font-weight: 720; letter-spacing: -.065em; }
+.brand-mark { flex: none; width: 1.9rem; height: 1.9rem; border-radius: .38rem; }
 .languages { gap: 0 1rem; }
 .masthead a:is(:hover, :focus-visible, [aria-current]), #theme:hover { color: var(--accent); }
 .masthead [aria-current] { text-decoration: underline; text-underline-offset: .45em; text-decoration-thickness: .12em; }
@@ -199,6 +199,7 @@ ul li::marker { color: var(--accent); }
   .masthead nav, .languages { gap: 0 .8rem; font-size: .88rem; }
   .brand span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .brand { width: 2.4rem; }
+  .brand-mark { width: 1.5rem; height: 1.5rem; border-radius: .3rem; }
   .links { display: grid; }
   .links a:last-child { margin-left: 0; }
   .contents a { gap: .65rem; padding-block: .62rem; }

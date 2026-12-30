@@ -66,11 +66,12 @@ def validate_html(html: str, version: str) -> None:
         'id="appearance-toggle"',
         'id="appearance-fur-length"',
         'data-i18n-aria-label="canvasAria"',
-        'href="../../favicon.svg"',
     )
     missing = [token for token in required if token not in html]
     if missing:
         raise SystemExit(f"cat-and-mouse build: index.html missing {missing}")
+    if not re.search(r'href="\.\./\.\./favicon\.svg\?v=[a-f0-9]{10}"', html):
+        raise SystemExit("cat-and-mouse build: shared site icon missing")
     tokens = re.findall(r'(?:src|href)="assets/(?:css|js)/[^"?]+\?v=([^"]+)"', html)
     if len(tokens) != len(ASSETS) or any(token != version for token in tokens):
         raise SystemExit("cat-and-mouse build: local cache tokens are incomplete or inconsistent")

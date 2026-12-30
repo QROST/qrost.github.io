@@ -31,6 +31,7 @@ def inputs() -> dict[str, Path]:
     files = {
         "index.html": DEMO / "index.html",
         "favicon.svg": DEMO / "favicon.svg",
+        "assets/apple-touch-icon.png": DEMO / "assets/apple-touch-icon.png",
         "CREDITS.md": DEMO / "CREDITS.md",
     }
     for pattern in ASSETS:

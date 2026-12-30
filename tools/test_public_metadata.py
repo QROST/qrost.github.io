@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import struct
 import tempfile
@@ -39,6 +40,26 @@ def html(canonical: str = ORIGIN, width: int = 1200, height: int = 630) -> str:
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fixture page">
 <meta name="twitter:description" content="Fixture description"><meta name="twitter:image" content="{image}">
 </head><body></body></html>"""
+
+
+class PublicBrandTests(unittest.TestCase):
+    def test_brand_resources_match_the_site_even_in_standalone_demos(self):
+        root = Path(__file__).resolve().parents[1]
+        pages = [root / "index.html", root / "404.html", *(root / "pbcplanner").glob("*.html"),
+                 *(root / "demos").glob("*/index.html")]
+        for page in pages:
+            head = checker.HeadParser()
+            head.feed(page.read_text(encoding="utf-8"))
+            for rel, name in (("icon", "favicon.svg"), ("apple-touch-icon", "apple-touch-icon.png")):
+                with self.subTest(page=page.relative_to(root), icon=rel):
+                    expected = (root / name).read_bytes()
+                    refs = [link.get("href", "") for link in head.links if link.get("rel") == rel]
+                    self.assertEqual(len(refs), 1)
+                    resource, _, token = refs[0].partition("?v=")
+                    path = root / resource[1:] if resource.startswith("/") else page.parent / resource
+                    self.assertEqual(path.resolve().relative_to(root).name, name)
+                    self.assertEqual(path.read_bytes(), expected)
+                    self.assertEqual(token, hashlib.sha1(expected).hexdigest()[:10])
 
 
 class MetadataMutationTests(unittest.TestCase):

@@ -7,7 +7,8 @@
   <meta name="description" content="Return to the CuriousArc Lab index or open a research project.">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://qrost.github.io/404.html">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7501079137">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fc61496f07">
   <script>
     // Use the lab's preference on a missing URL, even if storage is unavailable.
     (function () {
@@ -20,7 +21,11 @@
       const zh = lang === 'zh' || (lang !== 'en' && /^zh/i.test(navigator.language));
       root.lang = zh ? 'zh-CN' : 'en';
       if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
-      if (location.protocol === 'file:') document.querySelector('link[rel="icon"]').href = 'favicon.svg';
+      if (location.protocol === 'file:') {
+        for (const icon of document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')) {
+          icon.href = icon.getAttribute('href').slice(1);
+        }
+      }
     })();
   </script>
   <style>
@@ -54,10 +59,11 @@
     ::selection { color: var(--paper); background: var(--accent); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     a { text-decoration: none; color: inherit; }
-    a:hover, a:focus-visible, button:hover, .brand svg, .door { color: var(--accent); }
+    a:hover, a:focus-visible, button:hover, .door { color: var(--accent); }
     header { border-bottom: 1px solid var(--line); }
     .bar { width: min(1300px, 89%); min-height: 66px; margin: auto; display: flex; align-items: center; }
-    .brand { display: inline-flex; align-items: center; gap: .54rem; font-size: 1.2rem; font-weight: 660; letter-spacing: -.038em; margin-right: auto; min-height: 44px; }
+    .brand-mark { flex: none; width: 1.9rem; height: 1.9rem; border-radius: .38rem; }
+    .brand { display: inline-flex; align-items: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; gap: .42rem; font-size: 1.37rem; font-weight: 720; letter-spacing: -.065em; margin-right: auto; min-height: 44px; }
     button { padding: 0; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: .89rem; font-weight: 600; color: inherit; background: none; border: 0; }
     button svg { vertical-align: middle; }
     [data-dark] svg { transform: rotate(180deg); }
@@ -96,7 +102,7 @@
       .bar, main { width: min(33rem, calc(100% - 2.5rem)); }
       .bar { min-height: 57px; }
       .brand { font-size: 1.05rem; gap: .35rem; }
-      .brand svg { width: 24px; }
+      .brand-mark { width: 1.5rem; height: 1.5rem; border-radius: .3rem; }
       main { grid-template-columns: 1fr; gap: 1.55rem; padding-block: 1.6rem 2.2rem; }
       .plate { max-height: min(28svh, 12.5rem); }
       .eyebrow { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
@@ -130,9 +136,7 @@
   <header>
     <div class="bar">
       <a class="brand" href="/">
-        <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M2 29V16a14 14 0 0 1 28 0v13M8 29V16a8 8 0 0 1 16 0v13M14 29V16a2 2 0 0 1 4 0v13"/>
-        </svg>CuriousArc
+        <img class="brand-mark" src="/favicon.svg?v=7501079137" width="30" height="30" alt="">CuriousArc
       </a>
       <button type="button" id="lang-toggle" hidden>中</button>
       <button type="button" id="theme-toggle" hidden>
@@ -220,6 +224,7 @@
         if (project) nav.querySelector('h2').after(project);
       }
       if (location.protocol === 'file:') {
+        document.querySelector('.brand-mark').src = document.querySelector('link[rel="icon"]').href;
         for (const a of document.links) a.href = a.getAttribute('href').slice(1) + 'index.html';
       }
 

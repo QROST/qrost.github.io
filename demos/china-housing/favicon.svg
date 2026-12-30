@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0f172a"/>
-  <rect x="7" y="17" width="3.2" height="8" rx="1" fill="#34d399"/>
-  <rect x="12.4" y="13" width="3.2" height="12" rx="1" fill="#10b981"/>
-  <rect x="17.8" y="9" width="3.2" height="16" rx="1" fill="#059669"/>
-  <path d="M22 7.5h3v3" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CuriousArc">
+  <rect width="32" height="32" rx="7" fill="#111111"/>
+  <path d="M7 21 Q16 7 25 21" fill="none" stroke="#e8e8e8" stroke-width="2.25" stroke-linecap="round"/>
+  <circle cx="7" cy="21" r="2.75" fill="#e8e8e8"/>
+  <circle cx="25" cy="21" r="2.75" fill="#e8e8e8"/>
 </svg>
