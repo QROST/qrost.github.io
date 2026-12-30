@@ -10,7 +10,9 @@ import struct
 import tempfile
 import unittest
 import zlib
+from html import unescape
 from pathlib import Path
+from urllib.parse import unquote
 
 import check_public_metadata as checker
 
@@ -53,17 +55,24 @@ class PublicBrandTests(unittest.TestCase):
             "pbcplanner/support.html": "?subject=PBCPlanner%20Support",
             "pbcplanner/privacy.html": "?subject=PBCPlanner%20Privacy",
         }
-        for name, subject in contact_pages.items():
+        inventory = json.loads((checker.ROOT / "site-inventory.json").read_text(encoding="utf-8"))
+        published = {page["path"] for page in inventory["pages"] if page["published"]}
+        self.assertFalse(contact_pages.keys() - published)
+        for name in sorted(published):
             with self.subTest(page=name):
                 source = (checker.ROOT / name).read_text(encoding="utf-8")
                 head = checker.HeadParser()
                 head.feed(source)
-                links = [href for href in head.anchors if href.lower().startswith("mailto:")]
-                self.assertTrue(links)
-                self.assertTrue(all(href == "mailto:" + address + subject for href in links))
-                self.assertIn(">" + address + "<", source)
-                # Include plain-text instructions as well as links.
-                self.assertEqual(set(re.findall(r"[\w.+-]+@curious-?arcs?\.com\b", source, re.I)), {address})
+                links = [href for href in head.anchors if href.strip().lower().startswith("mailto:")]
+                expected = "mailto:" + address + contact_pages.get(name, "")
+                self.assertTrue(all(href == expected for href in links), "unexpected mail recipient or subject")
+                # Also catch obsolete addresses in plain text and escaped markup on new pages.
+                decoded = unquote(unescape(source))
+                addresses = re.findall(r"[\w.+-]+@curious-?arcs?\.com\b", decoded, re.I)
+                self.assertTrue(all(item == address for item in addresses), "unexpected studio contact")
+                if name in contact_pages:
+                    self.assertTrue(links)
+                    self.assertIn(">" + address + "<", source)
 
         # Public data importers also identify the site to upstream providers.
         for tool in ("china-housing/tools/enrich.py", "china-housing/tools/fetch_hist_temp_extremes.py",
@@ -125,6 +134,20 @@ class MetadataMutationTests(unittest.TestCase):
 
     def test_valid_fixture_passes(self) -> None:
         self.assertEqual(self.errors(), [])
+
+    def test_local_links_follow_pages_paths_and_reject_broken_targets(self) -> None:
+        path = self.root / "index.html"
+        markup = ('<section id="fees"></section><a href="/?lang=en#fees">View</a>'
+                  '<a href="https://example.org/book#remote">External</a>'
+                  '<img alt="" src="assets/og.png?v=abc"><a href="mailto:help@example.org">Contact</a>')
+        path.write_text(html().replace("<body>", "<body>" + markup), encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        bad = ('<div id="fees"></div><a href="./#unknown">Missing</a>'
+               '<script src="assets/gone.js?v=abc"></script><a href="/_docs/notes.html">Internal</a>')
+        path.write_text(html().replace("<body>", "<body>" + markup + bad), encoding="utf-8")
+        errors = self.errors()
+        for problem in ("duplicate id", "missing fragment", "missing local target", "unpublished local target"):
+            self.assertTrue(any(problem in error for error in errors), problem)
 
     def test_wrong_canonical_is_detected(self) -> None:
         (self.root / "index.html").write_text(html(f"{ORIGIN}wrong/"), encoding="utf-8")

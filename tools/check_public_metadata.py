@@ -13,7 +13,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +33,8 @@ class HeadParser(HTMLParser):
         self.meta: list[dict[str, str]] = []
         self.links: list[dict[str, str]] = []
         self.anchors: list[str] = []
+        self.ids: Counter[str] = Counter()
+        self.refs: list[tuple[int, str]] = []
         self.anchor_attrs: list[dict[str, str]] = []
         self.titles: list[str] = []
         self._in_head = False
@@ -43,6 +45,11 @@ class HeadParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key.lower(): (value or "") for key, value in attrs}
         tag = tag.lower()
+        if values.get("id"):
+            self.ids[values["id"]] += 1
+        for attr in ("href", "src", "poster"):
+            if values.get(attr):
+                self.refs.append((self.getpos()[0], values[attr]))
         if tag == "a" and values.get("href"):
             self.anchors.append(values["href"])
             self.anchor_attrs.append(values)
@@ -341,6 +348,31 @@ def validate_page(root: Path, origin: str, page: dict[str, Any], errors: list[st
     return parser
 
 
+def validate_local_links(root: Path, origin: str, parsers: dict[str, HeadParser], errors: list[str]) -> None:
+    """Check static links and assets offline, resolving directory URLs as Pages does."""
+    site = urlparse(origin)
+    for page, parser in parsers.items():
+        for key, count in parser.ids.items():
+            if count > 1:
+                errors.append(f"{page}: duplicate id {key!r}")
+        for line, ref in parser.refs:
+            url = urlparse(urljoin(origin + page, ref))
+            if url.scheme not in {"http", "https"} or url.netloc != site.netloc:
+                continue
+            name = unquote(url.path).lstrip("/")
+            if any(segment.startswith(("_", ".")) for segment in name.split("/") if segment):
+                errors.append(f"{page}:{line}: unpublished local target {name!r}")
+                continue
+            if not name or name.endswith("/") or (root / name).is_dir():
+                name = str(PurePosixPath(name) / "index.html")
+            if not (root / name).is_file() or (name.endswith(".html") and name not in parsers):
+                errors.append(f"{page}:{line}: missing local target {name!r}")
+                continue
+            target = unquote(url.fragment.split(":~:")[0])
+            if target and name in parsers and target not in parsers[name].ids:
+                errors.append(f"{page}:{line}: missing fragment {target!r} in {name}")
+
+
 def validate_sitemap(root: Path, pages: list[dict[str, Any]], errors: list[str]) -> None:
     expected = {
         page.get("canonical")
@@ -471,6 +503,7 @@ def validate(root: Path = ROOT, inventory_path: Path | None = None, *, enforce_c
         if home:
             validate_home_catalog(home, current_demos, archives, errors)
 
+    validate_local_links(root, origin, parsers, errors)
     validate_sitemap(root, pages, errors)
     validate_robots(root, origin, errors)
     return errors
