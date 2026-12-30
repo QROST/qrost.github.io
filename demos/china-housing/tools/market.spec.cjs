@@ -80,6 +80,7 @@ test('active map layer, header, table and detail agree after changing scope', as
   await expect(page.locator('#tier1-toggle')).toBeChecked();
   const all = await map();
   expect(all.length).toBeGreaterThan(initial.length);
+  await expect(page.locator('#map-dim-note')).toContainText('/ 374 个内地样本有挂牌');
   await expect(page.locator('#map-dim-note')).toContainText(all.length + ' 个参考点');
   await expect(page.locator('#map-size-legend')).toContainText('整租月租');
   const points = await page.evaluate(() => {

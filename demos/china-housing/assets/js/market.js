@@ -330,8 +330,8 @@
       host.innerHTML = header + '<p class="market-intro">' +
         (city ? t('100 城二手住宅、50 城住宅租金。条形比较各列中位数，环比和同比是样本均价的变化。',
           '100 resale markets and 50 rental markets. Bars compare medians within each column. Changes refer to means.') :
-          (tier.checked ? t('全部价位。', 'All budgets. ') :
-            t('按原样本选小区，新挂牌可能超出原预算。', 'Communities match the archive budget. New asks can be higher. ')) +
+          (tier.checked ? t('内地样本，全部价位。', 'Mainland samples, all budgets. ') :
+            t('按原预算选内地小区，新挂牌可能超出预算。', 'Mainland communities match the archive budget. New asks can be higher. ')) +
           t('出售按发布日期，整租按更新或发布日期。各取最近一条，房号和面积可能不同。',
             'Latest sale by posting date, latest rent by update or posting date. Homes and sizes may differ.')) +
         '</p><div class="market-panel">' + tools() +

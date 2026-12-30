@@ -12,6 +12,7 @@ import json
 import math
 import sqlite3
 from datetime import date
+from fractions import Fraction
 from urllib.parse import urlsplit
 
 import enrich
@@ -243,7 +244,8 @@ def audit(db):
             url = o["sourceUrl"]
             require(web_link(url), f"Non-web source for {key}")
             require(o["area"] > 0 and o["priceWan"] > 0 and
-                    o["unitPrice"] == round(o["priceWan"] * 10000 / o["area"]),
+                    o["unitPrice"] == int(Fraction(str(o["priceWan"])) * 10000 /
+                                          Fraction(str(o["area"])) + Fraction(1, 2)),
                     f"Inconsistent unit price {key}")
             if o.get("checked") or o.get("published"):
                 day, checked = date.fromisoformat(o["published"]), date.fromisoformat(o["checked"])

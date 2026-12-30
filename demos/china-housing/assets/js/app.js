@@ -406,6 +406,7 @@
   const trim = (s) => String(s).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
   const fmtWan = (v, prov) => (I18N().formatPriceWan ? I18N().formatPriceWan(v, prov) : trim(v.toFixed(2)) + '万');
   const fmtWanD = (d) => fmtWan(d.priceWan, d.prov);
+  const fmtAdArea = sqm => isEn() ? fmtArea(sqm) : sqm + '㎡';
   const fmtArea = (v) => (I18N().formatArea ? I18N().formatArea(v) : trim(v.toFixed(1)) + '㎡');
   const fmtUnit = (v) => (I18N().formatUnitPrice ? I18N().formatUnitPrice(v) : (v == null ? '—' : Math.round(v).toLocaleString('zh-CN') + '元/㎡'));
   const fmtInt = (v) => (I18N().formatInt ? I18N().formatInt(v) : (v == null ? '—' : Math.round(v).toLocaleString('en-US')));
@@ -1660,13 +1661,14 @@
     const note = document.getElementById('map-dim-note');
     if (note) {
       if (dim.ask) {
-        const all = viewGeocoded();
+        // The ad search covers mainland samples. Other markets remain on archive layers.
+        const all = viewGeocoded().filter(d => !['香港', '台湾', '澳门', 'California', '澳洲'].includes(d.prov));
         const n = all.filter(dim.ask).length;
         const pins = window.HousingMarket.mappedAds(all, dim.ask).length;
         const dates = window.HousingMarket.cutoff + ' – ' + window.HOUSING_MARKET.asOf;
         note.textContent = dates + (isEn()
-          ? ` · ${n} / ${all.length} mapped samples with ads · ${pins} locations, including indexed ads.`
-          : ` · ${n} / ${all.length} 个地图样本有挂牌 · ${pins} 个参考点，含公开索引。`);
+          ? ` · ${n} / ${all.length} mainland samples with ads · ${pins} locations, including indexed ads.`
+          : ` · ${n} / ${all.length} 个内地样本有挂牌 · ${pins} 个参考点，含公开索引。`);
         note.classList.remove('hidden');
       } else if (dimKey === 'builtAge') {
         const all = viewGeocoded();
@@ -2283,7 +2285,7 @@
       : '';
     const listing = datedOffers(d)[0];
     const summary = listing && sourceURL(listing.sourceUrl)
-      ? `<a href="${escapeText(sourceURL(listing.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label('同项目挂牌', 'Comparable ask')} · ${quoteSource(listing)} · ${escapeText(listing.published)} · ${fmtArea(listing.area)} · ${fmtWan(listing.priceWan, d.prov)} ↗</a>`
+      ? `<a href="${escapeText(sourceURL(listing.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label('同项目挂牌', 'Comparable ask')} · ${quoteSource(listing)} · ${escapeText(listing.published)} · ${fmtAdArea(listing.area)} · ${fmtWan(listing.priceWan, d.prov)} ↗</a>`
       : '';
     const rent = d.rent == null
       ? label('原月租缺失或未核实，未计租售比。', 'The archived rent is missing or unverified. No ratio shown.')
@@ -2312,7 +2314,7 @@
         if (!o) return compact ? '' : '—';
         const total = dim.rental ? fmtRent(o.rent, d.prov) : fmtWan(o.priceWan, d.prov);
         const date = o.observed || o.published;
-        const amount = total + ' · ' + fmtArea(o.area);
+        const amount = total + ' · ' + fmtAdArea(o.area);
         if (compact) return `<p class="record-note">${colLabel(this)} · ${amount} · ${date} · ${quoteSource(o)}</p>`;
         return `${amount}<span class="record-note">${date} · ${quoteSource(o)}</span>`;
       },
@@ -2789,7 +2791,9 @@
       ['整租面积(㎡)', d => rentsFor(d)[0]?.area ?? ''],
       ['整租单价(人民币 CNY/㎡·月)', d => {
         const a = rentsFor(d)[0];
-        return a ? (a.rent / a.area).toFixed(2) : '';
+        return a ? (a.rent / a.area).toLocaleString('en-US', {
+          useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2,
+        }) : '';
       }],
       ['整租证据', d => rentsFor(d)[0] ? quoteSource(rentsFor(d)[0], false) : ''],
       ['整租出处', d => rentsFor(d)[0]?.sourceUrl || ''],
@@ -3369,7 +3373,7 @@
         : date;
       return `<tr class="border-t border-slate-100 dark:border-slate-700/60">`
         + `<td class="py-1 pr-3 ${tc.strong} whitespace-nowrap font-medium">${fmtWan(o.priceWan, d.prov)}</td>`
-        + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtArea(o.area)}</td>`
+        + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtAdArea(o.area)}</td>`
         + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtUnit(unitCny)}</td>`
         + `<td class="py-1 pr-3 ${tc.muted}">${escapeText(info) || '—'}</td>`
         + `<td class="py-1 ${tc.muted} whitespace-nowrap text-right">${src}${checked}</td></tr>`;

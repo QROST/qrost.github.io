@@ -39,6 +39,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2171,7 +2172,9 @@ def emit_offers(con):
     by_listing = {}
     for r in rows:
         area, price = r["area"], r["priceWan"]
-        unit = round(price * 10000 / area) if area and price else None
+        # Advertised rates follow the same half-up convention as the browser.
+        unit = (int((Decimal(str(price)) * 10000 / Decimal(str(area))).to_integral_value(
+            rounding=ROUND_HALF_UP)) if area and price else None)
         by_listing.setdefault(str(r["listing_id"]), []).append({
             "area": area, "priceWan": price, "unitPrice": unit, "rent": r["rent"],
             "layout": r["layout"], "orientation": r["orientation"],

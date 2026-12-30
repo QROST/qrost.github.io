@@ -206,6 +206,12 @@ setTimeout(() => {
       && rows.reduce((n, row) => n + Number(row[head.indexOf('带日期补充报价数')]), 0) === 646);
     const get = (id, key) => byId[id][head.indexOf(key)];
     const rentIds = Object.keys(w.HOUSING_MARKET.rents);
+    T('Half-unit price ties agree with the displayed rates', [
+      [365, 80, 28.5, 3563], [375, 128, 68, 5313],
+    ].every(([id, area, price, rate]) => w.HOUSING_OFFERS[id].some(o =>
+      o.area === area && o.priceWan === price && o.unitPrice === rate)));
+    T('CSV monthly rent per square metre rounds 999 / 120 to 8.33',
+      get('362', '整租单价(人民币 CNY/㎡·月)') === '8.33');
     T('Rental counts, dates, amounts, unit rates and URLs survive CSV export',
       rows.every(([id]) => {
         const rents = w.HOUSING_MARKET.rents[id] || [];
@@ -214,7 +220,7 @@ setTimeout(() => {
         if (!x) return !get(id, '整租出处') && !get(id, '整租月租(人民币 CNY/月)');
         return get(id, '最近整租日期') === x.observed && +get(id, '整租月租(人民币 CNY/月)') === x.rent
           && +get(id, '整租面积(㎡)') === x.area && get(id, '整租出处') === x.sourceUrl
-          && get(id, '整租单价(人民币 CNY/㎡·月)') === (x.rent / x.area).toFixed(2)
+          && get(id, '整租单价(人民币 CNY/㎡·月)') === (Math.round(x.rent * 100 / x.area) / 100).toFixed(2)
           && get(id, '整租证据') === (x.evidence === 'page' ? '原页' : '公开索引');
       }) && rentIds.length > 0 && rentIds.every(id => byId[id]));
     T('Observed rents never replace an unverified rent or introduce a derived yield', rentIds
