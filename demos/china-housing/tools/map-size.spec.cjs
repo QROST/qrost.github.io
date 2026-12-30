@@ -52,7 +52,7 @@ test('housing: higher total prices make larger dots, with a stable colour-indepe
   }
   await page.locator('#lang-toggle').click();
   await expect(legend).toContainText('total price (USD)');
-  await expect(page.locator('#sec-geo-p')).toContainText('higher total price = larger dot');
+  await expect(page.locator('#sec-geo-p')).toContainText('Larger dots indicate higher archived prices');
   await page.locator('#theme-toggle').click();
   for (const point of await points(page)) expect(point.size).toBe(reference[point.id]);
   expect(await legend.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
@@ -67,15 +67,20 @@ test('housing: the section menu fits a narrow screen and returns focus', async (
   const toggle = page.locator('#section-toggle');
   const menu = page.locator('#section-links');
   await toggle.click();
-  await expect(menu.locator('a')).toHaveCount(6);
+  await expect(menu).toBeVisible();
+  expect(await menu.locator('a').evaluateAll(links => links.map(link => link.hash))).toEqual([
+    '#geo', '#market', '#rankings', '#overview', '#table', '#nbs-index', '#policy',
+  ]);
   expect(await menu.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await expect(menu).toBeHidden();
-  await toggle.click();
-  await page.locator('#nav-nbs').click();
-  await expect(menu).toBeHidden();
-  await expect(page.locator('#nbs-index')).toBeFocused();
+  for (const [link, target] of [['#nav-market', '#market'], ['#nav-nbs', '#nbs-index']]) {
+    await toggle.click();
+    await page.locator(link).click();
+    await expect(menu).toBeHidden();
+    await expect(page.locator(target)).toBeFocused();
+  }
   await page.setViewportSize({ width: 1152, height: 800 });
   await expect(toggle).toBeHidden();
   await expect(menu).toBeVisible();

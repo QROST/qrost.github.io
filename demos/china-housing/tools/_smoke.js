@@ -27,7 +27,15 @@ function el(dataset) {
     click() { e.fire('click'); }, appendChild() {}, getContext() { return {}; }, getAttribute() { return null; },
     setAttribute() {}, set placeholder(v) { e._placeholder = v; },
     get placeholder() { return e._placeholder || ''; },
-    closest() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; }, focus() {},
+    contains(node) { return !!node && (node === e || node.parentElement === e); },
+    querySelector(selector) {
+      // Only resolve IDs present in this element's rendered markup.
+      if (!/^#[\w-]+$/.test(selector) || !e._html.includes('id="' + selector.slice(1) + '"')) return null;
+      const child = document.getElementById(selector.slice(1));
+      child.parentElement = e;
+      return child;
+    },
+    closest() { return null; }, querySelectorAll() { return []; }, focus() {},
   };
   Object.defineProperty(e, 'innerHTML', { get() { return e._html; }, set(v) { e._html = String(v); } });
   return e;
@@ -89,7 +97,14 @@ const L = { map() { return { setView() { return this; }, addTo() { return this; 
 const store = {};
 const localStorage = { getItem(k) { return store[k] ?? null; }, setItem(k, v) { store[k] = String(v); } };
 const sessionStorage = { getItem() { return null; }, setItem() {} };
-const sandbox = { window: {}, document, Chart, echarts, L, console, setTimeout, JSON, Math, Object, Array, String, Number, Map, Set, parseInt, parseFloat, localStorage, sessionStorage, fetch: () => Promise.reject(new Error('offline')), Blob: function (parts) { this.text = parts.join(''); }, URL: class extends URL {
+// safeRun logs a failed section and lets the rest of the page render.
+const renderErrors = [];
+const testConsole = Object.create(console);
+testConsole.error = (...args) => {
+  renderErrors.push(args[1] || args[0]);
+  console.error(...args);
+};
+const sandbox = { window: {}, document, Chart, echarts, L, console: testConsole, setTimeout, JSON, Math, Object, Array, String, Number, Map, Set, parseInt, parseFloat, localStorage, sessionStorage, fetch: () => Promise.reject(new Error('offline')), Blob: function (parts) { this.text = parts.join(''); }, URL: class extends URL {
   static createObjectURL(blob) { exportedCsv = blob.text; return 'blob:test'; }
   static revokeObjectURL() {}
 } };
@@ -139,6 +154,9 @@ setTimeout(() => {
   const w = sandbox.window; const checks = [];
   const T = (n, p) => checks.push([n, !!p]);
   T('listings 392', (w.HOUSING_LISTINGS || []).length === 392);
+  T('market shows the current 90-day window', ids['market-status']?.innerHTML.includes(
+    w.HousingMarket.cutoff + ' – ' + w.HOUSING_MARKET.asOf));
+  T('market renders individual samples', ids['market-list']?.innerHTML.includes('data-sample="'));
   T('map initialized with complete geo before touch callbacks', firstMapGeo && firstMapGeo.map === 'china');
   T('map initial pointer lock', firstMapGeo && firstMapGeo.roam === !coarseAtStart);
   T('map surface pointer lock', ids['china-map'].style.touchAction === (coarseAtStart ? 'pan-y' : 'none'));
@@ -798,6 +816,7 @@ setTimeout(() => {
     T('formatCommitDate en', /Jun/.test(I.formatCommitDate('2026-06-07T20:56:01-07:00')));
     w.__setLang('zh');
   } catch (e) { T('lang toggle — ' + e.message, false); }
+  T('no captured render errors' + (renderErrors.length ? ' · ' + [...new Set(renderErrors)].join(', ') : ''), !renderErrors.length);
   let ok = true; for (const [n, p] of checks) { if (!p) ok = false; console.log((p ? 'PASS' : 'FAIL') + ' · ' + n); }
   console.log(ok ? '\nSMOKE_OK' : '\nSMOKE_FAIL'); process.exit(ok ? 0 : 1);
 }, 150);
