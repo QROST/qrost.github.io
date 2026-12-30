@@ -8,14 +8,18 @@ const state = page => page.evaluate(() => {
   return { x: mouse.x, y: mouse.y, active: mouse.active, appearance, paused, behavior };
 });
 
-test('cat and mouse starts with arrows or touch, freezes and restarts with the chosen coat', async ({ page }, info) => {
-  await offline(page);
-  const touch = info.project.name === 'touch';
+async function controlSceneClock(page) {
   // Advance the scene deliberately. Recording a continuously drawn canvas can
   // starve input on software renderers before the first assertion completes.
   const start = new Date('2026-06-01T12:00:00Z');
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 5000));
+}
+
+test('cat and mouse starts with arrows or touch, freezes and restarts with the chosen coat', async ({ page }, info) => {
+  await offline(page);
+  const touch = info.project.name === 'touch';
+  await controlSceneClock(page);
   await page.goto('/');
   const root = page.locator('html');
   await expect(root).toHaveAttribute('lang', 'zh-CN');
@@ -80,11 +84,13 @@ test('cat and mouse starts with arrows or touch, freezes and restarts with the c
 
 test('coat picker stays accessible at phone and landscape sizes', async ({ page }) => {
   await offline(page);
+  await controlSceneClock(page);
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/demos/cat-and-mouse/');
   const panel = page.locator('#appearance-panel');
   const fur = page.locator('#appearance-fur-length');
   await page.locator('#appearance-toggle').click();
+  await page.clock.runFor(20);
   for (const [width, height] of [[320, 568], [568, 320]]) {
     await page.setViewportSize({ width, height });
     await expect(page.locator('h1')).toBeInViewport({ ratio: .99 });
@@ -100,4 +106,7 @@ test('coat picker stays accessible at phone and landscape sizes', async ({ page 
   expect((await state(page)).appearance.furLength).toBe('long');
   await page.locator('#appearance-close').click();
   await expect(panel).toBeHidden();
+  await expect(page.locator('#appearance-toggle')).toBeFocused();
+  await page.clock.runFor(20);
+  expect((await state(page)).paused).toBe(false);
 });

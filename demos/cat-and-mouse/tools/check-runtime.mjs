@@ -1880,6 +1880,9 @@ resizeObserverCallback();
 ids.get('appearance-toggle').dispatch('click');
 assert.equal(ids.get('appearance-panel').hidden, false, 'appearance disclosure must open');
 assert.equal(ids.get('appearance-toggle').getAttribute('aria-expanded'), 'true');
+step(1);
+assert.equal(rafQueue.length, 0, 'the open picker must park the background animation');
+assert.equal(sandbox.__catMouseDemo.getSnapshot().paused, false, 'the picker must not change the pause setting');
 const orangeSwatchZh = ids.get('appearance-colorway-grid').children.find((node) => node.getAttribute('data-key') === 'orange');
 assert.ok(orangeSwatchZh, 'visual colorway grid must render the selected orange swatch');
 assert.equal(orangeSwatchZh.getAttribute('aria-label'), '橙虎斑', 'colorway swatches must expose localized names instead of raw keys');
@@ -1930,6 +1933,7 @@ assert.deepEqual(
 document.dispatch('keydown', { key: 'Escape', preventDefault() {} });
 assert.equal(ids.get('appearance-panel').hidden, true, 'Escape must close the appearance panel');
 assert.equal(ids.get('appearance-toggle').focused, true, 'Escape must return focus to the disclosure');
+assert.equal(rafQueue.length, 1, 'closing the picker must restart exactly one animation loop');
 ids.get('appearance-reset').dispatch('click');
 assert.equal(sandbox.__catMouseDemo.getSnapshot().appearance.furLength, 'short');
 
@@ -1947,6 +1951,9 @@ const pausedFrame = rafQueue.shift();
 assert.equal(typeof pausedFrame, 'function');
 pausedFrame(clock);
 assert.equal(rafQueue.length, 0, 'paused canvas must stop scheduling animation frames');
+sandbox.__catMouseDemo.setAppearancePanelOpen(true);
+sandbox.__catMouseDemo.setAppearancePanelOpen(false);
+assert.equal(rafQueue.length, 0, 'closing the picker while paused must leave the scene parked');
 ids.get('pause-toggle').dispatch('click');
 assert.equal(sandbox.__catMouseDemo.getSnapshot().paused, false);
 assert.equal(rafQueue.length, 1, 'resuming must restart the animation loop');

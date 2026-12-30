@@ -5086,6 +5086,7 @@
   function setAppearancePanelOpen(next, restoreFocus) {
     if (!appearancePanel || !appearanceToggle) return;
     const open = Boolean(next);
+    const wasOpen = !appearancePanel.hidden;
     appearancePanel.hidden = !open;
     appearanceToggle.setAttribute('aria-expanded', String(open));
     if (open) {
@@ -5093,6 +5094,9 @@
       const options = appearancePanel.querySelector('.appearance-visual');
       if (options) options.scrollTop = 0;
       syncAppearanceVisual();
+    } else if (wasOpen && !paused) {
+      lastFrame = performance.now();
+      if (!rafId) rafId = requestAnimationFrame(frame);
     }
     if (!open && restoreFocus && typeof appearanceToggle.focus === 'function') appearanceToggle.focus();
   }
@@ -5167,6 +5171,8 @@
 
   function frame(timestamp) {
     rafId = 0;
+    // The picker owns input. Changes and resizes repaint the preview on demand.
+    if (appearancePanel && !appearancePanel.hidden) return;
     if (paused) {
       draw();
       return;
