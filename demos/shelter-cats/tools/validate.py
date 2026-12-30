@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date
+from urllib.parse import urlsplit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +30,19 @@ def main() -> int:
     if not man.get("data_version"):
         errors.append("manifest.data_version empty (cache-bust not stamped)")
 
-    shelters = {s["id"] for s in load(DATA / "shelters.json")["shelters"]}
+    directory = load(DATA / "shelters.json")["shelters"]
+    shelters = {s["id"] for s in directory}
+    for s in directory:
+        if {"email", "phone", "address", "postcode"}.intersection(s):
+            errors.append(f"{s['id']}: contact fields must stay off public pages")
+        for k in ("adoption_url", "source_url"):
+            link = urlsplit(s.get(k, ""))
+            if link.scheme != "https" or not link.hostname or link.username:
+                errors.append(f"{s['id']}: review official {k}")
+        try:
+            date.fromisoformat(s.get("links_checked", ""))
+        except (TypeError, ValueError):
+            errors.append(f"{s['id']}: missing or invalid links_checked date")
     enums = load(DATA / "enums.json")
     color_tokens = set(enums["colors"]); pattern_tokens = set(enums["patterns"])
     coat_tokens = set(enums["coat"])
@@ -40,8 +54,10 @@ def main() -> int:
         for c in cats:
             if c.get("shelter_id") not in shelters:
                 errors.append(f"{c['id']}: orphan shelter_id {c.get('shelter_id')}")
+            if {"description", "photo_url", "adoption_url"}.intersection(c):
+                errors.append(f"{c['id']}: raw text and legacy links must stay in SQLite")
             tp = c.get("thumb_path")
-            if tp and not (ROOT / tp).exists():
+            if tp and (Path(tp).parent != Path("assets/img/cats") or not (ROOT / tp).is_file()):
                 errors.append(f"{c['id']}: thumb_path missing on disk: {tp}")
             for col in c.get("colors", []):
                 if col not in color_tokens:

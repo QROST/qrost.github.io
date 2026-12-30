@@ -126,6 +126,30 @@ def norm_colors(color: str | None, pattern: str = "") -> list[str]:
 
 
 # ---- age --------------------------------------------------------------------
+def age_group(years: float) -> str:
+    if years < 1:
+        return "kitten"
+    if years < 3:
+        return "young"
+    return "adult" if years < 8 else "senior"
+
+
+def archive_age(birth: str, seen: str) -> tuple[str, str] | None:
+    """Approximate age at collection, month precision only. No build-clock input."""
+    if not birth or not seen:
+        return None
+    def month(value):
+        m = re.match(r"^(\d{4})-(0[1-9]|1[0-2])", value)
+        return int(m[1]) * 12 + int(m[2]) if m else None
+    start, end = month(birth), month(seen)
+    if start is None or end is None or end < start:
+        return None
+    months = end - start
+    years, rest = divmod(months, 12)
+    text = " ".join(part for part in (f"{years}y" if years else "", f"{rest}mo" if rest else "") if part)
+    return text or "<1mo", age_group(months / 12)
+
+
 def norm_age(age_text: str | None, dob_iso: str | None = None, now_year: int | None = None) -> tuple[str, str, str]:
     """Return (age_text, age_bucket, birth_estimate). Prefers DOB when available."""
     years = None
@@ -150,18 +174,9 @@ def norm_age(age_text: str | None, dob_iso: str | None = None, now_year: int | N
             years += int(wk.group(1)) / 52.0
         if not (y or mo or wk):
             years = None
-    bucket = ""
-    if years is not None:
-        if years < 1:
-            bucket = "kitten"
-        elif years < 3:
-            bucket = "young"
-        elif years < 8:
-            bucket = "adult"
-        else:
-            bucket = "senior"
+    bucket = age_group(years) if years is not None else ""
     if not txt and years is not None:
-        txt = f"{years:.1f}y".rstrip("0").rstrip(".") + "y" if years < 1 else f"{int(years)}y"
+        txt = "<1y" if years < 1 else f"{int(years)}y"
     return txt, bucket, birth
 
 

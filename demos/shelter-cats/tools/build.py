@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from tools.adapters import normalize           # noqa: E402
 from tools import db, enums                     # noqa: E402
 
 DB_PATH = ROOT / "data" / "shelters.db"
@@ -39,8 +40,8 @@ OUT_FIELDS = [
     "id", "source", "source_id", "shelter_id", "name", "age_text", "age_bucket",
     "birth_estimate", "sex", "spayed_neutered", "breed_primary", "breed_secondary",
     "breed_mixed", "colors", "pattern", "coat_length", "size", "attributes",
-    "good_with", "personality_tags", "description", "photo_url", "thumb_path",
-    "adoption_url", "status", "published_at", "first_seen", "avatar_sprite",
+    "good_with", "personality_tags", "thumb_path", "status", "published_at",
+    "first_seen", "avatar_sprite",
 ]
 KEEP_IF_FALSY = {"colors", "pattern", "coat_length", "name", "status", "sex"}
 
@@ -84,6 +85,15 @@ def cat_to_obj(row) -> dict:
         if v in (None, "", [], {}) and k not in KEEP_IF_FALSY:
             continue
         out[k] = v
+    # The original adapter estimated age from the year alone. A 2025-12
+    # kitten was still under a year in June 2026. Keep the raw record intact.
+    age = normalize.archive_age(d.get("birth_estimate"), d.get("first_seen"))
+    if age:
+        out["age_text"], out["age_bucket"] = age
+    # Old records have no provenance bit for generated nicknames. Matching
+    # the deterministic fallback warrants a caution, never a claim of origin.
+    if d.get("name") == normalize.friendly_name("", d.get("source_id")):
+        out["name_unverified"] = True
     return out
 
 
@@ -105,7 +115,18 @@ def build(write_outputs: bool = True, collect_projection: bool = False):
         # immutable mode from silently ignoring committed sidecar state.
         conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro&immutable=1", uri=True)
         conn.row_factory = sqlite3.Row
-    shelters = [dict(r) for r in conn.execute("SELECT * FROM shelters ORDER BY id")]
+    # Keep raw contact fields, descriptions and historical per-pet URLs in
+    # SQLite only. Public links come from a separate, dated directory so a
+    # link review never advances the date of the archived animal records.
+    directory = json.loads((ROOT / "tools" / "shelter-directory.json").read_text(encoding="utf-8"))
+    shelters = []
+    for row in conn.execute("SELECT id, source, name, country, region, city, state, lat, lng FROM shelters ORDER BY id"):
+        shelter = dict(row)
+        for coord in ("lat", "lng"):
+            if shelter[coord] is not None:
+                shelter[coord] = round(shelter[coord], 2)
+        shelter.update(directory.get(row["id"], {}))
+        shelters.append(shelter)
     region_by_shelter = {s["id"]: (s.get("region") or "north_america") for s in shelters}
 
     cats = [cat_to_obj(r) for r in conn.execute("SELECT * FROM cats ORDER BY first_seen DESC, id")]
@@ -172,7 +193,9 @@ def build(write_outputs: bool = True, collect_projection: bool = False):
         "total_cats": len(cats),
         "total_shelters": len(shelters),
         "total_adoptable": sum(1 for c in cats if c.get("status") == "adoptable"),
-        "with_photo": sum(1 for c in cats if c.get("photo_url")),
+        "with_photo": conn.execute("SELECT COUNT(*) FROM cats WHERE COALESCE(photo_url, '') != ''").fetchone()[0],
+        "snapshot_start": min((c["first_seen"][:10] for c in cats if c.get("first_seen")), default=""),
+        "snapshot_end": max((c["first_seen"][:10] for c in cats if c.get("first_seen")), default=""),
         "with_thumb": sum(1 for c in cats if c.get("thumb_path")),
         "region_counts": region_counts,
         "regions_live": live_regions,

@@ -148,3 +148,87 @@ test('missing geography is visible while the catalog remains usable', async ({ p
   await expect(page.locator('.cat-card')).toHaveCount(48);
   await expect(page.locator('#init-error')).toBeHidden();
 });
+
+test('dated archive separates official listings, local portraits and intake records', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('qrost-home-lang', 'zh');
+    localStorage.setItem('qrost-home-theme', 'dark');
+  });
+  await page.goto(destination);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('#snapshot-dates')).toContainText(manifest.snapshot_end);
+  await expect(page.locator('#kpi-adoptable')).toHaveText(String(manifest.total_adoptable));
+  await expect(page.locator('#kpi-photos')).toHaveText(String(manifest.with_thumb));
+  await expect(page.locator('#shelter-list a')).toHaveCount(manifest.total_shelters);
+  await expect(page.locator('#about-body a')).toHaveCount(manifest.total_shelters);
+  await expect(page.locator('#portraits img')).toHaveCount(3);
+  const first = page.locator('.cat-card').first();
+  await page.locator('#f-photos').check();
+  await page.locator('#f-adopted').check();
+  await expect(page.locator('#result-count')).toContainText(String(manifest.with_thumb));
+  await expect(page.locator('.cat-card canvas')).toHaveCount(0);
+  await page.locator('#btn-reset').click();
+  await expect(page.locator('#f-photos')).not.toBeChecked();
+  const firstId = await first.getAttribute('data-id');
+  await expect(first.locator('img')).toHaveAttribute('src', /^assets\/img\/cats\//);
+  await page.locator('#view-pixels').click();
+  await expect(page.locator('.cat-card canvas')).toHaveCount(48);
+  await expect(first).toHaveAttribute('data-id', firstId);
+  await page.locator('#view-photos').click();
+  await expect(first.locator('img')).toBeVisible();
+  await page.locator('#f-source').selectOption('intake');
+  await expect(first.locator('.badge')).toHaveText('入所记录');
+  await expect(first.locator('canvas')).toBeVisible();
+  await page.locator('#f-region').selectOption('north_america');
+  await page.locator('[data-city="zaragoza_es"]').click();
+  await expect(page.locator('#f-source')).toHaveValue('');
+  await expect(page.locator('#f-region')).toHaveValue('');
+  await expect(page.locator('#shelter-filter')).toBeVisible();
+  await expect(first.locator('.cat-meta').last()).toContainText('萨拉戈萨');
+  await page.locator('#f-search').fill('ZARAGOZA');
+  await first.click();
+  await expect(page.locator('#cat-modal')).toContainText('历史记录');
+  await expect(page.locator('#cat-modal a').first()).toHaveAttribute('href', /^https:\/\/www\.zaragoza\.es\//);
+  await page.keyboard.press('Escape');
+  await expect(first).toBeFocused();
+  await page.locator('#f-search').fill('');
+  await page.locator('#f-source').selectOption('shelter');
+  await expect(page.locator('#shelter-filter')).toBeHidden();
+  await expect(first.locator('.badge')).toHaveText('在所记录');
+  await page.locator('#btn-reset').click();
+  await page.locator('#f-search').fill('奥斯汀');
+  await page.locator('#lang-toggle').click();
+  await expect(first.locator('.badge')).toHaveText('Intake');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
+test('catalog and city directory work before the optional map loads', async ({ page }) => {
+  let release;
+  const waiting = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/js/world-geo.js?*', async route => {
+    await waiting;
+    await route.fallback();
+  });
+  try {
+    await page.goto(destination, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.cat-card')).toHaveCount(48);
+    await expect(page.locator('#shelter-list a')).toHaveCount(manifest.total_shelters);
+    await page.locator('[data-city="austin_tx"]').click();
+    await expect(page.locator('#shelter-filter')).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect(page.locator('#world-map canvas')).toBeVisible();
+  await expect(page.locator('#library-warning')).toBeHidden();
+  await page.locator('#map-reset').click();
+  const overlap = await page.evaluate(() => {
+    const chart = window.echarts.getInstanceByDom(document.getElementById('world-map'));
+    const dots = chart.getOption().series[0].data.map(d => ({
+      center: chart.convertToPixel('geo', d.value), radius: d.symbolSize / 2
+    }));
+    return dots.some((a, i) => dots.slice(i + 1).some(b =>
+      Math.hypot(a.center[0] - b.center[0], a.center[1] - b.center[1]) < a.radius + b.radius));
+  });
+  expect(overlap).toBe(false);
+});

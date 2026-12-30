@@ -1,0 +1,42 @@
+{
+  "montgomery_md": {
+    "city_zh": "德伍德",
+    "scope": "listing",
+    "dataset": "Adoptable Pets",
+    "source_url": "https://data.montgomerycountymd.gov/d/e54u-qx42",
+    "adoption_url": "https://www.montgomerycountymd.gov/animal-services-adoption-center/adopt-pet/available-animals",
+    "links_checked": "2026-12-30"
+  },
+  "sonoma_ca": {
+    "city_zh": "圣罗莎",
+    "scope": "shelter",
+    "dataset": "Current Animals in Shelter",
+    "source_url": "https://data.sonomacounty.ca.gov/d/w3nx-jfcx",
+    "adoption_url": "https://sonomacounty.gov/health-and-human-services/health-services/divisions/public-health/animal-services/adopt",
+    "links_checked": "2026-12-30"
+  },
+  "king_county_wa": {
+    "city_zh": "肯特",
+    "scope": "listing",
+    "dataset": "Lost, found, adoptable pets",
+    "source_url": "https://data.kingcounty.gov/d/yaai-7frk",
+    "adoption_url": "https://kingcounty.gov/en/dept/executive-services/animals-pets-pests/regional-animal-services/adopt-a-pet",
+    "links_checked": "2026-12-30"
+  },
+  "austin_tx": {
+    "city_zh": "奥斯汀",
+    "scope": "intake",
+    "dataset": "Austin Animal Center Intakes",
+    "source_url": "https://data.austintexas.gov/d/pyqf-r2dc",
+    "adoption_url": "https://www.austintexas.gov/services/adopt-pet",
+    "links_checked": "2026-12-30"
+  },
+  "zaragoza_es": {
+    "city_zh": "萨拉戈萨",
+    "scope": "listing",
+    "dataset": "Adopción de Animales",
+    "source_url": "https://www.zaragoza.es/web/espacio-de-datos/servicio/catalogo/1300",
+    "adoption_url": "https://www.zaragoza.es/sede/servicio/proteccion-animal/",
+    "links_checked": "2026-12-30"
+  }
+}

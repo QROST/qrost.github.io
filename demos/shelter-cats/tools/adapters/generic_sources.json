@@ -6,7 +6,7 @@
       "platform": "other",
       "domain": "www.zaragoza.es",
       "dataset": "adopcion-de-animales",
-      "records_url": "https://www.zaragoza.es/sede/servicio/mascotas.json?especie=Felina&start={offset}&rows={limit}",
+      "records_url": "https://www.zaragoza.es/sede/servicio/mascotas.json?especie=Felina&q=disponible%3D%3D1&start={offset}&rows={limit}",
       "records_path": "result",
       "field_in_record": "",
       "page_size": 100,

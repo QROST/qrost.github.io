@@ -7,8 +7,8 @@
   var PAGE_SIZE = 48;
 
   var state = {
-    f: { search: '', region: '', color: '', pattern: '', coat: '', age: '', sex: '', includeAdopted: false, shelter: '' },
-    me: null, sort: 'newest', page: 0
+    f: { search: '', region: '', source: '', photos: false, color: '', pattern: '', coat: '', age: '', sex: '', includeAdopted: false, shelter: '' },
+    me: null, sort: 'newest', page: 0, pixels: false
   };
   var modalStop = null, modalReturnFocus = null, ready = false, loading = false;
 
@@ -26,10 +26,71 @@
     return haversine(state.me.lat, state.me.lng, s.lat, s.lng);
   }
 
+  function city(s) {
+    return s && (I18N.pick(s.city_zh, s.city) || s.name);
+  }
+  function fold(text) {
+    return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function archiveLabel(cat) {
+    if (cat.status === 'adoptable') return I18N.t('archivedListed');
+    if (cat.status === 'adopted') return I18N.t('archivedAdopted');
+    if (cat.status === 'removed') return I18N.t('archivedRemoved');
+    var s = shelterOf(cat);
+    return (s && s.scope) ? I18N.t(s.scope) : I18N.t('unknown');
+  }
+  function badge(cat) {
+    return '<span class="badge badge-status-' + escapeHtml(cat.status) + '">' + escapeHtml(archiveLabel(cat)) + '</span>';
+  }
+  function external(url, label, context) {
+    if (!/^https:\/\//.test(url)) return '';
+    return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+      escapeHtml([label, context].filter(Boolean).join(' · ')) + '">' + escapeHtml(label) + '&nbsp;<span aria-hidden="true">↗</span></a>';
+  }
+  function localPhoto(cat) {
+    return /^assets\/img\/cats\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(cat.thumb_path || '') ? cat.thumb_path : '';
+  }
+  function pixels(box, cat) {
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    box.replaceChildren(cv, el('<span class="px-badge">' + I18N.t('pixel') + '</span>'));
+    requestAnimationFrame(function () { if (cv.isConnected) PX.draw(cv, cat); });
+  }
+  function portrait(box, cat, featured) {
+    var photo = localPhoto(cat);
+    if (!photo || (!featured && state.pixels)) return pixels(box, cat);
+    var img = new Image();
+    img.alt = '';
+    img.loading = featured ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.onerror = function () { pixels(box, cat); };
+    img.src = photo;
+    box.appendChild(img);
+  }
+  function renderPortraits() {
+    // A small fixed selection. Never promote a removed entry or an unavailable shard.
+    var picks = ['generic-zaragoza_es-10827', 'socrata-king_county_wa-A747025', 'socrata-montgomery_md-A542099'];
+    var wrap = $('portraits');
+    wrap.replaceChildren();
+    picks.map(D.getCat).forEach(function (cat) {
+      if (!cat || !localPhoto(cat) || cat.status === 'removed' || cat.status === 'adopted') return;
+      var button = el('<button type="button"><span class="portrait"></span><span class="caption"><b>' +
+        escapeHtml(cat.name) + '</b><span>' + escapeHtml(city(shelterOf(cat))) + '</span></span></button>');
+      portrait(button.querySelector('.portrait'), cat, true);
+      button.addEventListener('click', function () { openModal(cat); });
+      wrap.appendChild(button);
+    });
+  }
+  function counted(cat) {
+    return state.f.includeAdopted || (cat.status !== 'adopted' && cat.status !== 'removed');
+  }
+
   // ---------- filters ----------
   function pass(cat) {
     var f = state.f;
-    if (!f.includeAdopted && (cat.status === 'adopted' || cat.status === 'removed')) return false;
+    if (f.photos && !localPhoto(cat)) return false;
+    if (!counted(cat)) return false;
+    if (f.source && shelterOf(cat).scope !== f.source) return false;
     if (f.shelter && cat.shelter_id !== f.shelter) return false;
     if (f.region) { var s = shelterOf(cat); if (!s || s.region !== f.region) return false; }
     if (f.color && (cat.colors || []).indexOf(f.color) === -1) return false;
@@ -39,8 +100,9 @@
     if (f.sex && cat.sex !== f.sex) return false;
     if (f.search) {
       var s2 = shelterOf(cat);
-      var hay = (cat.name + ' ' + cat.breed_primary + ' ' + (cat.breed_secondary || '') + ' ' + (s2 ? s2.name : '')).toLowerCase();
-      if (hay.indexOf(f.search.toLowerCase()) === -1) return false;
+      var hay = [cat.name, cat.source_id, cat.id, cat.breed_primary, cat.breed_secondary, I18N.breed(cat.breed_primary, 'zh'),
+        s2 && s2.name, s2 && s2.city, s2 && s2.city_zh, s2 && s2.state].filter(Boolean);
+      if (!fold(hay.join(' ')).includes(fold(f.search))) return false;
     }
     return true;
   }
@@ -52,7 +114,10 @@
       if (sort === 'distance' && state.me) { var da = distOf(a), db = distOf(b); return (da == null ? 1e9 : da) - (db == null ? 1e9 : db); }
       if (sort === 'name') return (a.name || '').localeCompare(b.name || '');
       if (sort === 'age') return ageRank(a) - ageRank(b);
-      return (b.first_seen || '').localeCompare(a.first_seen || ''); // newest
+      // The date is the unit shown on the page. Keep view switching stable
+      // and lead with original photos among records collected on the same day.
+      var byDate = (b.first_seen || '').slice(0, 10).localeCompare((a.first_seen || '').slice(0, 10));
+      return byDate || Number(!!localPhoto(b)) - Number(!!localPhoto(a));
     });
     return list;
   }
@@ -67,7 +132,7 @@
     var pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     state.page = Math.max(0, Math.min(state.page, pages - 1));
     var start = state.page * PAGE_SIZE, end = Math.min(start + PAGE_SIZE, list.length);
-    var countText = list.length + (I18N.isEn() ? ' cats' : ' 只');
+    var countText = list.length + (I18N.isEn() ? ' records' : ' 份');
     if (list.length) {
       countText += ' · ' + I18N.t('resultsRange').replace('{start}', start + 1).replace('{end}', end);
     }
@@ -77,43 +142,37 @@
     $('cat-prev').disabled = state.page === 0;
     $('cat-next').disabled = state.page === pages - 1;
     $('cat-page').textContent = I18N.t('pageRange').replace('{page}', state.page + 1).replace('{pages}', pages);
+    var shown = list.slice(start, end);
+    $('nickname-note').hidden = !shown.some(function (c) { return c.name_unverified; });
     var grid = $('cat-grid'), empty = $('cat-empty');
     grid.innerHTML = '';
     empty.textContent = I18N.t(D.failedShards.length ? 'partialEmpty' : 'noResults');
     if (!list.length) { empty.classList.remove('hidden'); return; }
     empty.classList.add('hidden');
     var frag = document.createDocumentFragment();
-    list.slice(start, end).forEach(function (cat) {
-      var s = shelterOf(cat);
-      var dist = distOf(cat);
-      var meta = [cat.breed_primary, cat.age_text || I18N.enumLabel('age_bucket', cat.age_bucket), I18N.enumLabel('sex', cat.sex)].filter(Boolean).join(' · ');
-      var loc = s ? (s.city + ', ' + (s.state || s.country)) : '';
+    shown.forEach(function (cat) {
+      var s = shelterOf(cat), dist = distOf(cat);
+      var stage = I18N.enumLabel('age_bucket', cat.age_bucket).split(' (')[0];
+      var meta = [stage || I18N.age(cat), I18N.enumLabel('sex', cat.sex)].filter(Boolean).join(' · ');
+      var loc = s ? city(s) + ', ' + (s.state || s.country) : '';
       if (dist != null) loc += ' · ' + Math.round(dist) + (I18N.isEn() ? ' km' : ' 公里');
-      var tags = (cat.colors || []).slice(0, 2).map(function (c) { return swatch(c) + I18N.enumLabel('colors', c); }).join(' ');
-      tags += ' <span class="chip">' + I18N.enumLabel('patterns', cat.pattern) + '</span>';
-      tags += ' <span class="chip">' + I18N.enumLabel('coat', cat.coat_length) + '</span>';
+      var colors = (cat.colors || []).map(function (token) { return I18N.enumLabel('colors', token); });
+      var marks = colors.concat([I18N.enumLabel('patterns', cat.pattern), I18N.enumLabel('coat', cat.coat_length)]).filter(Boolean).join(' · ');
+      var dots = (cat.colors || []).map(swatch).join('');
       var card = el(
         '<button type="button" class="cat-card" data-id="' + escapeHtml(cat.id) + '" aria-label="' +
-        escapeHtml((I18N.isEn() ? 'View ' : '查看 ') + cat.name + ' · ' + meta) + '">' +
-        '<div class="cat-media"><canvas></canvas><span class="px-badge">pixel</span></div>' +
-        '<div class="cat-body">' +
-        '<div class="cat-name">' + escapeHtml(cat.name) + ' <span class="badge badge-status-' + cat.status + '">' + I18N.enumLabel('status', cat.status) + '</span></div>' +
-        '<div class="cat-meta">' + escapeHtml(meta) + '</div>' +
-        '<div class="cat-meta">' + escapeHtml(loc) + '</div>' +
-        '<div class="cat-tags">' + tags + '</div>' +
-        '</div></button>');
+        escapeHtml([cat.name, cat.name_unverified && I18N.t('nickname'), loc, archiveLabel(cat), I18N.breed(cat.breed_primary), meta, marks].filter(Boolean).join(' · ')) + '">' +
+        '<span class="cat-media"></span>' +
+        '<span class="cat-body">' +
+          '<span class="cat-name"><strong>' + escapeHtml(cat.name) + (cat.name_unverified ? '*' : '') + '</strong><span aria-hidden="true">' + dots + '</span></span>' +
+          '<span class="cat-meta">' + escapeHtml([I18N.breed(cat.breed_primary), meta].filter(Boolean).join(' · ')) + '</span>' +
+          '<span class="cat-meta">' + escapeHtml(loc) + '</span>' + badge(cat) +
+        '</span></button>');
+      portrait(card.querySelector('.cat-media'), cat, false);
       card.addEventListener('click', function () { openModal(cat); });
       frag.appendChild(card);
     });
     grid.appendChild(frag);
-    // draw pixel cats after layout (so clientWidth is known)
-    requestAnimationFrame(function () {
-      grid.querySelectorAll('.cat-card').forEach(function (card) {
-        var cat = D.getCat(card.getAttribute('data-id'));
-        var cv = card.querySelector('canvas');
-        if (cat && cv) PX.draw(cv, cat);
-      });
-    });
   }
 
   function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]; }); }
@@ -122,21 +181,19 @@
   function openModal(cat) {
     var s = shelterOf(cat);
     var body = $('cat-modal-body');
-    var photo = cat.thumb_path ? cat.thumb_path : (cat.photo_url || '');
-    var photoFrame = photo
-      ? '<div class="frame"><span class="cap" data-i18n="mPhoto">' + I18N.t('mPhoto') + '</span><img loading="lazy" src="' + escapeHtml(photo) + '" onerror="this.style.display=\'none\'" alt="' + escapeHtml(cat.name) + '"/></div>'
-      : '<div class="frame"><span class="cap">' + I18N.t('mPhoto') + '</span><span class="text-faint text-xs px-2">' + (I18N.isEn() ? 'no photo' : '暂无照片') + '</span></div>';
+    var photo = localPhoto(cat);
     var per = PERSONA.forCat(cat);
     var rows = [
-      ['detBreed', cat.breed_primary + (cat.breed_secondary ? ' / ' + cat.breed_secondary : '') + (cat.breed_mixed ? (I18N.isEn() ? ' (mix)' : ' (混)') : '')],
-      ['detAge', (cat.age_text || '') + (cat.age_bucket ? ' · ' + I18N.enumLabel('age_bucket', cat.age_bucket) : '')],
+      ['detID', cat.source_id],
+      ['detBreed', [I18N.breed(cat.breed_primary), I18N.breed(cat.breed_secondary)].filter(Boolean).join(' / ')],
+      ['detAge', [I18N.age(cat), I18N.enumLabel('age_bucket', cat.age_bucket)].filter(Boolean).join(' · ')],
       ['detBirth', cat.birth_estimate || '—'],
       ['detSex', I18N.enumLabel('sex', cat.sex) + (cat.spayed_neutered ? (I18N.isEn() ? ' · fixed' : ' · 已绝育') : '')],
       ['detColor', (cat.colors || []).map(function (c) { return swatch(c) + escapeHtml(I18N.enumLabel('colors', c)); }).join('  '), true],
       ['detPattern', I18N.enumLabel('patterns', cat.pattern)],
       ['detCoat', I18N.enumLabel('coat', cat.coat_length)],
       ['detSize', I18N.enumLabel('size', cat.size)],
-      ['detStatus', I18N.enumLabel('status', cat.status)],
+      ['detStatus', archiveLabel(cat)],
       ['detShelter', s ? (s.name + (s.city ? ' — ' + s.city + ', ' + (s.state || s.country) : '')) : '—'],
       ['detSeen', (cat.first_seen || '').slice(0, 10)]
     ];
@@ -145,35 +202,47 @@
     var quirkLis = per.quirk.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') || '<li class="text-faint">—</li>';
 
     body.innerHTML =
-      '<h3 id="cat-modal-title" class="text-xl font-semibold">' + escapeHtml(cat.name) + ' <span class="badge badge-status-' + cat.status + '">' + I18N.enumLabel('status', cat.status) + '</span></h3>' +
-      '<div class="cat-hero mt-3">' +
-        photoFrame +
-        '<div class="frame"><span class="cap">' + I18N.t('mGen') + '</span><canvas id="modal-cat"></canvas></div>' +
+      '<h3 id="cat-modal-title">' + escapeHtml(cat.name) + (cat.name_unverified ? ' <small>* ' + I18N.t('nickname') + '</small>' : '') + ' ' + badge(cat) + '</h3>' +
+      '<div class="modal-summary"><span>' + escapeHtml(city(s)) + ' · ' + escapeHtml((cat.first_seen || '').slice(0, 10)) + '</span>' +
+        (s ? external(s.adoption_url, I18N.t('mAdopt'), city(s)) : '') + '</div>' +
+      '<p class="modal-note">' + I18N.t('modalNote') + '</p>' +
+      '<div class="cat-hero">' + (photo ? '<figure><div class="frame" id="modal-photo"></div><figcaption>' + I18N.t('mPhoto') + '</figcaption></figure>' : '') +
+        '<figure><div class="frame"><canvas id="modal-cat"></canvas></div><figcaption>' + I18N.t('mGen') + '</figcaption></figure>' +
       '</div>' +
-      '<p class="text-xs text-faint mt-2">' + I18N.t('mGenNote') + '</p>' +
-      '<h4>' + I18N.t('mPersona') + '</h4>' +
-      '<div class="persona">' +
-        '<div class="persona-col persona-good"><h5>😺 ' + I18N.t('mGood') + '</h5><ul>' + goodLis + '</ul></div>' +
-        '<div class="persona-col persona-quirk"><h5>🙀 ' + I18N.t('mQuirk') + '</h5><ul>' + quirkLis + '</ul></div>' +
-      '</div>' +
-      '<h4>' + I18N.t('mDetails') + '</h4>' +
+      '<p class="modal-note">' + (photo ? '' : I18N.t('noPhoto') + ' · ') + I18N.t('mGenNote') + '</p>' +
+      '<div class="modal-summary"><h4>' + I18N.t('mDetails') + '</h4>' +
+        (s ? external(s.source_url, I18N.t('mSource'), s.dataset) : '') + '</div>' +
       '<dl class="kv">' + kv + '</dl>' +
-      '<div class="mt-4 flex flex-wrap gap-2">' +
-        (cat.adoption_url ? '<a class="btn-accent" href="' + escapeHtml(cat.adoption_url) + '" target="_blank" rel="noopener">' + I18N.t('mAdopt') + ' ↗</a>' : '') +
-        (s && s.website ? '<a class="btn-ghost" href="' + escapeHtml(s.website) + '" target="_blank" rel="noopener">' + I18N.t('detShelter') + ' ↗</a>' : '') +
-      '</div>' +
-      '<p class="text-xs text-faint mt-3">' + I18N.t('mSource') + ': ' + escapeHtml(sourceLabel(cat.source)) + '</p>';
+      '<details><summary>' + I18N.t('mPersona') + '</summary><p class="modal-note">' + I18N.t('mPersonaNote') + '</p>' +
+        '<div class="persona">' +
+          '<div class="persona-col"><h5>' + I18N.t('mGood') + '</h5><ul>' + goodLis + '</ul></div>' +
+          '<div class="persona-col"><h5>' + I18N.t('mQuirk') + '</h5><ul>' + quirkLis + '</ul></div>' +
+        '</div>' +
+      '</details>';
 
+    if (photo) {
+      var photoBox = $('modal-photo');
+      var image = new Image();
+      image.alt = cat.name;
+      image.onerror = function () { photoBox.textContent = I18N.t('noPhoto'); };
+      image.src = photo;
+      photoBox.appendChild(image);
+    }
     modalReturnFocus = document.activeElement;
     $('cat-modal').classList.remove('hidden');
     $('cat-modal').setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    $('cat-modal').querySelector('.modal-panel').scrollTop = 0;
     var close = $('cat-modal').querySelector('[data-close-modal]');
     if (close) close.focus({ preventScroll: true });
     if (modalStop) { modalStop(); modalStop = null; }
-    requestAnimationFrame(function () {
-      var cv = $('modal-cat'); if (cv) modalStop = PX.animate(cv, cat);
+    var cv = $('modal-cat');
+    var id = requestAnimationFrame(function () {
+      if (!cv.isConnected || $('cat-modal').classList.contains('hidden')) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) PX.draw(cv, cat);
+      else modalStop = PX.animate(cv, cat);
     });
+    modalStop = function () { cancelAnimationFrame(id); };
   }
   function closeModal() {
     var modal = $('cat-modal');
@@ -187,52 +256,95 @@
   function trapModalFocus(e) {
     var modal = $('cat-modal');
     if (e.key !== 'Tab' || modal.classList.contains('hidden')) return;
-    var nodes = modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    var nodes = modal.querySelectorAll('summary,a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
     if (!nodes.length) return;
     var first = nodes[0], last = nodes[nodes.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-  function sourceLabel(src) {
-    var m = (D.manifest && D.manifest.sources || []).filter(function (x) { return x.id === src; })[0];
-    return m ? (m.attribution || src) : src;
+  // City buttons work even when one of the optional map scripts is unavailable.
+  function countFor(id) { return D.catsForShelter(id).filter(counted).length; }
+  function includedShelters() {
+    var missing = D.failedShards.map(function (shard) { return shard.region; });
+    return D.shelters.filter(function (s) { return missing.indexOf(s.region) < 0; });
   }
-
-  // ---------- map ----------
+  function selectShelter(id) {
+    var s = D.getShelter(id);
+    if (!s) return;
+    state.f.shelter = state.f.shelter === id ? '' : id;
+    if (state.f.photos && !D.catsForShelter(id).some(localPhoto)) {
+      state.f.photos = false;
+      $('f-photos').checked = false;
+    }
+    if (state.f.source && state.f.source !== s.scope) {
+      state.f.source = '';
+      $('f-source').value = '';
+    }
+    if (state.f.region && state.f.region !== s.region) {
+      state.f.region = '';
+      $('f-region').value = '';
+    }
+    renderShelterPill(); renderGrid();
+    $('result-count').focus({ preventScroll: true });
+    $('browse').scrollIntoView({ block: 'start' });
+  }
+  function renderDirectory() {
+    var rows = $('shelter-list');
+    var loaded = includedShelters();
+    rows.replaceChildren();
+    var ordered = D.shelters.slice().sort(function (a, b) { return a.lng - b.lng; });
+    ordered.forEach(function (s) {
+      var missing = loaded.indexOf(s) < 0;
+      var row = el('<div class="directory-row"><button type="button" data-city="' + escapeHtml(s.id) + '"' +
+        (missing ? ' disabled' : '') + ' aria-pressed="' + (state.f.shelter === s.id) + '">' +
+        '<span><strong>' + escapeHtml(city(s)) + '</strong> <small>' + escapeHtml(s.country === 'US' ? s.state : s.country) + '</small></span>' +
+        '<span>' + (missing ? '—' : countFor(s.id)) + '</span></button>' +
+        external(s.adoption_url, I18N.t('mAdopt'), city(s)) + '</div>');
+      row.querySelector('button').addEventListener('click', function () { selectShelter(s.id); });
+      rows.appendChild(row);
+    });
+    var checks = ordered.map(function (s) { return s.links_checked; }).filter(Boolean).sort();
+    $('link-review').textContent = checks.length ? I18N.t('checked') + ' · ' + checks[0] : '';
+  }
   function renderMap() {
+    if (!ready) return;
+    renderDirectory();
+    if (!window.SHELTERCATS_MAP_FAILED && (!window.echarts || !window.WORLD_GEO)) return;
     try {
       if (!window.echarts || !window.WORLD_GEO || !MAP) throw new Error('Map library or geography unavailable');
-      var missingRegions = D.failedShards.map(function (shard) { return shard.region; });
+      var shelters = includedShelters();
       MAP.render({
-      shelters: D.shelters.filter(function (shelter) { return missingRegions.indexOf(shelter.region) === -1; }),
-      sizeMax: Math.max.apply(null, [0].concat(D.shelters.map(function (shelter) { return D.catsForShelter(shelter.id).length; }))),
-      includeAdopted: state.f.includeAdopted,
-      me: state.me,
-      countFor: function (id) { return D.catsForShelter(id).filter(function (c) { return state.f.includeAdopted || (c.status !== 'adopted' && c.status !== 'removed'); }).length; },
-      onClick: function (sid) {
-        state.f.shelter = (state.f.shelter === sid) ? '' : sid;
-        renderShelterPill(); renderGrid();
-        document.getElementById('browse').scrollIntoView({ behavior: 'smooth' });
-      }
+        shelters: shelters,
+        sizeMax: Math.max.apply(null, [0].concat(shelters.map(function (s) { return D.catsForShelter(s.id).length; }))),
+        includeAdopted: state.f.includeAdopted,
+        me: state.me,
+        countFor: countFor,
+        onClick: selectShelter
       });
       $('library-warning').classList.add('hidden');
+      $('map-reset').hidden = false;
     } catch (error) {
       $('library-warning').classList.remove('hidden');
+      $('map-reset').hidden = true;
       console.warn('Shelter map unavailable', error);
     }
   }
   function renderShelterPill() {
+    document.querySelectorAll('[data-city]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.city === state.f.shelter));
+    });
     var wrap = $('shelter-filter');
     if (!state.f.shelter) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
     var s = D.getShelter(state.f.shelter);
     wrap.classList.remove('hidden');
-    wrap.innerHTML = '<button type="button" class="chip-toggle active">📍 ' + escapeHtml(s ? s.name : state.f.shelter) +
-      ' ✕</button>';
-    wrap.querySelector('.chip-toggle').addEventListener('click', function () { state.f.shelter = ''; renderShelterPill(); renderGrid(); renderMap(); });
+    wrap.innerHTML = '<button type="button" class="chip-toggle active">' + escapeHtml(s ? s.name : state.f.shelter) + ' ×</button>';
+    wrap.querySelector('button').addEventListener('click', function () {
+      state.f.shelter = ''; renderShelterPill(); renderGrid();
+    });
   }
 
   // ---------- filter UI population ----------
-  function opt(v, label) { return '<option value="' + v + '">' + label + '</option>'; }
+  function opt(v, label) { return '<option value="' + escapeHtml(v) + '">' + escapeHtml(label) + '</option>'; }
   function fillSelect(id, anyKey, group, tokens) {
     var sel = $(id);
     var html = opt('', I18N.t(anyKey));
@@ -254,6 +366,9 @@
     fillSelect('f-coat', 'anyCoat', 'coat', presentTokens('coat_counts', function (c) { return c.coat_length; }));
     fillSelect('f-age', 'anyAge', 'age_bucket', presentTokens('age_counts', function (c) { return c.age_bucket; }));
     fillSelect('f-sex', 'anySex', 'sex', presentTokens('sex_counts', function (c) { return c.sex; }));
+    var scopes = Array.from(new Set(D.shelters.map(function (s) { return s.scope; }).filter(Boolean)));
+    $('f-source').innerHTML = opt('', I18N.t('anySource')) + scopes.map(function (k) { return opt(k, I18N.t(k)); }).join('');
+    $('f-source').value = state.f.source;
     var sortSel = $('f-sort');
     var sortHtml = opt('newest', I18N.t('sortNewest')) + opt('name', I18N.t('sortName')) + opt('age', I18N.t('sortAge'));
     if (state.me) sortHtml = opt('distance', I18N.t('nearMeOn')) + sortHtml;
@@ -266,30 +381,22 @@
     var m = D.manifest || {};
     $('kpi-cats').textContent = D.cats.length;
     $('kpi-adoptable').textContent = D.cats.filter(function (cat) { return cat.status === 'adoptable'; }).length;
-    $('kpi-shelters').textContent = D.shelters.length;
-    $('kpi-regions').textContent = (m.regions_live || []).length;
+    var loaded = includedShelters();
+    $('kpi-shelters').textContent = loaded.length;
+    $('kpi-regions').textContent = new Set(loaded.map(function (s) { return s.region; })).size;
     $('kpi-photos').textContent = D.cats.filter(function (cat) { return cat.thumb_path; }).length;
     $('data-warning').classList.toggle('hidden', D.failedShards.length === 0);
     $('data-warning-text').textContent = I18N.t('partialData').replace('{loaded}', D.cats.length).replace('{total}', m.total_cats) +
-      ' ' + D.failedShards.map(function (s) { return I18N.enumLabel('regions', s.region); }).join(' · ');
-    $('foot-updated').textContent = (m.build_time || '').slice(0, 10);
-    $('foot-build').textContent = 'build ' + (m.data_version || 'dev');
-
-    var live = (D.enums && D.enums.regions_live || []).map(function (r) { return I18N.enumLabel('regions', r); }).join(' · ');
-    $('coverage-banner').innerHTML = '<span>🗺️ ' + I18N.t('coverageLive') + '<b>' + live + '</b></span><span class="text-faint">' + I18N.t('coverageNote') + '</span>';
-
-    var sources = (m.sources || []).map(function (sc) {
-      return '<li><b>' + escapeHtml(sc.attribution || sc.id) + '</b>' + (sc.last_fetch ? ' — ' + (I18N.isEn() ? 'last fetched ' : '最近抓取 ') + sc.last_fetch.slice(0, 10) : '') + '</li>';
+      ' · ' + D.failedShards.map(function (s) { return I18N.enumLabel('regions', s.region); }).join(' · ');
+    var dates = [m.snapshot_start, m.snapshot_end].filter(Boolean);
+    $('snapshot-dates').textContent = Array.from(new Set(dates)).join(' – ');
+    $('foot-updated').textContent = m.snapshot_end || (m.build_time || '').slice(0, 10);
+    renderPortraits();
+    $('about-body').innerHTML = D.shelters.map(function (s) {
+      var detail = s.dataset ? I18N.t('detail_' + s.id) : '';
+      return '<div class="source-row"><strong>' + escapeHtml(city(s)) + '</strong><span>' +
+        external(s.source_url, s.dataset || s.name, city(s)) + '</span><span>' + escapeHtml(detail) + '</span></div>';
     }).join('');
-    var safety = I18N.isEn()
-      ? 'Data is fetched at build time only (never in your browser) from public open-data APIs and the RescueGroups API, throttled + cached + identifying itself, honoring robots.txt for any HTML source. Photos are cached as small thumbnails so a cat’s record survives after it is adopted/removed; the original source and adoption link are always kept. This is a non-commercial demo, not an official adoption channel — always confirm a cat on the shelter’s own page.'
-      : '所有数据仅在构建时（本地）抓取，绝不在你的浏览器里发起：来自公共开放数据 API 与 RescueGroups API，限速+缓存+表明身份，HTML 源遵守 robots.txt。照片以小缩略图缓存，使猫被领养/下架后档案仍然保留；始终保留原始来源与领养链接。这是非商业演示，并非官方领养渠道——请以收容所页面为准。';
-    $('about-body').innerHTML =
-      '<p><b>' + (I18N.isEn() ? 'Snapshot sources' : '快照数据来源') + ':</b></p><ul class="list-disc ml-5">' + sources + '</ul>' +
-      '<p class="mt-2">' + safety + '</p>' +
-      '<p class="mt-2 text-faint">' + (I18N.isEn()
-        ? 'Step 2 (planned): AIGC/CV-generated avatars & animations replace the procedural pixel-cat; the personality preview becomes LLM-narrated. The schema already reserves the hooks.'
-        : '第二步（规划中）：用 AIGC/CV 生成的形象与动作替换程序化像素猫，性格预览改由大模型叙述。数据结构已预留接口。') + '</p>';
   }
 
   // ---------- near me ----------
@@ -298,6 +405,7 @@
     var btn = $('btn-near');
     btn.textContent = nearMeRequest ? '…' : (state.me ? '📍 ' : '') + I18N.t('nearMe');
     btn.classList.toggle('active', !!state.me);
+    btn.setAttribute('aria-busy', String(!!nearMeRequest));
   }
   function nearMe() {
     if (!navigator.geolocation) { alert(I18N.isEn() ? 'Geolocation not available' : '无法获取定位'); return; }
@@ -328,28 +436,48 @@
       $('result-count').focus({ preventScroll: true });
       $('browse').scrollIntoView({ block: 'start' });
     }
+    window.addEventListener('shelter-map-load', renderMap);
+    $('map-reset').addEventListener('click', function () { if (MAP) MAP.reset(); });
+    ['view-photos', 'view-pixels'].forEach(function (id) {
+      $(id).addEventListener('click', function () {
+        state.pixels = id === 'view-pixels';
+        $('view-photos').setAttribute('aria-pressed', String(!state.pixels));
+        $('view-pixels').setAttribute('aria-pressed', String(state.pixels));
+        renderGrid(true);
+      });
+    });
     $('cat-prev').addEventListener('click', function () { changePage(-1); });
     $('cat-next').addEventListener('click', function () { changePage(1); });
     $('data-retry').addEventListener('click', boot);
     $('init-retry').addEventListener('click', boot);
     $('f-search').addEventListener('input', function (e) { state.f.search = e.target.value; renderGrid(); });
-    [['f-region', 'region'], ['f-color', 'color'], ['f-pattern', 'pattern'], ['f-coat', 'coat'], ['f-age', 'age'], ['f-sex', 'sex']].forEach(function (p) {
-      $(p[0]).addEventListener('change', function (e) { state.f[p[1]] = e.target.value; renderGrid(); });
+    [['f-region', 'region'], ['f-source','source'], ['f-color', 'color'], ['f-pattern', 'pattern'], ['f-coat', 'coat'], ['f-age', 'age'], ['f-sex', 'sex']].forEach(function (p) {
+      $(p[0]).addEventListener('change', function (e) {
+        state.f[p[1]] = e.target.value;
+        var selected = D.getShelter(state.f.shelter);
+        if (selected && e.target.value && ((p[1] === 'region' && selected.region !== state.f.region) ||
+            (p[1] === 'source' && selected.scope !== state.f.source))) {
+          state.f.shelter = '';
+          renderShelterPill();
+        }
+        renderGrid();
+      });
     });
     $('f-sort').addEventListener('change', function (e) {
       nearMeRequest = null;
       state.sort = e.target.value;
       renderNearMeButton(); renderGrid();
     });
+    $('f-photos').addEventListener('change', function (e) { state.f.photos = e.target.checked; renderGrid(); });
     $('f-adopted').addEventListener('change', function (e) { state.f.includeAdopted = e.target.checked; renderGrid(); renderMap(); });
     $('btn-near').addEventListener('click', nearMe);
     renderNearMeButton();
     $('btn-reset').addEventListener('click', function () {
       nearMeRequest = null;
-      state.f = { search: '', region: '', color: '', pattern: '', coat: '', age: '', sex: '', includeAdopted: false, shelter: '' };
+      state.f = { search: '', region: '', source: '', photos: false, color: '', pattern: '', coat: '', age: '', sex: '', includeAdopted: false, shelter: '' };
       state.me = null; state.sort = 'newest';
       renderNearMeButton();
-      $('f-search').value = ''; $('f-adopted').checked = false;
+      $('f-search').value = ''; $('f-adopted').checked = false; $('f-photos').checked = false;
       buildFilters(); renderShelterPill(); renderMap(); renderGrid();
     });
     document.querySelectorAll('[data-close-modal]').forEach(function (b) { b.addEventListener('click', closeModal); });
@@ -387,6 +515,7 @@
       $('data-retry').disabled = $('init-retry').disabled = false;
       $('browse').setAttribute('aria-busy', 'false');
     }
+    if (state.f.shelter && !includedShelters().some(function (s) { return s.id === state.f.shelter; })) state.f.shelter = '';
     ready = true;
     $('init-error').classList.add('hidden');
     buildFilters();

@@ -4,40 +4,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Shelter Cats · 全球收容所猫 — CuriousArc</title>
-  <meta name="description" content="Cached open-data shelter-cat records on one map, with filters, pixel avatars and source links for checking current availability." />
+  <title>Shelter Cats · 收容所猫咪档案 — CuriousArc</title>
+  <meta name="description" content="Browse archived shelter photos and pixel portraits by city. Check current adoption listings directly with each shelter." />
   <link rel="canonical" href="https://qrost.github.io/demos/shelter-cats/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://qrost.github.io/demos/shelter-cats/" />
   <meta property="og:site_name" content="CuriousArc" />
-  <meta property="og:title" content="Shelter Cats · 全球收容所猫" />
-  <meta property="og:description" content="Cached open-data shelter-cat records on one map, with filters, pixel avatars and source links for checking current availability." />
+  <meta property="og:title" content="Shelter Cats · 收容所猫咪档案" />
+  <meta property="og:description" content="Browse archived shelter photos and pixel portraits by city. Check current adoption listings directly with each shelter." />
   <meta property="og:image" content="https://qrost.github.io/assets/img/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="CuriousArc lab" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shelter Cats · 全球收容所猫" />
-  <meta name="twitter:description" content="Cached open-data shelter-cat records on one map, with filters, pixel avatars and source links for checking current availability." />
+  <meta name="twitter:title" content="Shelter Cats · 收容所猫咪档案" />
+  <meta name="twitter:description" content="Browse archived shelter photos and pixel portraits by city. Check current adoption listings directly with each shelter." />
   <meta name="twitter:image" content="https://qrost.github.io/assets/img/og-image.png" />
   <link rel="icon" href="../../favicon.svg" />
 
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('shelter-cats-theme');
+        var t = localStorage.getItem('shelter-cats-theme') || localStorage.getItem('qrost-home-theme');
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     })();
     // Stamped by tools/build.py (content hash) → appended as ?v= to every data fetch.
-    window.SHELTERCATS_DATA_VERSION = '888cd58bd2';
+    window.SHELTERCATS_DATA_VERSION = 'bbd4940d3c';
   </script>
 
-  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=888cd58bd2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/shelter-cats.css?v=888cd58bd2" />
+  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=bbd4940d3c" />
+  <link rel="stylesheet" href="assets/css/shelter-cats.css?v=bbd4940d3c" />
   <style>
     /* Sun/moon theme-toggle animation — unified with the lab home */
     #theme-toggle .sun-icon,
@@ -50,22 +48,18 @@
 </head>
 
 <body class="bg-base text-base antialiased">
-  <div id="library-warning" class="hidden max-w-7xl mx-auto px-4 mt-4" role="status">
-    <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm p-4">
-      地图组件未能加载；猫咪目录与来源链接仍可使用。 · The map could not load; the cat catalog and source links remain available.
-    </div>
-  </div>
+
   <nav class="sticky top-0 z-40 backdrop-blur border-b border-base bg-shell">
-    <div class="max-w-7xl mx-auto px-4 h-14 flex items-center gap-4">
-      <a href="../../index.html" class="text-[0.65rem] font-semibold tracking-tight shrink-0 transition-colors">CuriousArc</a>
+    <div class="wrap site-bar">
+      <a href="../../index.html" class="brand">CuriousArc</a>
       <span class="text-muted hidden sm:inline">/</span>
       <span class="text-sm text-muted hidden sm:inline" data-i18n="navBrand">Shelter Cats</span>
-      <div class="ml-auto flex items-center gap-1 text-sm">
+      <div class="nav-actions">
         <a href="#map" class="nav-link" data-i18n="navMap">Map</a>
         <a href="#browse" class="nav-link" data-i18n="navBrowse">Browse</a>
         <a href="#about" class="nav-link hidden sm:inline-flex" data-i18n="navAbout">About</a>
-        <button id="lang-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all text-xs font-semibold shrink-0" title="中 / EN">中</button>
-        <button id="theme-toggle" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shrink-0" title="theme" aria-label="toggle theme">
+        <button id="lang-toggle" class="nav-button" title="中文 / English" aria-label="中文">中</button>
+        <button id="theme-toggle" class="nav-button relative" data-i18n-aria="theme" aria-label="Toggle theme">
           <svg class="sun-icon absolute w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
             <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
@@ -80,69 +74,96 @@
     </div>
   </nav>
 
-  <div id="init-error" class="hidden max-w-7xl mx-auto px-4 mt-4" role="alert">
+  <div id="init-error" class="hidden wrap mt-4" role="alert">
     <div class="rounded-lg border border-rose-500/40 bg-rose-500/10 text-sm p-4">
       <strong data-i18n="errTitle">Data failed to load</strong>
       <p class="mt-1 text-muted" data-i18n="errBody">The catalog could not be loaded. Check your connection and retry.</p>
       <button type="button" id="init-retry" class="btn-ghost mt-2" data-i18n="retry">Retry</button>
     </div>
   </div>
-  <div id="data-warning" class="hidden max-w-7xl mx-auto px-4 mt-4" role="status">
+  <div id="data-warning" class="hidden wrap mt-4" role="status">
     <p id="data-warning-text"></p>
     <button type="button" id="data-retry" class="btn-ghost mt-2" data-i18n="retry">Retry</button>
   </div>
 
-  <header class="max-w-7xl mx-auto px-4 pt-10 pb-6">
-    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight" data-i18n="heroTitle">Shelter Cats — one platform for the world</h1>
-    <p class="mt-3 text-muted max-w-3xl leading-relaxed" data-i18n="heroSub">Cached shelter-cat records from covered open-data regions on a single map.</p>
-    <p class="mt-2 text-xs text-faint max-w-3xl" data-i18n="heroNote">A build-time snapshot of real open data; confirm current availability at the source.</p>
-
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
-      <div class="kpi-card"><div class="kpi-num" id="kpi-cats">—</div><div class="kpi-label" data-i18n="kpiCats">Cats</div></div>
-      <div class="kpi-card"><div class="kpi-num" id="kpi-adoptable">—</div><div class="kpi-label" data-i18n="kpiAdoptable">Adoptable</div></div>
-      <div class="kpi-card"><div class="kpi-num" id="kpi-shelters">—</div><div class="kpi-label" data-i18n="kpiShelters">Shelters</div></div>
-      <div class="kpi-card"><div class="kpi-num" id="kpi-regions">—</div><div class="kpi-label" data-i18n="kpiRegions">Regions</div></div>
-      <div class="kpi-card"><div class="kpi-num" id="kpi-photos">—</div><div class="kpi-label" data-i18n="kpiPhotos">Cached photos</div></div>
+  <header class="wrap intro">
+    <div class="opening">
+      <p class="eyebrow"><span data-i18n="snapshot">Archive</span> · <span id="snapshot-dates">—</span></p>
+      <h1 data-i18n="heroTitle">Shelter Cats</h1>
+      <p class="intro-copy"><span data-i18n="heroSub">The archive includes both intake records and adoption listings.</span>
+        <a href="#map" data-i18n="heroNote">Check each shelter’s current listings ↓</a></p>
+      <dl class="totals">
+        <div><dt data-i18n="kpiCats">Records</dt><dd id="kpi-cats">—</dd></div>
+        <div><dt data-i18n="kpiAdoptable">Listed then</dt><dd id="kpi-adoptable">—</dd></div>
+        <div><dt data-i18n="kpiPhotos">Photos</dt><dd id="kpi-photos">—</dd></div>
+        <div><dt data-i18n="kpiShelters">Shelters</dt><dd id="kpi-shelters">—</dd></div>
+        <div><dt data-i18n="kpiRegions">Regions</dt><dd id="kpi-regions">—</dd></div>
+      </dl>
     </div>
+    <div id="portraits" class="portraits"></div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 pb-24 space-y-14">
-
-    <section id="map" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="mapTitle">Shelters in covered regions</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="mapSub">Each circle is a shelter. Larger circles mean more cached cat records; click to see that shelter’s cats.</p>
-      <div class="coverage-banner mt-3" id="coverage-banner"></div>
-      <div class="panel mt-3">
-        <div id="world-map" class="chart-h-lg"></div>
-        <div id="map-legend" class="map-legend"></div>
+  <main class="wrap">
+    <section id="map">
+      <div class="section-heading">
+        <h2 data-i18n="mapTitle">Shelters</h2>
+        <p data-i18n="mapSub">Choose a city to see its archive. The links open official adoption pages.</p>
+      </div>
+      <div class="atlas">
+        <div class="map-panel">
+          <p id="library-warning" class="hidden" role="status" data-i18n="mapUnavailable"></p>
+          <div id="world-map" class="chart-h-lg" data-i18n-aria="mapTitle"></div>
+          <button id="map-reset" hidden data-i18n="mapReset" type="button">Fit map</button>
+          <div id="map-legend" class="map-legend"></div>
+        </div>
+        <div class="directory">
+          <div class="directory-head">
+            <span data-i18n="city">City</span><span data-i18n="archiveCount">Archive</span><span data-i18n="official">Official site</span>
+          </div>
+          <div id="shelter-list"></div>
+          <p class="directory-caption" id="link-review"></p>
+        </div>
       </div>
     </section>
 
-    <section id="browse" class="scroll-mt-20">
-      <div class="flex items-baseline justify-between flex-wrap gap-2">
-        <h2 class="section-title" data-i18n="browseTitle">Browse cats</h2>
-        <span id="result-count" class="count-pill" role="status" tabindex="-1"></span>
+    <section id="browse">
+      <div class="section-heading">
+        <div class="browse-heading">
+          <h2 data-i18n="browseTitle">Cat archive</h2>
+          <span id="result-count" role="status" tabindex="-1"></span>
+        </div>
+        <div class="view-modes" role="group" data-i18n-aria="viewMode">
+          <button id="view-photos" aria-pressed="true" data-i18n="photoFirst">Photos first</button>
+          <button id="view-pixels" aria-pressed="false" data-i18n="allPixels">Pixel portraits</button>
+        </div>
       </div>
-
-      <div class="mt-3 flex flex-wrap items-center gap-2">
-        <input id="f-search" class="select grow min-w-[12rem]" data-i18n-ph="searchPh" data-i18n-aria="searchPh" placeholder="Search…" />
-        <button id="btn-near" class="btn-ghost">Near me</button>
+      <div class="search-row">
+        <input id="f-search" type="search" class="select" data-i18n-ph="searchPh" data-i18n-aria="searchPh" placeholder="Search…" />
+        <button id="btn-near" class="btn-ghost" aria-describedby="location-note">Near me</button>
         <select id="f-sort" class="select" data-i18n-aria="ariaSort"></select>
         <button id="btn-reset" class="btn-ghost" data-i18n="filtersReset">Reset</button>
       </div>
 
-      <div class="mt-2 flex flex-wrap items-center gap-2">
+      <div class="filter-row">
         <select id="f-region" class="select" data-i18n-aria="fRegion"></select>
         <select id="f-color" class="select" data-i18n-aria="fColor"></select>
         <select id="f-pattern" class="select" data-i18n-aria="fPattern"></select>
         <select id="f-coat" class="select" data-i18n-aria="fCoat"></select>
         <select id="f-age" class="select" data-i18n-aria="fAge"></select>
         <select id="f-sex" class="select" data-i18n-aria="fSex"></select>
-        <label class="chip-toggle" id="f-adopted-wrap"><input type="checkbox" id="f-adopted" class="mr-1 align-middle" /><span data-i18n="includeAdopted">Include adopted/removed</span></label>
+        <select id="f-source" class="select" data-i18n-aria="fSource"></select>
+      </div>
+      <div class="filter-note">
+        <div class="filter-checks">
+          <label><input type="checkbox" id="f-photos" /><span data-i18n="onlyPhotos">With photos</span></label>
+          <label id="f-adopted-wrap"><input type="checkbox" id="f-adopted" /><span data-i18n="includeAdopted">Include adopted / removed</span></label>
+        </div>
+        <span id="location-note" data-i18n="locationNote"></span>
       </div>
 
       <div id="shelter-filter" class="mt-2 hidden"></div>
 
+      <a href="#about" id="nickname-note" hidden>* <span data-i18n="nickname"></span></a>
       <div id="cat-grid" class="cat-grid mt-4"></div>
       <div id="cat-empty" class="loading hidden">No cats match these filters.</div>
       <nav id="cat-pagination" class="hidden mt-4 flex items-center gap-3" data-i18n-aria="pagination" aria-label="Cat pages">
@@ -152,21 +173,20 @@
       </nav>
     </section>
 
-    <section id="about" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="aboutTitle">About & data sources</h2>
-      <details class="panel mt-3 p-4 text-sm leading-relaxed text-muted" open>
-        <summary class="cursor-pointer text-base font-medium" data-i18n="aboutSummary">Coverage, polite fetching & attribution</summary>
-        <div id="about-body" class="mt-3 space-y-2"></div>
-      </details>
+    <section id="about">
+      <div class="section-heading">
+        <h2 data-i18n="aboutTitle">Sources</h2>
+        <p data-i18n="aboutSummary"></p>
+      </div>
+      <div id="about-body"></div>
+      <p class="source-note" data-i18n="aboutStatus"></p>
     </section>
   </main>
 
-  <footer class="border-t border-base">
-    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-faint flex flex-wrap gap-x-6 gap-y-1">
-      <span><span data-i18n="footUpdated">Snapshot built</span>: <span id="foot-updated">—</span></span>
-      <span data-i18n="footDisclaimer">Demo on real open data · not an official adoption channel</span>
-      <span id="foot-build" class="ml-auto"></span>
-    </div>
+  <footer class="wrap">
+    <span><span data-i18n="footUpdated">Archive date</span> · <span id="foot-updated">—</span></span>
+    <span data-i18n="footDisclaimer">Check availability with each shelter.</span>
+    <a href="#browse" data-i18n="backBrowse">Back to cats ↑</a>
   </footer>
 
   <div id="cat-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" aria-hidden="true">
@@ -176,21 +196,17 @@
     </div>
   </div>
 
-  <!-- defer on all of these (not just world-geo.js): defer preserves relative document
-       order across scripts and always runs before DOMContentLoaded, so app.js's boot()
-       still sees i18n/data-loader/pixelcat/persona/map fully initialized. This lets the
-       986KB vendored world-geo.js fetch off the main parse path instead of blocking the
-       scripts queued after it. -->
-  <script src="assets/js/world-geo.js?v=888cd58bd2" defer></script>
+  <!-- The map is optional. Neither its CDN nor the geography should block browsing. -->
+  <script src="assets/js/world-geo.js?v=bbd4940d3c" async onload="window.dispatchEvent(new Event('shelter-map-load'))" onerror="window.SHELTERCATS_MAP_FAILED=true;window.dispatchEvent(new Event('shelter-map-load'))"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
     integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD"
-    crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.SHELTERCATS_ECHARTS_FAILED=true" defer></script>
-  <script src="assets/js/i18n.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/touch-gate.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/data-loader.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/pixelcat.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/persona.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/map.js?v=888cd58bd2" defer></script>
-  <script src="assets/js/app.js?v=888cd58bd2" defer></script>
+    crossorigin="anonymous" referrerpolicy="no-referrer" async onload="window.dispatchEvent(new Event('shelter-map-load'))" onerror="window.SHELTERCATS_MAP_FAILED=true;window.dispatchEvent(new Event('shelter-map-load'))"></script>
+  <script src="assets/js/i18n.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/touch-gate.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/data-loader.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/pixelcat.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/persona.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/map.js?v=bbd4940d3c" defer></script>
+  <script src="assets/js/app.js?v=bbd4940d3c" defer></script>
 </body>
 </html>

@@ -27,11 +27,18 @@
   }
 
   // Square-root scale with a visible minimum; the full snapshot sets its domain.
-  function symSize(n, max) { return Math.sqrt(8 * 8 + (36 * 36 - 8 * 8) * n / max); }
+  var startCenter = [-61, 39], startZoom = 2.24, lastOptions = null;
+  function symSize(n, max) {
+    // Preserve space between the two West Coast cities on a phone.
+    var width = document.getElementById('world-map').clientWidth || 720;
+    var diameter = Math.max(16, Math.min(36, width * 0.063));
+    return Math.sqrt(6 * 6 + (diameter * diameter - 6 * 6) * n / max);
+  }
 
   function render(opts) {
     var c = ensure();
     if (!c) return;
+    lastOptions = opts;
     var shelters = opts.shelters || [];
     var countFor = opts.countFor || function () { return 0; };
     var snapshotMax = typeof opts.sizeMax === 'number' && isFinite(opts.sizeMax) && opts.sizeMax >= 0
@@ -56,30 +63,30 @@
     var meSeries = [];
     if (opts.me && typeof opts.me.lat === 'number') {
       meSeries.push({
-        type: 'effectScatter', coordinateSystem: 'geo', zlevel: 6, rippleEffect: { scale: 3 },
+        type: 'scatter', coordinateSystem: 'geo', z: 6,
         symbolSize: 10, data: [{ name: 'me', value: [opts.me.lng, opts.me.lat],
           itemStyle: { color: cssVar('--chart-2') } }]
       });
     }
 
     c.setOption({
-      backgroundColor: 'transparent',
+      animation: false, backgroundColor: 'transparent',
       tooltip: {
-        trigger: 'item', confine: true,
+        trigger: 'item', confine: true, renderMode: 'richText',
         backgroundColor: cssVar('--bg-surface'), borderColor: cssVar('--border'),
         textStyle: { color: cssVar('--text') },
         formatter: function (p) {
           if (!p.data || !p.data._shelter) return '';
           var s = p.data._shelter;
-          return '<b>' + s.name + '</b><br/>' + (s.city || '') + ', ' + (s.state || s.country || '') +
-            '<br/><span style="color:' + cssVar('--accent') + '">●</span> ' + p.data._n + ' ' +
-            (I18N.isEn() ? 'cats' : '只猫');
+          return s.name + '\n' + I18N.pick(s.city_zh, s.city) + ', ' + (s.state || s.country || '') +
+            '\n' + p.data._n + (I18N.isEn() ? ' archived records' : ' 份档案');
         }
       },
       geo: {
         map: 'world', roam: mapRoam(), scaleLimit: { min: 1, max: 8 },
-        center: opts.me ? [opts.me.lng, opts.me.lat] : [-30, 25],
-        zoom: opts.me ? 3 : 1.1,
+        left: 0, right: 0,
+        center: opts.me ? [opts.me.lng, opts.me.lat] : startCenter,
+        zoom: opts.me ? 3 : startZoom,
         itemStyle: { areaColor: cssVar('--map-land'), borderColor: cssVar('--map-border'), borderWidth: 0.5 },
         emphasis: { itemStyle: { areaColor: cssVar('--accent-soft') }, label: { show: false } },
         label: { show: false }, silent: true
@@ -115,10 +122,20 @@
     }
   }
 
-  function resize() { if (chart) try { chart.resize(); } catch (e) {} }
+  function reset() {
+    if (chart) chart.setOption({ geo: { center: startCenter, zoom: startZoom } });
+  }
+  function resize() {
+    if (!chart) return;
+    var options = chart.getOption().geo;
+    var geo = Array.isArray(options) ? options[0] : options;
+    chart.resize();
+    if (lastOptions) render(lastOptions);
+    chart.setOption({ geo: { center: geo.center, zoom: geo.zoom } });
+  }
   window.addEventListener('resize', resize);
 
-  window.SHELTERCATS_MAP = { render: render, resize: resize, focus: function (lng, lat, zoom) {
+  window.SHELTERCATS_MAP = { render: render, resize: resize, reset: reset, focus: function (lng, lat, zoom) {
     if (chart) chart.setOption({ geo: { center: [lng, lat], zoom: zoom || 4 } });
   } };
 })();

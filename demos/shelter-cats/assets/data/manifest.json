@@ -1,11 +1,13 @@
 {
  "build_time": "2026-06-22T00:00:00Z",
- "data_version": "888cd58bd2",
+ "data_version": "bbd4940d3c",
  "generator": "tools/build.py",
  "total_cats": 258,
  "total_shelters": 5,
  "total_adoptable": 128,
  "with_photo": 131,
+ "snapshot_start": "2026-06-21",
+ "snapshot_end": "2026-06-22",
  "with_thumb": 130,
  "region_counts": {
   "north_america": 194,
@@ -46,8 +48,8 @@
  },
  "age_counts": {
   "young": 53,
-  "kitten": 55,
-  "adult": 106,
+  "kitten": 56,
+  "adult": 105,
   "senior": 20
  },
  "sex_counts": {
