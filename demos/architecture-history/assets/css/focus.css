@@ -311,3 +311,44 @@ html[lang="en"] .hero h1 { max-width: 10em; font-size: clamp(2.9rem, 4.6vw, 4.4r
   #guide-peer-hits { gap: .2rem 1rem; }
   #guide-path li { font-size: .87rem; }
 }
+
+/* Keep names and links on the existing search and caption rows. */
+.guide-query { padding-inline-end: 5.2rem; }
+.guide-query input { min-width: 0; }
+#guide-next-set {
+  position: absolute;
+  inset: .15rem .1rem auto auto;
+  padding: .5rem .1rem;
+  min-height: 2.5rem;
+  font: inherit;
+  font-size: .83rem;
+  cursor: pointer;
+  color: var(--cobalt-dark);
+  background: transparent;
+  border: 0;
+}
+#guide-next-set:hover, .guide-permalink:hover { text-decoration: underline; text-underline-offset: .2em; }
+.guide-permalink, .guide-link-field {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cobalt-dark);
+}
+.guide-permalink { text-decoration: none; padding: .36rem 0; white-space: nowrap; }
+.guide-link-field { min-width: 0; max-width: 9rem; padding: .3rem; background: transparent; border: 1px solid; }
+.guide-path-actions { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1.2rem; }
+#guide-pair { scroll-margin-top: 1rem; }
+#guide-presets button { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  #guide-presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #guide-presets button { line-height: 1.15; max-width: 100%; }
+  html[lang="en"] #guide-presets button { font-size: clamp(.68rem, 3vw, .82rem); }
+  .guide-query input { font-size: 1rem; }
+}
+
+@media (max-width: 440px) {
+  .mobile-nav { justify-content: space-between; gap: .5rem; padding-inline: .65rem; }
+  .mobile-nav a { font-size: clamp(.75rem, 3.5vw, .875rem); }
+  .guide-person-label { flex-wrap: wrap; gap: .15rem .65rem; }
+}

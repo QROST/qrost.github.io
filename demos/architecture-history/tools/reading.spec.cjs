@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 test('architecture reading connects phases, people and sources without implying collaboration', async ({ page }) => {
   await offline(page);
   const errors = [];
@@ -127,4 +129,32 @@ test('connections respect direction, source filters and phase-specific credits',
   await peer.press('Escape');
   await expect(page.locator('#guide-pair')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('share links preserve the selected architect, path options and building phases', async ({ page }) => {
+  await offline(page);
+  const root = '/demos/architecture-history/';
+  await page.goto(root + '?architect=xianjue&with=lin&candidates=0&shared=1&extra=ignore#guide-pair');
+  const path = page.locator('#guide-path');
+  await expect(page.locator('#guide-name')).toContainText('刘先觉');
+  await expect(page.locator('#guide-raw')).not.toBeChecked();
+  await expect(page.locator('#guide-shared')).toBeChecked();
+  await expect(path.locator('li')).toHaveCount(2);
+  await expect(path).toContainText('梁思成');
+  await expect(path.locator('[data-guide-link]')).toHaveAttribute('href',
+    /\?architect=xianjue&with=lin&candidates=0&shared=1#guide-pair$/);
+  await expect(page.locator('.guide-identity [data-guide-link]')).toHaveAttribute('href', /\?architect=xianjue$/);
+  await path.locator('[data-pair-swap]').click();
+  await expect(path.locator('[data-guide-link]')).toHaveAttribute('href',
+    /\?architect=lin&with=xianjue&candidates=0&shared=1#guide-pair$/);
+  await page.locator('#guide-next-set').click();
+  await expect(page.locator('#guide-presets button')).toHaveCount(8);
+  await expect(page.locator('#guide-presets')).toContainText('中村拓志');
+  await page.goto(root + '?work=work-reading-jianzhen');
+  const detail = page.locator('#detail-content');
+  await expect(detail.locator('#detail-title')).toContainText('鉴真纪念堂');
+  await expect(detail).toContainText('张致中');
+  await expect(detail).toContainText('技术设计和施工图');
+  await expect(detail.locator('[data-guide-link]')).toHaveAttribute('href', /\?work=work-reading-jianzhen$/);
+  await expect(page.locator('#init-error')).toBeHidden();
 });

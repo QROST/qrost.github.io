@@ -11,8 +11,47 @@ window.ARCH_FOCUS = (function () {
     const input = $('#guide-search');
     const result = $('#guide-matches');
     const canvas = $('#guide-columns');
-    const presets = ['ban', 'chang', 'liu', 'lin', 'sejima', 'wang', 'zaha', 'radic'];
-    const labels = ['Ban', 'Chang', 'Liu', 'Lin', 'Sejima', 'Wang', 'Hadid', 'Radić'];
+    const presetSets = [
+      ['ban', 'chang', 'liu', 'lin', 'sejima', 'wang', 'zaha', 'radic'],
+      ['xianjue', 'dunzhen', 'liang', 'yang', 'tongjun', 'pei', 'xiu', 'han'],
+      ['ito', 'kuma', 'nakamura', 'chiba', 'zhangli', 'cheng', 'shiling', 'tongming'],
+      ['kahn', 'doshi', 'corb', 'mies', 'reich', 'wright', 'sullivan', 'kere'],
+      ['piano', 'rogers', 'foster', 'david', 'siza', 'moura', 'herzog', 'meuron'],
+    ];
+    const shortNames = [
+      ['Ban', 'Chang', 'Liu', 'Lin', 'Sejima', 'Wang', 'Hadid', 'Radić'],
+      ['Xianjue', 'Dunzhen', 'Liang', 'Yang', 'Tong J.', 'Pei', 'Xiu', 'Han'],
+      ['Ito', 'Kuma', 'Nakamura', 'Chiba', 'Zhang', 'Cheng', 'Zheng', 'Tong M.'],
+      ['Kahn', 'Doshi', 'Le Corbusier', 'Mies', 'Reich', 'Wright', 'Sullivan', 'Kéré'],
+      ['Piano', 'Rogers', 'Foster', 'Chipperfield', 'Siza', 'Moura', 'Herzog', 'Meuron'],
+    ];
+    const zhNames = {
+      zaha: '扎哈', radic: '拉迪奇', kahn: '康', doshi: '多西', corb: '柯布西耶', mies: '密斯',
+      reich: '赖希', wright: '赖特', sullivan: '沙利文', kere: '凯雷', piano: '皮亚诺', rogers: '罗杰斯',
+      foster: '福斯特', david: '奇普菲尔德', siza: '西扎', moura: '莫拉', herzog: '赫尔佐格', meuron: '德梅隆',
+    };
+    const profiles = window.ARCH_READING.people;
+    let presetIndex = 0;
+    const morePresets = document.createElement('button');
+    morePresets.type = 'button';
+    morePresets.id = 'guide-next-set';
+    morePresets.setAttribute('aria-controls', 'guide-presets');
+    input.closest('label').after(morePresets);
+    morePresets.addEventListener('click', () => {
+      presetIndex = (presetIndex + 1) % presetSets.length;
+      showPresets();
+    });
+
+    function showPresets() {
+      morePresets.textContent = '↻ ' + t('guideMoreNames');
+      const buttons = presetSets[presetIndex].map((code, i) => {
+        const profile = profiles[code];
+        return '<button type="button" data-guide-person="' + esc(profile.id) + '" aria-pressed="' +
+          String(profile.id === current) + '" title="' + esc(display(index.entities[profile.id])) + '">' +
+          esc(i18n.pick(zhNames[code] || profile.zh, shortNames[presetIndex][i])) + '</button>';
+      });
+      $('#guide-presets').innerHTML = buttons.join('');
+    }
     const history = [];
     let current = window.ARCH_READING.people.ban.id;
     let selectedWork = '';
@@ -80,6 +119,87 @@ window.ARCH_FOCUS = (function () {
     const candidates = $('#guide-raw'), coCredits = $('#guide-shared');
     let target = '';
 
+    // A share URL contains only known public catalogue IDs and path filters.
+    // Never include free text, arbitrary query parameters or a local file path.
+    const aliases = new Map(Object.entries(profiles).map(([key, row]) => [row.id, key]));
+    const query = new URLSearchParams(location.search);
+    function fromParam(key, kind) {
+      const value = query.get(key);
+      if (!value) return '';
+      const id = kind === 'person' && Object.prototype.hasOwnProperty.call(profiles, value)
+        ? profiles[value].id : value;
+      return Object.prototype.hasOwnProperty.call(index.entities, id) && index.entities[id].entity_type === kind ? id : '';
+    }
+
+    function linkFor(entity, peer = '') {
+      if (!['person', 'work'].includes(entity.entity_type)) return '';
+      const url = new URL(location.protocol === 'file:' ?
+        'https://qrost.github.io/demos/architecture-history/' : location.pathname, location.href);
+      if (entity.entity_type === 'work') {
+        url.searchParams.set('work', entity.id);
+      } else {
+        url.searchParams.set('architect', aliases.get(entity.id) || entity.id);
+        if (peer) {
+          url.searchParams.set('with', aliases.get(peer) || peer);
+          url.searchParams.set('candidates', candidates.checked ? '1' : '0');
+          url.searchParams.set('shared', coCredits.checked ? '1' : '0');
+          url.hash = 'guide-pair';
+        }
+      }
+      return '<a class="guide-permalink" href="' + esc(url.href) + '" data-guide-link aria-live="polite">' +
+        esc(t('guideCopy')) + '</a>';
+    }
+
+    document.addEventListener('click', async event => {
+      const link = event.target.closest('a[data-guide-link]');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(link.href);
+        link.textContent = t('guideCopied');
+        setTimeout(() => { if (link.isConnected) link.textContent = t('guideCopy'); }, 2000);
+      } catch (_) {
+        // Older browsers or denied clipboard access still get a selectable URL.
+        if (!link.isConnected) return;
+        const field = document.createElement('input');
+        field.className = 'guide-link-field';
+        field.value = link.href;
+        field.readOnly = true;
+        field.setAttribute('aria-label', t('guideCopy'));
+        link.replaceWith(field);
+        field.addEventListener('blur', () => field.replaceWith(link), { once: true });
+        field.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            e.stopPropagation();
+            field.blur();
+            link.focus();
+          }
+        });
+        field.select();
+      }
+    });
+
+    const entry = fromParam('architect', 'person');
+    const work = fromParam('work', 'work');
+    if (entry) {
+      current = entry;
+      const found = presetSets.findIndex(group => group.includes(aliases.get(entry)));
+      if (found !== -1) presetIndex = found;
+      const peer = fromParam('with', 'person');
+      if (peer && peer !== entry) {
+        target = peer;
+        panel.hidden = false;
+        pairToggle.setAttribute('aria-expanded', 'true');
+        candidates.checked = query.get('candidates') !== '0';
+        coCredits.checked = query.get('shared') === '1';
+        requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }));
+      }
+    } else if (work) {
+      // Wait for the parent to finish wiring the dialog and initial render.
+      queueMicrotask(() => openDetail(work));
+    }
+
+
     function personName(id) {
       return display(index.entities[id]);
     }
@@ -130,7 +250,8 @@ window.ARCH_FOCUS = (function () {
         steps.length === 1 ? t('guidePairDirect') :
         t('guidePairSteps', { count: steps.length });
       let html = '<div class="guide-path-note"><span>' + esc(note) + '</span>' +
-        '<button type="button" data-pair-swap>⇄ ' + esc(t('guidePairSwap')) + '</button></div>';
+        '<span class="guide-path-actions">' + linkFor(index.entities[current], target) +
+        '<button type="button" data-pair-swap>⇄ ' + esc(t('guidePairSwap')) + '</button></span></div>';
       if (steps?.length) {
         html += '<ol>' + steps.map(({ from, to, link, work }) => {
           const direction = !link || link.undirected ? 'both' : from === link.from_id ? 'out' : 'in';
@@ -256,13 +377,9 @@ window.ARCH_FOCUS = (function () {
         i18n.pick(person.summary_zh, person.summary_en);
       const more = '<button class="guide-more" type="button" data-open-entity="' + esc(current) + '">' +
         esc(t('guideAll')) + ' ↗</button>';
-      $('#guide-presets').innerHTML = presets.map((code, i) => {
-        const profile = window.ARCH_READING.people[code];
-        return '<button type="button" data-guide-person="' + esc(profile.id) + '" aria-pressed="' +
-          String(profile.id === current) + '">' + esc(i18n.pick(({ zaha: '扎哈', radic: '拉迪奇' })[code] || profile.zh, labels[i])) + '</button>';
-      }).join('');
+      showPresets();
       const primary = '<section class="guide-identity">' +
-        '<div class="guide-person-label">' + esc(t('typePerson')) +
+        '<div class="guide-person-label">' + esc(t('typePerson')) + linkFor(person) +
           (history.length ? '<button type="button" data-guide-back>↶ ' + esc(t('guideBack')) + '</button>' : '') +
         '</div>' +
         '<h2 id="guide-name" tabindex="-1">' + esc(display(person)) + '</h2>' +
@@ -357,7 +474,7 @@ window.ARCH_FOCUS = (function () {
       if (event.key === 'Escape') { clearSearch(); input.focus(); }
     });
 
-    return { render };
+    return { render, linkFor };
   }
 
   return { mount };

@@ -21,7 +21,7 @@
     navLineage: { zh: '关系', en: 'Relations' },
     navCoverage: { zh: '覆盖', en: 'Coverage' },
     navMethod: { zh: '方法', en: 'Method' },
-    guideSearch: { zh: '搜索建筑或建筑师…', en: 'Find a building or architect…' },
+    guideSearch: { zh: '搜索建筑或建筑师…', en: 'Building or name…' },
     guidePresets: { zh: '建筑师选读', en: 'Featured architects' },
     guideLoading: { zh: '正在整理建筑与人物资料…', en: 'Loading works and people…' },
     guideBuildings: { zh: '建筑作品', en: 'Buildings' },
@@ -52,6 +52,9 @@
     guidePairDirect: { zh: '两人有直接记录，点击关系查看依据。', en: 'There is a direct record. Select the link to inspect its source.' },
     guidePairWarning: { zh: '共同署名可能来自不同阶段，不能据此推断两人共事。', en: 'Credits can refer to different phases of a project. The two people may not have worked together.' },
     guidePairCredit: { zh: '共同署名', en: 'Shared credit' },
+    guideMoreNames: { zh: '换一组', en: 'Next 8' },
+    guideCopy: { zh: '复制链接', en: 'Copy link' },
+    guideCopied: { zh: '已复制', en: 'Copied' },
     guidePairSwap: { zh: '互换两人', en: 'Swap people' },
     guideOpened: { zh: '{year} 年开放', en: 'Opened in {year}' },
     guideDoctorNote: { zh: '箭头从资料所列的博士生导师指向学生。此项来自 Wikidata，尚待档案核实。', en: 'The arrow runs from a doctoral advisor to their student. This Wikidata record awaits review.' },
@@ -500,7 +503,8 @@
     },
   };
 
-  let language = 'zh';
+  let language = typeof navigator !== 'undefined' && navigator.language && !/^zh/i.test(navigator.language)
+    ? 'en' : 'zh';
 
   function t(key, vars) {
     const value = STRINGS[key];

@@ -1144,6 +1144,7 @@
       '<div class="detail-chips">' +
         '<span class="type-chip">' + escapeHtml(typeLabel(entity)) + '</span>' +
         statusChip(entity) +
+        state.focus.linkFor(entity) +
         (entity.entity_type === 'work' && !entity.supplement
           ? '<span class="mapping-chip type-chip">' +
             escapeHtml(i18n.enumLabel('work_type_mapping_status', entity.work_type_mapping_status)) +
