@@ -1,25 +1,26 @@
 {
-  "build_time": "2026-06-20T00:00:00Z",
-  "data_version": "c93e53538e",
-  "total_companies": 1913,
+  "build_time": "2026-12-30T00:00:00Z",
+  "data_version": "5700f9f7a3",
+  "total_companies": 1916,
+  "total_approvals": 3,
   "total_sites": 3036,
   "total_products": 2582,
   "total_modalities": 21,
   "total_therapeutic_areas": 16,
-  "total_milestones": 71,
-  "total_countries": 13,
+  "total_milestones": 83,
+  "total_countries": 14,
   "total_groups": 35,
-  "total_policies": 12,
-  "total_deals": 87,
+  "total_policies": 14,
+  "total_deals": 89,
   "shard_counts": {
-    "europe": 390,
+    "europe": 400,
     "greater_china": 908,
     "japan": 141,
     "latam": 28,
     "mea": 50,
-    "north_america": 502,
+    "north_america": 491,
     "oceania": 20,
-    "other_apac": 543
+    "other_apac": 544
   },
   "company_type_counts": {
     "cdmo_cro": 128,
@@ -27,19 +28,19 @@
     "lifesci_tools": 180,
     "generics": 307,
     "tcm": 94,
-    "diversified": 180,
+    "diversified": 182,
     "originator_bigpharma": 95,
-    "biotech": 661,
+    "biotech": 662,
     "biosimilar": 24,
     "vaccine": 39,
     "consumer_health": 9,
     "venture_creation": 5
   },
   "region_counts": {
-    "greater_china": 706,
-    "europe": 300,
-    "north_america": 414,
-    "other_apac": 317,
+    "greater_china": 708,
+    "europe": 304,
+    "north_america": 410,
+    "other_apac": 318,
     "japan": 98,
     "mea": 32,
     "latam": 19,
@@ -104,7 +105,7 @@
     {
       "id": "europe",
       "file": "catalog/europe.json",
-      "count": 390
+      "count": 400
     },
     {
       "id": "greater_china",
@@ -129,7 +130,7 @@
     {
       "id": "north_america",
       "file": "catalog/north_america.json",
-      "count": 502
+      "count": 491
     },
     {
       "id": "oceania",
@@ -139,7 +140,7 @@
     {
       "id": "other_apac",
       "file": "catalog/other_apac.json",
-      "count": 543
+      "count": 544
     }
   ]
 }

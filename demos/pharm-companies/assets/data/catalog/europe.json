@@ -9875,6 +9875,242 @@
           "accessed": "2026-06"
         }
       ]
+    },
+    {
+      "id": "ac-immune-aci-24-060",
+      "company_id": "ac-immune",
+      "name_en": "ACI-24.060",
+      "name_zh": "ACI-24.060",
+      "brand_name": "ACI-24.060",
+      "modality_id": "protein-subunit-vaccine",
+      "therapeutic_area_id": "neuroscience",
+      "indication_en": "Alzheimer's disease (anti-amyloid-beta active immunotherapy)",
+      "indication_zh": "阿尔茨海默病（抗β淀粉样蛋白主动免疫疗法）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.85,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "AC Immune Clinical Pipeline",
+          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
+        }
+      ]
+    },
+    {
+      "id": "ac-immune-aci-7104-056",
+      "company_id": "ac-immune",
+      "name_en": "ACI-7104.056",
+      "name_zh": "ACI-7104.056",
+      "brand_name": "ACI-7104.056",
+      "modality_id": "protein-subunit-vaccine",
+      "therapeutic_area_id": "neuroscience",
+      "indication_en": "Parkinson's disease (anti-alpha-synuclein active immunotherapy)",
+      "indication_zh": "帕金森病（抗α-突触核蛋白主动免疫疗法）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.82,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "AC Immune Clinical Pipeline",
+          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
+        }
+      ]
+    },
+    {
+      "id": "ac-immune-crenezumab",
+      "company_id": "ac-immune",
+      "name_en": "Crenezumab",
+      "name_zh": "克雷内单抗",
+      "brand_name": "Crenezumab",
+      "modality_id": "mab",
+      "therapeutic_area_id": "neuroscience",
+      "indication_en": "Alzheimer's disease (anti-amyloid-beta antibody)",
+      "indication_zh": "阿尔茨海默病（抗β淀粉样蛋白抗体）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.75,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "AC Immune to Regain Rights to Crenezumab and Semorinemab",
+          "url": "https://ir.acimmune.com/news-releases/news-release-details/ac-immune-regain-global-rights-crenezumab-and-semorinemab"
+        }
+      ]
+    },
+    {
+      "id": "ac-immune-semorinemab",
+      "company_id": "ac-immune",
+      "name_en": "Semorinemab",
+      "name_zh": "塞莫瑞奈单抗",
+      "brand_name": "Semorinemab",
+      "modality_id": "mab",
+      "therapeutic_area_id": "neuroscience",
+      "indication_en": "Alzheimer's disease (anti-Tau antibody)",
+      "indication_zh": "阿尔茨海默病（抗Tau蛋白抗体）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.72,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "AC Immune to Regain Rights to Crenezumab and Semorinemab",
+          "url": "https://ir.acimmune.com/news-releases/news-release-details/ac-immune-regain-global-rights-crenezumab-and-semorinemab"
+        }
+      ]
+    },
+    {
+      "id": "ac-immune-aci-35-030",
+      "company_id": "ac-immune",
+      "name_en": "ACI-35.030 (JNJ-64042056)",
+      "name_zh": "ACI-35.030",
+      "brand_name": "ACI-35.030",
+      "modality_id": "protein-subunit-vaccine",
+      "therapeutic_area_id": "neuroscience",
+      "indication_en": "Alzheimer's disease (anti-phospho-Tau active immunotherapy)",
+      "indication_zh": "阿尔茨海默病（抗磷酸化Tau主动免疫疗法）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.7,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "AC Immune Clinical Pipeline",
+          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
+        }
+      ]
+    },
+    {
+      "id": "affimed-acimtamig",
+      "company_id": "affimed",
+      "name_en": "Acimtamig (AFM13)",
+      "name_zh": "阿西妥单抗（AFM13）",
+      "brand_name": "AFM13",
+      "modality_id": "bispecific-antibody",
+      "therapeutic_area_id": "hematology",
+      "indication_en": "Relapsed/refractory CD30+ Hodgkin and T-cell lymphoma (with AlloNK)",
+      "indication_zh": "复发/难治CD30阳性霍奇金及T细胞淋巴瘤（联合AlloNK）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.8,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "Acimtamig + AlloNK granted RMAT designation",
+          "url": "https://www.biospace.com/press-releases/affimed-announces-acimtamig-and-allonk-combination-granted-regenerative-medicine-advanced-therapy-rmat-designation-by-the-u-s-food-and-drug-administration-fda"
+        },
+        {
+          "title": "Affimed announces acimtamig INN for AFM13",
+          "url": "https://www.affimed.com/affimed-announces-acimtamig-as-international-nonproprietary-name-for-afm13/"
+        }
+      ]
+    },
+    {
+      "id": "affimed-afm24",
+      "company_id": "affimed",
+      "name_en": "AFM24",
+      "name_zh": "AFM24",
+      "brand_name": "AFM24",
+      "modality_id": "bispecific-antibody",
+      "therapeutic_area_id": "oncology",
+      "indication_en": "EGFR-expressing solid tumors (NSCLC, colorectal, TNBC)",
+      "indication_zh": "EGFR表达实体瘤（非小细胞肺癌、结直肠癌、三阴乳腺癌）",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.74,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "Affimed AFM24 + SNK01 ASCO clinical data",
+          "url": "https://www.affimed.com/affimed-announces-an-asco-breakthrough-poster-presentation-with-clinical-data-of-afm24-in-combination-with-nkgen-biotechs-snk01-nk-cells/"
+        }
+      ]
+    },
+    {
+      "id": "affimed-afm28",
+      "company_id": "affimed",
+      "name_en": "AFM28",
+      "name_zh": "AFM28",
+      "brand_name": "AFM28",
+      "modality_id": "bispecific-antibody",
+      "therapeutic_area_id": "hematology",
+      "indication_en": "CD123+ myeloid malignancies (AML, MDS)",
+      "indication_zh": "CD123阳性髓系恶性肿瘤（急性髓系白血病、骨髓增生异常综合征）",
+      "approval_status": "ph1",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "confidence": 0.72,
+      "last_verified": "2026-06",
+      "sources": [
+        {
+          "title": "Affimed preclinical data on AFM28 and AFM13",
+          "url": "https://www.affimed.com/affimed-shares-preclinical-data-on-innate-cell-engagers-afm28-and-afm13-at-the-63rd-american-society-of-hematology-annual-meeting-and-exposition/"
+        }
+      ]
+    },
+    {
+      "id": "adaptimmune-tecelra",
+      "name_zh": "afami-cel（TECELRA）",
+      "name_en": "Afami-cel (TECELRA)",
+      "brand_name": "TECELRA",
+      "company_id": "adaptimmune",
+      "modality_id": "car-t",
+      "therapeutic_area_id": "oncology",
+      "indication_zh": "不可切除或转移性滑膜肉瘤（成人HLA-A*02阳性患者）",
+      "indication_en": "Unresectable or metastatic synovial sarcoma (HLA-A*02 positive adults)",
+      "approval_status": "approved",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "sources": [
+        {
+          "url": "https://www.adaptimmune.com/investors-and-media/news-center/press-releases/detail/288/adaptimmune-reports-q2-financial-results-and-provides",
+          "title": "Adaptimmune Q2 2025 Financial Results",
+          "accessed": "2026-06-19"
+        }
+      ],
+      "confidence": 0.6,
+      "last_verified": "2026-06"
+    },
+    {
+      "id": "bcyc-nuzefatide",
+      "name_zh": "nuzefatide pevedotin",
+      "name_en": "Nuzefatide pevedotin",
+      "brand_name": "Nuzefatide pevedotin",
+      "company_id": "bicycle-therapeutics",
+      "modality_id": "adc",
+      "therapeutic_area_id": "oncology",
+      "indication_zh": "EphA2阳性实体瘤（包括胰腺癌）",
+      "indication_en": "EphA2-positive solid tumors (including metastatic pancreatic cancer)",
+      "approval_status": "ph2",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "europe",
+      "sources": [
+        {
+          "url": "https://investors.bicycletherapeutics.com/news-releases/news-release-details/bicycle-therapeutics-reports-recent-business-progress-and-4",
+          "title": "Bicycle Therapeutics Q3 2025 Business Progress",
+          "accessed": "2026-06-19"
+        }
+      ],
+      "confidence": 0.6,
+      "last_verified": "2026-06"
     }
   ]
 }

@@ -19857,30 +19857,6 @@
       "last_verified": "2026-06"
     },
     {
-      "id": "gastroclear-mirxes",
-      "name_zh": "GASTROClear 胃癌早期筛查检测",
-      "name_en": "GASTROClear Gastric Cancer Blood-Based Screening Test",
-      "brand_name": "GASTROClear",
-      "company_id": "mirxes",
-      "modality_id": "small-molecule",
-      "therapeutic_area_id": "oncology",
-      "indication_zh": "胃癌早期筛查（血液microRNA检测）",
-      "indication_en": "Early gastric cancer risk stratification via blood-based miRNA profiling (12-marker panel)",
-      "approval_status": "approved",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "greater_china",
-      "sources": [
-        {
-          "url": "https://mirxes.com/mirxes-announces-nmpa-approval-for-gastroclear-in-china-paving-the-way-for-major-launch-in-key-market/",
-          "title": "MiRXES NMPA Approval for GASTROClear in China",
-          "accessed": "2026-06-19"
-        }
-      ],
-      "confidence": 0.6,
-      "last_verified": "2026-06"
-    },
-    {
       "id": "heparin-api-nkf",
       "name_zh": "标准肝素原料药",
       "name_en": "Standard Heparin API",
@@ -22666,6 +22642,30 @@
           "accessed": "2026-06"
         }
       ]
+    },
+    {
+      "id": "adagene-adag-626",
+      "name_zh": "ADAG-626（SAFEbody增强型PD-1抗体）",
+      "name_en": "ADAG-626 (SAFEbody enhanced anti-PD-1)",
+      "brand_name": "ADAG-626 (SAFEbody enhanced anti-PD-1)",
+      "company_id": "adagene",
+      "modality_id": "mab",
+      "therapeutic_area_id": "oncology",
+      "indication_zh": "实体肿瘤",
+      "indication_en": "Solid tumors",
+      "approval_status": "ph1",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "greater_china",
+      "sources": [
+        {
+          "url": "https://www.adagene.com/",
+          "title": "Adagene Corporate Website",
+          "accessed": "2026-06-19"
+        }
+      ],
+      "confidence": 0.6,
+      "last_verified": "2026-06"
     }
   ]
 }

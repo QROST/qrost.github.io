@@ -8,7 +8,7 @@
 
   var store = {
     manifest: null, companies: [], sites: [], products: [], modalities: [],
-    therapeuticAreas: [], countries: [], milestones: [], pairs: [], groups: [], policies: [], deals: []
+    therapeuticAreas: [], approvals: [], countries: [], milestones: [], pairs: [], groups: [], policies: [], deals: []
   };
   var companyMap = {}, modalityMap = {}, taMap = {}, productMap = {}, sitesByCompany = {};
   var groupMap = {}, childrenByParent = {}, companiesByGroup = {};
@@ -70,6 +70,7 @@
       ['sites', 'sites.json', 'sites', true],
       ['modalities', 'modalities.json', 'modalities', true],
       ['therapeuticAreas', 'therapeutic-areas.json', 'therapeutic_areas', true],
+      ['approvals', 'approvals.json', 'approvals'],
       ['countries', 'country-stats.json', 'countries'],
       ['milestones', 'breakthroughs.json', 'milestones'],
       ['pairs', 'comparisons/benchmark-pairs.json', 'pairs'],
@@ -233,6 +234,7 @@
     get products() { return store.products; },
     get modalities() { return store.modalities; },
     get therapeuticAreas() { return store.therapeuticAreas; },
+    get approvals() { return store.approvals; },
     get countries() { return store.countries; },
     get milestones() { return store.milestones; },
     get pairs() { return store.pairs; },

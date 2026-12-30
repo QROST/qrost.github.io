@@ -17,7 +17,7 @@
     instances[id] = window.echarts.init(el, null, { renderer: 'canvas' });
     return instances[id];
   }
-  function baseText() { return { color: textColor(), fontFamily: 'Inter, system-ui, sans-serif' }; }
+  function baseText() { return { color: textColor(), fontFamily: 'system-ui, sans-serif' }; }
   function tooltip(extra) {
     return Object.assign({
       backgroundColor: cssVar('--bg-surface'), borderColor: cssVar('--border'),
@@ -30,26 +30,59 @@
     c.setOption({ title: { text: I18N.t('noData'), left: 'center', top: 'middle', textStyle: { color: faintColor(), fontSize: 13, fontWeight: 'normal' } } });
   }
 
-  /* ---- overview: companies & products by region (stacked horizontal bar) ---- */
-  function renderOverview(companies, products) {
-    var c = inst('overview-chart'); if (!c) return;
+  /* Companies and product records have unlike units. Show independent
+     series on one scale, with a native directory jump and a textual backup. */
+  function renderOverview(companies, products, onRegion) {
     var regions = {};
     companies.forEach(function (x) { (regions[x.region] = regions[x.region] || { co: 0, pr: 0 }).co++; });
     products.forEach(function (p) { (regions[p.region] = regions[p.region] || { co: 0, pr: 0 }).pr++; });
-    var keys = Object.keys(regions);
+    var keys = Object.keys(regions).sort(function (a, b) { return regions[b].co - regions[a].co; });
+    var labels = keys.map(function (k) { return I18N.enumLabel('region', k); });
+    var jump = document.getElementById('region-jump');
+    var counts = document.getElementById('region-counts');
+    var container = document.getElementById('overview-chart');
+    jump.replaceChildren(new Option(I18N.t('ovSelect'), ''));
+    counts.replaceChildren();
+    keys.forEach(function (key, i) {
+      jump.add(new Option(labels[i], key));
+      var row = document.createElement('button');
+      row.type = 'button';
+      [labels[i], regions[key].co, regions[key].pr].forEach(function (s) {
+        var item = document.createElement('span');
+        item.textContent = s;
+        row.appendChild(item);
+      });
+      row.setAttribute('aria-label', labels[i] + ', ' + I18N.t('ovCompany') + ' ' + regions[key].co +
+        ', ' + I18N.t('ovProduct') + ' ' + regions[key].pr);
+      row.addEventListener('click', function () { onRegion(key); });
+      counts.appendChild(row);
+    });
+    var ready = Boolean(window.echarts);
+    container.hidden = !ready;
+    counts.classList.toggle('sr-only', ready);
+    counts.querySelectorAll('button').forEach(function (b) { b.tabIndex = ready ? -1 : 0; });
+    if (!ready) return;
     if (!keys.length) return empty('overview-chart');
-    keys.sort(function (a, b) { return regions[b].co + regions[b].pr - regions[a].co - regions[a].pr; });
+    var c = inst('overview-chart'); if (!c) return;
     var pal = palette();
+    var labelsRight = { show: true, position: 'right', color: textColor(), distance: 5, fontSize: 11 };
     c.setOption({
+      animation: false,
       textStyle: baseText(), tooltip: tooltip({ trigger: 'axis', axisPointer: { type: 'shadow' } }),
-      legend: { data: [I18N.t('kpiCompanies'), I18N.t('kpiProducts')], textStyle: { color: textColor() }, top: 0 },
-      grid: { left: 90, right: 24, top: 36, bottom: 24 },
-      xAxis: { type: 'value', axisLine: { lineStyle: { color: gridColor() } }, splitLine: { lineStyle: { color: gridColor() } }, axisLabel: { color: faintColor() } },
-      yAxis: { type: 'category', data: keys.map(function (k) { return I18N.enumLabel('region', k); }), axisLine: { lineStyle: { color: gridColor() } }, axisLabel: { color: textColor() } },
+      grid: { left: I18N.isEn() ? 109 : 71, right: 34, top: 2, bottom: 2 },
+      xAxis: { type: 'value', max: 'dataMax', show: false },
+      yAxis: { type: 'category', inverse: true, data: labels, triggerEvent: true, axisTick: { show: false },
+        axisLine: { show: false }, axisLabel: { color: textColor(), fontSize: 12, interval: 0, margin: 10 } },
       series: [
-        { name: I18N.t('kpiCompanies'), type: 'bar', stack: 't', data: keys.map(function (k) { return regions[k].co; }), itemStyle: { color: pal[1] } },
-        { name: I18N.t('kpiProducts'), type: 'bar', stack: 't', data: keys.map(function (k) { return regions[k].pr; }), itemStyle: { color: pal[0] } }
+        { name: I18N.t('ovCompany'), type: 'bar', data: keys.map(function (k) { return regions[k].co; }),
+          barWidth: 8, barGap: '50%', label: labelsRight, itemStyle: { color: pal[0] } },
+        { name: I18N.t('ovProduct'), type: 'bar', data: keys.map(function (k) { return regions[k].pr; }),
+          barWidth: 8, label: labelsRight, itemStyle: { color: pal[1] } }
       ]
+    });
+    c.on('click', function (p) {
+      var index = p.componentType === 'yAxis' ? labels.indexOf(p.value) : p.dataIndex;
+      if (keys[index]) onRegion(keys[index]);
     });
   }
 
@@ -149,38 +182,6 @@
     });
   }
 
-  /* ---- country radar ---- */
-  function renderCountryRadar(countries, selected) {
-    var c = inst('country-radar'); if (!c) return;
-    var sel = countries.filter(function (x) { return selected.indexOf(x.country) !== -1; });
-    if (!sel.length) return empty('country-radar');
-    function mv(o) { return o && o.market_size ? o.market_size.value : 0; }
-    function rv(o) { return o && o.rnd_spend_total ? o.rnd_spend_total.value : 0; }
-    var maxMarket = Math.max.apply(null, countries.map(mv)) || 1;
-    var maxRnd = Math.max.apply(null, countries.map(rv)) || 1;
-    var maxCo = Math.max.apply(null, countries.map(function (o) { return o.company_count || 0; })) || 1;
-    var maxTA = Math.max.apply(null, countries.map(function (o) { return (o.top_therapeutic_areas || []).length; })) || 1;
-    var pal = palette();
-    c.setOption({
-      textStyle: baseText(), tooltip: tooltip({}),
-      legend: { data: sel.map(function (x) { return I18N.name(x); }), textStyle: { color: textColor() }, top: 0, type: 'scroll' },
-      radar: {
-        indicator: [
-          { name: I18N.t('colMarket'), max: maxMarket }, { name: I18N.t('rndSpend'), max: maxRnd },
-          { name: I18N.t('colCompanies'), max: maxCo }, { name: I18N.t('thFocus'), max: maxTA }
-        ],
-        axisName: { color: textColor() }, splitLine: { lineStyle: { color: gridColor() } },
-        splitArea: { areaStyle: { color: ['transparent'] } }, axisLine: { lineStyle: { color: gridColor() } }, center: ['50%', '56%'], radius: '64%'
-      },
-      series: [{
-        type: 'radar', data: sel.map(function (x, i) {
-          return { name: I18N.name(x), value: [mv(x), rv(x), x.company_count || 0, (x.top_therapeutic_areas || []).length],
-            lineStyle: { color: pal[i % pal.length] }, itemStyle: { color: pal[i % pal.length] }, areaStyle: { opacity: 0.08 } };
-        })
-      }]
-    });
-  }
-
   function resizeAll() { Object.keys(instances).forEach(function (k) { try { instances[k].resize(); } catch (e) {} }); }
   window.addEventListener('resize', resizeAll);
 
@@ -188,6 +189,6 @@
     renderOverview: renderOverview, renderModalitySunburst: renderModalitySunburst,
     renderTrendPhase: renderTrendPhase, renderTrendTA: renderTrendTA,
     renderTrendModality: renderTrendModality, renderTrendRegion: renderTrendRegion,
-    renderCountryRadar: renderCountryRadar, resizeAll: resizeAll, cssVar: cssVar
+    resizeAll: resizeAll, cssVar: cssVar
   };
 })();

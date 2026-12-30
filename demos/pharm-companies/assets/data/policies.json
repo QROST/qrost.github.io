@@ -1,6 +1,114 @@
 {
   "policies": [
     {
+      "id": "nrdl-lists-2026",
+      "date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "policy_type": "reimbursement",
+      "agency_zh": "国家医保局、人力资源社会保障部",
+      "agency_en": "NHSA and MOHRSS",
+      "confidence": 0.98,
+      "last_verified": "2026-12-30",
+      "affected_companies": [],
+      "title_zh": "2026 版医保与商保药品目录自 2027 年 1 月 1 日实施",
+      "title_en": "2026 reimbursement lists take effect on 1 January 2027",
+      "summary_zh": "国家医保药品目录收录 3,331 种药品，另列的商保创新药目录收录 28 种。",
+      "summary_en": "The new lists cover 3,331 medicines in the national reimbursement catalogue and 28 in the separate commercial innovation catalogue.",
+      "detail": {
+        "direction_zh": "医保目录新增 107 种、调出 34 种。结合剂型合并等调整，编号净增 78 个。",
+        "direction_en": "The national list adds 107 medicines and removes 34. Dosage-form consolidation and other changes bring the net increase in item codes to 78.",
+        "focus_zh": "商保目录新增 12 种。原商保目录中 2 种药品进入基本医保目录。具体支付范围与条件需查阅正式目录和保险条款。",
+        "focus_en": "The commercial list adds 12 medicines. Two from the prior commercial list move to the national list. Coverage depends on the official entries and policy terms.",
+        "timeline": [
+          {
+            "date": "2026-11-14",
+            "zh": "新版目录对外发布",
+            "en": "Lists published"
+          },
+          {
+            "date": "2027-01-01",
+            "zh": "计划实施",
+            "en": "Scheduled implementation"
+          }
+        ],
+        "related": [
+          "nrdl-negotiation"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nhsa.gov.cn/art/2026/11/14/art_14_23385.html",
+          "title": "Release and counts",
+          "label_zh": "医保局发布说明",
+          "label_en": "Release and counts",
+          "publisher": "NHSA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.nhsa.gov.cn/art/2026/11/14/art_104_23384.html",
+          "title": "Official notice with attachments",
+          "label_zh": "两部门正式通知与附件",
+          "label_en": "Official notice with attachments",
+          "publisher": "NHSA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.nhsa.gov.cn/art/2026/12/25/art_14_23757.html",
+          "title": "December briefing",
+          "label_zh": "国新办 12 月吹风会",
+          "label_en": "December briefing",
+          "publisher": "NHSA",
+          "accessed": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "drug-regulations-2026",
+      "date": "2026-05-15",
+      "policy_type": "regulatory",
+      "agency_zh": "国务院",
+      "agency_en": "State Council",
+      "confidence": 0.98,
+      "last_verified": "2026-12-30",
+      "affected_companies": [],
+      "title_zh": "《药品管理法实施条例》修订施行",
+      "title_en": "Revised implementation regulations for the Drug Administration Law",
+      "summary_zh": "国务院令第 828 号自 2026 年 5 月 15 日施行。第二十一条涉及儿童用药品与罕见病治疗用药品的市场独占期。",
+      "summary_en": "State Council Order 828 took effect on 15 May 2026. Article 21 covers market exclusivity for qualifying paediatric and rare-disease medicines.",
+      "detail": {
+        "direction_zh": "符合条件的儿童用药品最长 2 年。符合条件且上市许可持有人承诺保障供应的罕见病治疗用药品最长 7 年。",
+        "direction_en": "Limits are two years for eligible paediatric products and seven for eligible rare-disease treatments with a supply commitment.",
+        "focus_zh": "具体条件和办法由药品监管部门制定。未履行保障供应承诺将终止相应的罕见病用药市场独占期。",
+        "focus_en": "The drug regulator sets eligibility rules. Failure to honour the supply commitment ends the corresponding rare-disease exclusivity.",
+        "timeline": [
+          {
+            "date": "2026-01-16",
+            "zh": "国务院令公布",
+            "en": "Order issued"
+          },
+          {
+            "date": "2026-05-15",
+            "zh": "条例施行",
+            "en": "Effective date"
+          }
+        ],
+        "related": [
+          "mah-marketing-authorization-holder",
+          "drug-patent-linkage"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml",
+          "title": "State Council Order 828 · Article 21",
+          "label_zh": "国务院令第 828 号 · 第二十一条",
+          "label_en": "State Council Order 828 · Article 21",
+          "publisher": "国务院",
+          "accessed": "2026-12-30"
+        }
+      ]
+    },
+    {
       "id": "innovative-drug-going-global-support",
       "title_zh": "全链条支持创新药发展与出海国际化政策体系（2024-2025）",
       "title_en": "China's Full-Chain Support Policy for Innovative Drug Development and Global Expansion (2024-2025)",
@@ -1503,6 +1611,7 @@
           }
         ],
         "related": [
+          "nrdl-lists-2026",
           "vbp-volume-based-procurement",
           "full-chain-innovation-support",
           "drg-dip-payment-reform"

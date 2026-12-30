@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>全球医药行业图谱 · Global Pharma Atlas — CuriousArc</title>
-  <meta name="description" content="在全球语境中看中国医药：企业、子公司与厂区/研发站点的世界地图、旗舰药物与在研管线、药物模态与治疗领域分布、国家对比，以及中国对国际原研的突破。" />
+  <meta name="description" content="全球医药企业、站点、药物与交易图谱，含美国 FDA 新药批准趋势、重点市场销售、中国医药政策与原始来源。" />
   <link rel="canonical" href="https://qrost.github.io/demos/pharm-companies/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="全球医药行业图谱 · Global Pharma Atlas" />
@@ -26,19 +26,17 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('pharm-companies-theme');
+        var t = localStorage.getItem('pharm-companies-theme') || localStorage.getItem('qrost-home-theme');
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     })();
     // Stamped by tools/build.py (content hash) → appended as ?v= to every data fetch.
-    window.PHARM_DATA_VERSION = 'c93e53538e';
+    window.PHARM_DATA_VERSION = '5700f9f7a3';
   </script>
 
-  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=c93e53538e" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/pharm-companies.css?v=c93e53538e" />
+  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=5700f9f7a3" />
+  <link rel="stylesheet" href="assets/css/pharm-companies.css?v=5700f9f7a3" />
   <style>
     /* Sun/moon theme-toggle animation — unified with the lab home */
     #theme-toggle .sun-icon,
@@ -52,7 +50,8 @@
 
 <body class="bg-base text-base antialiased">
   <!-- ================= NAV ================= -->
-  <nav class="sticky top-0 z-40 backdrop-blur border-b border-base bg-shell">
+  <a class="skip-atlas" href="#overview" data-i18n="jumpToMain">跳到图谱</a>
+  <nav aria-label="医药图谱章节" data-lab="mainNav" class="sticky top-0 z-40 backdrop-blur border-b border-base bg-shell">
     <div class="max-w-7xl mx-auto px-4 h-14 flex items-center gap-4">
       <a href="../../index.html" class="text-[0.65rem] font-semibold tracking-tight shrink-0 transition-colors">CuriousArc</a>
       <span class="text-muted hidden sm:inline">/</span>
@@ -69,6 +68,7 @@
         <a href="#policies" class="nav-link" data-i18n="navPolicies">中国政策</a>
         <a href="#benchmarks" class="nav-link" data-i18n="navBenchmarks">对标</a>
         <a href="#milestones" class="nav-link" data-i18n="navMilestones">里程碑</a>
+        <a href="#methodology" class="nav-link" data-i18n="navMethod">方法</a>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="compare-btn" class="btn-ghost relative" type="button"><span data-i18n="navCompare">对比</span><span id="compare-badge" class="compare-badge hidden">0</span></button>
@@ -97,45 +97,66 @@
     </div>
   </div>
   <div id="library-warning" class="hidden max-w-7xl mx-auto px-4 mt-4" role="status">
-    <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm p-4">
-      图表组件未能加载；目录、来源与文字数据仍可使用。 · Charts could not load; the catalog, sources and text data remain available.
-    </div>
+    <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm p-4" data-i18n="loadErrorCharts">图表暂不可用。可继续查阅目录、批准统计和交易记录。</div>
   </div>
 
-  <header class="max-w-7xl mx-auto px-4 pt-10 pb-6">
-    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight" data-i18n="heroTitle">全球医药行业图谱</h1>
-    <p class="mt-3 text-muted max-w-3xl leading-relaxed" data-i18n="heroSub">
-      用数据看全球医药版图：中国与美、欧、日、澳等国的医药企业，它们的地理布局、子公司与研发/生产站点、旗舰药物与在研管线、药物模态与治疗领域侧重，以及国家间的对比与中国对国际原研的突破。
-    </p>
-    <p class="mt-2 text-xs text-faint" data-i18n="heroNote">研究性演示，数据带来源与置信度标注；非投资建议，数字以标注年份的公开披露为准。</p>
+  <header class="max-w-7xl mx-auto px-4 atlas-head">
+    <div>
+      <p class="atlas-label" data-i18n="eyebrow">产业地图 · 医药</p>
+      <h1 data-i18n="heroTitle">全球医药行业图谱</h1>
+    </div>
+    <p class="text-muted" data-i18n="heroSub">从企业总部到研发与生产站点，查阅药物、集团与交易关系。</p>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 pb-24 space-y-16">
 
     <!-- ============ OVERVIEW ============ -->
-    <section id="overview" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="ovTitle">概览</h2>
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-        <div class="kpi-card"><div class="kpi-num" id="kpi-companies">—</div><div class="kpi-label" data-i18n="kpiCompanies">企业</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-countries">—</div><div class="kpi-label" data-i18n="kpiCountries">国家/地区</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-products">—</div><div class="kpi-label" data-i18n="kpiProducts">收录药物</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-blockbusters">—</div><div class="kpi-label" data-i18n="kpiBlockbusters">重磅药(>$1B)</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-sites">—</div><div class="kpi-label" data-i18n="kpiSites">全球站点</div></div>
+    <section id="overview" class="scroll-mt-20" tabindex="-1">
+      <h2 class="sr-only" data-i18n="ovTitle">概览</h2>
+      <div class="atlas-totals">
+        <a href="#catalog" class="kpi-card"><span class="kpi-num" id="kpi-companies">—</span><span class="kpi-label" data-i18n="kpiCompanies">企业</span></a>
+        <a href="#map" class="kpi-card"><span class="kpi-num" id="kpi-sites">—</span><span class="kpi-label" data-i18n="kpiSites">企业站点</span></a>
+        <a href="#modalities" class="kpi-card"><span class="kpi-num" id="kpi-products">—</span><span class="kpi-label" data-i18n="kpiProducts">药物记录</span></a>
+        <a href="#deals" class="kpi-card"><span class="kpi-num" id="kpi-deals">—</span><span class="kpi-label" data-i18n="kpiDeals">交易</span></a>
+        <a href="#countries" class="kpi-card"><span class="kpi-num" id="kpi-countries">—</span><span class="kpi-label" data-i18n="kpiCountries">总部市场</span></a>
       </div>
       <div id="product-load-error" class="hidden mt-4 rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm p-4" role="alert" aria-live="assertive">
         <span id="product-load-error-text" data-i18n="productLoadError">药物明细加载未完成；未显示不完整结果。请重试。</span>
         <button id="product-load-retry" type="button" class="btn-ghost ml-2" data-i18n="retry">重试</button>
       </div>
-      <div class="panel mt-4">
-        <div class="panel-head"><span data-i18n="ovChart">按地区的企业与药物分布</span></div>
-        <div id="overview-chart" class="chart-h-md"></div>
+      <div class="atlas-spread">
+        <div class="region-page">
+          <div class="spread-title">
+            <h3 data-i18n="ovChart">各地区收录量</h3>
+            <select class="select" id="region-jump" data-lab="ovSelect" aria-label="查看地区企业"></select>
+          </div>
+          <div class="chart-key">
+            <span data-i18n="ovCompany">企业</span><span data-i18n="ovProduct">药物记录</span>
+          </div>
+          <div id="overview-chart" class="chart-h-md" aria-hidden="true"></div>
+          <div id="region-counts" class="sr-only"></div>
+          <p class="atlas-caption" data-i18n="ovNote">按企业总部归类。选择地区查看企业。</p>
+        </div>
+        <div class="cder-page" id="approvals">
+          <div class="spread-title">
+            <h3 data-i18n="newDrugs">美国新药批准</h3>
+            <div id="cder-years" class="seg" role="group" data-lab="newDrugs" aria-label="美国新药批准"></div>
+          </div>
+          <div id="cder-volume" aria-live="polite"></div>
+          <div id="cder-bars" role="group" data-lab="newList" aria-label="批准记录"></div>
+          <div class="cder-credit">
+            <span class="atlas-caption" data-i18n="newNote">逐月统计 FDA 药品评价与研究中心公布的新药记录。</span>
+            <a id="cder-source" class="atlas-link" data-i18n="newSource" target="_blank" rel="noopener">FDA · CDER 年度清单 ↗</a>
+          </div>
+        </div>
       </div>
+      <p class="atlas-range" data-i18n="heroNote">企业底表截至 2026 年 6 月，部分财报、交易和审批记录已更新至 12 月。</p>
     </section>
 
     <!-- ============ WORLD MAP ============ -->
     <section id="map" class="scroll-mt-20">
       <h2 class="section-title" data-i18n="mapTitle">全球站点地图</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="mapSub">每个圆点是一处企业站点（总部 / 研发 / 生产 / 商业 / 合资）。颜色按所选维度区分类别，同一类别筛选前后保持同色；点击查看企业。</p>
+      <p class="text-sm text-muted mt-1" data-i18n="mapSub">站点包括总部、研发、生产与商业机构。选择圆点查看所属企业。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
         <div id="map-dims" class="seg"></div>
         <select id="map-filter-region" class="select" aria-label="地图地区筛选 / Map region filter"></select>
@@ -154,13 +175,14 @@
       <h2 class="section-title" data-i18n="catTitle">企业目录</h2>
       <p id="fx-note" class="text-xs text-faint mt-1" role="status">金额换算为估值；原始金额与年份见企业概要。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
-        <input id="cat-search" class="select grow min-w-[12rem]" placeholder="搜索企业 / drug…" aria-label="搜索企业或药物 / Search companies or drugs" />
+        <input id="cat-search" type="search" class="select grow min-w-[12rem]" data-i18n-placeholder="searchHint" placeholder="搜企业、股票代码或药物" aria-label="搜索企业或药物 / Search companies or drugs" />
         <select id="cat-filter-region" class="select" aria-label="企业地区筛选 / Company region filter"></select>
         <select id="cat-filter-type" class="select" aria-label="企业类型筛选 / Company type filter"></select>
         <select id="cat-filter-modality" class="select" aria-label="药物模态筛选 / Drug modality filter"></select>
         <select id="cat-filter-ta" class="select" aria-label="治疗领域筛选 / Therapeutic-area filter"></select>
         <select id="cat-filter-tier" class="select" aria-label="收录层级筛选 / Coverage tier filter"></select>
         <button id="cat-reset" class="btn-ghost" data-i18n="reset">重置</button>
+        <label class="review-filter"><input type="checkbox" id="reviewed-sales" /><span data-i18n="yearFilter">本轮核对的 2025 年营收</span></label>
         <span id="cat-count" class="text-xs text-faint ml-auto"></span>
       </div>
       <div class="panel mt-3 overflow-x-auto">
@@ -179,7 +201,7 @@
     <!-- ============ GROUPS ============ -->
     <section id="groups" class="scroll-mt-20">
       <h2 class="section-title" data-i18n="grpTitle">集团 / 控股关系图谱</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="grpSub">把同属一个集团、有控股 / 归属关系的企业连起来：国药、华润、罗氏、辉瑞系等。箭头由母公司指向子公司，颜色代表集团。点击节点查看企业详情。</p>
+      <p class="text-sm text-muted mt-1" data-i18n="grpSub">箭头从母公司指向子公司，颜色区分企业集团。选择节点查看企业档案。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
         <select id="groups-filter" class="select" aria-label="集团筛选 / Corporate group filter"></select>
         <span id="groups-count" class="text-xs text-faint ml-auto"></span>
@@ -193,7 +215,7 @@
     <!-- ============ DEAL NETWORK ============ -->
     <section id="deals" class="scroll-mt-20">
       <h2 class="section-title" data-i18n="dealsTitle">交易与合作关系网</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="dealsSub">把企业通过授权、并购、合资、合作、股权联系起来——尤其是中国创新药"出海"的对外授权与跨国并购。连线颜色代表交易类型，节点颜色代表企业总部地区。点击节点查看企业，悬停连线看交易。</p>
+      <p class="text-sm text-muted mt-1" data-i18n="dealsSub">按类型筛选授权、并购及合作。选择节点查看交易条款与来源，标示的潜在总额可能包含尚未达成的里程碑。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
         <select id="deals-filter" class="select" aria-label="交易类型筛选 / Deal type filter"></select>
         <span id="deals-count" class="text-xs text-faint ml-auto" role="status"></span>
@@ -208,7 +230,7 @@
     <!-- ============ MODALITIES ============ -->
     <section id="modalities" class="scroll-mt-20">
       <h2 class="section-title" data-i18n="modTitle">药物模态分布</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="modSub">从药物类型（小分子 / 单抗 / ADC / 双抗 / 细胞与基因治疗 / 疫苗 / 中药…）看收录药物的结构。点击扇区联动筛选。</p>
+      <p class="text-sm text-muted mt-1" data-i18n="modSub">按技术类别与具体模态展开。选择外圈扇区筛选企业目录。</p>
       <div class="panel mt-3">
         <div id="modality-sunburst" class="chart-h-lg"></div>
       </div>
@@ -216,31 +238,49 @@
 
     <!-- ============ TRENDS ============ -->
     <section id="trends" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="trTitle">研发与治疗领域趋势</h2>
+      <h2 class="section-title" data-i18n="trTitle">研发阶段与治疗领域</h2>
       <div class="grid md:grid-cols-2 gap-3 mt-3">
         <div class="panel"><div class="panel-head"><span data-i18n="trPhase">在研管线按阶段</span></div><div id="trend-phase" class="chart-h-md"></div></div>
         <div class="panel"><div class="panel-head"><span data-i18n="trTa">治疗领域分布</span></div><div id="trend-ta" class="chart-h-md"></div></div>
-        <div class="panel"><div class="panel-head"><span data-i18n="trModality">模态构成</span></div><div id="trend-modality" class="chart-h-md"></div></div>
-        <div class="panel"><div class="panel-head"><span data-i18n="trRegion">中国 vs 世界（按地区）</span></div><div id="trend-region" class="chart-h-md"></div></div>
+        <div class="panel"><div class="panel-head"><span data-i18n="trModality">药物模态分布</span></div><div id="trend-modality" class="chart-h-md"></div></div>
+        <div class="panel"><div class="panel-head"><span data-i18n="trRegion">企业总部地区分布</span></div><div id="trend-region" class="chart-h-md"></div></div>
       </div>
     </section>
 
     <!-- ============ COUNTRIES ============ -->
     <section id="countries" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="coTitle">国家对比</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="coSub">各国医药市场规模、研发投入、监管机构与优势领域。勾选国家在雷达图中对比。</p>
-      <div class="grid lg:grid-cols-2 gap-3 mt-3">
-        <div class="panel overflow-x-auto">
-          <table id="country-table" class="data-table"><thead><tr id="country-head"></tr></thead><tbody id="country-body"></tbody></table>
+      <h2 class="section-title" data-i18n="coTitle">药品销售与企业分布</h2>
+      <p class="text-sm text-muted mt-1" data-i18n="coSub">IQVIA MIDAS 出厂价口径，单位为十亿美元。中国仅含医院，巴西仅含零售。未进榜的市场以横线标示。</p>
+      <div class="markets-grid">
+        <div>
+          <div class="spread-title"><h3 data-i18n="coLabel">销售额与监管机构</h3>
+            <button class="btn-ghost" id="country-all" type="button" data-i18n="coAll">全选</button>
+          </div>
+          <div class="market-scroll">
+            <table id="country-table" class="data-table">
+              <thead><tr id="country-head"></tr></thead><tbody id="country-body"></tbody>
+            </table>
+          </div>
+          <p class="atlas-caption" id="country-sources"></p>
         </div>
-        <div class="panel"><div class="panel-head"><span data-i18n="coRadar">国家能力雷达</span></div><div id="country-radar" class="chart-h-md"></div></div>
+        <div>
+          <div class="spread-title"><h3 data-i18n="coRadar">所选市场的样本量</h3>
+            <div class="seg" id="country-unit" role="group" data-lab="coRadar" aria-label="所选市场的样本量">
+              <button type="button" data-unit="companies" data-i18n="ovCompany">企业</button>
+              <button type="button" data-unit="sites" data-i18n="kpiSites">企业站点</button>
+              <button type="button" data-unit="products" data-i18n="ovProduct">药物记录</button>
+            </div>
+          </div>
+          <p class="atlas-caption" data-i18n="coNotes">企业与药物记录按总部所在市场统计，站点按实际所在市场统计。</p>
+          <div id="country-profile" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
     <!-- ============ CHINA POLICY ============ -->
     <section id="policies" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="polTitle">中国医药政策板块</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="polSub">读懂中国医药格局的"游戏规则"。每条政策标注主管机构、时间线、影响与来源，并反向链接到受影响的企业。点击卡片查看详情。</p>
+      <h2 class="section-title" data-i18n="polTitle">中国医药政策</h2>
+      <p class="text-sm text-muted mt-1" data-i18n="polSub">查看发布时间、实施日期、主管部门和政策原文。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
         <select id="policies-filter" class="select" aria-label="政策类型筛选 / Policy type filter"></select>
         <span id="policies-count" class="text-xs text-faint ml-auto"></span>
@@ -257,10 +297,11 @@
 
     <!-- ============ MILESTONES ============ -->
     <section id="milestones" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="msTitle">突破里程碑</h2>
-      <p class="text-sm text-muted mt-1" data-i18n="msSub">值得记录的突破，尤其是中国创新药对国际原研的赶超与替代。</p>
+      <h2 class="section-title" data-i18n="msTitle">行业里程碑</h2>
+      <p class="text-sm text-muted mt-1" data-i18n="msSub">按日期回看获批、上市与交易。选择记录查看企业档案。</p>
       <div class="flex items-center gap-2 mt-3">
         <select id="milestone-filter" class="select" aria-label="里程碑治疗领域筛选 / Milestone therapeutic-area filter"></select>
+        <label class="review-filter"><input type="checkbox" id="milestone-new" /><span data-i18n="msNew">仅看药监机构记录</span></label>
       </div>
       <div id="milestone-timeline" class="timeline mt-4"></div>
     </section>
@@ -278,8 +319,8 @@
 
   <footer class="border-t border-base">
     <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-faint flex flex-wrap gap-x-6 gap-y-1">
-      <span data-i18n="footUpdated">数据更新：2026-06</span>
-      <span data-i18n="footDisclaimer">研究性演示 · 非投资建议</span>
+      <span data-i18n="footUpdated">专题核查于 2026 年 12 月 30 日</span>
+      <span data-i18n="footDisclaimer">仅供行业研究，不构成医疗或投资建议。</span>
       <span id="foot-build" class="ml-auto"></span>
     </div>
   </footer>
@@ -313,17 +354,18 @@
   </div>
 
   <!-- data + libs + app (load order matters) -->
-  <script src="assets/data/world-geo.js?v=c93e53538e"></script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
+  <script src="assets/data/world-geo.js?v=5700f9f7a3"></script>
+  <script async id="chart-library" src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
     integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD"
     crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.PHARM_ECHARTS_FAILED=true"></script>
-  <script src="assets/js/i18n.js?v=c93e53538e"></script>
-  <script src="assets/js/touch-gate.js?v=c93e53538e"></script>
-  <script src="assets/js/data-loader.js?v=c93e53538e"></script>
-  <script src="assets/js/charts.js?v=c93e53538e"></script>
-  <script src="assets/js/map.js?v=c93e53538e"></script>
-  <script src="assets/js/groups-graph.js?v=c93e53538e"></script>
-  <script src="assets/js/deals-graph.js?v=c93e53538e"></script>
-  <script src="assets/js/app.js?v=c93e53538e"></script>
+  <script src="assets/js/i18n.js?v=5700f9f7a3"></script>
+  <script src="assets/js/touch-gate.js?v=5700f9f7a3"></script>
+  <script src="assets/js/data-loader.js?v=5700f9f7a3"></script>
+  <script src="assets/js/coverage.js?v=5700f9f7a3"></script>
+  <script src="assets/js/charts.js?v=5700f9f7a3"></script>
+  <script src="assets/js/map.js?v=5700f9f7a3"></script>
+  <script src="assets/js/groups-graph.js?v=5700f9f7a3"></script>
+  <script src="assets/js/deals-graph.js?v=5700f9f7a3"></script>
+  <script src="assets/js/app.js?v=5700f9f7a3"></script>
 </body>
 </html>

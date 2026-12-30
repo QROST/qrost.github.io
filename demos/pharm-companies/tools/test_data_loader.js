@@ -20,6 +20,7 @@ const basePayloads = {
   'assets/data/sites.json': { sites: [] },
   'assets/data/modalities.json': { modalities: [] },
   'assets/data/therapeutic-areas.json': { therapeutic_areas: [] },
+  'assets/data/approvals.json': { approvals: [] },
   'assets/data/country-stats.json': { countries: [] },
   'assets/data/breakthroughs.json': { milestones: [] },
   'assets/data/comparisons/benchmark-pairs.json': { pairs: [] },

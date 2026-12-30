@@ -52,23 +52,41 @@
       "company_id": "roivant-sciences",
       "name_en": "Brepocitinib",
       "name_zh": "布瑞替尼",
-      "brand_name": "Brepocitinib",
+      "brand_name": "Lisraya",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "immunology",
-      "indication_en": "Dermatomyositis, non-infectious uveitis, cutaneous sarcoidosis (JAK1/TYK2)",
-      "indication_zh": "皮肌炎、非感染性葡萄膜炎、皮肤结节病（JAK1/TYK2）",
-      "approval_status": "ph3",
+      "indication_en": "Dermatomyositis in adults",
+      "indication_zh": "成人皮肌炎",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.85,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-drug-indicated-treat-dermatomyositis-adults",
+          "title": "FDA · Lisraya",
+          "label_zh": "Lisraya · 美国批准记录",
+          "label_en": "FDA · Lisraya",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Roivant positive Phase 2 brepocitinib cutaneous sarcoidosis",
           "url": "https://investor.roivant.com/news-releases/news-release-details/roivant-announces-positive-phase-2-results-brepocitinib"
         }
-      ]
+      ],
+      "inn": "brepocitinib",
+      "approval_date_us": "2026-08-27"
     },
     {
       "id": "roivant-sciences-mosliciguat",
@@ -216,25 +234,44 @@
     {
       "id": "vera-therapeutics-atacicept",
       "company_id": "vera-therapeutics",
-      "name_en": "Atacicept",
+      "name_en": "Atacicept-vymj",
       "name_zh": "阿塞西普",
-      "brand_name": "Atacicept",
+      "brand_name": "Trutakna",
       "modality_id": "fusion-protein",
       "therapeutic_area_id": "nephrology",
-      "indication_en": "IgA nephropathy",
-      "indication_zh": "IgA肾病",
-      "approval_status": "filed",
+      "indication_en": "Proteinuria in primary IgA nephropathy",
+      "indication_zh": "原发性 IgA 肾病相关蛋白尿",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.95,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-treatment-reduce-proteinuria-adults-primary-immunoglobulin-nephropathy",
+          "title": "FDA · Trutakna",
+          "label_zh": "Trutakna · 美国批准记录",
+          "label_en": "FDA · Trutakna",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Vera Therapeutics Atacicept Priority Review",
           "url": "https://ir.veratx.com/news-releases/news-release-details/vera-therapeutics-announces-us-fda-granted-priority-review/"
         }
-      ]
+      ],
+      "inn": "atacicept-vymj",
+      "approval_date_us": "2026-07-07",
+      "accelerated_us": true
     },
     {
       "id": "vera-therapeutics-atacicept-mn",
@@ -1264,25 +1301,44 @@
     {
       "id": "denali-therapeutics-tividenofusp-alfa",
       "company_id": "denali-therapeutics",
-      "name_en": "Tividenofusp alfa",
+      "name_en": "Tividenofusp alfa-eknm",
       "name_zh": "替维多夫普α",
-      "brand_name": "Tividenofusp alfa (DNL310)",
+      "brand_name": "Avlayah",
       "modality_id": "fusion-protein",
       "therapeutic_area_id": "rare-disease",
-      "indication_en": "Hunter syndrome (MPS II)",
-      "indication_zh": "亨特综合征（黏多糖贮积症II型）",
-      "approval_status": "filed",
+      "indication_en": "Neurologic manifestations of Hunter syndrome",
+      "indication_zh": "亨特综合征神经系统表现",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.85,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-drug-treat-neurologic-manifestations-hunter-syndrome",
+          "title": "FDA · Avlayah",
+          "label_zh": "Avlayah · 美国批准记录",
+          "label_en": "FDA · Avlayah",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Denali 2026 Milestones - Tividenofusp Alfa",
           "url": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-announces-key-anticipated-milestones-and"
         }
-      ]
+      ],
+      "inn": "tividenofusp alfa-eknm",
+      "approval_date_us": "2026-03-24",
+      "accelerated_us": true
     },
     {
       "id": "denali-therapeutics-dnl151",
@@ -1721,121 +1777,6 @@
         {
           "title": "Research and Pipeline | Editas Medicine",
           "url": "https://www.editasmedicine.com/gene-editing-pipeline/"
-        }
-      ]
-    },
-    {
-      "id": "ac-immune-aci-24-060",
-      "company_id": "ac-immune",
-      "name_en": "ACI-24.060",
-      "name_zh": "ACI-24.060",
-      "brand_name": "ACI-24.060",
-      "modality_id": "protein-subunit-vaccine",
-      "therapeutic_area_id": "neuroscience",
-      "indication_en": "Alzheimer's disease (anti-amyloid-beta active immunotherapy)",
-      "indication_zh": "阿尔茨海默病（抗β淀粉样蛋白主动免疫疗法）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.85,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "AC Immune Clinical Pipeline",
-          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
-        }
-      ]
-    },
-    {
-      "id": "ac-immune-aci-7104-056",
-      "company_id": "ac-immune",
-      "name_en": "ACI-7104.056",
-      "name_zh": "ACI-7104.056",
-      "brand_name": "ACI-7104.056",
-      "modality_id": "protein-subunit-vaccine",
-      "therapeutic_area_id": "neuroscience",
-      "indication_en": "Parkinson's disease (anti-alpha-synuclein active immunotherapy)",
-      "indication_zh": "帕金森病（抗α-突触核蛋白主动免疫疗法）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.82,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "AC Immune Clinical Pipeline",
-          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
-        }
-      ]
-    },
-    {
-      "id": "ac-immune-crenezumab",
-      "company_id": "ac-immune",
-      "name_en": "Crenezumab",
-      "name_zh": "克雷内单抗",
-      "brand_name": "Crenezumab",
-      "modality_id": "mab",
-      "therapeutic_area_id": "neuroscience",
-      "indication_en": "Alzheimer's disease (anti-amyloid-beta antibody)",
-      "indication_zh": "阿尔茨海默病（抗β淀粉样蛋白抗体）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.75,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "AC Immune to Regain Rights to Crenezumab and Semorinemab",
-          "url": "https://ir.acimmune.com/news-releases/news-release-details/ac-immune-regain-global-rights-crenezumab-and-semorinemab"
-        }
-      ]
-    },
-    {
-      "id": "ac-immune-semorinemab",
-      "company_id": "ac-immune",
-      "name_en": "Semorinemab",
-      "name_zh": "塞莫瑞奈单抗",
-      "brand_name": "Semorinemab",
-      "modality_id": "mab",
-      "therapeutic_area_id": "neuroscience",
-      "indication_en": "Alzheimer's disease (anti-Tau antibody)",
-      "indication_zh": "阿尔茨海默病（抗Tau蛋白抗体）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.72,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "AC Immune to Regain Rights to Crenezumab and Semorinemab",
-          "url": "https://ir.acimmune.com/news-releases/news-release-details/ac-immune-regain-global-rights-crenezumab-and-semorinemab"
-        }
-      ]
-    },
-    {
-      "id": "ac-immune-aci-35-030",
-      "company_id": "ac-immune",
-      "name_en": "ACI-35.030 (JNJ-64042056)",
-      "name_zh": "ACI-35.030",
-      "brand_name": "ACI-35.030",
-      "modality_id": "protein-subunit-vaccine",
-      "therapeutic_area_id": "neuroscience",
-      "indication_en": "Alzheimer's disease (anti-phospho-Tau active immunotherapy)",
-      "indication_zh": "阿尔茨海默病（抗磷酸化Tau主动免疫疗法）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.7,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "AC Immune Clinical Pipeline",
-          "url": "https://www.acimmune.com/pipeline/clinical-trials/"
         }
       ]
     },
@@ -2906,79 +2847,6 @@
       ]
     },
     {
-      "id": "affimed-acimtamig",
-      "company_id": "affimed",
-      "name_en": "Acimtamig (AFM13)",
-      "name_zh": "阿西妥单抗（AFM13）",
-      "brand_name": "AFM13",
-      "modality_id": "bispecific-antibody",
-      "therapeutic_area_id": "hematology",
-      "indication_en": "Relapsed/refractory CD30+ Hodgkin and T-cell lymphoma (with AlloNK)",
-      "indication_zh": "复发/难治CD30阳性霍奇金及T细胞淋巴瘤（联合AlloNK）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.8,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "Acimtamig + AlloNK granted RMAT designation",
-          "url": "https://www.biospace.com/press-releases/affimed-announces-acimtamig-and-allonk-combination-granted-regenerative-medicine-advanced-therapy-rmat-designation-by-the-u-s-food-and-drug-administration-fda"
-        },
-        {
-          "title": "Affimed announces acimtamig INN for AFM13",
-          "url": "https://www.affimed.com/affimed-announces-acimtamig-as-international-nonproprietary-name-for-afm13/"
-        }
-      ]
-    },
-    {
-      "id": "affimed-afm24",
-      "company_id": "affimed",
-      "name_en": "AFM24",
-      "name_zh": "AFM24",
-      "brand_name": "AFM24",
-      "modality_id": "bispecific-antibody",
-      "therapeutic_area_id": "oncology",
-      "indication_en": "EGFR-expressing solid tumors (NSCLC, colorectal, TNBC)",
-      "indication_zh": "EGFR表达实体瘤（非小细胞肺癌、结直肠癌、三阴乳腺癌）",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.74,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "Affimed AFM24 + SNK01 ASCO clinical data",
-          "url": "https://www.affimed.com/affimed-announces-an-asco-breakthrough-poster-presentation-with-clinical-data-of-afm24-in-combination-with-nkgen-biotechs-snk01-nk-cells/"
-        }
-      ]
-    },
-    {
-      "id": "affimed-afm28",
-      "company_id": "affimed",
-      "name_en": "AFM28",
-      "name_zh": "AFM28",
-      "brand_name": "AFM28",
-      "modality_id": "bispecific-antibody",
-      "therapeutic_area_id": "hematology",
-      "indication_en": "CD123+ myeloid malignancies (AML, MDS)",
-      "indication_zh": "CD123阳性髓系恶性肿瘤（急性髓系白血病、骨髓增生异常综合征）",
-      "approval_status": "ph1",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "confidence": 0.72,
-      "last_verified": "2026-06",
-      "sources": [
-        {
-          "title": "Affimed preclinical data on AFM28 and AFM13",
-          "url": "https://www.affimed.com/affimed-shares-preclinical-data-on-innate-cell-engagers-afm28-and-afm13-at-the-63rd-american-society-of-hematology-annual-meeting-and-exposition/"
-        }
-      ]
-    },
-    {
       "id": "xortx-therapeutics-xrx-008",
       "company_id": "xortx-therapeutics",
       "name_en": "Oxypurinol (XRx-008 / XORLO)",
@@ -3539,23 +3407,33 @@
       "company_id": "cerevel-therapeutics",
       "name_en": "Tavapadon",
       "name_zh": "他伐帕酮",
-      "brand_name": "Tavapadon",
+      "brand_name": "Juvmo",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "neuroscience",
-      "indication_en": "Parkinson's disease (D1/D5 partial agonist)",
-      "indication_zh": "帕金森病（D1/D5部分激动剂）",
-      "approval_status": "ph3",
+      "indication_en": "Parkinson’s disease in adults",
+      "indication_zh": "成人帕金森病",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.88,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Cerevel Therapeutics pipeline",
           "url": "https://www.cerevel.com/our-science/"
         }
-      ]
+      ],
+      "inn": "tavapadon",
+      "approval_date_us": "2026-09-25"
     },
     {
       "id": "cerevel-therapeutics-darigabat",
@@ -4356,19 +4234,27 @@
       "id": "arcellx-anito-cel",
       "company_id": "arcellx",
       "name_en": "Anitocabtagene autoleucel",
-      "name_zh": "阿尼托赛-奥托卢赛",
-      "brand_name": "anito-cel",
+      "name_zh": "Anitocabtagene autoleucel",
+      "brand_name": "Zenddmya",
       "modality_id": "car-t",
       "therapeutic_area_id": "hematology",
-      "indication_en": "Relapsed/refractory multiple myeloma",
-      "indication_zh": "复发/难治性多发性骨髓瘤",
-      "approval_status": "filed",
+      "indication_en": "Relapsed or refractory multiple myeloma",
+      "indication_zh": "复发或难治性多发性骨髓瘤",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.95,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-anitocabtagene-autoleucel-relapsed-or-refractory-multiple-myeloma",
+          "title": "FDA · Zenddmya",
+          "label_zh": "Zenddmya · 美国批准记录",
+          "label_en": "FDA · Zenddmya",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Arcellx 8-K FY2026",
           "url": "https://www.sec.gov/Archives/edgar/data/0001786205/000119312526063955/d112937dex991.htm"
@@ -4377,7 +4263,10 @@
           "title": "Kite & Arcellx anito-cel momentum",
           "url": "https://www.gilead.com/news/news-details/2024/kite-and-arcellx-continue-momentum-with-advances-in-anito-cel-multiple-myeloma-program"
         }
-      ]
+      ],
+      "inn": "anitocabtagene autoleucel",
+      "approval_date_us": "2026-12-21",
+      "accelerated_us": true
     },
     {
       "id": "arcellx-aclx-001",
@@ -7730,30 +7619,6 @@
       "last_verified": "2026-06"
     },
     {
-      "id": "adagene-adag-626",
-      "name_zh": "ADAG-626（SAFEbody增强型PD-1抗体）",
-      "name_en": "ADAG-626 (SAFEbody enhanced anti-PD-1)",
-      "brand_name": "ADAG-626 (SAFEbody enhanced anti-PD-1)",
-      "company_id": "adagene",
-      "modality_id": "mab",
-      "therapeutic_area_id": "oncology",
-      "indication_zh": "实体肿瘤",
-      "indication_en": "Solid tumors",
-      "approval_status": "ph1",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "sources": [
-        {
-          "url": "https://www.adagene.com/",
-          "title": "Adagene Corporate Website",
-          "accessed": "2026-06-19"
-        }
-      ],
-      "confidence": 0.6,
-      "last_verified": "2026-06"
-    },
-    {
       "id": "adma-asceniv",
       "name_zh": "ASCENIV（静脉用免疫球蛋白）",
       "name_en": "ASCENIV (Immune Globulin Intravenous, Human - slra 10%)",
@@ -7843,30 +7708,6 @@
         {
           "url": "https://investors.acumenpharm.com/news-releases/news-release-details/acumen-pharmaceuticals-reports-third-quarter-2025-financial",
           "title": "Acumen Pharmaceuticals Q3 2025 Financial Results",
-          "accessed": "2026-06-19"
-        }
-      ],
-      "confidence": 0.6,
-      "last_verified": "2026-06"
-    },
-    {
-      "id": "adaptimmune-tecelra",
-      "name_zh": "afami-cel（TECELRA）",
-      "name_en": "Afami-cel (TECELRA)",
-      "brand_name": "TECELRA",
-      "company_id": "adaptimmune",
-      "modality_id": "car-t",
-      "therapeutic_area_id": "oncology",
-      "indication_zh": "不可切除或转移性滑膜肉瘤（成人HLA-A*02阳性患者）",
-      "indication_en": "Unresectable or metastatic synovial sarcoma (HLA-A*02 positive adults)",
-      "approval_status": "approved",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "sources": [
-        {
-          "url": "https://www.adaptimmune.com/investors-and-media/news-center/press-releases/detail/288/adaptimmune-reports-q2-financial-results-and-provides",
-          "title": "Adaptimmune Q2 2025 Financial Results",
           "accessed": "2026-06-19"
         }
       ],
@@ -8525,17 +8366,33 @@
       "id": "cogt-bezuclastinib",
       "name_zh": "bezuclastinib",
       "name_en": "Bezuclastinib",
-      "brand_name": "Bezuclastinib",
+      "brand_name": "Ekitna",
       "company_id": "cogent-biosciences",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "oncology",
-      "indication_zh": "系统性肥大细胞增多症（SM）；KIT突变胃肠道间质瘤（GIST）",
-      "indication_en": "Systemic mastocytosis (NonAdvSM, AdvSM); KIT-mutant GIST (2L)",
-      "approval_status": "filed",
+      "indication_zh": "晚期胃肠道间质瘤的联合治疗",
+      "indication_en": "Combination therapy for advanced gastrointestinal stromal tumors",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors",
+          "title": "FDA · Ekitna",
+          "label_zh": "Ekitna · 美国批准记录",
+          "label_en": "FDA · Ekitna",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.cogentbio.com/news-releases/news-release-details/cogent-biosciences-announces-fda-acceptance-new-drug-application",
           "title": "Cogent FDA NDA Acceptance – bezuclastinib",
@@ -8543,31 +8400,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
-    },
-    {
-      "id": "bcyc-nuzefatide",
-      "name_zh": "nuzefatide pevedotin",
-      "name_en": "Nuzefatide pevedotin",
-      "brand_name": "Nuzefatide pevedotin",
-      "company_id": "bicycle-therapeutics",
-      "modality_id": "adc",
-      "therapeutic_area_id": "oncology",
-      "indication_zh": "EphA2阳性实体瘤（包括胰腺癌）",
-      "indication_en": "EphA2-positive solid tumors (including metastatic pancreatic cancer)",
-      "approval_status": "ph2",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "north_america",
-      "sources": [
-        {
-          "url": "https://investors.bicycletherapeutics.com/news-releases/news-release-details/bicycle-therapeutics-reports-recent-business-progress-and-4",
-          "title": "Bicycle Therapeutics Q3 2025 Business Progress",
-          "accessed": "2026-06-19"
-        }
-      ],
-      "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "bezuclastinib",
+      "approval_date_us": "2026-11-24"
     },
     {
       "id": "palsonify-paltusotine",
@@ -9437,17 +9272,33 @@
       "id": "zidesamtinib-ros1",
       "name_zh": "齐德沙替尼",
       "name_en": "Zidesamtinib",
-      "brand_name": "Zidesamtinib",
+      "brand_name": "Jideytro",
       "company_id": "nuvalent",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "oncology",
-      "indication_zh": "ROS1阳性晚期非小细胞肺癌（TKI预治疗后）",
-      "indication_en": "TKI pre-treated ROS1-positive advanced non-small cell lung cancer (NSCLC)",
-      "approval_status": "filed",
+      "indication_zh": "经治 ROS1 阳性晚期非小细胞肺癌",
+      "indication_en": "Previously treated, advanced ROS1-positive NSCLC",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-zidesamtinib-ros1-positive-non-small-cell-lung-cancer",
+          "title": "FDA · Jideytro",
+          "label_zh": "Jideytro · 美国批准记录",
+          "label_en": "FDA · Jideytro",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.nuvalent.com/2026-02-26-Nuvalent-Outlines-Recent-Pipeline-Progress,-Reiterates-Key-Anticipated-Milestones,-and-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
           "title": "Nuvalent Full Year 2025 Financial Results",
@@ -9455,23 +9306,41 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "zidesamtinib",
+      "approval_date_us": "2026-07-22"
     },
     {
       "id": "neladalkib-alk",
       "name_zh": "奈达兰克替尼",
       "name_en": "Neladalkib",
-      "brand_name": "Neladalkib",
+      "brand_name": "Nelkarmi",
       "company_id": "nuvalent",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "oncology",
-      "indication_zh": "ALK阳性晚期非小细胞肺癌（TKI预治疗后）",
-      "indication_en": "TKI pre-treated ALK-positive advanced non-small cell lung cancer (NSCLC)",
-      "approval_status": "filed",
+      "indication_zh": "经治 ALK 阳性晚期非小细胞肺癌",
+      "indication_en": "Previously treated, advanced ALK-positive NSCLC",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-neladalkib-previously-treated-locally-advanced-or-metastatic-alk",
+          "title": "FDA · Nelkarmi",
+          "label_zh": "Nelkarmi · 美国批准记录",
+          "label_en": "FDA · Nelkarmi",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.nuvalent.com/2026-02-26-Nuvalent-Outlines-Recent-Pipeline-Progress,-Reiterates-Key-Anticipated-Milestones,-and-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
           "title": "Nuvalent Full Year 2025 Financial Results",
@@ -9479,7 +9348,10 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "neladalkib",
+      "approval_date_us": "2026-11-17",
+      "accelerated_us": true
     },
     {
       "id": "ibtrozi-taletrectinib",
@@ -9797,17 +9669,33 @@
       "id": "rusfertide",
       "name_zh": "鲁斯泛特",
       "name_en": "Rusfertide",
-      "brand_name": "Rusfertide",
+      "brand_name": "Mimrylo",
       "company_id": "protagonist-therapeutics",
       "modality_id": "peptide",
       "therapeutic_area_id": "hematology",
-      "indication_zh": "真性红细胞增多症（PV）",
-      "indication_en": "Polycythemia vera",
-      "approval_status": "filed",
+      "indication_zh": "真性红细胞增多症相关红细胞增多",
+      "indication_en": "Erythrocytosis in polycythemia vera",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-its-kind-polycythemia-vera-rare-blood-disorder",
+          "title": "FDA · Mimrylo",
+          "label_zh": "Mimrylo · 美国批准记录",
+          "label_en": "FDA · Mimrylo",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.protagonist-inc.com/",
           "title": "Protagonist Therapeutics Website",
@@ -9815,23 +9703,49 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "rusfertide",
+      "approval_date_us": "2026-08-28"
     },
     {
-      "id": "icotyde-imetelstat",
-      "name_zh": "ICOTYDE",
-      "name_en": "ICOTYDE (imetelstat)",
-      "brand_name": "ICOTYDE",
+      "id": "icotyde-icotrokinra",
+      "name_zh": "Icotrokinra",
+      "name_en": "Icotrokinra",
+      "brand_name": "Icotyde",
       "company_id": "protagonist-therapeutics",
       "modality_id": "peptide",
       "therapeutic_area_id": "immunology",
-      "indication_zh": "炎症性肠病（IBD，IL-23R靶向口服肽）",
-      "indication_en": "Inflammatory bowel disease (IBD; oral IL-23R blocking peptide)",
-      "approval_status": "filed",
+      "indication_zh": "中重度斑块状银屑病",
+      "indication_en": "Moderate to severe plaque psoriasis",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-icotyde",
+          "title": "FDA · Icotyde",
+          "label_zh": "Icotyde · 美国批准记录",
+          "label_en": "FDA · Icotyde",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.investor.jnj.com/investor-news/news-details/2026/FDA-approval-of-ICOTYDE-icotrokinra-ushers-in-new-era-for-first-line-systemic-treatment-of-plaque-psoriasis-with-a-targeted-oral-peptide/",
+          "title": "Johnson & Johnson · Icotyde",
+          "label_zh": "合作方披露",
+          "label_en": "Johnson & Johnson · Icotyde",
+          "publisher": "Johnson & Johnson",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.protagonist-inc.com/",
           "title": "Protagonist Therapeutics Website",
@@ -9839,7 +9753,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "icotrokinra",
+      "approval_date_us": "2026-03-17"
     },
     {
       "id": "prasinezumab",
@@ -10037,17 +9953,33 @@
       "id": "daraxonrasib",
       "name_zh": "达拉克索拉西布",
       "name_en": "Daraxonrasib",
-      "brand_name": "Daraxonrasib",
+      "brand_name": "Rasonque",
       "company_id": "revolution-medicines",
       "modality_id": "small-molecule",
       "therapeutic_area_id": "oncology",
-      "indication_zh": "RAS突变实体瘤（多选择性RAS(ON)抑制剂）",
-      "indication_en": "RAS-mutant solid tumors (multi-selective RAS(ON) inhibitor)",
-      "approval_status": "ph3",
+      "indication_zh": "转移性胰腺腺癌",
+      "indication_en": "Metastatic pancreatic adenocarcinoma",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma",
+          "title": "FDA · Rasonque",
+          "label_zh": "Rasonque · 美国批准记录",
+          "label_en": "FDA · Rasonque",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.revmed.com/",
           "title": "Revolution Medicines Website",
@@ -10055,7 +9987,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "daraxonrasib",
+      "approval_date_us": "2026-08-26"
     },
     {
       "id": "elironrasib",
@@ -10300,18 +10234,34 @@
     {
       "id": "apitegromab-srrk",
       "name_zh": "apitegromab",
-      "name_en": "apitegromab",
-      "brand_name": "apitegromab",
+      "name_en": "Apitegromab-mstn",
+      "brand_name": "Isembyld",
       "company_id": "scholar-rock",
       "modality_id": "mab",
       "therapeutic_area_id": "rare-disease",
-      "indication_zh": "脊髓性肌萎缩症（SMA），联合标准护理疗法",
-      "indication_en": "Spinal muscular atrophy (SMA) in combination with standard of care therapies",
-      "approval_status": "filed",
+      "indication_zh": "接受 SMN2 靶向治疗的脊髓性肌萎缩症患者",
+      "indication_en": "Spinal muscular atrophy in patients receiving SMN2-targeted treatment",
+      "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/notable-approvals-drugs/fda-approves-first-therapy-target-muscle-loss-spinal-muscular-atrophy",
+          "title": "FDA · Isembyld",
+          "label_zh": "Isembyld · 美国批准记录",
+          "label_en": "FDA · Isembyld",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.scholarrock.com/news-releases/news-release-details/scholar-rock-reports-fourth-quarter-and-full-year-2025-financial",
           "title": "Scholar Rock FY2025 Financial Results",
@@ -10319,7 +10269,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "apitegromab-mstn",
+      "approval_date_us": "2026-09-11"
     },
     {
       "id": "zorevunersen-stok",

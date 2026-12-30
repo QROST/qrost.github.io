@@ -1,11 +1,100 @@
 {
   "deals": [
     {
+      "id": "dizal-astrazeneca-zegfrovy-2026",
+      "deal_type": "license_out",
+      "date": "2026-09-01",
+      "announced_on": "2026-07-14",
+      "parties": [
+        {
+          "company_id": "dizal",
+          "name_zh": "迪哲医药",
+          "name_en": "Dizal",
+          "role": "licensor"
+        },
+        {
+          "company_id": "astrazeneca",
+          "name_zh": "阿斯利康",
+          "name_en": "AstraZeneca",
+          "role": "licensee"
+        }
+      ],
+      "upfront_usd_m": 600,
+      "total_usd_m": 1500,
+      "status": "completed",
+      "asset_zh": "舒沃替尼（Zegfrovy）",
+      "asset_en": "Zegfrovy (sunvozertinib)",
+      "confidence": 0.95,
+      "headline_zh": "迪哲医药与阿斯利康完成舒沃替尼全球许可交易",
+      "headline_en": "Dizal and AstraZeneca complete the Zegfrovy licence",
+      "summary_zh": "阿斯利康获得全球开发与商业化权利。6 亿美元首付款，另有最高 9 亿美元里程碑付款及销售提成。",
+      "summary_en": "AstraZeneca acquired worldwide development and commercial rights. The agreement includes $600 million upfront and up to $900 million in milestones, plus royalties.",
+      "sources": [
+        {
+          "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-completes-agreement-for-zegfrovy.html",
+          "title": "AstraZeneca · transaction closed",
+          "label_zh": "阿斯利康交割公告",
+          "label_en": "AstraZeneca · transaction closed",
+          "publisher": "AstraZeneca",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-licenses-novel-egfr-inhibitor.html",
+          "title": "AstraZeneca · licensing terms",
+          "label_zh": "阿斯利康签约公告",
+          "label_en": "AstraZeneca · licensing terms",
+          "publisher": "AstraZeneca",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "merck-terns-2026",
+      "deal_type": "m_and_a",
+      "date": "2026-05-05",
+      "parties": [
+        {
+          "company_id": "merck-us",
+          "name_zh": "默沙东",
+          "name_en": "Merck & Co.",
+          "role": "acquirer"
+        },
+        {
+          "company_id": "terns-pharmaceuticals",
+          "name_zh": "Terns",
+          "name_en": "Terns Pharmaceuticals",
+          "role": "target"
+        }
+      ],
+      "upfront_usd_m": null,
+      "total_usd_m": null,
+      "status": "completed",
+      "asset_zh": "Terns Pharmaceuticals",
+      "asset_en": "Terns Pharmaceuticals",
+      "confidence": 0.95,
+      "headline_zh": "默沙东完成收购 Terns Pharmaceuticals",
+      "headline_en": "Merck completes its acquisition of Terns Pharmaceuticals",
+      "summary_zh": "每股现金 53 美元，Terns 成为全资子公司并终止在纳斯达克交易。",
+      "summary_en": "The $53-a-share cash tender resulted in Terns becoming a wholly owned subsidiary and ending its Nasdaq listing.",
+      "sources": [
+        {
+          "url": "https://www.merck.com/news/merck-completes-acquisition-of-terns-pharmaceuticals-inc/",
+          "title": "Merck · acquisition completed",
+          "label_zh": "默沙东交割公告",
+          "label_en": "Merck · acquisition completed",
+          "publisher": "Merck",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "bigpharma-mna-2024-2026-gsk-nuvalent",
       "deal_type": "m_and_a",
-      "date": "2026-06",
-      "headline_zh": "GSK以106亿美元宣布收购Nuvalent，获取下一代ALK/ROS1抑制剂强化非小细胞肺癌管线",
-      "headline_en": "GSK announces $10.6B acquisition of Nuvalent, securing next-gen ALK/ROS1 inhibitors for NSCLC",
+      "date": "2026-07-15",
+      "headline_zh": "GSK 完成收购 Nuvalent，股权价值约 106 亿美元",
+      "headline_en": "GSK acquires Nuvalent for approximately $10.6 billion in equity value",
       "parties": [
         {
           "company_id": "gsk",
@@ -14,7 +103,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "nuvalent",
           "name_zh": "Nuvalent",
           "name_en": "Nuvalent Inc.",
           "role": "target"
@@ -25,13 +114,29 @@
       "modality_zh": "小分子靶向药（下一代激酶抑制剂）",
       "modality_en": "Small molecule targeted therapy (next-gen kinase inhibitors)",
       "therapeutic_area": "Oncology (NSCLC)",
-      "upfront_usd_m": 10600,
+      "upfront_usd_m": null,
       "total_usd_m": 10600,
-      "status": "announced",
-      "summary_zh": "2026年6月9日，GSK宣布以每股124美元现金（股权总价106亿美元，扣除现金后净投入约94亿美元）收购Nuvalent，预计2026年第三季度完成。Nuvalent开发的neladalkib（ALK抑制剂）和zidesamtinib（ROS1抑制剂）均为下一代高度选择性激酶抑制剂，正在接受FDA审评，有望克服现有ALK/ROS1抑制剂的耐药问题，此次交易为GSK史上最大规模并购之一。",
-      "summary_en": "On June 9, 2026, GSK announced definitive agreement to acquire Nuvalent for $124 per share in cash, total equity value $10.6B (net of cash ~$9.4B). Transaction expected to close Q3 2026. Nuvalent's neladalkib (ALK inhibitor) and zidesamtinib (ROS1 inhibitor) are next-gen, highly selective kinase inhibitors under FDA review, designed to overcome resistance to current ALK/ROS1 inhibitors in NSCLC. This is among GSK's largest acquisitions ever, marking a significant oncology push.",
+      "status": "completed",
+      "summary_zh": "交易于 2026 年 6 月 9 日签约，7 月 15 日公告交割。Nuvalent 进入 GSK 集团。",
+      "summary_en": "The parties signed on 9 June. GSK announced completion on 15 July 2026.",
       "confidence": 0.97,
       "sources": [
+        {
+          "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-completes-acquisition-of-nuvalent-inc",
+          "title": "Acquisition of Nuvalent completed",
+          "label_zh": "GSK 完成交割",
+          "label_en": "Acquisition of Nuvalent completed",
+          "publisher": "GSK",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526304126/d52896d8k.htm",
+          "title": "Merger filing and delisting",
+          "label_zh": "退市申报",
+          "label_en": "Merger filing and delisting",
+          "publisher": "SEC",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "GSK官方新闻稿——收购公告",
           "label_en": "GSK Press Release – Acquisition Announcement",
@@ -50,14 +155,16 @@
           "publisher": "PharmExec",
           "url": "https://www.pharmexec.com/view/gsk-enters-10-billion-agreement-acquire-nuvalent-inc"
         }
-      ]
+      ],
+      "announced_on": "2026-06-09",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "cn-bispecific-other-hengrui-bms-strategic-2026",
       "deal_type": "collaboration",
       "date": "2026-05",
-      "headline_zh": "恒瑞医药与百时美施贵宝签署15.2亿美元战略联盟，13项肿瘤/血液/免疫管线双向授权",
-      "headline_en": "Hengrui and Bristol Myers Squibb forge $15.2B strategic alliance across 13 oncology, hematology, and immunology programs",
+      "headline_zh": "恒瑞医药与百时美施贵宝签署合作协议，潜在总额约 152 亿美元",
+      "headline_en": "Bristol Myers Squibb and Hengrui sign agreements worth up to about $15.2 billion",
       "parties": [
         {
           "company_id": "hengrui",
@@ -79,11 +186,27 @@
       "therapeutic_area": "Oncology, Hematology, Immunology",
       "upfront_usd_m": 600,
       "total_usd_m": 15200,
-      "summary_zh": "2026年5月，恒瑞医药与百时美施贵宝宣布签署覆盖13个早期研发项目的全球战略合作协议，潜在总价值高达约152亿美元。BMS获得恒瑞4个肿瘤/血液资产在大中华区以外的全球独家权利；恒瑞则获得BMS 4个免疫资产在大中华区的独家权利；双方另共同发现和开发5个创新资产。BMS前期支付6亿美元（含2027年1.75亿美元及2028年最高1.75亿美元的周年付款），恒瑞负责早期临床开发至概念验证。",
-      "summary_en": "In May 2026, Hengrui Pharma and Bristol Myers Squibb announced a global strategic collaboration and license agreements covering 13 early-stage programs in oncology, hematology, and immunology with potential total value of approximately $15.2B. BMS receives exclusive global rights (ex-mainland China, Hong Kong, Macau) to 4 Hengrui oncology/hematology assets; Hengrui receives exclusive rights in Greater China to 4 BMS immunology assets; both parties will jointly discover and develop 5 novel assets. BMS pays $600M upfront plus $175M at first anniversary (2027) and up to $175M at second anniversary (2028). Hengrui leads early clinical development through proof-of-concept.",
+      "summary_zh": "首付款为 6 亿美元。总额以多个项目行权及里程碑达成为条件。",
+      "summary_en": "The agreements include $600 million upfront. The headline amount depends on options being exercised and milestones being met.",
       "status": "announced",
       "confidence": 0.97,
       "sources": [
+        {
+          "url": "https://www.hengrui.com/media/detail-987.html",
+          "title": "Hengrui announcement",
+          "label_zh": "恒瑞医药公告",
+          "label_en": "Hengrui announcement",
+          "publisher": "恒瑞医药",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-and-Hengrui-Pharma-Announce-Strategic-Agreements-to-Advance-Innovative-Medicines-Across-Oncology-Hematology-and-Immunology-2026-EbQpaI6Zdc/default.aspx",
+          "title": "Terms of the agreement",
+          "label_zh": "百时美施贵宝公告",
+          "label_en": "Terms of the agreement",
+          "publisher": "BMS",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "恒瑞-BMS官方新闻稿（2026年5月）",
           "label_en": "Hengrui-BMS official press release",
@@ -102,7 +225,8 @@
           "publisher": "FierceBiotech",
           "url": "https://www.fiercebiotech.com/biotech/bms-inks-15b-biobuck-deal-bag-hengrui-assets-tap-chinas-rd-speed"
         }
-      ]
+      ],
+      "last_verified": "2026-12-30"
     },
     {
       "id": "recent-2025-2026-licenseout-innovent-pfizer-12programs",
@@ -199,9 +323,9 @@
     {
       "id": "bigpharma-mna-2024-2026-gilead-arcellx",
       "deal_type": "m_and_a",
-      "date": "2026-02",
-      "headline_zh": "吉利德以78亿美元完成收购Arcellx，全面掌控多发性骨髓瘤BCMA CAR-T疗法anito-cel",
-      "headline_en": "Gilead completes $7.8B acquisition of Arcellx, gaining full control of anito-cel BCMA CAR-T for multiple myeloma",
+      "date": "2026-04-28",
+      "headline_zh": "吉利德完成收购 Arcellx，交割时隐含股权价值约 78 亿美元",
+      "headline_en": "Gilead closes Arcellx acquisition at approximately $7.8 billion in implied equity value",
       "parties": [
         {
           "company_id": "gilead",
@@ -210,7 +334,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "arcellx",
           "name_zh": "Arcellx",
           "name_en": "Arcellx Inc.",
           "role": "target"
@@ -221,13 +345,29 @@
       "modality_zh": "CAR-T细胞治疗",
       "modality_en": "CAR T-cell therapy",
       "therapeutic_area": "Oncology / Hematology (Multiple Myeloma)",
-      "upfront_usd_m": 7410,
+      "upfront_usd_m": null,
       "total_usd_m": 7800,
       "status": "completed",
-      "summary_zh": "2026年2月23日，吉利德宣布以每股115美元现金加每股5美元CVR（全球anito-cel销售额2029年底前达60亿美元触发）的方式收购Arcellx，隐含股权总价约78亿美元。交易于2026年4月28日完成。吉利德旗下Kite此前已与Arcellx联合开发anito-cel，本次收购将合作转为全资拥有，anito-cel BLA已获FDA受理，PDUFA日期为2026年12月23日。",
-      "summary_en": "On February 23, 2026, Gilead announced definitive agreement to acquire Arcellx for $115 per share in cash plus one $5 CVR per share (payable if global anito-cel sales reach $6B by end of 2029), implying ~$7.8B total equity value. The deal closed April 28, 2026. Gilead's Kite had co-developed anito-cel with Arcellx under a prior collaboration; the acquisition converts the partnership into full ownership. Anito-cel BLA has been accepted by FDA with a PDUFA date of December 23, 2026.",
+      "summary_zh": "2026 年 2 月签约，4 月 28 日完成。每股现金 115 美元，另有每股 5 美元或有价值权。",
+      "summary_en": "The agreement was announced in February and closed on 28 April 2026. Consideration included $115 in cash and one contingent value right of $5 per share.",
       "confidence": 0.97,
       "sources": [
+        {
+          "url": "https://www.gilead.com/news/news-details/2026/gilead-sciences-completes-acquisition-of-arcellx-ahead-of-potential-commercial-launch-of-anito-cel",
+          "title": "Completion announcement",
+          "label_zh": "吉利德交割公告",
+          "label_en": "Completion announcement",
+          "publisher": "Gilead",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926049870/tm2612748d3_ex99-a5g.htm",
+          "title": "Closing release filed with SEC",
+          "label_zh": "美国证券交易委员会存档",
+          "label_en": "Closing release filed with SEC",
+          "publisher": "SEC",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "吉利德官方新闻稿——收购公告",
           "label_en": "Gilead Press Release – Acquisition Announcement",
@@ -252,7 +392,9 @@
           "publisher": "BioPharma Dive",
           "url": "https://www.biopharmadive.com/news/gilead-arcellx-acquire-multiple-myeloma-cell-therapy-anito-cel/812798/"
         }
-      ]
+      ],
+      "announced_on": "2026-02",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "cn-glp1-metabolic-sciwind-pfizer-china-2026",
@@ -304,11 +446,11 @@
       "id": "cn-adc-licenseout-medilink-roche-yl201",
       "deal_type": "license_out",
       "date": "2026-01",
-      "headline_zh": "宜联生物将B7-H3 ADC（YL201）授权罗氏，首付5.7亿美元",
-      "headline_en": "MediLink Therapeutics licenses B7-H3 ADC (YL201) to Roche for $570M upfront",
+      "headline_zh": "宜联生物向罗氏授权 YL201，首付款与近期里程碑款合计 5.7 亿美元",
+      "headline_en": "MediLink licenses YL201 to Roche, with $570 million upfront and near-term milestones combined",
       "parties": [
         {
-          "company_id": "lepu-biopharma",
+          "company_id": "medilink-therapeutics",
           "name_zh": "宜联生物（苏州宜联生物医药）",
           "name_en": "MediLink Therapeutics (Yilian Bio)",
           "role": "licensor"
@@ -325,13 +467,21 @@
       "modality_zh": "抗体偶联药物（ADC），TMALIN平台",
       "modality_en": "Antibody-Drug Conjugate (ADC), TMALIN platform",
       "therapeutic_area": "Oncology (SCLC, nasopharyngeal carcinoma, esophageal SCC, solid tumors)",
-      "upfront_usd_m": 570,
+      "upfront_usd_m": null,
       "total_usd_m": null,
       "status": "announced",
-      "summary_zh": "2026年1月，宜联生物与罗氏再次签署全球独家许可协议，罗氏获得YL201（B7-H3靶向ADC，基于TMALIN平台）大中华区以外的全球独家开发、生产及商业化权利。首付款5.7亿美元，另有近期里程碑付款及后续开发、注册、商业化里程碑与梯度销售提成。YL201已获FDA突破性疗法认定（SCLC），在中国进入小细胞肺癌和鼻咽癌III期注册临床。",
-      "summary_en": "In January 2026, MediLink Therapeutics (宜联生物) signed a second global exclusive license with Roche for YL201, a B7-H3-targeting ADC built on the TMALIN platform. Roche pays $570M upfront plus near-term milestone payments, with additional development, regulatory, and commercial milestones plus tiered royalties (ex-Greater China). YL201 has received FDA Breakthrough Therapy Designation for SCLC and is in Phase III registration trials in China for SCLC and nasopharyngeal carcinoma.",
+      "summary_zh": "公布金额含近期里程碑付款，首付款未单独列出。",
+      "summary_en": "The disclosed amount includes early milestones. No separate upfront amount was provided.",
       "confidence": 0.95,
       "sources": [
+        {
+          "url": "https://www.medilinkthera.com/news-details/52",
+          "title": "MediLink licensing announcement",
+          "label_zh": "宜联生物合作公告",
+          "label_en": "MediLink licensing announcement",
+          "publisher": "MediLink",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "药时代：宜联生物B7H3 ADC授权罗氏（2026年1月）",
           "label_en": "DrugTimes: MediLink B7H3 ADC licensed to Roche (January 2026)",
@@ -350,7 +500,9 @@
           "publisher": "聚焦大分子 BigMoleculeWatch CN",
           "url": "https://www.bigmoleculewatch.cn/2026/02/02/%E5%AE%9C%E8%81%94%E7%94%9F%E7%89%A9%E4%B8%8E%E7%BD%97%E6%B0%8F%E7%AD%BE%E7%BD%B2-yl201-%E5%85%A8%E7%90%83%E7%8B%AC%E5%AE%B6%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE/"
         }
-      ]
+      ],
+      "upfront_plus_near_term_usd_m": 570,
+      "last_verified": "2026-12-30"
     },
     {
       "id": "recent-2025-2026-licenseout-rongchang-abbvie-rc148",
@@ -810,7 +962,7 @@
       "headline_en": "The United Laboratories Out-Licenses GLP-1/GIP/GCG Triple Agonist UBT251 to Novo Nordisk for up to $2B",
       "parties": [
         {
-          "company_id": null,
+          "company_id": "united-laboratories",
           "name_zh": "联邦制药国际控股有限公司",
           "name_en": "The United Laboratories International Holdings",
           "role": "licensor"
@@ -914,7 +1066,7 @@
           "role": "licensor"
         },
         {
-          "company_id": null,
+          "company_id": "dr-reddys",
           "name_zh": "Dr. Reddy's实验室（印度跨国制药公司）",
           "name_en": "Dr. Reddy's Laboratories Ltd.",
           "role": "licensee"
@@ -1255,7 +1407,7 @@
     {
       "id": "bigpharma-mna-2022-2024-abbvie-cerevel",
       "deal_type": "m_and_a",
-      "date": "2024-08",
+      "date": "2024-08-01",
       "headline_zh": "艾伯维87亿美元收购Cerevel Therapeutics，布局神经科学管线",
       "headline_en": "AbbVie Acquires Cerevel Therapeutics for $8.7 Billion to Strengthen Neuroscience Pipeline",
       "parties": [
@@ -1266,7 +1418,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "cerevel-therapeutics",
           "name_zh": "Cerevel Therapeutics",
           "name_en": "Cerevel Therapeutics Holdings, Inc.",
           "role": "target"
@@ -1277,13 +1429,21 @@
       "modality_zh": "小分子（选择性毒蕈碱受体激动剂/多巴胺受体部分激动剂）",
       "modality_en": "Small molecule (selective muscarinic agonist / dopamine D1/D5 partial agonist)",
       "therapeutic_area": "Neuroscience / Psychiatry / Neurology",
-      "upfront_usd_m": 8700,
+      "upfront_usd_m": null,
       "total_usd_m": 8700,
       "status": "completed",
       "summary_zh": "艾伯维于2023年12月6日宣布、2024年8月1日完成对Cerevel Therapeutics的全现金收购，每股45美元（较停牌前溢价73%），总交易额约87亿美元。Cerevel的核心资产emraclidine是一种选择性M4受体正变构调节剂，有望成为精神分裂症差异化疗法；tavapadon正处于帕金森病III期临床研究。此次并购是艾伯维为应对Humira专利到期冲击而推进管线多元化的关键举措。",
       "summary_en": "AbbVie announced December 6, 2023 and completed August 1, 2024 the all-cash acquisition of Cerevel Therapeutics at $45 per share (73% premium, ~$8.7 billion). Cerevel's lead asset emraclidine is a selective M4 positive allosteric modulator for schizophrenia; tavapadon is in Phase III for Parkinson's disease. The deal is central to AbbVie's pipeline diversification strategy post-Humira LOE.",
       "confidence": 0.98,
       "sources": [
+        {
+          "url": "https://news.abbvie.com/2024-08-01-AbbVie-Completes-Acquisition-of-Cerevel-Therapeutics",
+          "title": "Acquisition completed",
+          "label_zh": "收购交割",
+          "label_en": "Acquisition completed",
+          "publisher": "AbbVie Inc.",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "艾伯维官方新闻稿：宣布收购Cerevel",
           "label_en": "AbbVie Press Release: AbbVie to Acquire Cerevel Therapeutics",
@@ -1318,7 +1478,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "tasly",
           "name_zh": "天士力医药集团股份有限公司",
           "name_en": "Tasly Pharmaceutical Group",
           "role": "target"
@@ -1572,7 +1732,7 @@
           "role": "licensor"
         },
         {
-          "company_id": null,
+          "company_id": "kailera-therapeutics",
           "name_zh": "Kailera Therapeutics（原Hercules CM NewCo）",
           "name_en": "Kailera Therapeutics (formerly Hercules CM NewCo)",
           "role": "licensee"
@@ -1671,7 +1831,7 @@
     {
       "id": "bigpharma-mna-2022-2024-bms-karuna",
       "deal_type": "m_and_a",
-      "date": "2024-03",
+      "date": "2024-03-18",
       "headline_zh": "百时美施贵宝140亿美元收购Karuna Therapeutics，获取精神分裂症创新药KarXT",
       "headline_en": "BMS Acquires Karuna Therapeutics for $14 Billion, Adding Novel Schizophrenia Drug KarXT",
       "parties": [
@@ -1682,7 +1842,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "karuna-therapeutics",
           "name_zh": "Karuna Therapeutics",
           "name_en": "Karuna Therapeutics, Inc.",
           "role": "target"
@@ -1693,13 +1853,21 @@
       "modality_zh": "小分子（毒蕈碱受体激动剂联合抗胆碱能药物）",
       "modality_en": "Small molecule (muscarinic agonist + anticholinergic combination)",
       "therapeutic_area": "Neuroscience / Psychiatry",
-      "upfront_usd_m": 14000,
+      "upfront_usd_m": null,
       "total_usd_m": 14000,
       "status": "completed",
       "summary_zh": "百时美施贵宝于2023年12月22日宣布、2024年3月18日完成对Karuna Therapeutics的全现金收购，每股330美元，总交易额约140亿美元（扣除现金净额约127亿美元）。核心资产KarXT是全球首个以毒蕈碱受体为靶点的精神分裂症疗法，具备差异化的疗效和安全性，已于2024年9月获FDA批准。",
       "summary_en": "BMS announced December 22, 2023 and completed March 18, 2024 the all-cash acquisition of Karuna Therapeutics at $330 per share (~$14 billion; ~$12.7 billion net of cash). Key asset KarXT is the first muscarinic-based antipsychotic with a differentiated efficacy and safety profile, subsequently FDA-approved in September 2024 for schizophrenia.",
       "confidence": 0.99,
       "sources": [
+        {
+          "url": "https://investors.bms.com/iframes/press-releases/press-release-details/2024/Bristol-Myers-Squibb-Completes-Acquisition-of-Karuna-Therapeutics-Strengthening-Neuroscience-Portfolio/default.aspx",
+          "title": "Acquisition completed",
+          "label_zh": "收购交割",
+          "label_en": "Acquisition completed",
+          "publisher": "Bristol Myers Squibb",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "百时美施贵宝官方新闻稿：完成收购Karuna",
           "label_en": "BMS Press Release: Bristol Myers Squibb Completes Acquisition of Karuna Therapeutics",
@@ -1827,60 +1995,96 @@
     {
       "id": "bigpharma-mna-2024-2026-novo-catalent",
       "deal_type": "m_and_a",
-      "date": "2024-02",
-      "headline_zh": "诺和控股以165亿美元完成收购Catalent，诺和诺德随后以110亿美元接手三处填充灌装工厂",
-      "headline_en": "Novo Holdings completes $16.5B acquisition of Catalent; Novo Nordisk acquires three fill-finish sites for $11B",
+      "date": "2024-12-18",
+      "headline_zh": "诺和控股完成康泰伦特私有化，企业价值约 165 亿美元",
+      "headline_en": "Novo Holdings takes Catalent private at about $16.5B enterprise value",
       "parties": [
         {
-          "company_id": "novo-nordisk",
-          "name_zh": "诺和诺德（及诺和控股）",
-          "name_en": "Novo Nordisk / Novo Holdings",
+          "company_id": "novo-holdings",
+          "name_en": "Novo Holdings A/S",
+          "name_zh": "诺和控股",
           "role": "acquirer"
         },
         {
-          "company_id": null,
-          "name_zh": "Catalent制药解决方案",
-          "name_en": "Catalent Inc.",
+          "company_id": "catalent",
+          "name_en": "Catalent, Inc.",
+          "name_zh": "康泰伦特",
           "role": "target"
         }
       ],
-      "asset_zh": "Catalent全球CMO平台（诺和诺德直接购入意大利阿纳尼、美国布卢明顿、比利时布鲁塞尔三处无菌填充灌装工厂）",
-      "asset_en": "Catalent global CMO platform; Novo Nordisk directly acquires three sterile fill-finish sites (Anagni IT, Bloomington US, Brussels BE)",
+      "asset_zh": "康泰伦特公司",
+      "asset_en": "Catalent, Inc.",
       "modality_zh": "CDMO制造平台",
       "modality_en": "CDMO manufacturing platform",
       "therapeutic_area": "Manufacturing / Supply Chain (GLP-1 capacity expansion)",
-      "upfront_usd_m": 16500,
+      "upfront_usd_m": null,
       "total_usd_m": 16500,
       "status": "completed",
-      "summary_zh": "2024年2月5日，诺和控股（诺和诺德母公司）宣布以每股63.50美元现金（企业总价约165亿美元）收购合同制造巨头Catalent；2024年12月18日完成交割。随后，诺和诺德以约110亿美元从诺和控股购入其中三处专业无菌填充灌装工厂（意大利阿纳尼、美国布卢明顿、比利时布鲁塞尔），以扩大GLP-1药物（司美格鲁肽）的全球产能。",
-      "summary_en": "On Feb 5, 2024, Novo Holdings (parent of Novo Nordisk) announced an all-cash acquisition of contract manufacturing giant Catalent at $63.50 per share, enterprise value ~$16.5B. The deal closed December 18, 2024. Novo Nordisk subsequently acquired three specialized sterile fill-finish sites (Anagni Italy, Bloomington USA, Brussels Belgium) from Novo Holdings for ~$11B, directly expanding GLP-1 (semaglutide) global manufacturing capacity.",
+      "summary_zh": "2024 年 2 月签约，12 月完成现金收购。康泰伦特停止在纽约证券交易所交易。三座工厂转让另计。",
+      "summary_en": "Announced in February and closed in December 2024. Trading in Catalent shares ceased on the NYSE. The three-site transfer is recorded separately.",
       "confidence": 0.97,
       "sources": [
         {
-          "label_zh": "诺和诺德官方公告",
-          "label_en": "Novo Nordisk Official Announcement",
-          "publisher": "Novo Nordisk",
-          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=167017"
-        },
-        {
-          "label_zh": "Catalent官网——交易完成公告",
-          "label_en": "Catalent – Acquisition Completion Announcement",
+          "url": "https://www.catalent.com/news/novo-holdings-completes-acquisition-of-catalent",
+          "title": "Catalent · Closing announcement and delisting",
+          "label_zh": "收购完成和退市",
+          "label_en": "Closing announcement and delisting",
           "publisher": "Catalent",
-          "url": "https://www.catalent.com/catalent-news/novo-holdings-completes-acquisition-of-catalent/"
-        },
-        {
-          "label_zh": "Pharmaceutical Technology报道",
-          "label_en": "Pharmaceutical Technology Coverage",
-          "publisher": "Pharmaceutical Technology",
-          "url": "https://www.pharmaceutical-technology.com/news/novo-holdings-catalent-16-5bn/"
-        },
-        {
-          "label_zh": "Goodwin律所交易公告",
-          "label_en": "Goodwin Law Firm Deal Announcement",
-          "publisher": "Goodwin",
-          "url": "https://www.goodwinlaw.com/en/news-and-events/news/2024/12/announcements-privateequity-ma-novo-holdings-to-acquire-catalent"
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "novo-nordisk-fill-finish-2024",
+      "deal_type": "m_and_a",
+      "date": "2024-12-18",
+      "headline_zh": "诺和诺德从诺和控股购入三座无菌灌装工厂",
+      "headline_en": "Novo Nordisk acquires three fill-finish sites from Novo Holdings",
+      "parties": [
+        {
+          "company_id": "novo-nordisk",
+          "name_en": "Novo Nordisk A/S",
+          "name_zh": "诺和诺德",
+          "role": "acquirer"
+        },
+        {
+          "company_id": "novo-holdings",
+          "name_en": "Novo Holdings A/S",
+          "name_zh": "诺和控股",
+          "role": "seller"
+        }
+      ],
+      "asset_zh": "布卢明顿（美国）、阿纳尼（意大利）、布鲁塞尔（比利时）三座灌装工厂",
+      "asset_en": "Fill-finish sites in Bloomington, Indiana, Anagni, Italy, and Brussels, Belgium",
+      "modality_zh": "生产设施",
+      "modality_en": "Manufacturing sites",
+      "therapeutic_area": "Manufacturing / Supply Chain (GLP-1 capacity expansion)",
+      "upfront_usd_m": null,
+      "total_usd_m": 11723,
+      "status": "completed",
+      "summary_zh": "诺和诺德 2025 年报列明，2024 年转让的现金对价为 117.23 亿美元。这笔集团内交割与康泰伦特私有化分别披露，金额不宜相加。",
+      "summary_en": "Novo Nordisk reported $11.723B cash consideration transferred in 2024. The related-party payment should not be added to the Catalent enterprise value.",
+      "confidence": 0.97,
+      "sources": [
+        {
+          "url": "https://www.novonordisk.com/content/dam/nncorp/global/en/investors/irmaterial/annual_report/2026/novo-nordisk-annual-report-2025.pdf#page=110",
+          "title": "Novo Nordisk · Annual report 2025 · cash consideration",
+          "label_zh": "2025 年报 · 工厂收购对价",
+          "label_en": "Annual report 2025 · cash consideration",
+          "publisher": "Novo Nordisk",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=915081",
+          "title": "Novo Nordisk · Acquisition of three sites",
+          "label_zh": "三座工厂交割",
+          "label_en": "Acquisition of three sites",
+          "publisher": "Novo Nordisk",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
     },
     {
       "id": "bigpharma-mna-2022-2024-bms-mirati",
@@ -1931,9 +2135,9 @@
     {
       "id": "bigpharma-mna-2022-2024-astrazeneca-gracell",
       "deal_type": "m_and_a",
-      "date": "2024-01",
-      "headline_zh": "阿斯利康12亿美元收购中国CAR-T企业Gracell Biotechnologies",
-      "headline_en": "AstraZeneca Acquires Chinese CAR-T Biotech Gracell Biotechnologies for $1.2 Billion",
+      "date": "2024-02-22",
+      "headline_zh": "阿斯利康完成收购亘喜生物",
+      "headline_en": "AstraZeneca closes its acquisition of Gracell",
       "parties": [
         {
           "company_id": "astrazeneca",
@@ -1942,7 +2146,7 @@
           "role": "acquirer"
         },
         {
-          "company_id": null,
+          "company_id": "gracell-biotechnologies",
           "name_zh": "Gracell生物科技",
           "name_en": "Gracell Biotechnologies Inc.",
           "role": "target"
@@ -1956,15 +2160,41 @@
       "upfront_usd_m": 1000,
       "total_usd_m": 1200,
       "status": "completed",
-      "summary_zh": "阿斯利康于2023年12月宣布、2024年第一季度完成对Gracell生物科技的收购，首付款约10亿美元（每ADS 10美元），附0.3美元/股或有价值权，总对价约12亿美元，较停牌前溢价62%。Gracell是中国领先的CAR-T企业，核心资产GC012F是首个进入临床的CD19/BCMA双靶点CAR-T，在多发性骨髓瘤和SLE等自身免疫疾病中显示出突破性早期数据。",
-      "summary_en": "AstraZeneca announced December 2023 and completed the acquisition in Q1 2024 of Gracell Biotechnologies at $10 per ADS cash plus a CVR of up to $1.50 per ADS (total ~$1.2 billion, 62% premium). Gracell's flagship GC012F is the first CD19/BCMA dual-target CAR-T in clinical trials, showing breakthrough early data in multiple myeloma and SLE.",
+      "summary_zh": "交易于 2023 年 12 月宣布，2024 年 2 月 22 日交割。约 10 亿美元现金对价，另有或有价值权。",
+      "summary_en": "The December 2023 agreement closed on 22 February 2024. It included about $1 billion in cash and contingent value rights.",
       "confidence": 0.98,
       "sources": [
         {
-          "label_zh": "阿斯利康官方新闻稿：收购Gracell",
-          "label_en": "AstraZeneca Press Release: AstraZeneca to Acquire Gracell",
+          "url": "https://www.astrazeneca.com/media-centre/press-releases/2024/acquisition-of-gracell-completed.html",
+          "title": "Acquisition completed",
+          "label_zh": "收购交割",
+          "label_en": "Acquisition completed",
+          "publisher": "AstraZeneca",
+          "accessed": "2026-12-30"
+        },
+        {
+          "label_zh": "亘喜生物IR – 阿斯利康拟收购亘喜公告（2023年12月26日）",
+          "label_en": "Gracell IR – Gracell to be Acquired by AstraZeneca Press Release (Dec 26, 2023)",
+          "publisher": "GlobeNewswire / Gracell Biotechnologies",
+          "url": "https://www.globenewswire.com/news-release/2023/12/26/2801029/0/en/Gracell-Biotechnologies-to-be-acquired-by-AstraZeneca-furthering-cell-therapy-ambition-across-oncology-and-autoimmune-diseases.html"
+        },
+        {
+          "label_zh": "阿斯利康官网 – 宣布收购亘喜生物（2023年12月）",
+          "label_en": "AstraZeneca – AstraZeneca to Acquire Gracell Press Release",
           "publisher": "AstraZeneca",
           "url": "https://www.astrazeneca.com/media-centre/press-releases/2023/astrazeneca-to-acquire-gracell-furthering-cell-therapy-ambition-across-oncology-and-autoimmune-diseases.html"
+        },
+        {
+          "label_zh": "阿斯利康官网 – 收购亘喜完成公告（2024年2月22日）",
+          "label_en": "AstraZeneca – Acquisition of Gracell Completed (Feb 22, 2024)",
+          "publisher": "AstraZeneca",
+          "url": "https://www.astrazeneca.com/media-centre/press-releases/2024/acquisition-of-gracell-completed.html"
+        },
+        {
+          "label_zh": "Cooley律所 – 亘喜生物以最高约12亿美元被阿斯利康收购",
+          "label_en": "Cooley – Gracell Biotechnologies to be Acquired by AstraZeneca for Up to ~$1.2 Billion",
+          "publisher": "Cooley LLP",
+          "url": "https://www.cooley.com/news/coverage/2023/2023-12-26-gracell-biotechnologies-to-be-acquired-by-astrazeneca-for-up-to-approximately-1-2-billion"
         },
         {
           "label_zh": "Gracell IR：被阿斯利康收购公告",
@@ -1978,7 +2208,9 @@
           "publisher": "BioPharm International",
           "url": "https://www.biopharminternational.com/view/astrazeneca-poised-to-acquire-cell-therapy-developer-gracell-in-deal-valued-at-1-2-billion"
         }
-      ]
+      ],
+      "announced_on": "2023-12-26",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "bigpharma-mna-2024-2026-jnj-ambrx",
@@ -2036,11 +2268,11 @@
       "id": "cn-adc-licenseout-medilink-roche-yl211",
       "deal_type": "license_out",
       "date": "2024-01",
-      "headline_zh": "宜联生物将c-MET ADC（YL211）授权罗氏，首付5000万美元、潜在总额超10亿美元",
-      "headline_en": "MediLink Therapeutics licenses c-MET ADC (YL211) to Roche for $50M upfront, up to ~$1B+",
+      "headline_zh": "宜联生物向罗氏授权 YL211，首付款与近期里程碑款合计 0.5 亿美元",
+      "headline_en": "MediLink licenses YL211 to Roche, with $50 million upfront and near-term milestones combined",
       "parties": [
         {
-          "company_id": "lepu-biopharma",
+          "company_id": "medilink-therapeutics",
           "name_zh": "宜联生物（苏州宜联生物医药）",
           "name_en": "MediLink Therapeutics (Yilian Bio)",
           "role": "licensor"
@@ -2057,13 +2289,21 @@
       "modality_zh": "抗体偶联药物（ADC），TMALIN平台",
       "modality_en": "Antibody-Drug Conjugate (ADC), TMALIN platform",
       "therapeutic_area": "Oncology (solid tumors)",
-      "upfront_usd_m": 50,
-      "total_usd_m": 1050,
+      "upfront_usd_m": null,
+      "total_usd_m": null,
       "status": "completed",
-      "summary_zh": "2024年1月2日，宜联生物与罗氏达成全球独家许可合作协议，罗氏获得YL211（c-MET靶向ADC，基于TMALIN平台）的全球独家开发、生产及商业化权利（大中华区除外）。罗氏支付5000万美元首付及近期里程碑款，另可触发约10亿美元开发、注册及商业化里程碑，加上销售提成。",
-      "summary_en": "On January 2, 2024, MediLink Therapeutics (宜联生物) and Roche signed a global exclusive license agreement for YL211, a c-MET-targeting ADC based on the TMALIN platform. Roche paid $50M upfront and near-term milestones, with approximately $1B in additional development, registration, and commercialization milestones plus tiered royalties on global net sales (ex-Greater China).",
+      "summary_zh": "公布金额含近期里程碑付款，首付款未单独列出。",
+      "summary_en": "The disclosed amount includes early milestones. No separate upfront amount was provided.",
       "confidence": 0.96,
       "sources": [
+        {
+          "url": "https://medilinkthera.com/news-details/32",
+          "title": "MediLink licensing announcement",
+          "label_zh": "宜联生物合作公告",
+          "label_en": "MediLink licensing announcement",
+          "publisher": "MediLink",
+          "accessed": "2026-12-30"
+        },
         {
           "label_zh": "罗氏（中国）官网：宜联生物与罗氏达成全球独家许可协议",
           "label_en": "Roche China official announcement: MediLink and Roche sign global exclusive license agreement",
@@ -2076,7 +2316,9 @@
           "publisher": "医药魔方 PharmCube",
           "url": "https://bydrug.pharmcube.com/news/detail/7f8202ebff07704fa2aace8361c164f9"
         }
-      ]
+      ],
+      "upfront_plus_near_term_usd_m": 50,
+      "last_verified": "2026-12-30"
     },
     {
       "id": "bigpharma-mna-2022-2024-pfizer-seagen",
@@ -2179,64 +2421,6 @@
           "label_en": "BMS investor relations: transaction completion announcement",
           "publisher": "Bristol Myers Squibb",
           "url": "https://www.bms.com/investors/global-strategic-license-and-collaboration-agreement-with-systimmune.html"
-        }
-      ]
-    },
-    {
-      "id": "celltherapy-cart-astrazeneca-gracell-2023",
-      "deal_type": "m_and_a",
-      "date": "2023-12",
-      "headline_zh": "阿斯利康宣布以最高约12亿美元收购亘喜生物，布局FasTCAR-T技术平台及自身免疫病",
-      "headline_en": "AstraZeneca Announces Acquisition of Gracell Biotechnologies for Up to ~$1.2 Billion",
-      "parties": [
-        {
-          "company_id": "astrazeneca",
-          "name_zh": "阿斯利康",
-          "name_en": "AstraZeneca",
-          "role": "acquirer"
-        },
-        {
-          "company_id": null,
-          "name_zh": "亘喜生物",
-          "name_en": "Gracell Biotechnologies",
-          "role": "target"
-        }
-      ],
-      "asset_zh": "亘喜生物全部股权；核心管线GC012F（BCMA/CD19双靶点FasTCAR-T，多发性骨髓瘤及SLE）",
-      "asset_en": "All Gracell shares; lead asset GC012F (BCMA/CD19 dual-targeting FasTCAR-T for MM and SLE)",
-      "modality_zh": "自体CAR-T细胞疗法（FasTCAR次日制备平台）",
-      "modality_en": "Autologous CAR-T cell therapy (FasTCAR next-day manufacturing platform)",
-      "therapeutic_area": "Oncology & Autoimmune / Multiple Myeloma, SLE",
-      "upfront_usd_m": 1000,
-      "total_usd_m": 1200,
-      "status": "completed",
-      "summary_zh": "2023年12月26日，阿斯利康宣布以全现金方式收购在美上市的亘喜生物，每普通股2美元（每ADS 10美元，约10亿美元）加最高0.3美元/股（1.5美元/ADS）的条件价值权，合计最高约12亿美元，较亘喜股价溢价62%-86%。收购于2024年2月22日完成。亘喜核心资产为FasTCAR技术平台（次日制备CAR-T），以及GC012F（BCMA/CD19双靶点，正推进多发性骨髓瘤和系统性红斑狼疮适应症）。阿斯利康通过此次收购进入细胞治疗领域并拓展自身免疫疾病管线。",
-      "summary_en": "On December 26, 2023, AstraZeneca announced the all-cash acquisition of Nasdaq-listed Gracell Biotechnologies at $2.00 per ordinary share ($10.00/ADS, ~$1.0 billion upfront) plus a contingent value right of up to $0.30/share ($1.50/ADS) upon a regulatory milestone, for a total potential value of ~$1.2 billion (86% premium to Gracell's closing price). The transaction closed on February 22, 2024. Key asset GC012F is a FasTCAR-T dual-targeting BCMA and CD19 in development for relapsed/refractory multiple myeloma and autoimmune diseases including SLE. The deal marks AstraZeneca's entry into cell therapy and its expansion into autoimmune indications.",
-      "confidence": 0.99,
-      "sources": [
-        {
-          "label_zh": "亘喜生物IR – 阿斯利康拟收购亘喜公告（2023年12月26日）",
-          "label_en": "Gracell IR – Gracell to be Acquired by AstraZeneca Press Release (Dec 26, 2023)",
-          "publisher": "GlobeNewswire / Gracell Biotechnologies",
-          "url": "https://www.globenewswire.com/news-release/2023/12/26/2801029/0/en/Gracell-Biotechnologies-to-be-acquired-by-AstraZeneca-furthering-cell-therapy-ambition-across-oncology-and-autoimmune-diseases.html"
-        },
-        {
-          "label_zh": "阿斯利康官网 – 宣布收购亘喜生物（2023年12月）",
-          "label_en": "AstraZeneca – AstraZeneca to Acquire Gracell Press Release",
-          "publisher": "AstraZeneca",
-          "url": "https://www.astrazeneca.com/media-centre/press-releases/2023/astrazeneca-to-acquire-gracell-furthering-cell-therapy-ambition-across-oncology-and-autoimmune-diseases.html"
-        },
-        {
-          "label_zh": "阿斯利康官网 – 收购亘喜完成公告（2024年2月22日）",
-          "label_en": "AstraZeneca – Acquisition of Gracell Completed (Feb 22, 2024)",
-          "publisher": "AstraZeneca",
-          "url": "https://www.astrazeneca.com/media-centre/press-releases/2024/acquisition-of-gracell-completed.html"
-        },
-        {
-          "label_zh": "Cooley律所 – 亘喜生物以最高约12亿美元被阿斯利康收购",
-          "label_en": "Cooley – Gracell Biotechnologies to be Acquired by AstraZeneca for Up to ~$1.2 Billion",
-          "publisher": "Cooley LLP",
-          "url": "https://www.cooley.com/news/coverage/2023/2023-12-26-gracell-biotechnologies-to-be-acquired-by-astrazeneca-for-up-to-approximately-1-2-billion"
         }
       ]
     },
@@ -3160,7 +3344,7 @@
           "role": "licensor"
         },
         {
-          "company_id": null,
+          "company_id": "coherus-biosciences",
           "name_zh": "Coherus BioSciences",
           "name_en": "Coherus BioSciences",
           "role": "licensee"
@@ -3923,7 +4107,7 @@
     {
       "id": "bigpharma-mna-2019-2021-amgen-otezla",
       "deal_type": "m_and_a",
-      "date": "2019-11",
+      "date": "2019-11-21",
       "headline_zh": "安进134亿美元从新基/BMS手中收购Otezla全球权益",
       "headline_en": "Amgen Acquires Global Rights to Otezla from Celgene/BMS for $13.4 Billion",
       "parties": [
@@ -3937,7 +4121,7 @@
           "company_id": "bms",
           "name_zh": "百时美施贵宝（代出售方新基）",
           "name_en": "Bristol-Myers Squibb (on behalf of divesting Celgene)",
-          "role": "target"
+          "role": "seller"
         }
       ],
       "asset_zh": "Otezla（阿普米司特）—口服小分子PDE4抑制剂，用于银屑病及银屑病关节炎",
@@ -3945,32 +4129,31 @@
       "modality_zh": "口服小分子（PDE4抑制剂）",
       "modality_en": "Oral small molecule (PDE4 inhibitor)",
       "therapeutic_area": "Immunology / Dermatology",
-      "upfront_usd_m": 13400,
+      "upfront_usd_m": null,
       "total_usd_m": 13400,
       "status": "completed",
-      "summary_zh": "作为BMS收购新基的FTC监管前提，新基（由BMS代为）将Otezla全球权益以134亿美元全现金出售给安进。2019年11月21日完成交割，是迄今单一药品资产出售规模最大的交易之一。Otezla是唯一口服、非生物制剂的银屑病及银屑病关节炎治疗选择，纳入安进的炎症业务线。",
-      "summary_en": "As a mandatory FTC divestiture condition for BMS's acquisition of Celgene, Celgene sold global Otezla rights to Amgen for $13.4B all-cash. Closed November 21, 2019. One of the largest single-asset divestitures on record. Otezla is the only oral non-biologic option for psoriasis/PsA, folded into Amgen's inflammation franchise.",
+      "summary_zh": "安进以 134 亿美元现金购入 Otezla 的全球权益及相关资产和负债。该剥离是美国 FTC 对百时美施贵宝收购新基提出的条件。",
+      "summary_en": "Amgen paid $13.4B in cash for worldwide Otezla rights and related assets and liabilities. The FTC required the divestiture for the Bristol Myers Squibb acquisition of Celgene.",
       "confidence": 0.99,
       "sources": [
         {
-          "label_zh": "安进新闻稿：完成收购Otezla（阿普米司特）",
-          "label_en": "Amgen Press Release: Completes Acquisition of Otezla",
-          "publisher": "Amgen / PR Newswire",
-          "url": "https://www.prnewswire.com/news-releases/amgen-completes-acquisition-of-otezla-apremilast-300962932.html"
+          "url": "https://investors.amgen.com/news-releases/news-release-details/amgen-completes-acquisition-otezlar-apremilast",
+          "title": "Amgen · Otezla purchase completed",
+          "label_zh": "Otezla 收购交割",
+          "label_en": "Otezla purchase completed",
+          "publisher": "Amgen",
+          "accessed": "2026-12-30"
         },
         {
-          "label_zh": "Pharmaceutical Technology：安进134亿收购Otezla",
-          "label_en": "Pharmaceutical Technology: Amgen to Acquire Otezla from Celgene for $13.4bn",
-          "publisher": "Pharmaceutical Technology",
-          "url": "https://www.pharmaceutical-technology.com/news/amgen-otezla-celgene/"
-        },
-        {
-          "label_zh": "BMS SEC 8-K：Celgene监管剥离公告",
-          "label_en": "BMS SEC Form 8-K - Celgene Regulatory Divestiture Announcement",
-          "publisher": "SEC EDGAR",
-          "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036119015573/ex99_1.htm"
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2020/01/ftc-approves-final-order-requiring-bristol-myers-squibb-company-celgene-corporation-divest-psoriasis",
+          "title": "FTC · Otezla divestiture order",
+          "label_zh": "Otezla 资产剥离令",
+          "label_en": "Otezla divestiture order",
+          "publisher": "FTC",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "last_verified": "2026-12-30"
     },
     {
       "id": "cn-glp1-metabolic-innovent-lilly-mazdutide-2019",

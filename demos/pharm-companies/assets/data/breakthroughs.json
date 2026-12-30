@@ -1,6 +1,406 @@
 {
   "milestones": [
     {
+      "id": "us-cogt-bezuclastinib-2026",
+      "date": "2026-11-24",
+      "company_id": "cogent-biosciences",
+      "therapeutic_area_id": "oncology",
+      "product_ids": [
+        "cogt-bezuclastinib"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors",
+          "title": "FDA · Ekitna",
+          "label_zh": "Ekitna · 美国批准记录",
+          "label_en": "FDA · Ekitna",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Ekitna 获 FDA 批准",
+      "headline_en": "FDA approves Ekitna",
+      "achievement_zh": "bezuclastinib · 晚期胃肠道间质瘤的联合治疗",
+      "achievement_en": "bezuclastinib · Combination therapy for advanced gastrointestinal stromal tumors",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-neladalkib-alk-2026",
+      "date": "2026-11-17",
+      "company_id": "nuvalent",
+      "therapeutic_area_id": "oncology",
+      "product_ids": [
+        "neladalkib-alk"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-neladalkib-previously-treated-locally-advanced-or-metastatic-alk",
+          "title": "FDA · Nelkarmi",
+          "label_zh": "Nelkarmi · 美国批准记录",
+          "label_en": "FDA · Nelkarmi",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Nelkarmi 获 FDA 加速批准",
+      "headline_en": "FDA grants accelerated approval to Nelkarmi",
+      "achievement_zh": "neladalkib · 经治 ALK 阳性晚期非小细胞肺癌",
+      "achievement_en": "neladalkib · Previously treated, advanced ALK-positive NSCLC",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-cerevel-therapeutics-tavapadon-2026",
+      "date": "2026-09-25",
+      "company_id": "cerevel-therapeutics",
+      "therapeutic_area_id": "neuroscience",
+      "product_ids": [
+        "cerevel-therapeutics-tavapadon"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Juvmo 获 FDA 批准",
+      "headline_en": "FDA approves Juvmo",
+      "achievement_zh": "tavapadon · 成人帕金森病",
+      "achievement_en": "tavapadon · Parkinson’s disease in adults",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-apitegromab-srrk-2026",
+      "date": "2026-09-11",
+      "company_id": "scholar-rock",
+      "therapeutic_area_id": "rare-disease",
+      "product_ids": [
+        "apitegromab-srrk"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/notable-approvals-drugs/fda-approves-first-therapy-target-muscle-loss-spinal-muscular-atrophy",
+          "title": "FDA · Isembyld",
+          "label_zh": "Isembyld · 美国批准记录",
+          "label_en": "FDA · Isembyld",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Isembyld 获 FDA 批准",
+      "headline_en": "FDA approves Isembyld",
+      "achievement_zh": "apitegromab-mstn · 接受 SMN2 靶向治疗的脊髓性肌萎缩症患者",
+      "achievement_en": "apitegromab-mstn · Spinal muscular atrophy in patients receiving SMN2-targeted treatment",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-rusfertide-2026",
+      "date": "2026-08-28",
+      "company_id": "protagonist-therapeutics",
+      "therapeutic_area_id": "hematology",
+      "product_ids": [
+        "rusfertide"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-its-kind-polycythemia-vera-rare-blood-disorder",
+          "title": "FDA · Mimrylo",
+          "label_zh": "Mimrylo · 美国批准记录",
+          "label_en": "FDA · Mimrylo",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Mimrylo 获 FDA 批准",
+      "headline_en": "FDA approves Mimrylo",
+      "achievement_zh": "rusfertide · 真性红细胞增多症相关红细胞增多",
+      "achievement_en": "rusfertide · Erythrocytosis in polycythemia vera",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-roivant-sciences-brepocitinib-2026",
+      "date": "2026-08-27",
+      "company_id": "roivant-sciences",
+      "therapeutic_area_id": "immunology",
+      "product_ids": [
+        "roivant-sciences-brepocitinib"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-drug-indicated-treat-dermatomyositis-adults",
+          "title": "FDA · Lisraya",
+          "label_zh": "Lisraya · 美国批准记录",
+          "label_en": "FDA · Lisraya",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Lisraya 获 FDA 批准",
+      "headline_en": "FDA approves Lisraya",
+      "achievement_zh": "brepocitinib · 成人皮肌炎",
+      "achievement_en": "brepocitinib · Dermatomyositis in adults",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-daraxonrasib-2026",
+      "date": "2026-08-26",
+      "company_id": "revolution-medicines",
+      "therapeutic_area_id": "oncology",
+      "product_ids": [
+        "daraxonrasib"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma",
+          "title": "FDA · Rasonque",
+          "label_zh": "Rasonque · 美国批准记录",
+          "label_en": "FDA · Rasonque",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Rasonque 获 FDA 批准",
+      "headline_en": "FDA approves Rasonque",
+      "achievement_zh": "daraxonrasib · 转移性胰腺腺癌",
+      "achievement_en": "daraxonrasib · Metastatic pancreatic adenocarcinoma",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-zidesamtinib-ros1-2026",
+      "date": "2026-07-22",
+      "company_id": "nuvalent",
+      "therapeutic_area_id": "oncology",
+      "product_ids": [
+        "zidesamtinib-ros1"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-zidesamtinib-ros1-positive-non-small-cell-lung-cancer",
+          "title": "FDA · Jideytro",
+          "label_zh": "Jideytro · 美国批准记录",
+          "label_en": "FDA · Jideytro",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Jideytro 获 FDA 批准",
+      "headline_en": "FDA approves Jideytro",
+      "achievement_zh": "zidesamtinib · 经治 ROS1 阳性晚期非小细胞肺癌",
+      "achievement_en": "zidesamtinib · Previously treated, advanced ROS1-positive NSCLC",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-vera-therapeutics-atacicept-2026",
+      "date": "2026-07-07",
+      "company_id": "vera-therapeutics",
+      "therapeutic_area_id": "nephrology",
+      "product_ids": [
+        "vera-therapeutics-atacicept"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-treatment-reduce-proteinuria-adults-primary-immunoglobulin-nephropathy",
+          "title": "FDA · Trutakna",
+          "label_zh": "Trutakna · 美国批准记录",
+          "label_en": "FDA · Trutakna",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Trutakna 获 FDA 加速批准",
+      "headline_en": "FDA grants accelerated approval to Trutakna",
+      "achievement_zh": "atacicept-vymj · 原发性 IgA 肾病相关蛋白尿",
+      "achievement_en": "atacicept-vymj · Proteinuria in primary IgA nephropathy",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-denali-therapeutics-tividenofusp-alfa-2026",
+      "date": "2026-03-24",
+      "company_id": "denali-therapeutics",
+      "therapeutic_area_id": "rare-disease",
+      "product_ids": [
+        "denali-therapeutics-tividenofusp-alfa"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-drug-treat-neurologic-manifestations-hunter-syndrome",
+          "title": "FDA · Avlayah",
+          "label_zh": "Avlayah · 美国批准记录",
+          "label_en": "FDA · Avlayah",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Avlayah 获 FDA 加速批准",
+      "headline_en": "FDA grants accelerated approval to Avlayah",
+      "achievement_zh": "tividenofusp alfa-eknm · 亨特综合征神经系统表现",
+      "achievement_en": "tividenofusp alfa-eknm · Neurologic manifestations of Hunter syndrome",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-icotyde-icotrokinra-2026",
+      "date": "2026-03-17",
+      "company_id": "protagonist-therapeutics",
+      "therapeutic_area_id": "immunology",
+      "product_ids": [
+        "icotyde-icotrokinra"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-icotyde",
+          "title": "FDA · Icotyde",
+          "label_zh": "Icotyde · 美国批准记录",
+          "label_en": "FDA · Icotyde",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Icotyde 获 FDA 批准",
+      "headline_en": "FDA approves Icotyde",
+      "achievement_zh": "icotrokinra · 中重度斑块状银屑病",
+      "achievement_en": "icotrokinra · Moderate to severe plaque psoriasis",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
+      "id": "us-arcellx-anito-cel-2026",
+      "date": "2026-12-21",
+      "company_id": "arcellx",
+      "therapeutic_area_id": "hematology",
+      "product_ids": [
+        "arcellx-anito-cel"
+      ],
+      "metrics": [],
+      "confidence": 0.95,
+      "evidence_level": "regulator",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-anitocabtagene-autoleucel-relapsed-or-refractory-multiple-myeloma",
+          "title": "FDA · Zenddmya",
+          "label_zh": "Zenddmya · 美国批准记录",
+          "label_en": "FDA · Zenddmya",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "headline_zh": "Zenddmya 获 FDA 加速批准",
+      "headline_en": "FDA grants accelerated approval to Zenddmya",
+      "achievement_zh": "anitocabtagene autoleucel · 复发或难治性多发性骨髓瘤",
+      "achievement_en": "anitocabtagene autoleucel · Relapsed or refractory multiple myeloma",
+      "before_gap_zh": "",
+      "before_gap_en": "",
+      "still_missing_zh": "记录涉及美国的特定适应证，完整条件详见 FDA。",
+      "still_missing_en": "The FDA record applies to a specific US indication. See the official label for full conditions."
+    },
+    {
       "id": "samsung-biologics-plant4-2023",
       "date": "2023-09",
       "company_id": "samsung-biologics",

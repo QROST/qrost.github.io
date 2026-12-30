@@ -16,6 +16,7 @@ sanity pass. An empty scaffold validates OK.
 """
 from __future__ import annotations
 
+from datetime import date
 import json
 import re
 import sys
@@ -39,13 +40,13 @@ VALID_MODALITY_CLASS = {
     "radioligand", "biosimilar", "tcm",
 }
 VALID_MARKETS = {"FDA", "EMA", "NMPA", "PMDA", "TGA", "MHRA", "ANVISA", "WHO", "CDSCO", "MFDS", "HealthCanada"}
-VALID_REGULATOR = {"FDA", "EMA", "NMPA", "PMDA", "TGA", "MHRA", "CDSCO", "MFDS", "HealthCanada", "ANVISA", "Swissmedic", "ANSM"}
-VALID_EVIDENCE = {"audited", "case_study", "vendor_claim", "media"}
+VALID_REGULATOR = {"FDA", "EMA", "NMPA", "PMDA", "TGA", "MHRA", "CDSCO", "MFDS", "HealthCanada", "ANVISA", "Swissmedic", "ANSM", "BfArM+PEI", "AIFA", "AEMPS"}
+VALID_EVIDENCE = {"regulator", "audited", "case_study", "vendor_claim", "media"}
 VALID_POLICY_TYPE = {"procurement", "reimbursement", "quality", "regulatory", "financing", "ip", "innovation", "access", "distribution", "data"}
 VALID_POLICY_EFFECT = {"positive", "negative", "mixed", "neutral"}
 VALID_DEAL_TYPE = {"license_out", "license_in", "m_and_a", "jv", "collaboration", "equity_stake"}
 VALID_DEAL_STATUS = {"announced", "completed", "terminated"}
-VALID_DEAL_ROLE = {"licensor", "licensee", "acquirer", "target", "partner", "investor", "investee"}
+VALID_DEAL_ROLE = {"licensor", "licensee", "acquirer", "seller", "target", "partner", "investor", "investee"}
 
 REQ_COMPANY = {"id", "name_zh", "name_en", "country", "country_display_zh", "country_display_en",
                "hq_city", "is_public", "company_type", "region", "confidence", "last_verified", "sources"}
@@ -120,6 +121,64 @@ def check_common(rec: dict, ctx: str, req: set, errors: list, id_field="id"):
     if lv and not DATE_RE.match(str(lv)):
         errors.append(f"{ctx}: invalid last_verified {lv!r}")
     check_sources(rec, ctx, errors)
+
+
+def check_approvals(rows: list, errors: list):
+    """Reject partially parsed CDER tables before building the published snapshot."""
+    seen = set()
+    for row in rows:
+        year = row.get("year")
+        ctx = f"FDA CDER {year}"
+        counts = row.get("monthly")
+        if not isinstance(year, int) or year in seen:
+            errors.append(f"{ctx}: missing or duplicate year")
+            continue
+        seen.add(year)
+        if row.get("source") != f"https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-{year}":
+            errors.append(f"{ctx}: unexpected annual source")
+        if (not isinstance(counts, list) or len(counts) != 12
+                or any(type(n) is not int or n < 0 for n in counts)
+                or sum(counts) != row.get("total") or not sum(counts)):
+            errors.append(f"{ctx}: invalid monthly series or total")
+            continue
+        try:
+            latest = date.fromisoformat(row["latest_entry"])
+            accessed = date.fromisoformat(row["accessed"])
+        except (KeyError, ValueError, TypeError):
+            errors.append(f"{ctx}: invalid access date or last approval")
+            continue
+        if (latest > accessed or latest.year != year or not counts[latest.month - 1]
+                or any(counts[latest.month:]) or row.get("complete_year") is not (accessed.year > year)):
+            errors.append(f"{ctx}: inconsistent approval date or full-year flag")
+    if not seen or [row.get("year") for row in rows] != sorted(seen):
+        errors.append("CDER series must include unique years from earliest to latest")
+
+
+def check_market(c: dict, ctx: str, errors: list):
+    """A missing top-ten entry is not a zero. All market values use raw USD."""
+    series = c.get("time_series", [])
+    urls = {s.get("url") for s in c.get("sources", [])}
+    if not c.get("regulator_url") or c.get("regulator_url") not in urls:
+        errors.append(f"{ctx}: missing regulator link")
+    if not series:
+        if c.get("market_size") is not None:
+            errors.append(f"{ctx}: missing source series")
+        return
+    years = set()
+    for row in series:
+        year, value = row.get("year"), row.get("market_size_value")
+        scope = {"CN": "hospital", "BR": "retail"}.get(c.get("country"), "mid")
+        if (not isinstance(year, int) or year in years or row.get("currency") != "USD"
+                or not isinstance(value, int) or value <= 0 or row.get("scope") != scope
+                or row.get("source_url") not in urls
+                or not str(row.get("source_url")).startswith("https://www.iqvia.com/")):
+            errors.append(f"{ctx}: invalid market series entry for {year}")
+        years.add(year)
+    current = c.get("market_size") or {}
+    source = series[-1]
+    if (source.get("market_size_value") != current.get("value")
+            or any(source.get(k) != current.get(k) for k in ("scope", "currency", "year", "source_url"))):
+        errors.append(f"{ctx}: market_size must match the latest published observation")
 
 
 def main() -> int:
@@ -273,11 +332,18 @@ def main() -> int:
                     errors.append(f"{ctx}: {axis} not numeric ({v!r})")
 
     # ---- products ----
+    company_regions = {c.get("id"): c.get("region") for c in companies}
     seen = set()
     name_index: dict[str, list[str]] = {}
     for i, p in enumerate(products):
         ctx = f"product[{i}] id={p.get('id','?')}"
         check_common(p, ctx, REQ_PRODUCT, errors)
+        if not using_research and p.get("region") != company_regions.get(p.get("company_id")):
+            errors.append(f"{ctx}: wrong company region")
+        if p.get("approval_date_us"):
+            if (p.get("approval_status") != "approved"
+                    or not any(src.get("url", "").startswith("https://www.fda.gov/") for src in p.get("sources", []))):
+                errors.append(f"{ctx}: US approval needs an FDA source and approved status")
         for field, valid in (("approval_status", VALID_APPROVAL), ("drug_class", VALID_DRUG_CLASS), ("region", VALID_REGION)):
             if p.get(field) and p[field] not in valid:
                 errors.append(f"{ctx}: invalid {field}={p.get(field)!r}")
@@ -329,11 +395,17 @@ def main() -> int:
                 if product_ids and ref not in product_ids:
                     warns.append(f"{ctx}: {key} -> uncatalogued product {ref!r}")
 
+    approvals_path = data_file("approvals.json")
+    if approvals_path and not using_research:
+        check_approvals(root_list(approvals_path, "approvals"), errors)
+
     # ---- country stats ----
     seen = set()
     for i, c in enumerate(countries):
         ctx = f"country[{i}] {c.get('country','?')}"
         check_common(c, ctx, REQ_COUNTRY, errors, id_field="country")
+        if not using_research:
+            check_market(c, ctx, errors)
         if c.get("regulator") and c["regulator"] not in VALID_REGULATOR:
             warns.append(f"{ctx}: unusual regulator={c.get('regulator')!r}")
         if c.get("country") in seen:

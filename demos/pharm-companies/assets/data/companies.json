@@ -21,12 +21,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 39241000000,
+        "value": 45460000000,
         "currency": "CNY",
-        "year": 2024,
-        "source_url": "https://www.wuxiapptec.com/news/wuxi-news/6025",
-        "note_en": "FY2024 total revenue RMB 39,241M; up 5.2% YoY excl. COVID-19 commercial project; Q4 2024 revenue reached record high",
-        "note_zh": "2024财年总收入392.41亿元；剔除新冠商业化项目后同比增长5.2%；2024年Q4营收创历史新高"
+        "year": 2025,
+        "source_url": "https://www.wuxiapptec.com/news/news/wuxi-apptec-beat-full-year-guidance-and-achieved-record-performance-in-2025",
+        "last_verified": "2026-12-30"
       },
       "employees": {
         "value": 39410,
@@ -37,11 +36,19 @@
       "company_type": "cdmo_cro",
       "website": "https://www.wuxiapptec.com",
       "region": "greater_china",
-      "description_zh": "一体化CRO+CDMO平台，覆盖小分子发现、合成、开发与生产，以及细胞与基因治疗CTDMO服务。2024财年收入392亿元；调整后非国际财报准则净利润率27.0%（历史最高）。A+H两地上市。",
-      "description_en": "Integrated CRO+CDMO platform spanning small-molecule discovery, synthesis, development, and manufacturing plus cell/gene therapy CTDMO services. FY2024 revenue CNY 39.2B; adjusted non-IFRS net margin 27.0% (record). Listed A+H shares; dual-listed on SSE and HKEX.",
+      "description_zh": "药明康德提供医药研发与生产服务。2025 年总收入约 454.6 亿元，持续经营业务收入约 434.2 亿元。",
+      "description_en": "WuXi AppTec provides drug development and manufacturing services. FY 2025 revenue was CNY 45.46 billion, including 43.42 billion from continuing operations.",
       "confidence": 0.9,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.wuxiapptec.com/news/news/wuxi-apptec-beat-full-year-guidance-and-achieved-record-performance-in-2025",
+          "title": "FY 2025 · WuXi AppTec",
+          "label_zh": "2025 财年披露 · 药明康德",
+          "label_en": "FY 2025 · WuXi AppTec",
+          "publisher": "WuXi AppTec",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.prnewswire.com/news-releases/wuxi-apptec-revenue-surpassed-rmb40-billion-in-2023-and-adjusted-non-ifrs-net-profit-exceeded-rmb10-billion-for-the-first-time-302091492.html",
           "title": "WuXi AppTec Revenue Surpassed RMB40 Billion in 2023 (press release)",
@@ -196,14 +203,8 @@
       "country_display_en": "United States",
       "hq_city": "Somerset",
       "founded": 1957,
-      "tickers": [
-        {
-          "exchange": "NYSE",
-          "symbol": "CTLT",
-          "note_en": "Delisted December 2024 upon acquisition by Novo Holdings"
-        }
-      ],
-      "is_public": true,
+      "tickers": [],
+      "is_public": false,
       "revenue": {
         "value": 4300000000,
         "currency": "USD",
@@ -226,6 +227,14 @@
       "last_verified": "2026-06",
       "sources": [
         {
+          "url": "https://www.catalent.com/news/novo-holdings-completes-acquisition-of-catalent",
+          "title": "Catalent · Closing announcement and delisting",
+          "label_zh": "收购完成和退市",
+          "label_en": "Closing announcement and delisting",
+          "publisher": "Catalent",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001555280&type=10-K",
           "title": "Catalent Form 10-K (FY2024, SEC EDGAR)",
           "accessed": "2026-06"
@@ -245,7 +254,7 @@
       "tier": "deep",
       "group_id": "novo-group",
       "group_role": "subsidiary",
-      "parent_id": "novo-nordisk",
+      "parent_id": "novo-holdings",
       "is_subsidiary": true
     },
     {
@@ -2056,11 +2065,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 27985000000,
+        "value": 31629000000,
         "currency": "CNY",
-        "year": 2024,
-        "source_url": "https://www.hengrui.com/en/about.html",
-        "note_en": "FY2024 revenue CNY 27.985B (+22.63% YoY); USD equivalent ~$3.88B. Highest ever revenue."
+        "year": 2025,
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032502087_c.pdf#page=20",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 8228000000,
@@ -2083,11 +2092,19 @@
         "immunology",
         "cardiometabolic"
       ],
-      "description_zh": "恒瑞医药（600276）中国创新药领军企业，核心治疗领域为肿瘤、免疫及代谢。2024年营收279.85亿元（同比+22.63%，历史新高），研发投入82.28亿元（占营收29.4%）。",
-      "description_en": "China's leading innovative pharma (SSE:600276), with oncology, immunology and endocrinology as core pipeline areas. FY2024 revenue CNY 27.985B (+22.63% YoY, record high); R&D CNY 8.23B (29.4% of revenue); 20,238 employees. Consistently top domestic R&D spender.",
+      "description_zh": "恒瑞医药总部位于连云港，业务涵盖肿瘤、免疫、代谢等领域。2025 年营业收入 316.29 亿元。",
+      "description_en": "Hengrui is based in Lianyungang and works in oncology, immunology and metabolic diseases. FY 2025 revenue was CNY 31.629 billion.",
       "confidence": 0.92,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032502087_c.pdf#page=20",
+          "title": "FY 2025 · Jiangsu Hengrui Pharmaceuticals Co., Ltd.",
+          "label_zh": "2025 财年披露 · 恒瑞医药",
+          "label_en": "FY 2025 · Jiangsu Hengrui Pharmaceuticals Co., Ltd.",
+          "publisher": "Jiangsu Hengrui Pharmaceuticals Co., Ltd.",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.webull.com/news/12557870939554816",
           "title": "Hengrui 2024 Annual Report Results",
@@ -4764,7 +4781,6 @@
       "country_display_zh": "中国",
       "country_display_en": "China",
       "hq_city": "Beijing",
-      "founded": 2003,
       "is_public": false,
       "company_type": "diversified",
       "website": "https://www.sinopharm.com",
@@ -4775,15 +4791,26 @@
         "cardiometabolic",
         "oncology"
       ],
-      "description_zh": "国务院国资委监管的中央国企，中国最大医药健康集团之一，主营医药分销（国药控股01099.HK）、生物制品及制造业务，集团历史溯源至1950年，现控股主体成立于2003年。",
-      "description_en": "Central SOE under SASAC; one of China's largest pharma groups spanning distribution (Sinopharm Holdings 01099.HK), biologics and manufacturing. Group origins trace to 1950; current holding entity Sinopharm Group Co. Ltd. established 2003.",
+      "description_zh": "中国医药集团有限公司是国药控股股份有限公司的最终控股股东。国药控股的股票代码和年报列在其独立条目。",
+      "description_en": "China National Pharmaceutical Group is the ultimate controlling shareholder of Sinopharm Group Co. Ltd. The listed subsidiary has its own ticker and financial report.",
       "confidence": 0.75,
       "last_verified": "2026-06",
       "sources": [
         {
-          "url": "https://companiesmarketcap.com/sinopharm/revenue/",
-          "title": "Sinopharm (1099.HK) Revenue",
-          "accessed": "2026-06-20"
+          "url": "https://www.sinopharm.com/listedcompanies.html",
+          "title": "Listed companies in the group",
+          "label_zh": "国药集团旗下上市企业",
+          "label_en": "Listed companies in the group",
+          "publisher": "Sinopharm",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400681_c.pdf#page=6",
+          "title": "Sinopharm Group Co. Ltd. · 2025 annual report, ownership",
+          "label_zh": "国药控股 2025 年报 · 最终控股股东",
+          "label_en": "Sinopharm Group Co. Ltd. · 2025 annual report, ownership",
+          "publisher": "HKEX",
+          "accessed": "2026-12-30"
         },
         {
           "url": "https://en.wikipedia.org/wiki/Sinopharm_(company)",
@@ -4791,20 +4818,7 @@
           "accessed": "2026-06-20"
         }
       ],
-      "revenue": {
-        "value": 584507930000,
-        "currency": "CNY",
-        "year": 2024,
-        "source_url": "https://companiesmarketcap.com/sinopharm/revenue/",
-        "note_zh": "国药控股(01099.HK)2024年全年营收5845亿元人民币，同比下降约2%，分销业务为主要来源",
-        "note_en": "Sinopharm Holdings (01099.HK) FY2024 revenue CNY 584.5B, -2% YoY; pharma distribution-led"
-      },
-      "tickers": [
-        {
-          "exchange": "HKEX",
-          "symbol": "01099"
-        }
-      ],
+      "tickers": [],
       "employees": {
         "value": 202426,
         "year": 2023,
@@ -35520,7 +35534,7 @@
         "source_url": "https://finance.yahoo.com/quote/2629.HK/profile/"
       },
       "company_type": "lifesci_tools",
-      "region": "greater_china",
+      "region": "other_apac",
       "website": "https://www.mirxes.com",
       "therapeutic_focus": [
         "cancer early detection",
@@ -59551,7 +59565,7 @@
         "source_url": "https://www.cbinsights.com/company/ac-immune"
       },
       "company_type": "biotech",
-      "region": "north_america",
+      "region": "europe",
       "website": "https://www.acimmune.com",
       "therapeutic_focus": [
         "neuroscience"
@@ -59941,7 +59955,7 @@
         "source_url": "https://leadiq.com/c/adagene/5a1d7e982400002400590e6b"
       },
       "company_type": "biotech",
-      "region": "north_america",
+      "region": "greater_china",
       "website": "https://www.adagene.com",
       "therapeutic_focus": [
         "oncology",
@@ -60063,7 +60077,7 @@
         "source_url": "https://www.zoominfo.com/c/adaptimmune-therapeutics-plc/354140611"
       },
       "company_type": "biotech",
-      "region": "north_america",
+      "region": "europe",
       "website": "https://www.adaptimmune.com",
       "therapeutic_focus": [
         "oncology"
@@ -60255,7 +60269,7 @@
       "rnd_spend": null,
       "employees": null,
       "company_type": "biotech",
-      "region": "north_america",
+      "region": "europe",
       "website": "https://www.affimed.com",
       "therapeutic_focus": [
         "oncology"
@@ -62184,7 +62198,7 @@
         "source_url": "https://investors.maxcyte.com/news-releases/news-release-details/maxcyte-reports-third-quarter-2025-financial-results-and"
       },
       "company_type": "lifesci_tools",
-      "region": "europe",
+      "region": "north_america",
       "website": "https://www.maxcyte.com",
       "therapeutic_focus": [
         "oncology",
@@ -62941,7 +62955,7 @@
       "rnd_spend": null,
       "employees": null,
       "company_type": "biotech",
-      "region": "north_america",
+      "region": "europe",
       "website": "https://www.bicycletherapeutics.com",
       "therapeutic_focus": [
         "oncology"
@@ -63778,11 +63792,19 @@
         "rare-disease",
         "hematology"
       ],
-      "description_zh": "科金生物科学（NASDAQ: COGT）是专注基因定义疾病的精准治疗公司，2014年成立（前身为Unum Therapeutics，2020年更名），总部位于马萨诸塞州沃尔瑟姆。核心候选药物bezuclastinib是一种高选择性KIT抑制剂（靶向KIT D816V突变），针对系统性肥大细胞增多症（SM）和胃肠道间质瘤（GIST）。已向FDA提交三项NDA：NonAdvSM（PDUFA日期2026年11月/12月）、GIST（RTOR加速审评）和AdvSM（提交1H 2026）。2025年末现金9.008亿美元，跑道至2028年。",
-      "description_en": "Cogent Biosciences (NASDAQ: COGT) was founded in 2014 (as Unum Therapeutics, renamed October 2020) in Waltham, MA. Lead candidate bezuclastinib is a selective KIT tyrosine kinase inhibitor targeting KIT D816V (and other exon 17 mutations) for systemic mastocytosis (SM) and KIT-mutant GIST. Three NDA submissions: NonAdvSM (SUMMIT NDA, Dec 2025; PDUFA Nov/Dec 2026), GIST (PEAK NDA under RTOR, Apr 2026), and AdvSM (APEX NDA submitted 1H 2026). FY2025 net loss $328.9M; cash/securities $900.8M (runway into 2028). Pre-revenue clinical stage.",
+      "description_zh": "Cogent 研究精准治疗。FDA 于 2026 年 11 月批准 Ekitna 用于特定晚期胃肠道间质瘤。",
+      "description_en": "Cogent focuses on precision medicines. FDA approved Ekitna for certain advanced gastrointestinal stromal tumors in November 2026.",
       "confidence": 0.9,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.cogentbio.com/news-releases/news-release-details/cogent-biosciences-reports-recent-business-highlights-and-9",
           "title": "Cogent Biosciences FY2025 Financial Results",
@@ -67209,19 +67231,8 @@
       "country_display_en": "United States",
       "hq_city": "Cambridge",
       "founded": 2017,
-      "is_public": true,
-      "tickers": [
-        {
-          "exchange": "NASDAQ",
-          "symbol": "NUVL"
-        }
-      ],
-      "market_cap": {
-        "value": 9800000000.0,
-        "currency": "USD",
-        "year": 2026,
-        "source_url": "https://companiesmarketcap.com/nuvalent/marketcap/"
-      },
+      "is_public": false,
+      "tickers": [],
       "revenue": {
         "value": 0,
         "currency": "USD",
@@ -67245,11 +67256,43 @@
       "therapeutic_focus": [
         "oncology"
       ],
-      "description_zh": "精准肿瘤学临床阶段公司，开发下一代激酶抑制剂；zidesamtinib（ROS1选择性抑制剂，NDA已提交，FDA决议目标2026年9月）和neladalkib（ALK选择性抑制剂，NDA已提交）均针对NSCLC；2026年6月英国葛兰素史克宣布以106亿美元收购。",
-      "description_en": "Precision oncology clinical-stage company developing next-generation kinase inhibitors; zidesamtinib (ROS1-selective, NDA filed, FDA PDUFA Sep 2026) and neladalkib (ALK-selective, NDA filed) for NSCLC; GSK announced $10.6B acquisition agreement in June 2026.",
+      "description_zh": "GSK 于 2026 年 7 月完成收购 Nuvalent。该公司两款肺癌药物 Jideytro 与 Nelkarmi 分别在 7 月和 11 月获得 FDA 批准，其中 Nelkarmi 属于加速批准。",
+      "description_en": "GSK completed its acquisition of Nuvalent in July 2026. FDA approved Jideytro in July and granted accelerated approval to Nelkarmi in November.",
       "confidence": 0.95,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-completes-acquisition-of-nuvalent-inc",
+          "title": "Acquisition of Nuvalent completed",
+          "label_zh": "GSK 完成交割",
+          "label_en": "Acquisition of Nuvalent completed",
+          "publisher": "GSK",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1861560/000119312526304126/d52896d8k.htm",
+          "title": "Merger filing and delisting",
+          "label_zh": "退市申报",
+          "label_en": "Merger filing and delisting",
+          "publisher": "SEC",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-zidesamtinib-ros1-positive-non-small-cell-lung-cancer",
+          "title": "Jideytro approval",
+          "label_zh": "Jideytro 批准",
+          "label_en": "Jideytro approval",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-neladalkib-previously-treated-locally-advanced-or-metastatic-alk",
+          "title": "Nelkarmi accelerated approval",
+          "label_zh": "Nelkarmi 加速批准",
+          "label_en": "Nelkarmi accelerated approval",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.nuvalent.com/2026-02-26-Nuvalent-Outlines-Recent-Pipeline-Progress,-Reiterates-Key-Anticipated-Milestones,-and-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
           "title": "Nuvalent Full Year 2025 Financial Results",
@@ -67261,8 +67304,11 @@
           "accessed": "2026-06-19"
         }
       ],
-      "exchange": "NASDAQ",
-      "sub_sector": "precision oncology, kinase inhibitors"
+      "sub_sector": "precision oncology, kinase inhibitors",
+      "parent_id": "gsk",
+      "group_id": "gsk-group",
+      "group_role": "subsidiary",
+      "is_subsidiary": true
     },
     {
       "id": "nuvation-bio",
@@ -68096,11 +68142,27 @@
         "hematology",
         "immunology"
       ],
-      "description_zh": "肽类生物治疗公司，专注血液学和免疫学。核心资产：rusfertide（首创注射型铁调素模拟物，用于真性红细胞增多症，与Takeda合作开发）；imetelstat（ICOTYDE，靶向IL-23R口服肽，与Janssen/J&J合作）。2025年两项NDA已提交。2025年许可和合作收入4600万美元。",
-      "description_en": "Peptide-based therapeutics company (Newark, CA) for hematology and immunology. Key partnered assets: rusfertide (first-in-class injectable hepcidin mimetic for polycythemia vera; co-developed with Takeda); imetelstat/ICOTYDE (first targeted oral IL-23R blocking peptide for IBD; licensed to Janssen/J&J). Two NDAs filed 2025. Revenue $46M (2025 collaboration). Market cap ~$6.8B.",
+      "description_zh": "Protagonist 与强生共同发现了 icotrokinra。2026 年，FDA 分别批准了 Icotyde（icotrokinra）与 Mimrylo（rusfertide）。",
+      "description_en": "Protagonist and Johnson & Johnson jointly discovered icotrokinra. FDA approved Icotyde (icotrokinra) and Mimrylo (rusfertide) in 2026.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.investor.jnj.com/investor-news/news-details/2026/FDA-approval-of-ICOTYDE-icotrokinra-ushers-in-new-era-for-first-line-systemic-treatment-of-plaque-psoriasis-with-a-targeted-oral-peptide/",
+          "title": "Johnson & Johnson · Icotyde",
+          "label_zh": "合作方披露",
+          "label_en": "Johnson & Johnson · Icotyde",
+          "publisher": "Johnson & Johnson",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://stockanalysis.com/stocks/ptgx/revenue/",
           "title": "Protagonist Therapeutics Revenue 2015-2025",
@@ -68597,11 +68659,19 @@
       "therapeutic_focus": [
         "oncology"
       ],
-      "description_zh": "晚期临床肿瘤学公司，专注RAS驱动型癌症靶向治疗（RAS(ON)抑制剂），旗舰RAS/MAPK通路项目：daraxonrasib（多选择性RAS抑制剂）、elironrasib（KRAS G12C选择性）、zoldonrasib（KRAS G12D选择性）。2025年R&D支出9.873亿美元，员工883人（同比增65%）；现金19.3亿美元（截至2025年9月30日）；市值超300亿美元为管线高溢价定价。",
-      "description_en": "Late-stage clinical precision oncology company targeting RAS-addicted cancers with RAS(ON) inhibitors. Pipeline: daraxonrasib (multi-selective RAS inhibitor), elironrasib (KRAS G12C selective), zoldonrasib (KRAS G12D selective). FY2025 R&D expenses $987.3M; 883 employees (+65% YoY); cash $1.93B (Q3 2025); no product revenue yet; market cap ~$30.7B. Founded Oct 2014 by Mark Goldsmith, Kevan Shokat et al.",
+      "description_zh": "Revolution Medicines 的研发集中在肿瘤领域。FDA 于 2026 年 8 月批准 Rasonque（daraxonrasib），涉及转移性胰腺癌。",
+      "description_en": "Revolution Medicines focuses on oncology. FDA approved Rasonque (daraxonrasib) for metastatic pancreatic cancer in August 2026.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-fourth-quarter-and-full-year-2025/",
           "title": "Revolution Medicines FY2025 Financial Results",
@@ -68991,11 +69061,19 @@
         "rare-disease",
         "neuroscience"
       ],
-      "description_zh": "学者岩是一家临床阶段的生物制药公司，专注于开发针对脊髓性肌萎缩症（SMA）等严重神经肌肉疾病的创新疗法。核心产品apitegromab（肌肉生长抑制素激活抑制剂）已完成III期SAPPHIRE研究，达到主要终点，BLA已被FDA接受，预计2026年9月30日前获批决定。2025年底现金3.676亿美元。",
-      "description_en": "Scholar Rock is a clinical-stage biopharmaceutical company focused on SMA and other severe neuromuscular diseases. Lead candidate apitegromab (myostatin activation inhibitor) met primary endpoint in Phase 3 SAPPHIRE study; BLA accepted by FDA with decision expected by September 30, 2026. Cash: $367.6M as of December 31, 2025. Secured $550M debt facility for commercialization.",
+      "description_zh": "Scholar Rock 研究神经肌肉疾病。其产品 Isembyld 于 2026 年 9 月获得 FDA 批准。",
+      "description_en": "Scholar Rock focuses on neuromuscular diseases. FDA approved Isembyld in September 2026.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.scholarrock.com/news-releases/news-release-details/scholar-rock-reports-fourth-quarter-and-full-year-2025-financial",
           "title": "Scholar Rock Q4 & FY2025 Financial Results",
@@ -69705,19 +69783,8 @@
       "country_display_en": "United States",
       "hq_city": "Foster City, CA",
       "founded": 2017,
-      "is_public": true,
-      "tickers": [
-        {
-          "exchange": "NASDAQ",
-          "symbol": "TERN"
-        }
-      ],
-      "market_cap": {
-        "value": 4300000000.0,
-        "currency": "USD",
-        "year": 2025,
-        "source_url": "https://www.wallstreetzen.com/stocks/us/nasdaq/tern"
-      },
+      "is_public": false,
+      "tickers": [],
       "revenue": {
         "value": 0,
         "currency": "USD",
@@ -69742,11 +69809,19 @@
         "oncology",
         "cardiometabolic"
       ],
-      "description_zh": "汀斯制药是一家临床阶段的生物制药公司，总部位于加利福尼亚州福斯特城，专注于开发肿瘤学和代谢病领域的小分子候选药物。管线包括TERN-501（THR-β激动剂，MASH/肥胖症）、TERN-601（口服GLP-1R激动剂，肥胖症，I期数据积极）以及BCR-ABL等肿瘤学项目。2025年市值约43亿美元（已于2026年被默克收购）。",
-      "description_en": "Terns Pharmaceuticals is a clinical-stage biopharmaceutical company in Foster City, CA developing small-molecule candidates for oncology and metabolic diseases. Pipeline: TERN-501 (THR-β agonist for MASH/obesity), TERN-601 (oral GLP-1R agonist for obesity with positive Phase 1 data), and an allosteric BCR-ABL inhibitor for oncology. Pre-revenue; market cap ~$4.3B at December 2025. Company was acquired by Merck.",
+      "description_zh": "2026 年 5 月，Terns 成为默沙东的全资子公司并终止在纳斯达克交易。",
+      "description_en": "In May 2026, Terns became a wholly owned subsidiary of Merck & Co. and ended its Nasdaq listing.",
       "confidence": 0.85,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.merck.com/news/merck-completes-acquisition-of-terns-pharmaceuticals-inc/",
+          "title": "Merck · acquisition completed",
+          "label_zh": "默沙东交割公告",
+          "label_en": "Merck · acquisition completed",
+          "publisher": "Merck",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://ir.ternspharma.com/news-releases/news-release-details/terns-pharmaceuticals-reports-third-quarter-2025-financial",
           "title": "Terns Pharmaceuticals Q3 2025 Financial Results",
@@ -69758,8 +69833,9 @@
           "accessed": "2026-06-19"
         }
       ],
-      "exchange": "NASDAQ",
-      "sub_sector": "metabolic disease, oncology"
+      "sub_sector": "metabolic disease, oncology",
+      "parent_id": "merck-us",
+      "is_subsidiary": true
     },
     {
       "id": "tg-therapeutics",
@@ -94239,11 +94315,11 @@
         "note_en": "Year-end 2024 market cap on SIX Swiss Exchange"
       },
       "revenue": {
-        "value": 60495000000,
+        "value": 61516000000,
         "currency": "CHF",
-        "year": 2024,
-        "source_url": "https://www.roche.com/media/releases/med-cor-2025-01-30",
-        "note_en": "FY2024 group sales CHF 60.5B; pharma CHF 46.2B + diagnostics CHF 14.3B"
+        "year": 2025,
+        "source_url": "https://assets.roche.com/f/170920/x/fba4184df7/roche-annual-report-2025.pdf#page=18",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 13000000000,
@@ -94273,6 +94349,14 @@
       "confidence": 0.95,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://assets.roche.com/f/170920/x/fba4184df7/roche-annual-report-2025.pdf#page=18",
+          "title": "FY 2025 · Roche Holding AG",
+          "label_zh": "2025 财年披露 · 罗氏集团",
+          "label_en": "FY 2025 · Roche Holding AG",
+          "publisher": "Roche Holding AG",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.roche.com/media/releases/med-cor-2025-01-30",
           "title": "Roche FY2024 Full-Year Results",
@@ -94316,11 +94400,11 @@
         "note_en": "Market cap as of October 2024"
       },
       "revenue": {
-        "value": 50320000000,
+        "value": 54532000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.novartis.com/news/media-releases/novartis-continues-strong-momentum-sales-growth-margin-expansion-reaches-key-innovation-milestones-2024",
-        "note_en": "FY2024 net sales $50.3B; +11% in USD, +12% at constant currencies vs 2023"
+        "year": 2025,
+        "source_url": "https://www.novartis.com/news/media-releases/novartis-delivered-high-single-digit-sales-growth-achieved-40-core-margin-and-further-advanced-pipeline-2025",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 10020000000,
@@ -94350,6 +94434,14 @@
       "confidence": 0.95,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.novartis.com/news/media-releases/novartis-delivered-high-single-digit-sales-growth-achieved-40-core-margin-and-further-advanced-pipeline-2025",
+          "title": "FY 2025 · Novartis AG",
+          "label_zh": "2025 财年披露 · 诺华制药",
+          "label_en": "FY 2025 · Novartis AG",
+          "publisher": "Novartis AG",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.sec.gov/Archives/edgar/data/0001114448/000137036825000004/nvs-20241231.htm",
           "title": "Novartis AG Form 20-F FY2024",
@@ -94393,11 +94485,11 @@
         "note_en": "Approximate year-end 2024 market cap"
       },
       "revenue": {
-        "value": 54073000000,
+        "value": 58739000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.astrazeneca.com/content/dam/az/PDF/2024/fy/Full-year-and-Q4-2024-results-announcement.pdf",
-        "note_en": "FY2024 total revenue $54.073B; +21% at constant exchange rates"
+        "year": 2025,
+        "source_url": "https://www.astrazeneca.com/investor-relations/annual-reports/annual-report-2025.html",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 13580000000,
@@ -94427,6 +94519,14 @@
       "confidence": 0.95,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.astrazeneca.com/investor-relations/annual-reports/annual-report-2025.html",
+          "title": "FY 2025 · AstraZeneca PLC",
+          "label_zh": "2025 财年披露 · 阿斯利康",
+          "label_en": "FY 2025 · AstraZeneca PLC",
+          "publisher": "AstraZeneca PLC",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.astrazeneca.com/content/dam/az/PDF/2024/fy/Full-year-and-Q4-2024-results-announcement.pdf",
           "title": "AstraZeneca Full Year and Q4 2024 Results Announcement",
@@ -94458,11 +94558,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 31400000000,
+        "value": 32667000000,
         "currency": "GBP",
-        "year": 2024,
-        "source_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2024-performance-with-further-improvement-to-long-term-growth-outlook/",
-        "note_en": "FY2024 total commercial operations turnover £31.4B; +3% AER, +7% CER"
+        "year": 2025,
+        "source_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2025-performance-and-re-affirms-long-term-outlooks/",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 6400000000,
@@ -94492,6 +94592,14 @@
       "confidence": 0.93,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2025-performance-and-re-affirms-long-term-outlooks/",
+          "title": "FY 2025 · GSK plc",
+          "label_zh": "2025 财年披露 · 葛兰素史克",
+          "label_en": "FY 2025 · GSK plc",
+          "publisher": "GSK plc",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2024-performance-with-further-improvement-to-long-term-growth-outlook/",
           "title": "GSK FY2024 Results Press Release",
@@ -94541,11 +94649,11 @@
         "note_en": "Approximate 2024 market cap on Euronext Paris"
       },
       "revenue": {
-        "value": 41081000000,
+        "value": 43626000000,
         "currency": "EUR",
-        "year": 2024,
-        "source_url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-01-30-06-30-00-3017713-en.pdf",
-        "note_en": "FY2024 net sales €41.1B; +11.3% at constant exchange rates"
+        "year": 2025,
+        "source_url": "https://www.sanofi.com/assets/dotcom/content-app/publications/annual-report-on-form-20-f/2025-01-01-form-20-f-2025-en.pdf#page=78",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 7400000000,
@@ -94575,6 +94683,14 @@
       "confidence": 0.92,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.sanofi.com/assets/dotcom/content-app/publications/annual-report-on-form-20-f/2025-01-01-form-20-f-2025-en.pdf#page=78",
+          "title": "FY 2025 · Sanofi SA",
+          "label_zh": "2025 财年披露 · 赛诺菲",
+          "label_en": "FY 2025 · Sanofi SA",
+          "publisher": "Sanofi SA",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-01-30-06-30-00-3017713-en.pdf",
           "title": "Sanofi Full-Year 2024 Results Press Release",
@@ -94690,11 +94806,11 @@
         "note_en": "Peak 2024 market cap (March 2024); briefly Europe's most valuable company"
       },
       "revenue": {
-        "value": 290403000000,
+        "value": 309064000000,
         "currency": "DKK",
-        "year": 2024,
-        "source_url": "https://annualreport.novonordisk.com/2024/strategic-aspirations/financials.html",
-        "note_en": "FY2024 total sales DKK 290.4B; +25% in DKK; +26% at constant currencies"
+        "year": 2025,
+        "source_url": "https://annualreport.novonordisk.com/2025/introducing-novo-nordisk/five-year-overview.html",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 48062000000,
@@ -94723,6 +94839,14 @@
       "last_verified": "2026-06",
       "sources": [
         {
+          "url": "https://annualreport.novonordisk.com/2025/introducing-novo-nordisk/five-year-overview.html",
+          "title": "FY 2025 · Novo Nordisk A/S",
+          "label_zh": "2025 财年披露 · 诺和诺德",
+          "label_en": "FY 2025 · Novo Nordisk A/S",
+          "publisher": "Novo Nordisk A/S",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://annualreport.novonordisk.com/2024/strategic-aspirations/financials.html",
           "title": "Novo Nordisk Annual Report 2024 — Financials",
           "accessed": "2026-06-20"
@@ -94731,11 +94855,28 @@
           "url": "https://annualreport.novonordisk.com/2024/introducing-novo-nordisk/key-figures.html",
           "title": "Novo Nordisk Annual Report 2024 — Key Figures",
           "accessed": "2026-06-20"
+        },
+        {
+          "url": "https://assets.novoholdings.dk/f/228216/x/cea0e511cc/novo-holdings-annual-report-2025.pdf#page=13",
+          "title": "Novo Holdings · Annual report 2025 · ownership",
+          "label_zh": "2025 年报 · 控股关系",
+          "label_en": "Annual report 2025 · ownership",
+          "publisher": "Novo Holdings",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.novonordisk.com/content/dam/nncorp/global/en/investors/irmaterial/annual_report/2026/novo-nordisk-annual-report-2025.pdf#page=110",
+          "title": "Novo Nordisk · Annual report 2025 · cash consideration",
+          "label_zh": "2025 年报 · 工厂收购对价",
+          "label_en": "Annual report 2025 · cash consideration",
+          "publisher": "Novo Nordisk",
+          "accessed": "2026-12-30"
         }
       ],
       "tier": "deep",
       "group_id": "novo-group",
-      "group_role": "flagship-listco"
+      "group_role": "flagship-listco",
+      "parent_id": "novo-holdings"
     },
     {
       "id": "boehringer-ingelheim",
@@ -98970,11 +99111,27 @@
         "psychiatry",
         "neuroscience"
       ],
-      "description_en": "Cambridge, MA neuroscience biotech spun out of Pfizer's discontinued CNS programs in 2018 (backed by Bain Capital), built around clinical candidates for schizophrenia, Parkinson's and epilepsy; AbbVie acquired it for ~$8.7B in 2023, though lead asset emraclidine later failed Phase 2 schizophrenia trials.",
-      "description_zh": "总部位于马萨诸塞州剑桥的神经科学生物技术公司，2018年由辉瑞停止开发的中枢神经项目分拆而来（贝恩资本支持），聚焦精神分裂症、帕金森和癫痫的临床候选药物；艾伯维于2023年以约87亿美元将其收购，但核心资产emraclidine后在精神分裂症二期试验中失败。",
+      "description_en": "AbbVie acquired neuroscience company Cerevel in August 2024. FDA approved tavapadon under the name Juvmo in September 2026.",
+      "description_zh": "Cerevel 研究神经系统疾病。艾伯维于 2024 年 8 月完成收购。其帕金森病项目 tavapadon 于 2026 年 9 月以 Juvmo 获得 FDA 批准。",
       "is_subsidiary": true,
       "parent_id": "abbvie",
       "sources": [
+        {
+          "url": "https://news.abbvie.com/2024-08-01-AbbVie-Completes-Acquisition-of-Cerevel-Therapeutics",
+          "title": "Acquisition completed",
+          "label_zh": "收购交割",
+          "label_en": "Acquisition completed",
+          "publisher": "AbbVie",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "AbbVie to Acquire Cerevel Therapeutics (AbbVie)",
           "url": "https://news.abbvie.com/2023-12-06-AbbVie-to-Acquire-Cerevel-Therapeutics-in-Transformative-Transaction-to-Strengthen-Neuroscience-Pipeline"
@@ -103049,11 +103206,27 @@
         "car-t",
         "multiple-myeloma"
       ],
-      "description_en": "Arcellx is a cell-therapy biotech developing anitocabtagene autoleucel (anito-cel), a BCMA-directed CAR-T using a compact D-Domain binder for relapsed/refractory multiple myeloma. Founded in 2014, it was acquired by Gilead Sciences in April 2026 for up to ~$7.8 billion ahead of anito-cel's potential commercial launch.",
-      "description_zh": "Arcellx是一家细胞疗法生物技术公司，开发靶向BCMA的CAR-T疗法anito-cel（采用紧凑型D-Domain结合域），用于复发难治性多发性骨髓瘤。公司创立于2014年，2026年4月被吉利德以最高约78亿美元收购，正值anito-cel潜在商业化上市前。",
+      "description_en": "Gilead completed its acquisition of Arcellx in April 2026. FDA granted accelerated approval to Zenddmya, developed with Kite, in December.",
+      "description_zh": "Arcellx 于 2026 年 4 月成为吉利德旗下企业。12 月，FDA 给予其与 Kite 合作开发的产品 Zenddmya 加速批准。",
       "is_subsidiary": true,
       "parent_id": "gilead",
       "sources": [
+        {
+          "url": "https://www.gilead.com/news/news-details/2026/gilead-sciences-completes-acquisition-of-arcellx-ahead-of-potential-commercial-launch-of-anito-cel",
+          "title": "Acquisition completed",
+          "label_zh": "收购完成",
+          "label_en": "Acquisition completed",
+          "publisher": "Gilead",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-anitocabtagene-autoleucel-relapsed-or-refractory-multiple-myeloma",
+          "title": "U.S. accelerated approval",
+          "label_zh": "美国加速批准",
+          "label_en": "U.S. accelerated approval",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Gilead Completes Acquisition of Arcellx",
           "url": "https://www.businesswire.com/news/home/20260427408690/en/Gilead-Sciences-Completes-Acquisition-of-Arcellx-Ahead-of-Potential-Commercial-Launch-of-Anito-cel"
@@ -103064,7 +103237,7 @@
         }
       ],
       "confidence": 0.8,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30"
     },
     {
       "id": "generation-bio",
@@ -106466,11 +106639,27 @@
         "rare-disease",
         "cns"
       ],
-      "description_en": "Denali Therapeutics is a South San Francisco biopharmaceutical company built on a proprietary Transport Vehicle (TV) platform engineered to cross the blood-brain barrier, targeting neurodegenerative and lysosomal storage diseases. Its lead program tividenofusp alfa (DNL310) for Hunter syndrome (MPS II) is in late-stage development; net loss for FY2025 was $512.5M and it held roughly $988M cash.",
-      "description_zh": "Denali治疗是位于南旧金山的生物制药公司，基于其专有的Transport Vehicle（TV）平台（设计用于穿越血脑屏障），针对神经退行性疾病和溶酶体贮积症。主打项目tividenofusp alfa（DNL310）用于Hunter综合征（MPS II）处于后期开发阶段；2025财年净亏损5.125亿美元，持有现金约9.88亿美元。",
+      "description_en": "Denali develops treatments for neurological conditions. Avlayah received FDA accelerated approval in March 2026 for certain patients with Hunter syndrome.",
+      "description_zh": "Denali 的业务涉及神经系统疾病。Avlayah 于 2026 年 3 月获得 FDA 加速批准，涉及亨特综合征。",
       "is_subsidiary": false,
       "parent_id": "",
       "sources": [
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-drug-treat-neurologic-manifestations-hunter-syndrome",
+          "title": "Accelerated approval",
+          "label_zh": "FDA 加速批准",
+          "label_en": "Accelerated approval",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Denali FY2025 Financial Results",
           "url": "https://www.globenewswire.com/news-release/2026/02/26/3246050/0/en/denali-therapeutics-reports-fourth-quarter-and-full-year-2025-financial-results-and-business-highlights.html"
@@ -110634,11 +110823,27 @@
         "immunology",
         "nephrology"
       ],
-      "description_en": "Vera Therapeutics is a late-clinical-stage biotech advancing atacicept, a dual APRIL/BAFF inhibitor, with positive Phase 3 ORIGIN data in IgA nephropathy; its BLA received FDA priority review with a PDUFA date of July 2026 and held ~$714.6M cash at end-2025.",
-      "description_zh": "Vera Therapeutics是一家临床后期生物技术公司，开发APRIL/BAFF双重抑制剂atacicept，其在IgA肾病的三期ORIGIN研究取得积极数据；生物制品许可申请已获FDA优先审评，PDUFA日期为2026年7月，2025年底持有约7.146亿美元现金。",
+      "description_en": "Vera Therapeutics works on immune-mediated kidney diseases. FDA granted accelerated approval to Trutakna for proteinuria in primary IgA nephropathy in July 2026.",
+      "description_zh": "Vera Therapeutics 研究免疫性肾病。Trutakna 就原发性 IgA 肾病相关蛋白尿于 2026 年 7 月获得 FDA 加速批准。",
       "is_subsidiary": false,
       "parent_id": "",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-treatment-reduce-proteinuria-adults-primary-immunoglobulin-nephropathy",
+          "title": "Accelerated approval",
+          "label_zh": "FDA 加速批准",
+          "label_en": "Accelerated approval",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "title": "FDA · CDER novel drugs, 2026",
+          "label_zh": "美国 FDA 2026 年新药记录",
+          "label_en": "FDA · CDER novel drugs, 2026",
+          "publisher": "FDA",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Vera Therapeutics FY2025 Results",
           "url": "https://ir.veratx.com/news-releases/news-release-details/vera-therapeutics-provides-business-update-and-reports-full-year"
@@ -114773,12 +114978,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 63600000000,
+        "value": 62579000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.sec.gov/Archives/edgar/data/0000078003/000007800325000054/pfe-20241231.htm",
-        "note_en": "FY2024 full-year reported revenue $63.6B per Form 10-K",
-        "note_zh": "2024财年全年营收636亿美元"
+        "year": 2025,
+        "source_url": "https://www.pfizer.com/print/pdf/node/562769#page=2",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 10800000000,
@@ -114809,6 +115013,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.pfizer.com/print/pdf/node/562769#page=2",
+          "title": "FY 2025 · Pfizer Inc.",
+          "label_zh": "2025 财年披露 · 辉瑞制药",
+          "label_en": "FY 2025 · Pfizer Inc.",
+          "publisher": "Pfizer Inc.",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.sec.gov/Archives/edgar/data/0000078003/000007800325000054/pfe-20241231.htm",
           "title": "Pfizer Inc. Form 10-K FY2024",
@@ -114842,12 +115054,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 64168000000,
+        "value": 65011000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.merck.com/news/merck-announces-fourth-quarter-and-full-year-2024-financial-results/",
-        "note_en": "FY2024 total revenues $64.168B, +7% YoY",
-        "note_zh": "2024财年总营收641.68亿美元，同比增长7%"
+        "year": 2025,
+        "source_url": "https://www.merck.com/news/merck-highlights-progress-advancing-broad-diverse-pipeline/",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 17938000000,
@@ -114877,6 +115088,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.merck.com/news/merck-highlights-progress-advancing-broad-diverse-pipeline/",
+          "title": "FY 2025 · Merck & Co., Inc. (MSD)",
+          "label_zh": "2025 财年披露 · 默克公司（美国）",
+          "label_en": "FY 2025 · Merck & Co., Inc. (MSD)",
+          "publisher": "Merck & Co., Inc. (MSD)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.merck.com/news/merck-announces-fourth-quarter-and-full-year-2024-financial-results/",
           "title": "Merck Announces Fourth-Quarter and Full-Year 2024 Financial Results",
@@ -114908,12 +115127,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 88800000000,
+        "value": 94193000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.businesswire.com/news/home/20250121770243/en/Johnson-Johnson-Reports-Q4-and-Full-Year-2024-Results",
-        "note_en": "FY2024 total sales $88.8B, up 4.3% YoY",
-        "note_zh": "2024财年总销售额888亿美元，同比增长4.3%"
+        "year": 2025,
+        "source_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q4-and-full-year-2025-results",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 17200000000,
@@ -114944,6 +115162,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q4-and-full-year-2025-results",
+          "title": "FY 2025 · Johnson & Johnson",
+          "label_zh": "2025 财年披露 · 强生公司",
+          "label_en": "FY 2025 · Johnson & Johnson",
+          "publisher": "Johnson & Johnson",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.businesswire.com/news/home/20250121770243/en/Johnson-Johnson-Reports-Q4-and-Full-Year-2024-Results",
           "title": "Johnson & Johnson Reports Q4 and Full-Year 2024 Results",
@@ -114980,12 +115206,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 56334000000,
+        "value": 61160000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.prnewswire.com/news-releases/abbvie-reports-full-year-and-fourth-quarter-2024-financial-results-302364968.html",
-        "note_en": "FY2024 net revenues $56.334B, +3.7% reported",
-        "note_zh": "2024财年净营收563.34亿美元，同比增长3.7%"
+        "year": 2025,
+        "source_url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-reports-full-year-and-fourth-quarter-2025-financial",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 12791000000,
@@ -115015,6 +115240,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-reports-full-year-and-fourth-quarter-2025-financial",
+          "title": "FY 2025 · AbbVie Inc.",
+          "label_zh": "2025 财年披露 · 艾伯维",
+          "label_en": "FY 2025 · AbbVie Inc.",
+          "publisher": "AbbVie Inc.",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.prnewswire.com/news-releases/abbvie-reports-full-year-and-fourth-quarter-2024-financial-results-302364968.html",
           "title": "AbbVie Reports Full-Year and Fourth-Quarter 2024 Financial Results",
@@ -115053,12 +115286,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 48300000000,
+        "value": 48194000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
-        "note_en": "FY2024 total revenues $48.3B, +7% YoY (+9% ex-FX)",
-        "note_zh": "2024财年总营收483亿美元，同比增长7%"
+        "year": 2025,
+        "source_url": "https://www.bms.com/assets/bms-ar/documents/2025/2025-bms-financial-report.pdf#page=34",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 11200000000,
@@ -115088,6 +115320,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.bms.com/assets/bms-ar/documents/2025/2025-bms-financial-report.pdf#page=34",
+          "title": "FY 2025 · Bristol Myers Squibb",
+          "label_zh": "2025 财年披露 · 百时美施贵宝",
+          "label_en": "FY 2025 · Bristol Myers Squibb",
+          "publisher": "Bristol Myers Squibb",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
           "title": "Bristol Myers Squibb Reports Fourth Quarter and Full-Year Financial Results for 2024",
@@ -115126,12 +115366,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 45000000000,
+        "value": 65179000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-full-q4-2024-financial-results-and-provides-2025",
-        "note_en": "FY2024 total revenue $45.0B, up 32% YoY",
-        "note_zh": "2024财年总营收450亿美元，同比增长32%"
+        "year": 2025,
+        "source_url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 11000000000,
@@ -115161,6 +115400,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides",
+          "title": "FY 2025 · Eli Lilly and Company",
+          "label_zh": "2025 财年披露 · 礼来公司",
+          "label_en": "FY 2025 · Eli Lilly and Company",
+          "publisher": "Eli Lilly and Company",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-full-q4-2024-financial-results-and-provides-2025",
           "title": "Lilly Reports Full Q4 2024 Financial Results and Provides 2025 Guidance",
@@ -115268,11 +115515,11 @@
       ],
       "is_public": true,
       "revenue": {
-        "value": 28756000000,
+        "value": 29443000000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.gilead.com/news/news-details/2025/gilead-sciences-announces-fourth-quarter-and-full-year-2024-financial-results",
-        "note_en": "FY2024 total revenues ~$28.8B (+6% YoY); product sales ex-Veklury +8% to $26.8B; Biktarvy +13% to $13.4B"
+        "year": 2025,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm",
+        "last_verified": "2026-12-30"
       },
       "rnd_spend": {
         "value": 5907000000,
@@ -115300,6 +115547,14 @@
       "confidence": 0.97,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm",
+          "title": "FY 2025 · Gilead Sciences Inc.",
+          "label_zh": "2025 财年披露 · 吉利德科学",
+          "label_en": "FY 2025 · Gilead Sciences Inc.",
+          "publisher": "Gilead Sciences Inc.",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://investors.gilead.com/news/news-details/2025/Gilead-Sciences-Announces-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx",
           "title": "Gilead Q4 and Full-Year 2024 Financial Results",
@@ -115728,6 +115983,146 @@
         "year": 2025,
         "source_url": "https://www.thecompanycheck.com/company/serum-institute-of-india-private-limited/U80903PN1984PTC032945"
       }
+    },
+    {
+      "id": "sinopharm-holdings",
+      "name_zh": "国药控股股份有限公司",
+      "name_en": "Sinopharm Group Co. Ltd.",
+      "country": "CN",
+      "country_display_zh": "中国",
+      "country_display_en": "China",
+      "hq_city": "Shanghai",
+      "region": "greater_china",
+      "company_type": "diversified",
+      "tier": "deep",
+      "is_public": true,
+      "founded": 2003,
+      "parent_id": "sinopharm",
+      "group_id": "sinopharm-group",
+      "group_role": "flagship-listco",
+      "tickers": [
+        {
+          "exchange": "HKEX",
+          "symbol": "01099"
+        }
+      ],
+      "website": "https://www.sinopharmgroup.com.cn/",
+      "revenue": {
+        "value": 575167877000,
+        "currency": "CNY",
+        "year": 2025,
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400681_c.pdf#page=9",
+        "last_verified": "2026-12-30"
+      },
+      "confidence": 0.95,
+      "last_verified": "2026-12-30",
+      "description_zh": "国药控股的主营业务包括药品分销、医疗器械和零售，2009 年在香港上市。此处营业收入采用上市公司合并报表。",
+      "description_en": "The Shanghai distributor listed in Hong Kong in 2009. Its consolidated revenue covers pharmaceutical distribution, medical devices and retail.",
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400681_c.pdf#page=9",
+          "title": "FY 2025 · Five-year financial summary",
+          "label_zh": "国药控股 2025 年年报 · 五年财务摘要",
+          "label_en": "FY 2025 · Five-year financial summary",
+          "publisher": "HKEX",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sinopharm.com/listedcompanies.html",
+          "title": "Listed companies",
+          "label_zh": "国药集团旗下上市企业",
+          "label_en": "Listed companies",
+          "publisher": "Sinopharm",
+          "accessed": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "medilink-therapeutics",
+      "name_zh": "宜联生物",
+      "name_en": "MediLink Therapeutics",
+      "country": "CN",
+      "country_display_zh": "中国",
+      "country_display_en": "China",
+      "hq_city": "Suzhou",
+      "region": "greater_china",
+      "company_type": "biotech",
+      "tier": "deep",
+      "is_public": null,
+      "tickers": [],
+      "website": "https://www.medilinkthera.com/",
+      "therapeutic_focus": [
+        "oncology"
+      ],
+      "confidence": 0.85,
+      "last_verified": "2026-12-30",
+      "description_zh": "宜联生物位于苏州，研发抗体偶联药物。2024 年与 2026 年分别就 YL211 和 YL201 与罗氏签署许可协议。",
+      "description_en": "MediLink Therapeutics is based in Suzhou. Its agreements with Roche cover the antibody–drug conjugates YL211 in 2024 and YL201 in 2026.",
+      "sources": [
+        {
+          "url": "https://www.medilinkthera.com/news-details/52",
+          "title": "2026 licensing agreement",
+          "label_zh": "YL201 合作公告",
+          "label_en": "2026 licensing agreement",
+          "publisher": "MediLink",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://medilinkthera.com/news-details/32",
+          "title": "2024 licensing agreement",
+          "label_zh": "YL211 合作公告",
+          "label_en": "2024 licensing agreement",
+          "publisher": "MediLink",
+          "accessed": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "novo-holdings",
+      "name_en": "Novo Holdings A/S",
+      "name_zh": "诺和控股",
+      "country": "DK",
+      "country_display_zh": "丹麦",
+      "country_display_en": "Denmark",
+      "hq_city": "Hellerup",
+      "is_public": false,
+      "tickers": [],
+      "company_type": "diversified",
+      "region": "europe",
+      "website": "https://novoholdings.dk/",
+      "tier": "deep",
+      "group_id": "novo-group",
+      "group_role": "group-holdco",
+      "confidence": 0.96,
+      "last_verified": "2026-12-30",
+      "description_zh": "诺和诺德基金会旗下的投资控股公司。控股诺和诺德，2024 年另行收购康泰伦特。",
+      "description_en": "Investment company of the Novo Nordisk Foundation. It controls Novo Nordisk and acquired Catalent separately in 2024.",
+      "sources": [
+        {
+          "url": "https://assets.novoholdings.dk/f/228216/x/cea0e511cc/novo-holdings-annual-report-2025.pdf#page=13",
+          "title": "Novo Holdings · Annual report 2025 · ownership",
+          "label_zh": "2025 年报 · 控股关系",
+          "label_en": "Annual report 2025 · ownership",
+          "publisher": "Novo Holdings",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.catalent.com/news/novo-holdings-completes-acquisition-of-catalent",
+          "title": "Catalent · Closing announcement and delisting",
+          "label_zh": "收购完成和退市",
+          "label_en": "Closing announcement and delisting",
+          "publisher": "Catalent",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://assets.novoholdings.dk/novo-holdings_2025_performance-report_04-03-26_interactive-1.pdf#page=1",
+          "title": "Novo Holdings · Performance report 2025",
+          "label_zh": "2025 年业绩报告",
+          "label_en": "Performance report 2025",
+          "publisher": "Novo Holdings",
+          "accessed": "2026-12-30"
+        }
+      ]
     }
   ]
 }

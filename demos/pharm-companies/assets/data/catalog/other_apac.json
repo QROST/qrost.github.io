@@ -12913,6 +12913,30 @@
           "accessed": "2026-06"
         }
       ]
+    },
+    {
+      "id": "gastroclear-mirxes",
+      "name_zh": "GASTROClear 胃癌早期筛查检测",
+      "name_en": "GASTROClear Gastric Cancer Blood-Based Screening Test",
+      "brand_name": "GASTROClear",
+      "company_id": "mirxes",
+      "modality_id": "small-molecule",
+      "therapeutic_area_id": "oncology",
+      "indication_zh": "胃癌早期筛查（血液microRNA检测）",
+      "indication_en": "Early gastric cancer risk stratification via blood-based miRNA profiling (12-marker panel)",
+      "approval_status": "approved",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "other_apac",
+      "sources": [
+        {
+          "url": "https://mirxes.com/mirxes-announces-nmpa-approval-for-gastroclear-in-china-paving-the-way-for-major-launch-in-key-market/",
+          "title": "MiRXES NMPA Approval for GASTROClear in China",
+          "accessed": "2026-06-19"
+        }
+      ],
+      "confidence": 0.6,
+      "last_verified": "2026-06"
     }
   ]
 }

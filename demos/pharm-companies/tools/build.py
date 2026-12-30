@@ -388,6 +388,7 @@ def build_manifest() -> dict:
         "build_time": deterministic_build_time(),
         "data_version": "",  # filled by stamp_cache_bust()
         "total_companies": len(companies),
+        "total_approvals": len(root_list(DATA / "approvals.json", "approvals")),
         "total_sites": len(sites),
         "total_products": total_products,
         "total_modalities": len(modalities),
