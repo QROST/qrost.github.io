@@ -26,6 +26,7 @@ GATES = (
     Gate("root", "manifest-backed homepage summaries", (sys.executable, "tools/test_home_summaries.py")),
     Gate("root", "committed Tailwind CSS", ("npm", "run", "check:css")),
     Gate("root", "public metadata inventory", (sys.executable, "tools/check_public_metadata.py")),
+    Gate("root", "branded social previews", ("node", "tools/share-cards.mjs", "--check")),
     Gate("root", "metadata mutation tests", (sys.executable, "tools/test_public_metadata.py")),
     Gate("root", "map initialization and touch lifecycle", ("node", "tools/test_map_initialization.js")),
     Gate("china-auto", "data/schema provenance", (sys.executable, "demos/china-auto/tools/validate.py")),

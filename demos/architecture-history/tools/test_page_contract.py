@@ -424,10 +424,15 @@ class PageContractTests(unittest.TestCase):
         self.assertEqual((width, height), (1200, 630))
         self.assertIn("architecture-history-og.png", self.html)
 
-        # The figures are drawn into the image, so the card goes stale with
-        # every publish unless it is rendered again. tools/build_og_card.py
-        # stores what it drew; it must equal what the manifest publishes.
+        # The visible reading index includes candidates. The smaller base
+        # catalogue and its coverage metadata remain independently auditable.
         metadata = self.png_text_chunks(payload)
+        self.assertEqual(metadata["topic"], "architecture-history")
+        self.assertEqual(metadata["site"], "CuriousArc")
+        self.assertEqual(
+            json.loads(metadata["reading"]),
+            json.loads((ROOT / "tools/reading-summary.json").read_text(encoding="utf-8")),
+        )
         manifest = json.loads(
             (ROOT / "assets" / "data" / "manifest.json").read_text(encoding="utf-8")
         )

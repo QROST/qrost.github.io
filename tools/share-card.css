@@ -1,0 +1,45 @@
+/* Static 1200 × 630 browser layout for social links. Values follow the home index. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 1200px; height: 630px;
+  --ink: #1e2626; --sub: #525a59; --sheet: #f5f4ef; --accent: #a94326;
+  background: var(--sheet); color: var(--ink);
+  font-family: CardSans, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  padding: 42px 66px 35px; display: grid; grid-template-rows: 84px 1fr 71px;
+  -webkit-font-smoothing: antialiased;
+}
+body.dark { --sheet: #0c121b; --ink: #edf3f8; --sub: #a8bace; }
+header, footer, .brand { display: flex; align-items: center; justify-content: space-between; }
+header { padding-bottom: 25px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 29%, transparent); }
+.brand { gap: 13px; letter-spacing: -.065em; font-size: 40px; font-weight: 720; }
+.brand img { width: 57px; height: 57px; border-radius: 13px; }
+.dark .brand img { outline: 1px solid #525b69; }
+header small, footer small {
+  font: 21px/1.2 "SF Mono", Menlo, Consolas, monospace; color: var(--sub);
+}
+header small { color: var(--accent); font-weight: 550; letter-spacing: .08em; text-transform: uppercase; }
+footer { padding-top: 19px; border-top: 1px solid color-mix(in srgb, var(--ink) 29%, transparent); }
+footer div { font-size: 25px; font-weight: 500; white-space: pre; }
+main { display: grid; grid-template-columns: 52% 48%; align-items: center; }
+h1, h2 { line-height: 1.15; font-weight: 600; margin: 0; white-space: nowrap; width: max-content; }
+h1 {
+  font-family: CardCJK, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 97px; letter-spacing: -.035em; padding-bottom: 12px;
+}
+h2 {
+  font: italic 49px/1.13 CardSerif, 'Iowan Old Style', Georgia, serif;
+  color: var(--accent); letter-spacing: -.028em;
+}
+.latin h1 {
+  font: 500 96px/1 CardSerif, 'Iowan Old Style', Georgia, serif;
+  letter-spacing: -.055em;
+}
+.latin h2 { font-size: 96px; line-height: 1; }
+.doc h2 { font: 500 53px/1.1 CardSans, 'Helvetica Neue', sans-serif; }
+.doc h1 { font-size: 80px; }
+.index h1 { font-size: 106px; }
+figure { position: relative; width: 100%; height: 418px; margin: 0; }
+figure svg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+.index figure { height: 392px; }
+.index svg { overflow: hidden; }
+.index h2 { font-size: 69px; }
