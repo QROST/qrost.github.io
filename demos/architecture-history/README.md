@@ -40,6 +40,19 @@ verification status, invents a coordinate, or writes to the published JSON.
   for offline checks with `python3 tools/reading_candidates.py --check`.
   Regenerate the home counts with `node tools/test_reading_index.js --write`,
   refresh the HTML asset tokens, and run `python3 tools/build.py` at the site root.
+The [current joined index](tools/reading-summary.json) covers 23,183 works,
+11,475 people and 26,996 credit records. Of these people, 8,937 have at
+least one linked project. There are 3,517 person-to-person records across
+3,378 pairs. The 5,643 pairs with a shared project are counted separately.
+These totals include candidates. The editorial selection covers 269 projects
+and 133 relationships with [individual citations](assets/js/reading.js).
+
+## Looking up a project or a person
+
+- Search can combine a name with a building or place. Pick a named result
+  to distinguish people who share a surname. Project details can be shared
+  even when there is no map point. A count of zero mapped results leaves
+  the project and its sources accessible here.
 - The two-person search finds one shortest chain in the enabled data. It
   traverses both directions and keeps each arrow in the source direction.
   The default includes unreviewed records. Switching them off leaves sourced
@@ -52,8 +65,10 @@ verification status, invents a coordinate, or writes to the published JSON.
   layer distinguishes studio employment, teaching, mentorship, influence,
   project succession, joint projects, joint teaching, and shared practices.
   Teaching, influence and office links in this layer begin at the teacher,
-  influence or employer. The original employment records keep their original
-  direction and label. Select additional layers in the relationship browser.
+  influence or employer. The graph projects a worked-for record from the
+  employer to the employee. The detail retains the original record and
+  direction. A shared project remains visible in the pair panel when
+  co-credits are excluded from the path search. Select additional layers in the relationship browser.
 - The public index hides two father/son mistakes and a misplaced credit from navigation.
   A disputed Sullivan–Lloyd Wright record is available through the teaching
   review note. The Palace of Westminster keeps the original evidence and
@@ -70,7 +85,7 @@ the Wikidata subset offline. After changing any local script or stylesheet,
 refresh asset versions with
 `PYTHONPATH=tools python3 -c 'import build; build.refresh_html_tokens()'`
 and run `python3 tools/test_page_contract.py`. The browser tests are in
-`tools/reading.spec.cjs`. See `tools/README.md` for the release pipeline.
+`tools/reading.spec.cjs` and `tools/reading-lookup.spec.cjs`. See `tools/README.md` for the release pipeline.
 
 ## Data authority
 

@@ -56,6 +56,8 @@ window.ARCH_FOCUS = (function () {
     let current = window.ARCH_READING.people.ban.id;
     let selectedWork = '';
     let hits = [];
+    let ambiguousHit = false;
+    let ambiguousPeer = false;
 
     function display(entity) {
       const profile = index.profiles.get(entity.id) || entity.reading;
@@ -65,6 +67,7 @@ window.ARCH_FOCUS = (function () {
     function sources(entity) {
       const aliases = index.aliases.get(entity.id) || [];
       return [entity.name_zh, entity.name_en, entity.name_native, ...aliases,
+        ...(entity.aliases_zh || []), ...(entity.aliases_en || []),
         entity.external_ids?.wikidata].filter(Boolean);
     }
 
@@ -73,7 +76,7 @@ window.ARCH_FOCUS = (function () {
       for (const row of index.all) {
         if (row.entity_type !== 'person' && row.entity_type !== 'work') continue;
         if (peopleOnly && (row.entity_type !== 'person' || row.id === current)) continue;
-        if (!searchText(row).includes(query)) continue;
+        if (!window.ARCH_INDEX.matchesQuery(searchText(row), query)) continue;
         const names = sources(row).map(normalize);
         const rank = names.some(value => value === query) ? 0 :
           names.some(value => value.startsWith(query)) ? 1 :
@@ -85,6 +88,43 @@ window.ARCH_FOCUS = (function () {
       return matches;
     }
 
+    // A second exact label (including an alias) or a second identical display
+    // name requires an explicit choice. Never silently select by shard order.
+    function ambiguous(matches) {
+      if (matches.length < 2) return false;
+      const first = matches[0];
+      const label = normalize(display(first.row));
+      return matches.some(hit => hit !== first && hit.rank === first.rank &&
+        (first.rank === 0 || normalize(display(hit.row)) === label));
+    }
+
+    function locationAndDate(work) {
+      const note = work.reading;
+      const place = index.entities[work.place_id];
+      const city = note?.cityZh || note?.cityEn ? i18n.pick(note.cityZh, note.cityEn) : place && i18n.name(place);
+      const year = note?.year || (work.opened && t('guideOpened', { year: work.opened })) ||
+        work.dates?.completion?.earliest ||
+        (work.period && work.period !== 'unknown' && i18n.enumLabel('period', work.period));
+      return [city, year].filter(Boolean).join(' · ');
+    }
+
+    function searchHint(row, group) {
+      const identifier = row.external_ids?.wikidata || row.id;
+      const bits = [];
+      if (row.entity_type === 'work') {
+        const author = index.entities[row.credits[0]?.entity_id];
+        bits.push(locationAndDate(row), author && display(author));
+      } else {
+        bits.push(i18n.secondaryName(row));
+        const born = row.birth?.earliest;
+        if (born && born === row.birth?.latest) bits.push(t('guidePersonBorn', { year: born }));
+      }
+      if (!bits.some(Boolean) || group.some(other => other !== row && display(other) === display(row))) {
+        bits.push(identifier);
+      }
+      return bits.filter(Boolean).join(' · ');
+    }
+
     function search() {
       const query = normalize(input.value);
       hits = [];
@@ -94,10 +134,11 @@ window.ARCH_FOCUS = (function () {
         return;
       }
       const matches = matchesFor(query);
+      ambiguousHit = ambiguous(matches);
       hits = matches.slice(0, 8).map(hit => hit.row);
       result.innerHTML = hits.map(entity => {
         const isWork = entity.entity_type === 'work';
-        const hint = isWork ? (entity.reading?.year || (entity.opened && t('guideOpened', { year: entity.opened }))) : i18n.secondaryName(entity);
+        const hint = searchHint(entity, hits);
         return '<button type="button" data-guide-hit="' + esc(entity.id) + '">' +
           '<small>' + esc(t(isWork ? 'typeWork' : 'typePerson')) + '</small>' +
           '<strong>' + esc(display(entity)) + '</strong>' +
@@ -207,26 +248,73 @@ window.ARCH_FOCUS = (function () {
     function pairChoices() {
       const query = normalize(peerInput.value);
       const peers = [];
+      const creditHints = new Map();
       if (query) {
-        peers.push(...matchesFor(query, true).slice(0, 7).map(hit => hit.row.id));
+        const matches = matchesFor(query, true);
+        ambiguousPeer = ambiguous(matches);
+        peers.push(...matches.slice(0, 7).map(hit => hit.row));
       } else {
-        // Offer a few people one or two records away, in index order.
-        const near = id => (index.byPerson.get(id) || []).filter(row =>
-          candidates.checked || row.group === 'reading' || row.verification_status === 'verified')
+        // Offer a co-credit even if no personal record connects these people.
+        // Only checked options affect the actual path search.
+        const near = id => index.linksFor(id, candidates.checked)
           .map(row => row.from_id === id ? row.to_id : row.from_id)
           .filter(id => id !== current && index.entities[id]?.entity_type === 'person');
         const first = near(current);
-        peers.push(...new Set([...first.slice(0, 1), ...first.slice(0, 4).flatMap(near), ...first]));
-        peers.splice(4);
+        const shared = [...(index.shared.get(current)?.keys() || [])].filter(id => !first.includes(id));
+        for (const id of shared) {
+          const count = index.sharedWorks(current, id, candidates.checked).length;
+          if (count) creditHints.set(id, count);
+        }
+        const joint = [...creditHints.keys()].sort((a, b) => creditHints.get(b) - creditHints.get(a));
+        const ids = new Set([...first.slice(0, 1), ...joint.slice(0, 1), ...first,
+          ...first.slice(0, 4).flatMap(near), ...joint]);
+        peers.push(...[...ids].slice(0, 4).map(id => index.entities[id]));
       }
       peerHits.hidden = !(query || peers.length);
       peerHits.innerHTML = (query ? '' : '<small>' + esc(t('guidePairExamples')) + '</small>') +
-        peers.map(id => {
-          const person = index.entities[id];
-          const hint = query && (person.birth?.earliest || i18n.secondaryName(person) || person.external_ids?.wikidata);
-          return '<button type="button" data-peer="' + esc(id) + '">' + esc(personName(id)) +
+        peers.map(person => {
+          const count = creditHints.get(person.id);
+          const hint = query ? searchHint(person, peers) : count && t('guideSharedCount', { count });
+          return '<button type="button" data-peer="' + esc(person.id) + '">' + esc(display(person)) +
             (hint ? ' <small>' + esc(hint) + '</small>' : '') + '</button>';
         }).join('') + (query && !peers.length ? '<span>' + esc(t('emptyTitle')) + '</span>' : '');
+    }
+
+    function relationLabel(row, from) {
+      const direction = row.undirected ? '' : row.from_id === from ? '→ ' : '← ';
+      return direction + i18n.enumLabel('relation_type', row.relation_type);
+    }
+
+    function extraRecords(from, to, link) {
+      if (!link) return '';
+      const others = index.linksFor(from, candidates.checked).filter(row =>
+        row !== link && (row.from_id === to || row.to_id === to));
+      if (!others.length) return '';
+      return '<div class="guide-path-more">' + others.map(row =>
+        '<button type="button" data-open-relation="' + esc(row.id) + '">' +
+          esc(relationLabel(row, from)) + ' <small>' +
+          esc(t(index.isSourced(row) ? 'guideSource' : 'candidate')) + ' ↗</small></button>'
+      ).join('') + '</div>';
+    }
+
+    // This list is evidence for shared credits only, independent of whether
+    // the reader allows those credits to shorten a path through other people.
+    function sharedProjects(works, expanded) {
+      const phase = (work, id) => {
+        const note = work.reading?.phases?.[id];
+        return note && personName(id) + ' · ' + i18n.pick(note.zh, note.en);
+      };
+      const rows = works.map(work => {
+        const selected = index.sharedReading(work, current, target);
+        const notes = [locationAndDate(work), phase(work, current), phase(work, target),
+          t(selected ? 'guideCreditSource' : 'guideCreditCandidate')];
+        return '<button type="button" data-open-entity="' + esc(work.id) + '">' +
+          '<span>' + esc(display(work)) + ' ↗</span><small>' +
+          esc(notes.filter(Boolean).join(' / ')) + '</small></button>';
+      });
+      return '<details class="guide-shared-projects"' + (expanded ? ' open' : '') + '><summary>' +
+        esc(t('guideSharedCount', { count: works.length })) + '</summary>' +
+        '<div>' + rows.join('') + '</div></details>';
     }
 
     function renderPair() {
@@ -245,7 +333,8 @@ window.ARCH_FOCUS = (function () {
         includeCandidates: candidates.checked,
         includeShared: coCredits.checked,
       });
-      const note = !steps ? t('guidePairNone') :
+      const shared = index.sharedWorks(current, target, candidates.checked);
+      const note = !steps ? t(shared.length ? 'guideNoPersonalPath' : 'guidePairNone') :
         steps.length === 1 && steps[0].work ? t('guideSharedOnly') :
         steps.length === 1 ? t('guidePairDirect') :
         t('guidePairSteps', { count: steps.length });
@@ -256,8 +345,9 @@ window.ARCH_FOCUS = (function () {
         html += '<ol>' + steps.map(({ from, to, link, work }) => {
           const direction = !link || link.undirected ? 'both' : from === link.from_id ? 'out' : 'in';
           const label = link ? i18n.enumLabel('relation_type', link.relation_type) : t('guidePairCredit');
-          const status = work ? display(work) :
-            t(link.group === 'reading' || link.verification_status === 'verified' ? 'guideSource' : 'candidate');
+          const status = work ? display(work) +
+            (index.sharedReading(work, from, to) ? '' : ' · ' + t('guideCreditCandidate')) :
+            t(index.isSourced(link) ? 'guideSource' : 'candidate');
           const ref = work ? 'data-open-entity="' + esc(work.id) + '"' : 'data-open-relation="' + esc(link.id) + '"';
           return '<li><button type="button" data-guide-person="' + esc(from) + '">' + esc(personName(from)) +
             '</button><button type="button" class="guide-path-edge ' + direction + (work ? ' shared' : '') +
@@ -265,10 +355,13 @@ window.ARCH_FOCUS = (function () {
             (direction === 'both' ? '' : '<span class="sr-only">' + esc(t(direction === 'out' ? 'guideRight' : 'guideLeft')) + '</span>') +
             '<i aria-hidden="true"></i><small>' +
             esc(status) + ' ↗</small></button><button type="button" data-guide-person="' + esc(to) + '">' +
-            esc(personName(to)) + '</button></li>';
+            esc(personName(to)) + '</button>' + extraRecords(from, to, link) + '</li>';
         }).join('') + '</ol>';
-        if (steps.some(step => step.work)) html += '<p>' + esc(t('guidePairWarning')) + '</p>';
       }
+      if (shared.length || steps?.some(step => step.work)) {
+        html += '<p>' + esc(t('guidePairWarning')) + '</p>';
+      }
+      if (shared.length) html += sharedProjects(shared, !steps || coCredits.checked);
       path.innerHTML = html;
     }
 
@@ -293,7 +386,11 @@ window.ARCH_FOCUS = (function () {
     peerInput.addEventListener('keydown', event => {
       if (event.isComposing) return;
       const first = peerHits.querySelector('button');
-      if (event.key === 'Enter' && first && peerInput.value.trim()) pickPeer(first.dataset.peer);
+      if (event.key === 'Enter' && first && peerInput.value.trim()) {
+        event.preventDefault();
+        if (ambiguousPeer) first.focus();
+        else pickPeer(first.dataset.peer);
+      }
       if (event.key === 'ArrowDown' && first) {
         event.preventDefault();
         first.focus();
@@ -334,26 +431,29 @@ window.ARCH_FOCUS = (function () {
 
     function buildPeers() {
       const people = new Map();
-      // One person per row. A reference or candidate describes a specific
-      // relationship. A shared work, on its own, only shows co-credit.
-      for (const row of index.byPerson.get(current) || []) {
-        const outgoing = row.from_id === current;
-        const other = outgoing ? row.to_id : row.from_id;
-        if (people.has(other) || index.entities[other]?.entity_type !== 'person') continue;
-        const direction = row.undirected ? '' : (outgoing ? '→ ' : '← ');
-        const label = i18n.enumLabel('relation_type', row.relation_type);
-        people.set(other, {
-          id: other, kind: direction + label, relation: row.id, reading: row.group === 'reading',
-        });
+      for (const row of index.linksFor(current)) {
+        const id = row.from_id === current ? row.to_id : row.from_id;
+        if (index.entities[id]?.entity_type !== 'person') continue;
+        if (!people.has(id)) people.set(id, { id, links: [], works: [] });
+        people.get(id).links.push(row);
       }
       const shared = [...(index.shared.get(current) || new Map())];
       shared.sort((a, b) => b[1].length - a[1].length);
       for (const [id, works] of shared) {
-        if (people.has(id)) continue;
-        people.set(id, { id, kind: t('guideShared', { count: works.length }), work: works[0].id });
+        if (people.has(id)) people.get(id).works = works;
+        else people.set(id, { id, links: [], works });
       }
       return Array.from(people.values());
     }
+
+    canvas.addEventListener('click', event => {
+      const peer = event.target.closest('[data-view-pair]');
+      if (!peer) return;
+      panel.hidden = false;
+      pairToggle.setAttribute('aria-expanded', 'true');
+      pickPeer(peer.dataset.viewPair);
+      panel.scrollIntoView({ block: 'start' });
+    });
 
     function drawer(title, rows, render, moreButton) {
       const list = rows.slice(0, 5).map(render).join('');
@@ -397,11 +497,21 @@ window.ARCH_FOCUS = (function () {
         return '<li' + (work.id === selectedWork ? ' class="guide-selected"' : '') + '>' +
           detailButton(work.id, display(work), kind) + '</li>';
       }, more);
-      const others = drawer(t('guideConnections'), peers, peer => {
-        const target = peer.work ? 'data-open-entity' : 'data-open-relation';
-        return '<li>' + personButton(peer.id, display(index.entities[peer.id]), peer.kind) +
-          '<button type="button" class="guide-ref" ' + target + '="' + esc(peer.work || peer.relation) + '">' +
-            esc(t(peer.work ? 'typeWork' : peer.reading ? 'guideSource' : 'candidate')) + ' ↗</button></li>';
+      const others = drawer(t('guideConnections'), peers, ({ id, links, works }) => {
+        const primary = links[0];
+        const label = primary ? relationLabel(primary, current) : t('guideShared', { count: works.length });
+        const ref = primary ? 'data-open-relation="' + esc(primary.id) + '"' :
+          'data-open-entity="' + esc(works[0].id) + '"';
+        const source = primary ? (index.isSourced(primary) ? 'guideSource' : 'candidate') :
+          (index.sharedReading(works[0], current, id) ? 'typeWork' : 'guideCreditCandidate');
+        const more = [];
+        if (links.length > 1) more.push(t('guideExtraLinks', { count: links.length - 1 }));
+        if (primary && works.length) more.push(t('guideSharedCount', { count: works.length }));
+        const compare = '<button class="guide-ref" type="button" data-view-pair="' + esc(id) + '">';
+        const action = !primary && works.length > 1 ? compare + esc(t('guidePairToggle')) + '</button>' :
+          '<button type="button" class="guide-ref" ' + ref + '>' + esc(t(source)) + ' ↗</button>';
+        return '<li class="guide-connection"><div>' + personButton(id, personName(id), label) + action + '</div>' +
+          (more.length ? compare + esc(more.join(' · ')) + ' ↗</button>' : '') + '</li>';
       }, more);
       canvas.innerHTML = primary + buildings + others;
       if (input.value) search();
@@ -450,7 +560,11 @@ window.ARCH_FOCUS = (function () {
     input.addEventListener('input', search);
     input.addEventListener('keydown', event => {
       if (event.isComposing) return;
-      if (event.key === 'Enter' && hits.length) choose(hits[0].id);
+      if (event.key === 'Enter' && hits.length) {
+        event.preventDefault();
+        if (ambiguousHit) result.querySelector('button').focus();
+        else choose(hits[0].id);
+      }
       if (event.key === 'Escape') clearSearch();
       if (event.key === 'ArrowDown' && hits.length) {
         event.preventDefault();

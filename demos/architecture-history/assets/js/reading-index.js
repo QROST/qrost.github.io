@@ -11,6 +11,27 @@ window.ARCH_INDEX = (function () {
     map.get(key).push(row);
   }
 
+  function normalize(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLocaleLowerCase()
+      .replace(/[·・•’'.-]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Reuse the same token list for an entire pass over the catalogue.
+  // Each term may match a different field, e.g. a city and a contributor.
+  let lastQuery, terms;
+  function matchesQuery(text, query) {
+    if (lastQuery !== query || !terms) {
+      lastQuery = query;
+      terms = normalize(query).split(' ');
+    }
+    return terms.every(term => text.includes(term));
+  }
+
   function period(year) {
     if (!Number.isInteger(year)) return 'unknown';
     if (year < 1000) return 'before_1000';
@@ -105,6 +126,11 @@ window.ARCH_INDEX = (function () {
         if (work.supplement) work.external_ids = { wikidata: id.slice(8).toUpperCase() };
         donated.add(id);
       }
+      // Search by the source period OR a documented later phase / opening.
+      // Neither changes the period used for the pinned coverage grid.
+      const periods = new Set([work.period, period(work.reading?.year), period(work.opened)]);
+      if (periods.size > 1) periods.delete('unknown');
+      work.catalogPeriods = [...periods];
       add(references, id, source);
       entities[id] = work;
     }
@@ -183,6 +209,27 @@ window.ARCH_INDEX = (function () {
       add(references, item.to_id, source);
     }
 
+    function isSourced(link) {
+      return link.group === 'reading' || link.verification_status === 'verified';
+    }
+
+    function sharedReading(work, from, to) {
+      const authors = work.reading?.authors;
+      return Boolean(authors?.includes(from) && authors.includes(to));
+    }
+
+    // Preserve each record, including different links between the same people.
+    // A shortest path intentionally contains just one edge per step.
+    function linksFor(id, includeCandidates = true) {
+      const rows = byPerson.get(id) || [];
+      return includeCandidates ? rows : rows.filter(isSourced);
+    }
+
+    function sharedWorks(from, to, includeCandidates = true) {
+      const rows = shared.get(from)?.get(to) || [];
+      return includeCandidates ? rows : rows.filter(work => sharedReading(work, from, to));
+    }
+
     // Breadth-first search over people. Work credits are a distinct, optional
     // edge type and can never silently turn into a teacher or partner claim.
     function connect(from, to, { includeShared = false, includeCandidates = true } = {}) {
@@ -196,14 +243,12 @@ window.ARCH_INDEX = (function () {
           seen.set(peer, { from: id, to: peer, ...source });
           queue.push(peer);
         };
-        for (const link of byPerson.get(id) || []) {
-          if (!includeCandidates && link.group !== 'reading' && link.verification_status !== 'verified') continue;
+        for (const link of linksFor(id, includeCandidates)) {
           visit(link.from_id === id ? link.to_id : link.from_id, { link });
         }
         if (includeShared) {
           for (const [peer, works] of shared.get(id) || []) {
-            const work = includeCandidates ? works[0] : works.find(row =>
-              row.reading?.authors.includes(id) && row.reading.authors.includes(peer));
+            const work = includeCandidates ? works[0] : works.find(row => sharedReading(row, id, peer));
             if (work) visit(peer, { work });
           }
         }
@@ -215,10 +260,11 @@ window.ARCH_INDEX = (function () {
     }
 
     return {
-      connect, entities, all, works, people, relations, aliases, references, profiles, byPerson, shared, related,
+      connect, linksFor, sharedWorks, sharedReading, isSourced,
+      entities, all, works, people, relations, aliases, references, profiles, byPerson, shared, related,
       worksByPerson, sharedPairs: sharedPairs.size, featured, donated, excludedRelation,
     };
   }
 
-  return { create };
+  return { create, normalize, matchesQuery };
 })();

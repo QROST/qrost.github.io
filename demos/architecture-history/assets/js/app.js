@@ -104,14 +104,7 @@
     }
   }
 
-  function normalize(value) {
-    return String(value == null ? '' : value)
-      .normalize('NFKD')
-      .replace(/\p{Diacritic}/gu, '')
-      .toLocaleLowerCase()
-      .replace(/[·・•’'.-]/g, '')
-      .trim();
-  }
+  const { normalize, matchesQuery } = window.ARCH_INDEX;
 
   function unique(values) {
     return Array.from(new Set(values.filter(Boolean)));
@@ -151,12 +144,17 @@
       ...(entity.aliases_en || []),
       ...Object.values(entity.external_ids || {}),
     ];
+    if (entity.entity_type === 'person' && entity.birth?.earliest === entity.birth?.latest) {
+      parts.push(entity.birth?.earliest);
+    }
     if (entity.entity_type === 'work') {
+      parts.push(entity.reading?.year, entity.opened, entity.dates?.completion?.earliest);
       const place = state.entitiesById[entity.place_id];
       if (place) parts.push(place.name_zh, place.name_en, place.country_code);
       (entity.credits || []).forEach(function (credit) {
         const contributor = state.entitiesById[credit.entity_id];
-        if (contributor) parts.push(contributor.name_zh, contributor.name_en,
+        if (contributor) parts.push(contributor.name_zh, contributor.name_en, contributor.name_native,
+          ...(contributor.aliases_zh || []), ...(contributor.aliases_en || []),
           ...(state.index.aliases.get(credit.entity_id) || []));
       });
       (entity.unresolved_credits || []).forEach(function (credit) {
@@ -168,14 +166,16 @@
     return text;
   }
 
-  function passesCommonFilters(entity, ignoreEntityType) {
+  function passesCommonFilters(entity, ignoreEntityType, ignoreCoordinates = false) {
     const filters = state.filters;
     if (!ignoreEntityType && filters.entityType !== 'all' && entity.entity_type !== filters.entityType) {
       return false;
     }
     if (filters.region !== 'all' && entity.region !== filters.region) return false;
     if (filters.period !== 'all') {
-      if (entity.entity_type !== 'work' || entity.period !== filters.period) return false;
+      if (entity.entity_type !== 'work') return false;
+      const periods = entity.catalogPeriods;
+      if (periods ? !periods.includes(filters.period) : entity.period !== filters.period) return false;
     }
     if (filters.verification !== 'all' && entity.verification_status !== filters.verification) return false;
     if (filters.workTypeMapping !== 'all') {
@@ -184,11 +184,11 @@
     if (filters.selectedReadings && !state.index.featured.has(entity.id)) return false;
     if (filters.addedCredits && !state.index.donated.has(entity.id)) return false;
     if (filters.hasChinese && !entity.name_zh && !entity.readingProfile?.zh && !entity.reading?.zh) return false;
-    if (filters.hasCoordinates && !hasCoordinates(entity)) return false;
+    if (!ignoreCoordinates && filters.hasCoordinates && !hasCoordinates(entity)) return false;
     if (filters.hasCredits) {
       if (entity.entity_type !== 'work' || !(entity.credits || []).length) return false;
     }
-    if (filters.query && !entitySearchText(entity).includes(normalize(filters.query))) return false;
+    if (filters.query && !matchesQuery(entitySearchText(entity), filters.query)) return false;
     return true;
   }
 
@@ -216,10 +216,14 @@
     return rows;
   }
 
-  function filteredMapWorks() {
-    return state.index.works.filter(function (work) {
-      return passesCommonFilters(work, true) && hasCoordinates(work);
-    });
+  function matchingMapWorks() {
+    // The denominator includes works without coordinates, even when the
+    // coordinates-only filter is on in the catalogue.
+    return state.index.works.filter(work => passesCommonFilters(work, true, true));
+  }
+
+  function filteredMapWorks(matching = matchingMapWorks()) {
+    return matching.filter(hasCoordinates);
   }
 
   function buildIndexes(data) {
@@ -491,8 +495,15 @@
   }
 
   function renderMap() {
-    const works = filteredMapWorks();
+    const matching = matchingMapWorks();
+    const total = matching.length;
+    const works = filteredMapWorks(matching);
     putText('#map-visible-count', works.length);
+    const coverage = $('#map-coverage');
+    coverage.hidden = total === works.length;
+    if (!coverage.hidden) {
+      putText('#map-coverage-count', i18n.t('mapCoverage', { total, mapped: works.length }));
+    }
     renderMapLegend(works);
     renderCoordinateList(works);
     let ok = false;
@@ -512,8 +523,7 @@
     if (state.lineageFilters.personId) return entityId === state.lineageFilters.personId;
     if (!query) return true;
     const entity = state.entitiesById[entityId];
-    if (!entity) return normalize(entityId).includes(query);
-    return entitySearchText(entity).includes(query);
+    return matchesQuery(entity ? entitySearchText(entity) : normalize(entityId), query);
   }
 
   function isPersonLineageEndpoint(entityId) {
@@ -523,6 +533,7 @@
 
   function graphType(relation) {
     if (relation.group) return state.lineageFilters.relationTypes.has(relation.group);
+    if (relation.relation_type === 'worked_for') return state.lineageFilters.relationTypes.has('worked_for');
     return LINEAGE_RELATION_TYPES.includes(relation.relation_type);
   }
 
@@ -650,6 +661,13 @@
       return graphType(relation) &&
         isPersonLineageEndpoint(relation.from_id) &&
         isPersonLineageEndpoint(relation.to_id);
+    }).map(function (relation) {
+      // Office links in the reading point from the employer to the employee.
+      // Reverse the archive's inverse predicate only in this view. The detail
+      // pane and the source list keep the original statement and review ID.
+      if (relation.relation_type !== 'worked_for') return relation;
+      return { ...relation, from_id: relation.to_id, to_id: relation.from_id,
+        relation_type: 'employer_candidate' };
     });
     let ok = false;
     try {
@@ -1439,6 +1457,11 @@
   function wireFilters() {
     $('.coordinate-details').addEventListener('toggle', function () {
       renderCoordinateList(filteredMapWorks());
+    });
+    $('#map-coverage-link').addEventListener('click', function () {
+      state.filters.hasCoordinates = false;
+      $('#has-coordinates-filter').checked = false;
+      $('[data-entity-filter="work"]').click();
     });
     $('#catalog-search').addEventListener('input', function (event) {
       state.filters.query = event.target.value;

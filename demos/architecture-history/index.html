@@ -31,7 +31,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/tailwind-built.css?v=0df5e1cb47">
   <link rel="stylesheet" href="assets/css/architecture-history.css?v=adf69c3bbb">
-  <link rel="stylesheet" href="assets/css/focus.css?v=94187f9983">
+  <link rel="stylesheet" href="assets/css/focus.css?v=f5434c2969">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
@@ -84,17 +84,11 @@
             <input type="search" id="guide-search" autocomplete="off" aria-controls="guide-matches" placeholder="搜索建筑或建筑师…" data-i18n-placeholder="guideSearch" disabled>
           </label>
           <div id="guide-matches" aria-live="polite" hidden></div>
-          <div id="guide-presets" aria-label="建筑师选读" data-i18n-aria-label="guidePresets"></div>
+          <div class="guide-shortcuts">
+            <button class="text-link" type="button" id="guide-pair-toggle" aria-expanded="false" aria-controls="guide-pair" data-i18n="guidePairToggle">查两人关系</button>
+            <div id="guide-presets" aria-label="建筑师选读" data-i18n-aria-label="guidePresets"></div>
+          </div>
         </div>
-      </div>
-      <div id="guide-columns" aria-live="polite">
-        <p class="guide-loading" data-i18n="guideLoading">正在整理建筑与人物资料…</p>
-      </div>
-      <div class="guide-caption">
-        <p data-i18n="heroLead">点击姓名查看相关作品。共同署名只表示列在同一项目下，未必同时参与设计。</p>
-        <div><button class="text-link" type="button" id="guide-pair-toggle" aria-expanded="false" aria-controls="guide-pair" data-i18n="guidePairToggle">查两人关系</button>
-          <a class="text-link" href="#catalog" data-i18n="browseCatalog">浏览目录</a>
-          <a class="text-link" href="#lineage" id="guide-lineage" data-i18n="browseLinks">查看此人关系图</a></div>
       </div>
       <section id="guide-pair" aria-labelledby="guide-pair-toggle" hidden>
         <div class="guide-pair-tools">
@@ -103,12 +97,20 @@
             <span aria-hidden="true">↔</span>
             <input type="search" id="guide-peer" autocomplete="off" aria-controls="guide-peer-hits" data-i18n-placeholder="guidePairSearch" data-i18n-aria-label="guidePairSearch" placeholder="输入另一位建筑师的姓名">
           </label>
-          <label><input type="checkbox" id="guide-raw" checked> <span data-i18n="guidePairsCandidates">含待核关系</span></label>
-          <label><input type="checkbox" id="guide-shared"> <span data-i18n="guidePairsShared">含共同署名</span></label>
+          <label><input type="checkbox" id="guide-raw" checked> <span data-i18n="guidePairsCandidates">含待核记录</span></label>
+          <label><input type="checkbox" id="guide-shared"> <span data-i18n="guidePairsShared">路径含共同署名</span></label>
         </div>
         <div id="guide-peer-hits" aria-live="polite"></div>
         <div id="guide-path" aria-live="polite"></div>
       </section>
+      <div id="guide-columns" aria-live="polite">
+        <p class="guide-loading" data-i18n="guideLoading">正在整理建筑与人物资料…</p>
+      </div>
+      <div class="guide-caption">
+        <p data-i18n="heroLead">点击姓名查看相关作品。共同署名只表示列在同一项目下，未必同时参与设计。</p>
+        <div><a class="text-link" href="#catalog" data-i18n="browseCatalog">浏览目录</a>
+          <a class="text-link" href="#lineage" id="guide-lineage" data-i18n="browseLinks">查看此人关系图</a></div>
+      </div>
     </section>
 
     <section id="atlas" class="section-shell" aria-labelledby="atlas-title">
@@ -116,7 +118,12 @@
         <div>
           <p class="section-kicker" data-i18n="atlasKicker">01 · 地理浏览</p>
           <h2 id="atlas-title" data-i18n="atlasTitle">建筑地图</h2>
-          <p data-i18n="atlasIntro">地图只显示原库中带坐标的项目。选择标记查看署名与出处。</p>
+          <p><span data-i18n="atlasIntro">地图只显示原库中带坐标的项目。选择标记查看署名与出处。</span>
+            <span id="map-coverage" aria-live="polite" hidden>
+              <span id="map-coverage-count"></span>
+              <a id="map-coverage-link" href="#catalog" class="text-link" data-i18n="mapCoverageLink">查看全部匹配建筑</a>
+            </span>
+          </p>
         </div>
         <div class="section-stat"><strong id="map-visible-count">—</strong><span data-i18n="mapVisible">当前可见坐标点</span></div>
       </div>
@@ -151,7 +158,7 @@
         <label class="search-field" for="catalog-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
           <span class="sr-only" data-i18n="searchLabel">搜索目录</span>
-          <input id="catalog-search" type="search" autocomplete="off" placeholder="搜索中文名、英文名、别名或 ID…" data-i18n-placeholder="searchPlaceholder">
+          <input id="catalog-search" type="search" autocomplete="off" placeholder="搜索名称、别名或 ID，可用空格组合…" data-i18n-placeholder="searchPlaceholder">
           <kbd aria-hidden="true">⌘ K</kbd>
         </label>
         <button id="reset-filters" class="secondary-button" type="button" data-i18n="resetFilters">重置筛选</button>
@@ -174,8 +181,8 @@
             </select>
           </label>
           <label>
-            <span data-i18n="periodFilter">时期（来源派生）</span>
-            <select id="period-filter" aria-label="按来源派生时期筛选" data-i18n-aria-label="periodFilterAria">
+            <span data-i18n="periodFilter">时期（含分期与开放年）</span>
+            <select id="period-filter" aria-label="按来源时期、项目分期或开放年筛选" data-i18n-aria-label="periodFilterAria">
               <option value="all" data-i18n="periodAll">全部时期</option>
             </select>
           </label>
@@ -246,7 +253,7 @@
         <div>
           <p class="section-kicker" data-i18n="lineageKicker">03 · 人物关系</p>
           <h2 id="lineage-title" data-i18n="lineageTitle">建筑师之间</h2>
-          <p data-i18n="lineageIntro">图中箭头从老师指向学生，从影响者指向受其影响的人，选读中的任职箭头由雇主指向雇员。共同创立与合作项目用无箭头连线。原库任职与机构记录可在清单里查看。</p>
+          <p data-i18n="lineageIntro">箭头从老师指向学生，从影响者指向受影响者，从雇主指向任职者。合作与共同创立用无箭头连线。原库的任职线索待核，机构记录见清单。</p>
         </div>
         <div class="section-stat"><strong id="lineage-count">—</strong><span data-i18n="lineageCountLabel">条关系记录</span></div>
       </div>
@@ -270,7 +277,7 @@
           <button type="button" data-lineage-type="reading" aria-pressed="false"><span data-i18n="guideIndex">专题选读</span></button>
           <button type="button" data-lineage-type="fresh" aria-pressed="false"><span data-i18n="guideStudies">新增关系</span></button>
           <button type="button" data-lineage-type="worked_at_practice" aria-pressed="false"><span data-i18n="lineageTypePractice">事务所任职</span></button>
-          <button type="button" data-lineage-type="worked_for" aria-pressed="false"><span data-i18n="lineageTypeWorkedFor">门下任职</span></button>
+          <button type="button" data-lineage-type="worked_for" aria-pressed="false"><span data-i18n="lineageTypeWorkedFor">任职线索</span></button>
           <button type="button" data-lineage-type="cofounded_with" aria-pressed="false"><span data-i18n="lineageTypeCofounded">创办事务所</span></button>
         </div>
       </div>
@@ -441,14 +448,14 @@
     src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
     integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD"
     crossorigin="anonymous"></script>
-  <script src="assets/js/i18n.js?v=53f066cd20"></script>
+  <script src="assets/js/i18n.js?v=33142b9b0e"></script>
   <script src="assets/js/touch-gate.js?v=b70eab7fa3"></script>
   <script src="assets/js/data-loader.js?v=adff87c62e"></script>
   <script src="assets/js/maps.js?v=9b0c9532d9"></script>
-  <script src="assets/js/reading.js?v=4e22a9ac2c"></script>
+  <script src="assets/js/reading.js?v=1929ec3e49"></script>
   <script src="assets/js/reading-candidates.js?v=89d148174e"></script>
-  <script src="assets/js/reading-index.js?v=d72f0924d5"></script>
-  <script src="assets/js/focus.js?v=767abf395e"></script>
-  <script src="assets/js/app.js?v=296404d5dc"></script>
+  <script src="assets/js/reading-index.js?v=823e6281d6"></script>
+  <script src="assets/js/focus.js?v=0482c8fe76"></script>
+  <script src="assets/js/app.js?v=ae3b0c2538"></script>
 </body>
 </html>

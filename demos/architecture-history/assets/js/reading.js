@@ -67,7 +67,7 @@ window.ARCH_READING = (function () {
   person('hejduk', 1270804, '约翰·海杜克', 'John Hejduk', '约翰·黑杜克');
   person('eisenman', 317164, '彼得·艾森曼', 'Peter Eisenman', '埃森曼');
   person('tschumi', 123966, '伯纳德·屈米', 'Bernard Tschumi', '伯纳德·屈密 贝尔纳·楚米');
-  person('scofidio', 15713956, '里卡多·斯科菲迪奥', 'Ricardo Scofidio');
+  person('scofidio', 15713956, '里卡多·斯科菲迪奥', 'Ricardo Scofidio', 'Diller Scofidio + Renfro DS+R DSR');
   person('williams', 47074862, '托德·威廉姆斯', 'Tod Williams');
   person('agrest', null, '戴安娜·阿格雷斯特', 'Diana Agrest');
   person('doshi', 380449, '巴克里希纳·多西', 'Balkrishna Doshi', 'B. V. Doshi 多希');
@@ -837,6 +837,231 @@ window.ARCH_READING = (function () {
   phase('kere', '凯雷建筑事务所 · 中学校舍', 'Kéré Architecture · Secondary school', 'kere');
   work('mansa-floating', 'mindelo', 2021, africa, '明德卢漂浮音乐中心', 'Mansa Floating Hub · MFS IV', '明德卢', 'Mindelo', 'adeyemi', 'strijland');
   for (const id of ['adeyemi', 'strijland']) phase(id, 'NLÉ 设计团队 · 第四代漂浮结构', 'NLÉ design team · Makoko Floating System IV');
+
+  // From St John’s to Tongji. A proposal, an interior commission, campus
+  // construction drawings and a site assignment each carry their own credit.
+  person('gropius', 61071, '瓦尔特·格罗皮乌斯', 'Walter Gropius', '沃尔特·格罗皮乌斯 格罗比乌斯 格罗披厄斯');
+  person('paulick', 2150348, '理查德·鲍立克', 'Richard Paulick', '鮑立克 理查德·鲍利克');
+  person('zuoshen', 11177056, '黄作燊', 'Huang Zuoshen', '黃作燊 Henry Huang Huang Zuo-shen');
+  person('dehua', null, '李德华', 'Li Dehua', '李德華');
+  person('jizhongW', null, '王吉螽', 'Wang Jizhong');
+  person('jingxiang', null, '吴景祥', 'Wu Jingxiang', '吳景祥');
+  person('yaxin', null, '朱亚新', 'Zhu Yaxin', '朱亞新');
+  person('xinqi', 63847179, '傅信祁', 'Fu Xinqi');
+  person('zhaoru', null, '刘昭如', 'Liu Zhaoru', '劉昭如');
+  person('huangren', null, '黄仁', 'Huang Ren', '黃仁');
+  source('tjSeventy', '同济大学 · 同济建筑七十年', 'Tongji University · Seventy years of architecture',
+    'https://caup.tongji.edu.cn/47/c8/c10928a280520/page.htm');
+  source('tjDehua', '同济大学 · 李德华的早期设计', 'Tongji University · Early work of Li Dehua',
+    'https://caup.tongji.edu.cn/bf/2f/c33362a311087/page.htm');
+  source('tjXinqi', '同济大学 · 傅信祁访谈', 'Tongji University · Interview with Fu Xinqi',
+    'https://caup.tongji.edu.cn/bc/e1/c33419a310497/page.htm');
+  source('tjFuTeaching', '同济大学 · 傅信祁与学生刘昭如', 'Tongji University · Fu Xinqi and Liu Zhaoru',
+    'https://news.tongji.edu.cn/info/1002/69675.htm');
+  source('tjFengWorks', '同济大学 · 冯纪忠建筑作品研究', 'Tongji University · Research on Feng Jizhong’s works',
+    'https://caup.tongji.edu.cn/7a/7a/c33370a359034/page.htm');
+  link('tjDehua', 'gropius', 'teacher', 'zuoshen', '黄作燊在哈佛大学设计研究生院直接师从格罗皮乌斯，后在上海圣约翰大学创办建筑系。', 'Huang studied under Gropius at Harvard’s Graduate School of Design before founding the architecture department at St John’s University in Shanghai.');
+  link('tjDehua', 'breuer', 'teacher', 'zuoshen', '黄作燊在哈佛学习建筑设计时，布鲁尔也是亲自教授他的老师。', 'Breuer taught Huang architectural design during his graduate studies at Harvard.');
+  link('tjDehua', 'gropius', 'office', 'paulick', '鲍立克在 1920 年代曾随格罗皮乌斯工作，后来到上海任教。', 'Paulick worked with Gropius in the 1920s before moving to Shanghai, where he later taught.');
+  link('tjDehua', 'zuoshen', 'teacher', 'dehua', '李德华在圣约翰大学师从黄作燊，读书时还参与了老师为话剧《机器人》所作的舞台设计。', 'Li studied under Huang at St John’s University and helped his teacher design the stage for the play The Robots.');
+  link('tjDehua', 'paulick', 'office', 'dehua', '李德华在鲍立克的公司边工作边学习，参与淮阴路姚有德住宅室内设计。', 'Li worked and trained in Paulick’s practice, contributing to the interiors of the Yao Youde residence on Huaiyin Road.');
+  link('tjDehua', 'dehua', 'project', 'jizhongW', '1956 年，李德华与圣约翰大学老同学王吉螽共同设计同济教工俱乐部。', 'Li and Wang, former classmates at St John’s, designed the Tongji faculty club together in 1956.');
+  link('tjFuTeaching', 'xinqi', 'teacher', 'zhaoru', '傅信祁指导刘昭如研究工业化建造体系和模数化设计方法。', 'Fu supervised Liu’s research on industrialized construction systems and modular design.');
+  link('tjFuTeaching', 'feng', 'mentor', 'xinqi', '傅信祁毕业后担任冯纪忠的助教，参与冯纪忠的公交汽车一场等设计。', 'Fu became Feng’s teaching assistant after graduation and worked with him on projects including Shanghai’s No. 1 Bus Depot.');
+  link('tongji', 'jingxiang', 'project', 'wuls', '吴景祥带领吴庐生等人完成同济南北教学楼等校园建筑的方案设计。', 'Wu Jingxiang led Wu Lusheng and colleagues in designing the north and south teaching blocks at Tongji.');
+  link('tongji', 'wuls', 'project', 'yaxin', '吴庐生和朱亚新合作绘制同济南北教学楼及图书馆早期工程的施工图。', 'Wu and Zhu prepared construction drawings for the teaching blocks and early library works at Tongji.');
+  link('tongji', 'wuls', 'project', 'xinqi', '1958 年，吴庐生、戴复东和傅信祁组成现场设计组，赴武汉承担东湖客舍梅岭工程。', 'Wu, Dai and Fu formed the on-site design team for the Meiling project at Wuhan’s East Lake in 1958.');
+  link('tjSeventy', 'dai', 'project', 'huangren', '戴复东和黄仁共同主持同济大学明成楼设计。', 'Dai and Huang jointly led the design of Mingcheng Building at Tongji University.');
+  work('yao-huaiyin-interior', 'tjDehua', 1948, east, '淮阴路姚有德住宅 · 室内设计', 'Yao Youde Residence · Interiors', '上海', 'Shanghai', 'dehua');
+  phase('dehua', '在鲍立克事务所参与室内设计', 'Contributed to the interiors at Paulick’s practice');
+  work('shanghai-bus-depot-one', 'tjXinqi', null, east, '上海公交汽车一场 · 竞赛方案', 'Shanghai No. 1 Bus Depot · Competition design', '上海', 'Shanghai', 'feng', 'xinqi');
+  phase('feng', '群安事务所 · 局部实施', 'Qun’an practice · Partially built');
+  phase('xinqi', '协作设计与总体鸟瞰图', 'Contributed to the design and bird’s-eye drawing');
+  work('east-lake-a-b', 'tjFengWorks', 1952, east, '武汉东湖客舍 · 甲乙所', 'East Lake Guest Houses · Units A and B', '武汉', 'Wuhan', 'feng', 'xinqi');
+  phase('feng', '两栋客舍设计 · 同济档案列为 1952 年', 'Two guest houses · Dated 1952 in Tongji’s records', 'tjXinqi');
+  phase('xinqi', '绘制施工图', 'Construction drawings', 'tjXinqi');
+  work('tongji-north-south', 'tjSeventy', 1954, east, '同济大学南北教学楼', 'Tongji University · North and South Teaching Blocks', '上海', 'Shanghai', 'jingxiang', 'wuls', 'dai', 'yaxin');
+  phase('jingxiang', '1953 至 1954 年主持设计', 'Design lead · 1953–1954');
+  phase('wuls', '方案与施工图设计', 'Concept and construction drawings', 'tongji');
+  phase('dai', '方案设计', 'Concept design', 'tongji');
+  phase('yaxin', '施工图设计', 'Construction drawings', 'tongji');
+  work('tongji-library-lower', 'tongji', null, east, '同济大学图书馆 · 早期一、二层', 'Tongji University Library · Original Lower Floors', '上海', 'Shanghai', 'jingxiang', 'wuls', 'dai', 'yaxin');
+  phase('jingxiang', '1950 年代 · 方案主持', '1950s · Concept design lead');
+  phase('wuls', '方案与施工图设计', 'Concept and construction drawings');
+  phase('dai', '方案设计', 'Concept design');
+  phase('yaxin', '施工图设计', 'Construction drawings');
+  work('tongji-faculty-club', 'tjDehua', 1956, east, '同济大学教工俱乐部', 'Tongji University · Faculty Club', '上海', 'Shanghai', 'dehua', 'jizhongW');
+  for (const id of ['dehua', 'jizhongW']) phase(id, '共同主持设计', 'Co-design lead', 'tjSeventy');
+  work('hangzhou-huaqiao-entry', 'tongji', 1957, east, '杭州华侨旅馆 · 竞赛一等奖方案', 'Hangzhou Huaqiao Hotel · First-prize competition entry', '杭州', 'Hangzhou', 'dai', 'wuls');
+  phase('dai', '竞赛方案', 'Competition design');
+  phase('wuls', '协助竞赛设计', 'Assisted with the competition entry');
+  work('wuhan-meiling', 'tongji', 1958, east, '武汉东湖客舍 · 梅岭工程', 'East Lake Guest House · Meiling Project', '武汉', 'Wuhan', 'dai', 'wuls', 'xinqi');
+  for (const id of ['dai', 'wuls', 'xinqi']) phase(id, '1958 年现场设计组', 'On-site design team · 1958');
+  work('shanghai-opera-proposal', 'tjSeventy', 1965, east, '上海三千人歌剧院 · 设计方案', 'Shanghai 3,000-Seat Opera House · Proposal', '上海', 'Shanghai', 'zuoshen');
+  phase('zuoshen', '1958 至 1965 年主持方案设计', 'Proposal lead · 1958–1965');
+  work('tongji-mingcheng', 'tjSeventy', 1985, east, '同济大学明成楼', 'Tongji University · Mingcheng Building', '上海', 'Shanghai', 'dai', 'huangren');
+  work('tongji-yifu', 'tongji', 1993, east, '同济大学逸夫楼', 'Tongji University · Yifu Building', '上海', 'Shanghai', 'wuls');
+
+  // Original construction and later reconstruction studies are separate.
+  person('yuhao', 835890, '喻皓', 'Yu Hao', '喻浩 预浩 預浩');
+  person('liJie', 1822568, '李诫', 'Li Jie', '李誡 李明仲');
+  person('hongxun', 35764352, '杨鸿勋', 'Yang Hongxun', '楊鴻勛');
+  source('kaibao', '开封党史方志网 · 喻浩与灵感木塔', 'Kaifeng Local History · Yu Hao and the Linggan timber pagoda',
+    'https://www.kfdsw.com/index/detail/id/321.html');
+  source('kaibaoHistory', '河南省高级人民法院 · 千年一塔', 'Henan High People’s Court · Kaifeng’s two pagodas',
+    'https://www.hncourt.gov.cn/public/detail.php?id=149412');
+  source('biyong', '《故宫博物院院刊》 · 李诫在将作监的工程', 'Palace Museum Journal · Li Jie’s building commissions',
+    'https://www.dpm.org.cn/Uploads/File/2018/06/01/u5b10c4562d559.pdf#page=4');
+  source('yongningStudy', '《云冈研究》 · 永宁寺塔复原研究文献', 'Yungang Studies · Yongning pagoda reconstruction research',
+    'https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/20230329new/%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F%E5%B1%B1%E9%A1%B6%E4%BD%9B%E6%95%99%E5%AF%BA%E9%99%A2%E9%81%97%E5%9D%80%E8%80%83%E5%8F%A4%E6%94%B6%E8%8E%B7.pdf#page=7');
+  source('yongningArchive', '清华大学校史馆 · 杨鸿勋与建筑考古', 'Tsinghua University Archives · Yang Hongxun and architectural archaeology',
+    'https://xsg.tsinghua.edu.cn/info/1004/1884.htm');
+  work('kaibao-wood', 'kaibao', 989, east, '北宋开宝寺木塔 · 灵感木塔', 'Kaibao Temple · Original Timber Pagoda', '开封', 'Kaifeng', 'yuhao');
+  phase('yuhao', '主持营造早期木塔 · 后来毁于雷击', 'Master builder of the timber predecessor lost to lightning', 'kaibaoHistory');
+  work('song-biyong', 'biyong', 1104, east, '北宋东京辟雍 · 外学', 'Northern Song Biyong · Imperial Outer School', '开封', 'Kaifeng', 'liJie');
+  phase('liJie', '奉命相地营建 · 崇宁三年初成', 'Site selection and construction supervision · First completed in 1104');
+  work('yongning-reconstruction', 'yongningStudy', 1992, east, '北魏洛阳永宁寺塔 · 复原研究', 'Yongning Pagoda · Reconstruction Study', '洛阳', 'Luoyang', 'hongxun');
+  phase('hongxun', '建筑考古复原图 · 1992 年发表研究', 'Archaeological reconstruction drawing · Study published in 1992', 'yongningArchive');
+
+  person('chenkuen', 1069733, '李承宽', 'Chen Kuen Lee', '李承寬 Li Chengkuan Chen-Kuen Lee');
+  person('scharoun', 57481, '汉斯·夏隆', 'Hans Scharoun', '漢斯·夏隆 沙龙 沙隆');
+  person('haering', 64094, '雨果·黑林', 'Hugo Häring', '胡戈·黑林 雨果·哈林 Hugo Haering');
+  source('leeBerlin', '柏林文物名录 · 施拉赫滕湖畔住宅', 'Berlin Monuments Database · Am Schlachtensee 144',
+    'https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065280');
+  source('leeOffice', '柏林文物名录 · 李承宽与柏林的香港酒吧', 'Berlin Monuments Database · Lee’s Hongkong-Bar',
+    'https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09096296');
+  link('leeOffice', 'scharoun', 'office', 'chenkuen', '李承宽曾为夏隆工作，后来在柏林设计施拉赫滕湖畔住宅。', 'Lee worked for Scharoun and later designed an apartment house at Berlin’s Schlachtensee.');
+  link('leeOffice', 'haering', 'office', 'chenkuen', '柏林文物名录记载，李承宽也曾为德国建筑师雨果·黑林工作。', 'The Berlin monument register records Lee’s work for German architect Hugo Häring.');
+  work('lee-schlachtensee', 'leeBerlin', 1965, eu, '施拉赫滕湖畔 144 号公寓', 'Apartments at Am Schlachtensee 144', '柏林', 'Berlin', 'chenkuen');
+  phase('chenkuen', '建筑设计 · 1964 至 1965 年建造', 'Architect · Built in 1964–1965');
+
+  source('huabeiSports', '南开大学 · 天津华北运动场落成史', 'Nankai University · North China Stadium, Tianjin',
+    'https://news.nankai.edu.cn/mtnk/system/2017/08/15/000341638.shtml');
+  work('tianjin-huabei', 'huabeiSports', 1934, east, '天津华北运动场 · 后称北站体育场', 'North China Stadium · Later Beizhan Stadium', '天津', 'Tianjin', 'kwan');
+  phase('kwan', '基泰工程司 · 体育场设计', 'Stadium design · Kwan, Chu and Yang');
+  person('kuanlin', null, '杨宽麟', 'Yang Kuanlin', '楊寬麟');
+  source('jitaiShanghai', '《世界建筑导报》 · 基泰工程司（下）', 'Architectural Worlds · Kwan, Chu and Yang, part II',
+    'https://thirdgenerationcity.pbworks.com/w/file/fetch/85610749/Casagrande%20Laboratory%20%40%20Architectual%20worlds%20vol.156.pdf#page=16');
+  source('daxinTeam', '文汇报 · 大新公司设计团队与开业经过', 'Wenhui Daily · Daxin design team and opening',
+    'https://wenhui.whb.cn/third/zaker/202203/25/456639.html');
+  link('jitaiShanghai', 'zhubin', 'project', 'kuanlin', '朱彬和杨宽麟共同主导基泰工程司在上海的大新公司大楼设计。', 'Zhu and Yang led the design of the Daxin department store for Kwan, Chu and Yang in Shanghai.');
+  work('shanghai-daxin', 'daxinTeam', 1936, east, '上海大新公司大楼 · 今第一百货商店', 'Daxin Department Store · Shanghai No. 1 Department Store', '上海', 'Shanghai', 'zhubin', 'kuanlin', 'kwan', 'yang');
+  for (const id of ['zhubin', 'kuanlin']) phase(id, '基泰工程司 · 共同主持设计', 'Co-design lead · Kwan, Chu and Yang', 'jitaiShanghai');
+  for (const id of ['kwan', 'yang']) phase(id, '基泰工程司设计团队 · 1934 年始建', 'Design team · Construction started in 1934', 'daxinTeam');
+
+  // Beijing’s original museum building has both a professional lead and
+  // a student contribution. The project does not imply personal supervision.
+  person('kaiji', 11067059, '张开济', 'Zhang Kaiji', '張開濟');
+  person('jinqiu', 9085791, '张锦秋', 'Zhang Jinqiu', '張錦秋');
+  person('zongjiang', null, '莫宗江', 'Mo Zongjiang');
+  source('kaijiSeu', '东南大学 · 张开济访谈', 'Southeast University · Interview with Zhang Kaiji',
+    'https://news.seu.edu.cn/2010/0525/c5524a53996/page.htm');
+  source('kaijiSquare', '光明网 · 张开济谈观礼台与博物馆', 'Guangming · Zhang Kaiji on Tiananmen Square',
+    'https://www.gmw.cn/01wzb/2004-03/28/content_8394.htm');
+  source('planetariumOld', '北京天文馆 · 历史沿革', 'Beijing Planetarium · History',
+    'https://www.bjp.org.cn/twgjj/');
+  source('museum1959', '中国国家博物馆 · 历史沿革', 'National Museum of China · History',
+    'https://www.chnmuseum.cn/gbgk/lsyg/');
+  source('jinqiuStudy', '清华大学 · 对话张锦秋', 'Tsinghua University · Interview with Zhang Jinqiu',
+    'https://www.tsinghua.edu.cn/info/1181/82668.htm');
+  source('jinqiuProjects', '清华大学 · 张锦秋作品解读', 'Tsinghua University · Projects by Zhang Jinqiu',
+    'https://www.tsinghua.edu.cn/info/1181/41080.htm');
+  source('shaanxiOpening', '南京中医药大学博物馆 · 陕西历史博物馆', 'Nanjing University of Chinese Medicine Museum · Shaanxi History Museum',
+    'https://museum.njucm.edu.cn/2023/1206/c6300a119262/page.htm');
+  source('xuanPhase', '陕西省风景园林协会 · 黄帝陵二期工程', 'Shaanxi Society of Landscape Architecture · Huangling Phase II',
+    'https://www.sxfjyl.org/sys-nd/110.html');
+  source('xianTangPark', '国家发展改革委 · 西安旅游景点开园记录', 'National Development and Reform Commission · Xi’an attractions in 2005',
+    'https://www.ndrc.gov.cn/xwdt/dt/dfdt/200602/t20060222_971322_ext.html');
+  link('jinqiuStudy', 'liang', 'teacher', 'jinqiu', '张锦秋在清华攻读建筑历史与理论研究生期间，师从梁思成和莫宗江。', 'Zhang studied under Liang Sicheng and Mo Zongjiang during her graduate work in architectural history and theory at Tsinghua.');
+  link('jinqiuStudy', 'zongjiang', 'teacher', 'jinqiu', '莫宗江指导张锦秋研究中国古典园林。张锦秋在访谈中回忆了他对自己园林研究的影响。', 'Mo taught Zhang to study classical Chinese gardens. She later recalled his influence on her landscape research.');
+  work('tiananmen-stands', 'kaijiSquare', 1954, east, '天安门观礼台 · 原设计', 'Tiananmen Reviewing Stands · Original Design', '北京', 'Beijing', 'kaiji');
+  phase('kaiji', '1954 年竞赛方案', 'Competition design · 1954');
+  work('beijing-planetarium-original', 'kaijiSeu', 1957, east, '北京天文馆 · 老馆', 'Beijing Planetarium · Original Building', '北京', 'Beijing', 'kaiji');
+  phase('kaiji', '原馆设计 · 1957 年开放', 'Original building · Opened in 1957', 'planetariumOld');
+  work('beijing-museums-1959', 'museum1959', 1959, east, '中国革命历史博物馆 · 国博原馆', 'National Museum of China · Original 1959 Building', '北京', 'Beijing', 'kaiji', 'jinqiu');
+  phase('kaiji', '原馆建筑设计', 'Original museum design', 'kaijiSeu');
+  phase('jinqiu', '清华在校期间参与设计', 'Design contributor as a Tsinghua student', 'jinqiuStudy');
+  work(1151210, 'jinqiuStudy', 1991, east, '陕西历史博物馆 · 西安本馆', 'Shaanxi History Museum · Main Building', '西安', 'Xi’an', 'jinqiu');
+  phase('jinqiu', '主持本馆设计 · 1991 年开放', 'Design lead · Opened in 1991', 'shaanxiOpening');
+  work('huangling-xuanyuan', 'jinqiuProjects', 2004, east, '黄帝陵祭祀大殿 · 轩辕殿', 'Xuanyuan Hall · Mausoleum of the Yellow Emperor', '黄陵', 'Huangling', 'jinqiu');
+  phase('jinqiu', '祭祀大殿设计 · 2004 年二期主体完工', 'Ceremonial hall · Principal works of Phase II completed in 2004', 'xuanPhase');
+  work('xian-tang-paradise', 'jinqiuStudy', 2005, east, '大唐芙蓉园', 'Tang Paradise', '西安', 'Xi’an', 'jinqiu');
+  phase('jinqiu', '主持园区设计 · 2005 年开园', 'Design lead · Opened in 2005', 'xianTangPark');
+  work('xian-changan-tower', 'jinqiuProjects', 2011, east, '西安世园会长安塔', 'Chang’an Tower · Xi’an International Horticultural Expo', '西安', 'Xi’an', 'jinqiu');
+
+  // The Chang Ching Yu Memorial Library has a documented pair of individual
+  // designers. Later projects with Pan's practice need their own attribution.
+  person('qiuhua', null, '王秋华', 'Chiu-Hwa Wang', '王秋華 Wang Qiuhua Wang Chiu-Hwa');
+  person('goodman', 7167113, '珀西瓦尔·古德曼', 'Percival Goodman');
+  person('panji', null, '潘冀', 'Joshua Jih Pan', 'Pan Ji J. J. Pan 潘冀联合建筑师事务所');
+  source('wangArts', '国家文化艺术基金会 · 王秋华', 'National Culture and Arts Foundation · Chiu-Hwa Wang',
+    'https://www.ncafroc.org.tw/artsaward/winnerDetail@297ef72272b7f76d017308f973330116');
+  source('wangSeu', '东南大学 · 建筑师王秋华的作品', 'Southeast University · Architecture of Chiu-Hwa Wang',
+    'https://arch.seu.edu.cn/2021/0709/c9118a377322/page.htm');
+  source('wangCycu', '中原大学 · 张静愚纪念图书馆的共同设计者', 'Chung Yuan Christian University · Library co-designers',
+    'https://www.cycu.edu.tw/?p=14517');
+  link('wangArts', 'goodman', 'teacher', 'qiuhua', '王秋华在哥伦比亚大学师从古德曼，毕业后进了他的事务所，后来成为合伙人。', 'Wang studied under Goodman at Columbia, joined his office after graduation and later became a partner.');
+  link('wangCycu', 'qiuhua', 'project', 'panji', '1983 至 1985 年，王秋华与潘冀共同设计中原大学张静愚纪念图书馆，读者可以进书库自行选书。', 'Wang and Pan designed Chung Yuan’s library together from 1983 to 1985, giving readers direct access to the shelves.');
+  work('wang-american-studies', 'wangArts', 1973, east, '中央研究院美国研究中心', 'Center for American Studies · Academia Sinica', '台北', 'Taipei', 'qiuhua');
+  phase('qiuhua', '古德曼事务所期间的作品 · 1972 年设计', 'Designed in 1972 while at Goodman’s office', 'wangSeu');
+  work('wang-xueshe', 'wangArts', 1984, east, '雪舍 · 王秋华自宅与集合住宅', 'Xueshe · Wang Residence and Apartments', '台北', 'Taipei', 'qiuhua');
+  work('cycu-chang-library', 'wangCycu', 1985, east, '中原大学张静愚纪念图书馆', 'Chang Ching Yu Memorial Library · CYCU', '桃园', 'Taoyuan', 'qiuhua', 'panji');
+  for (const id of ['qiuhua', 'panji']) phase(id, '1983 至 1985 年共同设计', 'Joint design · 1983–1985');
+  work('ccu-library', 'wangSeu', 1989, east, '中正大学图书资讯大楼', 'National Chung Cheng University · Library and Information Building', '嘉义', 'Chiayi', 'qiuhua');
+  phase('qiuhua', '东南大学作品年表记载于 1989 年', 'Dated 1989 in Southeast University’s account');
+
+  // Cui Kai's studio lists individual teams. The Tianjin team credits differ
+  // from the two Xiong’an leads even though three names recur across both.
+  person('cuikai', 48900476, '崔愷', 'Cui Kai', '崔恺 崔凯 本土设计研究中心 Kai Cui');
+  person('pengYi', null, '彭一刚', 'Peng Yigang', '彭一剛');
+  person('renzh', null, '任祖华', 'Ren Zuhua', '任祖華');
+  person('liangfeng', null, '梁丰', 'Liang Feng', '梁豐');
+  person('yeshuiqing', null, '叶水清', 'Ye Shuiqing', '葉水清');
+  person('caoyang', null, '曹洋', 'Cao Yang');
+  person('pengyan', null, '彭彦', 'Peng Yan', '彭彥');
+  person('fengjun', null, '冯君', 'Feng Jun', '馮君');
+  source('cuiTju', '天津大学 · 崔愷访谈与作品', 'Tianjin University · Cui Kai and his projects',
+    'https://www.tju.edu.cn/info/1345/3530.htm');
+  source('cuiFltrp', '中国建筑设计院 · 外研社办公楼', 'CADG · Foreign Language Teaching and Research Press',
+    'https://cuikaistudio.cadg.com.cn/pro/90/');
+  source('cuiCapital', '中国建筑设计院 · 首都博物馆', 'CADG · Capital Museum',
+    'https://cuikaistudio.cadg.com.cn/pro/126/');
+  source('cuiYinxu', '中国建筑设计院 · 安阳殷墟博物馆', 'CADG · Yin Ruins Museum of Anyang',
+    'https://cuikaistudio.cadg.com.cn/pro/133/');
+  source('cuiJinnan', '中国建筑设计院 · 天津大学新校区主楼', 'CADG · Tianjin University main building',
+    'https://cuikaistudio.cadg.com.cn/pro/250/');
+  source('cuiXiongan', '中国建筑设计院 · 雄安市民服务中心企业办公区', 'CADG · Xiong’an corporate offices',
+    'https://cuikaistudio.cadg.com.cn/pro/261/');
+  link('cuiTju', 'pengYi', 'teacher', 'cuikai', '彭一刚是崔愷在天津大学读研究生时的导师。', 'Peng supervised Cui’s graduate studies at Tianjin University.');
+  link('cuiXiongan', 'cuikai', 'project', 'renzh', '崔愷与任祖华共同担任雄安市民服务中心企业临时办公区的主创建筑师。', 'Cui and Ren were the two lead architects for the temporary corporate offices at Xiong’an Civic Service Center.');
+  work('fltrp-office', 'cuiFltrp', 1998, east, '外语教学与研究出版社办公楼', 'Foreign Language Teaching and Research Press · Headquarters', '北京', 'Beijing', 'cuikai');
+  phase('cuikai', '外研社办公楼 · 1994 年设计', 'FLTRP office building · Designed in 1994', 'cuiTju');
+  work('capital-museum-2005', 'cuiCapital', 2005, east, '首都博物馆 · 复兴门外新馆', 'Capital Museum · Fuxingmenwai Building', '北京', 'Beijing', 'cuikai');
+  phase('cuikai', '中方设计团队 · 方案由中国建筑设计研究院与法国 AREP 合作', 'Chinese design team · Joint concept by CADG and AREP', 'cuiTju');
+  work('yinxu-museum-2005', 'cuiYinxu', 2005, east, '安阳殷墟博物馆 · 2005 年馆舍', 'Yin Ruins Museum · 2005 Building', '安阳', 'Anyang', 'cuikai');
+  phase('cuikai', '2005 年馆舍设计', 'Design of the 2005 museum building', 'cuiTju');
+  work('tju-jinnan-main', 'cuiJinnan', 2015, east, '天津大学北洋园校区主楼', 'Tianjin University · Peiyangyuan Campus Main Building', '天津', 'Tianjin', 'cuikai', 'renzh', 'liangfeng', 'yeshuiqing', 'caoyang', 'pengyan', 'fengjun');
+  for (const id of ['cuikai', 'renzh', 'liangfeng', 'yeshuiqing', 'caoyang', 'pengyan', 'fengjun']) {
+    phase(id, '建筑设计团队 · 2012 至 2013 年设计', 'Architectural design team · 2012–2013');
+  }
+  work('xiongan-civic-offices', 'cuiXiongan', 2018, east, '雄安市民服务中心 · 企业临时办公区', 'Xiong’an Civic Service Center · Temporary Corporate Offices', '雄安', 'Xiong’an', 'cuikai', 'renzh', 'liangfeng');
+  for (const id of ['cuikai', 'renzh']) phase(id, '企业临时办公区主创建筑师', 'Lead architect for the temporary corporate offices');
+  phase('liangfeng', '建筑设计团队成员', 'Architectural design team member');
+
+  // Shenzhen University's dates are for design commissions.
+  person('jianmin', 65056543, '孟建民', 'Meng Jianmin', 'Jianmin Meng');
+  source('mengSzu', '深圳大学建筑与城市规划学院 · 孟建民代表作品', 'Shenzhen University · Selected projects by Meng Jianmin',
+    'https://saup.szu.edu.cn/info/1091/1417.htm');
+  work('shenzhen-christian', 'mengSzu', 1998, east, '深圳市基督教堂', 'Shenzhen Christian Church', '深圳', 'Shenzhen', 'jianmin');
+  phase('jianmin', '1998 年主持建筑设计', 'Architectural design lead · 1998');
+  work('hefei-yangtze-crossing', 'mengSzu', 2007, east, '渡江战役纪念馆', 'Yangtze River Crossing Campaign Memorial', '合肥', 'Hefei', 'jianmin');
+  phase('jianmin', '2007 年主持规划与建筑设计', 'Planning and architectural design lead · 2007');
+  work('hku-shenzhen-hospital', 'mengSzu', 2007, east, '香港大学深圳医院', 'The University of Hong Kong–Shenzhen Hospital', '深圳', 'Shenzhen', 'jianmin');
+  phase('jianmin', '2007 年主持规划与建筑设计', 'Planning and architectural design lead · 2007');
+  work('qianhai-conference', 'mengSzu', 2017, east, '深圳前海国际会议中心', 'Qianhai International Convention Center', '深圳', 'Shenzhen', 'jianmin');
+  phase('jianmin', '2017 年主持建筑设计', 'Architectural design lead · 2017');
+  work('shenzhen-tcm-guangming', 'mengSzu', 2017, east, '深圳市中医院光明院区', 'Shenzhen Traditional Chinese Medicine Hospital · Guangming Campus', '深圳', 'Shenzhen', 'jianmin');
+  phase('jianmin', '2017 年主持规划与建筑设计', 'Planning and architectural design lead · 2017');
 
   return { people, sources, works, relations };
 })();
