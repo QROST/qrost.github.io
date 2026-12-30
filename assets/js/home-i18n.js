@@ -68,8 +68,8 @@
       zh: "建筑谱系",
     },
     cardArchitectureDesc: {
-      en: "Explore 23,183 works and 11,475 people. Trace 3,517 relationship records back to their sources.",
-      zh: "检索 23,183 件作品和 11,475 位人物，追溯 3,517 条人物关系的出处。",
+      en: "Explore 23,180 works and 11,478 people. Trace 3,518 relationship records back to their sources.",
+      zh: "检索 23,180 件作品和 11,478 位人物，追溯 3,518 条人物关系的出处。",
     },
     cardHousingTitle: {
       en: "Housing in China",
@@ -108,8 +108,8 @@
       zh: "全球医药产业",
     },
     cardPharmDesc: {
-      en: "Browse 1,916 companies and 2,582 drug records. Track approvals, market data and acquisitions.",
-      zh: "检索 1,916 家企业、2,582 条药物记录，查看新药审批、市场销售与并购交易。",
+      en: "Browse 1,916 companies and 2,584 drug records. Track approvals, market data and acquisitions.",
+      zh: "检索 1,916 家企业、2,584 条药物记录，查看新药审批、市场销售与并购交易。",
     },
     cardWfoeTitle: {
       en: "Starting a company in China",

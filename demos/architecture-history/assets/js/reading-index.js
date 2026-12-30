@@ -54,6 +54,7 @@ window.ARCH_INDEX = (function () {
     // The pinned sources also contain a father/son name mix-up and a
     // contributor attached to another building of the same library.
     const disputed = new Map([
+      ['work-wd-q115154947', { author: 'person-wd-q42394957', label: 'guideMacba' }],
       ['work-wd-q62408', { author: 'person-wd-q5075445', label: 'guideBarry' }],
       ['work-wd-q4948040', { author: 'person-wd-q183528', label: 'guideBoston' }],
     ]);
@@ -129,6 +130,9 @@ window.ARCH_INDEX = (function () {
       // Search by the source period OR a documented later phase / opening.
       // Neither changes the period used for the pinned coverage grid.
       const periods = new Set([work.period, period(work.reading?.year), period(work.opened)]);
+      for (const part of Object.values(work.reading?.phases || {})) {
+        if (part.year) periods.add(period(part.year));
+      }
       if (periods.size > 1) periods.delete('unknown');
       work.catalogPeriods = [...periods];
       add(references, id, source);

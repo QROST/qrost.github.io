@@ -164,8 +164,14 @@ window.ARCH_FOCUS = (function () {
     // Never include free text, arbitrary query parameters or a local file path.
     const aliases = new Map(Object.entries(profiles).map(([key, row]) => [row.id, key]));
     const query = new URLSearchParams(location.search);
+    const priorWorks = new Map([
+      ['work-reading-cctv', 'work-wd-q754321'],
+      ['work-reading-barcelona', 'work-wd-q807915'],
+      ['work-reading-jumex', 'work-wd-q5142722'],
+    ]);
     function fromParam(key, kind) {
-      const value = query.get(key);
+      const raw = query.get(key);
+      const value = kind === 'work' ? priorWorks.get(raw) || raw : raw;
       if (!value) return '';
       const id = kind === 'person' && Object.prototype.hasOwnProperty.call(profiles, value)
         ? profiles[value].id : value;

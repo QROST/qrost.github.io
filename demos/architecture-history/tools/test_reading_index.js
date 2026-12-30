@@ -76,6 +76,23 @@ for (const row of index.relations) {
     assert.match(row.source.url, /&oldid=\d+$/);
   }
 }
+// A change of name must not create a second project or lose its map point.
+for (const [old, id] of [['barcelona', 807915], ['cctv', 754321], ['jumex', 5142722]]) {
+  assert.equal(work('work-reading-' + old), undefined);
+  const row = work('work-wd-q' + id);
+  assert.ok(row.coordinates && row.reading);
+}
+const pavilion = work('work-wd-q807915');
+assert.ok(pavilion.catalogPeriods.includes('1919_1945') && pavilion.catalogPeriods.includes('1980_1999'));
+assert.equal(pavilion.reading.phases[person('reich')].year, 1929);
+assert.equal(pavilion.reading.phases[person('ramos-galino')].year, 1986);
+const macba = work('work-wd-q115154947');
+assert.ok(macba.credits.some(c => c.entity_id === person('ramos-galino')));
+assert.ok(!macba.credits.some(c => c.entity_id === 'person-wd-q42394957'));
+assert.ok(data.works.find(w => w.id === macba.id).credits.some(c => c.entity_id === 'person-wd-q42394957'));
+assert.ok(index.worksByPerson.get(person('ramos-galino')).includes(pavilion));
+assert.ok(index.worksByPerson.get(person('ramos-galino')).includes(macba));
+
 assert.equal(index.relations.filter(row => row.group === 'reading').length, reading.relations.length);
 assert.equal(index.relations.filter(row => row.group === 'fresh').length, candidates.relations.length);
 for (const row of index.works) {

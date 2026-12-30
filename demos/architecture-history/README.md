@@ -40,12 +40,12 @@ verification status, invents a coordinate, or writes to the published JSON.
   for offline checks with `python3 tools/reading_candidates.py --check`.
   Regenerate the home counts with `node tools/test_reading_index.js --write`,
   refresh the HTML asset tokens, and run `python3 tools/build.py` at the site root.
-The [current joined index](tools/reading-summary.json) covers 23,183 works,
-11,475 people and 26,996 credit records. Of these people, 8,937 have at
-least one linked project. There are 3,517 person-to-person records across
-3,378 pairs. The 5,643 pairs with a shared project are counted separately.
-These totals include candidates. The editorial selection covers 269 projects
-and 133 relationships with [individual citations](assets/js/reading.js).
+The [current joined index](tools/reading-summary.json) covers 23,180 works,
+11,478 people and 26,998 credit records. Of these people, 8,940 have at
+least one linked project. There are 3,518 person-to-person records across
+3,379 pairs. The 5,654 pairs with a shared project are counted separately.
+These totals include candidates. The editorial selection covers 270 projects
+and 134 relationships with [individual citations](assets/js/reading.js).
 
 ## Looking up a project or a person
 
@@ -69,7 +69,13 @@ and 133 relationships with [individual citations](assets/js/reading.js).
   employer to the employee. The detail retains the original record and
   direction. A shared project remains visible in the pair panel when
   co-credits are excluded from the path search. Select additional layers in the relationship browser.
-- The public index hides two father/son mistakes and a misplaced credit from navigation.
+- The original links to CCTV Headquarters, the Barcelona Pavilion and
+  Museo Jumex now resolve to their mapped records. The pavilion separates
+  the 1929 design from the 1981–86 reconstruction. Records from COAC and
+  an interview with Richard Meier identify Fernando Juan Ramos Galino as
+  associate architect on MACBA. The incorrect namesake remains only in
+  the underlying claims.
+- The public index also hides two father/son mistakes and a misplaced credit from navigation.
   A disputed Sullivan–Lloyd Wright record is available through the teaching
   review note. The Palace of Westminster keeps the original evidence and
   shows Parliament’s attribution to Charles Barry alongside a correction.

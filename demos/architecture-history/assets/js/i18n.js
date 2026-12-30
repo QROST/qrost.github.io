@@ -73,6 +73,7 @@
     guideWright: { zh: '原记录把沙利文与弗兰克·劳埃德·赖特的任职关系错连到赖特之子。此条已从关系图与人物列表中排除。', en: 'The source links Sullivan to Wright’s son despite describing Frank Lloyd Wright. This record is excluded from the graph and profiles.' },
     guideRelated: { zh: '关联条目', en: 'Related records' },
     guideCreditScope: { zh: '以下署名来自已收录的资料，项目成员可能尚未列全。', en: 'Credits reflect the available sources. The project team may include other contributors.' },
+    guideMacba: { zh: '原记录误连了一位同名者。建筑师协会的项目表和迈耶访谈均指向合作建筑师费尔南多·拉莫斯·加利诺。', en: 'The original record points to a namesake. The COAC project record and Meier’s interview identify Fernando Juan Ramos Galino as the associate architect.' },
     guideBoston: { zh: '馆方将中央馆分为两栋建筑。麦金楼由查尔斯·麦金设计。原记录中的菲利普·约翰逊负责另一栋博伊尔斯顿街馆舍。', en: 'Boston Public Library identifies Charles McKim as the designer of this building. The original record also names Philip Johnson, who designed the separate Boylston Street Building.' },
     guideBarry: { zh: '原始署名指向小查尔斯·巴里。英国议会记载的重建设计人为其父查尔斯·巴里，人物关联按议会记录列示。', en: 'The original credit links to Charles Barry Jr. UK Parliament credits his father Charles Barry for the rebuilding. This index follows Parliament’s account.' },
     guideStudyNote: { zh: '箭头从来源所列的老师指向学生。此处按 Wikidata 学习关系收录，具体授课时间和形式待核。', en: 'The arrow goes from the recorded teacher to the student. This is a Wikidata study record. Dates and the form of instruction remain unconfirmed.' },

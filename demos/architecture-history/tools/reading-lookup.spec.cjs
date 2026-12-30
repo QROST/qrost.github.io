@@ -94,3 +94,13 @@ test('employment candidates point to the employee while keeping the original rec
   });
   await expect(page.locator('[data-open-relation="' + id + '"]').first()).toBeAttached();
 });
+
+test('former project links preserve the two phases of the Barcelona pavilion', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/architecture-history/?work=work-reading-barcelona');
+  const record = page.locator('#detail-content');
+  await expect(record.locator('[data-guide-link]')).toHaveAttribute('href', /[?]work=work-wd-q807915$/);
+  await expect(record).toContainText('1929');
+  await expect(record).toContainText('1981–1986');
+  await expect(record.locator('[data-open-entity="person-reading-ramos-galino"]').first()).toBeVisible();
+});

@@ -22,10 +22,10 @@ window.ARCH_READING = (function () {
     works.push({ id: typeof key === 'number' ? 'work-wd-q' + key : 'work-reading-' + key,
       ref, year, region, zh, en, cityZh, cityEn, authors: authors.map(code => people[code].id) });
   }
-  function phase(code, zh, en, ref) {
+  function phase(code, zh, en, ref, year) {
     const item = works.at(-1);
     if (!item.phases) item.phases = {};
-    item.phases[people[code].id] = { zh, en, ref };
+    item.phases[people[code].id] = { zh, en, ref, year };
   }
   function institution(qid) {
     works.at(-1).institution = 'work-wd-q' + qid;
@@ -221,7 +221,7 @@ window.ARCH_READING = (function () {
   work('dune', 'dune', 2018, east, 'UCCA 沙丘美术馆', 'UCCA Dune Art Museum', '秦皇岛', 'Qinhuangdao', 'li', 'huang');
   work('chapel', 'chapel', 2021, east, '山谷音乐厅', 'Chapel of Sound', '承德', 'Chengde', 'li', 'huang');
   link('chapel', 'li', 'founders', 'huang', 'OPEN 建筑事务所的两位创始合伙人共同主持了山谷音乐厅。', 'OPEN’s founding partners led the Chapel of Sound project together.');
-  work('cctv', 'cctv', 2012, east, '中央电视台总部大楼', 'CCTV Headquarters', '北京', 'Beijing', 'rem', 'ole', 'gianotten');
+  work(754321, 'cctv', 2012, east, '中央电视台总部大楼', 'CCTV Headquarters', '北京', 'Beijing', 'rem', 'ole', 'gianotten');
   link('cctv', 'rem', 'project', 'ole', 'OMA 将库哈斯、吉安诺登和舍人共同列为央视总部项目合伙人。', 'OMA credits Koolhaas, Gianotten and Scheeren as project partners on CCTV Headquarters.');
   link('cctv', 'rem', 'project', 'gianotten', '两人同为央视总部项目合伙人。', 'Both were project partners for CCTV Headquarters.');
 
@@ -339,7 +339,8 @@ window.ARCH_READING = (function () {
   work('river-rowing', 'david', 1997, eu, '河流与赛艇博物馆', 'River and Rowing Museum', '亨利', 'Henley-on-Thames', 'david');
   work(157316, 'david', 2009, eu, '柏林新博物馆修复', 'Neues Museum · Reconstruction', '柏林', 'Berlin', 'david');
   work('turner', 'david', 2011, eu, '特纳当代美术馆', 'Turner Contemporary', '马盖特', 'Margate', 'david');
-  work('jumex', 'david', 2013, latin, '胡梅克斯博物馆', 'Museo Jumex', '墨西哥城', 'Mexico City', 'david');
+  source('jumex', '奇普菲尔德事务所 · 胡梅克斯博物馆', 'David Chipperfield Architects · Museo Jumex', 'https://davidchipperfield.com/projects/museo-jumex');
+  work(5142722, 'jumex', 2013, latin, '胡梅克斯博物馆', 'Museo Jumex', '墨西哥城', 'Mexico City', 'david');
   work(664484, 'david', 2018, eu, '詹姆斯·西蒙画廊', 'James-Simon-Galerie', '柏林', 'Berlin', 'david');
   link('hdm', 'herzog', 'founders', 'meuron', '两人曾在苏黎世联邦理工学院学习，1978 年共同开业。', 'Both studied at ETH Zürich and established their partnership in 1978.');
   work(193375, 'hdm', 2000, eu, '泰特现代美术馆改造', 'Tate Modern · Conversion', '伦敦', 'London', 'herzog', 'meuron');
@@ -358,8 +359,28 @@ window.ARCH_READING = (function () {
   work(62408, 'parliament', null, eu, '威斯敏斯特宫重建', 'Palace of Westminster · Rebuilding', '伦敦', 'London', 'barry', 'pugin');
   link('parliament', 'barry', 'project', 'pugin', '从 1846 年起，普金协助查尔斯·巴里设计新议会大厦的细部与陈设。', 'From 1846 Pugin assisted Charles Barry with details and furnishings for the new Palace of Westminster.');
   link('wright', 'sullivan', 'office', 'wright', '弗兰克·劳埃德·赖特在芝加哥直接为沙利文工作了六年。', 'Frank Lloyd Wright worked directly under Sullivan in Chicago for six years.');
-  work('barcelona', 'mies', 1929, eu, '巴塞罗那国际博览会德国馆', 'Barcelona Pavilion', '巴塞罗那', 'Barcelona', 'mies', 'reich');
-  link('mies', 'mies', 'project', 'reich', '两人合作设计了 1929 年巴塞罗那国际博览会德国馆。', 'They designed the German Pavilion for the 1929 Barcelona International Exposition.');
+  person('cirici', null, '克里斯蒂安·西里西', 'Cristian Cirici i Alomar', 'Cristián Cirici');
+  person('ramos-galino', null, '费尔南多·拉莫斯·加利诺', 'Fernando Juan Ramos Galino', 'Fernando Ramos Galino Fernando Ramos');
+  person('sola-morales', 6361330, '伊格纳西·德·索拉-莫拉莱斯', 'Ignasi de Solà-Morales i Rubió', 'Ignasi de Sola-Morales');
+  person('meier', 159612, '理查德·迈耶', 'Richard Meier', '理查德·梅耶 理查德·迈尔');
+  person('bachs', null, '伊莎贝尔·巴克斯', 'Isabel Bachs');
+  source('bcn1929', '密斯基金会 · 赖希与德国馆', 'Fundació Mies van der Rohe · Lilly Reich', 'https://miesbcn.com/wp-content/uploads/2023/03/ENG_LillyReichGrants.pdf#page=3');
+  source('bcn1986', '加泰罗尼亚建筑师协会 · 德国馆重建', 'COAC · German Pavilion reconstruction', 'https://www.arquitecturacatalana.cat/ca/obres/reconstruccio-del-pavello-alemany');
+  source('macba', '加泰罗尼亚建筑师协会 · 巴塞罗那当代艺术博物馆', 'COAC · MACBA', 'https://www.arquitecturacatalana.cat/es/obras/museu-dart-contemporani-de-barcelona');
+  source('meier-interview', '巴塞罗那当代艺术博物馆 · 迈耶访谈', 'MACBA · Richard Meier interview', 'https://img.macba.cat/public/document/2019-12/entrevista_meier_eng.pdf#page=5');
+  work(807915, 'mies', 1929, eu, '巴塞罗那国际博览会德国馆', 'Barcelona Pavilion', '巴塞罗那', 'Barcelona',
+    'mies', 'reich', 'cirici', 'ramos-galino', 'sola-morales');
+  for (const code of ['mies', 'reich']) phase(code, '1929 · 原馆设计', '1929 · Original design', 'bcn1929', 1929);
+  for (const code of ['cirici', 'ramos-galino', 'sola-morales']) {
+    phase(code, '1981–1986 · 原址重建', '1981–1986 · Reconstruction on the original site', 'bcn1986', 1986);
+  }
+  link('bcn1929', 'mies', 'project', 'reich', '两人合作设计了 1929 年巴塞罗那国际博览会德国馆。', 'They designed the German Pavilion for the 1929 Barcelona International Exposition.');
+  work(115154947, 'macba', 1995, eu, '巴塞罗那当代艺术博物馆 · 迈耶馆', 'MACBA · Meier Building',
+    '巴塞罗那', 'Barcelona', 'meier', 'ramos-galino', 'bachs');
+  phase('ramos-galino', '合作建筑师', 'Associate architect', 'meier-interview');
+  link('meier-interview', 'meier', 'project', 'ramos-galino',
+    '迈耶在馆方访谈中提到，拉莫斯是博物馆项目的当地合作建筑师。',
+    'In his MACBA interview, Meier identifies Ramos as the associate architect on the museum.');
   work(940746, 'villa', 1931, eu, '萨伏伊别墅', 'Villa Savoye', '普瓦西', 'Poissy', 'corb', 'pierre');
   link('villa', 'corb', 'project', 'pierre', '两人合作设计普瓦西的萨伏伊别墅与门房。', 'They designed Villa Savoye and its gardener’s lodge in Poissy.');
   work(52984670, 'sainsbury', 1991, eu, '英国国家美术馆塞恩斯伯里翼楼', 'Sainsbury Wing', '伦敦', 'London', 'venturi', 'scott');
