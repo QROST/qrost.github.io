@@ -21,7 +21,7 @@
 | 页面 | 问题与改动 |
 | --- | --- |
 | [首页](https://qrost.github.io/) | 补上生成艺术分类入口。项目索引、序号与插画相互联动，鼠标、键盘与直达链接共享选中状态。保留无脚本可用的普通链接 |
-| [全站标志](https://curiousarcs.com/) | 首页、404 和两份应用文档采用官网的弧线标志。17 个公开页面统一使用[官网 SVG](https://curiousarcs.com/favicon.svg) 和[触屏图标](https://curiousarcs.com/apple-touch-icon.png)，离线讲稿也带有同一份资源。构建检查对照所有图标文件和版本号 |
+| [全站标志](https://curiousarcs.com/) | 首页、404 和两份应用文档采用官网的弧线标志。17 个公开页面统一使用[官网 SVG](https://curiousarcs.com/favicon.svg) 和[触屏图标](https://curiousarcs.com/apple-touch-icon.png)，离线讲稿也带有同一份资源。构建检查对照所有图标文件和版本号。15 张[分享预览](../../tools/share-cards.mjs)复用站点插画，建筑预览跟随总索引，应用文档、猫咪档案和两张星图各有独立预览。AI Art 沿用原作品封面 |
 | [收容所里的猫](https://qrost.github.io/demos/shelter-cats/) | 2026 年 6 月 21–22 日的 258 份档案分为当时待领养 128 份、入所或在所 120 份、已下架 10 份。校准异常年龄，标示暂用名，移除静态展示数据中的多余个人字段。五家机构的官网提供当前名单入口 |
 | [数渊](https://qrost.github.io/demos/visual-page/) | 统一工业软件成熟度、本地化枚举和货币口径。营收在同币种中排序，研发占比要求同币种、同财年。加载失败可重试或查来源，隐藏组不再响应点选 |
 | [霓虹渊](https://qrost.github.io/demos/neon-abyss/) | 与数渊同步数据口径、触屏图层和来源入口，频闪默认关闭，跟随系统减少动态效果。暂停停止采集。两页的四层数据校验均为 9,281 个点，实际显示以载入量为准。见[双页同步记录](../../demos/ABYSS-SYNC.md) |

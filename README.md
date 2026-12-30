@@ -18,7 +18,7 @@
 ## Public identity and hosting
 
 - This lab's canonical origin is `https://qrost.github.io/`. The project does not own or use `qrost.com`.
-- CuriousArc is the brand. This repository is its public lab and experiment index. qrost is the maker credit. `https://curious-arc.com/` is the studio site.
+- CuriousArc is the brand. This repository is its public lab and experiment index. qrost is the maker credit. `https://curiousarcs.com/` is the studio site. Its SVG mark and Apple touch icon are shared by all public entry pages.
 - Individual demos may later use ChatGPT Sites or another runtime host, while this repository remains the source, data, build, and validation authority. Do not change a demo's canonical URL until its migration and legacy-link compatibility are complete.
 
 ## Public-page inventory
@@ -40,6 +40,7 @@
 - `npm run build:css && python3 tools/build.py` rebuilds the committed homepage CSS, generates the Architecture History and China Auto summaries from their public manifests, and refreshes content-addressed CSS/JavaScript cache tokens.
 - `npm run check:css` recompiles the root, China Auto, Housing, Pharma, Shelter Cats, and WFOE Tailwind outputs in a temporary directory and compares them byte-for-byte with the committed CSS.
 - `python3 tools/build.py --check` verifies manifest-backed summaries across homepage HTML, both languages and this README, plus root cache tokens, without writing.
+- `npm run build:cards` renders the 15 branded link previews with Chromium, the homepage drawings and the official SVG. Use Node 20.15+ or 22.2+, Playwright Chromium, and CJK fonts such as Songti SC or Noto Serif CJK SC. AI Art keeps the studio artwork as its cover. Run `node tools/share-cards.mjs --check` to verify the committed previews without launching a browser. Regenerate a single card with `npm run build:cards -- --only architecture-history` when its reading summary changes.
 - `python3 tools/check_public_metadata.py` verifies the complete inventory, canonical/robots decisions, OG/Twitter fields, local sharing-image dimensions, sitemap, robots policy, and homepage demo cards.
 - `python3 tools/test_public_metadata.py` runs mutation fixtures proving that missing fields, stray HTML, bad images, and sitemap/indexing contradictions fail closed.
 - `python3 tools/check_all.py` runs the stable root, research-data, public-demo cache/runtime, accessibility-contract, and repository-syntax gates used by GitHub Actions. Run it after `npm ci`; every gate must leave tracked content unchanged.

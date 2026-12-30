@@ -30,7 +30,7 @@ and the public Housing conversion module (`../china-housing/assets/js/i18n.js`) 
 - `audio-club.js` — generative Trance engine + `beatPulse` output (rewritten from `visual-page/audio.js`)
 - `style-club.css` — neon palette, weaker grain, tighter vignette, strobe + gate styles
 - `i18n.js` — EN/中文 UI strings (forked, neon copy)
-- `assets/og-image.png` — placeholder (reused from Data Abyss for now)
+- `assets/og-image.png` — Neon Abyss preview rendered from its own homepage illustration by the root `npm run build:cards` command
 
 ## Interaction
 
