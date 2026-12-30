@@ -3263,8 +3263,10 @@
     if (!panel) return;
     const history = d.enr?.pm25History;
     panel.hidden = !history;
-    panel.replaceChildren();
-    if (!history) return;
+    if (!history) {
+      panel.innerHTML = '';
+      return;
+    }
     const label = (zh, en) => isEn() ? en : zh;
     const values = history.annual;
     const end = history.start + values.length - 1;

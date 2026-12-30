@@ -530,6 +530,9 @@ setTimeout(() => {
   try {
     clickListingRow('65');
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
+    T('air history includes all six years and both data sources',
+      !ids['lm-air'].hidden && [2020, 2021, 2022, 2023, 2024, 2025].every(year => ids['lm-air']._html.includes('>' + year + '<'))
+      && ['6398971', '21770406'].every(doi => ids['lm-air']._html.includes('zenodo.' + doi)));
     T('modal climate+hazard+供暖', /历史灾害概况/.test(ids['lm-risk']._html) && /冬季供暖/.test(ids['lm-risk']._html) && /年温差/.test(ids['lm-risk']._html));
   } catch (e) { T('modal — ' + e.message, false); }
   try {
@@ -612,6 +615,10 @@ setTimeout(() => {
     T('en modal no zh', !zhRe.test(ids['lm-risk']._html));
     T('en modal heating', /Winter heating|Central heating|No heating/.test(ids['lm-risk']._html));
     T('en modal has °F', /°F/.test(ids['lm-risk']._html));
+    T('en air history', /Annual PM2.5/.test(ids['lm-air']._html) && !zhRe.test(ids['lm-air']._html));
+    clickListingRow('61');
+    selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
+    T('missing grid clears the previous air history', /No valid grid/.test(ids['lm-air']._html) && !/<li>/.test(ids['lm-air']._html));
     w.__setLang('en');
     clickListingRow('65');
     T('lang change while modal open', !document.getElementById('listing-modal').classList.contains('hidden'));
