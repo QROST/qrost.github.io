@@ -11,7 +11,7 @@ function section(source, pattern) {
 }
 
 for (const [name, root, appFile, controls, heading] of [
-  ['visual-page', '../', 'app.js', ['wg-enter'], 'wg-title'],
+  ['visual-page', '../', 'app.js', ['wg-home', 'wg-lang', 'wg-housing', 'wg-industry', 'wg-pharma', 'wg-cats', 'wg-enter'], 'wg-title'],
   ['neon-abyss', '../../neon-abyss/', 'app-club.js', ['leave', 'calmer', 'ep-enter'], 'ep-title'],
 ]) {
   test(`${name}: mandatory entry trap and dismissible inspector`, async () => {
@@ -20,8 +20,10 @@ for (const [name, root, appFile, controls, heading] of [
     const entry = section(html, /<script id="entry-focus">([\s\S]*?)<\/script>/);
     const audio = section(html, /<script>\s*(window\.__abyssAudio = [\s\S]*?)<\/script>/);
     const confirmation = name === 'neon-abyss' ? section(app, /\n(function confirmGate\(\) [\s\S]*?\nif \(window\.__abyssAudio && window\.__abyssAudio\.entered\) confirmGate\(\);)/) : '';
+    const visualPanel = name === 'visual-page'
+      ? section(app, /\n(function buildPanel\(counts\) \{[\s\S]*?\n\})/) : '';
     const inspector = section(app, /\n(let _ins = null;[\s\S]*?)\/\/ ---------- 标题/);
-    const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
+    const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chromium' });
     try {
       const page = await browser.newPage();
       const errors = [];
@@ -41,7 +43,7 @@ for (const [name, root, appFile, controls, heading] of [
         let gateConfirmed = false;
         const gate = document.querySelector('[data-entry-gate]'), epEnter = document.getElementById('ep-enter');
         function kickAudio() {} function updateMicBtn() {}
-        const D = {meta:[{nameEn:'Synthetic star'}]}, sys = [0], ATTRACTORS = [{n:'Test',ode:[]}];
+        const D = {meta:[{kind:'PRODUCT',id:'sample-42',nameEn:'Synthetic <star>'}]}, sys = [0], ATTRACTORS = [{n:'Test',ode:[]}];
         const ENC = {}, isZh = () => false, encKeyOf = () => '', state = null;
         const _narr = {nowPlaying: () => ''}, nowPlayingLine = () => '';
         const renderer = {domElement: document.createElement('canvas')};
@@ -50,11 +52,26 @@ for (const [name, root, appFile, controls, heading] of [
           params = {Points:{}}; setFromCamera() {} intersectObject() {return [{index:0,distanceToRay:0}];}
         }};
         let focusIdx = -1, focusActive = false;
-        const camera = {}, pointsObj = {}, posArr = [0,0,0], _starSmooth = {set() {}};
+        const grp = [0], groupVis = [true];
+        window.testVisibility = on => { groupVis.fill(on); };
+        let yaw = 0, pitch = 0, introZoom = true;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const camera = {fov:56, updateProjectionMatrix() {}}, pointsObj = {}, posArr = [0,0,0], _starSmooth = {set() {}};
         function beginFocusTransition() {}
       ` + confirmation + '\n' + inspector });
+      if (visualPanel) await page.addScriptTag({ content: visualPanel + '\n' + `
+        const partialLayers = new Set();
+        groupVis.splice(0, 1, ...Array(8).fill(true));
+        const registerPanelNode = (kind, key, el) => { el.textContent = key; };
+        function updateVisibility() {}
+        buildPanel([1, 2, 3, 4, 5, 6, 7, 8]);
+      ` });
       const focused = () => page.evaluate(() => document.activeElement.id || document.activeElement.className);
       assert.equal(await focused(), heading);
+      if (visualPanel) {
+        await page.keyboard.press('d');
+        assert.equal(await page.locator('#panel').isVisible(), false);
+      }
       await page.locator('#home-link').evaluate(el => el.focus());
       assert.equal(await focused(), heading);
       await page.keyboard.press('Shift+Tab');
@@ -71,8 +88,16 @@ for (const [name, root, appFile, controls, heading] of [
       await page.keyboard.press('Enter');
       assert.equal(await focused(), 'scene');
       assert.equal(await page.evaluate(() => window.audioStarts), 1);
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('+');
+      await page.evaluate(() => window.testVisibility(false));
+      await page.keyboard.press('Space');
+      assert.equal(await focused(), 'scene', 'hidden groups cannot be inspected');
+      await page.evaluate(() => window.testVisibility(true));
       await page.keyboard.press('Space');
       assert.equal(await focused(), 'ins-close');
+      assert.equal(await page.locator('#ins-name').textContent(), 'Synthetic <star>');
+      assert.equal(await page.locator('.ins-source').getAttribute('href'), '../china-industrial-software/#product=sample-42');
       await page.keyboard.press('Escape');
       assert.equal(await focused(), 'scene');
       assert.equal(await page.locator('#card').getAttribute('inert'), '');
@@ -80,7 +105,61 @@ for (const [name, root, appFile, controls, heading] of [
       assert.equal(await focused(), 'ins-close');
       await page.keyboard.press('Enter');
       assert.equal(await focused(), 'scene');
+      if (visualPanel) {
+        await page.setViewportSize({ width: 320, height: 480 });
+        await page.keyboard.press('d');
+        assert.equal(await focused(), 'panel-close');
+        assert.equal(await page.locator('#panel').isVisible(), true);
+        assert.match(await page.locator('#panel output').textContent(), /^36 /);
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Space');
+        assert.equal(await page.locator('#panel input').first().isChecked(), false);
+        assert.match(await page.locator('#panel output').textContent(), /^35 /);
+        await page.keyboard.press('Escape');
+        assert.equal(await focused(), 'panel-toggle');
+        assert.equal(await page.locator('#panel-toggle').getAttribute('aria-expanded'), 'false');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('#panel').evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }
+
+test('visual-page: cover language, late module and load failure recovery', async () => {
+  const html = load('../index.html');
+  const mockPage = html.slice(0, html.indexOf('  <!-- china-housing baked globals'))
+    .replace(/<link [^>]+>/g, '')
+    .replace('</head>', '<style>' + load('../style.css') + '</style></head>')
+    .replace(/<script src="\.\.\/china-housing\/assets\/js\/i18n[^>]*><\/script>/,
+      '<script>document.documentElement.lang = "zh-CN";</script>') + '</body></html>';
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chromium' });
+  try {
+    const page = await browser.newPage({ viewport: { width: 360, height: 660 }, locale: 'en-US', hasTouch: true });
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    await page.route('**/*', route => route.abort());
+    await page.setContent(mockPage);
+    await page.evaluate(() => {
+      window.audioStarts = 0;
+      window.AudioContext = class { constructor() { window.audioStarts++; } resume() {} };
+    });
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await page.locator('#wg-lang').tap();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.equal(await page.locator('.wg-records a').count(), 4);
+    assert.equal(await page.locator('#welcome-gate').evaluate(g => g.scrollWidth <= g.clientWidth), true);
+    assert.equal(await page.evaluate(() => window.audioStarts), 0);
+    await page.locator('#wg-enter').tap();
+    await page.evaluate(() => window.__abyssModuleFallback('early entry'));
+    assert.equal(await page.locator('#load-recovery').isVisible(), true);
+    assert.equal(await page.locator('#scene').getAttribute('inert'), '');
+    assert.equal(await page.locator('#load-recovery nav a').count(), 4);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'load-recovery');
+    await page.evaluate(() => window.__abyssMarkModuleReady());
+    assert.equal(await page.locator('#load-recovery').isVisible(), false);
+    assert.equal(await page.locator('#scene').getAttribute('inert'), null);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'scene');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

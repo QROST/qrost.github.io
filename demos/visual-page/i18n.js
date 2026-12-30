@@ -1,6 +1,6 @@
-/** Data Abyss · 数渊 — default EN; click 数渊 to toggle 中文 */
+/** Data Abyss · 数渊 — artwork and cover share the selected locale. */
 
-let lang = 'en';
+let lang = document.documentElement?.lang?.startsWith('zh') ? 'zh' : 'en';
 
 const UI = {
   pageTitle: {
@@ -21,31 +21,37 @@ const UI = {
   modeMusic: { en: 'Music on · tap for mic rhythm', zh: '音乐播放 · 点按切麦克风律动' },
   modeClub: { en: 'Mic rhythm · tap for music', zh: '麦克风律动 · 点按切音乐' },
   panelLayers: { en: 'Layers', zh: '数据层' },
+  panelSelected: { en: 'stars selected', zh: '颗星已选' },
   panelEffects: { en: 'Effects', zh: '效果' },
-  panelCities: { en: 'Cities', zh: '城市' },
+  panelCities: { en: 'Housing samples', zh: '住房样本' },
   panelProducts: { en: 'Products', zh: '产品' },
   panelKernels: { en: 'Kernels', zh: '内核' },
   panelBreakthroughs: { en: 'Breakthroughs', zh: '突破' },
   panelPolicies: { en: 'Policies', zh: '政策' },
   panelVendors: { en: 'Vendors', zh: '厂商' },
   panelPharma: { en: 'Pharma', zh: '医药' },
-  panelCats: { en: 'Shelter cats', zh: '收容猫' },
+  panelCats: { en: 'Cat archives', zh: '猫咪档案' },
   panelBeams: { en: 'Beams', zh: '连线' },
   panelTrails: { en: 'Trails', zh: '拖尾' },
   panelLattice: { en: 'Lattice', zh: '晶格' },
-  panelSound: { en: 'Sound', zh: '声音' },
+  panelSound: { en: 'Music', zh: '音乐' },
+  panelClose: { en: 'Close', zh: '关闭' },
+  panelMissing: { en: '* Some files unavailable', zh: '* 部分文件未载入' },
+  panelHint: { en: 'Drag to look around. Select a star to inspect it.', zh: '拖动画面环顾，点一颗星查看详情。' },
+  modeMuted: { en: 'Music muted · tap for mic rhythm', zh: '音乐已静音 · 点按切麦克风律动' },
+  modeMutedMic: { en: 'Mic rhythm · tap to stop', zh: '麦克风律动 · 点按停止' },
 };
 
 const KIND = {
-  CITY: { en: 'CITY', zh: '城市' },
+  CITY: { en: 'HOUSING', zh: '住房样本' },
   PRODUCT: { en: 'PRODUCT', zh: '产品' },
   KERNEL: { en: 'KERNEL', zh: '内核' },
   BREAKTHROUGH: { en: 'BREAKTHROUGH', zh: '突破' },
   POLICY: { en: 'POLICY', zh: '政策' },
   VENDOR: { en: 'VENDOR', zh: '厂商' },
   PHARMA: { en: 'PHARMA', zh: '医药' },
-  CAT: { en: 'CAT', zh: '猫' },
-  SHELTER: { en: 'SHELTER', zh: '收容所' },
+  CAT: { en: 'CAT RECORD', zh: '猫咪档案' },
+  SHELTER: { en: 'ORGANIZATION', zh: '收录机构' },
 };
 
 const ORIGIN = {
@@ -107,11 +113,9 @@ export function formatSub(m) {
   if (!r) return m.sub || '';
   switch (m.kind) {
     case 'CITY': {
-      const haz = r.hazard ? ` · ${r.hazard}` : '';
-      if (lang === 'zh') {
-        return `${r.prov} · ${r.city} · ${pricePerSqm(r.unit)} · 宜居 ${r.comfort} 天 · 海拔 ${Math.round(r.elev)} m${haz}`;
-      }
-      return `${r.city}, ${r.prov} · ${pricePerSqm(r.unit)} · ${r.comfort} livable days · ${Math.round(r.elev)} m${haz}`;
+      const comfort = Number.isFinite(r.comfort) ? (lang === 'zh' ? `宜居 ${r.comfort} 天` : `${r.comfort} livable days`) : '';
+      const elevation = Number.isFinite(r.elev) ? `${Math.round(r.elev)} m` : '';
+      return [r.city, r.prov, pricePerSqm(r.unit), comfort, elevation, r.hazard].filter(Boolean).join(' · ');
     }
     case 'KERNEL': {
       const used = r.used;
@@ -126,9 +130,9 @@ export function formatSub(m) {
     case 'BREAKTHROUGH': {
       const inc = r.inc;
       if (lang === 'zh') {
-        return `${r.y4} · ${r.capability || '能力'}${inc ? ` · 替代 ${inc} 款在位产品` : ''}`;
+        return `${r.y4} · ${r.capability || '能力'}${inc ? ` · 涉及 ${inc} 款在位产品` : ''}`;
       }
-      return `${r.y4} · ${r.capability || 'capability'}${inc ? ` · displaced ${inc} incumbent${inc === 1 ? '' : 's'}` : ''}`;
+      return `${r.y4} · ${r.capability || 'capability'}${inc ? ` · references ${inc} incumbent${inc === 1 ? '' : 's'}` : ''}`;
     }
     case 'POLICY': {
       const unit = lang === 'zh' ? (r.targetUnitZh || r.targetUnitEn || '') : (r.targetUnitEn || r.targetUnitZh || '');
@@ -176,7 +180,8 @@ export function renderCardHtml(m) {
   return `<h3>${name}</h3><p class="kw">${kw}</p>`;   // 仅名称 + 关键词，不显类型
 }
 
-export function sensorBtnLabel(clubMode) {
+export function sensorBtnLabel(clubMode, music = true) {
+  if (!music) return clubMode ? t('modeMutedMic') : t('modeMuted');
   return clubMode ? t('modeClub') : t('modeMusic');
 }
 
@@ -196,7 +201,7 @@ export function applyUi(opts = {}) {
   const tipText = document.getElementById('tip-text');
   if (tipText) tipText.textContent = t('tip');
   const ld = document.getElementById('loading');
-  if (ld && !ld.classList.contains('gone')) ld.textContent = t('loading');
+  if (ld && !ld.classList.contains('gone') && !ld.classList.contains('load-failed')) ld.textContent = t('loading');
   const btn = document.getElementById('enable');
   if (btn && !opts.skipEnable) {
     btn.textContent = sensorBtnLabel(!!opts.clubMode);

@@ -1,9 +1,9 @@
 // 霓虹渊 · Neon Abyss — Data Abyss 的夜店变体（fork 自 visual-page/app.js）。
-// 同一套混沌吸引子 + SOM + 数据驱动；视觉与音乐换成 Trance / 138 BPM：
-//   · 角速度脉冲来源由 麦克风 改为 生成音频引擎的 beatPulse（每个 kick → 脉冲 → 加速整片宇宙）。
+// 同一套混沌吸引子 + SOM + 数据驱动，视觉与现有生成配乐同步。
+//   · 默认角速度脉冲来自生成音频引擎的 beatPulse（每个 kick → 脉冲 → 加速整片宇宙）。
 //   · 渲染管线加入 EffectComposer + UnrealBloomPass（夜店辉光的头号来源）。
 //   · 配色调成霓虹饱和（品红/青/酸橙/橙）；节拍同步：相机微震 / FOV punch / bloom 强度脉冲。
-//   · 去掉麦克风/陀螺仪/clubMode 律动模式（纯生成音乐）。静音态下可选按需重开麦克风（"带上你自己的 DJ"，见下方
+//   · 静音态下可按需启用麦克风（见下方
 //     「静音态 mic 驱动」小节）：只是给节拍脉冲换一个数据源，绝不碰 Sonifier 内部/音乐参数。
 
 import * as THREE from 'three';
@@ -11,16 +11,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {
-  applyUi, registerPanelNode, renderCardHtml, housingPriceNote, sensorBtnLabel, setLang, isZh,
-} from './i18n.js?v=ee27434ff1';
+  applyUi, registerPanelNode, housingPriceNote, sensorBtnLabel, setLang, isZh,
+} from './i18n.js?v=72cc8a4b6b';
 import { Sonifier } from './audio-club.js?v=1d94ad448e';   // 生成式 Trance 音乐引擎（zero-dep Web Audio）+ beatPulse + groove-style(A/B/C) + DJ 呼吸弧 + 每宇宙调/速多样化
 
-if (window.__abyssMarkModuleReady) window.__abyssMarkModuleReady();
+try {
+  setLang(localStorage.getItem('qrost-neon-lang') || localStorage.getItem('qrost-home-lang'));
+} catch (_) {}
 
 const sonifier = new Sonifier();   // 由「Motion & sound」按钮在用户手势内 start()
 
 const IS_MOBILE = matchMedia('(any-pointer: coarse)').matches || matchMedia('(pointer: coarse)').matches || innerWidth < 820;
-const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let manualStill = false;
+let reduceMotion = motionPreference.matches;
 const DEBUG = new URLSearchParams(location.search).has('debug');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -30,7 +34,7 @@ const CATS_DATA = '../shelter-cats/assets/data/';  // 第四个数据源：全�
 const TRAIL = IS_MOBILE ? 30 : 72;   // 轨迹历史采样数=最长尾上限（每点实际尾长由数据 tlen 决定，公式按 TRAIL 自动缩放）。加长：44→72（补偿 MOTION/呼吸半速后变短的世界尾长）
 const STRIDE = 20;                    // 每 STRIDE 帧采样一次 → 路径覆盖帧数 = TRAIL×STRIDE。10→20：免内存翻倍覆盖；因运动已半速，每段位移(snap=motion×STRIDE)≈原值 → 平滑度不降。合计最长尾世界距离 ≈ 原来的 1.6×
 const TR_GRACE = 3;                   // 拖尾重入迟滞：离屏 < TR_GRACE 个采样(掠过屏幕边缘) → 桥接续画不闪；≥ 则整 ring 重置防长拖影
-const MOTION = REDUCED_MOTION ? 0.05 : 0.5;  // 系统减少动态效果时降至常规运动的 10%
+let motionScale = reduceMotion ? 0 : 0.5;
 const CENTER = [0, 42, 0];           // 所有吸引子共用中心 → 重叠共舞（呼吸吸气态）
 const FEAT_DIM = 28;                 // SOM 特征维度：字段 0..19 + 类型 one-hot 20..27（8 类：含医药 + 收容所猫）
 const SOM_L = [9, 7, 5];             // Kohonen 晶格维度 → 315 神经元
@@ -67,7 +71,7 @@ scene.fog = new THREE.FogExp2(0x05060e, 0.0019);
 const camera = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.1, 4000);
 camera.position.set(0, 44, 150);
 // 开场镜头：SOM 计算/呼气揭示期间，焦距从开场值缓慢 zoom out 到 100（ease-in-out → 起步柔、到点平缓停住）；用户手动缩放即取消
-let introZoom = !REDUCED_MOTION, introProg = 0;
+let introZoom = !reduceMotion, introProg = 0;
 const INTRO_DUR = 10, INTRO_FOV_START = camera.fov, INTRO_FOV_END = 100;
 
 let renderer;
@@ -81,6 +85,7 @@ try {
   if (ld) ld.textContent = failure;
   const gateError = document.getElementById('module-error');
   if (gateError) { gateError.textContent = failure; gateError.hidden = false; }
+  if (typeof window !== 'undefined') window.__abyssModuleFallback?.('webgl');
   throw err;
 }
 renderer.setSize(innerWidth, innerHeight);
@@ -91,7 +96,19 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 container.appendChild(renderer.domElement);
 
 // WebGL 上下文丢失/恢复（手机切后台、内存压力、GPU 复位常触发）→ 阻止默认即可让浏览器自动恢复，避免永久黑屏
-renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }, false);
+const sceneError = document.getElementById('scene-error');
+function showSceneError(message) {
+  sceneError.querySelector('p').textContent = message;
+  sceneError.hidden = false;
+}
+renderer.domElement.addEventListener('webglcontextlost', e => {
+  e.preventDefault();
+  strobeEnabled = false;
+  clearFlash();
+  updateStrobeToggle();
+  showSceneError('Restoring graphics… · 正在恢复画面…');
+});
+renderer.domElement.addEventListener('webglcontextrestored', () => { sceneError.hidden = true; });
 // 恢复后 Three 自动重传自身 GPU 资源；动态实例/位置缓冲每帧 needsUpdate=true → 下一帧自然重建
 
 // ---------- 后处理：UnrealBloom ----------
@@ -388,7 +405,7 @@ function buildHousing() {
       kind: 'CITY',
       nameZh: ls.loc || ls.city,
       nameEn: ls.loc || ls.city,
-      raw: { city: ls.city, prov: ls.prov, unit, fx, comfort, elev, hazard: e.hazard?.top?.[0] || '' },
+      raw: { city: ls.city, prov: ls.prov, unit, fx, comfort: e.daily?.comfortDayCount ?? null, elev: e.elevation ?? null, hazard: e.hazard?.top?.[0] || '' },
     }, null, ctail);
     const fv = makeFeat(0);   // 城市气候/房价 → 特征槽 0..9
     fv[0] = cf; fv[1] = clamp(tRange / 45, 0, 1); fv[2] = clamp(sun / 3500, 0, 1); fv[3] = clamp(pm / 85, 0, 1);
@@ -402,9 +419,70 @@ function buildHousing() {
   return n;
 }
 
+// Isolate failed requests so one missing layer does not stall the whole piece.
+const failedLoads = new Set();
+async function readLayer(url) {
+  const request = new AbortController();
+  const timer = setTimeout(() => request.abort(), 12000);
+  try {
+    const res = await fetch(url, { signal: request.signal });
+    if (!res.ok) throw new Error('Missing data');
+    return await res.json();
+  } catch {
+    failedLoads.add(url);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Pure data mappings. Keep the source taxonomy and currencies separate.
+function industrySignals(p) {
+  const levels = ['experimental', 'mid', 'high', 'mission_critical'];
+  const depths = ['none', 'pilot', 'partial', 'core'];
+  const m = levels.indexOf(p.maturity), d = depths.indexOf(p.localization_depth);
+  return { mat: m < 0 ? 0.5 : m / 3, local: d < 0 ? 0.5 : d / 3 };
+}
+
+// Rank each field within its own currency group (mixed snapshot years).
+// Averaging tied ranks keeps equal amounts equal. Never rank unlike currencies.
+function currencyRanks(companies, field) {
+  const groups = new Map(), ranks = new Map();
+  for (const company of companies) {
+    const entry = company[field];
+    if (!entry || !/^[A-Z]{3}$/.test(entry.currency) || !Number.isFinite(entry.value) || entry.value <= 0) continue;
+    if (!groups.has(entry.currency)) groups.set(entry.currency, []);
+    groups.get(entry.currency).push(company);
+  }
+  for (const rows of groups.values()) {
+    if (rows.length < 2) continue;
+    rows.sort((a, b) => a[field].value - b[field].value);
+    let lo = 0;
+    while (lo < rows.length) {
+      let hi = lo + 1;
+      while (hi < rows.length && rows[hi][field].value === rows[lo][field].value) hi++;
+      const rank = (lo + hi - 1) / (2 * (rows.length - 1));
+      while (lo < hi) ranks.set(rows[lo++].id, rank);
+    }
+  }
+  return ranks;
+}
+
+function researchSignal(company) {
+  const rev = company.revenue, rnd = company.rnd_spend;
+  if (!rev || !rnd || !rev.currency || rev.currency !== rnd.currency || !rev.year || rev.year !== rnd.year ||
+      !Number.isFinite(rev.value) || rev.value <= 0 || !Number.isFinite(rnd.value) || rnd.value < 0) return 0;
+  return clamp(rnd.value / rev.value / 0.25, 0, 1);
+}
+
+function localRevenue(entry, zh) {
+  if (!entry?.currency || !Number.isFinite(entry.value)) return '';
+  return [entry.year, entry.currency, entry.value.toLocaleString(zh ? 'zh-CN' : 'en-US')].filter(Boolean).join(' ');
+}
+
 async function buildIndustrial() {
   const CATS = ['cad', 'cae', 'eda', 'bim-gis', 'mes-dcs', 'platform', 'slicers', 'open-source', 'plm', 'erp'];
-  const j = (p) => fetch(IND + p).then((r) => r.json()).catch(() => null);
+  const j = (p) => readLayer(IND + p);
   const [cats, vend, kern, brk, pol, prs] = await Promise.all([
     Promise.all(CATS.map((c) => j('categories/' + c + '.json').then((d) => (d && d.products) || []))),
     j('vendors.json'), j('kernels.json'), j('breakthroughs.json'), j('policies.json'), j('comparisons/benchmark-pairs.json')
@@ -446,15 +524,15 @@ async function buildIndustrial() {
 
   // 产品按出身分三种图案：国产→Lorenz蝴蝶 / 国外→Lü / 开源→Sprott-Linz F
   products.forEach((p) => {
-    const mat = p.maturity === 'high' ? 1 : p.maturity === 'medium' ? 0.5 : 0;
+    const { mat, local } = industrySignals(p);
     let psys, panc, pscl, pbh, pseed;
     if (p.origin === 'domestic') { psys = 1; panc = CENTER; pscl = 0.85; pbh = 0.0014; pseed = lz(); }
     else if (p.origin === 'open_source') { psys = 11; panc = CENTER; pscl = 8; pbh = 0.008; pseed = slf(); }
     else { psys = 9; panc = CENTER; pscl = 0.85; pbh = 0.0011; pseed = lu(); }
     const i = addStar(psys, panc, pscl, pbh, 24 + mat * 6, 0.5 + (1 - mat) * 0.8, pseed,
       hueOf(p.origin), 0.62, 0.42 + mat * 0.1,
-      p.maturity === 'high' ? 3.0 : p.maturity === 'medium' ? 2.1 : 1.5,
-      p.localization_depth === 'full' ? 0.25 : 0.45, clamp(1 - (p.confidence ?? 0.8), 0, 1), {
+      1.5 + 1.5 * mat,
+      0.45 - local * 0.2, clamp(1 - (p.confidence ?? 0.8), 0, 1), {
       id: p.id,
       kind: 'PRODUCT',
       nameZh: p.name_zh,
@@ -468,10 +546,10 @@ async function buildIndustrial() {
     }, null, 5 + mat * (TRAIL - 6));
     pIdx[p.id] = i;
     const fv = makeFeat(1); setOrigin(fv, p.origin); fv[13] = mat;
-    fv[14] = p.localization_depth === 'full' ? 1 : p.localization_depth === 'partial' ? 0.5 : 0.3;
+    fv[14] = local;
     fv[15] = clamp(p.confidence ?? 0.8, 0, 1); fv[17] = clamp((kUsed[p.kernel_id] || 0) / 30, 0, 1);
     D.feat[i] = fv;
-    D.shape[i] = p.maturity === 'high' ? 11 : p.maturity === 'medium' ? 12 : 16;   // 成熟度：高→超立方体(4D) / 中→五胞体(4D) / 低→24-胞体(4D)。霓虹版偏梦幻：去方块，全高维
+    D.shape[i] = mat >= 2 / 3 ? 11 : mat > 0 ? 12 : 16;
     if (p.kernel_id && kIdx[p.kernel_id] != null) { const c = colOf(p.origin); BEAM.a.push(i); BEAM.b.push(kIdx[p.kernel_id]); BEAM.col.push(c[0], c[1], c[2]); BEAM.w.push(0.6 + clamp((kUsed[p.kernel_id] || 0) / 30, 0, 1) * 3.0); }
   });
 
@@ -554,7 +632,7 @@ async function buildIndustrial() {
 
 // ---------- 第三数据源：全球医药公司图谱（pharm-companies） → 新的「医药」层（group 6） ----------
 async function buildPharma() {
-  const j = (p) => fetch(PHARM + p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const j = (p) => readLayer(PHARM + p);
   const manifest = await j('manifest.json');
   const shardFiles = (manifest && manifest.shards || []).map((s) => s.file);
   const [coData, siData, moData, brData, prData, ...shards] = await Promise.all([
@@ -569,6 +647,8 @@ async function buildPharma() {
   const products = shards.flatMap((d) => (d && (d.products || d)) || []);
   if (!companies.length) return { companies: 0 };
 
+  const revenueRank = currencyRanks(companies, 'revenue');
+  const capRank = currencyRanks(companies, 'market_cap');
   const coMap = {}; companies.forEach((c) => { coMap[c.id] = c; });
   const deepCo = new Set();   // 有站点/产品的"深度"公司 → 几何体；其余"名册"公司 → 发光点（轻量，省性能但仍可见）
   sites.forEach((s) => deepCo.add(s.company_id)); products.forEach((p) => deepCo.add(p.company_id));
@@ -587,8 +667,8 @@ async function buildPharma() {
     if (st.lat == null || st.lng == null) return;
     const co = coMap[st.company_id], region = co ? co.region : 'other';
     const hi = rhue(region), conf = st.confidence ?? 0.7;
-    const srev = (co && co.revenue && co.revenue.value) || 0, sub = st.is_subsidiary ? 0.7 : 1;   // 子公司站点略暗略小
-    const ssz = ((st.site_type === 'HQ' ? 2.0 : 1.2) + clamp((Math.log10(srev + 1) - 8) / 3, 0, 1) * 2.8) * sub;   // 站点大小随母公司营收 + HQ 加成 → 巨头总部=日月
+    const parentRank = revenueRank.get(st.company_id) ?? 0.5, sub = st.is_subsidiary ? 0.7 : 1;
+    const ssz = ((st.site_type === 'HQ' ? 2.0 : 1.2) + parentRank * 2.8) * sub;
     const i = addStar(0, CENTER, 8, 0.0022, 0.16, 0.5, [(st.lng - 100) * 0.05, -(st.lat - 30) * 0.05, (st.lat) * 0.0006],
       hi, 0.5, (0.5 + conf * 0.18) * sub, ssz, 0.5, clamp(1 - conf, 0, 1),
       { id: st.id, kind: 'PHARMA', nameZh: st.name_zh || st.name_en, nameEn: st.name_en || st.name_zh,
@@ -603,9 +683,9 @@ async function buildPharma() {
   const ROLE_TW = { subsidiary: 0.55, affiliate: 0.7, 'flagship-listco': 0.22, 'group-holdco': 0.32 };   // 集团角色→明灭：被控股/松散关联的更躁，控股母体/旗舰更沉
   const ROLE_TIER = { 'group-holdco': 1.0, 'flagship-listco': 0.7, subsidiary: 0.45, affiliate: 0.25 };   // 控股层级 → SOM 特征
   companies.forEach((c) => {
-    const rev = num(c.revenue), emp = num(c.employees), mcap = num(c.market_cap), rnd = num(c.rnd_spend);
-    const magN = clamp((Math.log10(Math.max(rev, mcap * 0.5) + 1) - 8) / 3, 0, 1);   // 量级取营收/市值
-    const rndInt = rev > 0 ? clamp(rnd / rev / 0.25, 0, 1) : 0;                        // 研发强度 R&D/营收 → 明灭
+    const emp = num(c.employees);
+    const magN = revenueRank.get(c.id) ?? capRank.get(c.id) ?? 0.5;
+    const rndInt = researchSignal(c);
     const tierSlow = c.tier === 1 ? 0.55 : c.tier === 2 ? 0.8 : 1;                     // 头部药企更沉缓
     const sz = 1.8 + magN * 2.4;
     const tfN = Array.isArray(c.therapeutic_focus) ? c.therapeutic_focus.length : 0;   // 治疗领域跨度（therapeutic_focus，1801 家有）
@@ -615,8 +695,8 @@ async function buildPharma() {
     const i = addStar(3, CENTER, 15, 0.0032, 18, (0.35 + Math.random() * 0.25) * tierSlow, az(),
       rhue(c.region), sat, light, sz, tw, clamp(1 - (c.confidence ?? 0.8), 0, 1),
       { id: c.id, kind: 'PHARMA', nameZh: c.name_zh || c.name_en, nameEn: c.name_en || c.name_zh,
-        kwZh: `${c.hq_city || ''} · ${c.country_display_zh || c.country || ''} · ${rev ? Math.round(rev / 1e8) + ' 亿' : ''}`.replace(/ · $/, ''),
-        kwEn: `${c.hq_city || ''} · ${c.country || ''} · ${rev ? '$' + (rev / 1e9).toFixed(1) + 'B' : ''}`.replace(/ · $/, '') },
+        kwZh: [c.hq_city, c.country_display_zh || c.country, localRevenue(c.revenue, true)].filter(Boolean).join(' · '),
+        kwEn: [c.hq_city, c.country, localRevenue(c.revenue, false)].filter(Boolean).join(' · ') },
       null, 5 + magN * (TRAIL - 6));
     pIdx[c.id] = i;
     const fv = makeFeat(6); fv[0] = magN; fv[1] = clamp((Math.log10(emp + 1) - 2) / 4, 0, 1);
@@ -691,9 +771,9 @@ async function buildPharma() {
   return { companies: companies.length, sites: sites.length, products: products.length, modalities: modalities.length, milestones: milestones.length, pairs: pairs.length, groups: Object.keys(groupHub).length, rel: nOwn + nGrp };
 }
 
-// ---------- 第四数据源：全球收容所猫（shelter-cats）→ 每只猫一颗按真实毛色着色的星，按收容所地理播种成簇，暖光束连回各自收容所（星座式归属）----------
+// ---------- 第四数据源：全球收容所猫（shelter-cats）→ 每只猫一颗按记录毛色着色的星，按收容所地理播种成簇，暖光束连回各自收容所（星座式归属）----------
 async function buildShelterCats() {
-  const j = (p) => fetch(CATS_DATA + p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const j = (p) => readLayer(CATS_DATA + p);
   const manifest = await j('manifest.json');
   if (!manifest) return { shelters: 0, cats: 0 };
   const [shData, enData, ...shardRes] = await Promise.all([
@@ -719,7 +799,7 @@ async function buildShelterCats() {
   const rnd = () => Math.random() - 0.5;
 
   const shIdx = {};
-  // 收容所（5）→ 暖琥珀星状八面体（一颗"家"的引导星）；尺寸随在册猫数（封顶 ≤4.5 → 不拉高 solidMax 致其他立体被归一化缩小）
+  // 收容所（5）→ 暖琥珀星状八面体（一颗"家"的引导星）；尺寸随收录档案数（封顶 ≤4.5 → 不拉高 solidMax 致其他立体被归一化缩小）
   shelters.forEach((s) => {
     const n = catCount[s.id] || 0, gs = geoSeed(s);
     const sz = 3.2 + clamp(n / 60, 0, 1) * 1.3;
@@ -733,7 +813,7 @@ async function buildShelterCats() {
     const fv = makeFeat(7); fv[7] = clamp((s.lat + 60) / 120, 0, 1); fv[8] = clamp((s.lng + 180) / 360, 0, 1); fv[5] = clamp(n / 80, 0, 1); D.feat[i] = fv; D.shape[i] = 9;
   });
 
-  // 猫（244）→ 按真实毛色着色的发光点；播种在所属收容所附近 → 5 个地理猫簇；可领养更亮更颤（在向你呼唤），长毛更朦胧，越老存在感越大
+  // 猫（244）→ 按记录毛色着色的发光点；播种在来源机构附近 → 5 个地理猫簇；可领养更亮更颤（在向你呼唤），长毛更朦胧，越老存在感越大
   const AGEN = { kitten: 0, young: 0.33, adult: 0.66, senior: 1 }, COATN = { short: 0, medium: 0.5, long: 1 }, SIZEN = { small: 0, medium: 0.5, large: 1 };
   cats.forEach((c) => {
     const sh = shById[c.shelter_id]; if (!sh) return;
@@ -1218,7 +1298,7 @@ function somFinish(W, bmuOf, density) {
   lg.setAttribute('position', new THREE.Float32BufferAttribute(segPos, 3));
   lg.setAttribute('aColor', new THREE.Float32BufferAttribute(segCol, 3));
   lg.setAttribute('aGlow', new THREE.Float32BufferAttribute(segGlow, 1));
-  latticeObj = new THREE.LineSegments(lg, latticeMat); latticeObj.frustumCulled = false; root.add(latticeObj);
+  latticeObj = new THREE.LineSegments(lg, latticeMat); latticeObj.frustumCulled = false; latticeObj.visible = latticeVisible; root.add(latticeObj);
   return { neurons: M, edges: segGlow.length / 2 };
 }
 
@@ -1299,10 +1379,10 @@ let focusOnset = -1;                                                     // ≥0
 const TRANS = 0.62;                                                      // 缓入时长：smoothstep ease-in-out → 有参与感的引导式推镜、不突兀
 const smoothstep01 = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 // 由 pick handler 调用：记录本次切换的起点位姿并起跳缓入过渡（进焦/换焦/退焦通用）。
-function beginFocusTransition() { _camFrom.copy(camera.position); _lookFrom.copy(_lookCur); focusOnset = 0; }
+function beginFocusTransition() { _camFrom.copy(camera.position); _lookFrom.copy(_lookCur); focusOnset = reduceMotion ? -1 : 0; }
 function applyLook(dt) {
   fwd.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw));
-  const k = 1 - Math.exp(-dt / 0.20);   // 稳态临界阻尼跟随：时间常数 ~200ms（较旧 110ms 更柔）→ 跟踪连贯、不甩镜
+  const k = reduceMotion ? 1 : 1 - Math.exp(-dt / 0.20);   // 稳态临界阻尼跟随：时间常数 ~200ms（较旧 110ms 更柔）→ 跟踪连贯、不甩镜
   const trans = focusOnset >= 0 && focusOnset < TRANS;
   const s = trans ? smoothstep01(focusOnset / TRANS) : 1;               // ease-in-out：起步慢(引导)→中段快→收尾稳(不过冲)
   if (focusActive && focusIdx >= 0 && posArr) {
@@ -1370,7 +1450,7 @@ const GYRO_MAX_STEP = 0.018;                                  // 单帧最大转
 const gyroGate = (d) => { const a = Math.abs(d); return a < 1e-9 ? 0 : d * (a * a / (a * a + GYRO_DZ * GYRO_DZ)); };   // (a²)/(a²+t²)：噪声平方级衰减、大幅运动几乎不损
 let gyroPrevA = null, gyroPrevB = null, gyroDYaw = 0, gyroDPitch = 0, gyroSmYaw = 0, gyroSmPitch = 0;
 addEventListener('deviceorientation', (e) => {
-  if (e.alpha == null) return; gyroOn = true;
+  if (e.alpha == null || reduceMotion) return; gyroOn = true;
   const A = e.alpha, B = e.beta == null ? 90 : e.beta;
   if (gyroPrevA !== null) {
     let dA = A - gyroPrevA; if (dA > 180) dA -= 360; else if (dA < -180) dA += 360;   // 罗盘 360° 环绕
@@ -1486,7 +1566,15 @@ function startMusic() {                                   // 提升会话 → �
 
 function updateModeBtn() {                                // 按钮文案反映当前模式（默认=播放）
   const btn = document.getElementById('enable');
-  if (btn) btn.textContent = sensorBtnLabel(muted);
+  if (btn) {
+    btn.textContent = audioKicked ? sensorBtnLabel(muted) : (isZh() ? '开启声音' : 'Enable sound');
+    btn.setAttribute('aria-pressed', String(audioKicked && !muted));
+  }
+  const sound = document.getElementById('cb-panelSound');
+  if (sound) {
+    sound.checked = audioKicked && !muted;
+    sound.disabled = !audioKicked;
+  }
 }
 
 // 自动播放：浏览器 Autoplay Policy 硬约束 — 无 user gesture 时 AudioContext 必然 suspended、不出声。
@@ -1552,7 +1640,7 @@ updateModeBtn();
 let micEnvAvg = 0, micOnset = false, micPulseVal = 0;      // 分析缓冲区每帧复用，零分配
 const micBtn = document.getElementById('mic-enable');
 
-function canUseMic() { return gateConfirmed && audioKicked && muted; }
+function canUseMic() { return gateConfirmed && audioKicked && muted && !document.body.classList.contains('motion-off'); }
 
 function updateMicBtn() {                                 // 仅静音态 + 已过光敏警示门时可见
   if (!micBtn) return;
@@ -1662,19 +1750,19 @@ const ATTRACTORS = {
 };
 // 数据→通道编码语法（每实体型固定）：[通道id, 中文数据源, 英文数据源]
 const ENC = {
-  city: [['eq', '宜居度 − 大陆性温差', 'livability − continental range'], ['speed', '钱(收益/宜居)×气候躁动(极端/多风)×老龄', 'money × climate agitation × aging'], ['scale', '气候带(冷/温/热)选吸引子族', 'climate zone picks attractor family'], ['size', '人民币单价（越高越大，上限封顶）', 'CNY/m² (higher = larger, capped)'], ['hue', '宜居天数(冷蓝→热红)', 'livable days'], ['tw', '灾害+厌恶设施邻近+地震', 'hazards + LULU proximity + seismic'], ['hz', 'PM2.5 + 湿度', 'PM2.5 + humidity'], ['trail', '房价 + 便利连通度', 'price + amenity connectivity']],
+  city: [['eq', '宜居天数与历史极端温差', 'comfort days and historical temperature range'], ['speed', '租售比或宜居天数、极端天气、多风天与老龄化', 'rent yield or comfort, weather extremes, wind and age structure'], ['scale', '气候带(冷/温/热)选吸引子族', 'climate zone picks attractor family'], ['size', '人民币单价（越高越大，上限封顶）', 'CNY/m² (higher = larger, capped)'], ['hue', '宜居天数（蓝至黄）', 'livable days'], ['tw', '灾害+厌恶设施邻近+地震', 'hazards + LULU proximity + seismic'], ['hz', 'PM2.5 + 湿度', 'PM2.5 + humidity'], ['trail', '房价 + 便利连通度', 'price + amenity connectivity']],
   ind_kernel: [['eq', '固定常数', 'fixed constant'], ['size', '被产品使用数', '# products using it'], ['hue', '出身(国产/开源/国外)', 'origin'], ['beam', '→ 使用它的产品', '→ products using it']],
-  ind_product: [['hue', '出身', 'origin'], ['size', '成熟度', 'maturity'], ['speed', '成熟度(越熟越稳)', 'maturity (mature=calmer)'], ['hz', '本地化深度', 'localization depth'], ['trail', '置信度', 'confidence'], ['beam', '→ 所用内核 / 国外对标', '→ kernel / intl benchmark']],
+  ind_product: [['hue', '出身', 'origin'], ['size', '成熟度', 'maturity'], ['speed', '成熟度(越熟越稳)', 'maturity (mature=calmer)'], ['tw', '本地化越深越稳定', 'deeper localization, steadier pulse'], ['hz', '置信度越低越朦胧', 'lower confidence, more haze'], ['trail', '成熟度', 'maturity'], ['beam', '→ 所用内核 / 国外对标', '→ kernel / intl benchmark']],
   ind_milestone: [['hue', '替代在位产品数', '# incumbents displaced'], ['size', '证据级别(审计/案例)', 'evidence level'], ['speed', '年份', 'year'], ['beam', '→ 被替代的在位产品', '→ displaced incumbents']],
   ind_policy: [['hue', '政策类型', 'policy type'], ['size', '目标数值量级', 'target magnitude'], ['scale', '纲领/规划 vs 资金·部委', 'program vs funding']],
   ind_vendor: [['hue', '出身', 'origin'], ['scale', '出身定吸引子', 'origin sets attractor'], ['beam', '→ 旗下产品(vendor_id)', '→ its products']],
-  ph_site: [['eq', '固定 b', 'fixed b'], ['hue', '所属公司地区', 'parent company region'], ['size', '母公司营收 + HQ加成', 'parent revenue + HQ bonus'], ['hz', '置信度(低→雾)', 'confidence (low→hazy)'], ['ic', '经纬度播种', 'lat/lng seeded']],
-  ph_company: [['hue', '地区', 'region'], ['size', '营收/市值量级', 'revenue/market-cap'], ['sat', '治疗领域跨度(多→淡)', 'therapeutic breadth'], ['light', '上市 + 是否子公司', 'public + subsidiary'], ['tw', '研发强度 + 集团控股角色', 'R&D intensity + group role'], ['speed', '梯队(头部更慢)', 'tier'], ['beam', '→ 母公司(parent_id) + 集团中枢(group_id)', '→ parent + group hub']],
-  ph_product: [['hue', '地区', 'region'], ['size', '重磅/已批/临床', 'blockbuster/approved/clinical'], ['speed', '审批状态(临床更躁)', 'approval status'], ['trail', '重磅炸弹', 'blockbuster']],
+  ph_site: [['eq', '固定 b', 'fixed b'], ['hue', '所属公司地区', 'parent company region'], ['size', '母公司同币营收排名、总部与子公司标记', 'parent revenue rank by currency, HQ and subsidiary flags'], ['hz', '置信度(低→雾)', 'confidence (low→hazy)'], ['ic', '经纬度播种', 'lat/lng seeded']],
+  ph_company: [['hue', '地区', 'region'], ['size', '同币营收排名，缺值依次取市值排名或中性值', 'revenue rank by currency, then market cap rank or neutral'], ['sat', '治疗领域跨度(多→淡)', 'therapeutic breadth'], ['light', '上市 + 是否子公司', 'public + subsidiary'], ['tw', '同年同币研发占比与集团角色', 'matched-year R&D share and group role'], ['speed', '梯队(头部更慢)', 'tier'], ['beam', '→ 母公司(parent_id) + 集团中枢(group_id)', '→ parent + group hub']],
+  ph_product: [['hue', '地区', 'region'], ['size', '重磅、已批或其他', 'blockbuster, approved or other'], ['speed', '目录状态为已批时较慢', 'slower if listed as approved'], ['trail', '重磅药物标记', 'blockbuster flag']],
   ph_modality: [['eq', '固定 ρ', 'fixed ρ'], ['size', '固定(核心平台)', 'fixed (core platform)']],
   ph_milestone: [['hue', '地区', 'region'], ['trail', '年份', 'year']],
-  cat: [['hue', '真实毛色', 'actual coat color'], ['size', '年龄(幼→老)', 'age'], ['tw', '可领养→更闪', 'adoptable→twinkles'], ['hz', '毛长(长毛朦胧)', 'coat length'], ['ic', '所属收容所地理', 'shelter geo'], ['beam', '→ 所属收容所', '→ its shelter']],
-  shelter: [['hue', '暖琥珀(家)', 'warm amber (home)'], ['size', '在册猫数', '# cats housed'], ['ic', '经纬度', 'lat/lng'], ['beam', '→ 旗下的猫', '→ its cats']],
+  cat: [['hue', '记录毛色', 'actual coat color'], ['size', '年龄与收录时的领养状态', 'age and recorded adoption status'], ['tw', '收录时可领养则更闪', 'adoptable→twinkles'], ['hz', '毛长(长毛朦胧)', 'coat length'], ['ic', '来源机构地理', 'shelter geo'], ['beam', '→ 来源机构', '→ its shelter']],
+  shelter: [['hue', '暖琥珀(家)', 'warm amber (home)'], ['size', '收录档案数', 'archived listings'], ['ic', '经纬度', 'lat/lng'], ['beam', '→ 关联档案', '→ its cats']],
 };
 function encKeyOf(kind, s) {
   switch (kind) {
@@ -1765,8 +1853,8 @@ function nowPlayingLine(m, zh) {
       break;
     case 'SHELTER':
       pool.push(zh
-        ? `那一簇暖光的源头，是 ${nm}——一屋子的猫在等。`
-        : `The source of that warm cluster is ${nm} — a house full of waiting cats.`);
+        ? `那一簇暖光的源头，是 ${nm}——对应一组猫咪档案。`
+        : `The source of that warm cluster is ${nm} — a cluster of cat records.`);
       break;
   }
   if (!pool.length) return '';
@@ -1788,15 +1876,39 @@ function openInspector(i) {
   const nm = (zh ? (m.nameZh || m.nameEn) : (m.nameEn || m.nameZh)) || '';
   const np = nowPlayingLine(m, zh);   // 「此刻在演奏什么」诗句：真实数据事实 ↔ 正在发声的东西
   const focusClose = card.inert || card.contains(document.activeElement);
+  const source = m.kind === 'CITY' ? '../china-housing/' + (/^\d+$/.test(m.id) ? '#l=' + m.id : '') :
+    m.kind === 'PHARMA' ? '../pharm-companies/' :
+    ['CAT', 'SHELTER'].includes(m.kind) ? '../shelter-cats/' :
+    '../china-industrial-software/' + (['PRODUCT', 'KERNEL'].includes(m.kind) && /^[a-z0-9-]+$/.test(m.id)
+      ? '#' + m.kind.toLowerCase() + '=' + m.id : '');
+  const family = ({
+    CITY: ['Housing listing', '房源'], PRODUCT: ['Software', '工业软件'], KERNEL: ['Kernel', '内核'],
+    POLICY: ['Policy', '政策'], VENDOR: ['Vendor', '厂商'], BREAKTHROUGH: ['Milestone', '里程碑'],
+    PHARMA: ['Pharma', '医药'], CAT: ['Cat archive · Jun 2026', '猫咪档案 · 2026 年 6 月'],
+    SHELTER: ['Organisation · Jun 2026', '机构 · 2026 年 6 月'],
+  })[m.kind];
+  const sourceLabel = family ? family[zh ? 1 : 0] : (zh ? '来源' : 'Source');
+  const kw = (zh ? m.kwZh || m.kwEn : m.kwEn || m.kwZh) || '';
   card.classList.add('inspect');
   card.innerHTML =
-    `<button type="button" class="ins-close">${zh ? '关闭详情' : 'Close details'}</button>` +
+    '<header class="ins-top"><a class="ins-source"></a>' +
+    `<button type="button" class="ins-close">${zh ? '关闭详情' : 'Close details'}</button></header>` +
+    '<h3 class="ins-name" id="ins-name"></h3>' +
+    (m.kind === 'CITY' ? '<p class="ins-housing"></p>' : '') +
+    (kw ? '<p class="ins-keywords"></p>' : '') +
     `<div class="ins-eq"><div class="ins-eqh">${A.n}<span class="ins-sys"> · sys ${s}</span>${dv ? ` · <b>${dv}</b> = ${prm[i].toFixed(2)}` : ''}</div>${odeHtml}</div>` +
     `<div class="ins-state">x <i data-l="x">·</i> y <i data-l="y">·</i> z <i data-l="z">·</i> <span class="ins-dt">Δt <i data-l="h">·</i></span></div>` +
     `<div class="ins-rows">${rows}</div>` +
-    (m.kind === 'CITY' ? `<p class="ins-housing">${housingPriceNote(m.raw)}</p>` : '') +
-    (np ? `<div class="ins-np">${np}</div>` : '') +   // 斜体低亮低语：不解释代码，只把此刻声音与这颗星的真实数据相连
-    `<div class="ins-meta"><span class="ins-name">${nm}</span></div>`;   // id 隐藏（多为名称 slug 的重述，冗余）；脚注仅留极淡名字
+    (np ? '<div class="ins-np"></div>' : '');
+  const sourceLink = card.querySelector('.ins-source');
+  sourceLink.href = source;
+  sourceLink.textContent = sourceLabel + ' ↗';
+  card.setAttribute('aria-labelledby', 'ins-name');
+  card.querySelector('.ins-name').textContent = nm;
+  if (np) card.querySelector('.ins-np').textContent = np;
+  if (kw) card.querySelector('.ins-keywords').textContent = kw;
+  if (m.kind === 'CITY') card.querySelector('.ins-housing').textContent = housingPriceNote(m.raw);
+  card.scrollTop = 0;
   card.classList.remove('hidden');
   card.inert = false;
   const close = card.querySelector('.ins-close');
@@ -1809,21 +1921,44 @@ function updateInspector() {   // 逐帧：实时 trajectory 点 (x,y,z) + 当�
   if (!_ins || !focusActive || focusIdx !== _ins.i || !state) return;
   const i = _ins.i, o = i * 3;
   _ins.x.textContent = state[o].toFixed(2); _ins.y.textContent = state[o + 1].toFixed(2); _ins.z.textContent = state[o + 2].toFixed(2);
-  const pulse = U.uPulse.value || 0, hmul = (0.5 + pulse * 1.3) * MOTION, slow = 1 - (szCurve ? szCurve[i] : 0) * 0.84;
+  const pulse = U.uPulse.value || 0, hmul = (0.5 + pulse * 1.3) * motionScale, slow = 1 - (szCurve ? szCurve[i] : 0) * 0.84;
   _ins.h.textContent = Math.min(bh[i] * spd[i] * hmul * slow, capOf(sys[i])).toExponential(1);
 }
 
 // pick
 const raycaster = new THREE.Raycaster(); raycaster.params.Points.threshold = 3.6;   // 放宽命中半径 → 更少「点了没选中」
 const card = document.getElementById('card'); const ndc = new THREE.Vector2();
-let downX = 0, downY = 0, cardMeta = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
-renderer.domElement.addEventListener('pointerup', (e) => {
-  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7) return;
+let tap = null;
+renderer.domElement.addEventListener('pointerdown', e => {
+  // A pinch or completed drag must not also select a star.
+  tap = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (tap && (tap.id !== e.pointerId || Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 7)) tap = null;
+});
+renderer.domElement.addEventListener('pointercancel', () => { tap = null; });
+renderer.domElement.addEventListener('pointerup', e => {
+  const start = tap;
+  tap = null;
+  if (!start || start.id !== e.pointerId || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 7) return;
   pickStar((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
 });
 const sceneControl = document.getElementById('scene');
 sceneControl.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_'].includes(e.key)) {
+    e.preventDefault();
+    if (e.key === 'ArrowLeft') yaw += 0.09;
+    else if (e.key === 'ArrowRight') yaw -= 0.09;
+    else if (e.key === 'ArrowUp') pitch = clamp(pitch + 0.09, -1.45, 1.45);
+    else if (e.key === 'ArrowDown') pitch = clamp(pitch - 0.09, -1.45, 1.45);
+    else {
+      introZoom = false;
+      camera.fov = clamp(camera.fov + (['+', '='].includes(e.key) ? -6 : 6), 10, 125);
+      camera.updateProjectionMatrix();
+    }
+    return;
+  }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   e.preventDefault();
   if (!e.repeat) pickStar(0, 0);
@@ -1838,11 +1973,10 @@ function pickStar(x, y) {
   const hits = raycaster.intersectObject(pointsObj);
   let hit = null;
   for (const h of hits) {
-    if (h.index === focusIdx || !D.meta[h.index]) continue;
+    if (h.index === focusIdx || !D.meta[h.index] || !groupVis[grp[h.index]]) continue;
     if (!hit || h.distanceToRay < hit.distanceToRay) hit = h;
   }
   if (hit) {
-    cardMeta = D.meta[hit.index];
     beginFocusTransition();                                                                // 记录起点位姿 → smoothstep 缓入（引导式推镜，不突兀）
     const o = hit.index * 3; _starSmooth.set(posArr[o], posArr[o + 1], posArr[o + 2]);      // 锚定跟踪目标
     focusIdx = hit.index; focusActive = true;                                              // 锁定追踪（选中态即时切换，参与感来自即时反馈；镜头再缓入）
@@ -1853,7 +1987,6 @@ function pickStar(x, y) {
 // 详情是非模态区域：保持场景可直接切换星体，只有入口门限制焦点。
 function closeInspector(restoreFocus = false) {
   const focusInside = card.contains(document.activeElement);
-  cardMeta = null;
   card.inert = true;
   card.classList.add('hidden');
   if (focusActive) beginFocusTransition();
@@ -1863,24 +1996,36 @@ function closeInspector(restoreFocus = false) {
   if (restoreFocus || focusInside) sceneControl.focus({ preventScroll: true });
 }
 addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented || card.inert) return;
+  if (e.key !== 'Escape' || e.defaultPrevented || card.inert || document.getElementById('panel').open) return;
   e.preventDefault();
   closeInspector();
 });
 
 // ---------- 标题 = 三模式循环 toggle：隐藏 → EN → 中文（首屏默认隐藏文字；左上角 hover/触控 浮现大标题，点击进入 EN）----------
 {
-  const hud = document.getElementById('hud'), tip = document.getElementById('tip'), title = document.getElementById('title');
+  const hud = document.getElementById('hud'), title = document.getElementById('title');
   let uiMode = 0;                                                   // 0 HIDDEN · 1 EN · 2 ZH（默认 0 = 首屏纯画面）
   let hudT = null, peekT = null, peeking = false, lastPtr = 'mouse';
 
-  const applyLang = () => { applyUi({ clubMode: muted }); updateTipText(refreshAudioState()); updateMicBtn(); if (focusActive && focusIdx >= 0) openInspector(focusIdx); refreshWhisper(); };
-  const showHud = () => {                                          // 静置淡隐：仅 EN/ZH 模式有效；隐藏模式由 CSS 接管标题浮现
-    if (uiMode === 0) { hud.style.opacity = ''; tip.style.opacity = ''; clearTimeout(hudT); return; }
-    hud.style.opacity = ''; tip.style.opacity = ''; clearTimeout(hudT);
-    hudT = setTimeout(() => { hud.style.opacity = '0'; tip.style.opacity = '0'; }, 5000);
+  const applyLang = () => {
+    try { localStorage.setItem('qrost-neon-lang', isZh() ? 'zh' : 'en'); } catch (_) {}
+    paintLabels();
+    applyUi({ clubMode: muted });
+    updateModeBtn();
+    updateTipText(refreshAudioState());
+    updateMicBtn();
+    if (focusActive && focusIdx >= 0) openInspector(focusIdx);
+    refreshWhisper();
   };
-  const hint = () => { title.title = uiMode === 0 ? 'Hidden  ·  hover/tap corner, click → English' : uiMode === 1 ? 'Title: English  ·  click → 中文' : '标题：中文  ·  点击 → 隐藏'; };
+  const showHud = () => {                                          // 静置淡隐：仅 EN/ZH 模式有效；隐藏模式由 CSS 接管标题浮现
+    if (uiMode === 0) { hud.style.opacity = ''; clearTimeout(hudT); return; }
+    hud.style.opacity = ''; clearTimeout(hudT);
+    hudT = setTimeout(() => { hud.style.opacity = '0'; }, 5000);
+  };
+  const hint = () => {
+    title.title = uiMode === 0 ? text('Show title in English', '显示英文标题') :
+      uiMode === 1 ? 'Show Chinese title · 中文标题' : '隐藏标题';
+  };
   const peek = (ms) => { peeking = true; title.classList.add('peek'); clearTimeout(peekT); peekT = setTimeout(() => { peeking = false; title.classList.remove('peek'); }, ms || 2800); };   // 触控/进隐藏：短暂浮现大标题
   const setMode = (m) => {
     uiMode = ((m % 3) + 3) % 3;
@@ -1888,7 +2033,8 @@ addEventListener('keydown', (e) => {
     else if (uiMode === 2 && !isZh()) { setLang('zh'); applyLang(); }
     document.body.classList.toggle('ui-hidden', uiMode === 0);
     hint();
-    if (uiMode === 0) { clearTimeout(hudT); hud.style.opacity = ''; tip.style.opacity = ''; peek(2800); }   // 进隐藏：停淡隐计时 + 给一次浮现确认
+    title.setAttribute('aria-label', title.title);
+    if (uiMode === 0) { clearTimeout(hudT); hud.style.opacity = ''; peek(2800); }   // 进隐藏：停淡隐计时 + 给一次浮现确认
     else { title.classList.remove('peek'); peeking = false; showHud(); }
   };
 
@@ -1906,6 +2052,7 @@ addEventListener('keydown', (e) => {
   });
 
   addEventListener('pointermove', showHud); addEventListener('pointerdown', showHud); addEventListener('keydown', showHud);
+  document.getElementById('language').addEventListener('click', () => setMode(isZh() ? 1 : 2));
   setMode(0);   // 首屏默认 = 隐藏文字（纯画面沉浸）+ 给一次浮现确认
 }
 
@@ -1978,41 +2125,41 @@ const _pick = (a) => (a && a.length ? a[(Math.random() * a.length) | 0] : null);
 // zh/en 各自独立创作（非翻译腔）。名字槽是 [zh, en]，渲染时按当前语言取一侧。
 const WHISPERS = [
   { need: ['cities'], mood: 'pad', make: (S, zh) => zh
-    ? `你听到的这点暖，是南北 ${S.cities} 座城的天气，一起呼吸。`
-    : `That warmth you hear is the weather of ${S.cities} cities, breathing together.` },
+    ? `你听到的这点暖，是来自 ${S.cities} 条房源的气候数据，一起呼吸。`
+    : `That warmth you hear is the weather across ${S.cities} listings, breathing together.` },
   { need: ['cityName'], mood: 'any', make: (S, zh) => zh
     ? `旋律正落在 ${S.cityName[0]} 的上空，那里的夜比这里长。`
     : `The melody is settling over ${S.cityName[1]}, where the night runs longer.` },
   { need: ['pharmaCo'], mood: 'kick', make: (S, zh) => zh
-    ? `鼓点落下的地方，${S.pharmaCo} 家药厂正在过夜。`
-    : `Where the kick lands, ${S.pharmaCo} drugmakers are working through the night.` },
+    ? `鼓点落下的地方，${S.pharmaCo} 家医药企业正在过夜。`
+    : `Where the kick lands, ${S.pharmaCo} pharma companies are working through the night.` },
   { need: ['cats'], mood: 'any', make: (S, zh) => zh
-    ? `高音里最轻的那一串，是 ${S.cats} 只还在等家的猫。`
-    : `The lightest run up top is ${S.cats} cats still waiting for a home.` },
+    ? `高音里最轻的那一串，是 ${S.cats} 份猫咪档案。`
+    : `The lightest run up top is ${S.cats} archived cat records.` },
   { need: ['catName'], mood: 'pad', make: (S, zh) => zh
     ? `有一只叫 ${S.catName[0]} 的猫，藏在这段和声的最软处。`
     : `A cat named ${S.catName[1]} is hiding in the softest part of this chord.` },
   { need: ['shelterName'], mood: 'any', make: (S, zh) => zh
-    ? `那一簇暖光的源头，是 ${S.shelterName[0]}，一屋子的猫。`
-    : `The source of that warm cluster is ${S.shelterName[1]}, a house full of cats.` },
+    ? `那一簇暖光的源头，是 ${S.shelterName[0]} 的猫咪档案。`
+    : `The source of that warm cluster is ${S.shelterName[1]}, a cluster of cat records.` },
   { need: ['products'], mood: 'kick', make: (S, zh) => zh
-    ? `四拍稳稳向前，托着 ${S.products} 件机器背后的野心。`
-    : `The four-count keeps rolling, carrying the ambition behind ${S.products} machines.` },
+    ? `四拍稳稳向前，托着 ${S.products} 款工业软件。`
+    : `The four-count keeps rolling, carrying ${S.products} software products.` },
   { need: ['policies'], mood: 'pad', make: (S, zh) => zh
     ? `铺开的长音下面，压着 ${S.policies} 纸还没说完的远图。`
     : `Under that long, held chord lie ${S.policies} blueprints, still unfinished.` },
   { need: ['sites'], mood: 'kick', make: (S, zh) => zh
-    ? `散在全球的 ${S.sites} 座厂房与实验室，此刻一起打着这个四拍。`
-    : `${S.sites} plants and labs scattered across the globe are all keeping this four-count.` },
-  { need: [], mood: 'pad', make: (S, zh) => zh
-    ? `此刻发声的，是房子、药、机器与猫，挤在同一片星海里。`
-    : `What's sounding now is houses, medicine, machines and cats, crowded into one sea of stars.` },
+    ? `散在全球的 ${S.sites} 个医药站点，此刻一起打着这个四拍。`
+    : `${S.sites} pharma sites scattered across the globe are all keeping this four-count.` },
+  { need: ['cities', 'pharmaCo', 'products', 'cats'], mood: 'pad', make: (S, zh) => zh
+    ? `此刻发声的，是房子、药、软件与猫，挤在同一片星海里。`
+    : `What's sounding now is houses, medicine, software and cats, crowded into one sea of stars.` },
   { need: [], mood: 'any', make: (S, zh) => zh
     ? `每一次和弦转身，都是过去某一年的一次改写。`
     : `Every turn of the chord is a rewrite from some year now gone.` },
   { need: ['cats', 'cities'], mood: 'any', make: (S, zh) => zh
-    ? `一头是 ${S.cities} 座城的天气，一头是 ${S.cats} 只猫，都在这一段旋律里。`
-    : `On one side, the weather of ${S.cities} cities; on the other, ${S.cats} cats — both inside this one melody.` },
+    ? `一头是 ${S.cities} 条房源的气候数据，一头是 ${S.cats} 只猫，都在这一段旋律里。`
+    : `On one side, the weather across ${S.cities} listings; on the other, ${S.cats} cats — both inside this one melody.` },
 ];
 function _whisperSlotsBuild() {
   const C = COSMOS || {}, P = namePools();
@@ -2048,7 +2195,7 @@ function fireWhisper(sec, ph, t) {
 }
 const WHISPER_GAP = 90;   // 节流：两条低语间隔 ≥90s
 function maybeWhisper(t) {   // 每帧调用，仅做字符串比较（零分配）；真正触发才建槽（≥90s 一次）
-  if (!sonifier.started || !COSMOS) return;
+  if (!sonifier.started || !COSMOS || groupVis.includes(false) || panel.open || focusActive) return;
   const sec = sonifier.section, ph = sonifier.setPhase;
   if (_lastSec === null) { _lastSec = sec; _lastPhase = ph; return; }   // 首帧只记基线，不触发
   const changed = (sec !== _lastSec) || (ph !== _lastPhase);
@@ -2059,20 +2206,22 @@ function maybeWhisper(t) {   // 每帧调用，仅做字符串比较（零分配
 
 // ---------- loop ----------
 const clock = new THREE.Clock();
-let pulse = 0, tElapsed = 0, spinTime = 0, frameCount = 0;
+let pulse = 0, tElapsed = 0, visualTime = 0, spinTime = 0, frameCount = 0;
 let _fovPunchApplied = 0;   // 上一帧叠加的 FOV punch（下一帧开头撤销 → 避免 kick punch 累积漂移）
 function animate() {
   requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05); tElapsed += dt; U.uTime.value = tElapsed;
+  const dt = Math.min(clock.getDelta(), 0.05); tElapsed += dt;
+  if (!reduceMotion) visualTime += dt;
+  U.uTime.value = visualTime;
   // 撤销上一帧叠加的 FOV punch → 还原到"基础 FOV"（intro-zoom / 手动缩放设的值），再由下方 beat-sync 重新叠加。避免累积漂移。
   if (_fovPunchApplied) { camera.fov -= _fovPunchApplied; _fovPunchApplied = 0; }
   // 脉冲来源：默认 = 生成音频引擎的 beatPulse（每个 kick → 1，引擎内每帧自衰减）。
   // 静音态下若用户开了「带上你自己的 DJ」mic 驱动，pulse 换成房间真实声音的振幅包络（updateMicPulse，零每帧分配）。
   const micActive = !!micCapture?.buf;
   pulse = micActive ? updateMicPulse() : (sonifier.started ? sonifier.beatPulse : (pulse * 0.9));
-  if (REDUCED_MOTION) pulse = 0;
+  if (reduceMotion) pulse = 0;
   U.uPulse.value = pulse;
-  bgMat.uniforms.uTime.value = tElapsed; bgMat.uniforms.uPulse.value = pulse;
+  bgMat.uniforms.uTime.value = visualTime; bgMat.uniforms.uPulse.value = pulse;
 
   // 开场缓慢 zoom out → FOV 到 100（smootherstep：起步柔、临近 100 减速、平缓停住）；一旦用户手动缩放即取消（introZoom=false）
   if (introZoom) {
@@ -2094,31 +2243,35 @@ function animate() {
   // bloom 强度脉冲：基线 → kick/mic-onset 瞬时更强。基线另随 DJ-set 宏弧相位 ±~10% 缓变（warm-up 稍暗 → peak 稍亮）：
   // getSetPhase() 返回引擎内复用对象、energyVis 已在引擎侧平滑（~2s glide）→ 零每帧分配、零额外平滑成本。
   if (bloomPass) {
-    const setE = sonifier.started ? sonifier.getSetPhase().energyVis : 0.6;   // 0.34(warm-up)..1.0(peak apex)；未起声取中性 0.6（因子≈0.99）
+    const setE = !reduceMotion && sonifier.started ? sonifier.getSetPhase().energyVis : 0.6;   // 0.34(warm-up)..1.0(peak apex)；未起声取中性 0.6（因子≈0.99）
     bloomPass.strength = BLOOM_BASE * (0.83 + 0.27 * setE) + pulse * (inDrop ? 0.7 : 0.4);
   }
   // 频闪：仅当用户已过光敏警示门（gateConfirmed）。生成音乐态 = drop 段每个 kick（pulse > 0.6）闪一下；
   // mic 驱动态 = 改为 onset 检测（updateMicPulse 里算好的 micOnset），与「原本的 drop 段」逻辑解耦——房间声音没有 drop 段概念。
   const strobeFire = micActive ? micOnset : (inDrop && pulse > 0.6);
-  if (strobeEl && gateConfirmed && strobeEnabled && !REDUCED_MOTION && strobeFire) { strobeEl.classList.add('strobe-on'); clearTimeout(strobeEl._t); strobeEl._t = setTimeout(() => strobeEl.classList.remove('strobe-on'), 70); }
+  sampleFlash(strobeFire);
 
   // 呼吸式自组织：CENTER(重叠混沌) ⇄ SOM 神经地图；mic 出声提速呼吸；smootherstep 在两端停留
   // SOM 就绪前不推进呼吸(breathT=0、bAmp=0 → 纯重叠混沌运动)；就绪后 bAmp 从 0 平滑 ramp → 从随机运动态连续呼气展开成神经地图，无瞬变
-  if (somReady) { breathT += dt * ((REDUCED_MOTION ? 0.008 : 0.065) + pulse * 0.15); bProg = Math.min(1, bProg + dt / BREATH_RAMP); bAmp = bProg * bProg * (3 - 2 * bProg); }   // reduced-motion keeps a very slow drift without pulses
+  if (somReady && !reduceMotion) {
+    breathT += dt * (0.065 + pulse * 0.15);
+    bProg = Math.min(1, bProg + dt / BREATH_RAMP);
+    bAmp = bProg * bProg * (3 - 2 * bProg);
+  }
   const oRaw = 0.5 - 0.5 * Math.cos(breathT);
   gOrg = oRaw * oRaw * (3 - 2 * oRaw) * bAmp;   // × bAmp：晶格随展开平滑显形（就绪前 = 0，不显）
   if (latticeObj) latticeMat.uniforms.uOrg.value = gOrg;   // 呼气时神经晶格显形
 
   // 每系统各绕自己的轴自转（始终开启）
-  spinTime += dt * (0.00024 + pulse * 0.0006) * MOTION;   // 随全局降速一并放慢
+  spinTime += dt * (0.00024 + pulse * 0.0006) * motionScale;   // 随全局降速一并放慢
   for (let s = 0; s < SYSN; s++) { const a = SYS_SPIN[s] * spinTime; sysCos[s] = Math.cos(a); sysSin[s] = Math.sin(a); }
 
   if (N) {
-    const hmul = (0.5 + pulse * 1.3) * MOTION;   // 全局速度 × MOTION（用户「降速 2×」：基线 0.5→0.25，mic 提速也等比放慢）
+    const hmul = (0.5 + pulse * 1.3) * motionScale;   // 全局速度 × MOTION（用户「降速 2×」：基线 0.5→0.25，mic 提速也等比放慢）
     for (let i = 0; i < N; i++) {
       const slow = 1 - szCurve[i] * 0.84;     // 越大(数据越超群)→越慢：日月大行星沉缓、群星颗粒灵动 → 速度差更广
       const h = Math.min(bh[i] * spd[i] * hmul * slow, capOf(sys[i]));
-      stepOne(i, h * 0.5); stepOne(i, h * 0.5);
+      if (h) { stepOne(i, h * 0.5); stepOne(i, h * 0.5); }
       writeWorld(i);
     }
     pointsObj.geometry.attributes.position.needsUpdate = true;
@@ -2139,7 +2292,7 @@ function animate() {
 
     // 几何体棱线：跟随混沌位置 + 各自缓慢自转 + 呼吸变径（CPU 变换合并 LineSegments）
     if (solidGroups.length) {
-      const sbreath = 1.0 + 0.22 * Math.sin(tElapsed * 0.7), ringBreath = 1.0 + 0.18 * Math.sin(tElapsed * 0.5 + 1.0);
+      const sbreath = 1.0 + 0.22 * Math.sin(visualTime * 0.7), ringBreath = 1.0 + 0.18 * Math.sin(visualTime * 0.5 + 1.0);
       const lodK = Math.tan(camera.fov * Math.PI / 360) * 0.013;   // morph-LOD 阈值随焦距：投影 <~5px 才冻结 4D 形变（子像素，看不出）
       for (let g = 0; g < solidGroups.length; g++) {
         const sg = solidGroups[g], lv = sg.lv, pos = sg.pos, inst = sg.inst;
@@ -2150,7 +2303,7 @@ function animate() {
           const sc = sg.cmplx * (0.05 + szCurve[gi] * 1.4) * (sg.ellipsoid ? ringBreath : sbreath) * vis;   // 数据量级(szCurve) × 复杂度 → 高维体更大
           if (sg.is4d) {                                          // 逐帧 nD 旋转→投影 3D；但投影 <~5px 时冻结 morph 用静态形（看不出，省 projectND）
             if (sc >= cwArr[gi] * lodK) {
-              projectND(sg.verts4, sg.n4, sg.dim, sg.wdist, sg.spd4[j] * tElapsed + sg.phase[j]);
+              projectND(sg.verts4, sg.n4, sg.dim, sg.wdist, sg.spd4[j] * visualTime + sg.phase[j]);
               for (let e2 = 0; e2 < sg.ne; e2++) { const u = sg.edgeIdx[e2 * 2] * 3, v2 = sg.edgeIdx[e2 * 2 + 1] * 3, o2 = e2 * 6;
                 _localDyn[o2] = _v3tmp[u]; _localDyn[o2 + 1] = _v3tmp[u + 1]; _localDyn[o2 + 2] = _v3tmp[u + 2];
                 _localDyn[o2 + 3] = _v3tmp[v2]; _localDyn[o2 + 4] = _v3tmp[v2 + 1]; _localDyn[o2 + 5] = _v3tmp[v2 + 2]; }
@@ -2167,8 +2320,8 @@ function animate() {
             sg.vdir[o3] = dx; sg.vdir[o3 + 1] = dy; sg.vdir[o3 + 2] = dz;
           }
           _v.set(dx, dy, dz);
-          if (sg.velAxis) { _q1.setFromUnitVectors(_UP, _v); _q2.setFromAxisAngle(_v, sg.speed[j] * tElapsed); _q.multiplyQuaternions(_q2, _q1); }   // 棱柱：长轴对齐 + 绕轴自旋（纺锤）
-          else { _q.setFromAxisAngle(_v, sg.speed[j] * tElapsed); }   // 其余：绕运动方向轻微自转
+          if (sg.velAxis) { _q1.setFromUnitVectors(_UP, _v); _q2.setFromAxisAngle(_v, sg.speed[j] * visualTime); _q.multiplyQuaternions(_q2, _q1); }   // 棱柱：长轴对齐 + 绕轴自旋（纺锤）
+          else { _q.setFromAxisAngle(_v, sg.speed[j] * visualTime); }   // 其余：绕运动方向轻微自转
           _dummy.position.set(posArr[o], posArr[o + 1], posArr[o + 2]);
           _dummy.quaternion.copy(_q);
           _dummy.scale.set(sc, sg.ellipsoid ? sc * 0.74 : sc, sc);
@@ -2199,7 +2352,7 @@ function animate() {
       const MAXW = IS_MOBILE ? 2.2 : 3.6, beat = 1 + (U.uPulse.value || 0) * 0.9;
       for (let i = 0, base = 0; i < edgeRib.length; i++, base += 6) {
         const R = edgeRib[i], gi = R.gi, m = gi * 16;
-        if (!visArr[gi]) { for (let v = 0; v < 6; v++) rv[base + v] = 0; continue; }   // 离屏 → 隐
+        if (!visArr[gi] || !groupVis[grp[gi]]) { for (let v = 0; v < 6; v++) rv[base + v] = 0; continue; }   // 离屏 → 隐
         const ed = SHAPES[R.sid].edges, o = R.o;
         const ax = ed[o], ay = ed[o + 1], az = ed[o + 2], bx = ed[o + 3], by = ed[o + 4], bz = ed[o + 5];
         const Ax = entMat[m] * ax + entMat[m + 4] * ay + entMat[m + 8] * az + entMat[m + 12];
@@ -2208,7 +2361,7 @@ function animate() {
         const Bx = entMat[m] * bx + entMat[m + 4] * by + entMat[m + 8] * bz + entMat[m + 12];
         const By = entMat[m + 1] * bx + entMat[m + 5] * by + entMat[m + 9] * bz + entMat[m + 13];
         const Bz = entMat[m + 2] * bx + entMat[m + 6] * by + entMat[m + 10] * bz + entMat[m + 14];
-        const w = Math.min(MAXW, R.baseW * (1 + 0.22 * Math.sin(tElapsed * 0.7 + R.phase)) * beat);   // 呼吸 × beat 脉冲
+        const w = Math.min(MAXW, R.baseW * (1 + 0.22 * Math.sin(visualTime * 0.7 + R.phase)) * beat);   // 呼吸 × beat 脉冲
         for (let v = 0; v < 6; v++) { const e = base + v, e3 = e * 3, useA = beamEndTmpl[v] === 0;
           rp[e3] = useA ? Ax : Bx; rp[e3 + 1] = useA ? Ay : By; rp[e3 + 2] = useA ? Az : Bz;
           rd[e3] = useA ? Bx : Ax; rd[e3 + 1] = useA ? By : Ay; rd[e3 + 2] = useA ? Bz : Az;
@@ -2218,8 +2371,7 @@ function animate() {
     }
 
     // 每 STRIDE 帧采样一次轨迹（让缓慢运动也能拉出可见路径）
-    frameCount++;
-    if (frameCount % STRIDE === 0) {
+    if (!reduceMotion && ++frameCount % STRIDE === 0) {
       const tpos = trailObj.userData.pos, segs = trailObj.userData.segs;
       head = (head + 1) % TRAIL;
       for (let e = 0; e < E; e++) {
@@ -2272,7 +2424,7 @@ function animate() {
     const dPitch = clamp(gyroSmPitch * GYRO_GAIN, -GYRO_MAX_STEP, GYRO_MAX_STEP);
     yaw += dYaw; pitch = clamp(pitch + dPitch, -1.45, 1.45);   // 低增益 + 限幅 → 松散、温和、不突跳的指向性导航
   }
-  else if (!dragging && focusIdx < 0) yaw += 0.0005;    // 自动巡游（仅自由模式）：比 Data Abyss 快 3× → 夜店节奏感
+  else if (!reduceMotion && !dragging && focusIdx < 0) yaw += 0.0005;    // 自动巡游（仅自由模式）：比 Data Abyss 快 3× → 夜店节奏感
   applyLook(dt);   // 焦点切换/退出由 applyLook 内的临界阻尼跟随处理（连贯不跳）
   if (focusActive) updateInspector();   // 详情面板逐帧刷新 trajectory 点 (x,y,z) + 有效步长 Δt
 
@@ -2286,7 +2438,7 @@ function animate() {
       view: viewAgg,
     });
   }
-  maybeWhisper(tElapsed);   // 环境低语：段落/相位切换时的数据诗句（内部自门控 started + ≥90s 节流）
+  if (!reduceMotion) maybeWhisper(tElapsed);   // 环境低语：段落/相位切换时的数据诗句（内部自门控 started + ≥90s 节流）
   if (composer) composer.render(); else renderer.render(scene, camera);   // bloom 开 → 走 composer（含 bloom pass）；否则直渲
 }
 
@@ -2352,62 +2504,190 @@ function updateVisibility() {
   }
 }
 
-function buildPanel() {
-  const panel = document.createElement('div'); panel.id = 'panel';
-  const groups = [
-    ['panelCities', 0], ['panelProducts', 1], ['panelKernels', 2],
-    ['panelBreakthroughs', 3], ['panelPolicies', 4], ['panelVendors', 5], ['panelPharma', 6], ['panelCats', 7],
-  ];
-  const mkRow = (i18nKey, checked, onToggle) => {
-    const row = document.createElement('label'); row.className = 'prow';
-    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = checked;
-    cb.addEventListener('change', () => onToggle(cb.checked));
-    const sp = document.createElement('span');
-    row.appendChild(cb); row.appendChild(sp);
-    registerPanelNode('rows', i18nKey, sp);
-    return row;
-  };
-  const h = document.createElement('div'); h.className = 'phead';
-  registerPanelNode('heads', 'panelLayers', h);
-  panel.appendChild(h);
-  groups.forEach(([key, gi]) => panel.appendChild(mkRow(key, true, (on) => { groupVis[gi] = on; updateVisibility(); })));
-  const h2 = document.createElement('div'); h2.className = 'phead';
-  registerPanelNode('heads', 'panelEffects', h2);
-  panel.appendChild(h2);
-  panel.appendChild(mkRow('panelBeams', true, (on) => { if (beamObj) beamObj.visible = on; }));
-  panel.appendChild(mkRow('panelTrails', true, (on) => { if (trailObj) trailObj.visible = on; }));
-  panel.appendChild(mkRow('panelLattice', true, (on) => { if (latticeObj) latticeObj.visible = on; }));
-  panel.appendChild(mkRow('panelSound', true, (on) => { sonifier.setMuted(!on); }));   // 静音/取消静音（需先点「Motion & sound」起声）
-  document.body.appendChild(panel);
-  panel.style.display = 'none';
-  addEventListener('keydown', (e) => { if (e.key === 'd' || e.key === 'D') panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; });
+const panel = document.getElementById('panel');
+const layerToggle = document.getElementById('panel-toggle');
+const layerTotals = new Array(8).fill(0);
+let latticeVisible = true;
+function text(en, zh) { return isZh() ? zh : en; }
+function paintLabels() {
+  const lang = document.getElementById('language');
+  lang.textContent = text('中', 'EN');
+  lang.lang = text('zh-CN', 'en');
+  lang.setAttribute('aria-label', text('切换到中文', 'Switch to English'));
+  layerToggle.querySelector('span').textContent = text('Layers', '图层');
+  document.getElementById('panel-heading').textContent = text('Data layers', '数据图层');
+  panel.querySelector('.panel-close').setAttribute('aria-label', text('Close layers', '关闭图层'));
+  document.getElementById('panel-effects').textContent = text('Effects', '效果');
+  document.getElementById('panel-sources').textContent = text('Explore the sources', '打开数据来源');
+  const names = isZh() ? ['住房', '工业软件', '医药', '猫咪档案'] : ['Housing', 'Industrial software', 'Pharma', 'Cat archive'];
+  panel.querySelectorAll('#source-pages a').forEach((link, i) => { link.textContent = names[i]; });
+  document.getElementById('source-note').textContent = text(
+    'Housing points are listings. Pharma spans companies, sites, medicines, modalities and milestones. Cat records are from June 2026.',
+    '一个住房点对应一条房源。医药含企业、站点、药物、技术平台和里程碑。猫咪档案采集于 2026 年 6 月。'
+  );
+  document.getElementById('panel-help').textContent = text(
+    'Drag or use arrow keys to look around. Pinch or use + / − to zoom. Select a star or press Enter on the scene. D opens layers. Esc closes.',
+    '拖动或按方向键转动视角，双指或加减键缩放。点选星体或在画面中按回车查看详情。D 打开图层，Esc 关闭。'
+  );
+  paintCounts();
+  updateStrobeToggle();
 }
 
-// ---------- 光敏性警示门 + 频闪触发 ----------
-// gateConfirmed：用户点「我已知悉」后才为 true；此前 drop 段不触发 strobe（仍出声出画，只是不白闪）。
+function paintCounts() {
+  const shown = layerTotals.reduce((sum, count, i) => sum + (groupVis[i] ? count : 0), 0);
+  const total = layerTotals.reduce((sum, count) => sum + count, 0);
+  const status = text('stars enabled', '颗星体已启用');
+  const missing = failedLoads.size ? text(' · Partial data', ' · 部分资料未载入') : '';
+  document.getElementById('layer-summary').textContent =
+    shown.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US') + ' ' + status + missing;
+  layerToggle.classList.toggle('partial', failedLoads.size > 0);
+  layerToggle.title = text('Data layers (D)', '数据图层（D）') + missing;
+}
+
+function buildPanel() {
+  for (const key of grp) layerTotals[key]++;
+  const layers = document.getElementById('layer-list');
+  const effects = document.getElementById('effect-list');
+  function row(list, key, checked, change, count) {
+    const label = document.createElement('label');
+    label.className = 'prow';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'cb-' + key;
+    cb.checked = checked;
+    cb.addEventListener('change', () => change(cb.checked));
+    const title = document.createElement('span');
+    label.append(cb, title);
+    registerPanelNode('rows', key, title);
+    if (count !== undefined) {
+      const number = document.createElement('span');
+      number.className = 'layer-count';
+      number.textContent = count.toLocaleString('en-US');
+      label.appendChild(number);
+      if (!count) { cb.disabled = true; cb.checked = false; }
+    }
+    list.appendChild(label);
+    return cb;
+  }
+  ['panelCities', 'panelProducts', 'panelKernels', 'panelBreakthroughs', 'panelPolicies',
+    'panelVendors', 'panelPharma', 'panelCats'].forEach((key, i) => {
+    row(layers, key, true, (on) => {
+      groupVis[i] = on;
+      if (!on) whisperEl.classList.remove('show');
+      if (!on && focusActive && grp[focusIdx] === i) closeInspector();
+      updateVisibility();
+      paintCounts();
+    }, layerTotals[i]);
+  });
+  row(effects, 'panelBeams', !!beamObj, on => { if (beamObj) beamObj.visible = on; }).disabled = !beamObj;
+  row(effects, 'panelTrails', true, on => { if (trailObj) trailObj.visible = on; });
+  row(effects, 'panelLattice', true, on => {
+    latticeVisible = on;
+    if (latticeObj) latticeObj.visible = on;
+  });
+  // Both sound controls use the existing mute handler, including mic teardown.
+  const sound = row(effects, 'panelSound', !muted, on => {
+    if (on === muted) toggleMode();
+    sound.checked = !muted;
+  });
+  row(effects, 'panelStill', reduceMotion, on => { manualStill = on; updateMotion(); });
+  updateMotion();
+  paintLabels();
+  layerToggle.disabled = false;
+  function togglePanel() {
+    if (!gateConfirmed) return;
+    if (panel.open) { panel.close(); return; }
+    layerToggle.setAttribute('aria-expanded', 'true');
+    panel.showModal();
+    panel.scrollTop = 0;
+  }
+  layerToggle.addEventListener('click', togglePanel);
+  panel.querySelector('.panel-close').addEventListener('click', () => panel.close());
+  panel.addEventListener('close', () => {
+    layerToggle.setAttribute('aria-expanded', 'false');
+    layerToggle.focus({ preventScroll: true });
+  });
+  panel.addEventListener('click', e => {
+    if (e.target !== panel) return;
+    const { top, left, bottom, right } = panel.getBoundingClientRect();
+    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) panel.close();
+  });
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === 'd' || e.key === 'D') { e.preventDefault(); togglePanel(); }
+  });
+}
+
+// Explicit opt-in, one pulse per onset, and a shared cooldown for mic and sequencer.
 let gateConfirmed = false, strobeEnabled = false;
+let previousBeat = false, lastFlash = -Infinity, flashTimer;
 const strobeEl = document.getElementById('strobe');
 const gate = document.getElementById('epilepsy-gate');
 const epEnter = document.getElementById('ep-enter');
 const strobeToggle = document.getElementById('strobe-toggle');
-function updateStrobeToggle() {
-  if (!strobeToggle) return;
-  if (REDUCED_MOTION) {
-    strobeToggle.textContent = 'No flashes (system setting) · 系统设置无频闪';
-    strobeToggle.setAttribute('aria-pressed', 'false');
-    strobeToggle.disabled = true;
-    return;
-  }
-  strobeToggle.textContent = strobeEnabled ? 'Strobe on · 频闪已开' : 'Strobe off · 频闪已关';
-  strobeToggle.setAttribute('aria-pressed', strobeEnabled ? 'true' : 'false');
+function clearFlash() {
+  clearTimeout(flashTimer);
+  strobeEl.classList.remove('strobe-on');
 }
-if (strobeToggle) strobeToggle.addEventListener('click', () => {
-  if (!gateConfirmed || REDUCED_MOTION) return;
+function sampleFlash(onset) {
+  const rising = onset && !previousBeat;
+  previousBeat = onset;
+  if (!rising || !gateConfirmed || !strobeEnabled || reduceMotion || document.hidden || panel.open) return;
+  const now = performance.now();
+  if (now - lastFlash < 420) return;
+  lastFlash = now;
+  clearFlash();
+  strobeEl.classList.add('strobe-on');
+  flashTimer = setTimeout(clearFlash, 70);
+}
+function updateStrobeToggle() {
+  strobeToggle.disabled = reduceMotion;
+  strobeToggle.textContent = strobeEnabled ? text('Strobe on', '频闪已开') : text('Strobe off', '频闪已关');
+  strobeToggle.setAttribute('aria-pressed', String(strobeEnabled));
+  strobeToggle.title = reduceMotion ? text('Unavailable while motion is paused', '已暂停动态效果') : '';
+}
+function updateMotion() {
+  reduceMotion = manualStill || motionPreference.matches;
+  motionScale = reduceMotion ? 0 : 0.5;
+  document.body.classList.toggle('motion-off', reduceMotion);
+  if (reduceMotion) {
+    introZoom = false;
+    focusOnset = -1;
+    strobeEnabled = false;
+    clearFlash();
+    gyroPrevA = gyroPrevB = null;
+    gyroSmYaw = gyroSmPitch = gyroDYaw = gyroDPitch = 0;
+    gyroOn = false;
+    whisperEl.classList.remove('show');
+    if (micCapture) disableMic();
+  }
+  updateMicBtn();
+  const cb = document.getElementById('cb-panelStill');
+  if (cb) {
+    cb.checked = reduceMotion;
+    cb.disabled = motionPreference.matches;
+    cb.title = motionPreference.matches ? text('System setting', '系统设置') : '';
+  }
+  updateStrobeToggle();
+}
+strobeToggle.addEventListener('click', () => {
+  if (!gateConfirmed || reduceMotion) return;
   strobeEnabled = !strobeEnabled;
-  if (!strobeEnabled && strobeEl) strobeEl.classList.remove('strobe-on');
+  if (!strobeEnabled) clearFlash();
   updateStrobeToggle();
 });
-updateStrobeToggle();
+if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotion);
+else motionPreference.addListener(updateMotion);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    strobeEnabled = false;
+    clearFlash();
+    updateStrobeToggle();
+  }
+});
+updateMotion();
+paintLabels();
+if (window.__abyssMarkModuleReady) window.__abyssMarkModuleReady();
 function confirmGate() {                                    // 「我已知悉」确认后的统一流程；可能来自本模块的 click 监听，也可能是下面的冷网竞态兜底补跑
   if (gateConfirmed) return;
   gateConfirmed = true;
@@ -2434,13 +2714,23 @@ if (window.__abyssAudio && window.__abyssAudio.entered) confirmGate();
   if (DEBUG) layers.forEach((result, index) => {
     if (result.status === 'rejected') console.warn(`[Neon Abyss] optional data layer ${index + 1} failed:`, result.reason);
   });
-  const cities = buildHousing();
+  layers.forEach((result, i) => { if (result.status === 'rejected') failedLoads.add('layer-' + i); });
+  let cities = 0;
+  try { cities = buildHousing(); } catch { failedLoads.add('housing'); }
+  if (!cities || !window.HOUSING_I18N) failedLoads.add('housing');
+  // The warning stays still. Start the heavy rendering only after entry.
+  if (!gateConfirmed) await new Promise(resolve => gate.addEventListener('abyss-entry-dismissed', resolve, { once: true }));
+  if (!D.meta.length) {
+    document.getElementById('loading').classList.add('gone');
+    showSceneError('No data available. · 未能载入数据。');
+    return;
+  }
   COSMOS = {   // 数据规模快照 → 环境低语的数量槽（缺数据的层为 0，模板会自动跳过）
     cities, products: info.products || 0, kernels: info.kernels || 0,
     breakthroughs: (info.milestones || 0) + (pharma.milestones || 0),
     policies: info.policies || 0, vendors: info.vendors || 0,
-    pharmaCo: pharma.companies || 0, sites: pharma.sites || 0, drugs: pharma.products || 0,
-    cats: scats.cats || 0, shelters: scats.shelters || 0,
+    pharmaCo: pharma.companies || 0, sites: D.meta.filter((m, i) => m.kind === 'PHARMA' && D.sys[i] === 0).length, drugs: pharma.products || 0,
+    cats: D.meta.filter(m => m.kind === 'CAT').length, shelters: scats.shelters || 0,
   };
   bgMat.uniforms.uWarm.value = climWarm;
   // CPPN 背景：用数据聚合量确定性播种神经权重（这场梦由数据塑形）
@@ -2449,10 +2739,11 @@ if (window.__abyssAudio && window.__abyssAudio.entered) confirmGate();
   finalize();
   buildSolids();
   buildPanel();
-  applyUi({ skipEnable: true });
+  applyUi({ clubMode: muted });
+  updateModeBtn();
   // 先出混沌团并开跑：首屏 = 重叠态（此刻 anc 全 = CENTER → 呼气不展开，正是 inhale 视觉），不等最重的 SOM。
   const ld = document.getElementById('loading'); ld.classList.add('gone'); setTimeout(() => ld.remove(), 1000);
-  if (DEBUG) console.log(`[Data Abyss] ${cities} cities · ${info.products || 0} products · ${info.kernels || 0} kernels · ${info.milestones || 0} breakthroughs · ${info.policies || 0} policies · ${info.vendors || 0} vendors · pharma[${pharma.companies || 0} co / ${pharma.sites || 0} sites / ${pharma.products || 0} drugs / ${pharma.modalities || 0} mod / ${pharma.milestones || 0} bk] · cats[${scats.cats || 0} / ${scats.shelters || 0} shelters] · ${N} bodies · ${E} trail-emitters · ${beamIdxA ? beamIdxA.length : 0} beams · rel[pharma ${pharma.rel || 0} edges/${pharma.groups || 0} groups · vendor ${info.vendorBeams || 0}] · SOM training deferred…`);
+  if (DEBUG) console.log(`[Neon Abyss] ${cities} listings · ${info.products || 0} products · ${info.kernels || 0} kernels · ${info.milestones || 0} breakthroughs · ${info.policies || 0} policies · ${info.vendors || 0} vendors · pharma[${pharma.companies || 0} co / ${pharma.sites || 0} sites / ${pharma.products || 0} drugs / ${pharma.modalities || 0} mod / ${pharma.milestones || 0} bk] · cats[${scats.cats || 0} / ${scats.shelters || 0} shelters] · ${N} bodies · ${E} trail-emitters · ${beamIdxA ? beamIdxA.length : 0} beams · rel[pharma ${pharma.rel || 0} edges/${pharma.groups || 0} groups · vendor ${info.vendorBeams || 0}] · SOM training deferred…`);
   // 音乐：boot 后不立即创建 AudioContext（手机浏览器在无手势时创建的 ctx 会进入 suspended 且之后难以解锁）。
   // 仅亮起底部 tip-text 引导；首个 pointerdown/touchstart/click 的同步栈内 kickAudio() 解锁+起声。
   updateTipText(refreshAudioState());
@@ -2460,10 +2751,14 @@ if (window.__abyssAudio && window.__abyssAudio.entered) confirmGate();
   // SOM（最重的计算）在 Web Worker 里训练 → 训练全程主线程 animate 照常跑、星体保持自由混沌运动、零卡顿；训完回主线程做廉价后处理(~N+M)无缝长出神经骨架。
   // 首帧后再 kickoff（让首屏先绘制，featM 拷贝/postMessage 不挤进首帧）。首次呼气展开远在 ~24s 后、SOM 早已训完 → 观感零损失。
   requestAnimationFrame(() => buildSOM((som) => {
+    if (reduceMotion && !visualTime) {
+      bAmp = bProg = 1;
+      breathT = Math.PI;
+    }
     for (let i = 0; i < N; i++) writeWorld(i); if (prevPos) prevPos.set(posArr);   // SOM 设好 anc/bPhase/bRate；此刻 bAmp 仍 = 0 → effAnc≈CENTER、位置与上一帧一致（重叠态），无跳变
     somReady = true;   // 解锁呼吸：从这帧起 bAmp 从 0 平滑 ramp → 星体连续地呼气展开成神经地图（与之前的随机运动态无缝衔接）
     // SOM「觉醒」：若用户在 SOM 训完前已开声，sonifier 以 fallback DNA 沉睡启动 → 此刻 musicDNA 到位，交给引擎在下一个 8-bar 边界重推导 + 音乐化绽放（内部幂等：非 fallback 启动则 no-op）。
     if (musicDNA) sonifier.updateDNA(musicDNA);
-    if (DEBUG) console.log(`[Data Abyss] SOM ${som ? som.neurons + ' neurons / ' + som.edges + ' edges' : 'skipped'}${musicDNA ? ` · musicDNA[hue ${musicDNA.hueStar.toFixed(2)} · conc ${musicDNA.concentration.toFixed(2)} · clusters ${musicDNA.clusters} · spd ${musicDNA.speedMean.toFixed(2)}±${musicDNA.speedSpread.toFixed(2)} · domType ${musicDNA.domType} · sig ${musicDNA.sig}]` : ''} (trained off-thread)`);
+    if (DEBUG) console.log(`[Neon Abyss] SOM ${som ? som.neurons + ' neurons / ' + som.edges + ' edges' : 'skipped'}${musicDNA ? ` · musicDNA[hue ${musicDNA.hueStar.toFixed(2)} · conc ${musicDNA.concentration.toFixed(2)} · clusters ${musicDNA.clusters} · spd ${musicDNA.speedMean.toFixed(2)}±${musicDNA.speedSpread.toFixed(2)} · domType ${musicDNA.domType} · sig ${musicDNA.sig}]` : ''} (trained off-thread)`);
   }));
 })();

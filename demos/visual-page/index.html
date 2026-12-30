@@ -23,10 +23,20 @@
   <meta name="twitter:description" content="A generative-art data cosmos fusing housing, industrial-software, pharma, and shelter-cat data into a Three.js star field.">
   <meta name="twitter:image" content="https://qrost.github.io/demos/visual-page/assets/og-image.png">
 
-  <link rel="stylesheet" href="style.css?v=2569bb32aa" />
+  <link rel="stylesheet" href="style.css?v=c85f98073f" />
+  <noscript><style>#wg-enter, #wg-lang, .wg-footer, #wg-partial { display: none; }</style></noscript>
+  <script>
+    (function () {
+      var next;
+      try { next = localStorage.getItem('qrost-visual-page-lang') || localStorage.getItem('qrost-home-lang'); } catch (_) {}
+      if (!next) next = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.dataset.coverLanguage = document.documentElement.lang;
+    })();
+  </script>
 </head>
 <body>
-  <div id="scene" tabindex="0" role="button" aria-label="Inspect a star near the center · 查看中央附近的星体"></div>
+  <div id="scene" tabindex="0" role="button" aria-label="Enter to inspect, arrows to look around, +/− to zoom, D for layers · 回车查看，方向键环顾，+ 和 − 缩放，D 打开图层"></div>
   <div id="vignette"></div>
   <div id="grain"></div>
 
@@ -37,19 +47,62 @@
     <div id="sub">chaos · breath · drift · weave · mind</div>
   </div>
 
-  <div id="tip"><span id="tip-text"></span><button id="enable">Motion &amp; sound</button></div>
+  <div id="tip"><span id="tip-text" role="status"></span><button id="enable">Motion &amp; sound</button></div>
+
+  <button id="panel-toggle" type="button" aria-expanded="false" aria-controls="panel" hidden><span lang="en">Layers</span><span lang="zh">图层</span></button>
+  <aside id="panel" aria-label="Layers and effects · 图层与效果" hidden></aside>
 
   <div id="card" class="hidden" role="region" aria-label="Star details · 星体详情" inert></div>
   <div id="loading">Igniting the abyss…</div>
 
   <!-- Welcome gate: acknowledged click is also the user gesture that unlocks audio (mobile autoplay policy). -->
+  <section id="load-recovery" hidden aria-labelledby="load-fault" tabindex="-1">
+    <div>
+      <h2>Data Abyss · 数渊</h2>
+      <p id="load-fault" role="alert"></p>
+      <div class="recovery-links">
+        <a href="./"><span lang="en">Reload</span><span lang="zh">重新加载</span> ↻</a>
+        <a href="../../index.html">← CuriousArc</a>
+      </div>
+      <nav aria-label="Data sources · 数据来源">
+        <a href="../china-housing/"><span lang="en">Housing</span><span lang="zh">住房样本</span> ↗</a>
+        <a href="../china-industrial-software/"><span lang="en">Industrial software</span><span lang="zh">工业软件</span> ↗</a>
+        <a href="../pharm-companies/"><span lang="en">Pharma</span><span lang="zh">全球医药</span> ↗</a>
+        <a href="../shelter-cats/"><span lang="en">Shelter records</span><span lang="zh">猫咪档案</span> ↗</a>
+      </nav>
+    </div>
+  </section>
   <div id="welcome-gate" data-entry-gate role="dialog" aria-modal="true" aria-labelledby="wg-title">
-    <div class="wg-card">
-      <h2 id="wg-title" tabindex="-1">Data Abyss · 数渊</h2>
-      <p class="wg-en">A slowly breathing data cosmos. Best experienced with <strong>sound on</strong> — a generative lo-fi score is woven from the data you see.</p>
-      <p class="wg-zh">一片缓缓呼吸的数据星海。建议<strong>开启声音</strong>——你会听到一首由眼前数据织成的生成式 lo-fi 配乐。</p>
-      <p id="module-error" class="module-error" role="alert" hidden>3D engine failed to load. Check the network and reload. · 3D 引擎加载失败，请检查网络后刷新。</p>
-      <button id="wg-enter" type="button">Enter · 进入</button>
+    <div class="wg-spread">
+      <div class="wg-top">
+        <a href="../../index.html" id="wg-home">← CuriousArc</a>
+        <span aria-hidden="true">LO-FI  /  3D</span>
+        <button type="button" id="wg-lang"><span lang="zh">EN</span><span lang="en">中文</span></button>
+      </div>
+      <div class="wg-main">
+        <section class="wg-intro">
+          <svg class="wg-orbit" aria-hidden="true" viewBox="0 0 470 280" fill="none"></svg>
+          <h2 id="wg-title" tabindex="-1"><span lang="en">Data Abyss</span><span lang="zh">数渊</span></h2>
+          <p><span lang="en">Each point is a record. Drag to look around, pinch or scroll to zoom, and select a star to see what shapes its motion.</span><span lang="zh">每一颗星对应一条记录。拖动环顾，双指或滚轮缩放，点一颗星，看看哪些数据决定了它的运动。</span></p>
+        </section>
+        <nav class="wg-records" aria-label="Source pages · 数据来源">
+          <div class="wg-key">
+            <span><span lang="en">Data sources</span><span lang="zh">数据来源</span></span>
+            <span><span lang="en">Stars loaded</span><span lang="zh">已载入星数</span></span>
+          </div>
+          <a id="wg-housing" href="../china-housing/"><i>01</i><span lang="en">Housing</span><span lang="zh">住房样本</span><b>—</b></a>
+          <a id="wg-industry" href="../china-industrial-software/"><i>02</i><span lang="en">Industrial software</span><span lang="zh">工业软件</span><b>—</b></a>
+          <a id="wg-pharma" href="../pharm-companies/"><i>03</i><span lang="en">Pharma</span><span lang="zh">全球医药</span><b>—</b></a>
+          <a id="wg-cats" href="../shelter-cats/"><i>04</i><span lang="en">Shelter records</span><span lang="zh">猫咪档案</span><b>—</b></a>
+          <p id="wg-partial" hidden><span lang="en">* Some files unavailable</span><span lang="zh">* 部分文件未载入</span></p>
+        </nav>
+      </div>
+      <p id="module-error" class="module-error" role="alert" hidden></p>
+      <noscript><p class="module-error">Enable JavaScript to enter or visit a source above. · 请启用 JavaScript，或直接打开上方资料。</p></noscript>
+      <div class="wg-footer">
+        <p><span lang="en">Enter with generative lo-fi music. Use Layers to mute the music or filter the stars.</span><span lang="zh">进入后播放随数据生成的 lo-fi 音乐。在「图层」中静音或筛选星体。</span></p>
+        <button id="wg-enter" type="button"><span class="wg-normal"><span lang="en">Enter</span><span lang="zh">进入</span> <i aria-hidden="true">→</i></span><span class="wg-retry"><span lang="en">Retry</span><span lang="zh">重试</span> ↻</span></button>
+      </div>
     </div>
   </div>
 
@@ -64,10 +117,9 @@
       var delay = configured > 0 ? configured : 15000;
       var timer = null;
       window.__abyssModuleReady = false;
-      window.__abyssModuleFallback = function () {
-        if (ready) return;
-        if (timer) clearTimeout(timer);
-        var copy = '3D engine failed to load. Check the network and reload. · 3D 引擎加载失败，请检查网络后刷新。';
+      var recovery = document.getElementById('load-recovery');
+      var paused = [];
+      window.__abyssShowFailure = function (copy) {
         if (loading) {
           loading.textContent = copy;
           loading.classList.remove('gone');
@@ -76,12 +128,34 @@
           loading.setAttribute('aria-live', 'assertive');
         }
         if (gateError) { gateError.textContent = copy; gateError.hidden = false; }
+        if (recovery && window.__abyssAudio && window.__abyssAudio.entered) {
+          document.getElementById('load-fault').textContent = copy;
+          if (recovery.hidden) {
+            paused = Array.from(document.body.children).filter(function (item) {
+              return item !== recovery && item.tagName !== 'SCRIPT' && !item.inert;
+            });
+            paused.forEach(function (item) { item.inert = true; });
+          }
+          recovery.hidden = false;
+          if (!recovery.contains(document.activeElement)) recovery.focus();
+        }
+      };
+      window.__abyssModuleFallback = function () {
+        if (ready) return;
+        if (timer) clearTimeout(timer);
+        window.__abyssShowFailure('3D engine failed to load. Reload or open a data source. · 3D 引擎加载失败，请重试或直接打开资料。');
       };
       window.__abyssMarkModuleReady = function () {
         ready = true;
         window.__abyssModuleReady = true;
         if (timer) clearTimeout(timer);
         if (gateError) gateError.hidden = true;
+        if (recovery && !recovery.hidden) {
+          paused.forEach(function (item) { item.inert = false; });
+          paused = [];
+          if (recovery.contains(document.activeElement)) document.getElementById('scene').focus({ preventScroll: true });
+          recovery.hidden = true;
+        }
         if (loading && loading.classList.contains('load-failed')) {
           loading.textContent = original;
           loading.classList.remove('load-failed');
@@ -90,6 +164,36 @@
         }
       };
       timer = setTimeout(window.__abyssModuleFallback, delay);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var lang = document.getElementById('wg-lang');
+      lang.addEventListener('click', function () {
+        var next = root.lang === 'en' ? 'zh' : 'en';
+        root.lang = next === 'zh' ? 'zh-CN' : 'en';
+        root.dataset.coverLanguage = root.lang;
+        try { localStorage.setItem('qrost-visual-page-lang', next); } catch (_) {}
+        window.dispatchEvent(new CustomEvent('abyss-language', { detail: next }));
+      });
+      // A fixed projection of three looping curves. It works before WebGL or any data loads.
+      var orbit = document.querySelector('.wg-orbit');
+      ['#81e4ff', '#d3d3ff', '#ffce93'].forEach(function (ink, j) {
+        var path = document.createElementNS(orbit.namespaceURI, 'path');
+        var d = '';
+        for (var i = 0; i <= 480; i++) {
+          var t = i / 480 * 2 * Math.PI;
+          var r = 139 + 50 * Math.cos(7 * t + j * .15);
+          var x = r * Math.cos(3 * t + j * .035), y = r * Math.sin(3 * t + j * .035);
+          d += (i ? 'L' : 'M') + (235 + x).toFixed(1) + ' ' +
+            (140 + .34 * y - .31 * x + 39 * Math.sin(7 * t + j * .32)).toFixed(1);
+        }
+        path.setAttribute('d', d);
+        path.setAttribute('stroke', ink);
+        orbit.appendChild(path);
+      });
     })();
   </script>
 
@@ -108,6 +212,11 @@
       function contain(event) { if (!gate.contains(event.target)) heading.focus(); }
       function key(event) {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); return; }
+        if (event.key === 'Enter' && document.activeElement === heading) {
+          event.preventDefault(); event.stopPropagation();
+          if (!event.repeat) document.getElementById('wg-enter').click();
+          return;
+        }
         if (event.key !== 'Tab') return;
         var controls = Array.from(gate.querySelectorAll('a[href], button:not([disabled])'));
         var index = controls.indexOf(document.activeElement);
@@ -133,6 +242,10 @@
       var gate = document.getElementById('welcome-gate');
       if (!enterBtn) return;
       function onEnter() {
+        if (!document.getElementById('module-error').hidden) {
+          window.location.reload();
+          return;
+        }
         if (window.__abyssAudio.entered) return;               // 幂等：只处理一次
         window.__abyssAudio.entered = true;
         try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}   // iOS 17+ 越过静音键
@@ -158,7 +271,10 @@
   </script>
 
   <!-- Shared bundled FX only: do not call its live-rate or page-update fetchers. -->
-  <script src="../china-housing/assets/js/i18n.js?v=0f09063a4c"></script>
+  <script src="../china-housing/assets/js/i18n.js?v=fd0c767d2f"></script>
+
+  <!-- Housing sets <html lang> as a side effect. Keep the artwork's chosen locale. -->
+  <script>document.documentElement.lang = document.documentElement.dataset.coverLanguage;</script>
 
   <!-- china-housing baked globals (classic scripts run before the module) -->
   <script src="../china-housing/assets/data/listings.js"></script>
@@ -177,6 +293,6 @@
     }
   }
   </script>
-  <script type="module" src="app.js?v=0dbc80bb83" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
+  <script type="module" src="app.js?v=f5e6d5771b" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
 </body>
 </html>

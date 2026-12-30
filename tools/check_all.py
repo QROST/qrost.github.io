@@ -75,6 +75,7 @@ GATES = (
     Gate("generative-art", "pre-module fallback and reduced motion", ("node", "demos/visual-page/tools/check-module-watchdog.mjs")),
     Gate("generative-art", "microphone request lifecycle", ("node", "--test", "demos/visual-page/tools/check-mic-lifecycle.mjs")),
     Gate("generative-art", "shared housing currency and visual units", ("node", "demos/visual-page/tools/check-housing.mjs")),
+    Gate("generative-art", "industry maturity and currency-aware visual scales", ("node", "demos/visual-page/tools/check-layer-mappings.mjs")),
     Gate("repository", "Python and JavaScript syntax", (sys.executable, "tools/check_syntax.py")),
 )
 

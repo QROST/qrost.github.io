@@ -73,6 +73,7 @@ function rig(demo, gateConfirmed = true) {
   const neon = demo.mic !== 'enable';
   if (neon) music(); // enter Neon’s muted state; requesting the mic is a separate user action.
   return {
+    muteMusic: () => call('musicEnabled = false; refreshAudioState()'),
     neon, requests, sources, analysers, audioSession, sonifier, music, tip: controls['tip-text'],
     button: controls[demo.mic], mic: () => controls[demo.mic].dispatch('click'),
     pagehide: () => page.dispatch('pagehide'), pageshow: () => page.dispatch('pageshow'),
@@ -144,7 +145,7 @@ for (const demo of demos) {
     await denied;
     assert.equal(r.sonifier.muted, r.neon);
     assert.equal(r.audioSession.type, 'playback');
-    if (r.neon) assert.match(r.tip.textContent, /microphone access denied or unavailable/);
+    assert.match(r.tip.textContent, /microphone access denied or unavailable/i);
     r.failConnect(true);
     const retry = r.mic();
     assert.equal(r.tip.textContent, '');
@@ -226,4 +227,21 @@ test('neon-abyss: the mic action requires the warning gate and muted playback', 
   playing.music();
   await playing.mic();
   assert.equal(playing.requests.length, 0);
+});
+
+test('visual-page: a panel mute survives microphone permission failure and cancellation', async () => {
+  const r = rig(demos.find(d => d.name === 'visual-page'));
+  r.muteMusic();
+  assert.equal(r.sonifier.muted, true);
+  const request = r.mic();
+  r.requests[0].reject(new Error('synthetic denial'));
+  await request;
+  assert.equal(r.sonifier.muted, true);
+  const retry = r.mic();
+  r.mic();
+  const stale = fakeStream();
+  r.requests[1].resolve(stale);
+  await retry;
+  assert.deepEqual(stops(stale), [1, 1]);
+  assert.equal(r.sonifier.muted, true);
 });

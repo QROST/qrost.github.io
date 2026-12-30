@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#04050a" />
   <title>Neon Abyss · 霓虹渊</title>
-  <meta name="description" content="A nightclub-grade generative data cosmos: the same housing, industrial-software, pharma, and shelter-cat data driving a Three.js star field, now scored by a 138 BPM Trance / Progressive engine with beat-synced bloom and strobe. The dance-floor sibling of Data Abyss." />
+  <meta name="description" content="A nightclub-grade generative data cosmos: the same housing, industrial-software, pharma, and shelter-cat data driving a Three.js star field, now scored by a variable-tempo Trance / Progressive engine with beat-synced bloom and optional strobe. The dance-floor sibling of Data Abyss." />
   <link rel="icon" href="../../favicon.svg" />
   <link rel="apple-touch-icon" href="../../favicon.svg" />
   <link rel="canonical" href="https://qrost.github.io/demos/neon-abyss/" />
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Neon Abyss · 霓虹渊">
-  <meta property="og:description" content="A nightclub-grade generative data cosmos — Data Abyss reimagined with a 138 BPM Trance engine, four-on-the-floor, supersaw stabs, and beat-synced bloom.">
+  <meta property="og:description" content="A nightclub-grade generative data cosmos — Data Abyss reimagined with a variable-tempo Trance engine, four-on-the-floor, supersaw stabs, and beat-synced bloom.">
   <meta property="og:url" content="https://qrost.github.io/demos/neon-abyss/">
   <meta property="og:site_name" content="CuriousArc">
   <meta property="og:image" content="https://qrost.github.io/demos/neon-abyss/assets/og-image.png">
@@ -20,40 +20,131 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Neon Abyss · 霓虹渊">
-  <meta name="twitter:description" content="A nightclub-grade generative data cosmos — Data Abyss reimagined with a 138 BPM Trance engine and beat-synced bloom.">
+  <meta name="twitter:description" content="A nightclub-grade generative data cosmos — Data Abyss reimagined with a variable-tempo Trance engine and beat-synced bloom.">
   <meta name="twitter:image" content="https://qrost.github.io/demos/neon-abyss/assets/og-image.png">
 
-  <link rel="stylesheet" href="style-club.css?v=8307372f6d" />
+  <link rel="stylesheet" href="style-club.css?v=579c58e6f5" />
 </head>
 <body>
-  <div id="scene" tabindex="0" role="button" aria-label="Inspect a star near the center · 查看中央附近的星体"></div>
+  <div id="scene" tabindex="0" role="button" aria-label="Inspect a star near the center · 查看中央附近的星体" aria-keyshortcuts="Enter Space ArrowUp ArrowDown ArrowLeft ArrowRight Plus -"></div>
   <div id="vignette"></div>
   <div id="grain"></div>
-  <div id="strobe"></div>
+  <div id="strobe" aria-hidden="true"></div>
 
-  <a id="home-link" href="../../index.html" aria-label="Back to CuriousArc Lab · 返回 CuriousArc 实验室">CuriousArc</a>
+  <nav id="toolbar" aria-label="Scene controls · 场景控制">
+    <a id="home-link" href="../../index.html" aria-label="Back to CuriousArc · 返回 CuriousArc">CuriousArc <span aria-hidden="true">↗</span></a>
+    <button type="button" id="language" aria-label="切换到中文" lang="zh-CN">中</button>
+    <button type="button" id="panel-toggle" aria-haspopup="dialog" aria-controls="panel" aria-expanded="false" aria-keyshortcuts="D" disabled>
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M1 6l9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>
+      <span>Layers</span>
+    </button>
+  </nav>
 
   <div id="hud">
     <div id="title" role="button" tabindex="0">NEON ABYSS <span id="lang-toggle">霓虹渊</span></div>
     <div id="sub">kick · build · drop · rise · trance</div>
   </div>
 
-  <div id="tip"><span id="tip-text"></span><button id="enable">Motion &amp; sound</button><button id="mic-enable" class="mic-hidden">Use mic · 用麦克风驱动</button><button id="strobe-toggle" type="button" aria-pressed="false">Strobe off · 频闪已关</button></div>
+  <div id="tip">
+    <span id="tip-text" role="status"></span>
+    <button id="enable" type="button">Motion &amp; sound</button>
+    <button id="mic-enable" type="button" class="mic-hidden">Use mic · 用麦克风驱动</button>
+    <button id="strobe-toggle" type="button" aria-pressed="false">Strobe off</button>
+  </div>
 
   <div id="card" class="hidden" role="region" aria-label="Star details · 星体详情" inert></div>
-  <div id="loading">Igniting the dance floor…</div>
+  <dialog id="panel" aria-labelledby="panel-heading">
+    <div class="panel-head">
+      <h2 id="panel-heading">Data layers</h2>
+      <button type="button" class="panel-close" aria-label="Close layers" autofocus>×</button>
+    </div>
+    <p id="layer-summary" role="status"></p>
+    <div id="layer-list"></div>
+    <h3 id="panel-effects"></h3>
+    <div id="effect-list"></div>
+    <h3 id="panel-sources"></h3>
+    <nav id="source-pages">
+      <a href="../china-housing/">Housing</a>
+      <a href="../china-industrial-software/">Industrial software</a>
+      <a href="../pharm-companies/">Pharma</a>
+      <a href="../shelter-cats/">Cat archive</a>
+    </nav>
+    <p id="source-note"></p>
+    <p id="panel-help"></p>
+  </dialog>
+  <div id="loading">Loading data… · 读取数据…</div>
+  <div id="scene-error" role="alert" hidden>
+    <p></p>
+    <a href="../../index.html">Home · 返回首页</a>
+    <a href="./">Retry · 重试</a>
+  </div>
 
   <!-- Photosensitivity / epilepsy gate: must be acknowledged before the beat-synced strobe runs -->
   <div id="epilepsy-gate" data-entry-gate role="dialog" aria-modal="true" aria-labelledby="ep-title">
     <div class="ep-card">
-      <h2 id="ep-title" tabindex="-1">Photosensitivity warning · 光敏性警示</h2>
-      <p class="ep-en">This experience offers optional <strong>beat-synced strobing flashes</strong> and rapid color changes. Strobe stays off unless you explicitly enable it after entering.</p>
-      <p class="ep-zh">本作品可选<strong>与节拍同步的频闪与快速闪烁</strong>。进入后频闪仍默认关闭，只有你明确开启才会运行。</p>
-      <p id="module-error" class="module-error" role="alert" hidden>3D engine failed to load. Check the network and reload. · 3D 引擎加载失败，请检查网络后刷新。</p>
-      <div class="ep-actions">
-        <a class="ep-leave" href="../../index.html">Leave · 离开</a>
-        <a class="ep-alt" href="../visual-page/index.html" aria-label="Go to the calmer, strobe-free sibling page · 前往无频闪的柔和版数渊">Calmer twin · 柔和版数渊</a>
-        <button id="ep-enter" type="button">Continue without flashes · 无频闪进入</button>
+      <div class="ep-identity">
+        <h1 class="ep-brand">NEON ABYSS <span lang="zh-CN">霓虹渊</span></h1>
+        <div class="ep-orbit" aria-hidden="true">
+          <svg viewBox="-154 -140 308 265" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="spectral" x1="0%" y1="18%" x2="100%" y2="60%">
+                <stop stop-color="#ff6fcb"/><stop offset=".53" stop-color="#d1b5ff"/><stop offset="1" stop-color="#8bf3ff"/>
+              </linearGradient>
+              <ellipse id="orbit" cx="0" cy="0" rx="122" ry="36"/>
+            </defs>
+            <g transform="rotate(-21)" stroke="url(#spectral)" stroke-width=".75" opacity=".85">
+              <use href="#orbit" transform="translate(0 -47) rotate(-27)"/>
+              <use href="#orbit" transform="translate(0 -42) rotate(-24)"/>
+              <use href="#orbit" transform="translate(0 -37) rotate(-21)"/>
+              <use href="#orbit" transform="translate(0 -31) rotate(-18)"/>
+              <use href="#orbit" transform="translate(0 -26) rotate(-15)"/>
+              <use href="#orbit" transform="translate(0 -21) rotate(-12)"/>
+              <use href="#orbit" transform="translate(0 -15) rotate(-9)"/>
+              <use href="#orbit" transform="translate(0 -10) rotate(-6)"/>
+              <use href="#orbit" transform="translate(0 -5) rotate(-3)"/>
+              <use href="#orbit" transform="translate(0 0) rotate(0)"/>
+              <use href="#orbit" transform="translate(0 5) rotate(3)"/>
+              <use href="#orbit" transform="translate(0 10) rotate(6)"/>
+              <use href="#orbit" transform="translate(0 15) rotate(9)"/>
+              <use href="#orbit" transform="translate(0 21) rotate(12)"/>
+              <use href="#orbit" transform="translate(0 26) rotate(15)"/>
+              <use href="#orbit" transform="translate(0 31) rotate(18)"/>
+              <use href="#orbit" transform="translate(0 37) rotate(21)"/>
+              <use href="#orbit" transform="translate(0 42) rotate(24)"/>
+              <use href="#orbit" transform="translate(0 47) rotate(27)"/>
+            </g>
+            <g fill="#fff">
+              <circle cx="-92" cy="-31" r="2.9"/>
+              <circle cx="-85" cy="74" r="3.6"/>
+              <circle cx="114" cy="-53" r="2.2"/>
+              <circle cx="60" cy="58" r="1.8"/>
+            </g>
+          </svg>
+        </div>
+        <p class="ep-type">Generative data × Trance</p>
+        <p class="ep-data" lang="zh-CN">住房 · 工业软件 · 医药 · 收容猫档案</p>
+        <p class="ep-data" lang="en">Housing · Software · Pharma · Cat records</p>
+      </div>
+      <div class="ep-content">
+        <h2 id="ep-title" tabindex="-1"><span lang="en">Photosensitivity warning</span> <span lang="zh-CN">光敏性警示</span></h2>
+        <p class="ep-en" lang="en">Entering starts sound and moving lights. Rapid colour changes can occur. <strong>Strobe is off by default.</strong> You can pause the motion in Layers.</p>
+        <p class="ep-zh" lang="zh-CN">进入后将播放声音和动态光影，色彩可能快速变化。<strong>频闪默认关闭。</strong>可在图层面板中暂停动态效果。</p>
+        <p id="module-error" class="module-error" role="alert" hidden>3D engine failed to load. · 3D 引擎未能加载。</p>
+        <div class="ep-actions">
+          <a class="ep-leave" href="../../index.html">Home · 首页</a>
+          <a class="ep-alt" href="../visual-page/index.html" aria-label="Visit Data Abyss, the calmer version · 前往柔和版数渊">Data Abyss · 数渊</a>
+          <button id="ep-enter" type="button">Enter with sound · 进入并播放声音</button>
+        </div>
+        <nav id="fallback-sources" aria-label="Source pages · 资料页面" hidden>
+          <a href="../china-housing/">Housing · 住房</a>
+          <a href="../china-industrial-software/">Software · 工业软件</a>
+          <a href="../pharm-companies/">Pharma · 医药</a>
+          <a href="../shelter-cats/">Cats · 猫档案</a>
+        </nav>
+        <noscript>
+          <style>#ep-enter, #loading, #toolbar, #scene, #hud, #tip {display:none} #fallback-sources[hidden] {display:grid}</style>
+          <p>This scene needs JavaScript. · 此场景需要启用 JavaScript。</p>
+        </noscript>
       </div>
     </div>
   </div>
@@ -64,15 +155,25 @@
       var ready = false;
       var loading = document.getElementById('loading');
       var gateError = document.getElementById('module-error');
+      var enter = document.getElementById('ep-enter');
+      var sources = document.getElementById('fallback-sources');
+      var enterLabel = enter ? enter.textContent : '';
       var original = loading ? loading.textContent : '';
       var configured = Number(window.__ABYSS_MODULE_TIMEOUT_MS);
       var delay = configured > 0 ? configured : 15000;
       var timer = null;
       window.__abyssModuleReady = false;
-      window.__abyssModuleFallback = function () {
+      window.__abyssModuleFallback = function (reason) {
         if (ready) return;
         if (timer) clearTimeout(timer);
-        var copy = '3D engine failed to load. Check the network and reload. · 3D 引擎加载失败，请检查网络后刷新。';
+        var copy = reason === 'webgl'
+          ? 'WebGL not available in this browser · 此浏览器不支持 WebGL'
+          : '3D engine failed to load. Retry or browse the data below. · 3D 引擎未能加载，可重试或直接浏览资料。';
+        if (enter) {
+          enter.textContent = 'Retry · 重试';
+          enter.dataset.retry = 'true';
+        }
+        if (sources) sources.hidden = false;
         if (loading) {
           loading.textContent = copy;
           loading.classList.remove('gone');
@@ -87,6 +188,12 @@
         window.__abyssModuleReady = true;
         if (timer) clearTimeout(timer);
         if (gateError) gateError.hidden = true;
+        if (sources && sources.contains(document.activeElement)) enter.focus();
+        if (sources) sources.hidden = true;
+        if (enter) {
+          delete enter.dataset.retry;
+          enter.textContent = enterLabel;
+        }
         if (loading && loading.classList.contains('load-failed')) {
           loading.textContent = original;
           loading.classList.remove('load-failed');
@@ -115,7 +222,9 @@
       function key(event) {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); return; }
         if (event.key !== 'Tab') return;
-        var controls = Array.from(gate.querySelectorAll('a[href], button:not([disabled])'));
+        var controls = Array.from(gate.querySelectorAll('a[href], button:not([disabled])')).filter(function (el) {
+          return !el.closest('[hidden]');
+        });
         var index = controls.indexOf(document.activeElement);
         event.preventDefault(); event.stopPropagation();
         if (controls.length) controls[(index < 0 ? (event.shiftKey ? controls.length - 1 : 0) : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length)].focus();
@@ -137,7 +246,13 @@
     (function () {
       var btn = document.getElementById('ep-enter');
       if (!btn) return;
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (event) {
+        if (btn.dataset.retry) {
+          event.stopImmediatePropagation();
+          window.location.reload();
+          return;
+        }
+        if (!window.__abyssModuleReady) btn.textContent = 'Loading… · 加载中…';
         if (window.__abyssAudio.entered) return;   // 幂等：重复点击不重建 ctx
         window.__abyssAudio.entered = true;
         try {
@@ -153,7 +268,16 @@
   </script>
 
   <!-- Shared bundled FX only: do not call its live-rate or page-update fetchers. -->
-  <script src="../china-housing/assets/js/i18n.js?v=0f09063a4c"></script>
+  <script src="../china-housing/assets/js/i18n.js?v=fd0c767d2f"></script>
+
+  <!-- The shared FX bundle also sets the document language on load. -->
+  <script>
+    (function () {
+      var lang = 'en';
+      try { lang = localStorage.getItem('qrost-neon-lang') || localStorage.getItem('qrost-home-lang'); } catch (_) {}
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    })();
+  </script>
 
   <!-- china-housing baked globals (classic scripts run before the module) -->
   <script src="../china-housing/assets/data/listings.js"></script>
@@ -174,6 +298,6 @@
     }
   }
   </script>
-  <script type="module" src="app-club.js?v=ea4e125ec1" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
+  <script type="module" src="app-club.js?v=53451d1186" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
 </body>
 </html>

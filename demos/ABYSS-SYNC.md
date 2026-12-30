@@ -86,11 +86,11 @@
 | 维度 | visual-page（数渊/lofi） | neon-abyss（霓虹渊） | 分歧理由 |
 |---|---|---|---|
 | 配乐体裁 | lo-fi hip-hop，72–89 BPM，Rhodes + boom-bap，呼吸感 | Trance/Progressive，128–146 BPM，four-on-the-floor + supersaw + sidechain | 两种情绪定位（内省研究 vs 夜店律动），体裁本身就是产品差异化 |
-| 入口门 | 无特殊门（数据/WebGL 降级提示即可） | photosensitivity 门（癫痫警示，进入前需用户确认） | strobe + 高频闪光屏于安全合规必须前置警示；lofi 无频闪不需要 |
+| 进入页面 | 进入前可选声音或静音，也可直接读数据来源 | 进入前有动态效果警示，频闪默认关闭 | 每页保留独立选择和说明 |
 | 频闪/beat-sync 视觉 | 无 strobe，无 bloom | `UnrealBloomPass`（桌面）+ camera shake + FOV punch + drop 段 strobe | lofi 追求沉浸放松，strobe 与其情绪相悖；neon 追求律动冲击 |
-| "静音"语义 | mic 振幅驱动节奏感（`getUserMedia`）+ 陀螺仪导航；麦克风是**聆听**输入 | 麦克风/陀螺仪已移除，纯 generative；`beatPulse` 由引擎自身节拍驱动视觉，无外部输入 | lofi 把环境声音当创作素材（更"活的空间"感）；neon 需要精确 beat-lock 视觉，外部 mic 输入的抖动会破坏同步感 |
+| 静音与聆听 | 可主动选择麦克风输入并用陀螺仪导航 | 静音时仍可单独选择麦克风，暂停会停止采集 | 静音控制输出，聆听另需用户主动开启 |
 | 弧线结构 | 磁带"翻面"（A 面/B 面，`_side`，7–10 分钟/面） | 32-bar DJ-set 弧线（intro→build→drop→breakdown→loop），`breatherEvery`/`_apex` 控制能量顶点节奏 | 磁带比喻服务 lofi 的怀旧感；DJ-set 结构服务 neon 的夜店叙事，两套时间尺度和呼吸模型不可互换 |
-| 缓存戳机制 | `?v=` **content-hash**（build 时自动重写，遵循仓库 `AGENTS.md` §2.1 铁律） | `?v=nNN` **手写序号**（历史遗留） | **这是已知技术债，不是设计意图**——neon 应迁移到 content-hash 但尚未排期；后续任何人碰 neon 缓存戳时应顺手迁移并在此登记 |
+| 资源版本 | `tools/stamp-cache.mjs` 按内容更新 | `tools/stamp-cache.mjs` 按内容更新 | 两侧都要跟随住房页面的共享汇率脚本更新 |
 | `_rng()` 合法范围严格度 | 宽：允许用于 `_scheduleStep()` 每步人性化微抖/概率触发 | 严：仅 `_onBar()`/构造一次性 setup | lofi 的"人性化演奏感"设计需要更细粒度的逐步抖动；neon 的精确 beat-lock 不允许步内抖动破坏节拍网格 |
 | m2/m9 白名单 | 无白名单，任何撞车计入违规（目前已知 6 处待决） | +14 spice 白名单（9th 和弦音允许） | neon 经过两轮 harmony pass 主动引入白名单换取和声丰富度；lofi 尚未做等价的 harmony pass，是否引入白名单是独立待决问题，不能直接照搬 neon 规则 |
 
@@ -242,6 +242,13 @@ procedural → felt 指标为 RMS `−12.22 → −12.22 dB`、尖锐度 `−23.
 
 ---
 
+### 2026-12-30　双页数据和操作
+
+- 两侧读取相同的四个目录。本次实测 9,277 个点，含 392 条住房样本、984 条工业记录、7,638 条医药记录、258 份猫咪历史档案及 5 家机构。页面按实际载入量显示，某一层不可用时单独说明。
+- 工业成熟度与本地化按当前枚举解读。医药营收在同币种中排序。研发投入与收入只有在财年和币种一致时才计算比例。通过 `node demos/visual-page/tools/check-layer-mappings.mjs` 双向核对。
+- 两页均可在触屏和键盘上操作图层。隐藏组不再响应拾取。加载失败能重试、返回或直接查看来源。使用现有音频引擎。
+- 霓虹渊的主动频闪两次触发至少相隔 420 毫秒，可随系统减少动画偏好调整。此项只检查触发逻辑，未进行整屏闪光测量。
+
 ## 6. 同步流程规则
 
 1. **改一侧前**：先读本文件 §2（不变量，不能碰）与 §3（有意分歧，不要误移植）。
@@ -265,6 +272,8 @@ procedural → felt 指标为 RMS `−12.22 → −12.22 dB`、尖锐度 `−23.
    node demos/neon-abyss/tools/check-harmony.mjs
    node demos/neon-abyss/tools/check-diversity.mjs
    node demos/neon-abyss/tools/check-rng.mjs
+   node demos/neon-abyss/tools/stamp-cache.mjs
+   node demos/neon-abyss/tools/stamp-cache.mjs --check
    ```
    任一脚本 `exit 1` = 发现真实回归（和声撞车 / 多样性坍缩 / rng 计数漂移，需人工核对）；
    `exit 2` = 源码漂移导致脚本的规则复刻已经过期，需要先同步脚本里的规则再重跑，

@@ -22,22 +22,23 @@ const UI = {
   modeClub: { en: 'Muted · tap to resume', zh: '已静音 · 点按恢复' },
   panelLayers: { en: 'Layers', zh: '数据层' },
   panelEffects: { en: 'Effects', zh: '效果' },
-  panelCities: { en: 'Cities', zh: '城市' },
-  panelProducts: { en: 'Products', zh: '产品' },
+  panelCities: { en: 'Listings', zh: '房源' },
+  panelProducts: { en: 'Software', zh: '软件' },
   panelKernels: { en: 'Kernels', zh: '内核' },
-  panelBreakthroughs: { en: 'Breakthroughs', zh: '突破' },
+  panelBreakthroughs: { en: 'Milestones', zh: '里程碑' },
   panelPolicies: { en: 'Policies', zh: '政策' },
   panelVendors: { en: 'Vendors', zh: '厂商' },
-  panelPharma: { en: 'Pharma', zh: '医药' },
-  panelCats: { en: 'Shelter cats', zh: '收容猫' },
+  panelPharma: { en: 'Pharma', zh: '医药记录' },
+  panelCats: { en: 'Cats & orgs', zh: '猫咪与机构' },
   panelBeams: { en: 'Beams', zh: '连线' },
   panelTrails: { en: 'Trails', zh: '拖尾' },
   panelLattice: { en: 'Lattice', zh: '晶格' },
+  panelStill: { en: 'Pause motion', zh: '暂停动态' },
   panelSound: { en: 'Sound', zh: '声音' },
 };
 
 const KIND = {
-  CITY: { en: 'CITY', zh: '城市' },
+  CITY: { en: 'LISTING', zh: '房源' },
   PRODUCT: { en: 'PRODUCT', zh: '产品' },
   KERNEL: { en: 'KERNEL', zh: '内核' },
   BREAKTHROUGH: { en: 'BREAKTHROUGH', zh: '突破' },
@@ -45,7 +46,7 @@ const KIND = {
   VENDOR: { en: 'VENDOR', zh: '厂商' },
   PHARMA: { en: 'PHARMA', zh: '医药' },
   CAT: { en: 'CAT', zh: '猫' },
-  SHELTER: { en: 'SHELTER', zh: '收容所' },
+  SHELTER: { en: 'ORGANISATION', zh: '机构' },
 };
 
 const ORIGIN = {
@@ -108,10 +109,12 @@ export function formatSub(m) {
   switch (m.kind) {
     case 'CITY': {
       const haz = r.hazard ? ` · ${r.hazard}` : '';
+      const elevation = Number.isFinite(r.elev) ? Math.round(r.elev) : '—';
+      const days = Number.isFinite(r.comfort) ? r.comfort : '—';
       if (lang === 'zh') {
-        return `${r.prov} · ${r.city} · ${pricePerSqm(r.unit)} · 宜居 ${r.comfort} 天 · 海拔 ${Math.round(r.elev)} m${haz}`;
+        return `${r.prov} · ${r.city} · ${pricePerSqm(r.unit)} · 宜居 ${days} 天 · 海拔 ${elevation} m${haz}`;
       }
-      return `${r.city}, ${r.prov} · ${pricePerSqm(r.unit)} · ${r.comfort} livable days · ${Math.round(r.elev)} m${haz}`;
+      return `${r.city}, ${r.prov} · ${pricePerSqm(r.unit)} · ${days} livable days · ${elevation} m${haz}`;
     }
     case 'KERNEL': {
       const used = r.used;

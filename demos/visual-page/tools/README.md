@@ -1,4 +1,18 @@
-# visual-page/tools — 音频引擎回归检查
+# visual-page/tools — 数渊与霓虹渊
+
+## 数据与交互
+
+以下检查均可离线运行。数据检查使用站内真实目录与构造样例，入口检查用浏览器模拟渲染和权限，不启动三维渲染、声音或传感器。
+
+| 命令 | 范围 |
+| --- | --- |
+| `node tools/check-layer-mappings.mjs` | 两页的工业、医药和猫咪档案构建器，四档枚举、同币种排名与缺值 |
+| `node tools/check-housing.mjs` | 两页的住房汇率和尺寸 |
+| `node tools/check-module-watchdog.mjs` | 模块缺失、超时、WebGL 失败和减少动态效果 |
+| `node --test tools/check-mic-lifecycle.mjs` | 授权、取消、权限拒绝、静音和离开页面后的模拟状态 |
+| `node --test --test-concurrency=1 tools/check-entry-focus.mjs` | 使用本机 Playwright Chromium 检查键盘、窄屏面板和故障恢复。可用 `PLAYWRIGHT_CHANNEL` 选择浏览器 |
+
+## 音频引擎回归检查
 
 `demos/visual-page/audio.js`（数渊 lofi hip-hop 引擎）的零依赖 Node 脚本，
 `neon-abyss/tools/`（同仓库 Trance 引擎的对等物）的 lofi 侧等价物——但声部规则
