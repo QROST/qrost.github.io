@@ -271,13 +271,38 @@ a.policy-source {
 }
 .policy-topic > div { margin-block: 0 .8rem; }
 .policy-topic > div > p:last-child { margin-top: .5rem; font-size: .73rem; }
+#pp-compare-scroll { container-type: inline-size; }
+#pp-compare-table { --regions: 10.5rem; --counts: 15.25rem; }
 #pp-compare-table td { font-size: .82rem; }
-#pp-compare-table td:first-child {
+#pp-compare-table tr > :first-child {
     position: sticky;
     left: 0;
+    z-index: 1;
+    width: var(--regions);
+    min-width: var(--regions);
+    max-width: var(--regions);
+    overflow-wrap: anywhere;
+    white-space: normal;
     background: var(--surface);
-    border-inline-end: 1px solid var(--border);
+    box-shadow: 1px 0 var(--border);
 }
+#pp-compare-table tr > :last-child {
+    width: var(--counts);
+    min-width: var(--counts);
+    max-width: var(--counts);
+    white-space: normal;
+}
+#pp-compare-table th button { text-align: left; }
+#pp-compare-note { color: var(--text-secondary); }
+#pp-compare-table summary { min-height: 1.55rem; line-height: 1.55rem; }
+#pp-compare-table summary::marker, #pp-compare-table details[open] summary { color: var(--accent); }
+#pp-compare-scroll:focus-visible,
+#pp-compare-scroll :is(summary, a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.census-detail { font-size: .75rem; color: var(--text-body); line-height: 1.55; padding-block: .2rem .4rem; }
+.census-detail dl { display: grid; grid-template-columns: 1fr auto; gap: .18rem .45rem; }
+.census-detail dd { text-align: right; font-weight: 600; color: var(--heading); }
+.census-detail p { margin-top: .4rem; color: var(--text-secondary); }
+.census-detail a { padding: .3rem .45rem .1rem 0; }
 #fx-rate-note { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 @media (min-width: 70rem) {
     #national-policy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -306,7 +331,12 @@ a.policy-source {
     #kpi-grid > div > div:last-child { font-size: .68rem; }
     .scope-controls { font-size: .84rem; }
     #table-search { flex-basis: 100%; }
-    #pp-compare-table td:first-child { max-width: 7rem; white-space: normal; }
+    #pp-compare-table {
+        --regions: clamp(5.95rem, 29cqi, 7rem);
+        --counts: clamp(9rem, calc(100cqi - var(--regions) - .1rem), 15.25rem);
+    }
+    #pp-compare-table td:first-child { padding-inline: .3rem; }
+    #pp-compare-table summary { min-height: 2rem; line-height: 2rem; }
     #pp-compare-table td { font-size: .76rem; }
 }
 

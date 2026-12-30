@@ -581,10 +581,10 @@ setTimeout(() => {
     clickListingRow('326');
     pane('climate');
     T('summary uses the local census scope', ids['lm-facts']._html.includes('阿尔山市')
-      && ids['lm-facts']._html.includes('-52.7%') && !ids['lm-facts']._html.includes('-12.2%'));
+      && ids['lm-facts']._html.includes('-52.71%') && !ids['lm-facts']._html.includes('-12.2%'));
     pane('policy');
     T('policy agrees with summary and avoids a migration inference', ids['lm-policy-facts']._html.includes('32,301 人')
-      && ids['lm-policy-facts']._html.includes('-52.7%') && ids['lm-policy-why']._html.includes('常住人口减少 52.7%')
+      && ids['lm-policy-facts']._html.includes('-52.71%') && ids['lm-policy-why']._html.includes('常住人口减少 52.71%')
       && !ids['lm-policy-why']._html.includes('人口流出'));
     const pop = w.CITY_POLICY.byPref['内蒙古|阿尔山市'].population;
     const initial = { ...pop };
@@ -593,7 +593,7 @@ setTimeout(() => {
       delete pop.as_of;
       pane('climate');
       T('single census stays a count, no undated ageing or trend',
-        ids['lm-facts']._html.includes('32,301 人') && !ids['lm-facts']._html.includes('-52.7%')
+        ids['lm-facts']._html.includes('32,301 人') && !ids['lm-facts']._html.includes('-52.71%')
         && !ids['lm-facts']._html.includes('65 岁'));
       const region = w.CITY_POLICY.byPref['内蒙古|阿尔山市'];
       try {
@@ -607,7 +607,7 @@ setTimeout(() => {
     w.__setLang('en');
     pane('climate');
     T('English census region and years', ids['lm-facts']._html.includes('Arxan City')
-      && ids['lm-facts']._html.includes('2010–2020 censuses') && ids['lm-facts']._html.includes('-52.7%'));
+      && ids['lm-facts']._html.includes('2010–2020 censuses') && ids['lm-facts']._html.includes('-52.71%'));
     T('all English policy areas translated', Object.keys(w.CITY_POLICY.byPref).every(k =>
       !zhRe.test(w.HOUSING_I18N.displayPolicyArea(k.split('|')[1]))));
     w.__setLang('zh');

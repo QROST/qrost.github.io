@@ -240,6 +240,40 @@ def audit(db):
         lookup = f"{row['prov']}|{row['city']}"
         entry = city["byPref"][city["locIndex"][lookup]]
         require(entry["loan_policy"]["checked"], f"Missing first-home source for {lookup}")
+    histories = {k: v["resource_exhausted"] for k, v in city["byPref"].items()}
+    require([x["as_of"] for x in city["resourceNotices"]] ==
+            ["2008-03-17", "2009-03-02", "2011-11-11"], "NDRC notice dates")
+    require(histories["广东|韶关市"]["as_of"] == "2011-11-11" and
+            histories["黑龙江|双鸭山市"]["as_of"] == "2011-11-11", "Third batch date")
+    require(histories["云南|红河州"]["level"] == "part" and
+            histories["云南|红河州"]["entries"][0]["name"] == "个旧市", "Gejiu must not label all Honghe")
+    require(histories["内蒙古|阿尔山市"]["level"] == "forestry", "Forestry restriction")
+    require([x["name"] for x in histories["湖南|娄底市"]["entries"]] == ["冷水江市", "涟源市"],
+            "Separate notices in one prefecture")
+    for name, history in histories.items():
+        require(history["checked"] == REVIEWED.isoformat() and "flag" not in history,
+                f"Unreviewed historical list {name}")
+        require(bool(history["entries"]) == (history["level"] != "absent"), f"List status {name}")
+        for item in history["entries"]:
+            require((item["as_of"], item["source_url"]) == enrich.RESOURCE_NOTICES[item["batch"]],
+                    f"Resource notice source {name}")
+
+    census = {key: data["population"] for key, data in city["byPref"].items()}
+    require(len(census) == 143 and census == enrich.census_records(), "Census evidence coverage")
+    for key, data in census.items():
+        require(data.get("checked") == REVIEWED.isoformat() and data.get("as_of") == "2020-11"
+                and 0 < data["aging_65plus_pct"] < 100 and data["source_2010"] and data["source_age"],
+                f"Unreviewed population or age source {key}")
+    require(census["吉林|长春市"]["pop_2010"] == 7674439 + 1092936 and
+            census["吉林|四平市"]["pop_2010"] == 3385156 - 1092936, "Gongzhuling transfer")
+    require(census["吉林|白山市"]["pop_2010"] + census["吉林|延边朝鲜族自治州"]["pop_2010"]
+            == 1296127 + 2270816 - 64505, "Changbaishan administrative area")
+    require(census["山东|济南市"]["pop_2010"] == 6813984 + 1298529, "Jinan includes Laiwu")
+    require(census["安徽|合肥市"]["pop_2010"] == 9369881 - 1912854, "Hefei base")
+    require(census["云南|保山市"]["aging_65plus_pct"] == 12.59 and
+            census["山西|吕梁市"]["aging_65plus_pct"] == 11.62, "Use the 65+ column")
+    require(census["贵州|黔南州"]["aging_65plus_pct"] == round(100 * 438787 / 3494385, 2),
+            "Qiannan age share")
     fields = 0
     for key, entry in city["byPref"].items():
         for field, val in entry.items():
@@ -262,9 +296,7 @@ def audit(db):
                             f"{key} municipal census coverage")
             if field == "population" and all(val.get(k) is not None for k in ("pop_2010", "pop_2020", "change_pct")):
                 change = (val["pop_2020"] / val["pop_2010"] - 1) * 100
-                # Older releases round to a single decimal, newer entries use two.
-                tolerance = .01 if val.get("checked") else .11
-                require(abs(change - val["change_pct"]) < tolerance, f"Population denominator {key}")
+                require(round(change, 2) == val["change_pct"], f"Population denominator {key}")
             fields += 1
     print(f"{len(national)} national topics • {len(city['byPref'])} local areas • "
           f"{len(mainland)} mainland samples • {fields} dated, linked fields")

@@ -70,6 +70,7 @@ const CITY_EN = {
 };
 
 const DISTRICT_OVERRIDE = {
+  绥中县: 'Suizhong County',
   元江县: 'Yuanjiang County',
   宝华镇: 'Baohua Town',
   成山镇: 'Chengshan Town',

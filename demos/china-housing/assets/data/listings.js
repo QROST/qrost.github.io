@@ -49,7 +49,7 @@ window.HOUSING_LISTINGS = [
   { id: 24,  prov: "辽宁",       city: "阜新市",            dist: "太平城区",                      loc: "城南热电厂",               priceWan: 1.9,   area: 50,     rent: 0,      updated: "2026-03" },
   { id: 25,  prov: "辽宁",       city: "辽阳市",            dist: "文圣区",                        loc: "窑地兴旺社区",             priceWan: 3.9,   area: 45,     rent: 400,    updated: "2026-04" },
   { id: 26,  prov: "辽宁",       city: "营口市",            dist: "鲅鱼圈",                        loc: "东城怡景",                 priceWan: 2.9,   area: 50,     rent: 250,    updated: "2026-04" },
-  { id: 27,  prov: "辽宁",       city: "葫芦岛市",          dist: "绥中区",                        loc: "碧海家园",                 priceWan: 2,     area: 20,     rent: 300,    updated: "2026-04" },
+  { id: 27,  prov: "辽宁",       city: "葫芦岛市",          dist: "绥中县",                        loc: "碧海家园",                 priceWan: 2,     area: 20,     rent: 300,    updated: "2026-04" },
   { id: 29,  prov: "河南",       city: "鹤壁市",            dist: "鹤山区",                        loc: "链条厂家属楼",             priceWan: 1.2,   area: 60,     rent: 0,      updated: "2026-03" },
   { id: 30,  prov: "河南",       city: "鹤壁市",            dist: "山城区",                        loc: "棉纺厂",                   priceWan: 1.8,   area: 60,     rent: 200,    updated: "2026-03" },
   { id: 31,  prov: "河南",       city: "郑州市-荥阳市",     dist: "洞林湖",                        loc: "新颖创客公社",             priceWan: 8,     area: 54,     rent: 650,    updated: "2026-03" },

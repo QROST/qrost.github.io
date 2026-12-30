@@ -2813,7 +2813,7 @@
   }
   const policyFor = d => CP.byPref?.[policyKeyFor(d)] || null;
 
-  // Keep one geography and one source per comparison. A single census count
+  // Keep one geography and cite each census separately. A single census count
   // remains useful, but cannot establish a trend or date an unrelated age share.
   const populationChange = p => p?.pop_2010 > 0 && p.pop_2020 > 0 && Number.isFinite(p.change_pct)
     ? p.change_pct : null;
@@ -2838,6 +2838,32 @@
   function populationTotal(value) {
     return value.toLocaleString('en-US') + (isEn() ? ' residents' : ' 人');
   }
+  function censusLinks(p, hasAge) {
+    // The same bulletin may document both totals and the 65+ share.
+    const refs = new Map();
+    const add = (url, label) => {
+      if (url) refs.set(url, [...(refs.get(url) || []), label]);
+    };
+    if (p.pop_2010 > 0) add(p.source_2010, '2010');
+    if (p.pop_2020 > 0) add(p.source_url, '2020');
+    if (hasAge) add(p.source_age, '65+');
+    if (!refs.size) return srcLink(p);
+    return Array.from(refs, ([source_url, labels]) =>
+      srcLink({ source_url, as_of: labels.join(' / '), checked: p.checked })).join('');
+  }
+  function censusBasis(p) {
+    const caption = { reference: 'censusRef', delta: 'censusDelta', rebased: 'censusRebased' }[p.basis];
+    return [caption && t(caption), isEn() ? p.note_en : p.note].filter(Boolean).join(' · ');
+  }
+  function censusBreakdown(p) {
+    const rows = [[t('census2010'), p.pop_2010?.toLocaleString('en-US')],
+      [t('census2020'), p.pop_2020?.toLocaleString('en-US')]];
+    const hasAge = Number.isFinite(p.aging_65plus_pct) && /^2020(?:-|$)/.test(p.as_of);
+    if (hasAge) rows.push([isEn() ? '65+ (2020)' : '2020 年 65 岁及以上', p.aging_65plus_pct + '%']);
+    const note = censusBasis(p);
+    return '<dl>' + rows.map(([label, value]) => `<dt>${escapeText(label)}</dt><dd>${escapeText(value)}</dd>`).join('')
+      + '</dl>' + (note ? '<p>' + escapeText(note) + '</p>' : '') + censusLinks(p, hasAge);
+  }
   function populationText({ key, p }, compact = false) {
     const change = populationChange(p);
     const parts = [];
@@ -2849,9 +2875,9 @@
     const hasAge = Number.isFinite(p.aging_65plus_pct) && /^2020(?:-|$)/.test(p.as_of);
     if (hasAge) parts.push(t('lmAging') + ' ' + p.aging_65plus_pct + '%');
     if (!parts.length) return '';
-    return escapeText([populationRegion(key, p.scope), ...parts].join(' · '))
-      + (p.source_2010 && p.pop_2010 > 0 ? srcLink({ source_url: p.source_2010, as_of: '2010' }) : '')
-      + (hasAge && p.source_age ? srcLink({ source_url: p.source_age, as_of: '65+' }) : '');
+    const note = compact ? (p.basis === 'rebased' ? (isEn() ? p.note_en : p.note) : '') : censusBasis(p);
+    if (note) parts.push(note);
+    return escapeText([populationRegion(key, p.scope), ...parts].join(' · ')) + censusLinks(p, hasAge);
   }
 
   const CONF_DOT = { high: '#059669', med: '#d97706', low: '#dc2626', unknown: '#94a3b8' };
@@ -2870,13 +2896,13 @@
     return ` <a href="${escapeText(url)}" title="${escapeText(tip)}" target="_blank" rel="noopener noreferrer" class="policy-source">${date} ↗</a>`;
   }
   // one policy row: label · value · confidence dot · source link
-  function polRow(label, valueHtml, f) {
+  function polRow(label, valueHtml, f, source = srcLink(f)) {
     const tc = tcx();
     if (!valueHtml) return '';
     return `<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1 border-b border-slate-100 dark:border-slate-700/50">`
       + `<span class="${tc.muted} text-xs w-24 shrink-0">${label}</span>`
       + `<div class="${tc.body} flex-1 min-w-[8rem]">${valueHtml}</div>`
-      + `${confChip(f)}${srcLink(f)}</div>`;
+      + `${confChip(f)}${source}</div>`;
   }
 
   // The records do not verify title, project delivery or the buyer's eligibility.
@@ -2928,6 +2954,29 @@
   }
 
   // ---- "why cheap" cross-reference chips ---------------------------------
+  // An entry in the same prefecture cannot put a badge on another town.
+  const resourceLabels = { area: 'resArea', part: 'resPart', forestry: 'resSector', absent: 'resAbsent' };
+  const resourceName = item => (isEn() ? item.name_en : item.name) +
+    (item.scope === 'forestry' ? ' · ' + t('resForest') : '');
+  function matchedResource(d, record) {
+    const areas = new Set([...(d.city || '').split('-'), d.dist]);
+    return record?.entries?.find(item => item.scope === 'area' ||
+      (item.scope === 'part' && areas.has(item.name)));
+  }
+  function resourceSources() {
+    return escapeText(t('resSource')) + ' ' + (CP.resourceNotices || []).map(entry =>
+      srcLink({ ...entry, as_of: entry.as_of.slice(0, 4) })).join(' · ');
+  }
+  function resourceItems(record) {
+    return record.entries.map(item =>
+      escapeText(resourceName(item)) + srcLink({ ...item, as_of: item.as_of.slice(0, 4), checked: record.checked })).join(' / ');
+  }
+  function resourceDetail(record) {
+    if (!record?.level) return '';
+    return '<b>' + escapeText(t(resourceLabels[record.level])) + '</b> · ' +
+      (resourceItems(record) || resourceSources());
+  }
+
   function whyChips(d, pol) {
     const tc = tcx();
     const chips = [];
@@ -2935,7 +2984,10 @@
     const change = populationChange(pop);
     const region = () => populationRegion(policyKeyFor(d), pop.scope);
     const chip = (txt, tone) => `<span class="inline-block rounded px-1.5 py-0.5 text-[0.65rem] font-medium" style="background:${tone};color:#fff">${txt}</span>`;
-    if (re.flag === true) chips.push(chip(t('whyResource'), '#7c3aed'));
+    const listed = matchedResource(d, re);
+    if (listed) chips.push(chip(escapeText(t('resBadge', {
+      place: resourceName(listed), year: listed.as_of.slice(0, 4),
+    })), '#7c3aed'));
     if (change != null && change <= -5)
       chips.push(chip(escapeText(t('whyShrink', { region: region(), p: Math.abs(change) })), '#0891b2'));
     if (pop.aging_65plus_pct >= 20 && /^2020(?:-|$)/.test(pop.as_of))
@@ -3006,9 +3058,9 @@
     const ur = pol.urban_renewal;
     if (ur && ur.active != null) rows.push(polRow(t('polRenewal'), `${ur.active ? t('polYes') : t('polNo')}${policyNote(ur.detail)}`, ur));
     const re = pol.resource_exhausted;
-    if (re && re.flag != null) rows.push(polRow(t('polResource'), `<b>${re.flag ? t('polYes') : t('polNo')}</b>${policyNote(re.ndrc_batch)}`, re));
+    if (re?.level) rows.push(polRow(t('polResource'), resourceDetail(re), { ...re, source_url: null }));
     const census = populationFor(d);
-    if (census) rows.push(polRow(t('polPop'), populationText(census), census.p));
+    if (census) rows.push(polRow(t('polPop'), populationText(census), census.p, ''));
     const factRows = rows.filter(Boolean);
     factsEl.innerHTML = factRows.length
       ? `<details class="rounded-lg border border-slate-200 dark:border-slate-700">`
@@ -3071,7 +3123,9 @@
     { key: 'down', lk: 'ppColDown', f: (r) => r.p.loan_policy, get: (r) => { const v = (r.p.loan_policy || {}).first_down_pct; return v != null ? v + '%' : '—'; }, sv: r => r.p.loan_policy?.first_down_pct ?? null },
     { key: 'hukou', lk: 'ppColHukou', f: (r) => r.p.hukou, get: r => policyCategory(r.p.hukou?.threshold), sv: r => r.p.hukou?.threshold ? policyCategory(r.p.hukou.threshold) : null },
     { key: 'subsidy', lk: 'ppColSubsidy', f: (r) => r.p.subsidy, get: (r) => { const s = r.p.subsidy || {}; return s.has == null ? '—' : (s.has ? (isEn() ? 'On record' : '曾有') : '—'); }, sv: (r) => { const s = r.p.subsidy || {}; return s.has === true ? 0 : null; } },
-    { key: 'resource', lk: 'ppColResource', f: (r) => r.p.resource_exhausted, get: (r) => { const x = r.p.resource_exhausted || {}; return x.flag == null ? '—' : (x.flag ? t('polYes') : t('polNo')); }, sv: (r) => { const x = r.p.resource_exhausted || {}; return x.flag === true ? 0 : x.flag === false ? 1 : null; } },
+    { key: 'resource', lk: 'ppColResource', f: r => r.p.resource_exhausted,
+      get: r => r.p.resource_exhausted?.level ? t(resourceLabels[r.p.resource_exhausted.level]) : '—',
+      sv: r => ({ area: 0, part: 1, forestry: 2, absent: 3 })[r.p.resource_exhausted?.level] ?? null },
     { key: 'pop', lk: 'ppColPop', f: r => r.p.population,
       get: r => populationDelta(populationChange(r.p.population)), sv: r => populationChange(r.p.population) },
   ];
@@ -3099,8 +3153,18 @@
       const popScope = c.key === 'pop' && f?.scope && v !== '—'
         ? ' · ' + escapeText(isEn() ? disp().displayPolicyScope(f.scope) : f.scope) : '';
       const cls = c.key === 'city' ? tc.strong + ' font-medium' : tc.body;
+      if (c.key === 'resource' && f?.level) {
+        const listing = f.entries.length ? resourceItems(f) : escapeText(v);
+        return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls}" data-resource-level="${f.level}">${listing}</td>`;
+      }
+      if (c.key === 'pop' && f && v !== '—') {
+        const detail = censusBreakdown(f);
+        return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls}">`
+          + `<details data-census="${f.basis}"><summary class="cursor-pointer">${escP(v)}${popScope}</summary>`
+          + `<div class="census-detail">${detail}</div></details></td>`;
+      }
       const area = c.key === 'down' && f?.scope && !['天津', '重庆'].includes(f.scope) ? (isEn() ? ' · Prov.' : ' · 省') : '';
-      return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls} whitespace-nowrap">${escP(v)}${area}${popScope}${v !== '—' ? srcLink(f) : ''}</td>`;
+      return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls} whitespace-nowrap">${escP(v)}${area}${v !== '—' ? srcLink(f) : ''}</td>`;
     }).join('') + '</tr>').join('');
     tbl.innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
     tbl.querySelectorAll('[data-pp-sort]').forEach(th => {
@@ -3119,7 +3183,10 @@
       sel.onchange = () => { ppState.prov = sel.value; renderPolicyCompare(); };
     }
     const note = document.getElementById('pp-compare-note');
-    if (note) note.textContent = t('ppCompareNote');
+    if (note) note.innerHTML = escapeText(t('ppCompareNote')) + '<br>' +
+      resourceSources() + ' · ' + escapeText(t('resExplain')) + '<br>' +
+      escapeText(t('censusExpand')) + ' <a href="data/census-areas.csv" class="policy-source">' +
+      escapeText(t('censusDownload')) + ' ↗</a>';
     const title = document.getElementById('pp-compare-title');
     if (title) title.textContent = t('ppCompareTitle');
   }
@@ -3443,7 +3510,7 @@
     if (env.length) rows.push(`<div class="${tc.muted} text-xs">${env.join(' · ')}</div>`);
     const census = populationFor(d);
     const summary = census && populationText(census, true);
-    if (summary) rows.push(`<div class="${tc.muted} text-xs" data-population>${summary}${srcLink(census.p)}</div>`);
+    if (summary) rows.push(`<div class="${tc.muted} text-xs" data-population>${summary}</div>`);
     if (d.daily && d.daily.curve && d.daily.curve.tmean) {
       const names = t('bandNames');
       const legend = BAND_COLORS.map((c, i) =>

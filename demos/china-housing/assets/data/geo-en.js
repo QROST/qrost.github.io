@@ -432,7 +432,7 @@ window.HOUSING_GEO_EN = {
   "红岗区": "Hong Gang District",
   "红花岗": "Hong Hua Gang",
   "绣林大道": "Xiu Lin Da Dao",
-  "绥中区": "Sui Zhong District",
+  "绥中县": "Suizhong County",
   "羊场镇": "Yang Chang Town",
   "美溪区": "Mei Xi District",
   "耀州区": "Yao Zhou District",

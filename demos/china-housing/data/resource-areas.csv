@@ -1,0 +1,70 @@
+batch,province,prefecture,listed_name,listed_name_en,scope
+1,辽宁,阜新市,阜新市,Fuxin,area
+1,黑龙江,伊春市,伊春市,Yichun,area
+1,吉林,辽源市,辽源市,Liaoyuan,area
+1,吉林,白山市,白山市,Baishan,area
+1,辽宁,盘锦市,盘锦市,Panjin,area
+1,宁夏,石嘴山市,石嘴山市,Shizuishan,area
+1,甘肃,白银市,白银市,Baiyin,area
+1,云南,红河州,个旧市,Gejiu,part
+1,河南,焦作市,焦作市,Jiaozuo,area
+1,江西,萍乡市,萍乡市,Pingxiang,area
+1,湖北,黄石市,大冶市,Daye,part
+1,黑龙江,大兴安岭地区,大兴安岭地区,Greater Khingan Prefecture,area
+2,山东,枣庄市,枣庄市,Zaozhuang,area
+2,湖北,黄石市,黄石市,Huangshi,area
+2,安徽,淮北市,淮北市,Huaibei,area
+2,安徽,铜陵市,铜陵市,Tongling,area
+2,黑龙江,七台河市,七台河市,Qitaihe,area
+2,重庆,重庆市,万盛区,Wansheng District,part
+2,辽宁,抚顺市,抚顺市,Fushun,area
+2,陕西,铜川市,铜川市,Tongchuan,area
+2,江西,景德镇市,景德镇市,Jingdezhen,area
+2,贵州,铜仁市,万山特区,Wanshan Special District,part
+2,甘肃,酒泉市,玉门市,Yumen,part
+2,湖北,潜江市,潜江市,Qianjiang,area
+2,河南,三门峡市,灵宝市,Lingbao,part
+2,广西,来宾市,合山市,Heshan,part
+2,湖南,衡阳市,耒阳市,Leiyang,part
+2,湖南,娄底市,冷水江市,Lengshuijiang,part
+2,辽宁,朝阳市,北票市,Beipiao,part
+2,吉林,吉林市,舒兰市,Shulan,part
+2,四川,广安市,华蓥市,Huaying,part
+2,吉林,长春市,九台市,Jiutai City,part
+2,湖南,郴州市,资兴市,Zixing,part
+2,湖北,荆门市,钟祥市,Zhongxiang,part
+2,山西,吕梁市,孝义市,Xiaoyi,part
+2,黑龙江,黑河市,五大连池市,Wudalianchi,forestry
+2,内蒙古,阿尔山市,阿尔山市,Arxan,forestry
+2,吉林,延边朝鲜族自治州,敦化市,Dunhua,forestry
+2,辽宁,葫芦岛市,杨家杖子开发区,Yangjiazhangzi Development Zone,part
+2,河北,承德市,鹰手营子矿区,Yingshouyingzi Mining District,part
+2,辽宁,葫芦岛市,南票区,Nanpiao District,part
+2,云南,昆明市,东川区,Dongchuan District,part
+2,辽宁,辽阳市,弓长岭区,Gongchangling District,part
+2,河北,张家口市,下花园区,Xiahuayuan District,part
+3,河南,濮阳市,濮阳市,Puyang,area
+3,重庆,重庆市,南川区,Nanchuan District,part
+3,江西,新余市,新余市,Xinyu,area
+3,黑龙江,鹤岗市,鹤岗市,Hegang,area
+3,四川,泸州市,泸州市,Luzhou,area
+3,内蒙古,乌海市,乌海市,Wuhai,area
+3,黑龙江,双鸭山市,双鸭山市,Shuangyashan,area
+3,广东,韶关市,韶关市,Shaoguan,area
+3,山东,泰安市,新泰市,Xintai,part
+3,湖北,荆州市,松滋市,Songzi,part
+3,湖南,娄底市,涟源市,Lianyuan,part
+3,山西,临汾市,霍州市,Huozhou,part
+3,湖南,衡阳市,常宁市,Changning,part
+3,河北,石家庄市,井陉矿区,Jingxing Mining District,part
+3,吉林,通化市,二道江区,Erdaojiang District,part
+3,内蒙古,包头市,石拐区,Shiguai District,part
+3,山东,淄博市,淄川区,Zichuan District,part
+3,江苏,徐州市,贾汪区,Jiawang District,part
+3,广西,贺州市,平桂管理区,Pinggui Administrative District,part
+3,甘肃,兰州市,红古区,Honggu District,part
+3,江西,赣州市,大余县,Dayu County,part
+3,陕西,渭南市,潼关县,Tongguan County,part
+3,云南,玉溪市,易门县,Yimen County,part
+3,海南,昌江县,昌江县,Changjiang County,area
+3,吉林,延边朝鲜族自治州,汪清县,Wangqing County,part

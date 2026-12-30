@@ -63,13 +63,35 @@ test('housing evidence keeps historical prices separate from dated quotes and es
   await page.locator('#pp-prov-filter').selectOption('广西');
   const row = page.locator('#pp-compare-table tr').filter({ hasText: '桂林' });
   await expect(row).toContainText('15% · 省');
-  await expect(row.locator('a')).toHaveCount(1);
+  await expect(row.locator('td').nth(2).locator('a')).toHaveCount(1);
+  const population = row.locator('[data-census]');
+  await expect(population.locator('summary')).toContainText('+3.86%');
+  await population.locator('summary').click();
+  await expect(population).toContainText('4,747,963');
+  await expect(population).toContainText('4,931,137');
+  await expect(population).toContainText('14.82%');
+  await expect(population.locator('a')).toHaveCount(3);
+  await expect(population.locator('a').first()).toHaveAttribute('href', /#page=27$/);
   if (isPhone) {
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 750 });
       for (const lang of ['zh', 'en']) {
         await page.evaluate(code => window.__setLang(code), lang);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        const viewport = page.locator('#pp-compare-scroll');
+        const detail = viewport.locator('tbody tr [data-census]').first();
+        const expander = detail.locator('summary');
+        if (!(await detail.evaluate(el => el.open))) await expander.click();
+        await viewport.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+        const bounds = await detail.evaluate(el => {
+          const row = el.closest('tr');
+          const pane = el.closest('#pp-compare-scroll').getBoundingClientRect();
+          const label = row.cells[0].getBoundingClientRect();
+          const body = el.querySelector('.census-detail').getBoundingClientRect();
+          return { left: body.left - label.right, right: pane.right - body.right };
+        });
+        expect(bounds.left).toBeGreaterThan(0);
+        expect(bounds.right).toBeGreaterThan(0);
         expect(await page.locator('#base-legend').evaluate(el => el.getBoundingClientRect().right))
           .toBeLessThanOrEqual(width);
       }
@@ -265,7 +287,7 @@ test('regional heating gates, distinct rail modes and scoped population agree ac
   await page.locator('[data-lm-tab="climate"]').click();
   const summary = page.locator('#lm-facts [data-population]');
   await expect(summary).toContainText('阿尔山市');
-  await expect(summary).toContainText('-52.7%');
+  await expect(summary).toContainText('-52.71%');
   await page.evaluate(() => window.__setLang('en'));
   await expect(summary).toContainText('Arxan City');
   await expect(summary).toContainText('2010–2020 censuses');
@@ -277,5 +299,49 @@ test('regional heating gates, distinct rail modes and scoped population agree ac
   await sourceNote.locator('summary').click();
   await expect(sourceNote.locator('[lang="zh-CN"]')).toBeVisible();
   await expect(page.locator('#lm-policy-facts')).toContainText('32,301 residents');
-  await expect(page.locator('#lm-policy-facts')).toContainText('-52.7%');
+  await expect(page.locator('#lm-policy-facts')).toContainText('-52.71%');
+});
+
+test('resource lists distinguish a named district from other towns and forest operations', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/china-housing/');
+  await page.locator('#tier1-toggle').check();
+  const inspect = async id => {
+    await page.locator('#table-search').fill('#' + id);
+    await page.locator('[data-listing-detail="' + id + '"]:visible').first().click();
+    await page.locator('[data-lm-tab="policy"]').click();
+  };
+  const chips = page.locator('#lm-policy-why');
+  await inspect(106);
+  await expect(chips).toContainText('个旧市 · 2008');
+  await page.keyboard.press('Escape');
+  await inspect(107);
+  await expect(chips).not.toContainText('资源枯竭');
+  await expect(page.locator('#lm-policy-facts')).toContainText('下辖地区列名');
+  await page.keyboard.press('Escape');
+  await inspect(322);
+  await expect(chips).toContainText('下花园区 · 2009');
+  await page.keyboard.press('Escape');
+  await inspect(326);
+  await expect(chips).not.toContainText('资源枯竭');
+  await expect(page.locator('#lm-policy-facts')).toContainText('阿尔山市 · 森工');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-pp-tab="compare"]').click();
+  const table = page.locator('#pp-compare-table');
+  await expect(table.locator('[data-resource-level]')).toHaveCount(143);
+  const shaoguan = table.locator('tr').filter({ hasText: '韶关市' });
+  await expect(shaoguan.locator('[data-resource-level] a')).toHaveAttribute('href', /id=19540/);
+  await expect(shaoguan.locator('[data-resource-level]')).toContainText('2011');
+  await expect(page.locator('#pp-compare-note a[href*="ndrc.gov.cn"]')).toHaveCount(3);
+  await expect(page.locator('#pp-compare-note a[href="data/census-areas.csv"]')).toHaveCount(1);
+  await expect(table.locator('[data-census]')).toHaveCount(143);
+  const changchun = table.locator('tr').filter({ hasText: '长春市' }).locator('[data-census="rebased"]');
+  await changchun.locator('summary').click();
+  await expect(changchun).toContainText('8,767,375');
+  await expect(changchun).toContainText('计入公主岭');
+  await expect(changchun).toContainText('+3.42%');
+  const loudi = table.locator('tr').filter({ hasText: '娄底市' });
+  await expect(loudi.locator('[data-resource-level] a')).toHaveCount(2);
+  await page.evaluate(() => window.__setLang('en'));
+  await expect(table.locator('[data-resource-level="forestry"]').first()).toContainText('forestry');
 });

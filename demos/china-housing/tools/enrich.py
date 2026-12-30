@@ -2727,6 +2727,83 @@ def regional_loan_floors():
     return out
 
 
+# Historical notices list several administrative levels. Keep the exact area
+# and industry restriction rather than assigning a whole prefecture a flag.
+RESOURCE_NOTICES = {
+    1: ("2008-03-17", "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=811"),
+    2: ("2009-03-02", "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=807"),
+    3: ("2011-11-11", "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=19540"),
+}
+RESOURCE_SUMMARY = "https://www.ndrc.gov.cn/fggz/dqzx/zyxdqzxfz/201111/t20111115_1083991.html"
+
+
+def resource_notices():
+    by_region, seen, counts = {}, set(), {1: 0, 2: 0, 3: 0}
+    path = ROOT / "data" / "resource-areas.csv"
+    with path.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            batch, scope = int(row["batch"]), row["scope"]
+            region = row["province"] + "|" + row["prefecture"]
+            identity = (row["province"], row["listed_name"])
+            if (batch not in RESOURCE_NOTICES or identity in seen or not all(row.values())
+                    or scope not in {"area", "part", "forestry"}
+                    or (scope == "area" and row["listed_name"] != row["prefecture"])
+                    or (scope == "part" and row["listed_name"] == row["prefecture"])):
+                raise ValueError(f"Invalid resource area {identity}")
+            seen.add(identity)
+            counts[batch] += 1
+            issued, url = RESOURCE_NOTICES[batch]
+            by_region.setdefault(region, []).append({
+                "batch": batch, "scope": scope, "name": row["listed_name"],
+                "name_en": row["listed_name_en"], "as_of": issued, "source_url": url,
+            })
+    if counts != {1: 12, 2: 32, 3: 25}:
+        raise ValueError("Incomplete NDRC resource lists")
+    return by_region
+
+
+def resource_record(names):
+    level = ("area" if any(item["scope"] == "area" for item in names) else
+             "part" if any(item["scope"] == "part" for item in names) else
+             "forestry" if names else "absent")
+    return {"level": level, "entries": names, "confidence": "high",
+            "checked": "2026-12-30", "as_of": names[-1]["as_of"] if names else "2011-11-15",
+            "source_url": names[-1]["source_url"] if names else RESOURCE_SUMMARY}
+
+
+def census_records():
+    """Read a matched pair of censuses. The district and base year travel together."""
+    records = {}
+    path = ROOT / "data" / "census-areas.csv"
+    with path.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            key = row["region"]
+            earlier, later = int(row["pop_2010"]), int(row["pop_2020"])
+            age = float(row["aging_65plus_pct"])
+            if (not key or key in records or key.count("|") != 1 or min(earlier, later) <= 0
+                    or not 0 < age < 100 or row["basis"] not in {"published", "reference", "delta", "rebased"}
+                    or bool(row["note"]) != bool(row["note_en"])
+                    or (row["basis"] in {"delta", "rebased"} and not row["note"])
+                    or datetime.strptime(row["checked"], "%Y-%m-%d").year < 2021):
+                raise ValueError(f"Inconsistent census row for {key}")
+            record = {
+                "as_of": "2020-11", "checked": row["checked"], "confidence": row["confidence"],
+                "pop_2010": earlier, "pop_2020": later, "aging_65plus_pct": age,
+                "change_pct": round((later / earlier - 1) * 100, 2), "basis": row["basis"],
+                "source_2010": row["source_2010"], "source_url": row["source_url"],
+                "source_age": row["source_age"],
+            }
+            for col in ("scope", "note", "note_en"):
+                if row[col]:
+                    record[col] = row[col]
+            for col in ("source_2010", "source_url", "source_age"):
+                url = row[col]
+                if not publish_policy_field("population", {**record, "source_url": url}) or url.count("#") > 1:
+                    raise ValueError(f"Missing or invalid {col} for {key}")
+            records[key] = record
+    return records
+
+
 def emit_city_policy(con):
     """Return {asOf, byPref, locIndex} for build to serialize as window.CITY_POLICY.
 
@@ -2779,7 +2856,7 @@ def emit_city_policy(con):
             loc_index[k] = hit
         elif prov in floors and city.split("-")[0] not in floors[prov][1]:
             # Only the provincial floor applies. Do not infer purchase restrictions,
-            # census, grants or other city-specific facts from nearby districts.
+            # grants or census data from nearby districts. Local census data follows below.
             pref = city.split("-")[0]
             key = f"{prov}|{pref}"
             entry = by_pref.setdefault(key, {"prefecture": pref, "locNames": [],
@@ -2788,7 +2865,16 @@ def emit_city_policy(con):
             loc_index[k] = key
         elif prov in cand_by_prov:  # mainland prov we researched, but this city didn't map
             unresolved.append(k)
-    out = {"byPref": by_pref, "locIndex": loc_index}
+    names = resource_notices()
+    census = census_records()
+    if census.keys() != by_pref.keys():
+        raise ValueError(f"Review census geography for {sorted(census.keys() ^ by_pref.keys())}")
+    for key, entry in by_pref.items():
+        entry["population"] = census[key]
+        entry["resource_exhausted"] = resource_record(names.get(key, []))
+    out = {"byPref": by_pref, "locIndex": loc_index,
+           "resourceNotices": [{"as_of": date, "source_url": url}
+                               for date, url in RESOURCE_NOTICES.values()]}
     if as_of_max:
         out["asOf"] = as_of_max
     if unresolved:

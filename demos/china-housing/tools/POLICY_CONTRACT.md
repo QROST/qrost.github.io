@@ -32,8 +32,8 @@
 | `guide_price` | field | 二手房参考/指导价 `has` + `detail` |
 | `urban_renewal` | field | 棚改/城市更新 `active` + `detail` |
 | `property_tax_pilot` | bool | 房产税试点(沪/渝) |
-| `resource_exhausted` | field | NDRC 资源枯竭城市 `flag` + `ndrc_batch` |
-| `population` | field | `pop_2020`(七普，整数人) / `pop_2010`(六普，整数人) / `change_pct` / `aging_65plus_pct` ← **补缺 fold-in** |
+| `resource_exhausted` | field | 发改委 2008、2009、2011 年三批名单。`level` 区分本级、下辖地区、行业限定与未列名，`entries` 按原名列明地区、批次与出处。县区和森工范围不得套用到全市 |
+| `population` | field | [地区表](../data/census-areas.csv)按 `province + "\|" + prefecture` 全键覆盖。两次普查按人计，七普 65 岁及以上占比按百分数记录。分别保留 `source_2010`、`source_url`、`source_age`。构建计算 `change_pct`，保留两位小数。差异见[复核记录](../docs/specs/REGIONS-2026-12.md) |
 
 `field` = `{...typed value..., source_url, as_of, confidence}`。
 
