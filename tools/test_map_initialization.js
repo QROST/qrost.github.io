@@ -99,6 +99,11 @@ function exercise(module, coarseAtStart) {
   for (const [id, chart] of Object.entries(charts)) {
     const surface = nodes[id];
     const initial = chart.calls[0].geo || chart.calls[0].series[0];
+    if (module === 'architecture-history') {
+      assert.equal(chart.calls.length, 1, id + ': attaching the gate must not redraw the chart');
+      surface._qrostGate.refresh();
+      assert.equal(chart.calls.length, 1, id + ': refreshing labels must not redraw the chart');
+    }
     assert.equal(initial.roam, !coarseAtStart, id + ': first complete render respects coarse pointer lock');
     assert.equal(surface.style.touchAction, coarse ? 'pan-y' : 'none');
     if (coarse) {
@@ -128,6 +133,13 @@ function exercise(module, coarseAtStart) {
   if (module === 'architecture-history') {
     w.ARCH_MAPS.dispose();
     render(); // Existing gate callbacks must also be safe after chart recreation.
+    for (const [id, chart] of Object.entries(charts)) {
+      assert.equal(chart.calls.length, 1, id + ': recreate with the current lock');
+      nodes[id]._qrostGate.setActive(true);
+      assert.equal((chart.options.geo || chart.options.series[0]).roam, true);
+      fireWindow('scroll');
+      assert.equal((chart.options.geo || chart.options.series[0]).roam, false);
+    }
   }
   console.log('PASS · ' + module + ' · ' + (coarseAtStart ? 'coarse' : 'fine') + ' pointer');
 }

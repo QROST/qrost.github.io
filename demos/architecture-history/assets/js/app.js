@@ -431,6 +431,8 @@
     }).join('');
 
     $('#catalog-empty').classList.toggle('hidden', rows.length !== 0);
+    // New results (including a sort or filter change) start at the first row.
+    $('.catalog-table-wrap').scrollTop = 0;
     updateSortHeaders();
   }
 
@@ -508,6 +510,10 @@
     }
     renderMapLegend(works);
     renderCoordinateList(works);
+    renderMapChart(works);
+  }
+
+  function renderMapChart(works) {
     let ok = false;
     try {
       ok = Boolean(maps && maps.renderWorld(works, {
@@ -659,6 +665,26 @@
         '<small>' + escapeHtml(label) + ' · ' + escapeHtml(note) + '</small>' +
       '</li>';
     });
+    renderLineageGraph(relations);
+  }
+
+  // Keep the full list searchable immediately. Defer graph layout and drawing
+  // until the reader approaches the graph below the catalog.
+  let lineageObserver = null;
+
+  function observeLineageGraph() {
+    if (!window.IntersectionObserver) return;
+    lineageObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      lineageObserver.disconnect();
+      lineageObserver = null;
+      renderLineageGraph(filteredLineageRelations());
+    }, { rootMargin: '400px 0px' });
+    lineageObserver.observe($('#lineage-graph'));
+  }
+
+  function renderLineageGraph(relations) {
+    if (lineageObserver) return;
     const graphRelations = relations.filter(function (relation) {
       return graphType(relation) &&
         isPersonLineageEndpoint(relation.from_id) &&
@@ -1482,6 +1508,17 @@
     renderMap();
   }
 
+  function changeCatalogPage(delta, event) {
+    state.catalogPage += delta;
+    renderCatalog();
+    $('#result-summary').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    // Keyboard and assistive activation should continue at the new records.
+    if (event.detail === 0) {
+      const list = $('.catalog-table-wrap').offsetHeight ? $('#catalog-table-body') : $('#catalog-card-list');
+      list.querySelector('[data-open-entity]')?.focus({ preventScroll: true });
+    }
+  }
+
   function wireFilters() {
     $('.coordinate-details').addEventListener('toggle', function () {
       renderCoordinateList(filteredMapWorks());
@@ -1561,14 +1598,11 @@
         renderCatalog();
       });
     });
-    $('#catalog-prev').addEventListener('click', function () {
-      if (state.catalogPage <= 1) return;
-      state.catalogPage -= 1;
-      renderCatalog();
+    $('#catalog-prev').addEventListener('click', function (event) {
+      changeCatalogPage(-1, event);
     });
-    $('#catalog-next').addEventListener('click', function () {
-      state.catalogPage += 1;
-      renderCatalog();
+    $('#catalog-next').addEventListener('click', function (event) {
+      changeCatalogPage(1, event);
     });
     document.addEventListener('keydown', function (event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -1678,11 +1712,12 @@
       });
       wireFilters();
       wireLineageFilters();
+      observeLineageGraph();
       wireDelegation();
       window.addEventListener('architecturehistory:languagechange', renderAll);
       window.addEventListener('architecturehistory:themechange', function () {
-        renderMap();
-        renderLineage();
+        renderMapChart(filteredMapWorks());
+        renderLineageGraph(filteredLineageRelations());
       });
       renderAll();
       restoreInitialHashTarget();

@@ -43,6 +43,10 @@ for (const language of ['zh', 'en']) {
     await expect(page.locator('html')).toHaveAttribute('lang', language === 'zh' ? 'zh-CN' : 'en');
     if (language === 'en') await expect(page.locator('html')).toHaveClass(/dark/);
     else await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await expect(page.locator('#lineage-list li').first()).toBeAttached();
+    // The list is already usable, but the offscreen chart has not been created.
+    await expect(page.locator('#lineage-graph canvas')).toHaveCount(0);
+    await page.locator('#lineage-graph').scrollIntoViewIfNeeded();
     await expect.poll(async () => (await graph(page)).nodes.length).toBe(countById.size);
     const initial = await graph(page);
     const original = new Map(initial.nodes.map(node => [node.id, node]));

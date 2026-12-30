@@ -28,6 +28,20 @@
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
 
+  function canRoam(gate) {
+    return gate ? gate.isInteractive() : !window.QrostTouchGate || !window.QrostTouchGate.coarsePointer();
+  }
+
+  // The gate reports its current state on attach and label refresh too.
+  // Even an unchanged setOption repaints every point or restarts the graph.
+  function onRoamChange(current, update) {
+    return function (interactive) {
+      if (interactive === current) return;
+      current = interactive;
+      update(interactive);
+    };
+  }
+
   function escapeHtml(value) {
     return String(value == null ? '' : value)
       .replaceAll('&', '&amp;')
@@ -60,6 +74,7 @@
     try {
       const chart = ensureWorld();
       if (!chart) return false;
+      const roam = canRoam(worldGate);
       const i18n = window.ARCH_I18N;
       const entitiesById = context.entitiesById || {};
       worldClick = context.onClick || worldClick;
@@ -87,15 +102,7 @@
         return {
           name: i18n.name(work),
           value: [work.coordinates.lng, work.coordinates.lat],
-          symbolSize: 11,
-          itemStyle: {
-            color: REGION_COLORS[work.region] || REGION_COLORS.unknown,
-            borderColor: cssVar('--surface-strong'),
-            borderWidth: 1.5,
-            opacity: 0.94,
-            shadowBlur: 8,
-            shadowColor: 'rgba(20, 35, 41, .22)',
-          },
+          itemStyle: { color: REGION_COLORS[work.region] || REGION_COLORS.unknown },
           entityId: work.id,
           region: work.region,
           placeName: place ? i18n.name(place) : i18n.t('unknown'),
@@ -138,7 +145,7 @@
       },
       geo: {
         map: 'architecture-world',
-        roam: worldGate ? worldGate.isInteractive() : (!window.QrostTouchGate || !window.QrostTouchGate.coarsePointer()),
+        roam: roam,
         scaleLimit: { min: 1, max: 8 },
         zoom: 1.08,
         itemStyle: {
@@ -161,7 +168,12 @@
         data: points,
         progressive: 0,
         z: 5,
-        emphasis: { scale: 1.55 },
+        symbolSize: 11,
+        itemStyle: { borderColor: cssVar('--surface-strong'), borderWidth: 1.5, opacity: 0.94 },
+        emphasis: {
+          scale: 1.55,
+          itemStyle: { shadowBlur: 8, shadowColor: 'rgba(20, 35, 41, .22)' },
+        },
       }],
       }, true);
       // The touch gate emits onChange synchronously; initialize the full chart first.
@@ -174,9 +186,9 @@
               disable: i18n.t('mapTouchDisable'),
             };
           },
-          onChange: function (interactive) {
+          onChange: onRoamChange(roam, function (interactive) {
             if (worldChart) worldChart.setOption({ geo: { roam: interactive } });
-          },
+          }),
         });
       }
       if (worldGate) { worldGate.refresh(); worldGate.syncSurface(); }
@@ -340,6 +352,7 @@
     try {
       const chart = ensureLineage();
       if (!chart) return false;
+      const roam = canRoam(lineageGate);
       const i18n = window.ARCH_I18N;
       const entitiesById = context.entitiesById || {};
       lineageClick = context.onClick || lineageClick;
@@ -420,8 +433,8 @@
         layout: 'none',
         left: '7%', right: '7%', top: '9%', bottom: '9%',
         scaleLimit: { min: .6, max: 16 },
-        roam: lineageGate ? lineageGate.isInteractive() : (!window.QrostTouchGate || !window.QrostTouchGate.coarsePointer()),
-        draggable: lineageGate ? lineageGate.isInteractive() : (!window.QrostTouchGate || !window.QrostTouchGate.coarsePointer()),
+        roam: roam,
+        draggable: roam,
         data: nodes,
         links: links,
         edgeSymbol: ['none', 'arrow'],
@@ -455,11 +468,11 @@
               disable: i18n.t('graphTouchDisable'),
             };
           },
-          onChange: function (interactive) {
+          onChange: onRoamChange(roam, function (interactive) {
             if (lineageChart) {
               lineageChart.setOption({ series: [{ roam: interactive, draggable: interactive }] });
             }
-          },
+          }),
         });
       }
       if (lineageGate) { lineageGate.refresh(); lineageGate.syncSurface(); }
@@ -504,7 +517,8 @@
     if (!event.persisted) dispose();
   }
 
-  window.addEventListener('resize', scheduleResize);
+  // Attached gates already resize their charts on viewport changes.
+  if (!window.QrostTouchGate) window.addEventListener('resize', scheduleResize);
   window.addEventListener('pagehide', handlePageHide);
 
   window.ARCH_MAPS = {
