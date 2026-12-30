@@ -115,7 +115,7 @@ rankChart.style = {};
 ids['rank-chart'] = rankChart;
 run('assets/js/touch-gate.js');
 sandbox.QrostTouchGate = sandbox.window.QrostTouchGate;
-['assets/data/listings.js', 'assets/data/offers.js', 'assets/data/policy.js', 'assets/data/china-geo.js', 'assets/data/enriched.js', 'assets/data/hazards.js', 'assets/data/field.js', 'assets/data/loc-pinyin.js', 'assets/data/geo-en.js', 'assets/js/i18n.js', 'assets/js/app.js'].forEach(run);
+['assets/data/listings.js', 'assets/data/offers.js', 'assets/data/policy.js', 'assets/data/china-geo.js', 'assets/data/enriched.js', 'assets/data/hazards.js', 'assets/data/field.js', 'assets/data/loc-pinyin.js', 'assets/data/geo-en.js', 'assets/js/i18n.js', 'assets/data/market.js', 'assets/js/market.js', 'assets/js/app.js'].forEach(run);
 const zhRe = /[\u4e00-\u9fff]/;
 
 function clickListingRow(id) {
@@ -203,8 +203,22 @@ setTimeout(() => {
       byId[id][yieldCol] === '' && byId[id][head.indexOf('售价÷年租(年)')] === ''));
     T('CSV separates original and index-only prices', byId[4][head.indexOf('最新补充报价证据')] === '公开索引'
       && byId[379][head.indexOf('最新补充报价证据')] === '原页'
-      && rows.reduce((n, row) => n + Number(row[head.indexOf('带日期补充报价数')]), 0) === 420);
+      && rows.reduce((n, row) => n + Number(row[head.indexOf('带日期补充报价数')]), 0) === 646);
     const get = (id, key) => byId[id][head.indexOf(key)];
+    const rentIds = Object.keys(w.HOUSING_MARKET.rents);
+    T('Rental counts, dates, amounts, unit rates and URLs survive CSV export',
+      rows.every(([id]) => {
+        const rents = w.HOUSING_MARKET.rents[id] || [];
+        const x = rents[0];
+        if (+get(id, '带日期整租数') !== rents.length) return false;
+        if (!x) return !get(id, '整租出处') && !get(id, '整租月租(人民币 CNY/月)');
+        return get(id, '最近整租日期') === x.observed && +get(id, '整租月租(人民币 CNY/月)') === x.rent
+          && +get(id, '整租面积(㎡)') === x.area && get(id, '整租出处') === x.sourceUrl
+          && get(id, '整租单价(人民币 CNY/㎡·月)') === (x.rent / x.area).toFixed(2)
+          && get(id, '整租证据') === (x.evidence === 'page' ? '原页' : '公开索引');
+      }) && rentIds.length > 0 && rentIds.every(id => byId[id]));
+    T('Observed rents never replace an unverified rent or introduce a derived yield', rentIds
+      .filter(id => get(id, '月租(人民币 CNY/月)') === '').every(id => byId[id][yieldCol] === ''));
     const nearest = (...vals) => {
       const ds = vals.filter(Number.isFinite);
       return ds.length ? String(Math.min(...ds)) : '';

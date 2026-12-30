@@ -37,6 +37,7 @@ import unicodedata
 from pathlib import Path
 
 import enrich  # sibling module (tools/enrich.py) — build-time data enrichment
+import market
 import gridfield  # sibling module (tools/gridfield.py) — gridded climate/elevation field
 
 # ---------------------------------------------------------------------------
@@ -50,6 +51,7 @@ HAZ_PATH = ROOT / "assets" / "data" / "hazards.js"
 POLICY_PATH = ROOT / "assets" / "data" / "policy.js"
 OFFERS_PATH = ROOT / "assets" / "data" / "offers.js"
 DATED_OFFERS_PATH = ROOT / "data" / "dated-offers.csv"
+HELD_OFFERS_PATH = ROOT / "data" / "held-offers.csv"
 FIELD_PATH = ROOT / "assets" / "data" / "field.js"
 FIELD_HI_PATH = ROOT / "assets" / "data" / "field_hi.js"
 FIELD_HI_DIR = ROOT / "assets" / "data"
@@ -278,7 +280,7 @@ OFFERS_HEADER = '''/**
  * stays the canonical/representative offer; these show in the detail modal. Every
  * offer carries sourceUrl (cite-or-omit). unitPrice is derived (priceWan*1e4/area).
  *   window.HOUSING_OFFERS = {"<listing_id>": [{area, priceWan, unitPrice, rent,
- *     layout, orientation, floorNote, updated, sourceUrl, note, published?, checked?, evidence?}, …]}
+ *     layout, orientation, floorNote, updated, sourceUrl, note, published?, checked?, evidence?, project?}, …]}
  */
 '''
 
@@ -288,13 +290,27 @@ def render_dated_offers(offers: dict) -> str:
     import io
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
-    writer.writerow(("listing_id", "published", "area", "priceWan", "source_url", "checked", "evidence"))
+    writer.writerow(("listing_id", "published", "area", "priceWan", "source_url", "checked", "evidence", "project"))
     for lid, group in sorted(offers.items(), key=lambda pair: int(pair[0])):
         for record in sorted(group, key=lambda o: (o.get("published", ""), o["sourceUrl"])):
             if not record.get("published"):
                 continue
             writer.writerow((lid, record["published"], record["area"], record["priceWan"],
-                             record["sourceUrl"], record["checked"], record["evidence"]))
+                             record["sourceUrl"], record["checked"], record["evidence"], record.get("project", "")))
+    return out.getvalue()
+
+
+def render_held_offers(con) -> str:
+    """Audit trail only. These records never contribute to the displayed data."""
+    import io
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(("listing_id", "published", "area", "priceWan", "source_url",
+                     "checked", "evidence", "hold_reason"))
+    for r in con.execute(
+            "SELECT listing_id, published, area, priceWan, source_url, checked, evidence, "
+            "hold_reason FROM listing_offers WHERE hold_reason IS NOT NULL ORDER BY listing_id,id"):
+        writer.writerow(tuple(r))
     return out.getvalue()
 
 
@@ -584,6 +600,9 @@ def cmd_build(args):
     DATED_OFFERS_PATH.write_text(render_dated_offers(offers), encoding="utf-8")
     print(f"✓ offers: {sum(len(v) for v in offers.values())} price point(s) across "
           f"{len(offers)} listing(s) → {OFFERS_PATH.relative_to(ROOT)}")
+    HELD_OFFERS_PATH.write_text(render_held_offers(con), encoding="utf-8")
+    market.OUTPUT.write_text(market.render(market.build()), encoding="utf-8")
+    print("✓ recent entire-home rentals, city comparisons and monthly means")
     # emit gridded climate/elevation fields — coarse (1°) + fine (0.25° zoom LOD)
     log = lambda m: print("   " + m)
     field = gridfield.emit_field(log, step=gridfield.STEP_COARSE)

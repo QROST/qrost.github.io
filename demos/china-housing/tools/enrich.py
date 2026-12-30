@@ -266,7 +266,7 @@ def migrate(con):
       CREATE INDEX IF NOT EXISTS idx_listing_offers_lid ON listing_offers(listing_id);
     """)
     offer_cols = {r[1] for r in con.execute("PRAGMA table_info(listing_offers)")}
-    for field in ("published", "checked", "evidence"):
+    for field in ("published", "checked", "evidence", "project", "hold_reason"):
         if field not in offer_cols:
             con.execute(f"ALTER TABLE listing_offers ADD COLUMN {field} TEXT")
     poicols = {r[1] for r in con.execute("PRAGMA table_info(poi)")}
@@ -2092,7 +2092,8 @@ def merge_offers(con, findings, log, *, dry_run=False):
     """Fold multiple price offers into listing_offers, grouped by listing.
 
     finding = {id|listing_id|loc, area, priceWan, rent?, layout?, orientation?,
-               floor_note?, updated?, source_url, note?}. cite-or-omit: a row WITHOUT
+               floor_note?, updated?, source_url, note?, published?, checked?, evidence?,
+               project?, hold_reason?}. cite-or-omit: a row WITHOUT
       a non-empty source_url is rejected. area>0 and priceWan>0 required (unit_price
       is derived at emit). Re-import is idempotent PER LISTING: the first finding seen
       for a listing CLEARS that listing's existing offers, then all findings for it are
@@ -2133,14 +2134,16 @@ def merge_offers(con, findings, log, *, dry_run=False):
         if not dry_run:
             con.execute(
                 "INSERT INTO listing_offers (listing_id, area, priceWan, rent, layout, "
-                "orientation, floor_note, updated, source_url, note, published, checked, evidence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "orientation, floor_note, updated, source_url, note, published, checked, evidence, "
+                "project, hold_reason) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (lid, round(area, 2), round(price, 2), rent,
                  (f.get("layout") or "").strip() or None,
                  (f.get("orientation") or "").strip() or None,
                  (f.get("floor_note") or "").strip() or None,
                  (f.get("updated") or "").strip() or None,
                  src, (f.get("note") or "").strip() or None,
-                 f.get("published") or None, f.get("checked") or None, f.get("evidence") or None))
+                 f.get("published") or None, f.get("checked") or None, f.get("evidence") or None,
+                 (f.get("project") or "").strip() or None, (f.get("hold_reason") or "").strip() or None))
         rep["inserted"] += 1
     rep["listings"] = len(seen_listings)
     if not dry_run:
@@ -2153,9 +2156,14 @@ def emit_offers(con):
     layout, orientation, floorNote, updated, sourceUrl, note}, … ]}. Offers per listing
     sorted by unit_price asc (cheapest 单价 first). unit_price derived here."""
     try:
+        # Keep flagged ads in SQLite for review, outside every public price view.
+        cols = {r[1] for r in con.execute("PRAGMA table_info(listing_offers)")}
+        project = "project" if "project" in cols else "NULL AS project"
+        valid = " WHERE hold_reason IS NULL" if "hold_reason" in cols else ""
         rows = con.execute(
             "SELECT listing_id, area, priceWan, rent, layout, orientation, floor_note, "
-            "updated, source_url, note, published, checked, evidence FROM listing_offers").fetchall()
+            "updated, source_url, note, published, checked, evidence, " + project +
+            " FROM listing_offers" + valid).fetchall()
     except sqlite3.OperationalError as exc:
         if "no such table" in str(exc):
             return {}
@@ -2170,6 +2178,7 @@ def emit_offers(con):
             "floorNote": r["floor_note"], "updated": r["updated"],
             "sourceUrl": r["source_url"], "note": r["note"],
             **({"evidence": r["evidence"]} if r["evidence"] else {}),
+            **({"project": r["project"]} if r["project"] else {}),
             **({"published": r["published"]} if r["published"] else {}),
             **({"checked": r["checked"]} if r["checked"] else {}),
         })

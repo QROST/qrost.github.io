@@ -50,7 +50,7 @@
     </script>
 
     <!-- ② Locally compiled Tailwind utilities (committed for deterministic GitHub Pages rendering) -->
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=3f28b65576">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=b495e6e9ef">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Leaflet — only used inside the per-listing satellite / vicinity modal -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -403,6 +403,7 @@
                 </button>
                 <div id="section-links" class="nav-links flex items-center gap-3 md:gap-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400 overflow-x-auto">
                     <a href="#geo" id="nav-geo" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">宜居地图</a>
+                    <a href="#market" id="nav-market" class="hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap">租售挂牌</a>
                     <a href="#rankings" id="nav-rankings" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">排行</a>
                     <a href="#overview" id="nav-overview" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">便宜×宜居</a>
                     <a href="#table" id="nav-table" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">数据表</a>
@@ -443,6 +444,7 @@
             <div>
                 <p id="hero-eyebrow">住房样本 · 价格与宜居度</p>
                 <h1 id="hero-title">哪里既宜居，又便宜？</h1>
+                <a id="market-shortcut" href="#market" hidden></a>
             </div>
             <div class="housing-scope">
                 <div class="scope-controls">
@@ -481,6 +483,8 @@
                         <span id="dim-overlay-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">点·叠加维度</span>
                         <button data-dim="unitPrice" class="dim-tab"></button>
                         <button data-dim="priceWan" class="dim-tab"></button>
+                        <button data-dim="recentSale" class="dim-tab"></button>
+                        <button data-dim="recentRent" class="dim-tab"></button>
                         <button data-dim="tempRange" class="dim-tab"></button>
                         <button data-dim="janTemp" class="dim-tab"></button>
                         <button data-dim="julTemp" class="dim-tab"></button>
@@ -518,6 +522,8 @@
                     style="min-height: 240px;"></div>
             </div>
         </section>
+
+        <section id="market" class="scroll-mt-20" aria-labelledby="market-title" hidden></section>
 
         <!-- Rankings -->
         <section id="rankings" class="scroll-mt-20">
@@ -567,6 +573,8 @@
             <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span id="filter-chips-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">条件筛选</span>
                 <button data-filter="hasSource" class="filter-chip"></button>
+                <button data-filter="sale90" class="filter-chip"></button>
+                <button data-filter="rent90" class="filter-chip"></button>
                 <button data-filter="budget30" class="filter-chip"></button>
                 <button data-filter="unit5000" class="filter-chip"></button>
                 <button data-filter="age20" class="filter-chip"></button>
@@ -877,6 +885,7 @@
                 </div>
                 <div id="lm-provenance" class="sample-provenance"></div>
                 <!-- 同项目补充报价 — populated from window.HOUSING_OFFERS by app.js -->
+                <div id="lm-rents" hidden></div>
                 <div id="lm-offers" class="hidden px-5 pt-3"></div>
                 <div class="flex gap-1.5 px-5 pt-3">
                     <button data-lm-tab="sat" class="lm-tab"></button>
@@ -948,7 +957,7 @@
     <script src="assets/data/hazards.js?v=d012a847f1"></script>
     <script src="assets/data/policy.js?v=d42fca0b0b"></script>
     <!-- Multiple price offers per listing (补充报价) — tools/manage.py import-offers → build -->
-    <script src="assets/data/offers.js?v=961a4d1967"></script>
+    <script src="assets/data/offers.js?v=a9b75320ec"></script>
     <!-- Gridded climate/elevation basemap field — isotherms / rainfall / DEM (tools/manage.py field → build) -->
     <script src="assets/data/field.js?v=9616ef1a3e"></script>
     <script src="assets/data/loc-pinyin.js?v=3e643d0b40"></script>
@@ -964,9 +973,11 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"
         onerror="window.HOUSING_LEAFLET_FAILED=true"></script>
+    <script src="assets/data/market.js?v=659f89a7f8"></script>
+    <script src="assets/js/market.js?v=6e3bf6febd"></script>
     <script src="assets/data/nbs-index.js?v=d2f7637f6d"></script>
     <script src="assets/js/nbs-index.js?v=72daf1f3b8"></script>
-    <script src="assets/js/app.js?v=ad62dcef68"></script>
+    <script src="assets/js/app.js?v=cc7bc69085"></script>
 
 </body>
 

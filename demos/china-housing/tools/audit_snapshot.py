@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 import enrich
 import manage
+import market
 
 REVIEWED = date(2026, 12, 30)
 
@@ -57,6 +58,42 @@ def hospital_import_check():
         rows = sample.execute("SELECT name,dist_km FROM poi ORDER BY category").fetchall()
         require([tuple(row) for row in rows] == [("Local", 1.1), ("Other", 2.2)],
                 "Imported hospital and general map pin must stay independent")
+
+
+def audit_rents(listings):
+    snapshot = market.build()
+    require(market.CHECKED == REVIEWED, "Mismatched dates for rents and sale offers")
+    same(market.OUTPUT, market.render(snapshot))
+    sites = snapshot["sites"]
+    require(len(sites) == 13 and any(s["anchor"] == 249 and s["other"] == 71 for s in sites),
+            "Recheck shared map reference points")
+    rents = snapshot["rents"]
+    ads = [r for group in rents.values() for r in group]
+    require((len(ads), len(rents), sum(r["evidence"] == "page" for r in ads)) ==
+            (579, 178, 129), "Rental coverage changed")
+    require(all(all(a["observed"] >= b["observed"] for a, b in zip(group, group[1:]))
+                for group in rents.values()), "Rental ads must be newest first")
+    # Check rejection of malformed observations, duplicate URLs with different
+    # query parameters and repeated price/area pairs.
+    rows = market.rows("dated-rents.csv")
+    sample = next(r for r in rows if "m.fang.com/zf/" in r["source_url"])
+    indexed = {str(r["id"]): r for r in listings}
+    bad = [
+        [dict(sample, area="0")], [dict(sample, rent="nan")],
+        [dict(sample, checked="2025-01-01")], [dict(sample, date_type="crawl")],
+        [dict(sample, evidence="estimate")], [dict(sample, listing_id="99999")],
+        [dict(sample, source_url="https://m.fang.com/zf/sh/")],
+        [sample, dict(sample, area="99.91", source_url=sample["source_url"].split("?")[0] + "?source_page=7")],
+        [sample, dict(sample, source_url="https://m.fang.com/zf/test/3_12345678.html")],
+    ]
+    for case in bad:
+        try:
+            market.validated_rents(case, indexed)
+        except ValueError:
+            continue
+        raise ValueError("Rental validator accepted an invalid fixture")
+    print(f"{len(ads)} dated rental asks • {len(rents)} samples • "
+          f"{snapshot['month']} resale/rent benchmarks and 12 months of observations")
 
 
 def audit(db):
@@ -211,15 +248,34 @@ def audit(db):
             if o.get("checked") or o.get("published"):
                 day, checked = date.fromisoformat(o["published"]), date.fromisoformat(o["checked"])
                 require(day <= checked <= REVIEWED, f"Publication date or review date for {key}")
+                require((o.get("project") or "").strip(), f"Missing quoted project for {key}")
                 require(url not in seen, f"Duplicate individual quote {url}")
                 seen.add(url)
                 evidence[o['evidence']] += 1
                 dated.append((key, day))
             else:
                 require(not o.get("evidence"), "Undated record cannot be a checked offer")
-    require(evidence == {"page": 234, "index": 186}, "Evidence coverage changed")
+    same(manage.HELD_OFFERS_PATH, manage.render_held_offers(db))
+    held = db.execute("SELECT id, source_url, hold_reason FROM listing_offers "
+                      "WHERE hold_reason IS NOT NULL").fetchall()
+    require(len(held) == 31 and all(r["hold_reason"].strip() for r in held),
+            "Missing review note for an excluded record")
+    require(not seen.intersection(r["source_url"] for r in held), "Excluded sale leaked into public offers")
+    require({129, 130, 134, 181, 268, 348}.issubset({r["id"] for r in held}), "Recheck conflicting ads")
+    require(any(x["sourceUrl"].endswith("8_1017119244.html") and x["priceWan"] == 22
+                and x["area"] == 51.95 and x["evidence"] == "page" for x in offers["393"]),
+            "Current original page takes precedence over the old indexed amount")
+    require(len({url.split("?")[0] for url in seen}) == len(seen), "Repeated sale URL")
+    require(len({(k, x["area"], x["priceWan"]) for k, group in offers.items()
+                 for x in group if x.get("published")}) == len(dated), "Duplicate price and area")
+    require(len({(indexed[int(k)]["prov"], indexed[int(k)]["city"].split("-")[0],
+                  x["project"], x["priceWan"], x["area"])
+                 for k, group in offers.items() for x in group if x.get("published")}) == len(dated),
+            "Repeated sale price and area for one named project across samples")
+    audit_rents(rows)
+    require(evidence == {"page": 329, "index": 317}, "Evidence coverage changed")
     total = sum(map(len, offers.values()))
-    require((total, len(offers), len(dated), len({k for k, _ in dated})) == (468, 195, 420, 193),
+    require((total, len(offers), len(dated), len({k for k, _ in dated})) == (694, 206, 646, 205),
             "Quote coverage changed")
     print(f"{total} supplemental asks • {len(dated)} dated, {total - len(dated)} archived • "
           f"latest post {max(d for _, d in dated)}")

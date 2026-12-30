@@ -1,0 +1,32 @@
+listing_id,published,area,priceWan,source_url,checked,evidence,hold_reason
+16,2026-12-02,78.0,9.98,https://yanbian.anjuke.com/prop/view/A7628458078,2026-12-30,index,标题出现 3.98，标价 9.98 万，数字含义不明确
+16,2026-11-24,59.0,13.8,https://yanbian.anjuke.com/prop/view/A7621075614,2026-12-30,index,标题出现 7.8，标价 13.8 万，数字含义不明确
+19,2026-11-10,55.0,17.4,https://yanbian.anjuke.com/prop/view/A7607320020,2026-12-30,index,房源介绍写 17.5 万，标价 17.4 万
+52,2026-11-21,135.0,23.8,https://chuzhou.anjuke.com/prop/view/A7618005164,2026-12-30,index,标题全款 19.8 未标单位，标价 23.8 万
+68,2026-12-14,50.0,23.0,https://m.fang.com/esf/huizhou/3_513284000.html,2026-12-30,page,标题写 19 万，标价 23 万
+131,2026-08-18,96.0,44.9,https://maoming.anjuke.com/prop/view/A7526296732,2026-12-30,index,标题标注一手房，页面分类为二手房
+141,2026-03-07,88.28,34.0,https://m.fang.com/esf/nb/16_5461622.html,2026-12-30,page,标题写 33 万，标价 34 万
+149,2026-06-12,77.43,55.0,https://m.fang.com/esf/tj/3_265302388.html,2026-12-30,page,标题写 53 万，标价 55 万
+150,2026-11-04,31.0,3.6,https://weihai.anjuke.com/prop/view/A7601591115,2026-12-30,index,标题全款 2.98 万，标价 3.6 万
+154,2026-06-13,34.3,30.0,https://m.fang.com/esf/lf/16_5193291.html,2026-12-30,page,标题写 80 万，标价 30 万
+189,2026-11-25,56.0,12.8,https://rizhao.anjuke.com/prop/view/A7621701350,2026-12-30,index,标题 90 未标单位，登记面积 56 ㎡
+197,2026-08-06,86.0,21.8,https://m.fang.com/esf/weihai/8_1023449216.html,2026-12-30,page,标题写 24 万，标价 21.8 万
+243,2025-10-09,57.62,19.0,https://m.fang.com/esf/yangjiang/16_5439955.html,2026-12-30,page,标题写 22 万，标价 19 万
+244,2025-07-12,58.9,22.0,https://m.fang.com/esf/yangjiang/16_5418380.html,2026-12-30,page,标题写 25 万，标价 22 万
+249,2026-11-16,50.29,23.0,https://m.fang.com/esf/yangjiang/16_5449867.html,2026-12-30,page,标题写 37.18 ㎡、35 万，详情为 50.29 ㎡、23 万
+256,2026-07-26,120.49,38.0,https://maoming.anjuke.com/prop/view/A7507054541,2026-12-30,index,房源介绍写 38.8 万，标价 38 万
+275,2025-12-07,50.0,14.98,https://m.fang.com/esf/hz/3_265754921.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+287,2026-09-05,73.65,36.5,https://m.fang.com/esf/ly/3_511825015.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+339,2026-06-06,550.0,6800.0,https://m.fang.com/esf/gz/3_264915733.html,2026-12-30,page,本次复核跳转，无法从该链接重现原房源
+365,2026-09-22,79.0,29.8,https://m.fang.com/esf/guilin/16_5479911.html,2026-12-30,page,本次复核跳转，无法从该链接重现原房源
+366,2026-08-04,139.0,80.0,https://beihai.anjuke.com/prop/view/A7514142930,2026-12-30,index,标题为四季海岸，登记小区为恒大御景半岛
+370,2026-01-09,140.96,56.0,https://m.fang.com/esf/xz/16_5451516.html,2026-12-30,page,标题写 68 万，标价 56 万
+370,2026-01-15,127.52,65.0,https://m.fang.com/esf/xz/8_1018375700.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+370,2026-03-01,112.76,45.0,https://m.fang.com/esf/xz/8_1018719160.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+372,2026-09-20,141.25,85.0,https://m.fang.com/esf/st/3_512054959.html,2026-12-30,page,标题单价 6200 元/㎡，标价除以面积约 6018 元/㎡
+374,2026-11-12,137.0,78.0,https://qingyuan.anjuke.com/prop/view/A7609376221,2026-12-30,index,房源介绍写 142 ㎡，结构化面积 137 ㎡
+378,2026-01-18,78.35,29.0,https://m.fang.com/esf/fangchenggang/8_1017742614.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+380,2026-10-06,129.0,57.8,https://guilin.anjuke.com/prop/view/A7574389466,2026-12-30,index,房源介绍 107.22 ㎡、33.8 万，标注 129 ㎡、57.8 万
+392,2026-11-08,75.0,42.0,https://m.fang.com/esf/huizhou/3_512758575.html,2026-12-30,index,本次复核跳转，无法从该链接重现原房源
+399,2026-07-17,97.0,63.8,https://m.fang.com/esf/huizhou/3_511017546.html,2026-12-30,page,标题写 41 万全包，标价 63.8 万
+400,2026-07-08,45.87,23.5,https://m.fang.com/esf/huizhou/3_510888441.html,2026-12-30,page,本次复核跳转，无法从该链接重现原房源

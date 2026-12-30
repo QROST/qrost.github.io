@@ -18,10 +18,10 @@ test('housing evidence keeps historical prices separate from dated quotes and es
   await expect(page.locator('#hero-count')).toHaveText('249 / 392 套');
   await expect(page.locator('#hero-disclaimer')).toContainText('2024-06 – 2026-06');
   await page.locator('[data-filter="hasSource"]').click();
-  await expect(page.locator('#table-count')).toContainText('59 / 249');
+  await expect(page.locator('#table-count')).toContainText('61 / 249');
   await page.locator('#tier1-toggle').check();
   await expect(page.locator('#hero-count')).toHaveText('392 / 392 套');
-  await expect(page.locator('#source-rollup')).toContainText('420 · 最新 2026-12-30 · 原页 234 · 公开索引 186');
+  await expect(page.locator('#source-rollup')).toContainText('646 · 最新 2026-12-30 · 原页 329 · 公开索引 317');
   await expect(page.locator('#source-rollup a')).toHaveAttribute('href', 'data/dated-offers.csv');
   await pick(379);
   await expect(page.locator('#lm-sub')).toContainText('65万');

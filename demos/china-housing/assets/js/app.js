@@ -755,8 +755,8 @@
     const cards = [
       { label: t('kpiListings'), value: vd.length, unit: t('kpiUnit'), sub: t('kpiListingsSub') },
       { label: t('kpiProvinces'), value: provinces.size, unit: t('kpiProvUnit'), sub: t('kpiProvincesSub') },
-      { label: t('kpiCheapest'), value: fmtWanD(cheapest), sub: cityLabel(cheapest) },
-      { label: t('kpiMedianUnit'), value: isEn() ? fmtUnit(medUnit) : fmtInt(medUnit), unit: isEn() ? '' : '元/㎡', sub: t('kpiMedianUnitSub') },
+      { label: isEn() ? 'Lowest archived total' : '原样本最低总价', value: fmtWanD(cheapest), sub: cityLabel(cheapest) },
+      { label: isEn() ? 'Median archived price' : '原样本单价中位数', value: isEn() ? fmtUnit(medUnit) : fmtInt(medUnit), unit: isEn() ? '' : '元/㎡', sub: t('kpiMedianUnitSub') },
       { label: t('kpiSteady'), value: steadiest ? fmtSwing(steadiest.tempRange) : '—', unit: '', sub: steadiest ? `${cityLabel(steadiest)} · ${trCl(steadiest.climateType) || ''}` : '—' },
       { label: t('kpiComfortMax'), value: mostComfort ? comfortScore(mostComfort) + t('daySuffix') : '—', sub: mostComfort ? `${cityLabel(mostComfort)} · ${t('kpiComfortMaxSub')}` : '—' },
     ];
@@ -834,7 +834,7 @@
               label: (it) => {
                 const d = it.raw.d;
                 return [
-                  `${isEn() ? 'Total' : '总价'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${isEn() ? 'Unit' : '单价'} ${fmtUnit(d.unitPrice)}`,
+                  `${isEn() ? 'Archived' : '原样本'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${isEn() ? 'Unit' : '单价'} ${fmtUnit(d.unitPrice)}`,
                   `${trCl(d.climateType) || '—'} · ${t('swingLabel')} ${fmtSwing(d.tempRange)} · ${t('comfortLabel')} ${comfortRangeOf(d)} · ${t('extremeLabel')} ${extremeRangeOf(d)}`,
                   `${isEn() ? 'Jan' : '1月'} ${fmtTemp(d.janTemp)} · ${isEn() ? 'Jul' : '7月'} ${fmtTemp(d.julTemp)} · ${isEn() ? 'Elev' : '海拔'} ${fmtElev(d.elevation)}`,
                 ];
@@ -1192,7 +1192,27 @@
   // (暴雨/洪涝/干旱) 那样近乎处处年年。地图按这几类着色，才用得满 FREQ_COLOR 全色域、
   // 显出地理差异；表格 / 弹窗仍列全部灾害。
   const GEO_HAZ = new Set(['地震', '台风', '台风外围', '海岸增水', '地质灾害', '滑坡', '泥石流', '崩塌']);
+  // In a recent layer both area and price must come from the same ad.
+  function recentLayer(rental) {
+    const ask = d => {
+      const x = rental ? rentsFor(d)[0] : datedOffers(d)[0];
+      return x && (x.observed || x.published) >= window.HousingMarket?.cutoff ? x : null;
+    };
+    const total = o => rental ? o.rent : o.priceWan * 10000;
+    return {
+      ask, rental,
+      labels: rental ? ['90 天 · 整租', '90d · Rent'] : ['90 天 · 出售', '90d · Sale'],
+      amount(d) { const x = ask(d); return x && total(x); },
+      get(d) { const x = ask(d); return x && total(x) / x.area; },
+      fmt: v => '¥' + v.toLocaleString('en-US', { maximumFractionDigits: rental ? 2 : 0 }) +
+        (rental ? (isEn() ? '/m²/mo' : '/㎡·月') : (isEn() ? '/m²' : '/㎡')),
+      ramp: 'cheapGood', textKeys: ['mapExpensive', 'mapCheaper'],
+    };
+  }
   const MAP_DIMS = {
+    ...(window.HousingMarket && {
+      recentSale: recentLayer(false), recentRent: recentLayer(true),
+    }),
     tempRange: { labelKey: 'dimTempRange', get: (d) => d.tempRange, fmt: fmtSwing, ramp: 'range', textKeys: ['mapSwingLarge', 'mapSwingSteady'] },
     unitPrice: { labelKey: 'dimUnitPrice', get: (d) => d.unitPrice, fmt: (v) => fmtUnit(v), ramp: 'cheapGood', textKeys: ['mapExpensive', 'mapCheaper'] },
     priceWan: { labelKey: 'dimPriceWan', get: (d) => d.priceYuan / 10000, fmt: (v) => (I18N().formatCnyYuan ? I18N().formatCnyYuan(v * 10000) : fmtWan(v)), ramp: 'cheapGood', textKeys: ['mapExpensive', 'mapCheaper'] },
@@ -1219,7 +1239,8 @@
   };
   const mapDim = (k) => {
     const d = MAP_DIMS[k] || MAP_DIMS.tempRange;
-    return { ...d, label: t(d.labelKey), text: (d.textKeys || []).map((tk) => t(tk)) };
+    const label = d.labels ? d.labels[isEn() ? 1 : 0] : t(d.labelKey);
+    return { ...d, label, text: (d.textKeys || []).map((tk) => t(tk)) };
   };
   let dimKey = 'unitPrice';
   let echartsMap = null, mapReady = false, baseGeoOpt = null;
@@ -1350,10 +1371,9 @@
     return mix(hexRgb(cs[i]), hexRgb(cs[i + 1]), f);
   };
 
-  // Size always encodes total asking price, independently of the colour layer.
-  // Interpolate area with a readable minimum; compute the range once per render.
-  function mapPriceDomain(listings) {
-    const prices = listings.map((d) => d.priceYuan).filter((p) => Number.isFinite(p) && p > 0);
+  // A recent layer sizes each dot by the total of its own sale or rental ad.
+  function mapPriceDomain(listings, dim) {
+    const prices = listings.map(dim.amount || (d => d.priceYuan)).filter(p => Number.isFinite(p) && p > 0);
     if (!prices.length) return null;
     return { min: Math.min(...prices), max: Math.max(...prices), compact: narrowMap() };
   }
@@ -1366,16 +1386,21 @@
     return Math.sqrt(small ** 2 + fraction * (large ** 2 - small ** 2));
   }
 
-  function renderMapSizeLegend(domain) {
+  function renderMapSizeLegend(domain, dim) {
     const legend = document.getElementById('map-size-legend');
     if (!legend) return;
     if (!domain) { legend.hidden = true; return; }
     legend.hidden = false;
     const { min, max } = domain;
     const samples = min === max ? [min] : [min, (min + max) / 2, max];
-    legend.innerHTML = `<span>${t('mapSizeLabel')}</span>` + samples.map((price) =>
-      `<span class="map-size-sample" data-price-yuan="${price}"><i aria-hidden="true" style="width:${dotSizeOf(price, domain)}px;height:${dotSizeOf(price, domain)}px"></i>${disp().formatCnyYuan(price)}</span>`
-    ).join('') + `<span class="map-size-note">${t('mapSizeNote')}</span>`;
+    const label = dim.ask ? (dim.rental
+      ? (isEn() ? 'Size · Monthly rent' : '标记大小 · 整租月租')
+      : (isEn() ? 'Size · Asking price' : '标记大小 · 挂牌总价')) : t('mapSizeLabel');
+    const amount = v => dim.ask ? '¥' + v.toLocaleString('en-US', {maximumFractionDigits: 0}) : disp().formatCnyYuan(v);
+    const note = dim.ask ? (isEn() ? 'Colour · Per m² in CNY' : '颜色 · 每平方米价格，单位为人民币') : t('mapSizeNote');
+    legend.innerHTML = `<span>${label}</span>` + samples.map((price) =>
+      `<span class="map-size-sample" data-price-yuan="${price}"><i aria-hidden="true" style="width:${dotSizeOf(price, domain)}px;height:${dotSizeOf(price, domain)}px"></i>${amount(price)}</span>`
+    ).join('') + `<span class="map-size-note">${note}</span>`;
   }
 
   function mapFail(msg) {
@@ -1390,7 +1415,15 @@
     if (!dim) return [];
     return listings.filter((d) => dim.get(d) != null).map((d) => {
       const v = dim.get(d);
-      const pt = { value: [d.enr.lng, d.enr.lat, v], size: dotSizeOf(d.priceYuan, priceDomain), d };
+      const amount = dim.amount ? dim.amount(d) : d.priceYuan;
+      const id = dim.ask ? window.HousingMarket.anchorId(d) : d.id;
+      const pin = id === d.id ? d : DATA.find(x => x.id === id && inChinaMap(x)) || d;
+      const pt = { value: [pin.enr.lng, pin.enr.lat, v], size: dotSizeOf(amount, priceDomain), d };
+      if (dim.ask) {
+        pt.anchorId = pin.id;
+        pt.geoLabel = trGeo(pin.enr.geoLabel);
+        if (pin.enr.geoLevel !== 'loc') pt.symbol = 'diamond';
+      }
       return pt;
     });
   }
@@ -1441,13 +1474,13 @@
     if (!mapReady || !echartsMap) return;
     const dim = mapDim(dimKey);
     if (!dim) return;
-    const listings = viewGeocoded();
-    const priceDomain = mapPriceDomain(listings);
+    const visible = viewGeocoded();
+    const listings = dim.ask ? window.HousingMarket.mappedAds(visible, dim.ask) : visible;
+    const priceDomain = mapPriceDomain(listings, dim);
     const data = mapSeriesData(listings, priceDomain);
-    renderMapSizeLegend(priceDomain);
+    renderMapSizeLegend(priceDomain, dim);
     const vals = data.map((p) => p.value[2]);
-    if (!vals.length) return;
-    let vmin = Math.min(...vals), vmax = Math.max(...vals);
+    let vmin = vals.length ? Math.min(...vals) : 0, vmax = vals.length ? Math.max(...vals) : 1;
     if (!Number.isFinite(vmin) || !Number.isFinite(vmax) || vmin === vmax) {
       vmin = vmin || 0;
       vmax = vmax || vmin + 1;
@@ -1543,6 +1576,16 @@
         trigger: 'item',
         formatter: (p) => {
           const d = p.data && p.data.d; if (!d) return '';
+          const ad = dim.ask?.(d);
+          if (ad) {
+            const total = '¥' + dim.amount(d).toLocaleString('en-US') +
+              (dim.rental ? (isEn() ? '/mo' : '/月') : '');
+            const when = ad.dateType === 'updated' ? (isEn() ? 'Updated' : '更新') : (isEn() ? 'Posted' : '发布');
+            return `<b>${escapeText(communityName(d))}</b> · ${escapeText(trCity(d.city))}<br/>`
+              + `${dim.label} · <b>${total}</b> · ${ad.area}㎡ · ${dim.fmt(dim.get(d))}<br/>`
+              + `${ad.observed || ad.published} ${when} · ${quoteSource(ad)}<br/>`
+              + `#${d.id} · ${escapeText(ad.project || d.loc)} · ${escapeText(p.data.geoLabel || '')}<br/>${t('mapClickHint')}`;
+          }
           const top0 = d.hazard && d.hazard.hazards[0];
           const haz = top0 ? `${trHz(top0.type)} · ${trFc(top0.freq)}${top0.freqLabel ? ` (${trFl(top0.freqLabel)})` : ''}` : '';
           const ageLine = (dimKey === 'builtAge' && d.builtYear != null)
@@ -1550,7 +1593,7 @@
             : '';
           return `<b>${cityLabel(d)}</b> · ${trGeo(d.enr.geoLabel) || ''}<br/>`
             + `<b style="color:#059669">${dim.label} ${dim.fmt(dim.get(d))}</b>${ageLine}<br/>`
-            + `${isEn() ? 'Total' : '总价'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${isEn() ? 'Unit' : '单价'} ${fmtUnit(d.unitPrice)}<br/>`
+            + `${isEn() ? 'Archived' : '原样本'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${isEn() ? 'Unit' : '单价'} ${fmtUnit(d.unitPrice)}<br/>`
             + `${trCl(d.climateType) || '—'} · ${t('swingLabel')} ${d.tempRange == null ? '—' : fmtSwing(d.tempRange)} · ${isEn() ? 'Jan' : '1月'} ${fmtTemp(d.janTemp)}/${isEn() ? 'Jul' : '7月'} ${fmtTemp(d.julTemp)} · ${isEn() ? 'Elev' : '海拔'} ${fmtElev(d.elevation)} · ${t('winterHeating')} ${trHeat(d.heating) || '—'}<br/>`
             + `${medicalLabel(d)} ${fmtKm(d.hospitalKm)} · ${transitLabel(d)} ${fmtKm(d.transitKm)} · ${t('col_seismic')} ${trSeis(d.seismic) || '—'} · ${t('col_typhoon')} ${trTy(d.typhoon) || '—'}`
             + (haz ? `<br/><span style="color:${themeMuted()}">${isEn() ? 'Top hazard: ' : '最频灾害：'}${haz}</span>` : '')
@@ -1607,9 +1650,25 @@
       b.textContent = dm.label;
       styleTab(b, b.dataset.dim === dimKey, 'dim-tab');
     });
+    const dim = mapDim(dimKey);
+    const caption = document.getElementById('sec-geo-p');
+    if (caption) caption.textContent = dim.ask ? (isEn()
+      ? 'Latest ad per location. Size shows the total and colour the rate per m². Diamonds mark approximate area references.'
+      : '同盘取最近挂牌。大小表示总额，颜色表示每平方米价格。圆点为小区参考，菱形为街镇或更大范围的参考点。') :
+      (isEn() ? 'Larger dots indicate higher archived prices. Select a sample for location, ads and amenities.'
+        : '原样本总价越高，圆点越大。切换颜色和底图，点选样本查看位置、报价与周边。');
     const note = document.getElementById('map-dim-note');
     if (note) {
-      if (dimKey === 'builtAge') {
+      if (dim.ask) {
+        const all = viewGeocoded();
+        const n = all.filter(dim.ask).length;
+        const pins = window.HousingMarket.mappedAds(all, dim.ask).length;
+        const dates = window.HousingMarket.cutoff + ' – ' + window.HOUSING_MARKET.asOf;
+        note.textContent = dates + (isEn()
+          ? ` · ${n} / ${all.length} mapped samples with ads · ${pins} locations, including indexed ads.`
+          : ` · ${n} / ${all.length} 个地图样本有挂牌 · ${pins} 个参考点，含公开索引。`);
+        note.classList.remove('hidden');
+      } else if (dimKey === 'builtAge') {
         const all = viewGeocoded();
         const known = all.filter(d => builtAgeOf(d) != null);
         const approx = known.filter(d => d.builtYearApprox).length;
@@ -2094,7 +2153,11 @@
   const presaleRecords = new Set([334, 335, 336, 344, 345]);
   const offersFor = d => (window.HOUSING_OFFERS || {})[d.id] || [];
   const datedOffers = d => offersFor(d).filter(o => o.checked && o.published)
-    .sort((a, b) => b.published.localeCompare(a.published));
+    .sort((a, b) => b.published.localeCompare(a.published) ||
+      Number(b.evidence === 'page') - Number(a.evidence === 'page') ||
+      a.sourceUrl.localeCompare(b.sourceUrl, 'en'));
+  const rentsFor = d => window.HousingMarket?.rents(d) || [];
+  let market = null;
   function quoteSource(o, en = isEn()) {
     if (o.evidence === 'page') return en ? 'Original page' : '原页';
     if (o.evidence === 'index') return en ? 'Public index' : '公开索引';
@@ -2223,7 +2286,7 @@
       ? `<a href="${escapeText(sourceURL(listing.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label('同项目挂牌', 'Comparable ask')} · ${quoteSource(listing)} · ${escapeText(listing.published)} · ${fmtArea(listing.area)} · ${fmtWan(listing.priceWan, d.prov)} ↗</a>`
       : '';
     const rent = d.rent == null
-      ? label('月租缺失或未经证实，未计租售比。', 'Monthly rent is missing or unverified. No ratio shown.')
+      ? label('原月租缺失或未核实，未计租售比。', 'The archived rent is missing or unverified. No ratio shown.')
       : label('租金未与同套房源逐一匹配。', 'Rent is not linked to an individual lease.');
     const fx = I18N().getFxInfo?.(d.prov);
     const fxText = fx && fx.currency !== 'CNY'
@@ -2240,6 +2303,22 @@
       + ` class="${classes} text-left rounded underline decoration-dotted underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-400">${name}</button>`;
   }
 
+  const marketColumns = ['recentSale', 'recentRent'].filter(key => MAP_DIMS[key]).map(key => {
+    const dim = MAP_DIMS[key];
+    return {
+      key, labels: dim.labels, group: 'price', num: true, dir: 1, get: dim.amount,
+      cell(d, compact = false) {
+        const o = dim.ask(d);
+        if (!o) return compact ? '' : '—';
+        const total = dim.rental ? fmtRent(o.rent, d.prov) : fmtWan(o.priceWan, d.prov);
+        const date = o.observed || o.published;
+        const amount = total + ' · ' + fmtArea(o.area);
+        if (compact) return `<p class="record-note">${colLabel(this)} · ${amount} · ${date} · ${quoteSource(o)}</p>`;
+        return `${amount}<span class="record-note">${date} · ${quoteSource(o)}</span>`;
+      },
+    };
+  });
+
   // group: core/price always shown; live/infra/risk/invest are toggleable.
   const COLS = [
     { key: 'id', label: '#', group: 'core', num: true, get: (d) => d.id, cell: (d) => d.id, dir: 1 },
@@ -2248,6 +2327,7 @@
     { key: 'dist', label: '区/镇', group: 'core', str: true, get: (d) => d.dist, cell: (d) => trDist(d.dist), dir: 1 },
     { key: 'loc', label: '小区/位置', group: 'core', str: true, get: (d) => d.loc,
       cell: (d) => [listingNameControl(d), worthBadge(d)].filter(Boolean).join(' '), dir: 1 },
+    ...marketColumns,
     { key: 'record', label: '记录月份', group: 'core', str: true, get: d => d.updated,
       cell: d => `<time datetime="${escapeText(d.updated)}">${escapeText(d.updated)}</time><span class="record-note">${priceEvidence(d).name}</span>` },
     { key: 'builtAge', label: '房龄', group: 'core', get: (d) => builtAgeOf(d), cell: (d) => builtCell(d) },
@@ -2299,6 +2379,8 @@
   // annual hazard.
   const FILTERS = {
     hasSource: { labelKey: 'fcSource', pass: d => !!reportedAsks[d.id] || datedOffers(d).some(o => o.evidence === 'page') },
+    sale90: { label: ['90 天内有售价', 'Sale in 90 days'], pass: d => datedOffers(d)[0]?.published >= window.HousingMarket?.cutoff },
+    rent90: { label: ['90 天内有整租', 'Rent in 90 days'], pass: d => rentsFor(d)[0]?.observed >= window.HousingMarket?.cutoff },
     budget30: { labelKey: 'fcBudget30', pass: (d) => d.priceYuan <= 300000 },
     unit5000: { labelKey: 'fcUnit5000', pass: (d) => d.unitPrice != null && d.unitPrice <= 5000 },
     age20: { labelKey: 'fcAge20', pass: (d) => (builtAgeOf(d) ?? Infinity) <= 20 },
@@ -2318,7 +2400,12 @@
   };
   const tstate = { sortKey: 'comfortMonths', sortDir: -1, prov: '', q: '', groups: new Set(['live', 'infra', 'risk', 'avoid']), chips: new Set() };
 
-  const colLabel = (c) => t('col_' + c.key) || c.label;
+  const colLabel = c => {
+    if (c.labels) return c.labels[isEn() ? 1 : 0];
+    const value = t('col_' + c.key) || c.label;
+    return ['priceWan', 'unitPrice', 'rent', 'area'].includes(c.key)
+      ? (isEn() ? 'Archived ' : '原样本') + value : value;
+  };
   const visibleCols = () => COLS.filter((c) => c.group === 'core' || c.group === 'price' || tstate.groups.has(c.group));
   // Display order: # last; prov/city stay leftmost for horizontal-scroll pinning.
   const displayCols = () => {
@@ -2339,6 +2426,7 @@
     if (/^#?\d+$/.test(q) && Number(q.replace('#', '')) === d.id) return true;
     const pinyin = (window.HOUSING_LOC_PINYIN || {})[d.loc] || '';
     return [d.prov + d.city + d.dist + d.loc, pinyin, d.name_en || '',
+      ...rentsFor(d).map(o => o.project), ...offersFor(d).map(o => o.project || ''),
       trProv(d.prov) + trCity(d.city) + trDist(d.dist)].some(value =>
         value.replace(/\s+/g, '').toLowerCase().includes(q));
   }
@@ -2393,7 +2481,8 @@
         <span class="truncate">${sub}</span>
         <span class="tabular-nums whitespace-nowrap">${fmtUnit(d.unitPrice)} · ${fmtArea(d.area)}</span>
       </div>
-      <p class="record-note">${escapeText(d.updated)} · ${priceEvidence(d).name}</p>
+      <p class="record-note">${isEn() ? 'Archive' : '原样本'} · ${escapeText(d.updated)} · ${priceEvidence(d).name}</p>
+      ${marketColumns.map(c => c.cell(d, true)).join('')}
       <div class="mt-2 flex flex-wrap items-center gap-1.5">${climateCell(d)}${builtCell(d)}${heatingCell(d)}${worthBadge(d)}`
       + (d.enr ? `<button type="button" data-cmpadd="${d.id}" aria-pressed="${compared}"`
         + ` aria-label="${escapeText(t('cmpCardLabel', { name: cityLabel(d) }))}"`
@@ -2413,6 +2502,7 @@
   // Mobile sort <select>: mirrors th-click sorting (option value = "colKey:dir").
   const SORT_OPTIONS = [
     ['comfortMonths', -1], ['extremeMonths', 1], ['priceWan', 1], ['record', -1],
+    ...marketColumns.map(c => [c.key, 1]),
     ['unitPrice', 1], ['builtAge', 1], ['builtAge', -1], ['rent', 1],
   ];
   function syncSortSelect() {
@@ -2496,6 +2586,7 @@
     safeRun('renderRankings', renderRankings);
     safeRun('renderProvinceChart', renderProvinceChart);
     safeRun('renderTable', renderTable);
+    safeRun('dimTabs', dimTabs);
     safeRun('renderMap', renderMap);
   }
 
@@ -2544,7 +2635,7 @@
     document.querySelectorAll('[data-filter]').forEach((b) => {
       const f = FILTERS[b.dataset.filter];
       if (!f) return;
-      b.textContent = t(f.labelKey);
+      b.textContent = f.label ? f.label[isEn() ? 1 : 0] : t(f.labelKey);
       const on = tstate.chips.has(b.dataset.filter);
       b.setAttribute('aria-pressed', String(on));
       b.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors ' +
@@ -2686,7 +2777,23 @@
       ['最新补充报价链接', d => datedOffers(d)[0]?.sourceUrl || ''],
       ['最新补充报价总价(万原币)', d => datedOffers(d)[0]?.priceWan ?? ''],
       ['最新补充报价面积(㎡)', d => datedOffers(d)[0]?.area ?? ''],
+      ['报价项目', d => datedOffers(d)[0]?.project || ''],
+      ['出售挂牌单价(人民币 CNY/㎡)', d => datedOffers(d)[0]?.unitPrice ?? ''],
       ['最新补充报价核查日', d => datedOffers(d)[0]?.checked || ''],
+      ['带日期整租数', d => rentsFor(d).length],
+      ['整租原页数', d => rentsFor(d).filter(o => o.evidence === 'page').length],
+      ['最近整租日期', d => rentsFor(d)[0]?.observed || ''],
+      ['整租日期类型', d => ({updated: '更新', published: '发布'})[rentsFor(d)[0]?.dateType] || ''],
+      ['整租项目', d => rentsFor(d)[0]?.project || ''],
+      ['整租月租(人民币 CNY/月)', d => rentsFor(d)[0]?.rent ?? ''],
+      ['整租面积(㎡)', d => rentsFor(d)[0]?.area ?? ''],
+      ['整租单价(人民币 CNY/㎡·月)', d => {
+        const a = rentsFor(d)[0];
+        return a ? (a.rent / a.area).toFixed(2) : '';
+      }],
+      ['整租证据', d => rentsFor(d)[0] ? quoteSource(rentsFor(d)[0], false) : ''],
+      ['整租出处', d => rentsFor(d)[0]?.sourceUrl || ''],
+      ['整租核查日', d => rentsFor(d)[0]?.checked || ''],
     ];
     const esc = (s) => { const v = s == null ? '' : String(s); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
     const lines = [cols.map((c) => c[0]).join(',')];
@@ -2787,6 +2894,12 @@
   function restoreModalFocus() {
     const trigger = modalReturnFocus;
     modalReturnFocus = null;
+    const marketId = trigger?.dataset?.marketOpen;
+    if (marketId) {
+      (document.querySelector('[data-market-open="' + marketId + '"]') ||
+        document.getElementById('market-query'))?.focus({ preventScroll: true });
+      return;
+    }
     const id = trigger?.dataset?.listingDetail;
     // Compare and FX updates rebuild the list while the dialog is open.
     const target = id
@@ -3244,7 +3357,7 @@
     if (!offers.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
     const tc = tcx();
     const rows = offers.map((o) => {
-      const info = [quoteSource(o), offerDescription(o)].filter(Boolean).join(' · ');
+      const info = [quoteSource(o), o.project, offerDescription(o)].filter(Boolean).join(' · ');
       const checked = o.checked ? `<br><small>${isEn() ? 'Checked' : '核查'} ${escapeText(o.checked)}</small>` : '';
       // The snapshot's unitPrice is rounded in local currency. Use the same FX
       // snapshot as the listing and round only after choosing display units.
@@ -3279,7 +3392,7 @@
   function lmSubHtml(d, e) {
     // The title already contains the city and the project or postal code.
     const geo = d.dist && d.dist !== d.loc ? escapeText(trDist(d.dist)) + ' &nbsp;|&nbsp; ' : '';
-    return `${geo}${isEn() ? 'Total' : '总价'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${trCl(d.climateType || '')} `
+    return `${geo}${isEn() ? 'Archived' : '原样本'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${trCl(d.climateType || '')} `
       + `<span class="ml-1 inline-block rounded px-1.5 py-0.5 text-xs ${tcx().badge}" title="${t('lmGeo')}">📍${trGeo(e.geoLabel) || '?'}</span>`;
   }
 
@@ -3288,6 +3401,7 @@
     document.getElementById('lm-title').textContent = cityLabel(d);
     document.getElementById('lm-sub').innerHTML = lmSubHtml(d, e);
     safeRun('lmRenderOffers', () => lmRenderOffers(d));
+    safeRun('rentalDetails', () => market?.detail(d));
     const tabs = { sat: t('lmSat'), near: t('lmNear'), climate: t('lmClimate'), policy: t('lmPolicy') };
     document.querySelectorAll('[data-lm-tab]').forEach((b) => { b.textContent = tabs[b.dataset.lmTab]; });
     updateCmpModalBtn();
@@ -3764,7 +3878,8 @@
       </button></div>`).join('') + '</div>';
     const better = { priceWan: 1, unitPrice: 1, extremeMonths: 1, hospitalKm: 1,
       transitKm: 1, hsrKm: 1, airportKm: 1, coastKm: 1, comfortMonths: -1, builtAge: 1, area: -1 };
-    const keys = [...CMP_ROW_KEYS];
+    const applicable = marketColumns.filter(c => items.some(d => c.get(d) != null));
+    const keys = [...applicable.map(c => c.key), ...CMP_ROW_KEYS];
     keys.splice(keys.indexOf('unitPrice') + 1, 0, 'budgetArea');
     const rows = keys.map(k => {
       const col = k === 'budgetArea' ? {
@@ -4024,14 +4139,15 @@
     if (regions) regions.textContent = isEn() ? `${n} regions` : `${n} 个地区`;
     if (rule) rule.textContent = tier1On
       ? (isEn() ? 'All price ranges, including overseas comparables' : '含高总价与海外对照样本，地图限中国境内')
-      : (isEn() ? 'Up to CNY 200,000 and CNY 5,000/m²' : '总价 ≤ 20 万元，且单价 ≤ 5,000 元/㎡');
+      : (isEn() ? 'Archive up to CNY 200,000 and CNY 5,000/m²' : '原样本总价 ≤ 20 万元，且单价 ≤ 5,000 元/㎡');
     const months = sc.map(d => d.updated).sort();
     if (note) note.innerHTML = `${escapeText(months[0])} – ${escapeText(months.at(-1))} · ${t('heroDisclaimer')}`;
+    safeRun('market', () => market?.render());
     const dates = document.getElementById('source-rollup');
     if (dates) {
       const asks = sc.flatMap(d => datedOffers(d));
       const latest = asks.map(o => o.published).sort().at(-1);
-      const prefix = isEn() ? 'Dated comparable asks' : '附发布日期的补充报价';
+      const prefix = isEn() ? 'Dated sale ads' : '有发布日期的出售挂牌';
       const direct = asks.filter(o => o.evidence === 'page').length;
       const counts = isEn() ? `${direct} original pages · ${asks.length - direct} indexed`
         : `原页 ${direct} · 公开索引 ${asks.length - direct}`;
@@ -4046,10 +4162,13 @@
     const d = lmCurrent;
     const policyOpen = document.querySelector('#lm-policy-facts > details')?.open;
     const offersOpen = document.querySelector('#lm-offers > details')?.open;
+    const rentalsOpen = document.querySelector('#lm-rents > details')?.open;
     renderListingHeader(d);
     lmTabInit.satMarker?.setPopupContent?.(satLabel(d));
     const offers = document.querySelector('#lm-offers > details');
     if (offers && offersOpen) offers.open = true;
+    const rentals = document.querySelector('#lm-rents > details');
+    if (rentals && rentalsOpen) rentals.open = true;
     lmStyleTabs(lmActiveTab);
     if (lmTabInit.near) safeRun('lmRenderNearList', () => lmRenderNearList(d));
     if (lmActiveTab === 'climate') safeRun('lmRenderClimate', () => lmRenderClimate(d));
@@ -4198,6 +4317,10 @@
   function init() {
     safeRun('wireMethodology', wireMethodology);
     wireSectionMenu();
+    safeRun('marketSetup', () => {
+      market = window.HousingMarket?.mount({ viewData, isEn, escapeText, trCity,
+        communityName, matchesSearch, policyKeyFor, datedOffers, openListing, quoteSource, estimatedArea });
+    });
     loadUiPrefs();
     chartBase();
     if (I18N().applyStaticI18n) I18N().applyStaticI18n();
