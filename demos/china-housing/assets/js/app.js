@@ -3990,9 +3990,9 @@
     const target = document.querySelector('#methodology > details');
     if (!target) return;
     const reveal = () => { target.open = true; };
-    if (window.location.hash === '#methodology') reveal();
+    if (window.location?.hash === '#methodology') reveal();
     window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#methodology') reveal();
+      if (window.location?.hash === '#methodology') reveal();
     });
     document.addEventListener('click', e => {
       if (e.target.closest?.('a[href="#methodology"]')) reveal();
