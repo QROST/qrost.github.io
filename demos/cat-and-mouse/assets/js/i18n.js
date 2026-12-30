@@ -7,14 +7,14 @@
     pageTitle: { zh: '猫鼠之间 · Cat & Mouse', en: 'Cat & Mouse · 猫鼠之间' },
     metaDescription: {
       zh: '一只俯视角的小猫会观察、潜行和追逐化作小老鼠的指针，安静时也会蹲坐、侧躺、打滚或蜷卧。',
-      en: 'A top-down cat watches, stalks and chases your pointer-as-mouse, then sits, loafs, rolls or curls up when left alone.',
+      en: 'Move the little mouse to get the cat’s attention, or leave it to doze, stretch or roll on the rug.',
     },
     homeAria: { zh: '返回 CuriousArc 实验室', en: 'Back to CuriousArc Lab' },
     pageControlsAria: { zh: '页面控件', en: 'Page controls' },
-    displayOptionsAria: { zh: '显示选项', en: 'Display options' },
-    appearanceToggleAria: { zh: '定制猫咪外观', en: 'Customize the cat' },
+    displayOptionsAria: { zh: '互动与显示选项', en: 'Playback and appearance' },
+    appearanceToggleAria: { zh: '换毛色与花纹', en: 'Coat and markings' },
     appearanceToggleTitle: { zh: '定制猫咪外观', en: 'Customize cat appearance' },
-    appearanceKicker: { zh: '收容所猫咪灵感', en: 'SHELTER-INSPIRED' },
+    appearanceKicker: { zh: '毛色与花纹', en: 'Coat & markings' },
     appearanceTitle: { zh: '定制猫咪', en: 'Customize the cat' },
     appearanceCloseAria: { zh: '关闭外观选项', en: 'Close appearance options' },
     appearanceCloseTitle: { zh: '关闭', en: 'Close' },
@@ -24,9 +24,12 @@
     appearanceFurLengthLabel: { zh: '毛长', en: 'Fur length' },
     appearanceRandomize: { zh: '换一只', en: 'Surprise me' },
     appearanceReset: { zh: '恢复橘猫', en: 'Reset to ginger' },
+    coatLabel: { zh: '换毛色', en: 'Coat' },
+    shelterIntro: { zh: '毛色分类参考', en: 'Coat types from' },
+    shelterLink: { zh: '收容所里的猫', en: 'Shelter Cats' },
     appearanceSource: {
-      zh: '分类沿用 Shelter Cats 的受控词表；部位分布由本页程序化绘制。',
-      en: 'Categories follow the Shelter Cats vocabulary; body-part placement is drawn procedurally here.',
+      zh: '，花纹由程序绘制。',
+      en: '. Markings drawn in code.',
     },
     appearancePreviewAria: {
       zh: '当前配色的实时预览',
@@ -41,9 +44,9 @@
     patternBicolor: { zh: '双色', en: 'Bicolor' },
     patternTuxedo: { zh: '燕尾服', en: 'Tuxedo' },
     patternCalico: { zh: '三花', en: 'Calico' },
-    patternTortie: { zh: '玳瑁', en: 'Tortoiseshell' },
+    patternTortie: { zh: '玳瑁', en: 'Tortie' },
     patternPointed: { zh: '重点色', en: 'Pointed' },
-    patternSmoke: { zh: '烟色', en: 'Smoke / shaded' },
+    patternSmoke: { zh: '烟色', en: 'Smoke' },
     colorBlack: { zh: '黑色', en: 'Black' },
     colorWhite: { zh: '白色', en: 'White' },
     colorGray: { zh: '灰色', en: 'Gray' },
@@ -90,9 +93,14 @@
     furMedium: { zh: '中毛', en: 'Medium hair' },
     furLong: { zh: '长毛', en: 'Long hair' },
     furHairless: { zh: '无毛', en: 'Hairless' },
-    eyebrow: { zh: '四相猫科步态', en: 'FOUR-PHASE FELINE GAIT' },
-    title: { zh: '猫鼠之间', en: 'CAT & MOUSE' },
-    subtitle: { zh: '眼睛先动，脚步随后', en: 'eyes first, paws follow' },
+    eyebrow: { zh: '四足步态实验', en: 'A study of feline gait' },
+    title: { zh: '猫鼠之间', en: 'Cat & Mouse' },
+    pointerCue: { zh: '移动指针或按方向键引导小鼠', en: 'Guide the mouse with your pointer or arrow keys' },
+    keyCue: { zh: '空格暂停　Esc 放开', en: 'Space to pause · Esc to release' },
+    touchCue: { zh: '轻点或拖动引导小鼠', en: 'Tap or drag the mouse' },
+    resumeCue: { zh: '按播放键继续', en: 'Press play to resume' },
+    restartLabel: { zh: '重新开始', en: 'Restart' },
+    restartAria: { zh: '重新开始，保留猫咪外观', en: 'Restart with this cat' },
     pauseAria: { zh: '暂停动画', en: 'Pause animation' },
     resumeAria: { zh: '继续动画', en: 'Resume animation' },
     langAria: { zh: 'Switch to English', en: '切换到中文' },
@@ -100,9 +108,10 @@
     themeLightAria: { zh: '切换浅色模式', en: 'Switch to light mode' },
     themeDarkTitle: { zh: '深色模式', en: 'Dark mode' },
     themeLightTitle: { zh: '浅色模式', en: 'Light mode' },
-    canvasAria: {
-      zh: '猫鼠互动区域。移动指针或用方向键控制小老鼠；空格键暂停，Escape 让小老鼠离开。',
-      en: 'Cat and mouse interaction area. Move the pointer or use arrow keys to steer the mouse; Space pauses and Escape releases it.',
+    canvasAria: { zh: '猫鼠互动区域', en: 'Cat and mouse play area' },
+    instructions: {
+      zh: '移动指针、触摸画面或按方向键引导小鼠。按住 Shift 加大步幅，空格暂停或继续，Esc 放开小鼠，R 重新开始。',
+      en: 'Point, touch or use the arrow keys to guide the mouse. Hold Shift for bigger steps. Space pauses or resumes. Escape releases the mouse. R restarts the scene.',
     },
     stateProwl: { zh: '巡游', en: 'prowling' },
     stateObserve: { zh: '发现目标', en: 'target spotted' },
@@ -130,7 +139,7 @@
 
   function readStoredLanguage() {
     try {
-      const stored = localStorage.getItem(LANG_KEY);
+      const stored = localStorage.getItem(LANG_KEY) || localStorage.getItem('qrost-home-lang');
       if (stored === 'zh' || stored === 'en') return stored;
     } catch (_) {}
     return 'zh';

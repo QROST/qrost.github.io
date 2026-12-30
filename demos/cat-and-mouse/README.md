@@ -4,10 +4,11 @@ A dependency-free Canvas 2D interaction: a top-down cat notices, watches, stalks
 
 ## Controls
 
-- Pointer: move the mouse; leaving the canvas releases it.
-- Touch: tap or drag to position the mouse.
-- Keyboard: focus the canvas, then use Arrow keys to steer, Space to pause, and Escape to release.
-- The top-right controls customize the cat, pause motion, and switch language/theme.
+- Guide the mouse with a pointer, a tap or a drag. Moving away from the canvas lets the cat rest.
+- Start with the arrow keys, or press Enter to place a mouse. Hold Shift for larger steps. Escape releases the mouse. Space freezes and resumes the scene.
+- Restart with the circular arrow or the R key. The cat keeps its coat, and a paused scene stays paused.
+- Use the top controls to customize the coat, pause motion or switch language and theme. The page inherits homepage preferences until you choose a local override.
+- In the coat picker, use the arrow keys to move between swatches and Escape to close the picker. On short landscape screens the options scroll alongside the preview.
 
 ## Appearance system
 
@@ -62,6 +63,8 @@ python3 tools/build.py
 ```
 
 The build runs `tools/check-gait.mjs` and a headless runtime smoke harness. The gates cover cadence and swing continuity, fore/hind track registration, locked stance paws, anatomical leg reach during compact edge turns, farther pounce activation, persistent capture/rest/escape behavior, all five illustrated rest-pose silhouettes, bounded dual-pose crossfades, sleeping breath/twitch rhythm, restrained head-to-shoulder proportions, rear-crown ear placement, independent swivel/perk variation, continuous illustrated leg/paw topology, continuous spine curvature, representative coat recipes across four fur lengths and both themes, Shelter Cats vocabulary parity, mini-preview parity, monotonic body/ruff/tail/limb mass, tail-root continuity, DPR-invariant fixed topology, closed-mass density, the medium/long Canvas call budget, exact short-hair main/preview call-trace hashes, localized visual controls, keyboard radio navigation, the visible fur dropdown, the accessible appearance disclosure, the minimal unobtrusive HUD, the 1200×630 OG image, and required page metadata. The build then stamps every local CSS/JS reference with a content hash and refreshes the root homepage asset token. Do not hand-edit `?v=` values.
+
+The desktop and touch interaction tests in `tools/play.spec.cjs` run with the site's Playwright suite. They exercise real browser focus, keyboard repeats, touch controls, pause and restart state, local preferences and the responsive coat picker.
 
 ## tools/visual-harness.html — 隐藏 tab 可用的确定性视觉验证
 

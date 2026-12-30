@@ -432,7 +432,8 @@ for (const extra of (Object.keys(sandbox.CatAppearance.COLORWAYS.bicolor).concat
 }
 assert.match(appearanceSource, /Shelter records describe whole-coat categories; they do not annotate[\s\S]*per-part regions/, 'appearance model must preserve the shelter-data provenance boundary');
 const appearanceSourceRule = cssSource.match(/\.appearance-source\s*\{[\s\S]*?\}/)?.[0] || '';
-assert.match(appearanceSourceRule, /font-size:\s*0\.6rem/, 'appearance provenance text must remain readable at the compact size');
+assert.ok(Number(appearanceSourceRule.match(/font-size:\s*([\d.]+)rem/)?.[1]) >= 0.75,
+  'the coat provenance note must stay at least 0.75rem');
 assert.doesNotMatch(appearanceSourceRule, /opacity\s*:/, 'appearance provenance text must not lose WCAG contrast through opacity');
 assert.match(appSource, /const REST_POSES = Object\.freeze\(\['sit', 'loaf', 'sideLie', 'roll', 'curl'\]\)/, 'rest repertoire contract drifted');
 assert.doesNotMatch(indexSource, /class="(?:gait-panel|interaction-help)"/, 'canvas must stay free of instructional HUD panels');

@@ -8,6 +8,9 @@
   const canvas = document.getElementById('world');
   const errorCard = document.getElementById('canvas-error');
   const stateLabel = document.getElementById('behavior-label');
+  const controls = document.getElementById('controls');
+  const caption = document.getElementById('stage-caption');
+  const restartButton = document.getElementById('restart-scene');
   const pauseButton = document.getElementById('pause-toggle');
   const themeButton = document.getElementById('theme-toggle');
   const appearanceToggle = document.getElementById('appearance-toggle');
@@ -30,7 +33,11 @@
   const THEME_KEY = 'qrost-cat-and-mouse-theme';
   const APPEARANCE_KEY = 'qrost-cat-and-mouse-appearance-v1';
 
+  if (controls && I18n) controls.hidden = false;
+
   function wireCanvasFailure() {
+    if (canvas) canvas.hidden = true;
+    if (caption) caption.hidden = true;
     if (errorCard) {
       errorCard.hidden = false;
       errorCard.textContent = I18n.t('canvasFailure');
@@ -66,11 +73,16 @@
     syncFallbackThemeUi();
   }
 
-  if (!canvas || !Gait || !I18n || !Appearance) {
+  if (!I18n) {
+    if (canvas) canvas.hidden = true;
     if (errorCard) {
       errorCard.hidden = false;
-      errorCard.textContent = I18n ? I18n.t('canvasFailure') : 'Canvas failed to start.';
+      errorCard.textContent = '画布未能启动。 / Canvas failed to start.';
     }
+    return;
+  }
+  if (!canvas || !Gait || !Appearance) {
+    wireCanvasFailure();
     return;
   }
 
@@ -83,6 +95,7 @@
     return;
   }
 
+  canvas.hidden = false;
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const viewport = { width: 0, height: 0, dpr: 1 };
@@ -140,7 +153,7 @@
     },
   };
 
-  const prey = {
+  const createMouse = () => ({
     x: 0,
     y: 0,
     vx: 0,
@@ -152,9 +165,9 @@
     appearedAt: -10,
     lastInputAt: 0,
     lastPointerType: 'mouse',
-  };
+  });
 
-  const cat = {
+  const createCat = () => ({
     x: 0,
     y: 0,
     heading: -0.28,
@@ -240,7 +253,10 @@
       previousHeading: -0.28,
       turnVelocity: 0,
     },
-  };
+  });
+
+  let prey = createMouse();
+  let cat = createCat();
 
   const LEG_CONFIG = Object.freeze({
     rightHind: Object.freeze({ fore: false, side: 1, reach: 52 }),
@@ -998,7 +1014,9 @@
     ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
 
     if (!initialized) {
-      cat.x = viewport.width * 0.34;
+      // Leave the full tail on the rug at the start of a narrow layout.
+      const tailRoom = Math.min(viewport.width * 0.48, 204 * anatomy().scale);
+      cat.x = Math.max(viewport.width * 0.34, tailRoom);
       cat.y = viewport.height * 0.58;
       prey.x = viewport.width * 0.68;
       prey.y = viewport.height * 0.43;
@@ -1013,6 +1031,17 @@
       prey.y = Gait.clamp(prey.y * scaleY, 0, viewport.height);
       cat.wanderGoal.x *= scaleX;
       cat.wanderGoal.y *= scaleY;
+      // Keep a committed leap on the new viewport after rotating the device.
+      if (cat.leap.phase === 'pounce') {
+        cat.leap.launchX *= scaleX;
+        cat.leap.launchY *= scaleY;
+        cat.leap.landX *= scaleX;
+        cat.leap.landY *= scaleY;
+      }
+      for (const print of prints) {
+        print.x *= scaleX;
+        print.y *= scaleY;
+      }
       if (cat.capture.active) {
         cat.capture.pointerX *= scaleX;
         cat.capture.pointerY *= scaleY;
@@ -1024,6 +1053,22 @@
     initializeFeet();
     initializeTail();
     draw();
+    if (appearancePanel && !appearancePanel.hidden) drawAppearancePreview();
+  }
+
+  function restartScene() {
+    // Keep the real pause state, selected coat and user preferences.
+    setAppearancePanelOpen(false, false);
+    prey = createMouse();
+    cat = createCat();
+    prints.length = 0;
+    elapsed = 0;
+    lastFrame = performance.now();
+    initialized = false;
+    document.body.dataset.behavior = cat.state;
+    resizeCanvas();
+    refreshDynamicUi();
+    canvas.focus({ preventScroll: true });
   }
 
   function setPreyPosition(x, y, inputTime, pointerType) {
@@ -1090,7 +1135,7 @@
     cat.state = next;
     cat.stateSince = elapsed;
     document.body.dataset.behavior = next;
-    if (!quietLabel) refreshDynamicUi();   // 扑击链 crouch→pounce→land→pin 只播报入链与出链（防 aria-live 连读）
+    if (!quietLabel) refreshBehaviorLabel();   // 扑击链 crouch→pounce→land→pin 只播报入链与出链（防 aria-live 连读）
   }
 
   // 视口内运动边界（含转头/耳尖的整头半径），原 updateCat 内联式抽出供扑击落点与受惊后跳共用。
@@ -4558,7 +4603,6 @@
       chip.setAttribute('title', labelText);
       const iconHtml = `<svg class="appearance-chip-icon" viewBox="0 0 26 26" aria-hidden="true">${patternGlyph(pattern)}</svg>`;
       chip.innerHTML = `${iconHtml}<span>${labelText}</span>`;
-      appearancePatternGrid.appendChild(chip);
     });
     wireRadioNavigation(appearancePatternGrid);
   }
@@ -4567,11 +4611,12 @@
     if (!appearanceColorwayGrid) return;
     const ways = Appearance.validColorways(appearance.pattern);
     if (appearanceColorwayEmpty) appearanceColorwayEmpty.hidden = ways.length > 0;
-    // Remove swatches for colorways that are no longer legal for this pattern.
-    Array.from(appearanceColorwayGrid.querySelectorAll('.appearance-swatch')).forEach((node) => {
-      const key = node.getAttribute('data-key');
-      if (ways.indexOf(key) === -1) node.remove();
-    });
+    // Re-appending a focused radio drops keyboard focus in real browsers.
+    // Only the pattern changes the catalogue and its canonical order.
+    if (appearanceColorwayGrid.dataset.pattern !== appearance.pattern) {
+      Array.from(appearanceColorwayGrid.querySelectorAll('.appearance-swatch')).forEach((node) => node.remove());
+      appearanceColorwayGrid.dataset.pattern = appearance.pattern;
+    }
     ways.forEach((colorway) => {
       const way = Appearance.COLORWAYS[appearance.pattern][colorway];
       const swatch = ensureChild(appearanceColorwayGrid, 'button', 'appearance-swatch', {
@@ -4595,7 +4640,6 @@
       swatch.innerHTML =
         `<span class="appearance-swatch-tile">${colorwayTileSvg(appearance.pattern, way)}</span>` +
         `<span class="appearance-swatch-label">${colorwayLabel(appearance.pattern, colorway)}</span>`;
-      appearanceColorwayGrid.appendChild(swatch);
     });
     if (appearanceColorwayMeta) {
       appearanceColorwayMeta.textContent = ways.length > 0 ? colorwayLabel(appearance.pattern, appearance.colorway) : '';
@@ -4607,10 +4651,10 @@
     if (!appearanceWhiteLevelGroup) return;
     const valid = Appearance.validWhiteLevels(appearance.pattern);
     if (appearanceWhiteLevelRow) appearanceWhiteLevelRow.hidden = valid.length < 2;
-    // Remove segments that are no longer legal.
-    Array.from(appearanceWhiteLevelGroup.querySelectorAll('.appearance-seg')).forEach((node) => {
-      if (valid.indexOf(node.getAttribute('data-key')) === -1) node.remove();
-    });
+    if (appearanceWhiteLevelGroup.dataset.pattern !== appearance.pattern) {
+      Array.from(appearanceWhiteLevelGroup.querySelectorAll('.appearance-seg')).forEach((node) => node.remove());
+      appearanceWhiteLevelGroup.dataset.pattern = appearance.pattern;
+    }
     valid.forEach((level) => {
       const seg = ensureChild(appearanceWhiteLevelGroup, 'button', 'appearance-seg', {
         'data-key': level,
@@ -4630,7 +4674,6 @@
       seg.setAttribute('aria-label', labelText);
       seg.setAttribute('title', labelText);
       seg.textContent = labelText;
-      appearanceWhiteLevelGroup.appendChild(seg);
     });
     wireRadioNavigation(appearanceWhiteLevelGroup);
   }
@@ -5042,13 +5085,20 @@
     appearancePanel.hidden = !open;
     appearanceToggle.setAttribute('aria-expanded', String(open));
     if (open) {
+      appearancePanel.scrollTop = 0;
+      const options = appearancePanel.querySelector('.appearance-visual');
+      if (options) options.scrollTop = 0;
       syncAppearanceVisual();
     }
     if (!open && restoreFocus && typeof appearanceToggle.focus === 'function') appearanceToggle.focus();
   }
 
-  function refreshDynamicUi() {
+  function refreshBehaviorLabel() {
     if (stateLabel) stateLabel.textContent = paused ? I18n.t('paused') : I18n.t(stateKey(cat.state));
+  }
+
+  function refreshDynamicUi() {
+    refreshBehaviorLabel();
     if (pauseButton) {
       const key = paused ? 'resumeAria' : 'pauseAria';
       pauseButton.setAttribute('aria-label', I18n.t(key));
@@ -5098,7 +5148,7 @@
   }
 
   function readStoredTheme() {
-    try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+    try { return localStorage.getItem(THEME_KEY) || localStorage.getItem('qrost-home-theme'); } catch (_) { return null; }
   }
 
   function applyTheme(dark, persist) {
@@ -5128,22 +5178,25 @@
     rafId = requestAnimationFrame(frame);
   }
 
-  canvas.addEventListener('pointerenter', (event) => {
+  function pointToMouse(event) {
+    if (paused || event.isPrimary === false || (appearancePanel && !appearancePanel.hidden)) return;
     const rect = canvas.getBoundingClientRect();
     setPreyPosition(event.clientX - rect.left, event.clientY - rect.top, event.timeStamp, event.pointerType);
-  });
+  }
 
+  canvas.addEventListener('pointerenter', pointToMouse);
   canvas.addEventListener('pointermove', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    setPreyPosition(event.clientX - rect.left, event.clientY - rect.top, event.timeStamp, event.pointerType);
+    pointToMouse(event);
     if (event.pointerType !== 'mouse') event.preventDefault();
   }, { passive: false });
 
   canvas.addEventListener('pointerdown', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    setPreyPosition(event.clientX - rect.left, event.clientY - rect.top, event.timeStamp, event.pointerType);
+    if (event.isPrimary === false) return;
+    pointToMouse(event);
     canvas.focus({ preventScroll: true });
-    try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+    if (!paused) {
+      try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+    }
     event.preventDefault();
   });
 
@@ -5152,12 +5205,28 @@
   });
 
   canvas.addEventListener('pointerleave', (event) => {
+    if (paused || event.isPrimary === false || controls?.contains(event.relatedTarget)) return;
     if (event.pointerType === 'mouse' || event.pointerType === 'pen') releasePrey();
   });
 
-  canvas.addEventListener('pointercancel', releasePrey);
+  canvas.addEventListener('pointercancel', (event) => {
+    if (!paused && event.isPrimary !== false) releasePrey();
+  });
 
-  canvas.addEventListener('keydown', (event) => {
+  function handlePlayKey(event) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    if (appearancePanel && !appearancePanel.hidden) return;
+    if (event.key === ' ' || event.key === 'Spacebar') {
+      if (!event.repeat) setPaused(!paused);
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'r' || event.key === 'R') {
+      if (!event.repeat) restartScene();
+      event.preventDefault();
+      return;
+    }
+    if (paused) return;
     const step = event.shiftKey ? 54 : 28;
     const keyDelta = {
       ArrowLeft: [-step, 0],
@@ -5170,6 +5239,7 @@
         prey.x = Gait.clamp(cat.x + Math.cos(cat.heading) * 150, 20, viewport.width - 20);
         prey.y = Gait.clamp(cat.y + Math.sin(cat.heading) * 150, 20, viewport.height - 20);
       }
+      if (event.target !== canvas) canvas.focus({ preventScroll: true });
       setPreyPosition(prey.x + keyDelta[0], prey.y + keyDelta[1], performance.now(), 'keyboard');
       event.preventDefault();
       return;
@@ -5177,15 +5247,21 @@
     if (event.key === 'Escape') {
       releasePrey();
       event.preventDefault();
-    } else if (event.key === ' ' || event.key === 'Spacebar') {
-      setPaused(!paused);
-      event.preventDefault();
     } else if (event.key === 'Enter' && !prey.active) {
       setPreyPosition(viewport.width * 0.66, viewport.height * 0.44, performance.now(), 'keyboard');
       event.preventDefault();
     }
-  });
+  }
 
+  canvas.addEventListener('keydown', handlePlayKey);
+  // A visitor may start with the keyboard before clicking the canvas.
+  // Respect native activation on links, buttons and the coat controls.
+  document.addEventListener('keydown', (event) => {
+    const unclaimed = event.target === document.body || event.target === document.documentElement;
+    const steering = event.key.startsWith('Arrow') || event.key === 'Escape';
+    if (unclaimed || (steering && controls?.contains(event.target))) handlePlayKey(event);
+  });
+  if (restartButton) restartButton.addEventListener('click', restartScene);
   pauseButton.addEventListener('click', () => setPaused(!paused));
   themeButton.addEventListener('click', () => applyTheme(!isDark(), true));
 
@@ -5218,6 +5294,10 @@
   }
   if (appearanceReset) appearanceReset.addEventListener('click', () => applyAppearance(Appearance.DEFAULT, true));
 
+  document.addEventListener('focusin', (event) => {
+    if (appearancePanel && !appearancePanel.hidden && !appearancePanel.contains(event.target)
+      && !appearanceToggle.contains(event.target)) setAppearancePanelOpen(false, false);
+  });
   document.addEventListener('pointerdown', (event) => {
     if (!appearancePanel || appearancePanel.hidden) return;
     const target = event.target;
@@ -5253,7 +5333,7 @@
   document.body.dataset.behavior = cat.state;
   resizeCanvas();
   applyTheme(isDark(), false);
-  refreshDynamicUi();
+  if (caption) caption.hidden = false;
   rafId = requestAnimationFrame(frame);
 
   function demoSnapshot() {

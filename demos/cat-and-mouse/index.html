@@ -28,42 +28,46 @@
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('qrost-cat-and-mouse-theme');
+        var stored = localStorage.getItem('qrost-cat-and-mouse-theme') || localStorage.getItem('qrost-home-theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (stored === 'dark' || (!stored && prefersDark)) document.documentElement.classList.add('dark');
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/cat-and-mouse.css?v=91e2221d7e">
+  <link rel="stylesheet" href="assets/css/cat-and-mouse.css?v=c4abe8545c">
 </head>
 <body data-behavior="prowl">
   <main id="stage">
     <canvas
       id="world"
+      hidden
       tabindex="0"
       role="application"
-      aria-label="猫鼠互动区域。移动指针或用方向键控制小老鼠；空格键暂停，Escape 让小老鼠离开。"
+      aria-label="猫鼠互动区域"
+      aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Space Escape R"
       aria-describedby="keyboard-instructions"
       data-i18n-aria-label="canvasAria"
-    >您的浏览器不支持 Canvas。</canvas>
+    ></canvas>
 
     <header class="topbar" aria-label="页面控件" data-i18n-aria-label="pageControlsAria">
       <div class="brand">
         <a
           class="home-link"
-          href="../../index.html"
+          href="../../index.html#demos"
           aria-label="返回 CuriousArc 实验室"
           title="CuriousArc Lab"
           data-i18n-aria-label="homeAria"
-        >CuriousArc</a>
+        >
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+          <span>CuriousArc</span>
+        </a>
         <div class="title-lockup">
-          <p class="eyebrow" data-i18n="eyebrow">四相猫科步态</p>
           <h1 data-i18n="title">猫鼠之间</h1>
-          <p class="subtitle" data-i18n="subtitle">眼睛先动，脚步随后</p>
+          <p class="eyebrow" data-i18n="eyebrow">四足步态实验</p>
         </div>
       </div>
 
-      <div class="controls" aria-label="显示选项" data-i18n-aria-label="displayOptionsAria">
+      <div class="controls" id="controls" role="group" hidden aria-label="互动与显示选项" data-i18n-aria-label="displayOptionsAria">
         <div class="appearance-control">
           <button
             id="appearance-toggle"
@@ -71,7 +75,7 @@
             type="button"
             aria-expanded="false"
             aria-controls="appearance-panel"
-            aria-label="定制猫咪外观"
+            aria-label="换毛色与花纹"
             title="定制猫咪外观"
             data-i18n-aria-label="appearanceToggleAria"
             data-i18n-title="appearanceToggleTitle"
@@ -82,13 +86,25 @@
               <circle cx="15" cy="11.4" r=".9" fill="currentColor" stroke="none"></circle>
               <path d="M10.4 15c1 .7 2.2.7 3.2 0"></path>
             </svg>
+            <span class="coat-label" data-i18n="coatLabel">换毛色</span>
           </button>
 
           <section id="appearance-panel" class="appearance-panel" aria-labelledby="appearance-title" hidden>
             <div class="appearance-panel-header">
               <div>
-                <p class="appearance-kicker" data-i18n="appearanceKicker">SHELTER-INSPIRED</p>
+                <p class="appearance-kicker" data-i18n="appearanceKicker">毛色与花纹</p>
                 <h2 id="appearance-title" data-i18n="appearanceTitle">定制猫咪</h2>
+              </div>
+              <div class="appearance-preview-wrap">
+                <canvas
+                  id="appearance-preview"
+                  class="appearance-preview"
+                  width="240"
+                  height="240"
+                  role="img"
+                  aria-label="当前配色的实时预览"
+                  data-i18n-aria-label="appearancePreviewAria"
+                ></canvas>
               </div>
               <button
                 id="appearance-close"
@@ -183,18 +199,6 @@
             </div>
 
             <div class="appearance-visual">
-              <div class="appearance-preview-wrap">
-                <canvas
-                  id="appearance-preview"
-                  class="appearance-preview"
-                  width="240"
-                  height="240"
-                  role="img"
-                  aria-label="当前配色的实时预览"
-                  data-i18n-aria-label="appearancePreviewAria"
-                ></canvas>
-              </div>
-
               <div class="appearance-row">
                 <span class="appearance-row-label" data-i18n="appearancePatternLabel">花纹类型</span>
                 <div
@@ -247,7 +251,9 @@
               <button id="appearance-randomize" type="button" aria-label="换一只" title="换一只" data-i18n="appearanceRandomize" data-i18n-aria-label="appearanceRandomize" data-i18n-title="appearanceRandomize">换一只</button>
               <button id="appearance-reset" type="button" aria-label="恢复橘猫" title="恢复橘猫" data-i18n="appearanceReset" data-i18n-aria-label="appearanceReset" data-i18n-title="appearanceReset">恢复橘猫</button>
             </div>
-            <p class="appearance-source" data-i18n="appearanceSource">分类沿用 Shelter Cats 的受控词表；部位分布由本页程序化绘制。</p>
+            <p class="appearance-source">
+              <span data-i18n="shelterIntro">毛色分类参考</span> <a href="../shelter-cats/index.html" data-i18n="shelterLink">收容所里的猫</a><span data-i18n="appearanceSource">，花纹由程序绘制。</span>
+            </p>
           </section>
         </div>
 
@@ -292,19 +298,33 @@
       </div>
     </header>
 
-    <div class="behavior-chip" role="status" aria-live="polite" aria-atomic="true">
-      <span class="behavior-dot" aria-hidden="true"></span>
-      <span id="behavior-label" data-i18n="stateProwl">巡游</span>
-    </div>
+    <footer id="stage-caption" hidden>
+      <div class="behavior-chip" role="status" aria-atomic="true">
+        <span class="behavior-dot" aria-hidden="true"></span>
+        <span id="behavior-label">巡游</span>
+      </div>
+      <p class="control-cue" aria-hidden="true">
+        <span class="pointer-cue" data-i18n="pointerCue">移动指针或按方向键引导小鼠</span>
+        <span class="key-cue" data-i18n="keyCue">空格暂停　Esc 放开</span>
+        <span class="touch-cue" data-i18n="touchCue">轻点或拖动引导小鼠</span>
+        <span class="resume-cue" data-i18n="resumeCue">按播放键继续</span>
+      </p>
+      <button type="button" id="restart-scene" aria-keyshortcuts="R" data-i18n-aria-label="restartAria" data-i18n-title="restartAria" title="重新开始，保留猫咪外观">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 8A7 7 0 1 1 4 13M3.5 3.5V8h4.6"/>
+        </svg>
+        <span data-i18n="restartLabel">重新开始</span>
+      </button>
+    </footer>
 
-    <p id="keyboard-instructions" class="sr-only" data-i18n="canvasAria">猫鼠互动区域。移动指针或用方向键控制小老鼠；空格键暂停，Escape 让小老鼠离开。</p>
+    <p id="keyboard-instructions" class="sr-only" data-i18n="instructions">移动指针、触摸画面或按方向键引导小鼠。按住 Shift 加大步幅，空格暂停或继续，Esc 放开小鼠，R 重新开始。</p>
     <p id="canvas-error" class="error-card" role="alert" data-i18n="canvasFailure" hidden></p>
   </main>
 
-  <noscript><span data-i18n="noscript">请启用 JavaScript，让小猫动起来。</span></noscript>
-  <script src="assets/js/i18n.js?v=91e2221d7e" defer></script>
-  <script src="assets/js/gait.js?v=91e2221d7e" defer></script>
-  <script src="assets/js/appearance.js?v=91e2221d7e" defer></script>
-  <script src="assets/js/app.js?v=91e2221d7e" defer></script>
+  <noscript>请启用 JavaScript，让小猫动起来。<br><span lang="en">Enable JavaScript to wake the cat.</span></noscript>
+  <script src="assets/js/i18n.js?v=c4abe8545c" defer></script>
+  <script src="assets/js/gait.js?v=c4abe8545c" defer></script>
+  <script src="assets/js/appearance.js?v=c4abe8545c" defer></script>
+  <script src="assets/js/app.js?v=c4abe8545c" defer></script>
 </body>
 </html>
