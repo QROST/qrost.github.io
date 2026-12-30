@@ -1,4 +1,4 @@
-/* Cat & Mouse — flat bilingual labels. Default language: 中文. */
+/* Cat & Mouse — flat bilingual labels. Use an explicit preference before the browser language. */
 (function attachCatMouseI18n() {
   'use strict';
 
@@ -142,7 +142,7 @@
       const stored = localStorage.getItem(LANG_KEY) || localStorage.getItem('qrost-home-lang');
       if (stored === 'zh' || stored === 'en') return stored;
     } catch (_) {}
-    return 'zh';
+    return typeof navigator === 'undefined' || !navigator.language || /^zh/i.test(navigator.language) ? 'zh' : 'en';
   }
 
   function t(key) {

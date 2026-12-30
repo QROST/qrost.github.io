@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN', colorScheme: 'light' });
+
 const state = page => page.evaluate(() => {
   const { mouse, appearance, paused, behavior } = window.__catMouseDemo.getSnapshot();
   return { x: mouse.x, y: mouse.y, active: mouse.active, appearance, paused, behavior };
@@ -9,11 +11,15 @@ const state = page => page.evaluate(() => {
 test('cat and mouse starts with arrows or touch, freezes and restarts with the chosen coat', async ({ page }, info) => {
   await offline(page);
   const touch = info.project.name === 'touch';
-  await page.addInitScript(() => {
-    localStorage.setItem('qrost-home-lang', 'en');
-    localStorage.setItem('qrost-home-theme', 'dark');
-  });
-  await page.goto('/demos/cat-and-mouse/');
+  await page.goto('/');
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('lang', 'zh-CN');
+  await page.locator('#lang-toggle').click();
+  await page.locator('#theme-toggle').click();
+  await expect(root).toHaveClass(/dark/);
+  await expect(root).toHaveAttribute('lang', 'en');
+  await page.locator('a[data-plate="cat-and-mouse"]').click();
+  await expect(page).toHaveURL(/cat-and-mouse\/index\.html/);
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expect(page.locator('h1')).toHaveText('Cat & Mouse');
   await expect(page.locator('.home-link')).toHaveAttribute('href', '../../index.html#demos');

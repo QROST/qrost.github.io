@@ -5332,7 +5332,9 @@
 
   document.body.dataset.behavior = cat.state;
   resizeCanvas();
-  applyTheme(isDark(), false);
+  // Resolve the preference again when the interactive scene takes over.
+  const initialTheme = readStoredTheme();
+  applyTheme(initialTheme === 'dark' || (!initialTheme && darkQuery.matches), false);
   if (caption) caption.hidden = false;
   rafId = requestAnimationFrame(frame);
 
