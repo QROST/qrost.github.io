@@ -134,11 +134,18 @@ for (const lang of ['zh', 'en']) {
     await page.keyboard.press('Tab'); // Policy tab
     await page.keyboard.press('Tab'); // Scrollable content
     await expect(content).toBeFocused();
-    // The initialized but now hidden satellite pane must not receive the wrap.
-    await page.keyboard.press('Tab');
-    await expect(modalCompare).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
-    await expect(content).toBeFocused();
+    // Visit both visible CHAP sources before wrapping. Neither hidden pane
+    // should capture focus on the way back through the dialog.
+    const refs = page.locator('#lm-air a');
+    await expect(refs).toHaveCount(2);
+    for (const ref of [refs.first(), refs.last(), modalCompare]) {
+      await page.keyboard.press('Tab');
+      await expect(ref).toBeFocused();
+    }
+    for (const ref of [refs.last(), refs.first(), content]) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(ref).toBeFocused();
+    }
     // Adding the listing to compare rebuilds the list and replaces the opener.
     await modalCompare.press('Enter');
     await page.keyboard.press('Escape');
