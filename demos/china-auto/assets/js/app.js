@@ -6,6 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var state = {
+    output: 'total_vehicle_output',
     map: { dim: 'output', role: '', cluster: '', tier: '', layer: 'cities' },
     cat: { search: '', tier: '', role: '', cluster: '', sort: 'output', dir: -1 },
     org: { search: '', type: '', sort: 'type', dir: 1, groups: { identity: true, scale: true, product: true, network: false } },
@@ -110,6 +111,9 @@
     var status = ((stat.availability || {})[field]) || 'unverified';
     var review = ((stat.field_reviews || {})[field]) || {};
     var value = stat[field] == null ? '' : fmtWan(stat[field]);
+    if (status === 'partial' && !value && Number.isFinite(review.lower_bound_exclusive)) {
+      value = '&gt;' + fmtWan(review.lower_bound_exclusive);
+    }
     var receipt = evidenceLink(review.source_url);
     if (!value) return statusCell(status) + receipt;
     return value + receipt + (status === 'verified' ? '' : '<br>' + statusCell(status));
@@ -119,10 +123,16 @@
     var note = I18N.pick(review.note_zh, review.note_en);
     var caveat = I18N.pick(review.caveat_zh, review.caveat_en);
     if (!note && !caveat && !review.source_url) return '';
-    return '<p class="field-context"><strong>' + esc(label) + '</strong> · ' +
+    var seen = [review.source_url];
+    var related = (review.additional_sources || []).map(function (source) {
+      if (!source.url || seen.indexOf(source.url) !== -1) return '';
+      seen.push(source.url);
+      return reviewSourceHtml({ sources: [source] });
+    }).join('');
+    return '<div class="field-context"><strong>' + esc(label) + '</strong> · ' +
       statusCell(((stat.availability || {})[field]) || 'unverified') +
       (note ? '<br>' + esc(note) : '') + (caveat ? '<br>' + esc(caveat) : '') +
-      reviewSourceHtml(review) + '</p>';
+      reviewSourceHtml(review) + related + '</div>';
   }
   function orgAuditHtml(o) {
     var reviews = enrichOf(o).field_reviews || {};
@@ -399,7 +409,7 @@
 
   function renderRuntimeFallbacks() {
     var messages = [];
-    var noEcharts = !!window.CHINA_AUTO_ECHARTS_FAILED || !window.echarts;
+    var noEcharts = !window.CHINA_AUTO_ECHARTS_LOADING && (!!window.CHINA_AUTO_ECHARTS_FAILED || !window.echarts);
     if (noEcharts) messages.push(I18N.t('echartsFallback'));
     else if (Object.keys(chartFailures).length) messages.push(I18N.t('chartRenderFallback'));
     var warning = $('runtime-warning');
@@ -411,7 +421,7 @@
     ['overview-chart', 'china-map', 'cluster-graph'].forEach(function (id) {
       var note = $(id + '-error');
       if (!note) return;
-      var unavailable = noEcharts || !!chartFailures[id];
+      var unavailable = (noEcharts && id !== 'overview-chart') || !!chartFailures[id];
       note.classList.toggle('hidden', !unavailable);
       note.textContent = unavailable ? I18N.t('chartUnavailable') : '';
     });
@@ -419,6 +429,7 @@
 
   // Optional visualizations cannot stop catalog, filter, detail or source rendering.
   function renderChart(id, draw) {
+    if (id !== 'overview-chart' && window.CHINA_AUTO_ECHARTS_LOADING) return;
     try {
       if (draw() === false) throw new Error('Visualization resources unavailable');
       delete chartFailures[id];
@@ -431,17 +442,23 @@
 
   function orgCount(cityId) { return D.orgsForCity(cityId).length; }
 
-  function verifiedOutputStat(city) {
+  // An NEV observation can be verified even when the city total is missing.
+  function verifiedOutputStat(city, field) {
+    field = field || 'total_vehicle_output';
     var stat = city && D.stat2025(city.id);
-    return stat && ((stat.availability || {}).total_vehicle_output === 'verified') &&
-      stat.confidence > 0.5 && (stat.source_ids || []).length && stat.total_vehicle_output != null ? stat : null;
+    if (!stat || !Number.isFinite(stat[field]) || (stat.availability || {})[field] !== 'verified') return null;
+    if (field === 'total_vehicle_output') {
+      return stat.confidence > 0.5 && (stat.source_ids || []).length ? stat : null;
+    }
+    return ((stat.field_reviews || {})[field] || {}).source_url ? stat : null;
   }
 
-  function compareOutputCities(a, b, dir) {
-    var sa = verifiedOutputStat(a), sb = verifiedOutputStat(b);
+  function compareOutputCities(a, b, dir, field) {
+    field = field || 'total_vehicle_output';
+    var sa = verifiedOutputStat(a, field), sb = verifiedOutputStat(b, field);
     if (!!sa !== !!sb) return sa ? -1 : 1;
     if (sa && sb) {
-      var byOutput = (sa.total_vehicle_output - sb.total_vehicle_output) * dir;
+      var byOutput = (sa[field] - sb[field]) * dir;
       if (byOutput) return byOutput;
     }
     // Candidate/no-output cities stay accessible after the verified group,
@@ -471,10 +488,27 @@
     $('kpi-orgs').textContent = D.organizations.length || '0';
     $('kpi-facilities').textContent = D.facilities.length || '0';
     $('kpi-clusters').textContent = D.clusters.length || '0';
-    var outN = D.cities.filter(function (c) {
-      return !!verifiedOutputStat(c);
-    }).length;
-    $('kpi-output-cities').textContent = outN || '0';
+  }
+
+  function renderOverview() {
+    var field = state.output;
+    var rows = D.cities.filter(function (city) { return !!verifiedOutputStat(city, field); })
+      .sort(function (a, b) { return compareOutputCities(a, b, -1, field); })
+      .map(function (city) {
+        var value = D.stat2025(city.id)[field];
+        return { id: city.id, name: I18N.name(city), value: value, display: fmtWan(value) };
+      });
+    var count = rows.length + ' / ' + D.cities.length;
+    var other = field === 'total_vehicle_output' ? 'nev_output' : 'total_vehicle_output';
+    var otherCount = D.cities.filter(function (city) { return !!verifiedOutputStat(city, other); }).length;
+    $('overview-chart').style.cssText = '--row-count:' + Math.max(rows.length, otherCount);
+    $('kpi-output-cities').textContent = I18N.isEn() ? count + ' cities verified' : count + ' 城已核实';
+    $('overview-kind').querySelectorAll('button').forEach(function (button) {
+      var on = button.getAttribute('data-output') === field;
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+    renderChart('overview-chart', function () { CH.renderOverview(rows); });
   }
 
   function fillMapSelects() {
@@ -486,11 +520,11 @@
       opt('core', I18N.enumLabel('city_tier', 'core')) + opt('specialist', I18N.enumLabel('city_tier', 'specialist'));
     var dims = [['output', 'dimOutput'], ['cluster', 'dimCluster'], ['role', 'dimRole']];
     $('map-dims').innerHTML = dims.map(function (d) {
-      return '<button type="button" data-dim="' + d[0] + '" class="' + (d[0] === state.map.dim ? 'active' : '') + '">' + I18N.t(d[1]) + '</button>';
+      return '<button type="button" data-dim="' + d[0] + '" aria-pressed="' + (d[0] === state.map.dim) + '" class="' + (d[0] === state.map.dim ? 'active' : '') + '">' + I18N.t(d[1]) + '</button>';
     }).join('');
     var layers = [['cities', 'layerCities'], ['facilities', 'layerFacilities']];
     $('map-layers').innerHTML = layers.map(function (d) {
-      return '<button type="button" data-layer="' + d[0] + '" class="' + (d[0] === state.map.layer ? 'active' : '') + '">' + I18N.t(d[1]) + '</button>';
+      return '<button type="button" data-layer="' + d[0] + '" aria-pressed="' + (d[0] === state.map.layer) + '" class="' + (d[0] === state.map.layer ? 'active' : '') + '">' + I18N.t(d[1]) + '</button>';
     }).join('');
   }
 
@@ -502,6 +536,7 @@
         getCity: D.getCity, getStat: D.stat2025,
         clusterName: function (id) { var cl = D.getCluster(id); return cl ? I18N.name(cl) : id; },
         onClick: function (id, kind) {
+          cityModalTab = 'tabOverview';
           if (kind === 'city') openCityModal(id);
           else {
             var f = D.getFacility(id);
@@ -531,6 +566,13 @@
       if (k === 'tier') { va = a.tier || ''; vb = b.tier || ''; return va.localeCompare(vb) * dir; }
       if (k === 'output') {
         return compareOutputCities(a, b, dir);
+      }
+      if (k === 'nev') return compareOutputCities(a, b, dir, 'nev_output');
+      if (k === 'roles') {
+        var tags = function (city) {
+          return (city.role_tags || []).slice(0, 3).map(function (tag) { return I18N.enumLabel('role_tag', tag); }).join(' ');
+        };
+        return tags(a).localeCompare(tags(b), I18N.isEn() ? 'en' : 'zh') * dir || localeName(a, b);
       }
       if (k === 'orgs') { return (orgCount(a.id) - orgCount(b.id)) * dir; }
       return 0;
@@ -638,6 +680,12 @@
     return c ? I18N.name(c) : '';
   }
 
+  function compareNumbers(a, b, dir) {
+    var hasA = Number.isFinite(a), hasB = Number.isFinite(b);
+    if (hasA !== hasB) return hasA ? -1 : 1;
+    return hasA ? (a - b) * dir : 0;
+  }
+
   function filteredOrgs() {
     var f = state.org, q = f.search;
     var list = D.organizations.filter(function (o) {
@@ -655,7 +703,7 @@
       }
       if (k === 'parent') return parentName(a).localeCompare(parentName(b), I18N.isEn() ? 'en' : 'zh') * dir;
       if (k === 'hq') return hqName(a).localeCompare(hqName(b), I18N.isEn() ? 'en' : 'zh') * dir;
-      if (k === 'founded') return ((foundedValue(a) || 0) - (foundedValue(b) || 0)) * dir;
+      if (k === 'founded') return compareNumbers(foundedValue(a), foundedValue(b), dir);
       if (k === 'ownership') {
         var oa = ownershipContext(a), ob = ownershipContext(b);
         return (((oa && oa.value.ownership) || '').localeCompare((ob && ob.value.ownership) || '')) * dir;
@@ -665,14 +713,14 @@
         var lb = (enrichOf(b).listing && enrichOf(b).listing.listed) ? 1 : 0;
         return (la - lb) * dir;
       }
-      if (k === 'employees') {
-        var ma = metricContext(a, 'employees'), mb = metricContext(b, 'employees');
-        return (((ma && ma.value.value) || -1) - ((mb && mb.value.value) || -1)) * dir;
+      if (k === 'employees' || k === 'sales') {
+        var metric = k === 'sales' ? 'vehicle_sales' : 'employees';
+        var ma = metricContext(a, metric), mb = metricContext(b, metric);
+        return compareNumbers(ma && ma.value.value, mb && mb.value.value, dir);
       }
-      if (k === 'sales') return ((((enrichOf(a).vehicle_sales || {}).value) || -1) - (((enrichOf(b).vehicle_sales || {}).value) || -1)) * dir;
       if (k === 'plants') {
         var pa = plantContext(a), pb = plantContext(b);
-        return (((pa && pa.value.total) || 0) - ((pb && pb.value.total) || 0)) * dir;
+        return compareNumbers(pa && pa.value.total, pb && pb.value.total, dir);
       }
       if (k === 'children') return (D.childrenOf(a.id).length - D.childrenOf(b.id).length) * dir;
       if (k === 'export') return (enrichOf(a).export_role || '').localeCompare(enrichOf(b).export_role || '') * dir;
@@ -821,12 +869,49 @@
         '<td>' + esc(s.published_at || s.fact_date || '') + '</td></tr>';
     }).join('') || '<tr><td colspan="6" class="loading">' + I18N.t('noData') + '</td></tr>';
     var foot = $('foot-build');
-    if (foot && D.manifest) foot.textContent = (D.manifest.data_version || '') + ' · ' + (D.manifest.generated_at || '');
+    if (foot && D.manifest) foot.textContent = (I18N.isEn() ? 'Output update · ' : '产量更新 · ') + (D.manifest.generated_at || '');
+  }
+
+  function renderNational() {
+    var report = D.national[D.national.length - 1];
+    if (!report) return;
+    var sources = report.source_ids.map(D.getSource);
+    function covering(key) {
+      return sources.find(function (s) { return s && s.support_scope.fields.indexOf(key) !== -1; });
+    }
+    var miit = covering('caam'), nbs = covering('nbs_above_scale');
+    var en = I18N.isEn(), month = Number(report.id.slice(-2));
+    var date = new Date(report.id + '-01T00:00:00Z');
+    var mo = en ? date.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' }) : month + ' 月';
+    var ytd = month === 1 ? mo : (en ? 'Jan–' : '1–') + mo;
+    $('national-title').textContent = report.id.slice(0, 4) + ' ' + I18N.t('nationalTitle');
+    $('national-month').textContent = mo;
+    $('national-ytd').textContent = ytd + (en ? '' : '累计');
+    if (!miit || !nbs) return;
+    $('national-source').href = miit.url;
+    var pub = new Date(miit.published_at + 'T00:00:00Z');
+    $('national-source').textContent = (en ? 'MIIT · ' : '工信部 · ') +
+      pub.toLocaleDateString(en ? 'en' : 'zh-CN', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' ↗';
+    $('national-other').href = nbs.url;
+    var alt = report.nbs_above_scale.production.ytd;
+    $('national-note').textContent = en
+      ? ytd + ' output at firms above designated size was ' + (alt / 100).toLocaleString('en', { maximumFractionDigits: 3 }) + ' million vehicles.'
+      : '按规上工业统计，' + ytd + '汽车产量为 ' + alt.toLocaleString('zh-CN') + ' 万辆。';
+    $('national-body').innerHTML = [
+      ['production', 'nationalProd'], ['nev_production', 'nationalNev'],
+      ['sales', 'nationalSales'], ['nev_sales', 'nationalNev'],
+      ['exports', 'nationalExport'], ['nev_exports', 'nationalNev']
+    ].map(function (entry) {
+      var data = report.caam[entry[0]];
+      return '<tr><th scope="row">' + esc(I18N.t(entry[1])) + '</th><td>' +
+        data.month.toLocaleString('en') + '</td><td>' + data.ytd.toLocaleString('en') + '</td></tr>';
+    }).join('');
   }
 
   function renderAll() {
     renderKpis();
-    renderChart('overview-chart', function () { CH.renderOverview(D.cities, D.stat2025); });
+    renderNational();
+    renderOverview();
     renderMap();
     renderCatalog();
     renderClusters();
@@ -963,9 +1048,9 @@
       }).join('') + '</ul>' : '<p class="text-faint">' + I18N.t('noData') + '</p>';
     } else if (cityModalTab === 'tabStats') {
       var stats = D.statsForCity(city.id);
-      body = stats.length ? '<table class="data-table"><thead><tr><th>' + I18N.t('stats') + '</th><th>' + I18N.t('thOutput') + '</th><th>' + I18N.t('nev') + '</th></tr></thead><tbody>' +
+      body = stats.length ? '<table class="data-table"><thead><tr><th>' + I18N.t('stats') + '</th><th>' + I18N.t('thOutput') + '</th><th>' + I18N.t('thNev') + '</th></tr></thead><tbody>' +
         stats.map(function (s) {
-          return '<tr><td>' + s.year + ' ' + confBadge(s.confidence) + '</td><td class="num">' + statFieldCell(s, 'total_vehicle_output') + '</td><td class="num">' + statFieldCell(s, 'nev_output') + '</td></tr>';
+          return '<tr><td>' + s.year + '</td><td class="num">' + statFieldCell(s, 'total_vehicle_output') + '</td><td class="num">' + statFieldCell(s, 'nev_output') + '</td></tr>';
         }).join('') + '</tbody></table>' : '<p class="text-faint">' + I18N.t('noData') + '</p>';
       stats.forEach(function (s) {
         body += statReviewHtml(s, 'total_vehicle_output', I18N.t('thOutput'));
@@ -1295,16 +1380,27 @@
       if (!e.target.closest('.search-wrap')) hideSearchPop();
     });
 
+    $('overview-kind').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-output]'); if (!b) return;
+      state.output = b.getAttribute('data-output');
+      renderOverview();
+    });
+    $('overview-chart').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-city]'); if (!b) return;
+      cityModalTab = 'tabStats';
+      openCityModal(b.getAttribute('data-city'), b);
+    });
+
     $('map-dims').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-dim]'); if (!b) return;
       state.map.dim = b.getAttribute('data-dim');
-      $('map-dims').querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      $('map-dims').querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       renderMap();
     });
     $('map-layers').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-layer]'); if (!b) return;
       state.map.layer = b.getAttribute('data-layer');
-      $('map-layers').querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      $('map-layers').querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       renderMap();
     });
     $('map-filter-role').addEventListener('change', function (e) { state.map.role = e.target.value; renderMap(); renderCatalog(); });
@@ -1321,6 +1417,7 @@
     $('cat-filter-cluster').addEventListener('change', function (e) { state.cat.cluster = e.target.value; renderCatalog(); });
     $('cat-reset').addEventListener('click', function () {
       state.cat.search = state.cat.tier = state.cat.role = state.cat.cluster = '';
+      state.cat.sort = 'output'; state.cat.dir = -1;
       restoreFilters(); renderCatalog();
     });
     $('catalog-head').addEventListener('click', function (e) {
@@ -1328,11 +1425,14 @@
       var k = th.getAttribute('data-sort');
       if (state.cat.sort === k) state.cat.dir *= -1; else { state.cat.sort = k; state.cat.dir = k === 'name' ? 1 : -1; }
       renderCatalog();
+      var next = $('catalog-head').querySelector('th[data-sort="' + k + '"]');
+      if (next) next.focus({ preventScroll: true });
     });
     $('catalog-head').addEventListener('keydown', function (e) {
       activateOnKeyboard(e, 'th[data-sort]', function (th) { th.click(); });
     });
     $('catalog-body').addEventListener('click', function (e) {
+      if (e.target.closest('a, button, input, select, textarea')) return;
       var tr = e.target.closest('tr[data-city]'); if (tr) { cityModalTab = 'tabOverview'; openCityModal(tr.getAttribute('data-city')); }
     });
     $('catalog-body').addEventListener('keydown', function (e) {
@@ -1378,6 +1478,8 @@
       var k = th.getAttribute('data-sort');
       if (state.org.sort === k) state.org.dir *= -1; else { state.org.sort = k; state.org.dir = 1; }
       renderOrgs();
+      var next = $('orgs-head').querySelector('th[data-sort="' + k + '"]');
+      if (next) next.focus({ preventScroll: true });
     });
     $('orgs-head').addEventListener('keydown', function (e) {
       activateOnKeyboard(e, 'th[data-sort]', function (th) { th.click(); });
@@ -1454,6 +1556,12 @@
       await D.initCore();
       fillMapSelects();
       bind();
+      if (window.CHINA_AUTO_ECHARTS_LOADING) {
+        // The maps enhance the catalog. A slow CDN must not block local data.
+        var lib = $('echarts-lib');
+        lib.addEventListener('load', function () { renderMap(); renderClusters(); }, { once: true });
+        lib.addEventListener('error', renderRuntimeFallbacks, { once: true });
+      }
       renderAll();
       applyLegacyHash();
       window.addEventListener('hashchange', applyLegacyHash);

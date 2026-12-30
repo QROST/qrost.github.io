@@ -1,4 +1,4 @@
-/* ECharts — overview bar + cluster graph. window.CHINA_AUTO_CHARTS */
+/* Native bar chart and ECharts cluster graph. window.CHINA_AUTO_CHARTS */
 (function () {
   'use strict';
   var I18N = window.CHINA_AUTO_I18N;
@@ -152,22 +152,27 @@
     c.setOption({ title: { text: I18N.t('noData'), left: 'center', top: 'middle', textStyle: { color: faintColor(), fontSize: 13, fontWeight: 'normal' } } });
   }
 
-  function renderOverview(cities, getStat) {
-    var c = inst('overview-chart'); if (!c) return;
-    var rows = cities.map(function (city) {
-      var st = getStat(city.id);
-      return { name: I18N.name(city), val: st && st.confidence > 0.5 && st.total_vehicle_output != null ? st.total_vehicle_output / 10000 : 0 };
-    }).filter(function (r) { return r.val > 0; });
-    rows.sort(function (a, b) { return b.val - a.val; });
-    if (!rows.length) return empty('overview-chart');
-    var top = rows.slice(0, 15);
-    c.setOption({
-      textStyle: baseText(), tooltip: tooltip({ trigger: 'axis', axisPointer: { type: 'shadow' } }),
-      grid: { left: 100, right: 24, top: 16, bottom: 24 },
-      xAxis: { type: 'value', axisLine: { lineStyle: { color: gridColor() } }, splitLine: { lineStyle: { color: gridColor() } }, axisLabel: { color: faintColor() } },
-      yAxis: { type: 'category', inverse: true, data: top.map(function (r) { return r.name; }), axisLine: { lineStyle: { color: gridColor() } }, axisLabel: { color: textColor() } },
-      series: [{ type: 'bar', data: top.map(function (r) { return +r.val.toFixed(2); }), itemStyle: { color: cssVar('--chart-1') }, barWidth: '60%' }]
+  // One native button per row keeps exact labels, keyboard access and source
+  // links working even when a network policy blocks the interactive map.
+  function renderOverview(rows) {
+    var root = document.getElementById('overview-chart');
+    if (!rows.length) { root.textContent = I18N.t('noData'); return; }
+    var max = rows[0].value || 1;
+    var list = document.createDocumentFragment();
+    rows.forEach(function (row) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.city = row.id;
+      button.setAttribute('aria-label', row.name + ' · ' + row.display + ' ' + I18N.t('ovUnits') + ' · ' + I18N.t('stats'));
+      var label = document.createElement('span'), bar = document.createElement('span'), number = document.createElement('span');
+      label.textContent = row.name;
+      bar.className = 'output-bar';
+      bar.style.setProperty('--share', (100 * row.value / max) + '%');
+      number.textContent = row.display;
+      button.append(label, bar, number);
+      list.appendChild(button);
     });
+    root.replaceChildren(list);
   }
 
   var SUPPLY_TYPES = { battery_company: 1, supplier: 1, software_company: 1, chip_company: 1 };

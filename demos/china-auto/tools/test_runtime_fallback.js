@@ -71,7 +71,12 @@ async function exercise(failure) {
   }
   catalogsRemainAvailable();
   assert.equal(get('runtime-warning').classList.contains('hidden'), false, failure + ': visible runtime notice');
-  const affected = ['all', 'no-echarts'].includes(failure) ? ['overview-chart', 'china-map', 'cluster-graph'] : [failure === 'missing-geo' ? 'china-map' : failure];
+  const affected = failure === 'all' ? ['overview-chart', 'china-map', 'cluster-graph'] :
+    failure === 'no-echarts' ? ['china-map', 'cluster-graph'] : [failure === 'missing-geo' ? 'china-map' : failure];
+  if (failure === 'no-echarts') {
+    assert.ok(get('overview-chart-error').classList.contains('hidden'), 'The output chart works without ECharts');
+    assert.equal(get('kpi-output-cities').textContent, '11 / 28 城已核实');
+  }
   affected.forEach(id => assert.equal(get(id + '-error').classList.contains('hidden'), false, failure + ': local chart notice'));
   get('map-filter-role').fire('change');
   get('theme-toggle').fire('click');

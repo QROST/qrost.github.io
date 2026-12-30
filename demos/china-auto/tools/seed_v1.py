@@ -7,6 +7,7 @@ only when a specific external statistical release is available.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -2765,7 +2766,7 @@ for relation in RELATIONS:
 STATS = []
 OUTPUT_2025 = {
     "chongqing": 2787700, "guangzhou": 2409600, "wuhu": 1801000,
-    "shanghai": 1772000, "xian": 1482700, "beijing": 1467100,
+    "shanghai": 1772000, "xian": 1482700, "beijing": 1467000,
     "zhengzhou": 1205000, "wuhan": 811000, "shiyan": 240307,
 }
 NEV_2025 = {
@@ -2864,13 +2865,12 @@ def reviewed_city_number(decision: dict | None) -> int | None:
 
 def compact_city_review(decision: dict | None) -> dict:
     decision = decision if isinstance(decision, dict) else {}
-    source = next(
-        (
-            item for item in decision.get("sources") or []
-            if str(item.get("url") or "").startswith(("http://", "https://"))
-        ),
-        {},
-    )
+    sources = [
+        item for item in decision.get("sources") or []
+        if item.get("evidence_role") != "lead_only"
+        and str(item.get("url") or "").startswith(("http://", "https://"))
+    ]
+    source = sources[0] if sources else {}
     return {
         "status": decision.get("status") or "unverified",
         "scope": decision.get("scope"),
@@ -2884,6 +2884,9 @@ def compact_city_review(decision: dict | None) -> dict:
         "source_publisher": source.get("publisher"),
         "source_date": source.get("published_or_fact_date"),
         "source_accessed_at": source.get("accessed_at"),
+        **({"lower_bound_exclusive": decision["lower_bound_exclusive"]}
+           if "lower_bound_exclusive" in decision else {}),
+        **({"additional_sources": sources[1:]} if len(sources) > 1 else {}),
     }
 
 
@@ -2928,8 +2931,8 @@ for city in CITIES:
             "nev_output": compact_city_review(nev_review),
         },
         statistical_scope="reviewed_official_city_output" if total_verified else "reviewed_no_verified_total",
-        scope_note_zh="逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-        scope_note_en="Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+        scope_note_zh="整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+        scope_note_en="Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
         source_ids=srcs(source_id, context_source_id),
         confidence=0.80 if total_verified else CANDIDATE_CONFIDENCE,
     ))
@@ -3179,11 +3182,11 @@ SOURCES = [
         title_zh="北京市2025年国民经济和社会发展统计公报",
         title_en="2025 Beijing statistical communiqué",
         source_type="government_stats", grade="A", published_at="2026-03-26",
-        accessed_at="2026-08-24", fact_date="2025",
+        accessed_at="2026-12-30", fact_date="2025",
         url="https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
         confidence=0.95,
-        notes_zh="规模以上主要工业产品表列出汽车146.71万辆，按北京市公报口径记录。",
-        notes_en="The major above-scale industrial-products table reports 1.4671M vehicles under the Beijing communiqué's scope.",
+        notes_zh="公报表 5 列出规上工业汽车产量 146.7 万辆。",
+        notes_en="The major above-scale industrial-products table reports 1.467M vehicles under the Beijing communiqué's scope.",
     ),
     dict(
         id=SRC_STAT_BEIJING_NEV_2025,
@@ -3529,6 +3532,48 @@ for source_id, meta in FACILITY_SOURCE_META.items():
         ),
     )
 
+# Monthly industry data stays separate from annual city observations. Each
+# source controls its own measure and scope, even where names coincide.
+NATIONAL = [
+    dict(
+        id="2026-11", unit="10k_vehicles", confidence=0.95,
+        caam={
+            "production": {"month": 317.2, "ytd": 2949},
+            "nev_production": {"month": 210.9, "ytd": 1661.8},
+            "sales": {"month": 309, "ytd": 2937.6},
+            "nev_sales": {"month": 205, "ytd": 1646.1},
+            "exports": {"month": 103.2, "ytd": 1030.3},
+            "nev_exports": {"month": 56.2, "ytd": 517.4},
+        },
+        nbs_above_scale={"production": {"month": 309.7, "ytd": 2948.4}},
+        source_ids=["src-miit-caam-2026-11", "src-nbs-industry-2026-11"],
+    )
+]
+SOURCES.extend([
+    dict(
+        id="src-miit-caam-2026-11", publisher_zh="工业和信息化部", publisher_en="MIIT",
+        title_zh="2026 年 11 月汽车工业经济运行情况",
+        title_en="Automotive industry in November 2026",
+        source_type="government_stats", grade="A", published_at="2026-12-10",
+        accessed_at="2026-12-30", fact_date="2026-11", confidence=0.95,
+        url="https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+        notes_zh="中汽协全国口径。2026 年 11 月和 1–11 月汽车及新能源汽车产量、销量和出口量。",
+        notes_en="CAAM national production, sales and exports of all vehicles and NEVs for November and January–November 2026.",
+    ),
+    dict(
+        id="src-nbs-industry-2026-11", publisher_zh="国家统计局", publisher_en="National Bureau of Statistics",
+        title_zh="2026 年 11 月份规模以上工业增加值增长 4.6%",
+        title_en="Industrial output of enterprises above designated size, November 2026",
+        source_type="government_stats", grade="A", published_at="2026-12-15",
+        accessed_at="2026-12-30", fact_date="2026-11", confidence=0.95,
+        url="https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+        notes_zh="全国规上工业汽车产量，2026 年 11 月和 1–11 月。与中汽协统计范围不同。",
+        notes_en="National output of vehicles by industrial enterprises above designated size, November and January–November 2026.",
+    ),
+])
+SOURCE_SUPPORT["src-miit-caam-2026-11"] = ("national:2026-11", ["caam"])
+SOURCE_SUPPORT["src-nbs-industry-2026-11"] = ("national:2026-11", ["nbs_above_scale"])
+
 # Promote each newly reviewed city statistic source into the public source
 # registry.  Existing hand-curated sources are reused by URL; otherwise a
 # deterministic field-specific record is generated from the checked-in audit.
@@ -3587,6 +3632,10 @@ for source in SOURCES:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--statistics-only", action="store_true",
+                        help="Refresh city figures, sources and manifest without rebuilding pinyin search keys.")
+    args = parser.parse_args()
     DATA.mkdir(parents=True, exist_ok=True)
     for c in CITIES:
         c["featured_entity_ids"] = [eid for eid in FEATURED.get(c["id"], []) if eid in ORG_BY_ID]
@@ -3615,15 +3664,16 @@ def main() -> None:
     for inst in INSTITUTIONS:
         attach(inst, "school_zh", "school_en", "college_zh", "college_en")
 
-    dump("cities.json", {"cities": CITIES})
-    dump("organizations.json", {"organizations": ORGS})
-    dump("facilities.json", {"facilities": FACILITIES})
-    dump("city-roles.json", {"city_roles": ROLES})
-    dump("relations.json", {"relations": RELATIONS})
-    dump("clusters.json", {"clusters": CLUSTERS})
-    dump("statistics.json", {"statistics": STATS})
-    dump("media.json", {"media": MEDIA})
-    dump("institutions.json", {"institutions": INSTITUTIONS})
+    if not args.statistics_only:
+        dump("cities.json", {"cities": CITIES})
+        dump("organizations.json", {"organizations": ORGS})
+        dump("facilities.json", {"facilities": FACILITIES})
+        dump("city-roles.json", {"city_roles": ROLES})
+        dump("relations.json", {"relations": RELATIONS})
+        dump("clusters.json", {"clusters": CLUSTERS})
+        dump("media.json", {"media": MEDIA})
+        dump("institutions.json", {"institutions": INSTITUTIONS})
+    dump("statistics.json", {"statistics": STATS, "national": NATIONAL})
     dump("sources.json", {"sources": SOURCES})
 
     counts = {
@@ -3634,6 +3684,7 @@ def main() -> None:
         "relations": len(RELATIONS),
         "clusters": len(CLUSTERS),
         "statistics": len(STATS),
+        "national_reports": len(NATIONAL),
         "media": len(MEDIA),
         "institutions": len(INSTITUTIONS),
         "sources": len(SOURCES),
@@ -3646,8 +3697,9 @@ def main() -> None:
         counts["organization_field_reviews"] = audit_meta.get("field_decision_count", 0)
         counts["city_output_field_reviews"] = audit_meta.get("city_field_decision_count", 0)
     dump("manifest.json", {
-        "data_version": "v1-2026-09-deep-audit",
-        "generated_at": "2026-09-03",
+        "data_version": "v1-2026-12-city-update",
+        "generated_at": "2026-12-30",
+        "city_followup": audit_meta.get("city_followup") if audit_path.is_file() else None,
         "last_verified": LV,
         "counts": counts,
         "notes_zh": "V1：17座核心城 + 11座专业城。QROST自有简报不作为证据；外部一手来源可核实，二手来源标为部分核实，未逐条核验的数据保留为低置信候选。",

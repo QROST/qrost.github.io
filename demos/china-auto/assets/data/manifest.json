@@ -1,6 +1,20 @@
 {
-  "data_version": "v1-2026-09-deep-audit",
-  "generated_at": "2026-09-03",
+  "data_version": "v1-2026-12-city-update",
+  "generated_at": "2026-12-30",
+  "city_followup": {
+    "reviewed_at": "2026-12-30",
+    "updated_fields": [
+      "beijing.total_vehicle_output",
+      "changzhou.nev_output",
+      "tianjin.total_vehicle_output"
+    ],
+    "supplementary_copies": [
+      "yibin.total_vehicle_output",
+      "yibin.nev_output",
+      "liuzhou.total_vehicle_output",
+      "liuzhou.nev_output"
+    ]
+  },
   "last_verified": "2026-09",
   "counts": {
     "cities": 28,
@@ -10,9 +24,10 @@
     "relations": 580,
     "clusters": 13,
     "statistics": 28,
+    "national_reports": 1,
     "media": 56,
     "institutions": 12,
-    "sources": 171,
+    "sources": 173,
     "core_cities": 17,
     "specialist_cities": 11,
     "organization_field_reviews": 1008,
@@ -20,5 +35,5 @@
   },
   "notes_zh": "V1：17座核心城 + 11座专业城。QROST自有简报不作为证据；外部一手来源可核实，二手来源标为部分核实，未逐条核验的数据保留为低置信候选。",
   "notes_en": "V1: 17 core + 11 specialist cities. QROST-authored briefs are not evidence; linked primary sources can verify a fact, secondary sources are marked partial, and unreviewed rows remain low-confidence candidates.",
-  "cache_token": "0dc25fdfa1"
+  "cache_token": "2914709ce2"
 }

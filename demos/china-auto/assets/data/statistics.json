@@ -3,7 +3,7 @@
     {
       "city_id": "beijing",
       "year": 2025,
-      "total_vehicle_output": 1467100,
+      "total_vehicle_output": 1467000,
       "nev_output": 699000,
       "commercial_vehicle_output": null,
       "passenger_vehicle_output": null,
@@ -16,15 +16,15 @@
           "status": "verified",
           "scope": "Beijing municipality, 2025 calendar year",
           "as_of": "2025-12-31",
-          "note_zh": "公报披露全年汽车产量146.71万辆。",
-          "note_en": "The official bulletin reports 1.4671 million vehicles produced in 2025.",
+          "note_zh": "市统计公报表 5 列出规上工业汽车产量 146.7 万辆。",
+          "note_en": "Table 5 of the city bulletin reports 1.467 million vehicles from industrial enterprises above designated size.",
           "caveat_zh": "地方统计口径；不得解释为总部企业销量或全国城市统一可比排名。",
-          "caveat_en": "",
+          "caveat_en": "Local industrial output is distinct from corporate deliveries and sales.",
           "source_url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
           "source_title": "北京市2025年国民经济和社会发展统计公报",
           "source_publisher": "北京市统计局、国家统计局北京调查总队",
-          "source_date": "2025",
-          "source_accessed_at": "2026-09-03"
+          "source_date": "2026-03-26",
+          "source_accessed_at": "2026-12-30"
         },
         "nev_output": {
           "status": "verified",
@@ -38,12 +38,22 @@
           "source_title": "工业经济量质齐升 产业结构向新向优——2025年北京规模以上工业运行情况解读",
           "source_publisher": "北京市统计局",
           "source_date": "2025",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202608/t20260814_4822516.html",
+              "title": "4000万辆交付折射京产车向“新”而行",
+              "publisher": "北京市科学技术委员会、中关村科技园区管理委员会",
+              "source_type": "government_release",
+              "published_or_fact_date": "2025",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-beijing-2025",
         "src-stat-beijing-nev-2025"
@@ -66,22 +76,32 @@
           "status": "verified",
           "scope": "Shanghai above-designated-size industrial output, all automobiles",
           "as_of": "2025-12-31",
-          "note_zh": "现有177.2万辆值可保留，并补齐同比和统计口径。",
-          "note_en": "The existing 1.772 million value can be retained, with the year-on-year change and statistical scope added.",
+          "note_zh": "2025 年当地汽车产量为 177.2 万辆。",
+          "note_en": "Local plants produced 1,772,000 vehicles in 2025.",
           "caveat_zh": "不能与企业批发销量或工厂交付量直接相加或排序。",
           "caveat_en": "It must not be directly added to or ranked against corporate wholesale sales or factory deliveries.",
           "source_url": "https://tjj.sh.gov.cn/cmsres/ce/cefd770936f246859a2a2c98815bfbd6/923d43fda322e07968d504de2232bd12.xlsx",
           "source_title": "2025年12月规模以上工业主要产品产量",
           "source_publisher": "上海市统计局",
           "source_date": "2026-01-21",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjj.sh.gov.cn/ydsj36/20260114/345bd5c71dd04c9294a8a996309369c7.html",
+              "title": "2025年12月规模以上工业主要产品产量",
+              "publisher": "上海市统计局",
+              "source_type": "government_statistics_landing_page",
+              "published_or_fact_date": "2026-01-21",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         },
         "nev_output": {
           "status": "verified",
           "scope": "Shanghai above-designated-size industrial output, new-energy automobiles",
           "as_of": "2025-12-31",
-          "note_zh": "建议补入116.11万辆，并保留规上工业口径。",
-          "note_en": "Add 1.1611 million vehicles and retain the above-designated-size industrial scope.",
+          "note_zh": "2025 年当地新能源汽车产量为 116.11 万辆。",
+          "note_en": "Local plants produced 1,161,100 new energy vehicles in 2025.",
           "caveat_zh": "不是按注册地或总部归属统计。",
           "caveat_en": "This is not attributed by corporate registration or headquarters location.",
           "source_url": "https://tjj.sh.gov.cn/cmsres/ce/cefd770936f246859a2a2c98815bfbd6/923d43fda322e07968d504de2232bd12.xlsx",
@@ -92,8 +112,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-shanghai-2025",
         "src-stat-shanghai-nev-2025",
@@ -139,12 +159,22 @@
           "source_title": "深圳市2025年国民经济和社会发展统计公报",
           "source_publisher": "深圳市统计局、国家统计局深圳调查队",
           "source_date": "2026-05-25",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12323496.html",
+              "title": "产量持续攀升 智能水平提高 全球新能源汽车含“深”度加速提升",
+              "publisher": "深圳市人民政府门户网站",
+              "source_type": "government_news",
+              "published_or_fact_date": "2025-08-11",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -164,8 +194,8 @@
           "status": "verified",
           "scope": "2025 Guangzhou above-designated-size industrial automobile product output, units",
           "as_of": "2025-12-31",
-          "note_zh": "确认现有240.96万辆数值。",
-          "note_en": "Confirms the existing 2.4096 million value.",
+          "note_zh": "2025 年当地汽车产量为 240.96 万辆。",
+          "note_en": "Local plants produced 2,409,600 vehicles in 2025.",
           "caveat_zh": "地方统计产品产量；不可与总部所在城市销量或其他城市的非同口径数字直接比较。",
           "caveat_en": "This is local industrial product output and is not directly comparable with headquarters-attributed sales or city figures compiled under different scopes.",
           "source_url": "https://tjj.gz.gov.cn/stats_newtjyw/tjsj/tjgb/qstjgb/content/post_10800227.html",
@@ -178,8 +208,8 @@
           "status": "verified",
           "scope": "2025 Guangzhou above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "将缺失值补为661,900辆；按总产量计算占比约27.47%，与统计局公布的27.5%一致。",
-          "note_en": "Fills the missing value with 661,900 units; the calculated 27.47% share matches the bureau's rounded 27.5%.",
+          "note_zh": "2025 年当地新能源汽车产量为 66.19 万辆。市统计局公布的新能源占比为 27.5%。",
+          "note_en": "Local plants produced 661,900 new energy vehicles in 2025.The city reports an NEV share of 27.5%.",
           "caveat_zh": "新能源汽车定义和规模以上工业统计边界以广州市统计局为准。",
           "caveat_en": "The NEV definition and above-designated-size industrial boundary follow the Guangzhou Statistics Bureau.",
           "source_url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/mpost_10669183.html",
@@ -190,8 +220,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-guangzhou-2025",
         "src-stat-guangzhou-nev-2025"
@@ -214,8 +244,8 @@
           "status": "verified",
           "scope": "2025 Chongqing above-designated-size industrial automobile product output, units",
           "as_of": "2025-12-31",
-          "note_zh": "补入2,787,700辆。",
-          "note_en": "Adds 2,787,700 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 278.77 万辆。",
+          "note_en": "Local plants produced 2,787,700 vehicles in 2025.",
           "caveat_zh": "统计公报注明数据为初步统计，产品产量口径为规模以上工业。",
           "caveat_en": "The bulletin labels figures preliminary and the product-output scope is above-designated-size industry.",
           "source_url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjjd_55469/202603/t20260326_15568538_wap.html",
@@ -228,8 +258,8 @@
           "status": "verified",
           "scope": "2025 Chongqing above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "补入1,296,100辆。",
-          "note_en": "Adds 1,296,100 new-energy vehicles.",
+          "note_zh": "2025 年当地新能源汽车产量为 129.61 万辆。",
+          "note_en": "Local plants produced 1,296,100 new energy vehicles in 2025.",
           "caveat_zh": "新能源汽车定义及统计边界遵循重庆市统计局；数值为初步统计。",
           "caveat_en": "The NEV definition and statistical boundary follow the Chongqing Statistics Bureau; the figure is preliminary.",
           "source_url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjjd_55469/202603/t20260326_15568538_wap.html",
@@ -240,8 +270,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-chongqing-2025"
       ],
@@ -289,8 +319,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-hefei-nev-2025",
         "src-audit-stat-hefei-2025-nev"
@@ -313,8 +343,8 @@
           "status": "verified",
           "scope": "Wuhu above-designated-size industrial major-product automobile output",
           "as_of": "2025-12-31",
-          "note_zh": "180.1万辆规范为1,801,000辆。",
-          "note_en": "The reported 1.801 million is normalized to 1,801,000 units.",
+          "note_zh": "2025 年当地汽车产量为 180.1 万辆。",
+          "note_en": "Local plants produced 1,801,000 vehicles in 2025.",
           "caveat_zh": "这是规上工业主要产品口径，不应改写为所有法人或所有工厂的全口径。",
           "caveat_en": "This is the above-designated-size major-product universe, not every entity or factory without qualification.",
           "source_url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41229766.html",
@@ -327,8 +357,8 @@
           "status": "verified",
           "scope": "Wuhu above-designated-size industrial major-product NEV output",
           "as_of": "2025-12-31",
-          "note_zh": "41.1万辆规范为411,000辆。",
-          "note_en": "The reported 411 thousand is normalized to 411,000 units.",
+          "note_zh": "2025 年当地新能源汽车产量为 41.1 万辆。",
+          "note_en": "Local plants produced 411,000 new energy vehicles in 2025.",
           "caveat_zh": "与汽车总量共享公报产品表口径。",
           "caveat_en": "It shares the communique product-table universe with total automobiles.",
           "source_url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41229766.html",
@@ -339,8 +369,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-wuhu-2025",
         "src-audit-stat-wuhu-2025-total"
@@ -363,8 +393,8 @@
           "status": "verified",
           "scope": "2025 Xi'an above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,482,700辆。",
-          "note_en": "Updates the value to 1,482,700 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 148.27 万辆。",
+          "note_en": "Local plants produced 1,482,700 vehicles in 2025.",
           "caveat_zh": "公报注明为初步统计；采用规模以上工业产品口径。",
           "caveat_en": "The bulletin labels the figures preliminary; the scope is above-designated-size industrial products.",
           "source_url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
@@ -377,8 +407,8 @@
           "status": "verified",
           "scope": "2025 Xi'an above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,051,400辆。",
-          "note_en": "Updates the value to 1,051,400 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 105.14 万辆。",
+          "note_en": "Local plants produced 1,051,400 new energy vehicles in 2025.",
           "caveat_zh": "新能源汽车分类沿用西安市统计局，数值为初步统计。",
           "caveat_en": "The NEV definition follows the Xi'an Statistics Bureau and the figure is preliminary.",
           "source_url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
@@ -389,8 +419,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-xian-2025"
       ],
@@ -412,8 +442,8 @@
           "status": "verified",
           "scope": "2025 Changchun above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,461,300辆。",
-          "note_en": "Updates the value to 1,461,300 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 146.13 万辆。",
+          "note_en": "Local plants produced 1,461,300 vehicles in 2025.",
           "caveat_zh": "公报注明为初步统计，产品产量表口径为规模以上工业企业。",
           "caveat_en": "The bulletin identifies the figures as preliminary and the product table covers above-designated-size industry.",
           "source_url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
@@ -426,8 +456,8 @@
           "status": "verified",
           "scope": "2025 Changchun above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为183,600辆。",
-          "note_en": "Updates the value to 183,600 new-energy vehicles.",
+          "note_zh": "2025 年当地新能源汽车产量为 18.36 万辆。",
+          "note_en": "Local plants produced 183,600 new energy vehicles in 2025.",
           "caveat_zh": "采用长春市统计局的新能源汽车分类与规模以上工业口径。",
           "caveat_en": "Uses the Changchun Statistics Bureau's NEV classification and above-designated-size scope.",
           "source_url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
@@ -438,8 +468,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-audit-stat-changchun-2025-total"
       ],
@@ -469,7 +499,17 @@
           "source_title": "2025年郑州市国民经济和社会发展统计公报",
           "source_publisher": "郑州市统计局、国家统计局郑州调查队",
           "source_date": "2026-04-24",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://public.zhengzhou.gov.cn/D1101X/10064040.jhtml",
+              "title": "关于支持郑州建设国家两业融合发展区的建议的答复",
+              "publisher": "郑州市发展和改革委员会",
+              "source_type": "government_proposal_response",
+              "published_or_fact_date": "2026-05-12",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         },
         "nev_output": {
           "status": "verified",
@@ -483,12 +523,22 @@
           "source_title": "郑州市政协十五届四次会议20260848号提案的答复",
           "source_publisher": "郑州市工业和信息化局",
           "source_date": "2026-08-31",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://www.zhengzhou.gov.cn/news7/10194557.jhtml",
+              "title": "跻身新型工业化‘国家队’，郑州底气在哪里？",
+              "publisher": "郑州市人民政府",
+              "source_type": "government_news",
+              "published_or_fact_date": "2026-08-10",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-zhengzhou-2025",
         "src-audit-stat-zhengzhou-2025-nev"
@@ -511,34 +561,54 @@
           "status": "verified",
           "scope": "2025 Liuzhou city vehicle production, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,878,000辆。",
-          "note_en": "Updates the value to 1,878,000 vehicles.",
-          "caveat_zh": "“全市车企”是政府工作报告口径，不能与企业产量或销量再相加。",
-          "caveat_en": "The report's 'city automakers' scope must not be added again to company production or sales.",
+          "note_zh": "2025 年当地汽车产量为 187.8 万辆。",
+          "note_en": "Local plants produced 1,878,000 vehicles in 2025.",
+          "caveat_zh": "市政府按全市车企统计。同期汽车销量为 182.1 万辆，产量与销量分列。",
+          "caveat_en": "The report covers automakers in the city. Sales were 1,821,000 units and are tracked separately.",
           "source_url": "https://www.liuzhou.gov.cn/zwgk/zcwj/lzf/202603/t20260317_3732497.shtml",
           "source_title": "柳政发〔2026〕3号柳州市人民政府关于印发《政府工作报告》的通知",
           "source_publisher": "柳州市人民政府",
           "source_date": "2026-03-17",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://www.sohu.com/a/989988220_121106875",
+              "title": "2025 年柳州市人民政府工作综述",
+              "publisher": "搜狐号「两广大地那些事儿」（转载）",
+              "source_type": "reprint",
+              "published_or_fact_date": "2026-02-25",
+              "accessed_at": "2026-12-30"
+            }
+          ]
         },
         "nev_output": {
           "status": "verified",
           "scope": "2025 Liuzhou city new-energy-vehicle production, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,061,000辆。",
-          "note_en": "Updates the value to 1,061,000 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 106.1 万辆。",
+          "note_en": "Local plants produced 1,061,000 new energy vehicles in 2025.",
           "caveat_zh": "这是生产量，不是104.5万辆新能源汽车销量。",
           "caveat_en": "This is output, not the separately reported 1.045 million NEV sales.",
           "source_url": "https://www.liuzhou.gov.cn/zwgk/zcwj/lzf/202603/t20260317_3732497.shtml",
           "source_title": "柳政发〔2026〕3号柳州市人民政府关于印发《政府工作报告》的通知",
           "source_publisher": "柳州市人民政府",
           "source_date": "2026-03-17",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://m.sohu.com/a/1028369451_121106875/",
+              "title": "投资必看丨柳州：山水工业城 兴业新高地",
+              "publisher": "柳州市投资促进局（搜狐转载）",
+              "source_type": "reprint",
+              "published_or_fact_date": "2026-05-27",
+              "accessed_at": "2026-12-30"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-audit-stat-liuzhou-2025-total"
       ],
@@ -568,7 +638,17 @@
           "source_title": "新能源汽车占比首超全国平均水平，武汉实现‘油转电’历史跨越",
           "source_publisher": "武汉市人民政府门户网站",
           "source_date": "2026-01-09",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+              "title": "2025年武汉市国民经济和社会发展统计公报",
+              "publisher": "武汉市统计局、国家统计局武汉调查队",
+              "source_type": "government_statistical_communique",
+              "published_or_fact_date": "2026-04-09",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         },
         "nev_output": {
           "status": "partial",
@@ -582,12 +662,22 @@
           "source_title": "新能源汽车占比首超全国平均水平，武汉实现‘油转电’历史跨越",
           "source_publisher": "武汉市人民政府门户网站",
           "source_date": "2026-01-09",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://jxj.wuhan.gov.cn/xwzx_9/tztg/202601/t20260122_2715936.html",
+              "title": "关于第二轮省生态环境保护督察反馈意见（序号7）整改完成情况的公示",
+              "publisher": "武汉市经济和信息化局",
+              "source_type": "government_notice",
+              "published_or_fact_date": "2026-01-22",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-wuhan-2025",
         "src-stat-wuhan-nev-2025"
@@ -618,7 +708,17 @@
           "source_title": "长沙市2025年国民经济和社会发展统计公报",
           "source_publisher": "长沙市统计局、国家统计局长沙调查队（湖南省统计局发布）",
           "source_date": "2026-04-21",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202603/33940711/files/8902ed6d6e0846d0838bfe408dc09916.pdf",
+              "title": "湖南省2025年国民经济和社会发展统计公报",
+              "publisher": "湖南省统计局、国家统计局湖南调查总队",
+              "source_type": "government_statistical_communique",
+              "published_or_fact_date": "2026-03",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         },
         "nev_output": {
           "status": "unverified",
@@ -632,12 +732,22 @@
           "source_title": "长沙市2025年国民经济和社会发展统计公报",
           "source_publisher": "长沙市统计局、国家统计局长沙调查队（湖南省统计局发布）",
           "source_date": "2026-04-21",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202603/33940711/files/8902ed6d6e0846d0838bfe408dc09916.pdf",
+              "title": "湖南省2025年国民经济和社会发展统计公报",
+              "publisher": "湖南省统计局、国家统计局湖南调查总队",
+              "source_type": "government_statistical_communique",
+              "published_or_fact_date": "2026-03",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -657,15 +767,25 @@
           "status": "verified",
           "scope": "2025 Tianjin above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为790,400辆。",
-          "note_en": "Updates the value to 790,400 vehicles.",
-          "caveat_zh": "公报为初步统计，产品口径为规模以上工业企业。",
-          "caveat_en": "The bulletin is preliminary and the product scope is above-designated-size industry.",
+          "note_zh": "市统计公报表 2 列出规上工业汽车产量 79.04 万辆（初步统计）。",
+          "note_en": "Table 2 of the city bulletin gives a preliminary figure of 790,400 vehicles from industrial firms above designated size.",
+          "caveat_zh": "9 月《天津日报》另报汽车产业产量 79.02 万辆，未说明差异。本图采用统计公报。",
+          "caveat_en": "A September Tianjin Daily report gives 790,200 without reconciling the difference. We use the statistical bulletin.",
           "source_url": "https://www.tj.gov.cn/sq/tjgb/202603/t20260327_7271193.html",
           "source_title": "2025年天津市国民经济和社会发展统计公报",
           "source_publisher": "天津市统计局、国家统计局天津调查总队",
           "source_date": "2026-03-27",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-12-30",
+          "additional_sources": [
+            {
+              "url": "https://www.tj.gov.cn/sy/tjxw/202609/t20260919_7377714.html",
+              "title": "零部件企业与整车厂面对面聊供需",
+              "publisher": "天津日报（天津市人民政府转载）",
+              "source_type": "official_media",
+              "published_or_fact_date": "2026-09-19",
+              "accessed_at": "2026-12-30"
+            }
+          ]
         },
         "nev_output": {
           "status": "unverified",
@@ -683,8 +803,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-audit-stat-tianjin-2025-total"
       ],
@@ -732,8 +852,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -779,8 +899,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -826,8 +946,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -873,8 +993,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -887,7 +1007,7 @@
       "passenger_vehicle_output": null,
       "availability": {
         "total_vehicle_output": "unverified",
-        "nev_output": "unverified"
+        "nev_output": "partial"
       },
       "field_reviews": {
         "total_vehicle_output": {
@@ -905,23 +1025,34 @@
           "source_accessed_at": "2026-09-03"
         },
         "nev_output": {
-          "status": "unverified",
+          "status": "partial",
           "scope": "Changzhou physical NEV output in calendar 2025",
           "as_of": "2025-12-31",
-          "note_zh": "年度稿未披露新能源汽车产量绝对值；不能沿用2024年近80万辆。",
-          "note_en": "The annual release gives no 2025 NEV absolute; the near-800,000 2024 figure cannot be carried forward.",
-          "caveat_zh": "已查一手年度材料不足以形成可引用的2025年绝对量；找不到不等于统计机关未披露。",
-          "caveat_en": "The official annual material checked is insufficient for a citable 2025 absolute; failure to locate it is not proof that the authority never disclosed it.",
-          "source_url": "https://tjj.changzhou.gov.cn/html/tjj/2026/OPOEMFCL_0130/28965.html",
-          "source_title": "2025年常州市国民经济运行情况",
-          "source_publisher": "常州市统计局",
-          "source_date": "2026-01-30",
-          "source_accessed_at": "2026-09-03"
+          "note_zh": "常州市政府转载的《常州日报》报道，2025 年当地新能源整车产量超过 81 万辆。",
+          "note_en": "The city posted a Changzhou Daily report that local NEV output exceeded 810,000 in 2025.",
+          "caveat_zh": "报道给出下限，未公布精确值。此数仅作补充，图表和数值排序不采用。",
+          "caveat_en": "This lower bound is shown for context only and excluded from numeric comparisons.",
+          "source_url": "https://www.changzhou.gov.cn/ns_news/898178874253419",
+          "source_title": "五年，拼出一个厚重提气的“新常州”",
+          "source_publisher": "常州日报（常州市人民政府转载）",
+          "source_date": "2026-09-07",
+          "source_accessed_at": "2026-12-30",
+          "lower_bound_exclusive": 810000,
+          "additional_sources": [
+            {
+              "url": "https://tjj.changzhou.gov.cn/html/tjj/2026/OPOEMFCL_0130/28965.html",
+              "title": "2025年常州市国民经济运行情况",
+              "publisher": "常州市统计局",
+              "source_type": "government_statistical_release",
+              "published_or_fact_date": "2026-01-30",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -967,8 +1098,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -1014,8 +1145,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -1043,7 +1174,17 @@
           "source_title": "数据发布",
           "source_publisher": "惠州市工业和信息化局",
           "source_date": "2026-01-31",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://jhj.huizhou.gov.cn/fzgg/hgjj/content/post_5614244.html",
+              "title": "2025年1-8月惠州经济运行简况",
+              "publisher": "惠州市发展和改革局",
+              "source_type": "government_economic_release",
+              "published_or_fact_date": "2025-09-26",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         },
         "nev_output": {
           "status": "unverified",
@@ -1057,12 +1198,22 @@
           "source_title": "数据发布",
           "source_publisher": "惠州市工业和信息化局",
           "source_date": null,
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://swj.huizhou.gov.cn/zwgk/gzdt/content/post_5742238.html",
+              "title": "政策直补+厂家底价，惠州2026首届国际车展优惠加码",
+              "publisher": "惠州市商务局",
+              "source_type": "government_commerce_news",
+              "published_or_fact_date": "2026-04-01",
+              "accessed_at": "2026-09-03"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -1082,34 +1233,54 @@
           "status": "verified",
           "scope": "2025 Yibin above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为122,500辆。",
-          "note_en": "Updates the value to 122,500 vehicles.",
-          "caveat_zh": "公报口径为规模以上工业主要产品且数据为初步统计；官方附件主机本次访问超时，合并前宜复点链接可用性。",
-          "caveat_en": "The bulletin covers major products of above-designated-size industry and is preliminary; the official attachment host timed out during this audit, so link availability should be rechecked before integration.",
+          "note_zh": "2025 年当地汽车产量为 12.25 万辆。",
+          "note_en": "Local plants produced 122,500 vehicles in 2025.",
+          "caveat_zh": "公报第 8 页为规上工业主要产品初步统计。市政府附件如无法访问，可查阅下方公报备份。",
+          "caveat_en": "Page 8 reports preliminary output of industrial firms above designated size. An archived PDF is also linked below.",
           "source_url": "https://www.yibin.gov.cn/xxgk/zdlyxxgk/tjxx/tjgb/202604/P020260416429904378257.pdf",
           "source_title": "宜宾市2025年国民经济和社会发展统计公报",
           "source_publisher": "宜宾市统计局",
           "source_date": "2026-04",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1777382043-P020260416429904378257.pdf#page=8",
+              "title": "宜宾市 2025 年统计公报 · 第 8 页（PDF 备份）",
+              "publisher": "宜宾市统计局（统计公报库存档）",
+              "source_type": "bulletin_mirror",
+              "published_or_fact_date": "2026-04",
+              "accessed_at": "2026-12-30"
+            }
+          ]
         },
         "nev_output": {
           "status": "verified",
           "scope": "2025 Yibin above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为24,500辆。",
-          "note_en": "Updates the value to 24,500 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 2.45 万辆。",
+          "note_en": "Local plants produced 24,500 new energy vehicles in 2025.",
           "caveat_zh": "沿用宜宾统计局产品分类和规模以上工业口径，不由总汽车量反推。",
           "caveat_en": "Uses Yibin Statistics Bureau's product classification and above-designated-size scope; it is not inferred from total vehicle output.",
           "source_url": "https://www.yibin.gov.cn/xxgk/zdlyxxgk/tjxx/tjgb/202604/P020260416429904378257.pdf",
           "source_title": "宜宾市2025年国民经济和社会发展统计公报",
           "source_publisher": "宜宾市统计局",
           "source_date": "2026-04",
-          "source_accessed_at": "2026-09-03"
+          "source_accessed_at": "2026-09-03",
+          "additional_sources": [
+            {
+              "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1777382043-P020260416429904378257.pdf#page=8",
+              "title": "宜宾市 2025 年统计公报 · 第 8 页（PDF 备份）",
+              "publisher": "宜宾市统计局（统计公报库存档）",
+              "source_type": "bulletin_mirror",
+              "published_or_fact_date": "2026-04",
+              "accessed_at": "2026-12-30"
+            }
+          ]
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-audit-stat-yibin-2025-total"
       ],
@@ -1145,8 +1316,8 @@
           "status": "verified",
           "scope": "2025 Baoding new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为170,000辆。",
-          "note_en": "Updates the value to 170,000 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 17 万辆。",
+          "note_en": "Local plants produced 170,000 new energy vehicles in 2025.",
           "caveat_zh": "新闻发布会为市统计局官方年度运行发布，但不是完整统计公报表。",
           "caveat_en": "This is the city statistics bureau's official annual operating briefing, not a full statistical-bulletin table.",
           "source_url": "https://www.baoding.gov.cn/xwfbhcon-1061-538495.html",
@@ -1157,8 +1328,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-audit-stat-baoding-2025-nev"
       ],
@@ -1206,8 +1377,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -1253,8 +1424,8 @@
         }
       },
       "statistical_scope": "reviewed_official_city_output",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [
         "src-stat-shiyan-2025"
       ],
@@ -1302,8 +1473,8 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
     },
@@ -1349,10 +1520,53 @@
         }
       },
       "statistical_scope": "reviewed_no_verified_total",
-      "scope_note_zh": "逐字段核对2025年城市官方统计口径；只有已核实的城市总产量进入排序，未披露、口径不符或未核实项保留为空。各城市口径不构成国家统一排行。",
-      "scope_note_en": "Each 2025 city-output field is reviewed against official city statistics. Only verified total output enters the ranking; undisclosed, scope-mismatched or unverified fields stay empty. City scopes do not form a unified national ranking.",
+      "scope_note_zh": "整车和新能源产量分别核实。图表和数值排序只采用所选指标的已核实值。各地统计范围可能不同。",
+      "scope_note_en": "Total and NEV output are checked separately. Charts and numeric sorts use verified figures for the selected measure. Local scopes may differ.",
       "source_ids": [],
       "confidence": 0.45
+    }
+  ],
+  "national": [
+    {
+      "id": "2026-11",
+      "unit": "10k_vehicles",
+      "confidence": 0.95,
+      "caam": {
+        "production": {
+          "month": 317.2,
+          "ytd": 2949
+        },
+        "nev_production": {
+          "month": 210.9,
+          "ytd": 1661.8
+        },
+        "sales": {
+          "month": 309,
+          "ytd": 2937.6
+        },
+        "nev_sales": {
+          "month": 205,
+          "ytd": 1646.1
+        },
+        "exports": {
+          "month": 103.2,
+          "ytd": 1030.3
+        },
+        "nev_exports": {
+          "month": 56.2,
+          "ytd": 517.4
+        }
+      },
+      "nbs_above_scale": {
+        "production": {
+          "month": 309.7,
+          "ytd": 2948.4
+        }
+      },
+      "source_ids": [
+        "src-miit-caam-2026-11",
+        "src-nbs-industry-2026-11"
+      ]
     }
   ]
 }

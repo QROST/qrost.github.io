@@ -7,7 +7,7 @@
   var store = {
     manifest: null,
     cities: [], organizations: [], facilities: [], cityRoles: [], relations: [],
-    clusters: [], statistics: [], media: [], institutions: [], sources: [],
+    clusters: [], statistics: [], national: [], media: [], institutions: [], sources: [],
     orgEnrichment: {}
   };
   var cityMap = {}, orgMap = {}, facilityMap = {}, clusterMap = {}, sourceMap = {};
@@ -128,6 +128,7 @@
     var results = await Promise.all(files.map(function (f) { return fetchJson(BASE + f[0]); }));
     files.forEach(function (f, i) {
       var data = results[i];
+      if (f[1] === 'statistics') store.national = arr(data, 'national');
       if (f[1] === 'manifest') store.manifest = data;
       else if (f[1] === 'orgEnrichment') {
         store.orgEnrichment = (data && data.enrichment) || {};
@@ -200,6 +201,7 @@
     get relations() { return store.relations; },
     get clusters() { return store.clusters; },
     get statistics() { return store.statistics; },
+    get national() { return store.national; },
     get media() { return store.media; },
     get institutions() { return store.institutions; },
     get sources() { return store.sources; }

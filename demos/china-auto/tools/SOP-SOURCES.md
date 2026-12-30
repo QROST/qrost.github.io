@@ -33,3 +33,16 @@ Before publishing:
    `python3 tools/test_provenance.py`, and `python3 tools/build.py`.
 4. Run `python3 tools/test_build_idempotence.py`; a second build must be a byte
    no-op for `index.html` and `assets/data/manifest.json`.
+
+## Updating output figures
+
+Use `python3 tools/seed_v1.py --statistics-only` when only the output ledger
+or national report changed. This leaves pinyin indexes and catalog data intact.
+The full seed needs `pypinyin` to regenerate the same Chinese search keys.
+
+Store additional city evidence alongside the reviewed field. A lower bound
+uses `lower_bound_exclusive` with a null point value and partial status.
+The national section reads the last `NATIONAL` entry in chronological order.
+`caam` and `nbs_above_scale` each link to their own source via
+`SOURCE_SUPPORT`. Keep the monthly and year-to-date observations in 10,000
+vehicles and separate from the 2025 city observations.

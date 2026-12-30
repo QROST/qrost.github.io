@@ -213,12 +213,12 @@
       "source_type": "government_stats",
       "grade": "A",
       "published_at": "2026-03-26",
-      "accessed_at": "2026-08-24",
+      "accessed_at": "2026-12-30",
       "fact_date": "2025",
       "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "confidence": 0.95,
-      "notes_zh": "规模以上主要工业产品表列出汽车146.71万辆，按北京市公报口径记录。",
-      "notes_en": "The major above-scale industrial-products table reports 1.4671M vehicles under the Beijing communiqué's scope.",
+      "notes_zh": "公报表 5 列出规上工业汽车产量 146.7 万辆。",
+      "notes_en": "The major above-scale industrial-products table reports 1.467M vehicles under the Beijing communiqué's scope.",
       "publisher_domain": "tjj.beijing.gov.cn",
       "publisher_ownership": "external",
       "support_scope": {
@@ -229,8 +229,8 @@
           "total_vehicle_output",
           "statistical_scope"
         ],
-        "scope_zh": "规模以上主要工业产品表列出汽车146.71万辆，按北京市公报口径记录。",
-        "scope_en": "The major above-scale industrial-products table reports 1.4671M vehicles under the Beijing communiqué's scope."
+        "scope_zh": "公报表 5 列出规上工业汽车产量 146.7 万辆。",
+        "scope_en": "The major above-scale industrial-products table reports 1.467M vehicles under the Beijing communiqué's scope."
       }
     },
     {
@@ -5336,6 +5336,62 @@
       }
     },
     {
+      "id": "src-miit-caam-2026-11",
+      "publisher_zh": "工业和信息化部",
+      "publisher_en": "MIIT",
+      "title_zh": "2026 年 11 月汽车工业经济运行情况",
+      "title_en": "Automotive industry in November 2026",
+      "source_type": "government_stats",
+      "grade": "A",
+      "published_at": "2026-12-10",
+      "accessed_at": "2026-12-30",
+      "fact_date": "2026-11",
+      "confidence": 0.95,
+      "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+      "notes_zh": "中汽协全国口径。2026 年 11 月和 1–11 月汽车及新能源汽车产量、销量和出口量。",
+      "notes_en": "CAAM national production, sales and exports of all vehicles and NEVs for November and January–November 2026.",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "support_scope": {
+        "entity_refs": [
+          "national:2026-11"
+        ],
+        "fields": [
+          "caam"
+        ],
+        "scope_zh": "中汽协全国口径。2026 年 11 月和 1–11 月汽车及新能源汽车产量、销量和出口量。",
+        "scope_en": "CAAM national production, sales and exports of all vehicles and NEVs for November and January–November 2026."
+      }
+    },
+    {
+      "id": "src-nbs-industry-2026-11",
+      "publisher_zh": "国家统计局",
+      "publisher_en": "National Bureau of Statistics",
+      "title_zh": "2026 年 11 月份规模以上工业增加值增长 4.6%",
+      "title_en": "Industrial output of enterprises above designated size, November 2026",
+      "source_type": "government_stats",
+      "grade": "A",
+      "published_at": "2026-12-15",
+      "accessed_at": "2026-12-30",
+      "fact_date": "2026-11",
+      "confidence": 0.95,
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+      "notes_zh": "全国规上工业汽车产量，2026 年 11 月和 1–11 月。与中汽协统计范围不同。",
+      "notes_en": "National output of vehicles by industrial enterprises above designated size, November and January–November 2026.",
+      "publisher_domain": "www.stats.gov.cn",
+      "publisher_ownership": "external",
+      "support_scope": {
+        "entity_refs": [
+          "national:2026-11"
+        ],
+        "fields": [
+          "nbs_above_scale"
+        ],
+        "scope_zh": "全国规上工业汽车产量，2026 年 11 月和 1–11 月。与中汽协统计范围不同。",
+        "scope_en": "National output of vehicles by industrial enterprises above designated size, November and January–November 2026."
+      }
+    },
+    {
       "id": "src-audit-stat-shanghai-2025-total",
       "publisher_zh": "上海市统计局",
       "publisher_en": "上海市统计局",
@@ -5518,7 +5574,7 @@
       "source_type": "government_stats",
       "grade": "A",
       "published_at": "2026-03-27",
-      "accessed_at": "2026-09-03",
+      "accessed_at": "2026-12-30",
       "fact_date": "2025",
       "url": "https://www.tj.gov.cn/sq/tjgb/202603/t20260327_7271193.html",
       "confidence": 0.9,

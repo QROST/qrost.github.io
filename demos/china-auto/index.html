@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>中国汽车城市图谱 · China Auto City Atlas — CuriousArc</title>
-  <meta name="description" content="以城市为节点看中国汽车产业：产量、产业集群、总部与研发、工厂供应链、高校院所与汽车媒体。V1 覆盖 28 城样本，每家企业均收录总部城市。" />
+  <meta name="description" content="对照 28 城汽车与新能源汽车产量，查阅工厂、总部、研发与产业集群，逐项回看地方公报与全国月报。" />
   <link rel="canonical" href="https://qrost.github.io/demos/china-auto/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="中国汽车城市图谱 · China Auto City Atlas" />
@@ -25,18 +25,17 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('china-auto-theme');
+        var t = localStorage.getItem('china-auto-theme') || localStorage.getItem('qrost-home-theme');
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     })();
-    window.CHINA_AUTO_DATA_VERSION = '0dc25fdfa1';
+    window.CHINA_AUTO_ECHARTS_LOADING = true;
+    window.CHINA_AUTO_DATA_VERSION = '2914709ce2';
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=0dc25fdfa1" />
-  <link rel="stylesheet" href="assets/css/china-auto.css?v=0dc25fdfa1" />
+  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=2914709ce2" />
+  <link rel="stylesheet" href="assets/css/china-auto.css?v=2914709ce2" />
   <style>
     #theme-toggle .sun-icon,
     #theme-toggle .moon-icon { transition: opacity 0.25s, transform 0.3s; }
@@ -53,7 +52,7 @@
   <nav class="sticky top-0 z-40 backdrop-blur border-b border-base bg-shell" aria-label="Primary" data-i18n-aria-label="primaryNav">
     <div class="auto-nav max-w-7xl mx-auto px-4">
       <div class="auto-nav-brand">
-        <a href="../../index.html" class="text-[0.65rem] font-semibold tracking-tight shrink-0 transition-colors" title="CuriousArc Lab">CuriousArc</a>
+        <a href="../../index.html" class="text-sm font-semibold tracking-tight shrink-0 transition-colors" title="CuriousArc Lab">CuriousArc</a>
         <span class="text-muted auto-nav-brand-name">/</span>
         <span class="text-sm text-muted auto-nav-brand-name" data-i18n="navBrand">汽车城市图谱</span>
       </div>
@@ -102,34 +101,51 @@
     </div>
   </div>
 
-  <header class="max-w-7xl mx-auto px-4 pt-10 pb-6">
-    <p class="text-xs uppercase tracking-[0.2em] text-faint" data-i18n="heroEyebrow">产量不是全部实力 · output is not the whole story</p>
-    <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight" data-i18n="heroTitle">中国汽车城市图谱</h1>
-    <p class="mt-3 text-muted max-w-3xl leading-relaxed" data-i18n="heroSub">以城市为节点，把整车产量、产业集群、总部与研发、工厂与供应链、高校院所与汽车媒体放在同一张图上。</p>
-    <ul class="mt-4 text-sm text-muted max-w-3xl space-y-1 list-disc pl-5">
-      <li data-i18n="heroV1">V1 覆盖 17 座核心城市 + 11 座专长城市（28 城样本）。每家企业均收录总部城市。</li>
-      <li data-i18n="heroOutput">2025 产量只把有具体外部统计公报链接的城市作为已核实；其余保留为候选，不构成统一城市排名。</li>
-      <li data-i18n="heroLocation">自 2025 年起，产量按实际生产地归属，而非企业总部所在地。</li>
-      <li data-i18n="heroRoles">总部、研发、工厂、供应链、媒体是不同角色——同一企业可在多城出现。</li>
-    </ul>
-    <p class="mt-3 text-xs text-faint" data-i18n="heroNote">研究性演示，非投资建议。末次审阅：2026-09。</p>
+  <header class="atlas-mast max-w-7xl mx-auto px-4">
+    <div>
+      <p class="atlas-kicker" data-i18n="heroEyebrow">产业地图 · 汽车制造</p>
+      <h1 data-i18n="heroTitle">中国汽车城市图谱</h1>
+    </div>
+    <p class="atlas-intro" data-i18n="heroSub">按生产地看汽车产量，沿产业集群查找总部、研发与工厂。</p>
   </header>
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 pb-24 space-y-16">
-
     <section id="overview" class="scroll-mt-20">
-      <h2 class="section-title" data-i18n="ovTitle">概览</h2>
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-        <div class="kpi-card"><div class="kpi-num" id="kpi-cities">—</div><div class="kpi-label" data-i18n="kpiCities">城市</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-orgs">—</div><div class="kpi-label" data-i18n="kpiOrgs">企业/机构</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-facilities">—</div><div class="kpi-label" data-i18n="kpiFacilities">设施站点</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-clusters">—</div><div class="kpi-label" data-i18n="kpiClusters">产业集群</div></div>
-        <div class="kpi-card"><div class="kpi-num" id="kpi-output-cities">—</div><div class="kpi-label" data-i18n="kpiOutputCities">有外部来源产量城市</div></div>
+      <div class="atlas-counts">
+        <a href="#catalog"><strong id="kpi-cities">—</strong><span data-i18n="kpiCities">样本城市</span></a>
+        <a href="#orgs"><strong id="kpi-orgs">—</strong><span data-i18n="kpiOrgs">企业与机构</span></a>
+        <a href="#map"><strong id="kpi-facilities">—</strong><span data-i18n="kpiFacilities">设施站点</span></a>
+        <a href="#clusters"><strong id="kpi-clusters">—</strong><span data-i18n="kpiClusters">产业集群</span></a>
       </div>
-      <div class="panel mt-4">
-        <div class="panel-head"><span data-i18n="ovChart">2025 已核实整车产量（万辆）</span></div>
-        <div id="overview-chart" class="chart-h-md"></div>
-        <p id="overview-chart-error" class="runtime-chart-fallback hidden" role="status"></p>
+      <div class="output-spread">
+        <section class="city-output" aria-labelledby="city-output-title">
+          <div class="output-head">
+            <h2 id="city-output-title" class="section-title" data-i18n="ovTitle">2025 城市产量</h2>
+            <div id="overview-kind" class="seg" role="group" aria-label="产量类型" data-i18n-aria-label="ovKind">
+              <button type="button" data-output="total_vehicle_output" aria-pressed="true" class="active" data-i18n="ovTotal">全部汽车</button>
+              <button type="button" data-output="nev_output" aria-pressed="false" data-i18n="ovNev">新能源汽车</button>
+            </div>
+          </div>
+          <p class="output-meta"><span id="kpi-output-cities" aria-live="polite"></span><span data-i18n="ovUnits">万辆</span></p>
+          <div id="overview-chart" class="city-bars"></div>
+          <p id="overview-chart-error" class="runtime-chart-fallback hidden" role="status"></p>
+          <p class="output-note" data-i18n="ovNote">各地统计范围有差异。点选城市，查看原始数据和来源。</p>
+        </section>
+
+        <section class="national-output" aria-labelledby="national-title">
+          <div class="output-head">
+            <h2 id="national-title" class="section-title">全国月报</h2>
+            <a id="national-source" class="source-link" target="_blank" rel="noopener"></a>
+          </div>
+          <p class="output-meta"><span data-i18n="nationalScope">中国汽车工业协会</span><span data-i18n="ovUnits">万辆</span></p>
+          <table class="national-table" aria-labelledby="national-title">
+            <thead>
+              <tr><th scope="col" data-i18n="nationalMetric">指标</th><th scope="col" id="national-month">当月</th><th scope="col" id="national-ytd">累计</th></tr>
+            </thead>
+            <tbody id="national-body"></tbody>
+          </table>
+          <p class="output-note"><a id="national-other" class="source-link" target="_blank" rel="noopener" data-i18n="nationalOther">国家统计局 ↗</a> <span id="national-note"></span></p>
+        </section>
       </div>
     </section>
 
@@ -137,15 +153,15 @@
       <h2 class="section-title" data-i18n="mapTitle">中国城市地图</h2>
       <p class="text-sm text-muted mt-1" data-i18n="mapSub">城市层：圆越大，已核实产量越多；空心圆表示产量未披露或待核实。设施层使用等大位置点。切换颜色维度，点击查看详情。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
-        <div id="map-dims" class="seg" role="group" aria-label="Map dimension"></div>
-        <div id="map-layers" class="seg" role="group" aria-label="Map layer"></div>
-        <select id="map-filter-role" class="select" aria-label="Role filter"></select>
-        <select id="map-filter-cluster" class="select" aria-label="Cluster filter"></select>
-        <select id="map-filter-tier" class="select" aria-label="Tier filter"></select>
+        <div id="map-dims" class="seg" role="group" aria-label="Map dimension" data-i18n-aria-label="mapDimension"></div>
+        <div id="map-layers" class="seg" role="group" aria-label="Map layer" data-i18n-aria-label="mapLayer"></div>
+        <select id="map-filter-role" class="select" aria-label="Role filter" data-i18n-aria-label="allRoles"></select>
+        <select id="map-filter-cluster" class="select" aria-label="Cluster filter" data-i18n-aria-label="allClusters"></select>
+        <select id="map-filter-tier" class="select" aria-label="Tier filter" data-i18n-aria-label="allTiers"></select>
         <button id="map-reset" type="button" class="btn-ghost" data-i18n="reset">重置</button>
       </div>
       <div class="panel mt-3">
-        <div id="china-map" class="chart-h-lg" role="img" aria-label="China map"></div>
+        <div id="china-map" class="chart-h-lg" role="img" aria-label="China map" data-i18n-aria-label="mapTitle"></div>
         <p id="china-map-error" class="runtime-chart-fallback hidden" role="status"></p>
         <div id="map-legend" class="map-legend"></div>
       </div>
@@ -154,10 +170,10 @@
     <section id="catalog" class="scroll-mt-20">
       <h2 class="section-title" data-i18n="catTitle">城市目录</h2>
       <div class="flex flex-wrap items-center gap-2 mt-3">
-        <input id="cat-search" type="search" class="select grow min-w-[12rem]" data-i18n-placeholder="catSearch" placeholder="搜索城市（拼音 / 首字母 / 简写，如 bj、shanghai）…" aria-label="Search cities" />
-        <select id="cat-filter-tier" class="select" aria-label="Tier filter"></select>
-        <select id="cat-filter-role" class="select" aria-label="Role filter"></select>
-        <select id="cat-filter-cluster" class="select" aria-label="Cluster filter"></select>
+        <input id="cat-search" type="search" class="select grow min-w-[12rem]" data-i18n-placeholder="catSearch" placeholder="搜索城市（拼音 / 首字母 / 简写，如 bj、shanghai）…" aria-label="Search cities" data-i18n-aria-label="catSearch" />
+        <select id="cat-filter-tier" class="select" aria-label="Tier filter" data-i18n-aria-label="allTiers"></select>
+        <select id="cat-filter-role" class="select" aria-label="Role filter" data-i18n-aria-label="allRoles"></select>
+        <select id="cat-filter-cluster" class="select" aria-label="Cluster filter" data-i18n-aria-label="allClusters"></select>
         <button id="cat-reset" type="button" class="btn-ghost" data-i18n="reset">重置</button>
         <span id="cat-count" class="text-xs text-faint ml-auto"></span>
       </div>
@@ -175,8 +191,8 @@
       <h2 class="section-title" data-i18n="clustersTitle">产业集群</h2>
       <p class="text-sm text-muted mt-1" data-i18n="clustersSub">全国一张图：颜色是集群属性，形状区分城市 / 集团 / 品牌 / 已建档工厂；点线表示候选、目录关联、代工等非直接运营边。</p>
       <div class="flex flex-wrap items-center gap-2 mt-4">
-        <button type="button" id="cluster-reset" class="btn-ghost text-xs" data-i18n="clusterAll" aria-label="Show all clusters">全部集群</button>
-        <div id="cluster-layers" class="seg" role="group" aria-label="Cluster graph layers">
+        <button type="button" id="cluster-reset" class="btn-ghost text-xs" data-i18n="clusterAll" aria-label="Show all clusters" data-i18n-aria-label="clusterAll">全部集群</button>
+        <div id="cluster-layers" class="seg" role="group" aria-label="Cluster graph layers" data-i18n-aria-label="graphLayers">
           <button type="button" id="cluster-layer-hq" data-cluster-layer="hq" class="active" data-i18n="clusterLayerHq" aria-pressed="true">总部企业</button>
           <button type="button" id="cluster-layer-brands" data-cluster-layer="brands" class="active" data-i18n="clusterLayerBrands" aria-pressed="true">品牌</button>
           <button type="button" id="cluster-layer-plants" data-cluster-layer="plants" class="active" data-i18n="clusterLayerPlants" aria-pressed="true">工厂 / 制造</button>
@@ -197,13 +213,13 @@
       <h2 class="section-title" data-i18n="orgsTitle">企业与机构目录</h2>
       <p class="text-sm text-muted mt-1" data-i18n="orgsSub">整车、品牌、高校、媒体在同一张可滚动表里；用类型芯片筛选，点击行看详情。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
-        <input id="org-search" type="search" class="select grow min-w-[12rem]" data-i18n-placeholder="orgSearch" placeholder="搜索企业（BYD / byd / 比亚迪 / 北汽 / 一汽）…" aria-label="Search organizations" />
+        <input id="org-search" type="search" class="select grow min-w-[12rem]" data-i18n-placeholder="orgSearch" placeholder="搜索企业（BYD / byd / 比亚迪 / 北汽 / 一汽）…" aria-label="Search organizations" data-i18n-aria-label="orgSearch" />
         <span id="org-count" class="text-xs text-faint ml-auto tabular-nums"></span>
       </div>
-      <div id="org-type-chips" class="type-chips mt-2" role="group" aria-label="Organization type"></div>
+      <div id="org-type-chips" class="type-chips mt-2" role="group" aria-label="Organization type" data-i18n-aria-label="thType"></div>
       <div class="flex flex-wrap items-center gap-2 mt-2">
         <span class="text-xs text-faint" data-i18n="colGroupsLabel">显示列</span>
-        <div id="org-col-groups" class="type-chips" role="group" aria-label="Column groups"></div>
+        <div id="org-col-groups" class="type-chips" role="group" aria-label="Column groups" data-i18n-aria-label="colGroupsLabel"></div>
       </div>
       <div class="panel mt-3 overflow-hidden">
         <div id="org-scroll" class="list-scroll">
@@ -219,7 +235,8 @@
       <h2 class="section-title" data-i18n="meTitle">方法与来源</h2>
       <details class="panel mt-3 p-4 text-sm leading-relaxed text-muted" open>
         <summary class="cursor-pointer text-base font-medium text-base" data-i18n="meSummary">数据范围、统计口径与来源分级</summary>
-        <p class="warn-box mt-3" data-i18n="meScopeWarn">只接受可解析的外部来源；qrost 自写研究简报不作为证据。产量口径因城市而异，候选记录不进入已核实排行。</p>
+        <p class="mt-3" data-i18n="meSample">样本包括 17 座核心城市与 11 座专长城市。同一家企业可在多地设立总部、研发中心或工厂。</p>
+        <p class="warn-box mt-3" data-i18n="meScopeWarn">按实际生产地记录 2025 年产量。整车总量和新能源产量分别核实，只有外部来源明确披露的已核实数值才进入图表和数值排序。</p>
         <p class="mt-3" data-i18n="meStatusGuide">六字段逐项采用六种审计状态：已核实、部分核实、未找到独立披露、不适用、未单独上市、待核。状态表达当前证据结论，不用推测补空。</p>
         <p class="mt-2" data-i18n="meAxesGuide">行级的实体身份置信度与字段级审计状态是两条独立轴：候选身份不等于六个字段全部待核，高置信实体也可以有未披露字段。</p>
         <p class="warn-box mt-2" data-i18n="meSalesGuard">销量行可分别采用集团、上市主体、品牌、批发或交付口径，并可嵌套或重叠；因此不得跨行相加，也不用于推导城市产量。</p>
@@ -245,8 +262,8 @@
 
   <footer class="border-t border-base">
     <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-faint flex flex-wrap gap-x-6 gap-y-1">
-      <span data-i18n="footUpdated">Last updated 2026-09.</span>
-      <span data-i18n="footDisclaimer">Nothing here is financial, legal or tax advice.</span>
+      <span data-i18n="footUpdated">企业资料核查于 2026 年 9 月。</span>
+      <span data-i18n="footDisclaimer">本页供研究参考。</span>
       <span id="foot-build" class="ml-auto"></span>
     </div>
   </footer>
@@ -268,14 +285,14 @@
     </div>
   </div>
 
-  <script src="assets/data/china-geo.js?v=0dc25fdfa1"></script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.CHINA_AUTO_ECHARTS_FAILED=true"></script>
-  <script src="assets/js/i18n.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/data-loader.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/search.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/touch-gate.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/charts.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/map.js?v=0dc25fdfa1"></script>
-  <script src="assets/js/app.js?v=0dc25fdfa1"></script>
+  <script src="assets/data/china-geo.js?v=2914709ce2"></script>
+  <script async id="echarts-lib" src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.CHINA_AUTO_ECHARTS_LOADING=false" onerror="window.CHINA_AUTO_ECHARTS_LOADING=false;window.CHINA_AUTO_ECHARTS_FAILED=true"></script>
+  <script src="assets/js/i18n.js?v=2914709ce2"></script>
+  <script src="assets/js/data-loader.js?v=2914709ce2"></script>
+  <script src="assets/js/search.js?v=2914709ce2"></script>
+  <script src="assets/js/touch-gate.js?v=2914709ce2"></script>
+  <script src="assets/js/charts.js?v=2914709ce2"></script>
+  <script src="assets/js/map.js?v=2914709ce2"></script>
+  <script src="assets/js/app.js?v=2914709ce2"></script>
 </body>
 </html>

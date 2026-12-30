@@ -169,6 +169,24 @@ def main() -> int:
     relations = load("relations.json", "relations")
     clusters = load("clusters.json", "clusters")
     stats = load("statistics.json", "statistics")
+    national = load("statistics.json", "national")
+    if not national:
+        errors.append("missing national industry report")
+    for report in national:
+        if report.get("unit") != "10k_vehicles":
+            errors.append("unexpected national output unit")
+        for group, measures in [
+            ("caam", ("production", "sales", "exports")),
+            ("nbs_above_scale", ("production",)),
+        ]:
+            for metric in measures:
+                data = report[group][metric]
+                if not 0 <= data["month"] <= data["ytd"]:
+                    errors.append(f"{report['id']} {group} {metric}: invalid cumulative total")
+                if group == "caam":
+                    nev = report[group]["nev_" + metric]
+                    if not (0 <= nev["month"] <= nev["ytd"] <= data["ytd"] and nev["month"] <= data["month"]):
+                        errors.append(f"{report['id']} {metric}: invalid NEV subset")
     media = load("media.json", "media")
     institutions = load("institutions.json", "institutions")
     sources = load("sources.json", "sources")
@@ -199,6 +217,7 @@ def main() -> int:
         ("relation", relations),
         ("cluster", clusters),
         ("stats", stats),
+        ("national", national),
         ("media", media),
         ("institution", institutions),
     )

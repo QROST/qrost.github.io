@@ -209,6 +209,9 @@ def main() -> int:
 
             approved_urls = reviewed_source_urls(decision, f"{city_id}.{field}")
             review_url = review.get("source_url")
+            projected = [review_url] if review_url else []
+            projected.extend(item["url"] for item in review.get("additional_sources", []))
+            assert projected == approved_urls, f"{city_id}.{field}: missing or unapproved source link"
             if approved_urls:
                 assert review_url in approved_urls, (
                     f"{city_id}.{field}: public review source is not in the reviewed audit"
@@ -248,7 +251,7 @@ def main() -> int:
     # Small, stable numeric regressions. Mixed-boundary and derived values stay
     # in reviews rather than masquerading as comparable city totals.
     expected_city_values = {
-        "beijing": (1467100, 699000),
+        "beijing": (1467000, 699000),
         "guangzhou": (2409600, 661900),
         "shanghai": (1772000, 1161100),
         "wuhu": (1801000, 411000),
@@ -263,6 +266,11 @@ def main() -> int:
     assert stat_by_city["hefei"]["total_vehicle_output"] is None
     assert stat_by_city["hefei"]["availability"]["nev_output"] == "partial"
     assert stat_by_city["hefei"]["nev_output"] == 1371000
+    assert stat_by_city["changzhou"]["availability"]["nev_output"] == "partial"
+    assert stat_by_city["changzhou"]["nev_output"] is None
+    assert stat_by_city["changzhou"]["field_reviews"]["nev_output"]["lower_bound_exclusive"] == 810000
+    assert stat_by_city["tianjin"]["total_vehicle_output"] == 790400
+    assert stat_by_city["tianjin"]["field_reviews"]["total_vehicle_output"]["additional_sources"][0]["publisher"].startswith("天津日报")
 
     roles = json.loads((DATA / "city-roles.json").read_text(encoding="utf-8"))["city_roles"]
     assert roles and all(row["confidence"] <= 0.5 for row in roles), (

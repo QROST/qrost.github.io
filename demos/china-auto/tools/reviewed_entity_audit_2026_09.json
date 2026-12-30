@@ -148,7 +148,21 @@
         "organization_count": 5,
         "city_count": 0
       }
-    ]
+    ],
+    "city_followup": {
+      "reviewed_at": "2026-12-30",
+      "updated_fields": [
+        "beijing.total_vehicle_output",
+        "changzhou.nev_output",
+        "tianjin.total_vehicle_output"
+      ],
+      "supplementary_copies": [
+        "yibin.total_vehicle_output",
+        "yibin.nev_output",
+        "liuzhou.total_vehicle_output",
+        "liuzhou.nev_output"
+      ]
+    }
   },
   "cities": [
     {
@@ -158,27 +172,27 @@
       "fields": {
         "total_vehicle_output": {
           "status": "verified",
-          "action": "confirm_current",
+          "action": "update",
           "value": {
-            "count": 1467100,
+            "count": 1467000,
             "unit": "vehicles",
             "year": 2025,
             "statistical_scope": "Beijing municipality industrial output"
           },
           "scope": "Beijing municipality, 2025 calendar year",
           "as_of": "2025-12-31",
-          "note_zh": "公报披露全年汽车产量146.71万辆。",
-          "note_en": "The official bulletin reports 1.4671 million vehicles produced in 2025.",
+          "note_zh": "市统计公报表 5 列出规上工业汽车产量 146.7 万辆。",
+          "note_en": "Table 5 of the city bulletin reports 1.467 million vehicles from industrial enterprises above designated size.",
           "caveat_zh": "地方统计口径；不得解释为总部企业销量或全国城市统一可比排名。",
-          "caveat_en": "",
+          "caveat_en": "Local industrial output is distinct from corporate deliveries and sales.",
           "sources": [
             {
               "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
               "title": "北京市2025年国民经济和社会发展统计公报",
               "publisher": "北京市统计局、国家统计局北京调查总队",
               "source_type": "government_statistical_bulletin",
-              "published_or_fact_date": "2025",
-              "accessed_at": "2026-09-03"
+              "published_or_fact_date": "2026-03-26",
+              "accessed_at": "2026-12-30"
             }
           ]
         },
@@ -234,8 +248,8 @@
           },
           "scope": "Shanghai above-designated-size industrial output, all automobiles",
           "as_of": "2025-12-31",
-          "note_zh": "现有177.2万辆值可保留，并补齐同比和统计口径。",
-          "note_en": "The existing 1.772 million value can be retained, with the year-on-year change and statistical scope added.",
+          "note_zh": "2025 年当地汽车产量为 177.2 万辆。",
+          "note_en": "Local plants produced 1,772,000 vehicles in 2025.",
           "caveat_zh": "不能与企业批发销量或工厂交付量直接相加或排序。",
           "caveat_en": "It must not be directly added to or ranked against corporate wholesale sales or factory deliveries.",
           "sources": [
@@ -268,8 +282,8 @@
           },
           "scope": "Shanghai above-designated-size industrial output, new-energy automobiles",
           "as_of": "2025-12-31",
-          "note_zh": "建议补入116.11万辆，并保留规上工业口径。",
-          "note_en": "Add 1.1611 million vehicles and retain the above-designated-size industrial scope.",
+          "note_zh": "2025 年当地新能源汽车产量为 116.11 万辆。",
+          "note_en": "Local plants produced 1,161,100 new energy vehicles in 2025.",
           "caveat_zh": "不是按注册地或总部归属统计。",
           "caveat_en": "This is not attributed by corporate registration or headquarters location.",
           "sources": [
@@ -353,8 +367,8 @@
           "value": 2409600,
           "scope": "2025 Guangzhou above-designated-size industrial automobile product output, units",
           "as_of": "2025-12-31",
-          "note_zh": "确认现有240.96万辆数值。",
-          "note_en": "Confirms the existing 2.4096 million value.",
+          "note_zh": "2025 年当地汽车产量为 240.96 万辆。",
+          "note_en": "Local plants produced 2,409,600 vehicles in 2025.",
           "caveat_zh": "地方统计产品产量；不可与总部所在城市销量或其他城市的非同口径数字直接比较。",
           "caveat_en": "This is local industrial product output and is not directly comparable with headquarters-attributed sales or city figures compiled under different scopes.",
           "sources": [
@@ -374,8 +388,8 @@
           "value": 661900,
           "scope": "2025 Guangzhou above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "将缺失值补为661,900辆；按总产量计算占比约27.47%，与统计局公布的27.5%一致。",
-          "note_en": "Fills the missing value with 661,900 units; the calculated 27.47% share matches the bureau's rounded 27.5%.",
+          "note_zh": "2025 年当地新能源汽车产量为 66.19 万辆。市统计局公布的新能源占比为 27.5%。",
+          "note_en": "Local plants produced 661,900 new energy vehicles in 2025.The city reports an NEV share of 27.5%.",
           "caveat_zh": "新能源汽车定义和规模以上工业统计边界以广州市统计局为准。",
           "caveat_en": "The NEV definition and above-designated-size industrial boundary follow the Guangzhou Statistics Bureau.",
           "sources": [
@@ -402,8 +416,8 @@
           "value": 2787700,
           "scope": "2025 Chongqing above-designated-size industrial automobile product output, units",
           "as_of": "2025-12-31",
-          "note_zh": "补入2,787,700辆。",
-          "note_en": "Adds 2,787,700 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 278.77 万辆。",
+          "note_en": "Local plants produced 2,787,700 vehicles in 2025.",
           "caveat_zh": "统计公报注明数据为初步统计，产品产量口径为规模以上工业。",
           "caveat_en": "The bulletin labels figures preliminary and the product-output scope is above-designated-size industry.",
           "sources": [
@@ -423,8 +437,8 @@
           "value": 1296100,
           "scope": "2025 Chongqing above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "补入1,296,100辆。",
-          "note_en": "Adds 1,296,100 new-energy vehicles.",
+          "note_zh": "2025 年当地新能源汽车产量为 129.61 万辆。",
+          "note_en": "Local plants produced 1,296,100 new energy vehicles in 2025.",
           "caveat_zh": "新能源汽车定义及统计边界遵循重庆市统计局；数值为初步统计。",
           "caveat_en": "The NEV definition and statistical boundary follow the Chongqing Statistics Bureau; the figure is preliminary.",
           "sources": [
@@ -500,8 +514,8 @@
           "value": 1801000,
           "scope": "Wuhu above-designated-size industrial major-product automobile output",
           "as_of": "2025-12-31",
-          "note_zh": "180.1万辆规范为1,801,000辆。",
-          "note_en": "The reported 1.801 million is normalized to 1,801,000 units.",
+          "note_zh": "2025 年当地汽车产量为 180.1 万辆。",
+          "note_en": "Local plants produced 1,801,000 vehicles in 2025.",
           "caveat_zh": "这是规上工业主要产品口径，不应改写为所有法人或所有工厂的全口径。",
           "caveat_en": "This is the above-designated-size major-product universe, not every entity or factory without qualification.",
           "sources": [
@@ -521,8 +535,8 @@
           "value": 411000,
           "scope": "Wuhu above-designated-size industrial major-product NEV output",
           "as_of": "2025-12-31",
-          "note_zh": "41.1万辆规范为411,000辆。",
-          "note_en": "The reported 411 thousand is normalized to 411,000 units.",
+          "note_zh": "2025 年当地新能源汽车产量为 41.1 万辆。",
+          "note_en": "Local plants produced 411,000 new energy vehicles in 2025.",
           "caveat_zh": "与汽车总量共享公报产品表口径。",
           "caveat_en": "It shares the communique product-table universe with total automobiles.",
           "sources": [
@@ -549,8 +563,8 @@
           "value": 1482700,
           "scope": "2025 Xi'an above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,482,700辆。",
-          "note_en": "Updates the value to 1,482,700 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 148.27 万辆。",
+          "note_en": "Local plants produced 1,482,700 vehicles in 2025.",
           "caveat_zh": "公报注明为初步统计；采用规模以上工业产品口径。",
           "caveat_en": "The bulletin labels the figures preliminary; the scope is above-designated-size industrial products.",
           "sources": [
@@ -570,8 +584,8 @@
           "value": 1051400,
           "scope": "2025 Xi'an above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,051,400辆。",
-          "note_en": "Updates the value to 1,051,400 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 105.14 万辆。",
+          "note_en": "Local plants produced 1,051,400 new energy vehicles in 2025.",
           "caveat_zh": "新能源汽车分类沿用西安市统计局，数值为初步统计。",
           "caveat_en": "The NEV definition follows the Xi'an Statistics Bureau and the figure is preliminary.",
           "sources": [
@@ -598,8 +612,8 @@
           "value": 1461300,
           "scope": "2025 Changchun above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,461,300辆。",
-          "note_en": "Updates the value to 1,461,300 vehicles.",
+          "note_zh": "2025 年当地汽车产量为 146.13 万辆。",
+          "note_en": "Local plants produced 1,461,300 vehicles in 2025.",
           "caveat_zh": "公报注明为初步统计，产品产量表口径为规模以上工业企业。",
           "caveat_en": "The bulletin identifies the figures as preliminary and the product table covers above-designated-size industry.",
           "sources": [
@@ -619,8 +633,8 @@
           "value": 183600,
           "scope": "2025 Changchun above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为183,600辆。",
-          "note_en": "Updates the value to 183,600 new-energy vehicles.",
+          "note_zh": "2025 年当地新能源汽车产量为 18.36 万辆。",
+          "note_en": "Local plants produced 183,600 new energy vehicles in 2025.",
           "caveat_zh": "采用长春市统计局的新能源汽车分类与规模以上工业口径。",
           "caveat_en": "Uses the Changchun Statistics Bureau's NEV classification and above-designated-size scope.",
           "sources": [
@@ -718,10 +732,10 @@
           "value": 1878000,
           "scope": "2025 Liuzhou city vehicle production, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,878,000辆。",
-          "note_en": "Updates the value to 1,878,000 vehicles.",
-          "caveat_zh": "“全市车企”是政府工作报告口径，不能与企业产量或销量再相加。",
-          "caveat_en": "The report's 'city automakers' scope must not be added again to company production or sales.",
+          "note_zh": "2025 年当地汽车产量为 187.8 万辆。",
+          "note_en": "Local plants produced 1,878,000 vehicles in 2025.",
+          "caveat_zh": "市政府按全市车企统计。同期汽车销量为 182.1 万辆，产量与销量分列。",
+          "caveat_en": "The report covers automakers in the city. Sales were 1,821,000 units and are tracked separately.",
           "sources": [
             {
               "url": "https://www.liuzhou.gov.cn/zwgk/zcwj/lzf/202603/t20260317_3732497.shtml",
@@ -730,6 +744,14 @@
               "source_type": "government_work_report",
               "published_or_fact_date": "2026-03-17",
               "accessed_at": "2026-09-03"
+            },
+            {
+              "url": "https://www.sohu.com/a/989988220_121106875",
+              "title": "2025 年柳州市人民政府工作综述",
+              "publisher": "搜狐号「两广大地那些事儿」（转载）",
+              "source_type": "reprint",
+              "published_or_fact_date": "2026-02-25",
+              "accessed_at": "2026-12-30"
             }
           ]
         },
@@ -739,8 +761,8 @@
           "value": 1061000,
           "scope": "2025 Liuzhou city new-energy-vehicle production, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为1,061,000辆。",
-          "note_en": "Updates the value to 1,061,000 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 106.1 万辆。",
+          "note_en": "Local plants produced 1,061,000 new energy vehicles in 2025.",
           "caveat_zh": "这是生产量，不是104.5万辆新能源汽车销量。",
           "caveat_en": "This is output, not the separately reported 1.045 million NEV sales.",
           "sources": [
@@ -751,6 +773,14 @@
               "source_type": "government_work_report",
               "published_or_fact_date": "2026-03-17",
               "accessed_at": "2026-09-03"
+            },
+            {
+              "url": "https://m.sohu.com/a/1028369451_121106875/",
+              "title": "投资必看丨柳州：山水工业城 兴业新高地",
+              "publisher": "柳州市投资促进局（搜狐转载）",
+              "source_type": "reprint",
+              "published_or_fact_date": "2026-05-27",
+              "accessed_at": "2026-12-30"
             }
           ]
         }
@@ -903,10 +933,10 @@
           "value": 790400,
           "scope": "2025 Tianjin above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为790,400辆。",
-          "note_en": "Updates the value to 790,400 vehicles.",
-          "caveat_zh": "公报为初步统计，产品口径为规模以上工业企业。",
-          "caveat_en": "The bulletin is preliminary and the product scope is above-designated-size industry.",
+          "note_zh": "市统计公报表 2 列出规上工业汽车产量 79.04 万辆（初步统计）。",
+          "note_en": "Table 2 of the city bulletin gives a preliminary figure of 790,400 vehicles from industrial firms above designated size.",
+          "caveat_zh": "9 月《天津日报》另报汽车产业产量 79.02 万辆，未说明差异。本图采用统计公报。",
+          "caveat_en": "A September Tianjin Daily report gives 790,200 without reconciling the difference. We use the statistical bulletin.",
           "sources": [
             {
               "url": "https://www.tj.gov.cn/sq/tjgb/202603/t20260327_7271193.html",
@@ -914,7 +944,15 @@
               "publisher": "天津市统计局、国家统计局天津调查总队",
               "source_type": "government_statistics",
               "published_or_fact_date": "2026-03-27",
-              "accessed_at": "2026-09-03"
+              "accessed_at": "2026-12-30"
+            },
+            {
+              "url": "https://www.tj.gov.cn/sy/tjxw/202609/t20260919_7377714.html",
+              "title": "零部件企业与整车厂面对面聊供需",
+              "publisher": "天津日报（天津市人民政府转载）",
+              "source_type": "official_media",
+              "published_or_fact_date": "2026-09-19",
+              "accessed_at": "2026-12-30"
             }
           ]
         },
@@ -1123,16 +1161,24 @@
           ]
         },
         "nev_output": {
-          "status": "unverified",
-          "action": "unverified",
+          "status": "partial",
+          "action": "partial",
           "value": null,
           "scope": "Changzhou physical NEV output in calendar 2025",
           "as_of": "2025-12-31",
-          "note_zh": "年度稿未披露新能源汽车产量绝对值；不能沿用2024年近80万辆。",
-          "note_en": "The annual release gives no 2025 NEV absolute; the near-800,000 2024 figure cannot be carried forward.",
-          "caveat_zh": "已查一手年度材料不足以形成可引用的2025年绝对量；找不到不等于统计机关未披露。",
-          "caveat_en": "The official annual material checked is insufficient for a citable 2025 absolute; failure to locate it is not proof that the authority never disclosed it.",
+          "note_zh": "常州市政府转载的《常州日报》报道，2025 年当地新能源整车产量超过 81 万辆。",
+          "note_en": "The city posted a Changzhou Daily report that local NEV output exceeded 810,000 in 2025.",
+          "caveat_zh": "报道给出下限，未公布精确值。此数仅作补充，图表和数值排序不采用。",
+          "caveat_en": "This lower bound is shown for context only and excluded from numeric comparisons.",
           "sources": [
+            {
+              "url": "https://www.changzhou.gov.cn/ns_news/898178874253419",
+              "title": "五年，拼出一个厚重提气的“新常州”",
+              "publisher": "常州日报（常州市人民政府转载）",
+              "source_type": "official_media",
+              "published_or_fact_date": "2026-09-07",
+              "accessed_at": "2026-12-30"
+            },
             {
               "url": "https://tjj.changzhou.gov.cn/html/tjj/2026/OPOEMFCL_0130/28965.html",
               "title": "2025年常州市国民经济运行情况",
@@ -1141,7 +1187,8 @@
               "published_or_fact_date": "2026-01-30",
               "accessed_at": "2026-09-03"
             }
-          ]
+          ],
+          "lower_bound_exclusive": 810000
         }
       }
     },
@@ -1283,10 +1330,10 @@
           "value": 122500,
           "scope": "2025 Yibin above-designated-size industrial automobile output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为122,500辆。",
-          "note_en": "Updates the value to 122,500 vehicles.",
-          "caveat_zh": "公报口径为规模以上工业主要产品且数据为初步统计；官方附件主机本次访问超时，合并前宜复点链接可用性。",
-          "caveat_en": "The bulletin covers major products of above-designated-size industry and is preliminary; the official attachment host timed out during this audit, so link availability should be rechecked before integration.",
+          "note_zh": "2025 年当地汽车产量为 12.25 万辆。",
+          "note_en": "Local plants produced 122,500 vehicles in 2025.",
+          "caveat_zh": "公报第 8 页为规上工业主要产品初步统计。市政府附件如无法访问，可查阅下方公报备份。",
+          "caveat_en": "Page 8 reports preliminary output of industrial firms above designated size. An archived PDF is also linked below.",
           "sources": [
             {
               "url": "https://www.yibin.gov.cn/xxgk/zdlyxxgk/tjxx/tjgb/202604/P020260416429904378257.pdf",
@@ -1295,6 +1342,14 @@
               "source_type": "government_statistical_bulletin",
               "published_or_fact_date": "2026-04",
               "accessed_at": "2026-09-03"
+            },
+            {
+              "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1777382043-P020260416429904378257.pdf#page=8",
+              "title": "宜宾市 2025 年统计公报 · 第 8 页（PDF 备份）",
+              "publisher": "宜宾市统计局（统计公报库存档）",
+              "source_type": "bulletin_mirror",
+              "published_or_fact_date": "2026-04",
+              "accessed_at": "2026-12-30"
             }
           ]
         },
@@ -1304,8 +1359,8 @@
           "value": 24500,
           "scope": "2025 Yibin above-designated-size industrial new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为24,500辆。",
-          "note_en": "Updates the value to 24,500 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 2.45 万辆。",
+          "note_en": "Local plants produced 24,500 new energy vehicles in 2025.",
           "caveat_zh": "沿用宜宾统计局产品分类和规模以上工业口径，不由总汽车量反推。",
           "caveat_en": "Uses Yibin Statistics Bureau's product classification and above-designated-size scope; it is not inferred from total vehicle output.",
           "sources": [
@@ -1316,6 +1371,14 @@
               "source_type": "government_statistical_bulletin",
               "published_or_fact_date": "2026-04",
               "accessed_at": "2026-09-03"
+            },
+            {
+              "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1777382043-P020260416429904378257.pdf#page=8",
+              "title": "宜宾市 2025 年统计公报 · 第 8 页（PDF 备份）",
+              "publisher": "宜宾市统计局（统计公报库存档）",
+              "source_type": "bulletin_mirror",
+              "published_or_fact_date": "2026-04",
+              "accessed_at": "2026-12-30"
             }
           ]
         }
@@ -1353,8 +1416,8 @@
           "value": 170000,
           "scope": "2025 Baoding new-energy-vehicle output, units",
           "as_of": "2025-12-31",
-          "note_zh": "更新为170,000辆。",
-          "note_en": "Updates the value to 170,000 NEVs.",
+          "note_zh": "2025 年当地新能源汽车产量为 17 万辆。",
+          "note_en": "Local plants produced 170,000 new energy vehicles in 2025.",
           "caveat_zh": "新闻发布会为市统计局官方年度运行发布，但不是完整统计公报表。",
           "caveat_en": "This is the city statistics bureau's official annual operating briefing, not a full statistical-bulletin table.",
           "sources": [
