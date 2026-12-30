@@ -42,6 +42,9 @@ const canonical = {
   'official-entrants': 'participants/entrants/',
   'official-accommodations': 'plan-your-visit/accommodations/',
   'official-forum-tickets': 'events/pebble-beach-classic-car-forum/',
+  'ticket-terms': 'https://tickets.pebblebeachconcours.net/agb',
+  'ticket-refunds': 'https://tickets.pebblebeachconcours.net/p/refund-policy',
+  'youth-quota': 'chairmans-message/from-the-drivers-seat/',
   'ticket-youth': 'events/pebble-beach-concours-delegance-announces-new-youth-tickets/',
   'ticket-general': 'plan-your-visit/tickets/general-admission-tickets/',
   'ticket-club': 'plan-your-visit/tickets/club-delegance-tickets/',
@@ -150,6 +153,15 @@ for (const lang of ['zh', 'en']) {
   const output = render(lang);
   assert.doesNotMatch(output, /undefined|\[object Object\]|prices remain unpublished|具体票价尚未发布/);
   for (const source of data.sources) assert(output.includes(source.url), source.id + ' is not linked');
+  const notes = id => data.tickets.find(t => t.id === id).note[lang];
+  assert.match(notes('youth'), /500/);
+  assert.match(notes('club'), /12/);
+  const conditions = data.modules.find(m => m.id === 'tickets').facts;
+  const special = conditions.find(f => f.sourceIds.includes('ticket-refunds') && f.text.en.includes('Patio'));
+  assert.match(special.text[lang], lang === 'zh' ? /同场.*活动日前/ : /same event.*before the event day/i);
+  assert.doesNotMatch(special.text[lang], /Gallery/);
+  assert.match(output, lang === 'zh' ? /轮椅.*租赁/ : /wheelchair.*rentals/);
+  assert.match(output, lang === 'zh' ? /6 英寸/ : /6 inches/);
   for (const amount of [595, 695, 200, 1400, 2250, 2750, 3850, 5300, 50]) {
     assert(output.includes('$' + amount.toLocaleString('en-US')), 'Missing list price ' + amount);
   }

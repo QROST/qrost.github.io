@@ -63,7 +63,7 @@
       heroTickets: b('主展门票已开售', 'Sunday tickets on sale'),
       heroPrimary: b('官方购票', 'Official tickets'),
       heroSecondary: b('票种对照', 'Compare tickets'),
-      heroFineprint: b('8 月 1 日起普通票调至 {price}。青年票限量，入场须出示年龄证明。', 'General admission rises to {price} on August 1. Youth tickets are limited and require proof of age.'),
+      heroFineprint: b('8 月 1 日起普通票调至 {price}。青年票共 500 张，入场须出示年龄证明。', 'General admission rises to {price} on August 1. The 500 youth tickets require proof of age at entry.'),
       heroGA: b('普通票', 'General'),
       heroYouth: b('13–21 岁', 'Ages 13–21'),
       heroChildren: b('12 岁及以下随持普通票的成人免费入场。', 'Children 12 and under enter free with a general admission adult.'),
@@ -185,8 +185,8 @@
     // Each price links to a dated 2027 product or announcement. USD amounts are list prices, not availability.
     tickets: [
       { ...ticket('general', '普通票', 'General admission', 595, 'ticket-general', '含普通停车、场内接驳、展场、概念车草坪及活动手册。', 'Includes parking, local shuttle, show field, Concept Lawn and event program.'), increase: { date: '2027-08-01', usd: 695 } },
-      ticket('youth', '青年票 · 13–21 岁', 'Youth · ages 13–21', 200, 'ticket-youth', '新增限量票种，现场查验年龄证明。', 'New, limited allocation. Proof of age is required at entry.'),
-      ticket('club', 'Club d’Elegance', 'Club d’Elegance', 1400, 'ticket-club', '09:00 开放，Parc du Concours 帐篷，接驳往返。', 'Opens at 09:00. A tent at Parc du Concours with shuttle service.'),
+      ticket('youth', '青年票 · 13–21 岁', 'Youth · ages 13–21', 200, 'ticket-youth', '限量 500 张，先到先得。余票以票务系统为准，入场查验年龄证明。', 'Limited to 500 tickets, first come, first served. Check current availability with the seller. Bring proof of age.'),
+      ticket('club', 'Club d’Elegance', 'Club d’Elegance', 1400, 'ticket-club', '09:00 开放，接驳至 Parc du Concours 帐篷。12 岁及以下随付费成人免费入场。', 'Opens at 09:00. Shuttle to the tent at Parc du Concours. Children 12 and under enter free with a paying adult.'),
       ticket('venue', 'The Venue', 'The Venue', 2250, 'ticket-venue', '10:30 开放，俯瞰概念车草坪。', 'Opens at 10:30 above the Concept Lawn.'),
       ticket('gallery', 'Concours Gallery', 'Concours Gallery', 2750, 'ticket-gallery', '10:30 开放，可观赏概念车草坪与第一球道展车。', 'Opens at 10:30 overlooking the Concept Lawn and First Fairway.'),
       ticket('patio', 'Patron’s Patio', 'Patron’s Patio', 3850, 'ticket-patio', '10:30 开放，紧邻颁奖坡道的户外席。', 'Opens at 10:30 with outdoor seating beside the Awards Ramp.'),
@@ -248,12 +248,14 @@
         title: b('门票与准入', 'Tickets and admission'),
         summary: b('周日主展已于 2026 年 11 月 24 日开售。拍卖与论坛单独售票。', 'Sunday ticket sales opened November 24, 2026. The auction and Forum are ticketed separately.'),
         facts: [
-          fact('持普通票的成人可免费携带 12 岁及以下儿童。青年票适用于 13–21 岁。', 'Children aged 12 or under enter free with a general admission adult. Youth tickets cover ages 13–21.', 'official-tickets', 'ticket-youth'),
-          fact('购票后查收电子邮件，可打印或存入手机钱包。入场扫码后须佩戴腕带。主展门票售出不退，可通过票务账户或购票邮件转让。', 'Print the emailed ticket or save it to a mobile wallet. Wear the wristband after scanning. Sales are final. Transfer tickets through the ticket account or email link.', 'official-faq'),
+          fact('持普通票的成人可免费携带 12 岁及以下儿童。青年票适用于 13–21 岁。', 'Children aged 12 or under enter free with a general admission adult. Youth tickets cover ages 13–21.', 'official-tickets', 'ticket-youth', 'youth-quota'),
+          fact('购票后查收电子邮件，可打印或存入手机钱包。入场扫码后须佩戴腕带。主展门票及论坛报名均不退款。', 'Print the emailed ticket or save it to a mobile wallet. Wear the wristband after scanning. Concours tickets and Forum registrations are nonrefundable.', 'official-faq', 'ticket-refunds'),
+          fact('转让前须获主办方批准，再按官方流程通过票务账户或邮件链接办理。', 'Get the organizer’s approval before transferring a ticket. Follow its procedure through your ticket account or email link.', 'ticket-terms', 'official-faq'),
+          fact('Club d’Elegance、The Venue、Patron’s Patio、Chairman’s Hospitality 和论坛只可转给同场观众，须在活动日前将新持有人信息告知主办方。', 'For Club d’Elegance, The Venue, Patron’s Patio, Chairman’s Hospitality and Forum registrations, transfers are for the same event only. Notify the Concours office of the new holder before the event day.', 'ticket-refunds'),
           fact('五种贵宾票含主展、餐饮及指定停车证，每购 1–4 张配一张停车证。接待区开放前可先凭票进入展场。', 'All five VIP packages include show admission, food and drinks, and one parking pass per one to four tickets. You can enter the show field before hospitality opens.', 'ticket-club', 'ticket-venue', 'ticket-gallery', 'ticket-patio', 'ticket-chairman', 'official-faq')
         ],
         needs: [b('论坛预计在 2027 年夏季开票，场次、票价待公布。', 'Forum tickets are expected in summer 2027. Session times and prices are pending.')],
-        sourceIds: ['official-tickets', 'official-faq', 'official-forum-tickets']
+        sourceIds: ['official-tickets', 'youth-quota', 'official-faq', 'ticket-terms', 'ticket-refunds', 'official-forum-tickets']
       },
       {
         id: 'tour', icon: '01', status: 'partial',
@@ -284,7 +286,9 @@
         facts: [
           fact('普通票观众按工作人员引导停车，再乘接驳车抵达 Concours Village。贵宾票停车证代码在活动前 30 天开放。', 'General admission guests park as directed and take a shuttle to Concours Village. VIP digital parking codes become available 30 days before the event.', 'official-directions', 'official-faq'),
           fact('拍卖预展及拍卖期间（8 月 11–14 日），Gooding 指引访客从 Forest Lake Road 进入 Lot 12。满位后按指示转至 Alva Lane 的 Lot 8。周五 15:00 起另开放练习场，经 Lot 8 进入。', 'For Gooding events on August 11–14, enter Lot 12 from Forest Lake Road. Overflow goes to Lot 8 on Alva Lane. On Friday, the driving range opens at 15:00 via Lot 8.', 'gooding-auctions'),
-          fact('持政府签发的无障碍停车牌者按 ADA 标识行驶。8 月 12–14 日使用 Portola Road 旁的 Lot 9，15 日使用 17-Mile Drive 的 Bird Rock，提供免费接驳。', 'With a state-issued accessible parking placard, follow ADA signs to Lot 9 off Portola Road on August 12–14 or Bird Rock on 17-Mile Drive on August 15. Accessible shuttles are complimentary.', 'official-directions')
+          fact('持政府签发的无障碍停车牌者按 ADA 标识行驶。8 月 12–14 日使用 Portola Road 旁的 Lot 9，15 日使用 17-Mile Drive 的 Bird Rock，提供免费接驳。', 'With a state-issued accessible parking placard, follow ADA signs to Lot 9 off Portola Road on August 12–14 or Bird Rock on 17-Mile Drive on August 15. Accessible shuttles are complimentary.', 'official-directions'),
+          fact('需要轮椅请自备，现场不提供租赁。观众不能使用高尔夫球车。', 'Bring your own wheelchair if needed. There are no rentals and guests cannot use golf carts.', 'official-faq'),
+          fact('颁奖坡道前没有固定座位。周日可带毯子或座面离地不超过 6 英寸（约 15 厘米）的矮椅，先到先得。', 'There are no fixed seats by the awards ramp. On Sunday, bring a blanket or a low chair with a seat no higher than 6 inches (about 15 cm). Space is first come, first served.', 'official-faq')
         ],
         needs: [b('官网的汽车周、展区、巡游、普通停车和无障碍接驳五张图仍为 2026 版。', 'The week, village, Tour, general parking and accessible shuttle maps still show the 2026 edition.'),
           b('拍卖行对周日停车证的日期标注前后不一。8 月 15 日主展请按主办方交通指引和现场标识行驶。', 'Gooding’s Sunday parking pass dates conflict. Follow the Concours directions and on-site signs on August 15.')],
@@ -337,6 +341,9 @@
       source('official-concours', '主展日程', 'Sunday schedule', 'event/pebble-beach-concours-delegance/'),
       source('pebble-resort', '举办地', 'Host resort', 'https://www.pebblebeach.com/events/concours-delegance/'),
       source('ticket-general', '普通票', 'General admission', 'plan-your-visit/tickets/general-admission-tickets/'),
+      source('youth-quota', '青年票发行量', 'Youth allocation', 'chairmans-message/from-the-drivers-seat/'),
+      source('ticket-terms', '售票条款', 'Ticket terms', 'https://tickets.pebblebeachconcours.net/agb'),
+      source('ticket-refunds', '退改与转让', 'Refunds and transfers', 'https://tickets.pebblebeachconcours.net/p/refund-policy'),
       source('ticket-youth', '青年票公告', 'Youth ticket announcement', 'events/pebble-beach-concours-delegance-announces-new-youth-tickets/'),
       source('ticket-club', 'Club d’Elegance', 'Club d’Elegance', 'plan-your-visit/tickets/club-delegance-tickets/'),
       source('ticket-venue', 'The Venue', 'The Venue', 'plan-your-visit/tickets/venue-above-the-concept-lawn-tickets/'),
