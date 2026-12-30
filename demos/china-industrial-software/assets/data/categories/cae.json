@@ -45,11 +45,48 @@
           "publisher_domain": "www.peraglobal.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.peraglobal.com/product/details734.html?name=listbox5",
+          "title": "PERA SIM Fluid CFD, geometry repair and file exchange",
+          "label_zh": "PERA SIM Fluid 流体求解、几何修复与数据导入导出",
+          "label_en": "PERA SIM Fluid CFD, geometry repair and file exchange",
+          "accessed": "2026-12-30",
+          "publisher": "安世亚太",
+          "publisher_domain": "www.peraglobal.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cfd_fluid",
+            "cad_repair_interop"
+          ]
+        },
+        {
+          "url": "https://www.peraglobal.com/product/details2439.html",
+          "title": "PERA SIM Explicit transient finite elements for beams, shells and solids",
+          "label_zh": "PERA SIM Explicit 梁杆、壳及实体瞬态有限元计算",
+          "label_en": "PERA SIM Explicit transient finite elements for beams, shells and solids",
+          "accessed": "2026-12-30",
+          "publisher": "安世亚太",
+          "publisher_domain": "www.peraglobal.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure"
+          ]
         }
       ],
       "international_benchmarks": [
         "ansys-mechanical"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "cad_repair_interop",
+          "fea_structure",
+          "cfd_fluid"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "suochen-abyss",
@@ -386,9 +423,34 @@
           "publisher_domain": "www.ansys.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://ansys.synopsys.com/products/structures/ansys-mechanical",
+          "title": "Mechanical structural FEA, coupled fields and acoustics",
+          "label_zh": "Mechanical 结构有限元、耦合场与声学分析",
+          "label_en": "Mechanical structural FEA, coupled fields and acoustics",
+          "accessed": "2026-12-30",
+          "publisher": "Ansys",
+          "publisher_domain": "ansys.synopsys.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure",
+            "multi_physics",
+            "opt_light_acoustics"
+          ]
         }
       ],
-      "listed_ticker": "ANSS"
+      "listed_ticker": "ANSS",
+      "capabilities": {
+        "full": [
+          "fea_structure"
+        ],
+        "partial": [
+          "multi_physics",
+          "opt_light_acoustics"
+        ]
+      }
     },
     {
       "id": "ansys-fluent",
@@ -434,8 +496,31 @@
           "publisher_domain": "www.ansys.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://ansys.synopsys.com/products/fluids/ansys-fluent/capabilities",
+          "title": "Fluent CFD and coupling to other Ansys simulation tools",
+          "label_zh": "Fluent 流体动力学与其他 Ansys 仿真工具的耦合",
+          "label_en": "Fluent CFD and coupling to other Ansys simulation tools",
+          "accessed": "2026-12-30",
+          "publisher": "Ansys",
+          "publisher_domain": "ansys.synopsys.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cfd_fluid",
+            "multi_physics"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "cfd_fluid"
+        ],
+        "partial": [
+          "multi_physics"
+        ]
+      }
     },
     {
       "id": "abaqus",
@@ -575,8 +660,39 @@
           "publisher_domain": "www.comsol.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.comsol.com/comsol-multiphysics/model-builder",
+          "title": "Coupled physics, solid mechanics, electromagnetics, laminar flow, acoustics and optional CAD import and repair",
+          "label_zh": "多物理场耦合、固体力学、电磁场、层流和声压接口及选配的 CAD 导入与修复",
+          "label_en": "Coupled physics, solid mechanics, electromagnetics, laminar flow, acoustics and optional CAD import and repair",
+          "accessed": "2026-12-30",
+          "publisher": "COMSOL",
+          "publisher_domain": "www.comsol.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "multi_physics",
+            "fea_structure",
+            "electromagnetics",
+            "cfd_fluid",
+            "opt_light_acoustics",
+            "cad_repair_interop"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "multi_physics"
+        ],
+        "partial": [
+          "cad_repair_interop",
+          "fea_structure",
+          "cfd_fluid",
+          "electromagnetics",
+          "opt_light_acoustics"
+        ]
+      }
     },
     {
       "id": "msc-nastran",
@@ -737,8 +853,28 @@
           "publisher_domain": "www.autodesk.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://help.autodesk.com/view/PWRM/2026/ENU/?guid=GUID-D434293D-CFD5-4EEF-B146-D9881C9BB5DA",
+          "title": "PowerMill 2026 NC toolpaths for 2.5D, 3-axis and simultaneous multi-axis machining",
+          "label_zh": "PowerMill 2026 二轴半、三轴与多轴联动数控刀路",
+          "label_en": "PowerMill 2026 NC toolpaths for 2.5D, 3-axis and simultaneous multi-axis machining",
+          "accessed": "2026-12-30",
+          "publisher": "Autodesk",
+          "publisher_domain": "help.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cam_milling_cnc"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "cam_milling_cnc"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "hypermill",
@@ -959,12 +1095,41 @@
           "publisher_domain": "en.wikipedia.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://docs.salome-platform.org/latest/gui/SHAPER/General/Introduction.html",
+          "title": "SHAPER parametric solids, Python modeling API and STEP/IGES exchange",
+          "label_zh": "SHAPER 参数化实体、Python 接口和 STEP、IGES 数据交换",
+          "label_en": "SHAPER parametric solids, Python modeling API and STEP/IGES exchange",
+          "accessed": "2026-12-30",
+          "publisher": "SALOME",
+          "publisher_domain": "docs.salome-platform.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "cad_as_code",
+            "ext_api",
+            "cad_repair_interop"
+          ]
         }
       ],
       "international_benchmarks": [
         "ansys-mechanical"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "parametric_design",
+          "cad_as_code",
+          "ext_api"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "jdsoft-surfmill",
@@ -1497,12 +1662,32 @@
           "publisher_domain": "www.bochu.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.bochu.com/nest/parameter-description-of-automatic-sampling/",
+          "title": "Sheet selection, rotation, orientation and nesting efficiency settings",
+          "label_zh": "板材选择、零件旋转、排样方向和利用率设置",
+          "label_en": "Sheet selection, rotation, orientation and nesting efficiency settings",
+          "accessed": "2026-12-30",
+          "publisher": "柏楚电子",
+          "publisher_domain": "www.bochu.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "sheet_nesting_2d"
+          ]
         }
       ],
       "international_benchmarks": [
         "lantek-expert"
       ],
-      "listed_ticker": "688188.SH"
+      "listed_ticker": "688188.SH",
+      "capabilities": {
+        "full": [
+          "sheet_nesting_2d"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "jcz-cutmaker",
@@ -2312,6 +2497,20 @@
           "publisher_domain": "www.pkpm.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://help.pkpm.cn/admin/ms/detail?SiteID=123&id=5495",
+          "title": "PKPM-CAE finite element solver for civil engineering applications",
+          "label_zh": "PKPM-CAE 通用有限元内核与土木工程应用",
+          "label_en": "PKPM-CAE finite element solver for civil engineering applications",
+          "accessed": "2026-12-30",
+          "publisher": "PKPM",
+          "publisher_domain": "help.pkpm.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -2325,7 +2524,13 @@
       "category_l1": "研发设计",
       "category_l2": "CAE",
       "product_type": "cae_solver",
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "capabilities": {
+        "full": [],
+        "partial": [
+          "fea_structure"
+        ]
+      }
     },
     {
       "id": "pkpm-sausg",
@@ -2370,6 +2575,20 @@
           "publisher_domain": "www.pkpm.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://help.pkpm.cn/admin/ms/detail?SiteID=123&id=5468",
+          "title": "SAUSG nonlinear analysis and damage assessment for beam, column and brace elements",
+          "label_zh": "SAUSG 弹塑性分析中的梁、柱和支撑单元损伤评价",
+          "label_en": "SAUSG nonlinear analysis and damage assessment for beam, column and brace elements",
+          "accessed": "2026-12-30",
+          "publisher": "PKPM",
+          "publisher_domain": "help.pkpm.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -2382,7 +2601,13 @@
       "category_l1": "研发设计",
       "category_l2": "CAE",
       "product_type": "cae_solver",
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "capabilities": {
+        "full": [
+          "fea_structure"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "yjk-structure",
@@ -2428,6 +2653,21 @@
           "publisher_domain": "www.yjk.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.yjk.cn/uploads/files/20220121/%E5%BB%BA%E7%AD%91%E7%BB%93%E6%9E%84%E8%AE%A1%E7%AE%97%E8%BD%AF%E4%BB%B6YJK-A%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf#page=12",
+          "title": "YJK-A structural finite elements and code-based reinforcement design",
+          "label_zh": "YJK-A 建筑结构有限元计算和按规范进行的配筋设计",
+          "label_en": "YJK-A structural finite elements and code-based reinforcement design",
+          "accessed": "2026-12-30",
+          "publisher": "盈建科",
+          "publisher_domain": "www.yjk.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure",
+            "code_compliance"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -2440,7 +2680,14 @@
       "category_l1": "研发设计",
       "category_l2": "CAE",
       "product_type": "cae_solver",
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "capabilities": {
+        "full": [
+          "fea_structure",
+          "code_compliance"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "3d3s-design",
@@ -3146,6 +3393,20 @@
           "publisher_domain": "openfoam.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://openfoam.org/release/12/",
+          "title": "OpenFOAM 12 compressible and incompressible flow solvers",
+          "label_zh": "OpenFOAM 12 可压缩与不可压缩流体求解器",
+          "label_en": "OpenFOAM 12 compressible and incompressible flow solvers",
+          "accessed": "2026-12-30",
+          "publisher": "OpenFOAM Foundation",
+          "publisher_domain": "openfoam.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cfd_fluid"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -3157,7 +3418,13 @@
       "category_l1": "研发设计",
       "category_l2": "CAE",
       "product_type": "cae_solver",
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "capabilities": {
+        "full": [
+          "cfd_fluid"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "ansys-cfx",
@@ -3588,6 +3855,20 @@
           "publisher_domain": "openfast.readthedocs.io",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://openfast.readthedocs.io/en/main/",
+          "title": "Coupled aerodynamic, hydrodynamic and structural response of wind turbines",
+          "label_zh": "风力机气动、水动与结构动态响应耦合计算",
+          "label_en": "Coupled aerodynamic, hydrodynamic and structural response of wind turbines",
+          "accessed": "2026-12-30",
+          "publisher": "OpenFAST",
+          "publisher_domain": "openfast.readthedocs.io",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "multi_physics"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -3599,7 +3880,13 @@
       "category_l1": "研发设计",
       "category_l2": "CAE",
       "product_type": "cae_solver",
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "capabilities": {
+        "full": [
+          "multi_physics"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "dnv-bladed",

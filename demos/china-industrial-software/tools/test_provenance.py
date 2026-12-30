@@ -53,7 +53,8 @@ def main() -> int:
                 issues = source_contract_issues(
                     source,
                     f"{kind}:{row['id']}.sources[{index}]",
-                    expected_scope="entity_identity",
+                    expected_scope=("claim_evidence" if kind == "product" and "capability_keys" in source
+                                    else "entity_identity"),
                 )
                 assert not issues, issues
                 checked += 1
@@ -179,7 +180,7 @@ def main() -> int:
     assert len(candidate_rows) == 252, len(candidate_rows)
     assert all(float(m["confidence"]) <= 0.5 for m in candidate_rows)
     assert policy_candidates == 96, policy_candidates
-    assert checked == 1107, checked
+    assert checked == 1162, checked
     print(
         f"test_provenance: OK ({checked} scoped exact-URL links, "
         f"{len(authority_registry)} authority decisions; "

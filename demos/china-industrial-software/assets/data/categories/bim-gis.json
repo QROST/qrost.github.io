@@ -45,12 +45,32 @@
           "publisher_domain": "www.glodon.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.glodon.com/product/145/t/1.html",
+          "title": "GTJ2026 building quantity takeoff from drawings or imported BIM models",
+          "label_zh": "GTJ2026 从图纸识别或三维模型导入到土建工程量提取",
+          "label_en": "GTJ2026 building quantity takeoff from drawings or imported BIM models",
+          "accessed": "2026-12-30",
+          "publisher": "广联达",
+          "publisher_domain": "www.glodon.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "bim_quantity_takeoff"
+          ]
         }
       ],
       "international_benchmarks": [
         "revit"
       ],
-      "listed_ticker": "002410.SZ"
+      "listed_ticker": "002410.SZ",
+      "capabilities": {
+        "full": [
+          "bim_quantity_takeoff"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "supermap-gis",
@@ -96,6 +116,21 @@
           "publisher_domain": "www.supermap.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://help.supermap.com/iDesktopX/1110/zh/GettingStarted/ProductIntro/ProductIntro.html",
+          "title": "iDesktopX 11i buffer and overlay analysis and Java/Python extensions",
+          "label_zh": "iDesktopX 11i 缓冲区和叠加分析、Java 与 Python 扩展",
+          "label_en": "iDesktopX 11i buffer and overlay analysis and Java/Python extensions",
+          "accessed": "2026-12-30",
+          "publisher": "SuperMap",
+          "publisher_domain": "help.supermap.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "gis_spatial",
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -104,7 +139,14 @@
       "listed_ticker": "300036.SZ",
       "taxonomy_note_zh": "P3归并：工信部四类→研发设计（原基础平台，AEC/GIS设计工具）",
       "taxonomy_note_en": "P3 remap: MIIT quad → 研发设计 (was 基础平台, AEC/GIS design)",
-      "product_type": "gis"
+      "product_type": "gis",
+      "capabilities": {
+        "full": [
+          "gis_spatial",
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "luban-bim",
@@ -243,8 +285,32 @@
           "publisher_domain": "www.autodesk.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.autodesk.com/products/revit/product-details",
+          "title": "Parametric mass geometry, ray-traced rendering and rebar shop drawings",
+          "label_zh": "参数化体量几何、光线追踪渲染与钢筋施工图",
+          "label_en": "Parametric mass geometry, ray-traced rendering and rebar shop drawings",
+          "accessed": "2026-12-30",
+          "publisher": "Autodesk",
+          "publisher_domain": "www.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "parametric_design",
+            "product_rendering_viz",
+            "drafting_2d"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "parametric_design",
+          "product_rendering_viz"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "microstation",
@@ -844,13 +910,38 @@
           "publisher_domain": "bimface.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://bimface.com/developer-updates/1379",
+          "title": "SDK 3.6.287 model rendering, clash tests and server API",
+          "label_zh": "SDK 3.6.287 模型渲染、碰撞检查与服务端接口",
+          "label_en": "SDK 3.6.287 model rendering, clash tests and server API",
+          "accessed": "2026-12-30",
+          "publisher": "广联达 BIMFACE",
+          "publisher_domain": "bimface.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "bim_clash",
+            "ext_api",
+            "product_rendering_viz"
+          ]
         }
       ],
       "international_benchmarks": [
         "autodesk-navisworks",
         "autodesk-acc"
       ],
-      "listed_ticker": "002410.SZ"
+      "listed_ticker": "002410.SZ",
+      "capabilities": {
+        "full": [
+          "bim_clash",
+          "ext_api"
+        ],
+        "partial": [
+          "product_rendering_viz"
+        ]
+      }
     },
     {
       "id": "autodesk-navisworks",
@@ -904,12 +995,47 @@
           "publisher_domain": "www.autodesk.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Navisworks-Clash-Detective/files/GUID-36D9904E-12F3-4F82-8DD3-C2103DB0BC29.htm",
+          "title": "Cross-discipline Clash Detective checks in Manage only",
+          "label_zh": "Manage 版专有的跨专业碰撞检测",
+          "label_en": "Cross-discipline Clash Detective checks in Manage only",
+          "accessed": "2026-12-30",
+          "publisher": "Autodesk",
+          "publisher_domain": "help.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "bim_clash"
+          ]
+        },
+        {
+          "url": "https://help.autodesk.com/cloudhelp/2025/ENU/Navisworks-Timeliner/files/GUID-D0D36E3D-F1D0-43B6-AB4E-2E7799B340A3.htm",
+          "title": "TimeLiner construction simulations in Manage and Simulate",
+          "label_zh": "Manage 和 Simulate 版的 TimeLiner 施工进度模拟",
+          "label_en": "TimeLiner construction simulations in Manage and Simulate",
+          "accessed": "2026-12-30",
+          "publisher": "Autodesk",
+          "publisher_domain": "help.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "construction_4d_sim"
+          ]
         }
       ],
       "international_benchmarks": [
         "glodon-bimface",
         "solibri-model-checker"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "bim_clash",
+          "construction_4d_sim"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "southsurvey-cass",
@@ -1093,13 +1219,33 @@
           "publisher_domain": "help.autodesk.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://primer.dynamobim.org/01_Introduction/1-2_what_is_dynamo.html",
+          "title": "Visual scripting of algorithms through connected nodes",
+          "label_zh": "图形化节点连接、工具逻辑与算法定义",
+          "label_en": "Visual scripting of algorithms through connected nodes",
+          "accessed": "2026-12-30",
+          "publisher": "Dynamo",
+          "publisher_domain": "primer.dynamobim.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "visual_programming"
+          ]
         }
       ],
       "international_benchmarks": [
         "grasshopper",
         "generative-components"
       ],
-      "listed_ticker": "ADSK"
+      "listed_ticker": "ADSK",
+      "capabilities": {
+        "full": [
+          "visual_programming"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "pyrevit",
@@ -1164,12 +1310,48 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://docs.pyrevitlabs.io/latest/build-extensions/",
+          "title": "pyRevit extension bundles, commands, startup scripts and hooks",
+          "label_zh": "pyRevit 扩展包、命令、启动脚本和事件钩子",
+          "label_en": "pyRevit extension bundles, commands, startup scripts and hooks",
+          "accessed": "2026-12-30",
+          "publisher": "pyRevit",
+          "publisher_domain": "docs.pyrevitlabs.io",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "ext_api"
+          ]
+        },
+        {
+          "url": "https://docs.pyrevitlabs.io/latest/cli/run/",
+          "title": "Command-line Python scripts for Revit models",
+          "label_zh": "在 Revit 模型上批量运行 Python 脚本",
+          "label_en": "Command-line Python scripts for Revit models",
+          "accessed": "2026-12-30",
+          "publisher": "pyRevit",
+          "publisher_domain": "docs.pyrevitlabs.io",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cad_as_code"
+          ]
         }
       ],
       "international_benchmarks": [
         "dynamo",
         "revit-api"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "ext_api"
+        ],
+        "partial": [
+          "cad_as_code"
+        ]
+      }
     },
     {
       "id": "generative-components",
@@ -1370,13 +1552,33 @@
           "publisher_domain": "help.autodesk.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://aps.autodesk.com/developer/overview/revit-api",
+          "title": "Revit .NET extensibility and task automation",
+          "label_zh": "Revit 的 .NET 扩展与重复任务自动化",
+          "label_en": "Revit .NET extensibility and task automation",
+          "accessed": "2026-12-30",
+          "publisher": "Autodesk",
+          "publisher_domain": "aps.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "pyrevit",
         "dynamo"
       ],
-      "listed_ticker": "ADSK"
+      "listed_ticker": "ADSK",
+      "capabilities": {
+        "full": [
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "glodon-parametric-library",
@@ -1501,8 +1703,31 @@
           "publisher_domain": "docs.speckle.systems",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://docs.speckle.systems/developers/introduction",
+          "title": "GraphQL API, SDKs and exchange with CAD and BIM hosts",
+          "label_zh": "GraphQL 与 SDK 开发、CAD 和 BIM 宿主程序的数据收发",
+          "label_en": "GraphQL API, SDKs and exchange with CAD and BIM hosts",
+          "accessed": "2026-12-30",
+          "publisher": "Speckle",
+          "publisher_domain": "docs.speckle.systems",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "ext_api",
+            "cad_repair_interop"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "ext_api"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "solibri-model-checker",

@@ -50,14 +50,18 @@ def write_json_if_changed(path: Path, data: object) -> bool:
     return True
 
 
-def normalize_record_sources(record: dict, support_scope: str) -> int:
+def normalize_record_sources(record: dict, support_scope: str, *, product: bool = False) -> int:
     sources = record.get("sources")
     if not isinstance(sources, list):
         return 0
-    record["sources"] = [
-        normalize_source(source, support_scope) if isinstance(source, dict) else source
-        for source in sources
-    ]
+    for i, source in enumerate(sources):
+        if not isinstance(source, dict):
+            continue
+        # Only a reviewed product claim may keep its scope during an identity pass.
+        scope = support_scope
+        if product and "capability_keys" in source and source.get("support_scope") == "claim_evidence":
+            scope = "claim_evidence"
+        sources[i] = normalize_source(source, scope)
     return len(sources)
 
 
@@ -193,7 +197,7 @@ def main() -> int:
         data = load_json(path)
         products = data.get("products", data) if isinstance(data, dict) else data
         for product in products:
-            source_count += normalize_record_sources(product, "entity_identity")
+            source_count += normalize_record_sources(product, "entity_identity", product=True)
             for breakthrough in product.get("breakthroughs") or []:
                 if isinstance(breakthrough, dict):
                     source_url_count += normalize_source_url_record(breakthrough, "candidate_lead")

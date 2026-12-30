@@ -25,6 +25,7 @@ test('CIS: missing ECharts leaves both deep links and comparison usable', async 
   await page.goto('/demos/china-industrial-software/#product=solidworks');
   await expect(page.locator('#modal-title')).toHaveText('SOLIDWORKS');
   await expect(page.locator('#product-modal')).toBeVisible();
+  await expect(page.locator('#tab-capabilities')).toContainText('按品类和关键词推断');
   await page.locator('#modal-compare-add').click();
   await page.keyboard.press('Escape');
   await expect(page.locator('#catalog-tbody tr[data-product-id="solidworks"]')).toBeAttached();
@@ -276,8 +277,10 @@ test('CIS: catalog counts reconcile across locations and revenue periods', async
   await page.locator('#atlas-bars [data-category="工业互联网"]').click();
   await expect(page.locator('#catalog-count')).toHaveText('25');
   await page.locator('#matrix-recorded').check();
-  await expect(page.locator('#matrix-count')).toHaveText('16');
+  await expect(page.locator('#matrix-count')).toHaveText('65');
   await expect(page.locator('#matrix-tbody [data-basis=inferred]')).toHaveCount(0);
+  await expect(page.locator('#matrix-tbody [data-documented=true]')).toHaveCount(49);
+  await expect(page.locator('#matrix-tbody [data-basis=recorded]:not([data-documented])')).toHaveCount(16);
   // Short substrings previously turned "simulation" into a signal-integrity
   // claim and spatial frame analysis into GIS. Explicit product data wins.
   const inferred = await page.evaluate(() => {
@@ -299,7 +302,7 @@ test('CIS: catalog counts reconcile across locations and revenue periods', async
   await page.locator('#matrix-clear-filters').click();
   await expect(page.locator('#matrix-focus')).toHaveValue('');
   await expect(page.locator('.matrix-table .matrix-cap-sort')).toHaveCount(66);
-  await expect(page.locator('#matrix-tbody [data-basis=inferred]')).toHaveCount(309);
+  await expect(page.locator('#matrix-tbody [data-basis=inferred]')).toHaveCount(260);
   await page.locator('#timeline-filter-category').selectOption('CAD');
   await page.locator('#release-index [data-release="revit-2027-4-forma-selection"]').click();
   await expect(page.locator('#milestone-revit-2027-4-forma-selection details[open]')).toHaveCount(1);
@@ -329,7 +332,9 @@ test('CIS: revenue request failure keeps products and keyboard tab navigation av
   await expect(page.locator('#modal-title')).toHaveText('Revit');
   await page.locator('#open-tab-overview').press('ArrowRight');
   await expect(page.locator('#open-tab-capabilities')).toBeFocused();
-  await expect(page.locator('#tab-capabilities')).toContainText('按品类和关键词推断');
+  const featureDoc = page.locator('#tab-capabilities [data-capability-sources] a');
+  await expect(featureDoc).toHaveAttribute('href', 'https://www.autodesk.com/products/revit/product-details');
+  await expect(featureDoc).toContainText('参数化体量几何');
   await page.keyboard.press('End');
   await expect(page.locator('#tab-milestones')).toContainText('Revit 2027.4');
   await page.keyboard.press('Escape');

@@ -71,6 +71,38 @@ def main() -> int:
     issues = contract.validate_product(mutated_capabilities, "mutation-capabilities")
     assert any("capabilities has unexpected fields" in issue for issue in issues), issues
 
+    documented = [
+        p for p in products if any("capability_keys" in s for s in p["sources"])
+    ]
+    assert len(products) == len({p["id"] for p in products}) == 325
+    assert len(documented) == 49
+    assert sum("capabilities" in p for p in products) == 65
+    assert sum("capability_keys" in s for p in documented for s in p["sources"]) == 55
+    sample = next(p for p in documented if p["id"] == "zwcad")
+    assert not contract.validate_product(sample, "feature-control")
+    for field, value in (
+        ("capability_keys", []),
+        ("capability_keys", ["invented_function"]),
+        ("capability_keys", ["drafting_2d"]),
+        ("capability_keys", ["drafting_2d", "ext_api", "ext_api"]),
+        ("support_scope", "entity_identity"),
+        ("label_en", ""),
+        ("accessed", None),
+    ):
+        changed = copy.deepcopy(sample)
+        evidence = next(s for s in changed["sources"] if "capability_keys" in s)
+        evidence[field] = value
+        assert contract.validate_product(changed, "feature-mutation"), field
+    changed = copy.deepcopy(sample)
+    del changed["capabilities"]
+    assert contract.validate_product(changed, "unrecorded-claim")
+    changed = copy.deepcopy(sample)
+    changed["sources"] = [s for s in changed["sources"] if "capability_keys" in s]
+    assert contract.validate_product(changed, "missing-identity")
+    changed = copy.deepcopy(sample)
+    changed["capabilities"]["partial"].append("drafting_2d")
+    assert contract.validate_product(changed, "duplicate-key")
+
     product_ids = {product["id"] for product in products}
     vendor_ids = {vendor["id"] for vendor in vendors}
     policy_ids = {policy["id"] for policy in policies}

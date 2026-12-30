@@ -488,7 +488,9 @@
       const catLabel = I18N().categoryLabel(p.category_l2);
       tr.dataset.basis = p.capabilities ? 'recorded' : 'inferred';
       const cov = coverage(p);
-      const basis = I18N().t(p.capabilities ? 'matrixRecorded' : 'matrixInferred');
+      const documented = (p.sources || []).some(s => s.capability_keys?.length);
+      if (documented) tr.dataset.documented = 'true';
+      const basis = I18N().t(documented ? 'matrixDocumented' : p.capabilities ? 'matrixRecorded' : 'matrixInferred');
       const totals = `${t('capStatusFull')} ${cov.full} · ${t('capStatusPartial')} ${cov.partial}`;
 
       let cells = `

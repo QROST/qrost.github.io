@@ -16,6 +16,8 @@ For each new URL check the publisher and page content. Match the exact URL and p
 
 For release notes and policies update `assets/data/breakthroughs.json` and `assets/data/policies.json`. Check the generated migration diff. The default timeline hides candidate records. Verify changes to expected counts against the added evidence before adjusting any test fixtures.
 
+Keep the original identity reference. For each additional product specification or official manual, use a separate exact URL, "claim_evidence", an access date, brief Chinese and English descriptions, and "capability_keys" listing the functions that page supports. Together those lists must cover exactly the recorded capabilities. Record partial coverage for a documented subset or a companion module and name the relevant edition or module. The access date applies to these functions only. Keep the general product review date unless the whole entry has been checked.
+
 ## Revenue series
 
 Use the industrial software product line and the overall software product line in the same [MIIT software industry report](https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_dcd9decf2ded4937a402ac49bc07fa5d.html). In `assets/data/market-stats.json` keep the preceding full year as the first reference row, then one cumulative January–February report followed by each successive year-to-date release.

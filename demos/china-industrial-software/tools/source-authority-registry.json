@@ -930,6 +930,33 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://ansys.synopsys.com/products/electronics/ansys-hfss",
+      "publisher": "Ansys",
+      "publisher_domain": "ansys.synopsys.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. HFSS electromagnetic simulation of antennas and interference.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://ansys.synopsys.com/products/fluids/ansys-fluent/capabilities",
+      "publisher": "Ansys",
+      "publisher_domain": "ansys.synopsys.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Fluent CFD and coupling to other Ansys simulation tools.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://ansys.synopsys.com/products/structures/ansys-mechanical",
+      "publisher": "Ansys",
+      "publisher_domain": "ansys.synopsys.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Mechanical structural FEA, coupled fields and acoustics.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://app.vectorworks.net/onlinehelp/Marionette/Marionette.htm",
       "publisher": "app.vectorworks.net",
       "publisher_domain": "app.vectorworks.net",
@@ -937,6 +964,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://aps.autodesk.com/developer/overview/revit-api",
+      "publisher": "Autodesk",
+      "publisher_domain": "aps.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Revit .NET extensibility and task automation.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://ascon.ru/products/kompas-3d/",
@@ -1020,6 +1056,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://bimface.com/developer-updates/1379",
+      "publisher": "广联达 BIMFACE",
+      "publisher_domain": "bimface.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. SDK 3.6.287 model rendering, clash tests and server API.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://bimface.com/docs",
       "publisher": "bimface.com",
       "publisher_domain": "bimface.com",
@@ -1074,6 +1119,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://brlcad.org/about/",
+      "publisher": "BRL-CAD",
+      "publisher_domain": "brlcad.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Boolean solids, scripted geometry and C/C++ interfaces.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://build123d.readthedocs.io/",
       "publisher": "build123d.readthedocs.io",
       "publisher_domain": "build123d.readthedocs.io",
@@ -1081,6 +1135,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://build123d.readthedocs.io/en/latest/",
+      "publisher": "build123d",
+      "publisher_domain": "build123d.readthedocs.io",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Dimension-driven BRep parts in Python and STEP export.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://c3dlabs.com/customers/ascon/",
@@ -1101,6 +1164,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://cad.caxa.com/function2d",
+      "publisher": "CAXA",
+      "publisher_domain": "cad.caxa.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. CAXA Draft mechanical drawing and third-party application support.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://cad.caxa.com/function3d",
+      "publisher": "CAXA",
+      "publisher_domain": "cad.caxa.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric solid modeling, engineering drawings and constrained assembly.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://cad.onshape.com/FsDoc/",
       "publisher": "cad.onshape.com",
       "publisher_domain": "cad.onshape.com",
@@ -1117,6 +1198,24 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://cadquery.readthedocs.io/en/latest/intro.html",
+      "publisher": "CadQuery",
+      "publisher_domain": "cadquery.readthedocs.io",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric Python solids and STEP/DXF interchange.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://cdn-sg-gw.gstarcad.net/gstarsoft_pdf/GstarCAD_2026_Complete_Features_Guide.pdf",
+      "publisher": "Gstarsoft",
+      "publisher_domain": "cdn-sg-gw.gstarcad.net",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. GstarCAD 2026 engineering projection, dimensional constraints and parameters.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://cloud.baidu.com/solution/industry/manufacturing.html",
@@ -1245,6 +1344,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://developer.rhino3d.com/guides/rhinopython/what-is-rhinopython/",
+      "publisher": "McNeel",
+      "publisher_domain": "developer.rhino3d.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Python scripts, custom commands and RhinoCommon access in Rhino.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-08-08/d9808280-8e82-4bda-9cc0-182011f4c4f3.PDF",
       "publisher": "disc.static.szse.cn",
       "publisher_domain": "disc.static.szse.cn",
@@ -1326,6 +1434,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+      "publisher": "KiCad",
+      "publisher_domain": "docs.kicad.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. KiCad 9 footprint placement, routing and schematic exchange.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://docs.librecad.org/en/latest/guides/dwg-edit.html",
+      "publisher": "LibreCAD",
+      "publisher_domain": "docs.librecad.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Drafting guide for creating and editing 2D entities.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://docs.mcneel.com/rhino/8/help/en-us/commands/grasshopper.htm",
       "publisher": "docs.mcneel.com",
       "publisher_domain": "docs.mcneel.com",
@@ -1344,6 +1470,33 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://docs.pyrevitlabs.io/latest/build-extensions/",
+      "publisher": "pyRevit",
+      "publisher_domain": "docs.pyrevitlabs.io",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. pyRevit extension bundles, commands, startup scripts and hooks.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://docs.pyrevitlabs.io/latest/cli/run/",
+      "publisher": "pyRevit",
+      "publisher_domain": "docs.pyrevitlabs.io",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Command-line Python scripts for Revit models.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://docs.salome-platform.org/latest/gui/SHAPER/General/Introduction.html",
+      "publisher": "SALOME",
+      "publisher_domain": "docs.salome-platform.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. SHAPER parametric solids, Python modeling API and STEP/IGES exchange.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://docs.speckle.systems/",
       "publisher": "docs.speckle.systems",
       "publisher_domain": "docs.speckle.systems",
@@ -1351,6 +1504,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://docs.speckle.systems/developers/introduction",
+      "publisher": "Speckle",
+      "publisher_domain": "docs.speckle.systems",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. GraphQL API, SDKs and exchange with CAD and BIM hosts.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://docs.techsoft3d.com/exchange/latest/index.html",
@@ -1605,6 +1767,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/FEM_Workbench.md",
+      "publisher": "FreeCAD",
+      "publisher_domain": "github.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. FEM workbench for mechanical analyses with external meshing and solvers.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/OpenCASCADE.md",
       "publisher": "github.com",
       "publisher_domain": "github.com",
@@ -1621,6 +1792,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://github.com/Heeks/heekscad/blob/master/README.md",
+      "publisher": "HeeksCAD",
+      "publisher_domain": "github.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Extrusion, lofts, Boolean operations, 2D plotting and STEP/IGES exchange.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://github.com/LibreCAD/LibreCAD/blob/master/README.md",
@@ -1648,6 +1828,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://github.com/blender/blender/blob/main/README.md",
+      "publisher": "Blender Foundation",
+      "publisher_domain": "github.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. 3D modeling, animation, rendering and compositing tools.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://github.com/elalish/manifold",
@@ -1794,6 +1983,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://help.autodesk.com/cloudhelp/2025/ENU/Navisworks-Timeliner/files/GUID-D0D36E3D-F1D0-43B6-AB4E-2E7799B340A3.htm",
+      "publisher": "Autodesk",
+      "publisher_domain": "help.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. TimeLiner construction simulations in Manage and Simulate.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Navisworks-Clash-Detective/files/GUID-36D9904E-12F3-4F82-8DD3-C2103DB0BC29.htm",
+      "publisher": "Autodesk",
+      "publisher_domain": "help.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Cross-discipline Clash Detective checks in Manage only.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitReleaseNotes/files/2027updates/2027_4/RevitReleaseNotes_2027updates_2027_4_Enhancements_2027_4_html.html",
       "publisher": "Autodesk",
       "publisher_domain": "help.autodesk.com",
@@ -1830,6 +2037,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://help.autodesk.com/view/PWRM/2026/ENU/?guid=GUID-D434293D-CFD5-4EEF-B146-D9881C9BB5DA",
+      "publisher": "Autodesk",
+      "publisher_domain": "help.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. PowerMill 2026 NC toolpaths for 2.5D, 3-axis and simultaneous multi-axis machining.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?guid=Revit_API_Revit_API_Developers_Guide_html",
       "publisher": "help.autodesk.com",
       "publisher_domain": "help.autodesk.com",
@@ -1837,6 +2053,33 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://help.pkpm.cn/admin/ms/detail?SiteID=123&id=5468",
+      "publisher": "PKPM",
+      "publisher_domain": "help.pkpm.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. SAUSG nonlinear analysis and damage assessment for beam, column and brace elements.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://help.pkpm.cn/admin/ms/detail?SiteID=123&id=5495",
+      "publisher": "PKPM",
+      "publisher_domain": "help.pkpm.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. PKPM-CAE finite element solver for civil engineering applications.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://help.supermap.com/iDesktopX/1110/zh/GettingStarted/ProductIntro/ProductIntro.html",
+      "publisher": "SuperMap",
+      "publisher_domain": "help.supermap.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. iDesktopX 11i buffer and overlay analysis and Java/Python extensions.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://hexagon.com/products/adams",
@@ -2121,6 +2364,15 @@
       ]
     },
     {
+      "url": "https://occt3d.com/dev/doc/overview/html/index.html",
+      "publisher": "Open CASCADE",
+      "publisher_domain": "occt3d.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. C++ libraries for surfaces, solids, shape healing, data exchange and visualization.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://official-cn.gstarcad.cn/SDK/windows/2026/GstarCAD2026_GRX_migration.pdf",
       "publisher": "official-cn.gstarcad.cn",
       "publisher_domain": "official-cn.gstarcad.cn",
@@ -2148,6 +2400,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://openfast.readthedocs.io/en/main/",
+      "publisher": "OpenFAST",
+      "publisher_domain": "openfast.readthedocs.io",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Coupled aerodynamic, hydrodynamic and structural response of wind turbines.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://openfoam.org/",
       "publisher": "openfoam.org",
       "publisher_domain": "openfoam.org",
@@ -2157,6 +2418,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://openfoam.org/release/12/",
+      "publisher": "OpenFOAM Foundation",
+      "publisher_domain": "openfoam.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. OpenFOAM 12 compressible and incompressible flow solvers.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://openscad.org/",
       "publisher": "openscad.org",
       "publisher_domain": "openscad.org",
@@ -2164,6 +2434,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://openscad.org/about.html",
+      "publisher": "OpenSCAD",
+      "publisher_domain": "openscad.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Scripted parametric CSG and DXF profile exchange.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://openstd.samr.gov.cn/bzgk/gb/index",
@@ -2328,6 +2607,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://primer.dynamobim.org/01_Introduction/1-2_what_is_dynamo.html",
+      "publisher": "Dynamo",
+      "publisher_domain": "primer.dynamobim.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Visual scripting of algorithms through connected nodes.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://process.honeywell.com/",
       "publisher": "process.honeywell.com",
       "publisher_domain": "process.honeywell.com",
@@ -2335,6 +2623,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/pcb/route-routing-mode/index.html",
+      "publisher": "嘉立创EDA",
+      "publisher_domain": "prodocs.lceda.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. PCB routing modes in the professional edition.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://product.amcax.net/",
@@ -2443,6 +2740,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://solvespace.com/features.pl",
+      "publisher": "SolveSpace",
+      "publisher_domain": "solvespace.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric solids, constrained assemblies, 2D drawings and STEP surface export.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://spaceclaim.com/en/Support/FAQ/General_FAQ.aspx",
@@ -2922,6 +3228,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.autodesk.com/products/revit/product-details",
+      "publisher": "Autodesk",
+      "publisher_domain": "www.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric mass geometry, ray-traced rendering and rebar shop drawings.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.autodesk.com/products/robot-structural-analysis/overview",
       "publisher": "www.autodesk.com",
       "publisher_domain": "www.autodesk.com",
@@ -3127,6 +3442,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.bochu.com/nest/parameter-description-of-automatic-sampling/",
+      "publisher": "柏楚电子",
+      "publisher_domain": "www.bochu.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Sheet selection, rotation, orientation and nesting efficiency settings.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.bokesoft.com/",
@@ -3471,6 +3795,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.comsol.com/comsol-multiphysics/model-builder",
+      "publisher": "COMSOL",
+      "publisher_domain": "www.comsol.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Coupled physics, solid mechanics, electromagnetics, laminar flow, acoustics and optional CAD import and repair.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.coretechnologie.com/en/products/3d-evolution",
       "publisher": "www.coretechnologie.com",
       "publisher_domain": "www.coretechnologie.com",
@@ -3541,6 +3874,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.crowncad.com/manual/en/guide/navigation.html",
+      "publisher": "山东华云三维科技有限公司",
+      "publisher_domain": "www.crowncad.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Browser co-editing, assemblies, drawings, STEP/IGES exchange and review.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.cscec.com.cn/zgjz_new/ztzl_new/zgjzkjz/zlzgjz/znjz/202410/3820591.html",
@@ -3750,6 +4092,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.empyrean.com.cn/f/image/20200313/1584096340807957.pdf#page=2",
+      "publisher": "华大九天",
+      "publisher_domain": "www.empyrean.com.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. ALPS parallel SPICE simulation at device level.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.empyrean.com.cn/f/image/20200313/1584097019414685.pdf#page=1",
+      "publisher": "华大九天",
+      "publisher_domain": "www.empyrean.com.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Aether schematics, layout editing and simulation for analog and mixed-signal ICs.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.empyrean.com.cn/product/alps",
       "publisher": "www.empyrean.com.cn",
       "publisher_domain": "www.empyrean.com.cn",
@@ -3903,6 +4263,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.freecad.org/features/",
+      "publisher": "FreeCAD",
+      "publisher_domain": "www.freecad.org",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric solids, NURBS, drafting, CAM, add-ons and file exchange.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.functionbay.com/",
       "publisher": "www.functionbay.com",
       "publisher_domain": "www.functionbay.com",
@@ -4009,6 +4378,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.glodon.com/product/145/t/1.html",
+      "publisher": "广联达",
+      "publisher_domain": "www.glodon.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. GTJ2026 building quantity takeoff from drawings or imported BIM models.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.glodon.com/product/bim/",
@@ -5706,6 +6084,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.peraglobal.com/product/details2439.html",
+      "publisher": "安世亚太",
+      "publisher_domain": "www.peraglobal.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. PERA SIM Explicit transient finite elements for beams, shells and solids.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.peraglobal.com/product/details734.html",
       "publisher": "www.peraglobal.com",
       "publisher_domain": "www.peraglobal.com",
@@ -5713,6 +6100,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.peraglobal.com/product/details734.html?name=listbox5",
+      "publisher": "安世亚太",
+      "publisher_domain": "www.peraglobal.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. PERA SIM Fluid CFD, geometry repair and file exchange.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.peraglobal.com/product/index1003.html",
@@ -5886,6 +6282,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.primarius-tech.com/uploads/20230307/EN_NanoSpice.pdf#page=1",
+      "publisher": "Primarius",
+      "publisher_domain": "www.primarius-tech.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. NanoSpice post-layout analog SPICE simulation.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.prusa3d.com/prusaslicer/",
       "publisher": "www.prusa3d.com",
       "publisher_domain": "www.prusa3d.com",
@@ -5994,6 +6399,33 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.rhino3d.com/en/features/",
+      "publisher": "McNeel",
+      "publisher_domain": "www.rhino3d.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Rhino drafting, solids, surfaces, meshes, rendering, SDK and scripting, file interchange and scan data.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.rhino3d.com/features/grasshopper/",
+      "publisher": "McNeel",
+      "publisher_domain": "www.rhino3d.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Grasshopper visual programming, parametric models and analysis plug-ins in Rhino.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.rhino3d.com/for/architecture/",
+      "publisher": "McNeel",
+      "publisher_domain": "www.rhino3d.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric geometry and visual programming with Grasshopper in Rhino.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.rhino3d.com/inside/",
       "publisher": "www.rhino3d.com",
       "publisher_domain": "www.rhino3d.com",
@@ -6046,6 +6478,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.s2ceda.com/product-prototyping-ls",
+      "publisher": "思尔芯 S2C",
+      "publisher_domain": "www.s2ceda.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Logic System FPGA prototyping, partitioning and debugging.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.salome-platform.org/",
@@ -6208,6 +6649,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.siemens.com/en-us/products/ic/calibre-design/physical-verification/",
+      "publisher": "Siemens",
+      "publisher_domain": "www.siemens.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Calibre nmDRC physical design rules and layout signoff.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.siemens.com/global/en/products/automation/process-control.html",
@@ -6786,6 +7236,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.yjk.cn/uploads/files/20220121/%E5%BB%BA%E7%AD%91%E7%BB%93%E6%9E%84%E8%AE%A1%E7%AE%97%E8%BD%AF%E4%BB%B6YJK-A%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf#page=12",
+      "publisher": "盈建科",
+      "publisher_domain": "www.yjk.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. YJK-A structural finite elements and code-based reinforcement design.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.yokogawa.com/",
       "publisher": "www.yokogawa.com",
       "publisher_domain": "www.yokogawa.com",
@@ -6903,6 +7362,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.zwsoft.com/product/zw3d",
+      "publisher": "ZWSOFT",
+      "publisher_domain": "www.zwsoft.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Parametric modeling, surfaces, large assemblies, drawings and 2–5 axis machining.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.zwsoft.com/product/zwcad",
+      "publisher": "ZWSOFT",
+      "publisher_domain": "www.zwsoft.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. 2D drafting and LISP, VBA, ZRX and .NET integration.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.zwsoft.com/support/zwcad-devdoc",
       "publisher": "www.zwsoft.com",
       "publisher_domain": "www.zwsoft.com",
@@ -6910,6 +7387,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.zwsoft.com/user-guide/compare-zw3d-versions",
+      "publisher": "ZWSOFT",
+      "publisher_domain": "www.zwsoft.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official product or project documentation. Hybrid solid and surface modeling from the Standard edition.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://yonyou.com/news/6198",

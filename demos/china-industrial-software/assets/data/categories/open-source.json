@@ -59,12 +59,41 @@
           "publisher_domain": "dev.opencascade.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://occt3d.com/dev/doc/overview/html/index.html",
+          "title": "C++ libraries for surfaces, solids, shape healing, data exchange and visualization",
+          "label_zh": "C++ 曲面和实体建模库、几何修复、数据交换及可视化",
+          "label_en": "C++ libraries for surfaces, solids, shape healing, data exchange and visualization",
+          "accessed": "2026-12-30",
+          "publisher": "Open CASCADE",
+          "publisher_domain": "occt3d.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "surface_modeling",
+            "cad_repair_interop",
+            "ext_api",
+            "product_rendering_viz"
+          ]
         }
       ],
       "international_benchmarks": [
         "solidworks"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "surface_modeling",
+          "cad_repair_interop",
+          "ext_api"
+        ],
+        "partial": [
+          "product_rendering_viz"
+        ]
+      }
     },
     {
       "id": "freecad",
@@ -133,13 +162,61 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.freecad.org/features/",
+          "title": "Parametric solids, NURBS, drafting, CAM, add-ons and file exchange",
+          "label_zh": "参数化实体、NURBS、二维制图、CAM、扩展、文件交换",
+          "label_en": "Parametric solids, NURBS, drafting, CAM, add-ons and file exchange",
+          "accessed": "2026-12-30",
+          "publisher": "FreeCAD",
+          "publisher_domain": "www.freecad.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "surface_modeling",
+            "drafting_2d",
+            "cam_milling_cnc",
+            "ext_api",
+            "cad_repair_interop"
+          ]
+        },
+        {
+          "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/FEM_Workbench.md",
+          "title": "FEM workbench for mechanical analyses with external meshing and solvers",
+          "label_zh": "FEM 工作台的力学分析、有限元网格与外部求解器",
+          "label_en": "FEM workbench for mechanical analyses with external meshing and solvers",
+          "accessed": "2026-12-30",
+          "publisher": "FreeCAD",
+          "publisher_domain": "github.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "fea_structure"
+          ]
         }
       ],
       "international_benchmarks": [
         "solidworks",
         "fusion360"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "solid_modeling_3d",
+          "surface_modeling",
+          "parametric_design",
+          "fea_structure",
+          "cam_milling_cnc",
+          "ext_api"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "openscad",
@@ -198,9 +275,36 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://openscad.org/about.html",
+          "title": "Scripted parametric CSG and DXF profile exchange",
+          "label_zh": "脚本、可调参数、布尔实体与 DXF 轮廓交换",
+          "label_en": "Scripted parametric CSG and DXF profile exchange",
+          "accessed": "2026-12-30",
+          "publisher": "OpenSCAD",
+          "publisher_domain": "openscad.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "cad_as_code",
+            "cad_repair_interop"
+          ]
         }
       ],
-      "kernel_id": "cgal"
+      "kernel_id": "cgal",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "parametric_design",
+          "cad_as_code"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "solvespace",
@@ -259,9 +363,38 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://solvespace.com/features.pl",
+          "title": "Parametric solids, constrained assemblies, 2D drawings and STEP surface export",
+          "label_zh": "参数化实体、约束装配与二维图纸、STEP 曲面输出",
+          "label_en": "Parametric solids, constrained assemblies, 2D drawings and STEP surface export",
+          "accessed": "2026-12-30",
+          "publisher": "SolveSpace",
+          "publisher_domain": "solvespace.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "solid_modeling_3d",
+            "parametric_design",
+            "assembly_design",
+            "cad_repair_interop"
+          ]
         }
       ],
-      "kernel_id": "solvespace-kernel"
+      "kernel_id": "solvespace-kernel",
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "solid_modeling_3d",
+          "parametric_design"
+        ],
+        "partial": [
+          "assembly_design",
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "librecad",
@@ -308,9 +441,29 @@
           "publisher_domain": "librecad.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://docs.librecad.org/en/latest/guides/dwg-edit.html",
+          "title": "Drafting guide for creating and editing 2D entities",
+          "label_zh": "二维坐标、绘制和编辑图元操作手册",
+          "label_en": "Drafting guide for creating and editing 2D entities",
+          "accessed": "2026-12-30",
+          "publisher": "LibreCAD",
+          "publisher_domain": "docs.librecad.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d"
+          ]
         }
       ],
-      "kernel_id": "librecad-rs-entity-engine"
+      "kernel_id": "librecad-rs-entity-engine",
+      "capabilities": {
+        "full": [
+          "drafting_2d"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "cadquery",
@@ -369,12 +522,39 @@
           "publisher_domain": "pypi.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://cadquery.readthedocs.io/en/latest/intro.html",
+          "title": "Parametric Python solids and STEP/DXF interchange",
+          "label_zh": "Python 参数化建模示例与 STEP、DXF 交换",
+          "label_en": "Parametric Python solids and STEP/DXF interchange",
+          "accessed": "2026-12-30",
+          "publisher": "CadQuery",
+          "publisher_domain": "cadquery.readthedocs.io",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "cad_as_code",
+            "cad_repair_interop"
+          ]
         }
       ],
       "international_benchmarks": [
         "solidworks"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "parametric_design",
+          "cad_as_code"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "build123d",
@@ -433,12 +613,39 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://build123d.readthedocs.io/en/latest/",
+          "title": "Dimension-driven BRep parts in Python and STEP export",
+          "label_zh": "Python 尺寸驱动的 BRep 零件与 STEP 导出",
+          "label_en": "Dimension-driven BRep parts in Python and STEP export",
+          "accessed": "2026-12-30",
+          "publisher": "build123d",
+          "publisher_domain": "build123d.readthedocs.io",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "cad_as_code",
+            "cad_repair_interop"
+          ]
         }
       ],
       "international_benchmarks": [
         "cadquery"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "parametric_design",
+          "cad_as_code"
+        ],
+        "partial": [
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "heekscad",
@@ -485,9 +692,34 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://github.com/Heeks/heekscad/blob/master/README.md",
+          "title": "Extrusion, lofts, Boolean operations, 2D plotting and STEP/IGES exchange",
+          "label_zh": "拉伸、放样、布尔运算、二维绘图及 STEP、IGES 交换",
+          "label_en": "Extrusion, lofts, Boolean operations, 2D plotting and STEP/IGES exchange",
+          "accessed": "2026-12-30",
+          "publisher": "HeeksCAD",
+          "publisher_domain": "github.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "drafting_2d",
+            "cad_repair_interop"
+          ]
         }
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d"
+        ],
+        "partial": [
+          "drafting_2d",
+          "cad_repair_interop"
+        ]
+      }
     },
     {
       "id": "brl-cad",
@@ -545,9 +777,33 @@
           "publisher_domain": "github.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://brlcad.org/about/",
+          "title": "Boolean solids, scripted geometry and C/C++ interfaces",
+          "label_zh": "布尔实体、脚本建模和 C/C++ 程序接口",
+          "label_en": "Boolean solids, scripted geometry and C/C++ interfaces",
+          "accessed": "2026-12-30",
+          "publisher": "BRL-CAD",
+          "publisher_domain": "brlcad.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "cad_as_code",
+            "ext_api"
+          ]
         }
       ],
-      "kernel_id": "brl-cad-csg"
+      "kernel_id": "brl-cad-csg",
+      "capabilities": {
+        "full": [
+          "solid_modeling_3d",
+          "cad_as_code",
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "blender",
@@ -665,6 +921,21 @@
           "publisher_domain": "wiki.blender.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://github.com/blender/blender/blob/main/README.md",
+          "title": "3D modeling, animation, rendering and compositing tools",
+          "label_zh": "三维建模、动画、渲染与合成工具",
+          "label_en": "3D modeling, animation, rendering and compositing tools",
+          "accessed": "2026-12-30",
+          "publisher": "Blender Foundation",
+          "publisher_domain": "github.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "polygon_mesh_dcc",
+            "product_rendering_viz"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -672,7 +943,14 @@
         "freecad",
         "rhino"
       ],
-      "kernel_id": "blender-bmesh"
+      "kernel_id": "blender-bmesh",
+      "capabilities": {
+        "full": [
+          "product_rendering_viz",
+          "polygon_mesh_dcc"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "eznesting",

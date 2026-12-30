@@ -45,13 +45,35 @@
           "publisher_domain": "www.zwsoft.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.zwsoft.com/product/zwcad",
+          "title": "2D drafting and LISP, VBA, ZRX and .NET integration",
+          "label_zh": "中望 CAD 二维制图与 LISP、VBA、ZRX、.NET 扩展",
+          "label_en": "2D drafting and LISP, VBA, ZRX and .NET integration",
+          "accessed": "2026-12-30",
+          "publisher": "ZWSOFT",
+          "publisher_domain": "www.zwsoft.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "autocad"
       ],
       "listed_ticker": "300624.SZ",
-      "kernel_id": "zw-overdrive"
+      "kernel_id": "zw-overdrive",
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "gstarcad",
@@ -120,8 +142,31 @@
           "publisher_domain": "www.bricsys.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://cdn-sg-gw.gstarcad.net/gstarsoft_pdf/GstarCAD_2026_Complete_Features_Guide.pdf",
+          "title": "GstarCAD 2026 engineering projection, dimensional constraints and parameters",
+          "label_zh": "浩辰 CAD 2026 工程投影、尺寸约束与参数管理",
+          "label_en": "GstarCAD 2026 engineering projection, dimensional constraints and parameters",
+          "accessed": "2026-12-30",
+          "publisher": "Gstarsoft",
+          "publisher_domain": "cdn-sg-gw.gstarcad.net",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "parametric_design"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "drafting_2d"
+        ],
+        "partial": [
+          "parametric_design"
+        ]
+      }
     },
     {
       "id": "crowncad",
@@ -166,12 +211,43 @@
           "publisher_domain": "www.crowncad.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.crowncad.com/manual/en/guide/navigation.html",
+          "title": "Browser co-editing, assemblies, drawings, STEP/IGES exchange and review",
+          "label_zh": "浏览器实时共编、装配与工程图、STEP 和 IGES 交换及评审",
+          "label_en": "Browser co-editing, assemblies, drawings, STEP/IGES exchange and review",
+          "accessed": "2026-12-30",
+          "publisher": "山东华云三维科技有限公司",
+          "publisher_domain": "www.crowncad.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cloud_native",
+            "collaboration",
+            "drafting_2d",
+            "assembly_design",
+            "cad_repair_interop",
+            "product_rendering_viz"
+          ]
         }
       ],
       "international_benchmarks": [
         "onshape"
       ],
-      "kernel_id": "crowncad-dgm"
+      "kernel_id": "crowncad-dgm",
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "cloud_native",
+          "collaboration"
+        ],
+        "partial": [
+          "assembly_design",
+          "cad_repair_interop",
+          "product_rendering_viz"
+        ]
+      }
     },
     {
       "id": "caxa-cad",
@@ -217,12 +293,35 @@
           "publisher_domain": "www.caxa.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://cad.caxa.com/function2d",
+          "title": "CAXA Draft mechanical drawing and third-party application support",
+          "label_zh": "电子图板机械制图与第三方应用开发",
+          "label_en": "CAXA Draft mechanical drawing and third-party application support",
+          "accessed": "2026-12-30",
+          "publisher": "CAXA",
+          "publisher_domain": "cad.caxa.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "autocad"
       ],
-      "kernel_id": "caxa-mega-kernel"
+      "kernel_id": "caxa-mega-kernel",
+      "capabilities": {
+        "full": [
+          "drafting_2d"
+        ],
+        "partial": [
+          "ext_api"
+        ]
+      }
     },
     {
       "id": "caxa-3d",
@@ -291,8 +390,35 @@
           "publisher_domain": "www.caxa.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://cad.caxa.com/function3d",
+          "title": "Parametric solid modeling, engineering drawings and constrained assembly",
+          "label_zh": "参数化三维实体、工程制图与约束装配",
+          "label_en": "Parametric solid modeling, engineering drawings and constrained assembly",
+          "accessed": "2026-12-30",
+          "publisher": "CAXA",
+          "publisher_domain": "cad.caxa.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d",
+            "parametric_design",
+            "drafting_2d",
+            "assembly_design"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "solid_modeling_3d",
+          "parametric_design"
+        ],
+        "partial": [
+          "assembly_design"
+        ]
+      }
     },
     {
       "id": "hoteam-cad",
@@ -1645,12 +1771,36 @@
           "publisher_domain": "docs.mcneel.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.rhino3d.com/features/grasshopper/",
+          "title": "Grasshopper visual programming, parametric models and analysis plug-ins in Rhino",
+          "label_zh": "Rhino 内的 Grasshopper 图形编程、参数化模型与分析插件",
+          "label_en": "Grasshopper visual programming, parametric models and analysis plug-ins in Rhino",
+          "accessed": "2026-12-30",
+          "publisher": "McNeel",
+          "publisher_domain": "www.rhino3d.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "visual_programming",
+            "parametric_design",
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "dynamo",
         "geometry-nodes"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "parametric_design",
+          "visual_programming",
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "marionette",
@@ -1924,12 +2074,34 @@
           "publisher_domain": "developer.rhino3d.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://developer.rhino3d.com/guides/rhinopython/what-is-rhinopython/",
+          "title": "Python scripts, custom commands and RhinoCommon access in Rhino",
+          "label_zh": "Rhino 内的 Python 脚本、自定义命令与 RhinoCommon 接口",
+          "label_en": "Python scripts, custom commands and RhinoCommon access in Rhino",
+          "accessed": "2026-12-30",
+          "publisher": "McNeel",
+          "publisher_domain": "developer.rhino3d.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "cad_as_code",
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "pyrevit",
         "nx-open"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "cad_as_code",
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "designscript",
@@ -2409,12 +2581,32 @@
           "publisher_domain": "www.zwsoft.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.zwsoft.com/support/zwcad-devdoc",
+          "title": "ZRX.NET application extensions with C# and VB.NET",
+          "label_zh": "ZRX.NET 扩展接口与 C#、VB.NET 开发支持",
+          "label_en": "ZRX.NET application extensions with C# and VB.NET",
+          "accessed": "2026-12-30",
+          "publisher": "www.zwsoft.com",
+          "publisher_domain": "www.zwsoft.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "ext_api"
+          ]
         }
       ],
       "international_benchmarks": [
         "autocad",
         "revit-api"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "ext_api"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "freecad-python-api",
@@ -2739,12 +2931,66 @@
           "publisher_domain": "docs.mcneel.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.rhino3d.com/en/features/",
+          "title": "Rhino drafting, solids, surfaces, meshes, rendering, SDK and scripting, file interchange and scan data",
+          "label_zh": "Rhino 的制图、实体、曲面、网格、渲染、SDK 与脚本、文件交换和扫描数据处理",
+          "label_en": "Rhino drafting, solids, surfaces, meshes, rendering, SDK and scripting, file interchange and scan data",
+          "accessed": "2026-12-30",
+          "publisher": "McNeel",
+          "publisher_domain": "www.rhino3d.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "solid_modeling_3d",
+            "surface_modeling",
+            "polygon_mesh_dcc",
+            "product_rendering_viz",
+            "ext_api",
+            "cad_as_code",
+            "cad_repair_interop",
+            "reverse_engineering"
+          ]
+        },
+        {
+          "url": "https://www.rhino3d.com/for/architecture/",
+          "title": "Parametric geometry and visual programming with Grasshopper in Rhino",
+          "label_zh": "通过内置 Grasshopper 创建参数化模型和可视化程序",
+          "label_en": "Parametric geometry and visual programming with Grasshopper in Rhino",
+          "accessed": "2026-12-30",
+          "publisher": "McNeel",
+          "publisher_domain": "www.rhino3d.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "parametric_design",
+            "visual_programming"
+          ]
         }
       ],
       "international_benchmarks": [
         "solidworks",
         "catia"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "solid_modeling_3d",
+          "surface_modeling",
+          "parametric_design",
+          "visual_programming",
+          "cad_as_code",
+          "product_rendering_viz",
+          "polygon_mesh_dcc",
+          "ext_api"
+        ],
+        "partial": [
+          "cad_repair_interop",
+          "reverse_engineering"
+        ]
+      }
     },
     {
       "id": "ironcad",
@@ -3169,13 +3415,56 @@
           "publisher_domain": "www.zwsoft.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.zwsoft.com/product/zw3d",
+          "title": "Parametric modeling, surfaces, large assemblies, drawings and 2–5 axis machining",
+          "label_zh": "参数化建模、曲面编辑、大型装配、工程图与 2–5 轴加工",
+          "label_en": "Parametric modeling, surfaces, large assemblies, drawings and 2–5 axis machining",
+          "accessed": "2026-12-30",
+          "publisher": "ZWSOFT",
+          "publisher_domain": "www.zwsoft.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "drafting_2d",
+            "surface_modeling",
+            "assembly_design",
+            "parametric_design",
+            "cam_milling_cnc"
+          ]
+        },
+        {
+          "url": "https://www.zwsoft.com/user-guide/compare-zw3d-versions",
+          "title": "Hybrid solid and surface modeling from the Standard edition",
+          "label_zh": "标准版起的实体和曲面混合建模",
+          "label_en": "Hybrid solid and surface modeling from the Standard edition",
+          "accessed": "2026-12-30",
+          "publisher": "ZWSOFT",
+          "publisher_domain": "www.zwsoft.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "solid_modeling_3d"
+          ]
         }
       ],
       "international_benchmarks": [
         "solidworks",
         "siemens-nx"
       ],
-      "listed_ticker": "300624.SZ"
+      "listed_ticker": "300624.SZ",
+      "capabilities": {
+        "full": [
+          "drafting_2d",
+          "solid_modeling_3d",
+          "surface_modeling",
+          "assembly_design",
+          "parametric_design",
+          "cam_milling_cnc"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "newdim-tiangong-cad",

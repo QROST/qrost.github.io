@@ -44,6 +44,20 @@
           "publisher_domain": "www.empyrean.com.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.empyrean.com.cn/f/image/20200313/1584097019414685.pdf#page=1",
+          "title": "Aether schematics, layout editing and simulation for analog and mixed-signal ICs",
+          "label_zh": "Aether 模拟和混合信号 IC 的原理图、版图编辑与仿真环境",
+          "label_en": "Aether schematics, layout editing and simulation for analog and mixed-signal ICs",
+          "accessed": "2026-12-30",
+          "publisher": "华大九天",
+          "publisher_domain": "www.empyrean.com.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "analog_ic_design"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -60,7 +74,13 @@
           "source_publisher_ownership": "external",
           "source_support_scope": "candidate_lead"
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "analog_ic_design"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "empyrean-digital",
@@ -338,11 +358,31 @@
           "publisher_domain": "www.s2ceda.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.s2ceda.com/product-prototyping-ls",
+          "title": "Logic System FPGA prototyping, partitioning and debugging",
+          "label_zh": "芯神瞳逻辑系统 FPGA 原型搭建、分割与调试",
+          "label_en": "Logic System FPGA prototyping, partitioning and debugging",
+          "accessed": "2026-12-30",
+          "publisher": "思尔芯 S2C",
+          "publisher_domain": "www.s2ceda.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "physical_prototyping"
+          ]
         }
       ],
       "international_benchmarks": [
         "synopsys-haps"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "physical_prototyping"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "fangxing-simulation",
@@ -434,6 +474,20 @@
           "publisher_domain": "lceda.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://prodocs.lceda.cn/cn/pcb/route-routing-mode/index.html",
+          "title": "PCB routing modes in the professional edition",
+          "label_zh": "嘉立创 EDA 专业版 PCB 交互布线与模式切换",
+          "label_en": "PCB routing modes in the professional edition",
+          "accessed": "2026-12-30",
+          "publisher": "嘉立创EDA",
+          "publisher_domain": "prodocs.lceda.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "pcb_layout_design"
+          ]
         }
       ],
       "international_benchmarks": [
@@ -449,7 +503,13 @@
           "source_publisher_ownership": "external",
           "source_support_scope": "candidate_lead"
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "pcb_layout_design"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "orcafoundry-pdk",
@@ -680,8 +740,28 @@
           "publisher_domain": "eda.sw.siemens.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.siemens.com/en-us/products/ic/calibre-design/physical-verification/",
+          "title": "Calibre nmDRC physical design rules and layout signoff",
+          "label_zh": "Calibre nmDRC 物理设计规则检查与版图签核",
+          "label_en": "Calibre nmDRC physical design rules and layout signoff",
+          "accessed": "2026-12-30",
+          "publisher": "Siemens",
+          "publisher_domain": "www.siemens.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "ic_physical_signoff"
+          ]
         }
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "ic_physical_signoff"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "keysight-ads",
@@ -914,11 +994,31 @@
           "publisher_domain": "www.ansys.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://ansys.synopsys.com/products/electronics/ansys-hfss",
+          "title": "HFSS electromagnetic simulation of antennas and interference",
+          "label_zh": "HFSS 天线电磁场与电磁干扰仿真",
+          "label_en": "HFSS electromagnetic simulation of antennas and interference",
+          "accessed": "2026-12-30",
+          "publisher": "Ansys",
+          "publisher_domain": "ansys.synopsys.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "electromagnetics"
+          ]
         }
       ],
       "international_benchmarks": [
         "keysight-ads"
-      ]
+      ],
+      "capabilities": {
+        "full": [
+          "electromagnetics"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "cadence-allegro",
@@ -1460,12 +1560,32 @@
           "publisher_domain": "en.wikipedia.org",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+          "title": "KiCad 9 footprint placement, routing and schematic exchange",
+          "label_zh": "KiCad 9 封装放置、走线与原理图联动",
+          "label_en": "KiCad 9 footprint placement, routing and schematic exchange",
+          "accessed": "2026-12-30",
+          "publisher": "KiCad",
+          "publisher_domain": "docs.kicad.org",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "pcb_layout_design"
+          ]
         }
       ],
       "international_benchmarks": [
         "altium-designer"
       ],
-      "kernel_id": "open-cascade"
+      "kernel_id": "open-cascade",
+      "capabilities": {
+        "full": [
+          "pcb_layout_design"
+        ],
+        "partial": []
+      }
     },
     {
       "id": "orcad-capture",
@@ -1760,12 +1880,32 @@
           "publisher_domain": "www.empyrean.com.cn",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.empyrean.com.cn/f/image/20200313/1584096340807957.pdf#page=2",
+          "title": "ALPS parallel SPICE simulation at device level",
+          "label_zh": "ALPS 器件级并行 SPICE 仿真",
+          "label_en": "ALPS parallel SPICE simulation at device level",
+          "accessed": "2026-12-30",
+          "publisher": "华大九天",
+          "publisher_domain": "www.empyrean.com.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "analog_ic_design"
+          ]
         }
       ],
       "international_benchmarks": [
         "primarius-device"
       ],
-      "listed_ticker": "301269.SZ"
+      "listed_ticker": "301269.SZ",
+      "capabilities": {
+        "full": [],
+        "partial": [
+          "analog_ic_design"
+        ]
+      }
     },
     {
       "id": "empyrean-qualib",
@@ -1860,12 +2000,32 @@
           "publisher_domain": "www.primarius-tech.com",
           "publisher_ownership": "external",
           "support_scope": "entity_identity"
+        },
+        {
+          "url": "https://www.primarius-tech.com/uploads/20230307/EN_NanoSpice.pdf#page=1",
+          "title": "NanoSpice post-layout analog SPICE simulation",
+          "label_zh": "NanoSpice 模拟电路版图后 SPICE 仿真",
+          "label_en": "NanoSpice post-layout analog SPICE simulation",
+          "accessed": "2026-12-30",
+          "publisher": "Primarius",
+          "publisher_domain": "www.primarius-tech.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence",
+          "capability_keys": [
+            "analog_ic_design"
+          ]
         }
       ],
       "international_benchmarks": [
         "empyrean-alps"
       ],
-      "listed_ticker": "688206.SH"
+      "listed_ticker": "688206.SH",
+      "capabilities": {
+        "full": [],
+        "partial": [
+          "analog_ic_design"
+        ]
+      }
     },
     {
       "id": "primarius-extraction",

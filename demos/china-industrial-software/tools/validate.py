@@ -9,6 +9,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from audit_capabilities import VALID_KEYS as CAPABILITY_KEYS
 from provenance import registry_contract_issues, source_contract_issues, source_url_contract_issues
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,11 +84,13 @@ def strict_object_issues(value: object, definition: str, ctx: str) -> list[str]:
     return [f"{ctx}: unexpected fields {unknown}"] if unknown else []
 
 
-def validate_source(src: dict, ctx: str, expected_scope: str) -> list[str]:
+def validate_source(src: dict, ctx: str, expected_scope: str, *, capability: bool = False) -> list[str]:
     issues = strict_object_issues(src, "source", ctx)
     issues.extend(source_contract_issues(src, ctx, expected_scope=expected_scope))
     if not isinstance(src, dict):
         return issues
+    if not capability and "capability_keys" in src:
+        issues.append(f"{ctx}: capability_keys belong to product feature evidence only")
     acc = src.get("accessed")
     if acc and not DATE_RE.match(str(acc)):
         issues.append(f"{ctx}: invalid accessed date {acc!r}")
@@ -120,12 +123,35 @@ def validate_product(p: dict, ctx: str, kernel_ids: set[str] | None = None) -> l
     conf = p.get("confidence")
     if conf is not None and not (0 <= float(conf) <= 1):
         issues.append(f"{ctx}: confidence out of range")
-    sources = p.get("sources") or []
-    if not sources:
+    sources = p.get("sources")
+    evidenced = set()
+    if not isinstance(sources, list) or not sources:
         issues.append(f"{ctx}: sources required")
     else:
-        for i, s in enumerate(sources):
-            issues.extend(validate_source(s, f"{ctx}.sources[{i}]", "entity_identity"))
+        identity_urls = {
+            s.get("url") for s in sources if isinstance(s, dict)
+            and s.get("support_scope") == "entity_identity" and isinstance(s.get("url"), str)
+        }
+        if not identity_urls:
+            issues.append(f"{ctx}: product identity source required")
+        for i, source in enumerate(sources):
+            label = f"{ctx}.sources[{i}]"
+            if not isinstance(source, dict) or "capability_keys" not in source:
+                issues.extend(validate_source(source, label, "entity_identity"))
+                continue
+            issues.extend(validate_source(source, label, "claim_evidence", capability=True))
+            if isinstance(source.get("url"), str) and source["url"] in identity_urls:
+                issues.append(f"{label}: capability evidence repeats an identity URL")
+            for field in ("accessed", "label_zh", "label_en"):
+                if not isinstance(source.get(field), str) or not source[field].strip():
+                    issues.append(f"{label}: capability evidence requires {field}")
+            keys = source["capability_keys"]
+            if (not isinstance(keys, list) or not keys
+                    or any(not isinstance(k, str) or k not in CAPABILITY_KEYS for k in keys)
+                    or len(set(keys)) != len(keys)):
+                issues.append(f"{label}: expected unique valid capability_keys")
+            else:
+                evidenced.update(keys)
     if conf is not None and float(conf) > 0.3 and not sources:
         issues.append(f"{ctx}: confidence>0.3 requires sources")
     for arr in ("strengths_zh", "strengths_en", "limitations_zh", "limitations_en", "industries"):
@@ -158,6 +184,7 @@ def validate_product(p: dict, ctx: str, kernel_ids: set[str] | None = None) -> l
                 expected_scope="candidate_lead",
             ))
     capabilities = p.get("capabilities")
+    recorded = set()
     if capabilities is not None:
         if not isinstance(capabilities, dict):
             issues.append(f"{ctx}: capabilities must be an object")
@@ -169,6 +196,14 @@ def validate_product(p: dict, ctx: str, kernel_ids: set[str] | None = None) -> l
                 values = capabilities.get(field)
                 if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
                     issues.append(f"{ctx}: capabilities.{field} must be an array of strings")
+                    continue
+                if not set(values) <= CAPABILITY_KEYS or set(values) & recorded or len(set(values)) != len(values):
+                    issues.append(f"{ctx}: unknown or repeated capabilities.{field} key")
+                recorded.update(values)
+    # Legacy entries can be recorded without feature-level evidence. When present,
+    # that evidence must account for every recorded key and no unlisted ones.
+    if evidenced and evidenced != recorded:
+        issues.append(f"{ctx}: capability evidence does not match the recorded keys")
     return issues
 
 

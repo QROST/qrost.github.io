@@ -352,7 +352,8 @@
   }
 
   function sourceLink(s, fallback) {
-    const label = s.title || fallback || s.url;
+    const detail = s.capability_keys?.length && (I18N().isEn() ? s.label_en : s.label_zh);
+    const label = detail || s.title || fallback || s.url;
     const publisher = s.publisher || s.publisher_domain || '';
     return `<a href="${s.url}" class="text-link underline" target="_blank" rel="noopener">${label}</a>`
       + `<span class="source-authority">${publisher} · ${sourceScopeLabel(s.support_scope)}</span>`;
@@ -849,12 +850,19 @@
     let fullCount = 0;
     let partialCount = 0;
     caps.forEach((c) => { const s = MATRIX.evaluateCapability(p, c.key); if (s === 'full') fullCount++; else if (s === 'partial') partialCount++; });
-    let html = `<p class="atlas-note">${t(p.capabilities ? 'capRecorded' : 'capInference')}</p>
+    const references = (p.sources || []).filter(s => s.capability_keys?.length);
+    const note = references.length ? 'capDocumented' : p.capabilities ? 'capRecorded' : 'capInference';
+    let html = `<p class="atlas-note">${t(note)}</p>
       <div class="flex flex-wrap items-center gap-4 mb-4 text-xs">
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ${t('capStatusFull')}: <strong>${fullCount}</strong></span>
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span> ${t('capStatusPartial')}: <strong>${partialCount}</strong></span>
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-200"></span> ${t('capStatusNone')}: <strong>${caps.length - fullCount - partialCount}</strong></span>
     </div>`;
+    if (references.length) {
+      const links = references.map(s =>
+        `<li>${sourceLink(s, s.title)} · ${s.accessed}</li>`).join('');
+      html += `<ul class="list-disc pl-5 text-sm mb-4" data-capability-sources>${links}</ul>`;
+    }
     capDomains().forEach((dom) => {
       const domLabel = isEn ? dom.en : dom.zh;
       const pills = dom.keys.map((key) => {
