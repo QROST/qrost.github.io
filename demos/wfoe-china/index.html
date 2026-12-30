@@ -52,7 +52,7 @@
     <script async id="wfoe-charts" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="assets/css/china-business.css?v=9ee02b3bd561">
+    <link rel="stylesheet" href="assets/css/china-business.css?v=fea38fdaa354">
 </head>
 
 <body class="antialiased scroll-smooth">
@@ -529,7 +529,10 @@
                     <h3><span data-i18n="chart.compare">Compare cities</span> <span id="macro-title-role"></span></h3>
                     <p class="caption"><span id="macro-cost-label"></span> · <span id="hc-display"></span> <span data-i18n="dash.macro_emp_suffix">staff</span></p>
                     <div class="chart-container-tall"><canvas id="barChartAllCities" aria-hidden="true"></canvas></div>
-                    <div id="macro-data-fallback" class="hidden"></div>
+                    <details id="city-budget-table">
+                        <summary data-i18n="chart.city_totals">Annual budget by city</summary>
+                        <div id="macro-data-fallback"></div>
+                    </details>
                 </div>
             </div>
         </section>
@@ -576,7 +579,7 @@
 
     <script src="assets/js/i18n-china-business.js?v=d5f99da492f7"></script>
     <script src="assets/js/steps-render.js?v=358329847939"></script>
-    <script src="assets/js/china-business.js?v=30eefa9f32e0"></script>
+    <script src="assets/js/china-business.js?v=c81d67d3262a"></script>
 </body>
 
 </html>

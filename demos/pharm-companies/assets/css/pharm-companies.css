@@ -89,6 +89,9 @@ body { color: var(--text); font-family: system-ui, "PingFang SC", "Microsoft YaH
 }
 .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .btn-ghost:disabled { opacity: .45; cursor: default; }
+#company-compare-toggle:disabled { max-width: 100%; white-space: normal; opacity: 1; color: var(--text-muted); }
+#compare-body .data-table th, #compare-body .data-table tr { cursor: auto; }
+#compare-body .data-table th[scope="row"] { position: sticky; left: 0; top: auto; }
 .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .compare-badge {
   position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px;

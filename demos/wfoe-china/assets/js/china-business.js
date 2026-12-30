@@ -331,6 +331,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     legend: {
                         display: true,
                         position: 'top',
+                        // The budget controls determine which amounts make up each total.
+                        onClick() {},
                         labels: {
                             filter: function (legendItem) {
                                 if (legendItem.datasetIndex === 2 && !state.includeOverhead) return false;
@@ -565,15 +567,17 @@ document.addEventListener('DOMContentLoaded', () => {
         byId('micro-desc-text').textContent = description;
 
         window.ChinaBizSteps?.refresh(effectiveExchangeRate());
-        // All numeric/text UI is rendered before the optional Chart.js layer.
-        updateOptionalCharts(sortedCityKeys, {
+        updateOptionalCharts({
             labels: labels,
             data: [baseData, contribData, overheadData],
             colors: [baseColors, contribColors, overheadColors]
         }, { labels: donutLabels, data: donutData, colors: donutColors });
+        // The same city totals stay available to keyboards and in print, even with charts.
+        renderCityTotals(sortedCityKeys);
     }
 
     function showChartFallback() {
+        byId('city-budget-table').open = true;
         [barChart, doughnutChart].forEach(function (chart) {
             try { if (chart) chart.destroy(); } catch (e) { /* already unusable */ }
         });
@@ -597,13 +601,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    function renderChartFallback(sortedCityKeys) {
+    function renderCityTotals(sortedCityKeys) {
         document.querySelectorAll('[data-chart-unavailable]').forEach(function (note) {
             note.textContent = tr('chart.cdn_unavailable', 'Charts unavailable. Use the figures below or select a city.');
         });
         const table = byId('macro-data-fallback');
         const focus = table.querySelector('button:focus')?.dataset.selectCity;
-        table.classList.remove('hidden');
         const max = Math.max(...sortedCityKeys.map(key => getCostData(key, state.role).total));
         let rows = '';
         sortedCityKeys.forEach(function (key) {
@@ -619,7 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (focus) table.querySelector('[data-select-city="' + focus + '"]')?.focus({ preventScroll: true });
     }
 
-    function updateOptionalCharts(sortedCityKeys, bars, donut) {
+    function updateOptionalCharts(bars, donut) {
         if (barChart && doughnutChart) {
             try {
                 const datasetLabels = [tr('chart.base', 'Annual Base Salary'),
@@ -635,12 +638,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 doughnutChart.data.datasets[0].data = donut.data;
                 doughnutChart.data.datasets[0].backgroundColor = donut.colors;
                 doughnutChart.update();
-                return;
             } catch (e) {
                 showChartFallback();
             }
         }
-        renderChartFallback(sortedCityKeys);
     }
 
 
@@ -936,7 +937,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 canvas.parentNode.style.removeProperty('height');
                 canvas.parentNode.style.removeProperty('min-height');
             }
-            byId('macro-data-fallback').classList.add('hidden');
+            const table = byId('city-budget-table');
+            // A delayed chart load must not hide the currently focused city.
+            if (!table.contains(document.activeElement)) table.open = false;
             initCharts();
             applyChartTheme();
         } catch (e) {

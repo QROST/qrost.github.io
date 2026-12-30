@@ -42,11 +42,11 @@ test('deferred Near me results respect Reset, manual sorting and newer requests'
     alerts.push(dialog.message());
     await dialog.dismiss();
   });
-  const reply = (index, succeeded) => page.evaluate(({ index, succeeded }) => {
+  const reply = (index, succeeded, code = 1) => page.evaluate(({ index, succeeded, code }) => {
     const request = window.shelterLocationRequests[index];
     if (succeeded) request.success({ coords: { latitude: 0, longitude: index } });
-    else request.failure({ code: 1 });
-  }, { index, succeeded });
+    else request.failure({ code });
+  }, { index, succeeded, code });
 
   await page.goto(destination);
   await expect(page.locator('.cat-card')).toHaveCount(48);
@@ -68,6 +68,7 @@ test('deferred Near me results respect Reset, manual sorting and newer requests'
   await reply(1, false);
   expect(alerts).toEqual([]);
   await expect(near).toHaveText('…');
+  await expect(near).toHaveAccessibleName('正在定位');
 
   await sort.selectOption('name');
   await reply(2, true);
@@ -87,8 +88,16 @@ test('deferred Near me results respect Reset, manual sorting and newer requests'
   await near.click(); // 5
   await reply(5, false);
   expect(alerts).toEqual(['Location permission denied.']);
+  await near.click(); // 6
+  await reply(6, false, 2);
+  expect(alerts.at(-1)).toContain('Location unavailable');
+  await near.click(); // 7
+  await page.locator('#lang-toggle').click();
+  await reply(7, false, 3);
+  expect(alerts.at(-1)).toContain('定位超时');
+  await expect(near).toHaveAttribute('aria-busy', 'false');
   await expect(sort).toHaveValue('newest');
-  await expect(near).toHaveText('Near me');
+  await expect(near).toHaveAccessibleName('离我最近');
 });
 
 test('required header failure is recoverable without reloading the page', async ({ page }) => {

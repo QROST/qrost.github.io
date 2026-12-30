@@ -54,5 +54,17 @@ test('architecture-history catalog starts each page at the first record', async 
   expect(await table.evaluate(node => node.scrollTop)).toBe(0);
   await expect(previous).toBeDisabled();
   await expect(status).toContainText('1–100');
+
+  await records.first().press('Enter');
+  const detail = page.locator('#detail-modal');
+  await expect(detail).toBeVisible();
+  for (const keys of ['Control+k', 'Meta+k']) {
+    await page.keyboard.press(keys);
+    expect(await detail.evaluate(node => node.contains(document.activeElement))).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(records.first()).toBeFocused();
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#catalog-search')).toBeFocused();
   expect(errors).toEqual([]);
 });

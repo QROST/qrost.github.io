@@ -102,7 +102,9 @@
       fxRateTime: '汇率时间', fxUndated: '参考日期未提供', fxPending: '正在获取汇率',
       flagship: '旗舰药物', pipeline: '在研管线', sources: '来源', parent: '母公司', subsidiary: '子公司',
       vsIncumbent: '替代/赶超对象', before: '此前差距', achievement: '突破', stillMissing: '仍待补足',
-      confidence: '置信度', blockbuster: '重磅药', addCompare: '+对比', inCompare: '已加入',
+      confidence: '置信度', blockbuster: '重磅药', addCompare: '加入对比', removeCompare: '移出对比',
+      compareEmpty: '在企业详情中选择「加入对比」，最多可选 4 家企业。',
+      comparePick: '选择企业', compareFull: '已选满 4 家，请先移出一家',
       ph_preclinical: '临床前', ph_ph1: 'I期', ph_ph2: 'II期', ph_ph3: 'III期', ph_filed: '已申报', ph_approved: '已获批', ph_crl: '美国未批准', ph_withdrawn: '撤销或终止'
     },
     en: {
@@ -201,7 +203,9 @@
       fxRateTime: 'Rate timestamp', fxUndated: 'Reference date not supplied', fxPending: 'Fetching exchange rates',
       flagship: 'Flagship drugs', pipeline: 'Pipeline', sources: 'Sources', parent: 'Parent', subsidiary: 'Subsidiary',
       vsIncumbent: 'Displaces / catches', before: 'Prior gap', achievement: 'Achievement', stillMissing: 'Still missing',
-      confidence: 'Confidence', blockbuster: 'Blockbuster', addCompare: '+ compare', inCompare: 'added',
+      confidence: 'Confidence', blockbuster: 'Blockbuster', addCompare: 'Add to comparison', removeCompare: 'Remove from comparison',
+      compareEmpty: 'Open a company and select “Add to comparison”. Choose up to four companies.',
+      comparePick: 'Choose a company', compareFull: 'Four selected. Remove one to add another.',
       ph_preclinical: 'Preclinical', ph_ph1: 'Ph 1', ph_ph2: 'Ph 2', ph_ph3: 'Ph 3', ph_filed: 'Filed', ph_approved: 'Approved', ph_crl: 'US CRL', ph_withdrawn: 'Withdrawn / ended'
     }
   };

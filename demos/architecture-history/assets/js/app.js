@@ -1607,6 +1607,7 @@
     document.addEventListener('keydown', function (event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        if (!$('#detail-modal').classList.contains('hidden')) return;
         $('#catalog-search').focus();
       }
     });

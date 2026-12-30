@@ -152,8 +152,17 @@ test('wfoe-china: Chart constructor failure and offline FX preserve fallback tot
 test('wfoe-china: Chart updates match itemized totals; a later rendering failure switches to the numeric table', async ({ page }) => {
   const { pageErrors } = await openDashboard(page, { charts: 'mock', rate: 7.2 });
   await expect(page.locator('#fx-status-chip')).toHaveText('Reference rate');
-  await expect(page.locator('#macro-data-fallback')).toBeHidden();
+  const table = page.locator('#macro-data-fallback');
+  const toggle = page.locator('#city-budget-table summary');
+  await expect(table).toBeHidden();
   await expect(page.locator('[data-chart-unavailable]')).toHaveCount(0);
+  await toggle.press('Enter');
+  await expect(table.locator('tbody tr')).toHaveCount(24);
+  const beijing = table.locator('[data-select-city="beijing"]');
+  await beijing.press('Enter');
+  await expect(beijing).toBeFocused();
+  await expect(beijing).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#micro-title-city')).toHaveText('Beijing');
   await page.locator('#btn-overhead-include').click();
   await page.locator('#headcount-input').fill('7');
   // Independent view agreement across every currently offered city catches
@@ -166,11 +175,13 @@ test('wfoe-china: Chart updates match itemized totals; a later rendering failure
       const cityName = document.getElementById('micro-title-city').textContent;
       const i = bar.data.labels.indexOf(cityName);
       return {
+        table: document.querySelector('#macro-data-fallback [aria-pressed="true"]').closest('tr').cells[1].textContent.replace(/\D/g, ''),
         bar: bar.data.datasets.reduce((sum, dataset) => sum + dataset.data[i], 0),
         donut: donut.data.datasets[0].data.reduce((sum, amount) => sum + amount, 0),
         detail: document.querySelector('#micro-detail-list > div:last-child').textContent.replace(/\D/g, ''),
       };
     });
+    expect(Number(values.table), city).toBe(values.bar);
     expect(values.donut, city).toBe(values.bar);
     expect(Number(values.detail), city).toBe(values.bar);
   }
@@ -178,6 +189,8 @@ test('wfoe-china: Chart updates match itemized totals; a later rendering failure
   await page.locator('#headcount-input').fill('1');
   expect(await page.evaluate(() => window.__chartMocks[0].data.labels)).toEqual(sevenOrder);
 
+  await toggle.press('Enter');
+  await expect(table).toBeHidden();
   await page.evaluate(() => { window.__throwChartUpdates = true; });
   await page.locator('#btn-rmb').click();
   await expect(page.locator('[data-chart-unavailable]')).toHaveCount(2);
@@ -292,9 +305,12 @@ test('wfoe-china: accessible navigation, FX details and print restoration', asyn
   await expect(page.locator('#fx-info-tooltip')).toBeVisible();
   await page.locator('#fx-info-trigger').press('Escape');
   await expect(page.locator('#fx-info-tooltip')).toBeHidden();
+  const opened = () => page.locator('details[open]').evaluateAll(nodes => nodes.map(n => n.id));
+  const before = await opened();
+  expect(before).toEqual(expect.arrayContaining(['capital', 'wfoe-s08', 'city-budget-table']));
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   await expect(page.locator('details:not([open])')).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-  await expect(page.locator('details[open]')).toHaveCount(2);
+  expect(await opened()).toEqual(before);
   expect(pageErrors).toEqual([]);
 });

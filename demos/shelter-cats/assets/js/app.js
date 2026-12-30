@@ -405,10 +405,11 @@
     var btn = $('btn-near');
     btn.textContent = nearMeRequest ? '…' : (state.me ? '📍 ' : '') + I18N.t('nearMe');
     btn.classList.toggle('active', !!state.me);
+    btn.setAttribute('aria-label', I18N.t(nearMeRequest ? 'locationPending' : 'nearMe'));
     btn.setAttribute('aria-busy', String(!!nearMeRequest));
   }
   function nearMe() {
-    if (!navigator.geolocation) { alert(I18N.isEn() ? 'Geolocation not available' : '无法获取定位'); return; }
+    if (!navigator.geolocation) { alert(I18N.t('locationUnavailable')); return; }
     // getCurrentPosition 无法取消；只有当前请求的回调可以生效。
     var request = {};
     nearMeRequest = request;
@@ -421,11 +422,12 @@
       renderNearMeButton();
       buildFilters(); renderMap(); renderGrid();
       try { if (MAP) MAP.focus(state.me.lng, state.me.lat, 3); } catch (_) {}
-    }, function () {
+    }, function (error) {
       if (nearMeRequest !== request) return;
       nearMeRequest = null;
       renderNearMeButton();
-      alert(I18N.isEn() ? 'Location permission denied.' : '定位权限被拒绝。');
+      var code = error && error.code;
+      alert(I18N.t(code === 1 ? 'locationDenied' : code === 3 ? 'locationTimeout' : 'locationUnavailable'));
     }, { timeout: 10000 });
   }
 

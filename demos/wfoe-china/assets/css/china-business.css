@@ -272,6 +272,7 @@ input[aria-invalid] { border-color: var(--danger); }
 #micro-detail-list > div > span:first-child { display: flex; gap: .5rem; align-items: baseline; }
 #micro-detail-list > div > span:first-child::before { content: ''; flex: 0 0 .6rem; height: .6rem; border-radius: 50%; background: var(--slice); }
 #micro-desc-text { margin-top: .5rem; }
+#city-budget-table { margin-top: .75rem; border-top: 1px solid var(--rule); }
 #macro-data-fallback table { color: var(--ink); font-size: .85rem; }
 #macro-data-fallback tbody tr { border-top: 2px solid var(--paper); }
 #macro-data-fallback tbody th { width: 72%; font-weight: 400; }
@@ -423,5 +424,6 @@ footer p:first-child { flex: 0 0 auto; }
     .step-content::before { display: block; font-size: 1.2rem; margin-top: 1rem; font-weight: 600; }
     .path-guide, .budget-controls { display: none; }
     .budget-bar, .budget-bar * { background: #fff; color: #000 !important; }
-    details, .city-row, .sar-grid li { break-inside: avoid; }
+    details, .city-row, .sar-grid li, #macro-data-fallback tr { break-inside: avoid; }
+    #city-budget-table { break-inside: auto; }
 }

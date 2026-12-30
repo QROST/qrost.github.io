@@ -240,3 +240,59 @@ test('compare badge survives language switch and stays usable through add/clear'
   await expect(badge).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('comparison guides empty selections, explains capacity and preserves catalog sort focus', async ({ page }) => {
+  const { errors } = await openAtlas(page, { failedFx: true });
+  await waitCatalog(page);
+  await page.locator('#compare-btn').click();
+  await expect(page.locator('#compare-body')).toContainText('up to four companies');
+  await page.locator('#compare-pick').press('Enter');
+  await expect(page.locator('#cat-search')).toBeFocused();
+
+  const header = page.locator('#catalog-head [data-sort="revenue"]');
+  await header.press('Enter');
+  await expect(header).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(header).toBeFocused();
+  await expect(header.locator('..')).toHaveAttribute('aria-sort', 'descending');
+
+  const companies = page.locator('#catalog-body tr[data-company]');
+  const action = page.locator('#company-compare-toggle');
+  for (let i = 0; i < 4; i++) {
+    await companies.nth(i).press('Enter');
+    await action.press('Enter');
+    await expect(action).toHaveText('Remove from comparison');
+    await page.keyboard.press('Escape');
+  }
+  await companies.nth(4).press('Enter');
+  await expect(action).toBeDisabled();
+  await expect(action).toContainText('Four selected');
+  await page.keyboard.press('Escape');
+  await companies.first().press('Enter');
+  await action.press('Enter');
+  await expect(page.locator('#compare-badge')).toHaveText('3');
+  await expect(action).toHaveText('Add to comparison');
+  expect(errors).toEqual([]);
+});
+
+test('an open company comparison refreshes converted amounts when FX resolves', async ({ page }) => {
+  const { errors, releaseFx } = await openAtlas(page, { delayedFx: true });
+  await waitCatalog(page);
+  // Open before releasing the provider, without waiting for the optional charts.
+  const reported = await page.evaluate(() => {
+    const id = 'shanghai-pharma';
+    PHARM_APP.openCompanyModal(id);
+    document.getElementById('company-compare-toggle').click();
+    document.querySelector('[data-close-modal]').click();
+    document.getElementById('compare-btn').click();
+    document.getElementById('compare-clear').focus();
+    return PHARM_DATA.getCompany(id).revenue.value;
+  });
+  const amount = page.locator('#compare-body tbody tr').nth(2).locator('td');
+  const billions = rate => '$' + Math.round(reported / rate / 1e9) + 'B';
+  await expect(amount).toContainText(billions(7.22));
+  releaseFx();
+  await expect(amount).toContainText(billions(8));
+  await expect(page.locator('#compare-clear')).toBeFocused();
+  expect(errors).toEqual([]);
+});
