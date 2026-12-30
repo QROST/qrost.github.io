@@ -44,7 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "data" / "ref"
-UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact czd358121692@gmail.com)"
+UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact support@curiousarcs.com)"
 _SSL = ssl.create_default_context()
 
 POI_CATEGORIES = ["metro", "train", "airport", "hospital", "mall", "coast"]

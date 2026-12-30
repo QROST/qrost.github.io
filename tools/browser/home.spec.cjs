@@ -12,6 +12,32 @@ async function changeSystemTheme(page, colorScheme) {
 
 test.beforeEach(async ({ page }) => offline(page));
 
+test('首页与 PBCPlanner 双语联系入口保留正确收件人和主题', async ({ page, isMobile }) => {
+  const email = 'support@curiousarcs.com';
+  if (isMobile) await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  const home = page.locator('footer a[href^="mailto:"]');
+  await expect(home).toHaveText(email);
+  await expect(home).toHaveAttribute('href', 'mailto:' + email);
+  await page.goto('/pbcplanner/support.html#en-email');
+  await page.locator('[data-language="zh"]').click();
+  await expect(page.locator('#zh-email')).toBeVisible();
+  await expect(page.locator('.address')).toHaveText(email);
+  await expect(page.locator('.contact .button')).toHaveAttribute('href', 'mailto:' + email + '?subject=PBCPlanner%20Support');
+  await expect(page.locator('footer .end [lang="zh-Hans"]').last()).toBeVisible();
+  await expect(page.locator('footer a[href*="pebble-beach-2027"]')).toBeVisible();
+  await page.locator('footer [data-doc]:visible').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+  for (const lang of ['zh', 'en']) {
+    if (lang === 'en') await page.locator('[data-language="en"]').click();
+    const link = page.locator('#' + lang + '-contact a');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveText(email);
+    await expect(link).toHaveAttribute('href', 'mailto:' + email + '?subject=PBCPlanner%20Privacy');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('首页连续跟随系统主题并更新双语控件名称', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');

@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "data" / "ref"
 GEO_JS = ROOT / "assets" / "data" / "china-geo.js"
-UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact czd358121692@gmail.com)"
+UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact support@curiousarcs.com)"
 
 # grid + sampling parameters — align ERA5 window with enrich.py
 STEP_COARSE = 1.0

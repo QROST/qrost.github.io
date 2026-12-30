@@ -28,7 +28,7 @@ from enrich import _get  # noqa: E402
 
 DB = ROOT / "data" / "housing.db"
 CACHE = ROOT / "data" / "ref" / "hist_temp_cache.json"
-UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact czd358121692@gmail.com)"
+UA = "qrost-china-housing/1.0 (+https://qrost.github.io; contact support@curiousarcs.com)"
 ERA5_Y0, ERA5_Y1 = 1940, 2023
 
 LEVEL_DIST = "区镇/街道"

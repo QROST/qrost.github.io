@@ -17,7 +17,7 @@ DEMO = Path(__file__).resolve().parents[1]
 OUT = DEMO / "assets" / "img" / "events"
 DATA_JS = DEMO / "assets" / "js" / "data.js"
 UA = {
-    "User-Agent": "QROST-PebbleGuide/1.0 (educational static guide; contact zc@curious-arc.com)"
+    "User-Agent": "QROST-PebbleGuide/1.0 (educational static guide; contact support@curiousarcs.com)"
 }
 
 

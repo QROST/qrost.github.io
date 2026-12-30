@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import struct
 import tempfile
 import unittest
@@ -43,6 +44,35 @@ def html(canonical: str = ORIGIN, width: int = 1200, height: int = 630) -> str:
 
 
 class PublicBrandTests(unittest.TestCase):
+    def test_lab_contact_addresses_and_app_subjects(self):
+        address = "support@curiousarcs.com"
+        contact_pages = {
+            "index.html": "",
+            "demos/pebble-beach-2026/index.html": "",
+            "demos/pebble-beach-2027/index.html": "",
+            "pbcplanner/support.html": "?subject=PBCPlanner%20Support",
+            "pbcplanner/privacy.html": "?subject=PBCPlanner%20Privacy",
+        }
+        for name, subject in contact_pages.items():
+            with self.subTest(page=name):
+                source = (checker.ROOT / name).read_text(encoding="utf-8")
+                head = checker.HeadParser()
+                head.feed(source)
+                links = [href for href in head.anchors if href.lower().startswith("mailto:")]
+                self.assertTrue(links)
+                self.assertTrue(all(href == "mailto:" + address + subject for href in links))
+                self.assertIn(">" + address + "<", source)
+                # Include plain-text instructions as well as links.
+                self.assertEqual(set(re.findall(r"[\w.+-]+@curious-?arcs?\.com\b", source, re.I)), {address})
+
+        # Public data importers also identify the site to upstream providers.
+        for tool in ("china-housing/tools/enrich.py", "china-housing/tools/fetch_hist_temp_extremes.py",
+                     "china-housing/tools/fetch_lulu.py", "china-housing/tools/gridfield.py",
+                     "pebble-beach-2026/tools/fetch-event-thumbs.py"):
+            with self.subTest(tool=tool):
+                source = (checker.ROOT / "demos" / tool).read_text(encoding="utf-8")
+                self.assertIn("contact " + address + ")", source)
+
     def test_brand_resources_match_the_site_even_in_standalone_demos(self):
         root = Path(__file__).resolve().parents[1]
         pages = [root / "index.html", root / "404.html", *(root / "pbcplanner").glob("*.html"),
