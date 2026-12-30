@@ -89,7 +89,7 @@
         field('kind', t('挂牌类型', 'Available offers'), [['any', t('全部挂牌', 'Any ad')],
           ['sale', t('有售价', 'For sale')], ['rent', t('有整租', 'For rent')],
           ['both', t('租售都有', 'Both')]]) +
-        field('order', t('样本排序', 'Order listings by'), [
+        field('order', t('小区挂牌排序', 'Sort community listings'), [
           ['newest', t('最近日期优先', 'Newest first')], ['price', t('售价从低到高', 'Lowest sale price')],
           ['unit', t('售房单价从低到高', 'Lowest price/m²')], ['rent', t('月租从低到高', 'Lowest rent')],
           ['rate', t('每平米月租从低到高', 'Lowest rent/m²')]]) +

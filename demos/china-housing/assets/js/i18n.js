@@ -75,7 +75,7 @@
       baseOverlay: '连续底图',
       provCompare: '各省对比',
       secTable: "样本明细",
-      tableSort: "样本排序",
+      tableSort: "样本明细排序",
       tableProvince: "按省份或地区筛选",
       secTableDesc: "按列排序，选择小区查看报价依据。筛选条件叠加，仅影响此表和 CSV 导出。",
       showCols: '显示列',
