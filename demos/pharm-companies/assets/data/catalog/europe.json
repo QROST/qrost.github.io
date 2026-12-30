@@ -5520,11 +5520,15 @@
         "PMDA"
       ],
       "latest_annual_sales": {
-        "value": 2186000000,
+        "value": 4151316000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.globenewswire.com/news-release/2025/02/27/3033487/0/en/argenx-Reports-Full-Year-2024-Financial-Results-and-Provides-Fourth-Quarter-Business-Update.html",
-        "note_en": "FY2024 global net product sales VYVGART + VYVGART SC"
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "sales",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000032/argx-20251231.htm",
+        "note_zh": "argenx 披露的产品净销售额 · 含多种剂型",
+        "note_en": "Net product sales reported by argenx across formulations",
+        "last_verified": "2026-12-30"
       },
       "is_blockbuster": true,
       "drug_class": "originator",
@@ -5538,8 +5542,15 @@
           "url": "https://www.globenewswire.com/news-release/2025/02/27/3033487/0/en/argenx-Reports-Full-Year-2024-Financial-Results-and-Provides-Fourth-Quarter-Business-Update.html",
           "title": "argenx FY2024 Results",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000032/argx-20251231.htm",
+          "title": "argenx · FY2025 Form 20-F, net product sales",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "argenx 披露的产品净销售额 · 含多种剂型",
+      "scope_en": "Net product sales reported by argenx across formulations"
     },
     {
       "id": "jynneos-mpox-vaccine",
@@ -5716,13 +5727,7 @@
         "PMDA",
         "EMA"
       ],
-      "latest_annual_sales": {
-        "value": 230400000,
-        "currency": "SEK",
-        "year": 2024,
-        "source_url": "https://www.bioarctic.com/en/interim-report-for-the-period-october-december-2024/",
-        "note_en": "BioArctic FY2024 Leqembi royalties SEK 230.4M; Eisai/BMS commercialize globally"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": false,
       "drug_class": "originator",
       "target_mechanism_zh": "靶向淀粉样蛋白原纤维的人源化IgG1单克隆抗体，清除大脑中聚集的Aβ斑块",
@@ -5735,8 +5740,26 @@
           "url": "https://www.bioarctic.com/en/interim-report-for-the-period-october-december-2024/",
           "title": "BioArctic Q4 2024 Interim Report",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.bioarctic.com/files/Main/9978/4337913/bioarctic-annual-and-sustainability-report-2025.pdf#page=66",
+          "title": "BioArctic · annual and sustainability report 2025, royalties",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "BioArctic 收取的特许权使用费 · 与卫材销售额不可相加",
+      "scope_en": "Royalties earned by BioArctic · do not add to Eisai sales",
+      "reported_annual_amount": {
+        "value": 502600000,
+        "currency": "SEK",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "royalties",
+        "source_url": "https://www.bioarctic.com/files/Main/9978/4337913/bioarctic-annual-and-sustainability-report-2025.pdf#page=66",
+        "note_zh": "BioArctic 收取的特许权使用费 · 与卫材销售额不可相加",
+        "note_en": "Royalties earned by BioArctic · do not add to Eisai sales",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "buvidal-buprenorphine-depot",
@@ -9396,11 +9419,15 @@
         "PMDA"
       ],
       "latest_annual_sales": {
-        "value": 13072000000,
+        "value": 15714000000,
         "currency": "EUR",
-        "year": 2024,
-        "source_url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-01-30-06-30-00-3017713-en.pdf",
-        "note_en": "FY2024 €13.07B; +23.1%; co-promoted with Regeneron"
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "sales",
+        "source_url": "https://www.sanofi.com/assets/dotcom/content-app/publications/annual-report-on-form-20-f/2025-01-01-form-20-f-2025-en.pdf#page=80",
+        "note_zh": "赛诺菲全球净销售额 · 与再生元披露的美元金额为同一笔",
+        "note_en": "Sanofi global net sales · also reported by Regeneron in USD",
+        "last_verified": "2026-12-30"
       },
       "is_blockbuster": true,
       "drug_class": "originator",
@@ -9414,8 +9441,15 @@
           "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-01-30-06-30-00-3017713-en.pdf",
           "title": "Sanofi FY2024 Results Press Release",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sanofi.com/assets/dotcom/content-app/publications/annual-report-on-form-20-f/2025-01-01-form-20-f-2025-en.pdf#page=80",
+          "title": "Sanofi · FY2025 Form 20-F, Dupixent sales",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "赛诺菲全球净销售额 · 与再生元披露的美元金额为同一笔",
+      "scope_en": "Sanofi global net sales · also reported by Regeneron in USD"
     },
     {
       "id": "xarelto",

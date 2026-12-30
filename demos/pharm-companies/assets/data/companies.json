@@ -9946,11 +9946,21 @@
       "therapeutic_focus": [
         "neuroscience"
       ],
-      "description_zh": "发明全球首个阿尔茨海默病进展减缓药物lecanemab（Leqembi®）的瑞典生物技术公司，与卫材/百时美施贵宝达成重大战略合作。",
-      "description_en": "Inventor of lecanemab (Leqembi®) — the first therapy proven to slow Alzheimer's progression; royalty income from Eisai; BMS deal ($100M upfront + $1.25B milestones) for pyroglu Abeta program.",
+      "description_zh": "瑞典生物技术企业，参与研发阿尔茨海默病药物仑卡奈单抗（Leqembi）。该产品由卫材与百健合作开发和商业化，BioArctic 按销售额取得特许权使用费。",
+      "description_en": "BioArctic is a Swedish biotechnology company involved in the development of lecanemab (Leqembi). Eisai and Biogen collaborate on development and commercialisation. BioArctic receives royalties on sales.",
       "confidence": 0.9,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.bioarctic.com/files/Main/9978/4337913/bioarctic-annual-and-sustainability-report-2025.pdf#page=66",
+          "title": "BioArctic · annual and sustainability report 2025, royalties",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+          "title": "Biogen · FY2025 Form 10-K, Alzheimer’s collaboration revenue",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.bioarctic.com/en/interim-report-for-the-period-october-december-2024/",
           "title": "BioArctic Q4 2024 Interim Report",
@@ -9959,7 +9969,8 @@
       ],
       "tier": "roster",
       "exchange": "Nasdaq-Stockholm",
-      "sub_sector": "neurodegeneration, Alzheimer's disease"
+      "sub_sector": "neurodegeneration, Alzheimer's disease",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "evotec",
@@ -20209,11 +20220,16 @@
         "infectious-disease",
         "oncology"
       ],
-      "description_zh": "三叶草生物制药（HKEX:2197）是一家全球临床阶段生物技术公司，成立于2007年，专注疫苗及生物治疗候选药物研发。核心技术为专有Trimer-Tag®重组蛋白表达平台。主要管线包括SCB-2019（新冠疫苗，重组蛋白亚单位）、AdimFlu-S（四价流感疫苗，已商业化）、SCB-1019（RSV疫苗，老年人）及SCB-219M（血小板减少治疗）。总部设于上海，原注册于成都。",
-      "description_en": "Clover Biopharmaceuticals (HKEX:2197) is a global clinical-stage biotech founded in 2007, leveraging proprietary Trimer-Tag® recombinant protein technology for vaccines and biologics. Key pipeline: SCB-2019 (COVID-19 protein subunit vaccine), AdimFlu-S (quadrivalent influenza vaccine, commercialized), SCB-1019 (RSV vaccine for older adults), SCB-219M (cancer-related thrombocytopenia). FY2024 revenue CNY 38.4M, R&D spend CNY 183.4M. HQ in Shanghai (originally Chengdu).",
+      "description_zh": "三叶草生物制药（港交所 2197）研发疫苗与生物治疗产品，采用 Trimer-Tag 蛋白平台。2025 年 6 月，公司宣布终止与国光生技就四价流感疫苗 AdimFlu-S 的合作，不再在中国大陆分销该产品。",
+      "description_en": "Clover Biopharmaceuticals (HKEX 2197) develops vaccines and biologic therapies using its Trimer-Tag platform. In June 2025 it announced termination of the AdimFlu-S quadrivalent influenza vaccine agreement with Adimmune and the end of its distribution in mainland China.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.cloverbiopharma.com/upload/file/2025-10/657268ec72304b5c7.pdf#page=7",
+          "title": "Clover Biopharmaceuticals · 2025 interim report, AdimFlu-S distribution",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://stockanalysis.com/quote/hkg/2197/",
           "title": "Clover Biopharmaceuticals (HKG:2197) Stock Price & Overview",
@@ -20231,7 +20247,8 @@
         }
       ],
       "exchange": "HKEX",
-      "sub_sector": "vaccines / biotherapeutics"
+      "sub_sector": "vaccines / biotherapeutics",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "cms",
@@ -55899,11 +55916,26 @@
         "rare-disease",
         "respiratory"
       ],
-      "description_zh": "株式会社リボミックは、RNA（リボ核酸）アプタマー技術を用いた医薬品の探索・開発を行うバイオ創薬企業。主要パイプラインRBM-007（抗FGF2アプタマー）は、加齢黄斑変性・軟骨無形成症・肺動脈性肺高血圧症等の治療を対象として臨床試験を進める。",
-      "description_en": "RIBOMIC Inc. is a clinical-stage biopharmaceutical company based in Tokyo that discovers and develops RNA aptamer-based therapeutics. Its lead asset RBM-007 (anti-FGF2 aptamer) is in clinical development for wet age-related macular degeneration (wAMD) and achondroplasia. The company also develops aptamer affinity tools for antibody purification. As of 2025, RIBOMIC was pre-revenue with approximately JP¥3.0b cash and ~2.9 years of runway.",
+      "description_zh": "RIBOMIC 研发 RNA 适配体药物。其候选药 RBM-007（umedaptanib pegol）分别用于新生血管性年龄相关性黄斑变性和软骨发育不全的 II 期临床研究。",
+      "description_en": "RIBOMIC develops RNA aptamers. It reports phase 2 studies of RBM-007 (umedaptanib pegol) in neovascular age-related macular degeneration and achondroplasia.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.ribomic.com/eng/pipeline.php",
+          "title": "RIBOMIC · RNA aptamer pipeline",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/eng/pipeline/rbm007.php",
+          "title": "RIBOMIC · RBM-007 clinical programmes",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/ir/message.php",
+          "title": "RIBOMIC · two phase 2 indications for umedaptanib pegol",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.ribomic.com/eng/",
           "title": "RIBOMIC Corporate Website",
@@ -55921,7 +55953,8 @@
         }
       ],
       "exchange": "TSE Growth",
-      "sub_sector": "RNA aptamer therapeutics (wet AMD, ACH)"
+      "sub_sector": "RNA aptamer therapeutics (wet AMD, ACH)",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "sanbio",
@@ -69509,11 +69542,26 @@
       "therapeutic_focus": [
         "oncology"
       ],
-      "description_zh": "峰会治疗是一家肿瘤学生物制药公司，总部位于迈阿密。核心候选药物ivonescimab（SMT112）是一种PD-1/VEGF双特异性抗体，与中国Akeso合作授权。在中国III期肺癌试验中显示优于帕博利珠单抗的疗效，BLA已于2026年1月被FDA接受，PDUFA日期为2026年11月14日。市值约146亿美元，尚无产品收入。",
-      "description_en": "Summit Therapeutics is a clinical-stage oncology company headquartered in Miami, FL. Lead candidate ivonescimab (SMT112) is a first-in-class PD-1/VEGF bispecific antibody licensed from China's Akeso. Demonstrated superiority over pembrolizumab in Chinese Phase 3 NSCLC trials. FDA accepted BLA in January 2026 with PDUFA date November 14, 2026. Market cap ~$14.6B; pre-revenue.",
+      "description_zh": "Summit Therapeutics 与康方生物合作开发依沃西单抗。2026 年 11 月，FDA 对基于 HARMONi 研究的联合化疗申请发出完整回复函，现有申请未获批准。中国的 HARMONi-2 一线单药研究是另一项试验。",
+      "description_en": "Summit Therapeutics works with Akeso on ivonescimab. In November 2026 the FDA issued a complete response letter for the HARMONi-based chemotherapy combination, declining to approve the application in its current form. HARMONi-2 studied first-line monotherapy in China.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://download.open.fda.gov/crl/CRL_BLA761524_20261113.pdf#page=1",
+          "title": "FDA · BLA 761524 complete response letter (2026-11-13)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://smmttx.com/news/press-releases/news-details/2026/Summit-Therapeutics-Provides-Update-Regarding-Ivonescimab-Biologics-License-Application/default.aspx",
+          "title": "Summit · complete response for the HARMONi application (2026-11-15)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://akesobio.com/media/2304/wclc-2024-presentation-harmoni-2.pdf#page=6",
+          "title": "Akeso · HARMONi-2 phase 3 PFS analysis, China",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.biospace.com/press-releases/summit-therapeutics-announces-u-s-fda-acceptance-of-biologics-license-application-bla-seeking-approval-for-ivonescimab-in-combination-with-chemotherapy-in-treatment-of-patients-with-egfrm-nsclc-post-tki-therapy",
           "title": "Summit Therapeutics FDA BLA Acceptance for Ivonescimab",
@@ -69526,7 +69574,8 @@
         }
       ],
       "exchange": "NASDAQ",
-      "sub_sector": "oncology, ivonescimab"
+      "sub_sector": "oncology, ivonescimab",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "supernus-pharmaceuticals",
@@ -82663,7 +82712,7 @@
       "is_public": true,
       "tickers": [
         {
-          "exchange": "KOSPI",
+          "exchange": "KOSDAQ",
           "symbol": "102940"
         }
       ],
@@ -82693,11 +82742,31 @@
         "neuroscience",
         "oncology"
       ],
-      "description_zh": "可隆生命科学（KOSPI:102940）成立于2000年，是韩国可隆集团旗下生命科学子公司，主营化学事业和生物事业两大板块。旗舰产品Invossa（退行性骨关节炎基因治疗）是全球首个细胞介导基因疗法，目前管线还包括神经性疼痛候选药KLS-2031。2024年营收1614亿韩元（同比增长29%）。",
-      "description_en": "Kolon Life Science (KOSPI:102940), founded in 2000 as a subsidiary of Kolon Group, operates Chemical and Bio business divisions. Its flagship Invossa is the world's first cell-mediated gene therapy for degenerative osteoarthritis. The pipeline also includes KLS-2031 for neuropathic pain (Phase 1/2a completed). Revenue was KRW 161.4 billion in 2024, up 29% YoY, with a return to profitability driven by the chemical division.",
+      "description_zh": "可隆生命科学（KOSDAQ 102940）经营化学品与生物医药业务，持有 TG-C 的亚洲开发与商业化权益。公司披露，韩国监管部门于 2019 年撤销了 Invossa-K 的上市许可。",
+      "description_en": "Kolon Life Science (KOSDAQ 102940) operates chemicals and biopharma businesses and holds Asian development and commercial rights to TG-C. Its filings report that the South Korean marketing authorisation for Invossa-K was revoked in 2019.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://kind.krx.co.kr/external/2026/05/15/002494/20260515005631/11013.htm",
+          "title": "Kolon Life Science · KOSDAQ listing (KRX filing, 2026 Q1)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://kind.krx.co.kr/external/2026/03/18/002494/20260318011728/11011.htm",
+          "title": "Kolon Life Science · FY2025 report on the Korean licence cancellation (KRX, 2026-03-18)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156333580",
+          "title": "Korea MFDS · Invossa-K marketing authorisation cancellation",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.kolon.com/kr/media/newsDtl?detailsKey=8511",
+          "title": "Kolon Group · TG-C rights in Asia (2026)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://stockanalysis.com/quote/kosdaq/102940/financials/",
           "title": "KOSDAQ:102940 Financials – Stock Analysis",
@@ -82714,19 +82783,20 @@
           "accessed": "2026-06-19"
         }
       ],
-      "exchange": "KOSPI",
+      "exchange": "KOSDAQ",
       "sub_sector": "cell & gene therapy",
       "group_id": "kolon-group",
-      "group_role": "flagship-listco"
+      "group_role": "flagship-listco",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "kolon-tissuegene",
       "tier": "deep",
-      "name_zh": "科隆组织基因公司",
+      "name_zh": "可隆组织基因公司",
       "name_en": "Kolon TissueGene, Inc.",
-      "country": "KR",
-      "country_display_zh": "韩国",
-      "country_display_en": "South Korea",
+      "country": "US",
+      "country_display_zh": "美国",
+      "country_display_en": "United States",
       "hq_city": "Rockville",
       "founded": 1999,
       "is_public": true,
@@ -82760,17 +82830,32 @@
         "source_url": "https://stockanalysis.com/quote/kosdaq/950160/"
       },
       "company_type": "biotech",
-      "region": "other_apac",
+      "region": "north_america",
       "website": "https://www.tissuegene.com",
       "therapeutic_focus": [
         "orthopedics",
         "musculoskeletal"
       ],
-      "description_zh": "科隆组织基因是韩国科隆集团旗下的生物科技子公司，专注于膝关节骨性关节炎和其他骨骼肌肉疾病的细胞与基因疗法研发。核心候选药物TG-C（原Invossa）是全球首个针对骨关节炎的细胞基因疗法，在美国正进行三期临床试验，患者给药已完成，2026年7月完成随访后将申请美国FDA批准。",
-      "description_en": "Kolon TissueGene is the biotech subsidiary of Korea's Kolon Group, developing cell and gene therapies for knee osteoarthritis and musculoskeletal disorders. Its lead candidate TG-C (formerly Invossa) is the world's first cell-gene therapy for osteoarthritis; U.S. Phase 3 dosing completed and BLA filing expected following patient follow-up through July 2026. The Korean license was revoked in 2019 due to a cell-line disclosure error; U.S. FDA clinical hold lifted in 2020 after safety data review.",
+      "description_zh": "Kolon TissueGene 总部位于美国马里兰州罗克维尔，证券在韩国 KOSDAQ 挂牌。其膝骨关节炎候选项目 TG-C 在美国开展 III 期研究，2026 年 7 月公布了其中一项试验的主要结果。",
+      "description_en": "Kolon TissueGene is based in Rockville, Maryland, and listed on KOSDAQ in South Korea. Its US knee osteoarthritis programme for TG-C reached phase 3. The company announced topline results from one of the trials in July 2026.",
       "confidence": 0.85,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.tissuegene.com/en_US/contact",
+          "title": "Kolon TissueGene · US office in Rockville, Maryland",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://kind.krx.co.kr/external/2026/07/28/000827/20260728001783/00636.htm",
+          "title": "Kolon TissueGene · ownership disclosure (KRX, 2026-07-28)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/investors/pr/detail/45/kolon-tissuegene-reports-topline-activion-ii-phase-3",
+          "title": "Kolon TissueGene · US ACTiVION-II phase 3 report (2026-07-20)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://stockanalysis.com/quote/kosdaq/950160/financials/",
           "title": "Kolon TissueGene Financials – Stock Analysis",
@@ -82790,9 +82875,9 @@
       "exchange": "KOSDAQ",
       "sub_sector": "cell & gene therapy",
       "group_id": "kolon-group",
-      "group_role": "subsidiary",
-      "parent_id": "kolon-life-science",
-      "is_subsidiary": true
+      "group_role": "affiliate",
+      "ownership_verified": "2026-12-30",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "komipharm",
@@ -95439,11 +95524,26 @@
         "neuroscience",
         "oncology"
       ],
-      "description_zh": "日本创新药企，拥有Leqembi（莱坎单抗，全球首个获批的淀粉样蛋白靶向阿尔茨海默症疗法，与百健联合开发）和Lenvima（仑伐替尼）肿瘤学系列产品。FY2024收入7,894亿日元，美洲区贡献35%收入，主要受Leqembi带动。",
-      "description_en": "Japanese innovator with Leqembi (lecanemab, first approved amyloid-targeting Alzheimer's therapy, co-developed with Biogen) and Lenvima (lenvatinib) oncology franchise. FY2024 revenue JPY 789.4B; Americas segment contributed 35% of revenue driven by Leqembi uptake.",
+      "description_zh": "日本制药企业，产品包括与百健合作开发的仑卡奈单抗（Leqembi）和仑伐替尼（Lenvima）。Leqembi 的全球销售额按卫材截至 3 月的财年披露。",
+      "description_en": "Eisai is a Japanese pharmaceutical company whose products include lecanemab (Leqembi), developed with Biogen, and lenvatinib (Lenvima). Eisai reports global Leqembi sales for the financial year ending in March.",
       "confidence": 0.9,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www2.jpx.co.jp/disc/45230/140120260514533726.pdf#page=4",
+          "title": "Eisai · FY2025 consolidated results, year ended 2026-03-31 (JPX)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+          "title": "Biogen · FY2025 Form 10-K, Alzheimer’s collaboration revenue",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-converts-novel-alzheimers-disease-treatment-traditional-approval",
+          "title": "FDA · Leqembi traditional approval (2023-07-06)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.eisai.com/news/2025/news202534.html",
           "title": "Eisai FY2024 Financial Results",
@@ -95467,7 +95567,8 @@
         "currency": "JPY",
         "year": 2024,
         "source_url": "https://stockanalysis.com/quote/tyo/4523/financials/"
-      }
+      },
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "chugai",
@@ -100903,8 +101004,18 @@
       "description_en": "Hexal is a major German generics brand founded in 1986 by the Strüngmann brothers, who sold it to Novartis for about €5.65 billion in 2005. It is now a brand and subsidiary of Sandoz (spun off from Novartis in 2023) and is not independently listed.",
       "description_zh": "赫素是德国主要仿制药品牌，1986年由施特林曼兄弟创立，2005年以约56.5亿欧元出售给诺华。现为山德士（2023年从诺华分拆上市）旗下品牌及子公司，不再独立上市。",
       "is_subsidiary": true,
-      "parent_id": "sandoz",
+      "parent_id": "sandoz-group",
       "sources": [
+        {
+          "url": "https://www.sandoz.com/files/Media-Documents/Sandoz-Integrated-Annual-Report-2025.pdf#page=154",
+          "title": "Sandoz Integrated Annual Report 2025 · German subsidiaries",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://sandoz-com.cms.sandoz.com/sites/default/files/2023-10/Sandoz-Group-AG-Prospectus-2023-08_17.pdf#page=13",
+          "title": "Sandoz Group · legal structure in the 2023 prospectus",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Hexal AG — Encyclopedia.com",
           "url": "https://www.encyclopedia.com/books/politics-and-business-magazines/hexal-ag"
@@ -100915,7 +101026,9 @@
         }
       ],
       "confidence": 0.7,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "parent_scope": "group",
+      "ownership_verified": "2026-12-30"
     },
     {
       "id": "leo-pharma",
@@ -101342,8 +101455,13 @@
       "description_en": "Tillotts Pharma is a Swiss specialty pharmaceutical company focused on gastroenterology — inflammatory bowel disease and Clostridioides difficile infection. It has been wholly owned by Japan's Zeria Pharmaceutical group since 2009.",
       "description_zh": "添力斯制药是一家专注于胃肠病学（炎症性肠病及艰难梭菌感染）的瑞士专科制药公司，自 2009 年起由日本 Zeria（折居）制药集团全资拥有。",
       "is_subsidiary": true,
-      "parent_id": "zeria",
+      "parent_id": "zeria-pharmaceutical",
       "sources": [
+        {
+          "url": "https://www.tillotts.com/about-us/zeria/",
+          "title": "Tillotts · parent company Zeria Pharmaceutical",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Tillotts Pharma — History",
           "url": "https://www.tillotts.com/about-us/history/"
@@ -101354,7 +101472,8 @@
         }
       ],
       "confidence": 0.7,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "ownership_verified": "2026-12-30"
     },
     {
       "id": "csl-vifor",
@@ -105562,32 +105681,13 @@
       "region": "other_apac",
       "company_type": "generics",
       "tier": "deep",
-      "is_public": true,
+      "is_public": false,
       "hq_city": "Mumbai",
       "founded": 2013,
       "website": "https://alivira.co.in",
-      "tickers": [
-        {
-          "exchange": "NSE",
-          "symbol": "SEQUENT"
-        },
-        {
-          "exchange": "BSE",
-          "symbol": "512529"
-        }
-      ],
-      "revenue": {
-        "value": 15510000000,
-        "currency": "INR",
-        "year": 2025,
-        "source_url": "https://stockanalysis.com/quote/nse/SEQUENT/revenue/"
-      },
-      "market_cap": {
-        "value": 55150000000,
-        "currency": "INR",
-        "year": 2026,
-        "source_url": "https://stockanalysis.com/quote/nse/SEQUENT/market-cap/"
-      },
+      "tickers": [],
+      "revenue": null,
+      "market_cap": null,
       "employees": {
         "value": 850,
         "year": 2024
@@ -105597,26 +105697,35 @@
         "api",
         "generics"
       ],
-      "description_en": "Alivira Animal Health is the wholly-owned animal-health operating arm of India's listed Sequent Scientific (now branded Viyash), and India's largest pure-play veterinary API and finished-formulation maker with seven plants across India, Spain, Brazil and Turkey serving 100+ countries.",
-      "description_zh": "阿莉维拉动物保健是印度上市公司 Sequent Scientific（现更名 Viyash）的全资动物保健运营主体，是印度最大的纯动物保健原料药与制剂企业，在印度、西班牙、巴西和土耳其设有七座工厂，产品销往 100 多个国家。",
+      "description_en": "Alivira Animal Health is a wholly owned animal health subsidiary of Viyash Scientific, which changed its name from Sequent Scientific in January 2026. Its business includes veterinary active ingredients and formulations.",
+      "description_zh": "Alivira Animal Health 是 Viyash Scientific 的全资动物保健子公司，业务包括兽药原料药与制剂。母公司原名 Sequent Scientific，2026 年 1 月更名。",
       "is_subsidiary": true,
-      "parent_id": "sequent-scientific",
+      "parent_id": "sequent-scientific-in",
       "sources": [
+        {
+          "url": "https://nsearchives.nseindia.com/corporate/SEQUENT2_13112026173441_BM_Outcome_-_13_Nov_2026.pdf#page=5",
+          "title": "Viyash Scientific · subsidiary ownership (NSE filing, 2026-11-13)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://nsearchives.nseindia.com/corporate/SEQUENT1_22012026153831_Final_Press_Release_sigend.pdf#page=2",
+          "title": "Viyash Scientific · Alivira Animal Health (NSE filing, 2026-01-22)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://nsearchives.nseindia.com/corporate/SEQUENT1_09012026154543_Viyash_Scientific_SE_Intimation.pdf#page=2",
+          "title": "Sequent Scientific · legal name change to Viyash Scientific (2026-01-08)",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Alivira Animal Health corporate profile",
           "url": "https://alivira.co.in/news-events/"
-        },
-        {
-          "title": "Sequent Scientific (NSE:SEQUENT) Revenue",
-          "url": "https://stockanalysis.com/quote/nse/SEQUENT/revenue/"
-        },
-        {
-          "title": "Sequent Scientific market cap",
-          "url": "https://stockanalysis.com/quote/nse/SEQUENT/market-cap/"
         }
       ],
       "confidence": 0.7,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "ownership_verified": "2026-12-30",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "bimeda",
@@ -107868,8 +107977,13 @@
       "description_en": "Tabuk Pharmaceuticals is one of Saudi Arabia's leading pharmaceutical companies, present in 20+ markets across the Middle East and Africa with several Western in-licensing partnerships; it is a wholly owned subsidiary of Tadawul-listed Astra Industrial Group (acquired 2006).",
       "description_zh": "塔布克制药是沙特阿拉伯领先的制药企业之一，业务遍及中东和非洲20多个市场，并拥有多项西方授权合作；它是在沙特证券交易所上市的Astra工业集团的全资子公司（2006年收购）。",
       "is_subsidiary": true,
-      "parent_id": "astra-industrial-group",
+      "parent_id": "astra-industrial-sa",
       "sources": [
+        {
+          "url": "https://www.aig.sa/wp-content/uploads/2026/04/bd25.pdf#page=32",
+          "title": "Astra Industrial Group · 2025 Board report, subsidiaries",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "About Us - Tabuk Pharmaceuticals",
           "url": "https://www.tabukpharmaceuticals.com/about/"
@@ -107880,7 +107994,8 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "ownership_verified": "2026-12-30"
     },
     {
       "id": "tecnofarma",
@@ -110596,8 +110711,13 @@
       "description_en": "Inozyme Pharma was a clinical-stage rare-disease biopharma targeting the PPi-Adenosine pathway regulating bone and blood-vessel health, with lead enzyme replacement therapy INZ-701 for ENPP1 Deficiency. BioMarin acquired it for $4.00/share (~$270M all-cash), completing July 1, 2025; Phase 3 pivotal data expected early 2026.",
       "description_zh": "Inozyme 制药曾是临床阶段罕见病生物制药公司，靶向调控骨骼与血管健康的 PPi-腺苷通路，主打 ENPP1 缺乏症的酶替代疗法 INZ-701。BioMarin 以每股4.00美元（约2.7亿美元全现金）收购，于2025年7月1日完成；三期关键数据预计2026年初公布。",
       "is_subsidiary": true,
-      "parent_id": "biomarin",
+      "parent_id": "biomarin-pharmaceutical",
       "sources": [
+        {
+          "url": "https://www.biomarin.com/news/press-releases/biomarin-announces-completion-of-acquisition-of-inozyme/",
+          "title": "BioMarin · completion of the Inozyme acquisition",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "BioMarin Completes Acquisition of Inozyme",
           "url": "https://investors.biomarin.com/news/news-details/2025/BioMarin-Announces-Completion-of-Acquisition-of-Inozyme/default.aspx"
@@ -110608,7 +110728,8 @@
         }
       ],
       "confidence": 0.85,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "ownership_verified": "2026-12-30"
     },
     {
       "id": "larimar-therapeutics",
@@ -114293,11 +114414,21 @@
         "nephrology",
         "oncology"
       ],
-      "description_en": "Clinical-stage developer of protein-based immunotherapies; lead povetacicept (ALPN-303), a dual BAFF/APRIL antagonist with best-in-class potential in IgA nephropathy. Acquired by Vertex Pharmaceuticals for ~$4.9B ($65/share) in a deal announced April 2024 and completed in 2024, making it a Vertex subsidiary.",
-      "description_zh": "临床阶段蛋白质免疫疗法开发商；主打povetacicept（ALPN-303），一种BAFF/APRIL双拮抗剂，在IgA肾病中具同类最优潜力。2024年4月宣布、并于2024年完成被福泰制药以约49亿美元（每股65美元）收购，成为福泰子公司。",
+      "description_en": "Alpine Immune Sciences developed protein immunotherapies. Vertex completed its acquisition in May 2024. The FDA accepted the US application for povetacicept in IgA nephropathy and extended the target action date by up to three months in November 2026.",
+      "description_zh": "Alpine Immune Sciences 研发蛋白质免疫疗法。Vertex 于 2024 年 5 月完成收购。原项目 povetacicept 的美国 IgA 肾病申请已进入审评，2026 年 11 月 FDA 将目标审评日期延后最多三个月。",
       "is_subsidiary": true,
-      "parent_id": "vertex-pharmaceuticals",
+      "parent_id": "vertex",
       "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/875320/000119312524142278/d818729d8k.htm",
+          "title": "Vertex · completion of the Alpine acquisition (SEC filing, 2024-05-20)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://investors.vrtx.com/node/35201/pdf#page=1",
+          "title": "Vertex · FDA extends povetacicept review for IgA nephropathy (2026-11-25)",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Vertex to acquire Alpine for $4.9B (BioPharma Dive)",
           "url": "https://www.biopharmadive.com/news/vertex-alpine-acquire-deal-kidney-igan-povetacicept/712886/"
@@ -114308,7 +114439,9 @@
         }
       ],
       "confidence": 0.82,
-      "last_verified": "2026-06"
+      "last_verified": "2026-06",
+      "ownership_verified": "2026-12-30",
+      "profile_verified": "2026-12-30"
     },
     {
       "id": "csl",

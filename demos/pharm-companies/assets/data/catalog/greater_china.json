@@ -178,12 +178,12 @@
       "modality_id": "biosimilar",
       "therapeutic_area_id": "oncology",
       "secondary_ta_ids": [
-        "hematology"
+        "gastroenterology"
       ],
       "indication_zh": "HER2阳性乳腺癌及转移性胃癌",
       "indication_en": "HER2-positive breast cancer and metastatic gastric cancer",
       "approval_status": "approved",
-      "first_approval_year": 2019,
+      "first_approval_year": 2020,
       "key_markets": [
         "NMPA",
         "EMA",
@@ -193,11 +193,21 @@
       "drug_class": "biosimilar",
       "target_mechanism_zh": "抗HER2单克隆抗体生物类似药",
       "target_mechanism_en": "Anti-HER2 monoclonal antibody biosimilar referencing Herceptin",
-      "originator_product_id": "herceptin",
+      "originator_product_id": "genentech-trastuzumab",
       "region": "greater_china",
       "confidence": 0.85,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zercepac",
+          "title": "EMA · Zercepac, reference product Herceptin",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.henlius.com/en/newsd/0/22690.html?title=China%27s-First-Trastuzumab-Biosimilar-%E6%B1%89%E6%9B%B2%E4%BC%98%C2%AE-Approved-by-NMPA",
+          "title": "Henlius · EU and Chinese approvals of HLX02 in 2020",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.fosunpharma.com/en/content/details37_13092.html",
           "title": "Fosun Pharma Announces 2023 Annual Results - Fosun Pharma IR",
@@ -208,7 +218,9 @@
           "title": "Fosun Pharma Announces 2023 Interim Results - PR Newswire",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "2020 年在欧盟和中国获批",
+      "scope_en": "EU and Chinese approvals in 2020"
     },
     {
       "id": "hansizhuang-serplulimab",
@@ -629,8 +641,18 @@
       "target_mechanism_en": "PD-1/VEGF bispecific antibody combining immune checkpoint blockade with anti-angiogenesis",
       "region": "greater_china",
       "confidence": 0.93,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://akesobio.com/cn/rd-and-science/products-center/ivonescimab/",
+          "title": "Akeso · ivonescimab products registered in China",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://akesobio.com/cn/media/akeso-news/20250426/",
+          "title": "Akeso · Chinese first-line NSCLC approval (2025-04-25)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.businesswire.com/news/home/20240908828765/en/Ivonescimab-Monotherapy-Reduced-the-Risk-of-Disease-Progression-or-Death-by-49-Compared-to-Pembrolizumab-Monotherapy-in-First-Line-Treatment-of-Patients-with-PD-L1-Positive-Advanced-NSCLC-in-China",
           "title": "HARMONi-2 ivonescimab vs pembrolizumab results",
@@ -641,7 +663,9 @@
           "title": "HARMONi-2 publication in The Lancet",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "中国 · EGFR-TKI 治疗后联合化疗、PD-L1 阳性一线单药等已批适应证",
+      "scope_en": "China · approved indications include chemotherapy after EGFR-TKI treatment and first-line monotherapy in PD-L1-positive disease"
     },
     {
       "id": "toripalimab",
@@ -737,12 +761,15 @@
         "NMPA"
       ],
       "latest_annual_sales": {
-        "value": 93600000,
+        "value": 94198000,
         "currency": "USD",
-        "year": 2024,
-        "source_url": "https://ir.zailaboratory.com/news-releases/news-release-details/zai-lab-announces-fourth-quarter-and-full-year-2024-financial/",
-        "note_en": "First full year of launch in China; exceptional uptake",
-        "note_zh": "在华上市首年即实现强劲销售"
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "sales",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1704292/000170429226000015/zlab-20251231.htm",
+        "note_zh": "再鼎医药确认的 VYVGART 与 Hytrulo 合计收入",
+        "note_en": "Zai Lab revenue from VYVGART and VYVGART Hytrulo combined",
+        "last_verified": "2026-12-30"
       },
       "is_blockbuster": false,
       "drug_class": "originator",
@@ -756,8 +783,15 @@
           "url": "https://ir.zailaboratory.com/news-releases/news-release-details/zai-lab-announces-fourth-quarter-and-full-year-2024-financial/",
           "title": "Zai Lab 2024 Annual Results",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1704292/000170429226000015/zlab-20251231.htm",
+          "title": "Zai Lab · FY2025 Form 10-K, VYVGART and VYVGART Hytrulo",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "再鼎医药确认的 VYVGART 与 Hytrulo 合计收入",
+      "scope_en": "Zai Lab revenue from VYVGART and VYVGART Hytrulo combined"
     },
     {
       "id": "disitamab-vedotin",
@@ -17390,7 +17424,7 @@
       "name_en": "AdimFlu-S Quadrivalent Influenza Vaccine",
       "brand_name": "AdimFlu-S",
       "company_id": "clover-biopharma",
-      "modality_id": "recombinant-protein",
+      "modality_id": "inactivated-vaccine",
       "therapeutic_area_id": "vaccines",
       "indication_zh": "季节性流感预防",
       "indication_en": "Seasonal influenza prevention",
@@ -17400,13 +17434,25 @@
       "region": "greater_china",
       "sources": [
         {
+          "url": "https://www.cloverbiopharma.com/upload/file/2025-10/657268ec72304b5c7.pdf#page=7",
+          "title": "Clover Biopharmaceuticals · 2025 interim report, AdimFlu-S distribution",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.adimmune.com.tw/tw/product/detail/_%E5%AE%89%E5%AE%9A%E4%BC%8F_%E8%A3%82%E8%A7%A3%E5%9E%8B%E5%9B%9B%E5%83%B9%E6%B5%81%E6%84%9F%E7%96%AB%E8%8B%97",
+          "title": "Adimmune · AdimFlu-S (QIS) quadrivalent split influenza vaccine",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://stockanalysis.com/quote/hkg/2197/company/",
           "title": "Clover Biopharmaceuticals Company Profile",
           "accessed": "2026-06"
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "中国大陆 · 原分销合作于 2025 年终止，批准状态指疫苗本身",
+      "scope_en": "Mainland China · distribution ended in 2025. Approval refers to the vaccine."
     },
     {
       "id": "cms-plendil",

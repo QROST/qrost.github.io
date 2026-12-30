@@ -218,7 +218,7 @@
       I18N.t(p.accelerated_us ? 'msAccelerated' : 'msReg') + '</span>';
     if (!citation || !citation.url) return copy;
     return '<a class="status-source" href="' + esc(citation.url) + '" target="_blank" rel="noopener">' + copy +
-      '<small>' + esc(p.approval_date_us || p.last_verified || I18N.t('sources')) + ' ↗</small></a>';
+      '<small>' + esc(p.approval_date_us || p.complete_response_date_us || p.last_verified || I18N.t('sources')) + ' ↗</small></a>';
   }
   function num(n) { return n == null ? '—' : Number(n).toLocaleString(); }
   function confBadge(c) {
@@ -243,7 +243,7 @@
     var rows = '';
     if (g) rows += '<dt>' + I18N.t('grpMemberOf') + '</dt><dd>' + esc(I18N.name(g)) +
       (c.group_role ? ' <span class="badge" style="background:var(--bg-elev)">' + I18N.enumLabel('group_role', c.group_role) + '</span>' : '') + '</dd>';
-    if (parent) rows += '<dt>' + I18N.t('grpParentCo') + '</dt><dd>' + coChip(parent) + '</dd>';
+    if (parent) rows += '<dt>' + I18N.t(c.parent_scope === 'group' ? 'grpUltimateParent' : 'grpParentCo') + '</dt><dd>' + coChip(parent) + '</dd>';
     if (subs.length) rows += '<dt>' + I18N.t('grpSubs') + '</dt><dd>' + subs.map(coChip).join(' ') + '</dd>';
     if (sibs.length) rows += '<dt>' + I18N.t('grpSiblings') + '</dt><dd>' + sibs.slice(0, 14).map(coChip).join(' ') + '</dd>';
     return '<h4 class="mt-4">' + I18N.t('grpRelations') + '</h4><dl class="kv">' + rows + '</dl>';
@@ -488,13 +488,19 @@
       var prods = D.productsForCompany(c.id);
       b.innerHTML = prods.length ? '<p class="atlas-caption">' + I18N.t('notesPipeline') + '</p><div class="market-scroll"><table class="data-table"><tbody>' + prods.map(function (p) {
         var m = D.getModality(p.modality_id), ta = D.getTA(p.therapeutic_area_id);
+        var amount = p.latest_annual_sales || p.reported_annual_amount;
+        var scope = I18N.pick(p.scope_zh, p.scope_en);
+        if (!scope && p.approval_date_us) scope = I18N.pick(p.indication_zh, p.indication_en);
+        var reference = p.drug_class === 'biosimilar' && p.originator_product_id && D.getProduct(p.originator_product_id);
         return '<tr><td>' + esc(p.brand_name || I18N.name(p)) + (p.is_blockbuster ? ' <span class="badge badge-bb">' + I18N.t('blockbuster') + '</span>' : '') +
           '<div class="text-faint" style="font-size:.7rem">' + esc(p.inn || '') + '</div>' +
-          (p.approval_date_us ? '<div class="indication">' + esc(I18N.pick(p.indication_zh, p.indication_en)) + '</div>' : '') + '</td>' +
+          (scope ? '<div class="indication">' + esc(scope) + '</div>' : '') +
+          (reference ? '<div class="indication">' + I18N.t('referenceProduct') + ' · ' +
+            esc(reference.brand_name || I18N.name(reference)) + '</div>' : '') + '</td>' +
           '<td>' + productStatus(p) + '</td>' +
           '<td>' + (m ? esc(I18N.name(m)) : '') + '</td>' +
           '<td>' + (ta ? esc(I18N.name(ta)) : '') + '</td>' +
-          '<td class="num">' + money(p.latest_annual_sales) + '</td></tr>';
+          '<td class="num">' + money(amount) + financialSource(amount) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="loading">' + I18N.t('noData') + '</p>';
     } else if (t === 'tabFocus') {
       var tas = Array.from(companyTAs[c.id] || []); var mods = Array.from(companyModalities[c.id] || []);

@@ -59790,18 +59790,23 @@
     },
     {
       "id": "kolon-tissuegene-gimcheon-mfg",
-      "company_id": "kolon-tissuegene",
-      "name_en": "Kolon Life Science Invossa Manufacturing Plant (Gimcheon)",
-      "name_zh": "科隆生命科学 Invossa 生产工厂（金泉）",
+      "company_id": "kolon-life-science",
+      "name_en": "Kolon Life Science · Gimcheon plant",
+      "name_zh": "可隆生命科学金泉工厂",
       "site_type": "manufacturing",
       "country": "KR",
       "city": "Gimcheon",
       "lat": 36.1398,
       "lng": 128.1136,
-      "is_subsidiary": true,
+      "is_subsidiary": false,
       "confidence": 0.7,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.kolon.com/en/media/newsDtl?detailsKey=8526",
+          "title": "Kolon Life Science · Gimcheon facilities (2026)",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Kolon Life Science manufactures Invossa in-house",
           "url": "https://www.koreabiomed.com/news/articleView.html?idxno=27257"
@@ -59810,18 +59815,23 @@
     },
     {
       "id": "kolon-tissuegene-seoul-rd",
-      "company_id": "kolon-tissuegene",
-      "name_en": "Kolon Life Science R&D Center (Seoul/Magok)",
-      "name_zh": "科隆生命科学研发中心（首尔·麻谷）",
+      "company_id": "kolon-life-science",
+      "name_en": "Kolon Life Science · Seoul research centre",
+      "name_zh": "可隆生命科学首尔研发中心",
       "site_type": "RD",
       "country": "KR",
       "city": "Seoul",
       "lat": 37.5665,
       "lng": 126.978,
-      "is_subsidiary": true,
+      "is_subsidiary": false,
       "confidence": 0.6,
       "last_verified": "2026-06",
       "sources": [
+        {
+          "url": "https://www.kolon.com/en/group/rnd-center",
+          "title": "Kolon Group · Kolon Life Science BIO Research Center",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Kolon Life Science R&D chain",
           "url": "https://www.koreabiomed.com/news/articleView.html?idxno=27257"

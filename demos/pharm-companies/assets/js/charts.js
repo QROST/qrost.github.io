@@ -116,17 +116,18 @@
     c.on('click', function (p) { if (p.data && p.data.modId && onPick) onPick(p.data.modId); });
   }
 
-  /* ---- pipeline by phase (stacked bar over phases) ---- */
+  /* ---- all product records by clinical or regulatory status ---- */
   function renderTrendPhase(products) {
     var c = inst('trend-phase'); if (!c) return;
     if (!products.length) return empty('trend-phase');
-    var phases = ['preclinical', 'ph1', 'ph2', 'ph3', 'filed', 'approved'];
+    var phases = ['preclinical', 'ph1', 'ph2', 'ph3', 'filed', 'approved', 'crl', 'withdrawn'];
     var counts = phases.map(function (ph) { return products.filter(function (p) { return p.approval_status === ph; }).length; });
     var pal = palette();
     c.setOption({
       textStyle: baseText(), tooltip: tooltip({ trigger: 'axis', axisPointer: { type: 'shadow' } }),
-      grid: { left: 40, right: 16, top: 16, bottom: 40 },
-      xAxis: { type: 'category', data: phases.map(function (p) { return I18N.phaseLabel(p); }), axisLabel: { color: textColor(), rotate: 0 }, axisLine: { lineStyle: { color: gridColor() } } },
+      grid: { left: 6, right: 16, top: 16, bottom: 8, containLabel: true },
+      xAxis: { type: 'category', data: phases.map(function (p) { return I18N.phaseLabel(p); }),
+        axisLabel: { color: textColor(), interval: 0, rotate: 38, fontSize: 11 }, axisLine: { lineStyle: { color: gridColor() } } },
       yAxis: { type: 'value', axisLabel: { color: faintColor() }, splitLine: { lineStyle: { color: gridColor() } } },
       series: [{ type: 'bar', data: counts.map(function (v, i) { return { value: v, itemStyle: { color: pal[i % pal.length] } }; }), barWidth: '55%' }]
     });

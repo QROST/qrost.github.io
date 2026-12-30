@@ -181,7 +181,8 @@ html.dark .badge-ct-cdmo_cro { color: #38bdf8; }
 .badge-appr-ph2 { background: rgba(245,158,11,.12); color: #a16207; }
 .badge-appr-ph1 { background: rgba(148,163,184,.18); color: #64748b; }
 .badge-appr-preclinical { background: rgba(148,163,184,.14); color: #94a3b8; }
-.badge-appr-withdrawn { background: rgba(239,68,68,.15); color: #dc2626; }
+.badge-appr-crl, .badge-appr-withdrawn { background: rgba(239,68,68,.12); color: #b91c1c; }
+html.dark .badge-appr-crl, html.dark .badge-appr-withdrawn { color: #fca5a5; }
 html.dark .badge-appr-approved { color: #4ade80; }
 html.dark .badge-appr-ph3 { color: #fbbf24; }
 

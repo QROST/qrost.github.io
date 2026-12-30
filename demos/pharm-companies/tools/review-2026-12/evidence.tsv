@@ -1,0 +1,56 @@
+collection	id	finding	source_keys	changed_fields
+companies	hexal	集团年报将 HEXAL AG 列为德国全资企业。招股书显示中间持股层，页面标作集团母公司。	sandoz sandozChain	parent_id, parent_scope
+companies	tillotts-pharma	公司官网明确列出 Zeria Pharmaceutical 为母公司。	tillotts	parent_id
+companies	alpine-immune-sciences	收购交割、目录母公司和肾病申请一致，去掉未经比较证实的领先性判断。	vertex pove	parent_id, description_zh, description_en
+companies	inozyme-pharma	收购方已公告完成交易，恢复与 BioMarin 的双向目录关系。	biomarin	parent_id
+companies	tabuk-pharmaceuticals	年报子公司表列沙特 Tabuk Pharmaceutical Manufacturing Company 为全资子公司。	tabuk	parent_id
+companies	alivira	子公司曾误用母公司的代码、营收、市值。全资子公司不作为独立上市标的，两项金额缺少可比的子公司来源，保留空值。	alivira alihist aliname	parent_id, is_public, tickers, revenue, market_cap, description_zh, description_en
+companies	kolon-life-science	更正公司和证券字段中的交易所，区分韩国许可撤销与美国研究。	kstock klsAnnual kmfds krole	exchange, tickers, description_zh, description_en
+companies	kolon-tissuegene	按总部统计迁至美国，保留韩国上市信息。持股披露将 Kolon Life Science 列为集团关联方，未支持由它控股的关系。	khq kshare ktg	country, country_display_en, country_display_zh, region, group_role, parent_id, is_subsidiary, description_zh, description_en, name_zh
+companies	ribomic	中文栏原为日文。按公司对两项研究的阶段说明核对。	rib ribtrial rib2	description_zh, description_en
+companies	summit-therapeutics	用监管决定更新早已过去的目标审评日期，分清 HARMONi 与 HARMONi-2。	ivo ivoPR harm	description_zh, description_en
+companies	clover-biopharma	按中期报告保留历史合作，去除当前仍在分销的暗示。	clover	description_zh, description_en
+companies	bioarctic	分清 BioArctic 的特许权使用费与卫材和百健的商业化分工。	leqBio leqBiogen	description_zh, description_en
+companies	eisai	删除有争议的首款淀粉样蛋白靶向药称号，分清财年与日历年。	leqEisai leqBiogen leqFDA	description_zh, description_en
+modalities	rna-aptamer	原有小分子、siRNA 与反义寡核苷酸分类都不适用。沿用 RNA 药物大类。	rib ribtrial	id, name_zh, name_en, class, description_zh, description_en, representative_product_ids, confidence
+modalities	cell-mediated-gene-therapy	原目录两条记录分别标作 CAR-T、AAV，均与公司公布的类别不符。	kgene ktg	id, name_zh, name_en, class, description_zh, description_en, representative_product_ids, confidence
+therapeutic_areas	musculoskeletal	为骨关节炎补充独立的治疗领域。自动匹配原有同名标签，不替未核企业背书。	msk ktg eo	id, name_zh, name_en, description_zh, description_en, representative_product_ids, confidence
+groups	kolon-group	区分医药权益、股权与集团关系，撤销无证据的直接控股说法。	kshare krole	description_zh, description_en
+sites	kolon-tissuegene-gimcheon-mfg	集团公告确认运营方及金泉厂区，未据此认定生产 Invossa。保留历史站点编号与位置。	kfac	company_id, name_en, name_zh, is_subsidiary
+sites	kolon-tissuegene-seoul-rd	集团研发中心介绍与原站点全名均指向可隆生命科学，保留原位置。	krd	company_id, name_en, name_zh, is_subsidiary
+products	kolon-life-science-invossa	韩国食药处及公司年报支持许可撤销，保留与美国同名记录的区别。	kmfds klsAnnual kgene	name_zh, name_en, modality_id, therapeutic_area_id, approval_status, indication_zh, indication_en, scope_zh, scope_en
+products	tg-c-invossa	以美国临床研究披露为准，未将 III 期结果写成上市许可。目录随企业总部迁移。	ktg kgene khq	modality_id, therapeutic_area_id, region, scope_zh, scope_en
+products	elixcyte-oa	公司明确说明间充质干细胞产品及研究对象，膝骨关节炎不按罕见病归类。	eo ec3	modality_id, therapeutic_area_id, scope_zh, scope_en
+products	elixcyte-ckd	仅以已完成的 I/II 期支持临床阶段。试验申请不能证明下一期已入组或获准上市。	ec ec2 ec3	modality_id, therapeutic_area_id, scope_zh, scope_en
+products	rbm007-amd	原为日语说明和错误小分子分类，按公司管线更新。	ribtrial rib rib2	name_zh, inn, modality_id, indication_zh, scope_zh, scope_en
+products	rbm007-achondro	公司披露了 II 期给药研究，早期 I 期公告仅留作历史来源。	ribtrial rib2 rib	name_zh, inn, modality_id, indication_zh, approval_status, scope_zh, scope_en
+products	clover-adimflu-s	区分国光生技疫苗与三叶草的历史渠道，保留原有企业记录。	clover adimmune	modality_id, scope_zh, scope_en
+products	adimmune-adimflu-s	厂家网页明确列明四价品种，区别于同品牌三价品种。	adimmune	name_en, name_zh, scope_zh, scope_en
+products	gc-singrix	按疫苗具体类别与 GSK 记录统一，保持生产商和商业合作方分列。	gsk gskProd	name_zh, modality_id, scope_zh, scope_en, note_en
+products	gc-skycellflu	同属韩国流感疫苗的两款产品分别核准企业和商品名。沿用原记录编号，避免旧引用失效。	flu fluWHO	name_zh, name_en, brand_name, scope_zh, scope_en
+products	sk-bioscience-skycellflu	SK 产品页和 WHO 资料指向 SKYCellflu，与 GC FLU 分开。	sky skyWHO	name_zh, scope_zh, scope_en
+products	alpine-immune-sciences-povetacicept	申报范围限 IgA 肾病。血细胞减少症等项目不能套用该状态。	pove poveBla	approval_status, indication_zh, indication_en, scope_zh, scope_en
+products	alpine-immune-sciences-povetacicept-cytopenia	只让原记录适应证可见，沿用原核查日和证据，不扩展至 IgA 肾病申请。		scope_zh, scope_en
+products	ivonescimab-smmt	新设 CRL 分类，区别于审评中、撤回和批准，不延伸到中国项目。	ivo ivoPR	approval_status, complete_response_date_us, name_zh, indication_zh, indication_en, scope_zh, scope_en
+products	ivonescimab	中国已批与美国收到完整回复函分属不同申请。保留中国的适应证范围。	akeso akeso25	scope_zh, scope_en
+products	medipost-cartistem	韩国监管机构明确列作间充质干细胞产品，原重组蛋白、罕见病标签不适用。	carti	modality_id, therapeutic_area_id, indication_zh, indication_en, scope_zh, scope_en
+products	hanquyou-trastuzumab-biosimilar	EMA 明确参照 Herceptin 并列出胃癌适应证。更正已收录的原研产品 ID、错误的血液病标签与首批年份。	hanq hanqCn	originator_product_id, first_approval_year, scope_zh, scope_en, secondary_ta_ids
+products	yuflyma	EMA 首批日期早于旧记录 2022，FDA 生物类似药表核对参照药与美国批准年月。	yuf bioFda	originator_product_id, first_approval_year, scope_zh, scope_en
+products	hadlima	将未收录的商品名别称改为现有 Humira 目录编号。	had bioFda	originator_product_id, scope_zh, scope_en
+products	remsima	EMA 将 Remsima 与参照药 Remicade 对应，本条说明的产品名按欧盟口径。	remBio	scope_zh, scope_en
+products	byooviz	FDA 表列 Byooviz 对应 Lucentis。	bioFda	scope_zh, scope_en
+products	remicade	美国持证方为 Janssen，归入强生集团。补全 Remsima 与 Celltrion 里程碑的共同参照产品。	remFda remJNJ remSales remBio	id, company_id, name_zh, name_en, brand_name, inn, modality_id, therapeutic_area_id, secondary_ta_ids, indication_zh, indication_en, approval_status, first_approval_year, key_markets, is_blockbuster, drug_class, region, confidence, latest_annual_sales, scope_zh, scope_en
+products	lucentis	归入美国持证方 Genentech。以罗氏 2025 年美国口径披露，未与诺华其他市场收入相加。	lucFda lucGN lucSales bioFda	id, company_id, name_zh, name_en, brand_name, inn, modality_id, therapeutic_area_id, indication_zh, indication_en, approval_status, first_approval_year, key_markets, is_blockbuster, drug_class, region, confidence, latest_annual_sales, scope_zh, scope_en
+products	leqembi	卫材全球销售额 · 财年截至 2026 年 3 月，JPY 88,000,000,000。	leqEisai	latest_annual_sales, scope_zh, scope_en
+products	leqembi-lecanemab	BioArctic 收取的特许权使用费 · 与卫材销售额不可相加，SEK 502,600,000。	leqBio	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	biogen-leqembi	百健确认的合作收入 · 已考虑成本分摊，与卫材销售额不可相加，USD 177,700,000。	leqBiogen	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	bms-eliquis	百时美施贵宝确认的收入 · 与辉瑞合作口径不可相加，USD 14,443,000,000。	bms25	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	pfizer-eliquis	辉瑞确认的收入 · 与百时美施贵宝合作口径不可相加，USD 7,961,000,000。	pf25	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	opdivo-ono	小野药品日本国内静脉制剂销售额 · 财年截至 2026 年 3 月，JPY 114,300,000,000。	ono25	latest_annual_sales, scope_zh, scope_en
+products	bms-opdivo	百时美施贵宝确认的 Opdivo 收入 · 不含单列的 Qvantig，USD 10,049,000,000。	bms25	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	dupixent	赛诺菲全球净销售额 · 与再生元披露的美元金额为同一笔，EUR 15,714,000,000。	dup25	latest_annual_sales, scope_zh, scope_en
+products	regeneron-dupixent	再生元披露的赛诺菲全球净销售额 · 与欧元记录不可相加，USD 17,806,700,000。	reg25	latest_annual_sales, scope_zh, scope_en, reported_annual_amount
+products	vyvgart-efgartigimod	argenx 披露的产品净销售额 · 含多种剂型，USD 4,151,316,000。	arg25	latest_annual_sales, scope_zh, scope_en
+products	efgartigimod-vyvgart-zai	再鼎医药确认的 VYVGART 与 Hytrulo 合计收入，USD 94,198,000。	zai25	latest_annual_sales, scope_zh, scope_en
+milestones	ivonescimab-harmoni2-beats-keytruda	比较仅限 HARMONi-2 研究的人群、指标和结果，另外指明 HARMONi 的美国监管进展。	harm harmPaper ivo ivoPR	headline_zh, headline_en, before_gap_zh, before_gap_en, achievement_zh, achievement_en, still_missing_zh, still_missing_en
+pairs	ivonescimab	避免将单个研究终点外推为普遍疗效或全球首次。	harm harmPaper	note_zh, note_en

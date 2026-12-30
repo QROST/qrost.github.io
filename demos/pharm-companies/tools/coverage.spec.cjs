@@ -104,3 +104,17 @@ test('the take-private of Catalent and sale of three sites have separate counter
   await expect(cards.locator('[data-company-link=novo-nordisk]')).toContainText('Acquirer');
   expect(errors).toEqual([]);
 });
+
+test('the US application decision links to its dated FDA letter', async ({ page }) => {
+  const errors = await open(page);
+  await page.locator('#cat-search').fill('Summit');
+  await page.locator('#catalog-body [data-company="summit-therapeutics"]').click();
+  await page.locator('[data-tab="tabPipeline"]').click();
+  const row = page.locator('#company-modal-body tr').filter({ hasText: /ivonescimab/i });
+  await expect(row).toContainText('EGFR');
+  await expect(row).toContainText('US CRL');
+  await expect(row).toContainText('2026-11-13');
+  await expect(row.locator('a.status-source')).toHaveAttribute('href',
+    'https://download.open.fda.gov/crl/CRL_BLA761524_20261113.pdf#page=1');
+  expect(errors).toEqual([]);
+});

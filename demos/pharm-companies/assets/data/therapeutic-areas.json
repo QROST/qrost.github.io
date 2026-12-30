@@ -271,6 +271,36 @@
           "accessed": "2026-06"
         }
       ]
+    },
+    {
+      "id": "musculoskeletal",
+      "name_zh": "肌肉骨骼疾病",
+      "name_en": "Musculoskeletal disorders",
+      "description_zh": "涉及骨、关节和肌肉等组织的疾病，包括膝骨关节炎。",
+      "description_en": "Conditions affecting bones, joints and muscles, including knee osteoarthritis.",
+      "representative_product_ids": [
+        "tg-c-invossa",
+        "elixcyte-oa"
+      ],
+      "confidence": 0.92,
+      "sources": [
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis",
+          "title": "WHO · osteoarthritis and joint disease",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/investors/pr/detail/45/kolon-tissuegene-reports-topline-activion-ii-phase-3",
+          "title": "Kolon TissueGene · US ACTiVION-II phase 3 report (2026-07-20)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.unicocell.com/news/detail/604",
+          "title": "UnicoCell · ELIXCYTE knee osteoarthritis phase 3 enrolment (2025-11-12)",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
     }
   ]
 }

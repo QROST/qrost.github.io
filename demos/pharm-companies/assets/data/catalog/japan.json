@@ -2722,13 +2722,13 @@
     },
     {
       "id": "rbm007-amd",
-      "name_zh": "RBM-007（湿性加齢黄斑変性）",
+      "name_zh": "RBM-007（湿性年龄相关性黄斑变性）",
       "name_en": "RBM-007 (wet AMD)",
       "brand_name": "RBM-007",
       "company_id": "ribomic",
-      "modality_id": "small-molecule",
+      "modality_id": "rna-aptamer",
       "therapeutic_area_id": "ophthalmology",
-      "indication_zh": "湿性加齢黄斑変性",
+      "indication_zh": "湿性年龄相关性黄斑变性",
       "indication_en": "Wet age-related macular degeneration (wAMD)",
       "approval_status": "ph2",
       "drug_class": "originator",
@@ -2736,29 +2736,62 @@
       "region": "japan",
       "sources": [
         {
+          "url": "https://www.ribomic.com/eng/pipeline/rbm007.php",
+          "title": "RIBOMIC · RBM-007 clinical programmes",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/eng/pipeline.php",
+          "title": "RIBOMIC · RNA aptamer pipeline",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/ir/message.php",
+          "title": "RIBOMIC · two phase 2 indications for umedaptanib pegol",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://www.businesswire.com/news/home/20190617005273/en/RIBOMIC-Announces-Positive-Top-Line-Results-from-the-Phase-12a-Clinical-Trial-of-RBM-007-SUSHI-Study-in-Subjects-with-Wet-Age-Related-Macular-Degeneration",
           "title": "BusinessWire - RBM-007 Phase 1/2a Results",
           "accessed": "2026-06-19"
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "umedaptanib pegol",
+      "scope_zh": "湿性年龄相关性黄斑变性",
+      "scope_en": "Neovascular age-related macular degeneration"
     },
     {
       "id": "rbm007-achondro",
-      "name_zh": "RBM-007（軟骨無形成症）",
+      "name_zh": "RBM-007（软骨发育不全）",
       "name_en": "RBM-007 (achondroplasia)",
       "brand_name": "RBM-007",
       "company_id": "ribomic",
-      "modality_id": "small-molecule",
+      "modality_id": "rna-aptamer",
       "therapeutic_area_id": "rare-disease",
-      "indication_zh": "軟骨無形成症",
+      "indication_zh": "软骨发育不全",
       "indication_en": "Achondroplasia",
-      "approval_status": "ph1",
+      "approval_status": "ph2",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "japan",
       "sources": [
+        {
+          "url": "https://www.ribomic.com/eng/pipeline/rbm007.php",
+          "title": "RIBOMIC · RBM-007 clinical programmes",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/ir/message.php",
+          "title": "RIBOMIC · two phase 2 indications for umedaptanib pegol",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/eng/pipeline.php",
+          "title": "RIBOMIC · RNA aptamer pipeline",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.businesswire.com/news/home/20200715005370/en/RIBOMIC-Announces-Dosing-of-First-Subject-in-RBM-007-Phase-1-Clinical-Trial-for-Achondroplasia",
           "title": "BusinessWire - RBM-007 Achondroplasia Phase 1",
@@ -2766,7 +2799,10 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "inn": "umedaptanib pegol",
+      "scope_zh": "软骨发育不全",
+      "scope_en": "Achondroplasia"
     },
     {
       "id": "akuugo-sb623",
@@ -3249,11 +3285,15 @@
         "PMDA"
       ],
       "latest_annual_sales": {
-        "value": 44300000000,
+        "value": 88000000000,
         "currency": "JPY",
-        "year": 2024,
-        "source_url": "https://www.prnewswire.com/news-releases/eisai-updates-leqembi-outlook-for-fiscal-year-2024-april-2024--march-2025-sales-now-expected-to-reach-jpy-42-5-billion-302299658.html",
-        "note_en": "FY2024 Leqembi sales JPY 44.3B (+1,041% YoY); ramp-up phase"
+        "year": 2025,
+        "period_end": "2026-03-31",
+        "kind": "sales",
+        "source_url": "https://www2.jpx.co.jp/disc/45230/140120260514533726.pdf#page=4",
+        "note_zh": "卫材全球销售额 · 财年截至 2026 年 3 月",
+        "note_en": "Eisai global sales · year ended March 2026",
+        "last_verified": "2026-12-30"
       },
       "is_blockbuster": false,
       "drug_class": "originator",
@@ -3267,8 +3307,15 @@
           "url": "https://www.prnewswire.com/news-releases/eisai-updates-leqembi-outlook-for-fiscal-year-2024-april-2024--march-2025-sales-now-expected-to-reach-jpy-42-5-billion-302299658.html",
           "title": "Eisai Leqembi FY2024 Outlook",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www2.jpx.co.jp/disc/45230/140120260514533726.pdf#page=4",
+          "title": "Eisai · FY2025 consolidated results, year ended 2026-03-31 (JPX)",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "卫材全球销售额 · 财年截至 2026 年 3 月",
+      "scope_en": "Eisai global sales · year ended March 2026"
     },
     {
       "id": "lenvima",
@@ -3411,11 +3458,15 @@
         "EMA"
       ],
       "latest_annual_sales": {
-        "value": 128000000000,
+        "value": 114300000000,
         "currency": "JPY",
-        "year": 2024,
-        "source_url": "https://www.ono-pharma.com/sites/default/files/en/ir/library/financial_results/presen/full_2025_4q_en~.pdf",
-        "note_en": "FY2024 Ono domestic Japan Opdivo sales ~JPY 128B (estimated; NHI price cuts impacting growth)"
+        "year": 2025,
+        "period_end": "2026-03-31",
+        "kind": "sales",
+        "source_url": "https://www.ono-pharma.com/sites/default/files/en/ir/library/financial_results/2026_4r_en%5B.pdf#page=23",
+        "note_zh": "小野药品日本国内静脉制剂销售额 · 财年截至 2026 年 3 月",
+        "note_en": "Ono domestic IV formulation sales in Japan · year ended March 2026",
+        "last_verified": "2026-12-30"
       },
       "is_blockbuster": true,
       "drug_class": "originator",
@@ -3429,8 +3480,15 @@
           "url": "https://www.ono-pharma.com/sites/default/files/en/ir/library/financial_results/presen/full_2025_4q_en~.pdf",
           "title": "Ono Pharmaceutical FY2024 Results: Opdivo",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.ono-pharma.com/sites/default/files/en/ir/library/financial_results/2026_4r_en%5B.pdf#page=23",
+          "title": "Ono Pharmaceutical · FY2025 results, domestic product sales",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "小野药品日本国内静脉制剂销售额 · 财年截至 2026 年 3 月",
+      "scope_en": "Ono domestic IV formulation sales in Japan · year ended March 2026"
     },
     {
       "id": "xofluza",

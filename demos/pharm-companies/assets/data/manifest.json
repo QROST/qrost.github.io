@@ -1,12 +1,12 @@
 {
   "build_time": "2026-12-30T00:00:00Z",
-  "data_version": "7731ffb32e",
+  "data_version": "04d7598934",
   "total_companies": 1916,
   "total_approvals": 3,
   "total_sites": 3036,
-  "total_products": 2582,
-  "total_modalities": 21,
-  "total_therapeutic_areas": 16,
+  "total_products": 2584,
+  "total_modalities": 23,
+  "total_therapeutic_areas": 17,
   "total_milestones": 83,
   "total_countries": 14,
   "total_groups": 35,
@@ -18,9 +18,9 @@
     "japan": 141,
     "latam": 28,
     "mea": 50,
-    "north_america": 491,
+    "north_america": 494,
     "oceania": 20,
-    "other_apac": 544
+    "other_apac": 543
   },
   "company_type_counts": {
     "cdmo_cro": 128,
@@ -39,8 +39,8 @@
   "region_counts": {
     "greater_china": 708,
     "europe": 304,
-    "north_america": 410,
-    "other_apac": 318,
+    "north_america": 411,
+    "other_apac": 317,
     "japan": 98,
     "mea": 32,
     "latam": 19,
@@ -49,49 +49,51 @@
   "modality_class_counts": {
     "biosimilar": 87,
     "fusion_protein": 33,
-    "biologic": 186,
-    "small_molecule": 1416,
-    "mab": 152,
+    "biologic": 181,
+    "small_molecule": 1414,
+    "mab": 154,
     "bispecific": 34,
     "adc": 39,
-    "vaccine": 134,
+    "vaccine": 136,
     "peptide": 86,
-    "gene_therapy": 25,
+    "gene_therapy": 26,
     "radioligand": 29,
-    "cell_therapy": 85,
-    "rna_oligo": 38,
+    "cell_therapy": 87,
+    "rna_oligo": 40,
     "tcm": 238
   },
   "modality_ref_counts": {
     "biosimilar": 87,
     "fusion-protein": 33,
-    "recombinant-protein": 186,
-    "small-molecule": 1416,
-    "mab": 152,
+    "recombinant-protein": 181,
+    "small-molecule": 1414,
+    "mab": 154,
     "bispecific-antibody": 34,
     "adc": 39,
     "viral-vector-vaccine": 25,
     "peptide": 86,
-    "aav-gene-therapy": 25,
+    "aav-gene-therapy": 24,
     "radioligand": 29,
-    "protein-subunit-vaccine": 35,
-    "inactivated-vaccine": 54,
-    "car-t": 62,
+    "protein-subunit-vaccine": 36,
+    "inactivated-vaccine": 55,
+    "car-t": 61,
     "antisense-oligo": 9,
-    "msc-therapy": 20,
+    "msc-therapy": 23,
     "mrna-vaccine": 20,
     "sirna": 29,
     "tcm-formula": 219,
     "tcm-injection": 19,
-    "tcr-t": 3
+    "tcr-t": 3,
+    "rna-aptamer": 2,
+    "cell-mediated-gene-therapy": 2
   },
   "ta_counts": {
     "immunology": 229,
     "oncology": 501,
     "neuroscience": 294,
-    "rare-disease": 164,
+    "rare-disease": 160,
     "hematology": 167,
-    "nephrology": 34,
+    "nephrology": 35,
     "vaccines": 90,
     "dermatology": 57,
     "infectious-disease": 304,
@@ -99,7 +101,8 @@
     "gastroenterology": 128,
     "respiratory": 121,
     "cardiometabolic": 369,
-    "ophthalmology": 67
+    "ophthalmology": 68,
+    "musculoskeletal": 4
   },
   "shards": [
     {
@@ -130,7 +133,7 @@
     {
       "id": "north_america",
       "file": "catalog/north_america.json",
-      "count": 491
+      "count": 494
     },
     {
       "id": "oceania",
@@ -140,7 +143,7 @@
     {
       "id": "other_apac",
       "file": "catalog/other_apac.json",
-      "count": 544
+      "count": 543
     }
   ]
 }

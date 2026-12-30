@@ -17,7 +17,7 @@
       detailedSource: "原始披露 ↗",
       txClose: "股权价值",
       txCombined: "首付与近期里程碑",
-      notesPipeline: "研发与批准状态对应各自来源日期。适应证仅标明研究领域，完整批准范围请查监管文件。",
+      notesPipeline: "同名药物可关联多家企业、市场或适应证。产品销售、合作收入与特许权使用费口径不同，不宜相加。批准范围以监管文件为准。",
       msAccelerated: "美国加速批准",
       msReg: "美国批准",
       msSource: "来源 ↗",
@@ -56,7 +56,7 @@
       dealsLegendNote: '连线颜色、粗细与实虚线区分交易类型；节点大小表示当前入图的独立交易数，均不表示金额。',
       tabDeals: '交易与合作', dealUpfront: '首付款', dealDetail: '交易说明', dealValue: '交易规模', dealTotal: '潜在总额', dealAsset: '标的', dealStatus: '状态', dealParties: '交易方', noDeals: '暂无交易记录', dealCounterparty: '对手方',
       grpTitle: '集团 / 控股关系图谱', grpSub: "箭头从母公司指向子公司，颜色区分企业集团。选择节点查看企业档案。",
-      allGroups: '全部集团', grpRelations: '集团 / 控股关系', grpMemberOf: '隶属集团', grpParentCo: '母公司', grpSubs: '控股子公司', grpSiblings: '同集团企业', grpCountTpl: '收录 {g} 个集团 · {n} 家企业',
+      allGroups: '全部集团', grpRelations: '集团 / 控股关系', grpMemberOf: '隶属集团', grpParentCo: '母公司', grpUltimateParent: '集团母公司', referenceProduct: '参照药', grpSubs: '控股子公司', grpSiblings: '同集团企业', grpCountTpl: '收录 {g} 个集团 · {n} 家企业',
       grpSizeTitle: '节点大小 · 组织角色', grpOtherMember: '其他集团成员',
       grpSizeNote: '大小区分集团母公司、上市旗舰与其他成员，不表示营收、市值或员工数。集团颜色在筛选时保持一致。',
       polTitle: "中国医药政策", polSub: "查看发布时间、实施日期、主管部门和政策原文。",
@@ -78,7 +78,7 @@
       reset: '重置',
       catTitle: '企业目录',
       modTitle: '药物模态分布', modSub: "按技术类别与具体模态展开。选择外圈扇区筛选企业目录。",
-      trTitle: "研发阶段与治疗领域", trPhase: '在研管线按阶段', trTa: '治疗领域分布', trModality: "药物模态分布", trRegion: "企业总部地区分布",
+      trTitle: "研发阶段与治疗领域", trPhase: '药物记录的研发与监管状态', trTa: '治疗领域分布', trModality: "药物模态分布", trRegion: "企业总部地区分布",
       coTitle: "药品销售与企业分布", coSub: "IQVIA MIDAS 出厂价口径，单位为十亿美元。中国仅含医院，巴西仅含零售。未进榜的市场以横线标示。", coRadar: "所选市场的样本量",
       bmTitle: '中国 ↔ 国际对标', bmSub: '中国创新药/企业与其国际对标的并列对照。',
       msTitle: "行业里程碑", msSub: "按日期回看获批、上市与交易。选择记录查看企业档案。",
@@ -103,7 +103,7 @@
       flagship: '旗舰药物', pipeline: '在研管线', sources: '来源', parent: '母公司', subsidiary: '子公司',
       vsIncumbent: '替代/赶超对象', before: '此前差距', achievement: '突破', stillMissing: '仍待补足',
       confidence: '置信度', blockbuster: '重磅药', addCompare: '+对比', inCompare: '已加入',
-      ph_preclinical: '临床前', ph_ph1: 'I期', ph_ph2: 'II期', ph_ph3: 'III期', ph_filed: '申报', ph_approved: '已上市', ph_withdrawn: '已撤市'
+      ph_preclinical: '临床前', ph_ph1: 'I期', ph_ph2: 'II期', ph_ph3: 'III期', ph_filed: '已申报', ph_approved: '已获批', ph_crl: '美国未批准', ph_withdrawn: '撤销或终止'
     },
     en: {
       searchHint: "Find a company, ticker or product",
@@ -116,7 +116,7 @@
       detailedSource: "Original filing ↗",
       txClose: "Equity value",
       txCombined: "Upfront and early milestones",
-      notesPipeline: "Status follows each dated source. Disease areas are abbreviated. Consult the regulator for the full scope of approval.",
+      notesPipeline: "Brands can recur across companies, markets or indications. Sales, collaboration revenue and royalties are not additive. See the regulator for approved indications.",
       msAccelerated: "US accelerated approval",
       msReg: "US approval",
       msSource: "Source ↗",
@@ -155,7 +155,7 @@
       dealsLegendNote: 'Line color, width and dash pattern identify the deal type; node size counts distinct deals currently in the graph. Neither encodes the amount.',
       tabDeals: 'Deals & partnerships', dealUpfront: 'Upfront', dealDetail: 'Transaction details', dealValue: 'Deal value', dealTotal: 'Total (incl. milestones)', dealAsset: 'Asset', dealStatus: 'Status', dealParties: 'Parties', noDeals: 'No deals recorded', dealCounterparty: 'Counterparty',
       grpTitle: 'Corporate group / ownership graph', grpSub: "Arrows point from parent to subsidiary. Colours identify groups. Select a node for the company profile.",
-      allGroups: 'All groups', grpRelations: 'Corporate group / ownership', grpMemberOf: 'Part of group', grpParentCo: 'Parent', grpSubs: 'Controlled subsidiaries', grpSiblings: 'Group affiliates', grpCountTpl: 'Catalog: {g} groups · {n} companies',
+      allGroups: 'All groups', grpRelations: 'Corporate group / ownership', grpMemberOf: 'Part of group', grpParentCo: 'Parent', grpUltimateParent: 'Ultimate parent', referenceProduct: 'Reference product', grpSubs: 'Controlled subsidiaries', grpSiblings: 'Group affiliates', grpCountTpl: 'Catalog: {g} groups · {n} companies',
       grpSizeTitle: 'Node size · organizational role', grpOtherMember: 'Other group member',
       grpSizeNote: 'Size distinguishes group holdcos, listed flagships and other members; it does not encode revenue, market value or employee count. Group colors stay consistent when filtering.',
       polTitle: "China pharmaceutical policies", polSub: "Review the publishing authority, effective dates and original documents.",
@@ -177,7 +177,7 @@
       reset: 'Reset',
       catTitle: 'Company catalog',
       modTitle: 'Drug modality breakdown', modSub: "The inner ring groups broader technologies. Select an outer segment to filter companies.",
-      trTitle: "Development stages and therapeutic areas", trPhase: 'Pipeline by phase', trTa: 'Therapeutic-area distribution', trModality: "Product records by modality", trRegion: "Companies by HQ region",
+      trTitle: "Development stages and therapeutic areas", trPhase: 'Product records by clinical or regulatory status', trTa: 'Therapeutic-area distribution', trModality: "Product records by modality", trRegion: "Companies by HQ region",
       coTitle: "Pharmaceutical sales and company presence", coSub: "IQVIA MIDAS sales in USD billions at ex-manufacturer prices. China covers hospitals only, Brazil retail only. A dash means the market fell outside the published top ten.", coRadar: "Atlas coverage in selected markets",
       bmTitle: 'China ↔ international benchmarks', bmSub: 'Chinese innovative drugs/companies side-by-side with their international analogs.',
       msTitle: "Industry milestones", msSub: "Approvals, listings and transactions by date. Select an entry to open its company profile.",
@@ -202,7 +202,7 @@
       flagship: 'Flagship drugs', pipeline: 'Pipeline', sources: 'Sources', parent: 'Parent', subsidiary: 'Subsidiary',
       vsIncumbent: 'Displaces / catches', before: 'Prior gap', achievement: 'Achievement', stillMissing: 'Still missing',
       confidence: 'Confidence', blockbuster: 'Blockbuster', addCompare: '+ compare', inCompare: 'added',
-      ph_preclinical: 'Preclinical', ph_ph1: 'Ph 1', ph_ph2: 'Ph 2', ph_ph3: 'Ph 3', ph_filed: 'Filed', ph_approved: 'Approved', ph_withdrawn: 'Withdrawn'
+      ph_preclinical: 'Preclinical', ph_ph1: 'Ph 1', ph_ph2: 'Ph 2', ph_ph3: 'Ph 3', ph_filed: 'Filed', ph_approved: 'Approved', ph_crl: 'US CRL', ph_withdrawn: 'Withdrawn / ended'
     }
   };
 

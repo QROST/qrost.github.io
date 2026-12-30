@@ -6352,15 +6352,25 @@
       "brand_name": "Povetacicept",
       "modality_id": "fusion-protein",
       "therapeutic_area_id": "nephrology",
-      "indication_en": "IgA nephropathy and autoimmune glomerulonephritis",
-      "indication_zh": "IgA肾病及自身免疫性肾小球肾炎",
-      "approval_status": "ph3",
+      "indication_en": "IgA nephropathy (US application)",
+      "indication_zh": "IgA 肾病（美国申报适应证）",
+      "approval_status": "filed",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "confidence": 0.9,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://investors.vrtx.com/node/35201/pdf#page=1",
+          "title": "Vertex · FDA extends povetacicept review for IgA nephropathy (2026-11-25)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-us-fda-acceptance-biologics-license-application",
+          "title": "Vertex · FDA accepts IgA nephropathy BLA for review",
+          "accessed": "2026-12-30"
+        },
         {
           "title": "Alpine povetacicept IgA nephropathy data",
           "url": "https://www.businesswire.com/news/home/20240410724204/en/"
@@ -6369,7 +6379,9 @@
           "title": "Povetacicept (ALPN-303) program page",
           "url": "https://www.alpineimmunesciences.com/alpn-303/"
         }
-      ]
+      ],
+      "scope_zh": "美国 · IgA 肾病，2026 年 11 月目标审评日期延后最多三个月",
+      "scope_en": "US · IgA nephropathy. In November 2026 the FDA extended its target review date by up to three months."
     },
     {
       "id": "alpine-immune-sciences-povetacicept-cytopenia",
@@ -6392,7 +6404,9 @@
           "title": "Alpine RUBY-4 autoimmune cytopenias basket study",
           "url": "https://www.alpineimmunesciences.com/alpn-303/"
         }
-      ]
+      ],
+      "scope_zh": "免疫性血小板减少症、自身免疫性溶血性贫血",
+      "scope_en": "Immune thrombocytopenia and autoimmune haemolytic anaemia"
     },
     {
       "id": "coherus-biosciences-loqtorzi",
@@ -10161,19 +10175,29 @@
     },
     {
       "id": "ivonescimab-smmt",
-      "name_zh": "ivonescimab（SMT112）",
+      "name_zh": "依沃西单抗（SMT112）",
       "name_en": "ivonescimab",
       "brand_name": "ivonescimab",
       "company_id": "summit-therapeutics",
       "modality_id": "bispecific-antibody",
       "therapeutic_area_id": "oncology",
-      "indication_zh": "EGFR突变型非小细胞肺癌（联合化疗，post-TKI）；PD-L1阳性非小细胞肺癌",
-      "indication_en": "EGFR-mutated NSCLC in combination with chemotherapy post-TKI; PD-L1-positive NSCLC",
-      "approval_status": "filed",
+      "indication_zh": "EGFR 突变非鳞非小细胞肺癌，既往接受 EGFR-TKI 后联合化疗",
+      "indication_en": "EGFR-mutated non-squamous non-small cell lung cancer after EGFR-TKI therapy, in combination with chemotherapy",
+      "approval_status": "crl",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "north_america",
       "sources": [
+        {
+          "url": "https://download.open.fda.gov/crl/CRL_BLA761524_20261113.pdf#page=1",
+          "title": "FDA · BLA 761524 complete response letter (2026-11-13)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://smmttx.com/news/press-releases/news-details/2026/Summit-Therapeutics-Provides-Update-Regarding-Ivonescimab-Biologics-License-Application/default.aspx",
+          "title": "Summit · complete response for the HARMONi application (2026-11-15)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.biospace.com/press-releases/summit-therapeutics-announces-u-s-fda-acceptance-of-biologics-license-application-bla-seeking-approval-for-ivonescimab-in-combination-with-chemotherapy-in-treatment-of-patients-with-egfrm-nsclc-post-tki-therapy",
           "title": "Summit Therapeutics BLA Acceptance for Ivonescimab",
@@ -10181,7 +10205,10 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "complete_response_date_us": "2026-11-13",
+      "scope_zh": "美国 · EGFR 突变肺癌联合化疗，FDA 完整回复函指本次申请未获批准",
+      "scope_en": "US · FDA complete response letter. The application for EGFR-mutated lung cancer with chemotherapy was not approved in its current form."
     },
     {
       "id": "qelbree-viloxazine",
@@ -10746,13 +10773,7 @@
         "FDA",
         "EMA"
       ],
-      "latest_annual_sales": {
-        "value": 11200000000,
-        "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.accio.com/business/what-are-pfizers-top-selling-drugs",
-        "note_en": "Pfizer share of Eliquis global revenue 2024"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": true,
       "drug_class": "originator",
       "target_mechanism_zh": "Factor Xa抑制剂",
@@ -10765,8 +10786,26 @@
           "url": "https://www.accio.com/business/what-are-pfizers-top-selling-drugs",
           "title": "Pfizer Top-Selling Drugs 2024",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+          "title": "Pfizer · FY2025 Form 10-K, revenues by product",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "辉瑞确认的收入 · 与百时美施贵宝合作口径不可相加",
+      "scope_en": "Revenue recognised by Pfizer · not additive with BMS figures",
+      "reported_annual_amount": {
+        "value": 7961000000,
+        "currency": "USD",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "product_revenue",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+        "note_zh": "辉瑞确认的收入 · 与百时美施贵宝合作口径不可相加",
+        "note_en": "Revenue recognised by Pfizer · not additive with BMS figures",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "pfizer-paxlovid",
@@ -11428,13 +11467,7 @@
         "FDA",
         "EMA"
       ],
-      "latest_annual_sales": {
-        "value": 13300000000,
-        "currency": "USD",
-        "year": 2024,
-        "source_url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
-        "note_en": "FY2024 total Eliquis revenue (co-marketed with Pfizer); BMS holds primary marketing rights"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": true,
       "drug_class": "originator",
       "target_mechanism_zh": "Factor Xa抑制剂",
@@ -11447,8 +11480,26 @@
           "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
           "title": "BMS Full-Year 2024 Financial Results",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+          "title": "Bristol Myers Squibb · FY2025 Form 10-K, product revenue and alliances",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "百时美施贵宝确认的收入 · 与辉瑞合作口径不可相加",
+      "scope_en": "Revenue recognised by BMS · not additive with Pfizer figures",
+      "reported_annual_amount": {
+        "value": 14443000000,
+        "currency": "USD",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "product_revenue",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+        "note_zh": "百时美施贵宝确认的收入 · 与辉瑞合作口径不可相加",
+        "note_en": "Revenue recognised by BMS · not additive with Pfizer figures",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "bms-opdivo",
@@ -11467,13 +11518,7 @@
         "FDA",
         "EMA"
       ],
-      "latest_annual_sales": {
-        "value": 9300000000,
-        "currency": "USD",
-        "year": 2024,
-        "source_url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
-        "note_en": "FY2024 Opdivo global revenue"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": true,
       "drug_class": "originator",
       "target_mechanism_zh": "抗PD-1单克隆抗体",
@@ -11486,8 +11531,26 @@
           "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2024/default.aspx",
           "title": "BMS Full-Year 2024 Financial Results",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+          "title": "Bristol Myers Squibb · FY2025 Form 10-K, product revenue and alliances",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "百时美施贵宝确认的 Opdivo 收入 · 不含单列的 Qvantig",
+      "scope_en": "Opdivo revenue recognised by BMS · excludes separately reported Qvantig",
+      "reported_annual_amount": {
+        "value": 10049000000,
+        "currency": "USD",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "product_revenue",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+        "note_zh": "百时美施贵宝确认的 Opdivo 收入 · 不含单列的 Qvantig",
+        "note_en": "Opdivo revenue recognised by BMS · excludes separately reported Qvantig",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "bms-revlimid",
@@ -12018,13 +12081,7 @@
         "FDA",
         "EMA"
       ],
-      "latest_annual_sales": {
-        "value": 14150000000,
-        "currency": "USD",
-        "year": 2024,
-        "source_url": "https://www.globenewswire.com/news-release/2025/02/04/3020099/0/en/Regeneron-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-and-Operating-Results-Initiates-Quarterly-Dividend-and-Increases-Total-Share-Repurchase-Capacity-to-4-5-Billion.html",
-        "note_en": "FY2024 Dupixent global net sales up 22% (co-marketed with Sanofi)"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": true,
       "drug_class": "originator",
       "target_mechanism_zh": "抗IL-4Rα单克隆抗体（阻断IL-4和IL-13信号）",
@@ -12037,8 +12094,26 @@
           "url": "https://www.globenewswire.com/news-release/2025/02/04/3020099/0/en/Regeneron-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-and-Operating-Results-Initiates-Quarterly-Dividend-and-Increases-Total-Share-Repurchase-Capacity-to-4-5-Billion.html",
           "title": "Regeneron Q4 and Full-Year 2024 Financial Results",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-fourth-quarter-and-full-year-2025-financial",
+          "title": "Regeneron · FY2025 Sanofi-recorded Dupixent net sales in USD",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "再生元披露的赛诺菲全球净销售额 · 与欧元记录不可相加",
+      "scope_en": "Sanofi global net sales reported by Regeneron in USD · also reported in EUR",
+      "reported_annual_amount": {
+        "value": 17806700000,
+        "currency": "USD",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "partner_sales",
+        "source_url": "https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-fourth-quarter-and-full-year-2025-financial",
+        "note_zh": "再生元披露的赛诺菲全球净销售额 · 与欧元记录不可相加",
+        "note_en": "Sanofi global net sales reported by Regeneron in USD · also reported in EUR",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "regeneron-eylea",
@@ -12134,13 +12209,7 @@
       "key_markets": [
         "FDA"
       ],
-      "latest_annual_sales": {
-        "value": 175000000,
-        "currency": "USD",
-        "year": 2024,
-        "source_url": "https://investors.biogen.com/static-files/a4eadd7a-6e77-4110-8289-94816df02324",
-        "note_en": "Approximate FY2024 US revenue based on quarterly data (Q4 ~$50M US)"
-      },
+      "latest_annual_sales": null,
       "is_blockbuster": false,
       "drug_class": "originator",
       "target_mechanism_zh": "抗淀粉样蛋白原纤维单克隆抗体",
@@ -12153,8 +12222,26 @@
           "url": "https://investors.biogen.com/static-files/a4eadd7a-6e77-4110-8289-94816df02324",
           "title": "Biogen Q4 2024 Exhibit 99.1",
           "accessed": "2026-06"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+          "title": "Biogen · FY2025 Form 10-K, Alzheimer’s collaboration revenue",
+          "accessed": "2026-12-30"
         }
-      ]
+      ],
+      "scope_zh": "百健确认的合作收入 · 已考虑成本分摊，与卫材销售额不可相加",
+      "scope_en": "Biogen collaboration revenue after cost sharing · do not add to Eisai sales",
+      "reported_annual_amount": {
+        "value": 177700000,
+        "currency": "USD",
+        "year": 2025,
+        "period_end": "2025-12-31",
+        "kind": "collaboration",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+        "note_zh": "百健确认的合作收入 · 已考虑成本分摊，与卫材销售额不可相加",
+        "note_en": "Biogen collaboration revenue after cost sharing · do not add to Eisai sales",
+        "last_verified": "2026-12-30"
+      }
     },
     {
       "id": "biogen-tysabri",
@@ -12486,6 +12573,158 @@
           "accessed": "2026-06"
         }
       ]
+    },
+    {
+      "id": "remicade",
+      "company_id": "jnj",
+      "name_zh": "英夫利西单抗",
+      "name_en": "Infliximab",
+      "brand_name": "Remicade",
+      "inn": "infliximab",
+      "modality_id": "mab",
+      "therapeutic_area_id": "immunology",
+      "secondary_ta_ids": [
+        "gastroenterology"
+      ],
+      "indication_zh": "克罗恩病、类风湿关节炎等",
+      "indication_en": "Crohn’s disease and rheumatoid arthritis, among other indications",
+      "approval_status": "approved",
+      "first_approval_year": 1998,
+      "key_markets": [
+        "FDA"
+      ],
+      "is_blockbuster": true,
+      "drug_class": "originator",
+      "region": "north_america",
+      "confidence": 0.95,
+      "latest_annual_sales": {
+        "value": 1768000000,
+        "currency": "USD",
+        "year": 2025,
+        "source_url": "https://www.jnj.com/download/johnson-johnson-2025-annual-report#page=37",
+        "note_zh": "强生披露的全球销售额",
+        "note_en": "Worldwide sales reported by Johnson & Johnson"
+      },
+      "scope_zh": "美国最早于 1998 年批准 · 销售额为强生 2025 年全球口径",
+      "scope_en": "First US approval in 1998 · J&J worldwide sales for 2025",
+      "sources": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/purplebooksearch/index.cfm?blaNo=103772&event=productdetails",
+          "title": "FDA Purple Book · Remicade (BLA 103772)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.jnj.com/media-center/press-releases/janssen-to-present-data-across-broad-rheumatology-portfolio-and-immunology-pipeline-at-the-2016-american-college-of-rheumatology-meeting",
+          "title": "Janssen · Remicade product and approved indications",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.jnj.com/download/johnson-johnson-2025-annual-report#page=37",
+          "title": "Johnson & Johnson · FY2025 annual report, worldwide Innovative Medicine sales",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/remsima",
+          "title": "EMA · Remsima, reference product Remicade",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "lucentis",
+      "company_id": "genentech",
+      "name_zh": "雷珠单抗",
+      "name_en": "Ranibizumab",
+      "brand_name": "Lucentis",
+      "inn": "ranibizumab",
+      "modality_id": "mab",
+      "therapeutic_area_id": "ophthalmology",
+      "indication_zh": "新生血管性年龄相关性黄斑变性等",
+      "indication_en": "Neovascular age-related macular degeneration, among other indications",
+      "approval_status": "approved",
+      "first_approval_year": 2006,
+      "key_markets": [
+        "FDA"
+      ],
+      "is_blockbuster": false,
+      "drug_class": "originator",
+      "region": "north_america",
+      "confidence": 0.95,
+      "latest_annual_sales": {
+        "value": 58000000,
+        "currency": "CHF",
+        "year": 2025,
+        "source_url": "https://assets.roche.com/f/176343/x/fca190f63e/fb25e.pdf",
+        "note_zh": "罗氏披露的美国销售额，仅限美国。",
+        "note_en": "US sales only, as reported by Roche."
+      },
+      "scope_zh": "抗体片段 · 2006 年美国获批，销售额仅为罗氏 2025 年美国口径",
+      "scope_en": "Antibody fragment · approved in the US in 2006. Roche US sales only for 2025.",
+      "sources": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/purplebooksearch/index.cfm?blaNo=125156&event=productdetails",
+          "title": "FDA Purple Book · Lucentis (BLA 125156)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.gene.com/medical-professionals/medicines/lucentis",
+          "title": "Genentech · Lucentis (ranibizumab) US product information",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://assets.roche.com/f/176343/x/fca190f63e/fb25e.pdf",
+          "title": "Roche · Finance Report 2025, Lucentis US sales",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/biosimilars/biosimilar-product-information",
+          "title": "FDA · biosimilars and reference products",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "tg-c-invossa",
+      "name_zh": "Invossa（TG-C）",
+      "name_en": "TG-C (Invossa)",
+      "brand_name": "Invossa",
+      "company_id": "kolon-tissuegene",
+      "modality_id": "cell-mediated-gene-therapy",
+      "therapeutic_area_id": "musculoskeletal",
+      "indication_zh": "膝关节骨性关节炎",
+      "indication_en": "Knee osteoarthritis",
+      "approval_status": "ph3",
+      "drug_class": "originator",
+      "is_blockbuster": false,
+      "region": "north_america",
+      "sources": [
+        {
+          "url": "https://www.tissuegene.com/en_US/investors/pr/detail/45/kolon-tissuegene-reports-topline-activion-ii-phase-3",
+          "title": "Kolon TissueGene · US ACTiVION-II phase 3 report (2026-07-20)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/clinical-trials",
+          "title": "Kolon TissueGene · TG-C programme and technology class",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/contact",
+          "title": "Kolon TissueGene · US office in Rockville, Maryland",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/kolon-tissuegene-highlights-long-term-safety-data-and-potential-us-fda-pathway-for-tg-c-at-oarsi-world-congress-302439695.html",
+          "title": "Kolon TissueGene OARSI 2025 – PR Newswire",
+          "accessed": "2026-06-19"
+        }
+      ],
+      "confidence": 0.6,
+      "last_verified": "2026-12-30",
+      "scope_zh": "TG-C · 美国膝骨关节炎 III 期研究",
+      "scope_en": "TG-C · US phase 3 study in knee osteoarthritis"
     }
   ]
 }

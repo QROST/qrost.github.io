@@ -777,14 +777,14 @@
         "ivonescimab"
       ],
       "therapeutic_area_id": "oncology",
-      "headline_zh": "依沃西单抗（AK112）在HARMONi-2 III期试验中头对头击败帕博利珠单抗（K药），成为全球首个在随机对照III期中超越K药的药物",
-      "headline_en": "Ivonescimab (AK112) beats pembrolizumab (Keytruda) head-to-head in Phase 3 HARMONi-2 — first drug to demonstrate superiority over Keytruda in a randomized controlled trial",
-      "before_gap_zh": "帕博利珠单抗（K药，默沙东）是一线PD-L1阳性NSCLC标准治疗，无任何药物在随机对照III期中击败过K药单药",
-      "before_gap_en": "Pembrolizumab (Keytruda, MSD/Merck) was the standard first-line monotherapy for PD-L1-positive NSCLC; no drug had ever beaten Keytruda monotherapy in a randomized Phase 3 trial",
-      "achievement_zh": "HARMONi-2（398例中国一线PD-L1+晚期NSCLC患者），依沃西单抗中位PFS 11.14个月 vs 帕博利珠单抗5.82个月（HR=0.51，P<0.0001），降低疾病进展风险49%",
-      "achievement_en": "HARMONi-2 (398 patients, first-line PD-L1+ advanced NSCLC in China): ivonescimab median PFS 11.14 mo vs pembrolizumab 5.82 mo (HR=0.51, P<0.0001); 49% reduction in progression/death risk",
-      "still_missing_zh": "HARMONi-2仅在中国人群中进行；全球多区域III期（HARMONi）尚在进行；总生存数据待成熟；FDA/EMA批准尚未获得",
-      "still_missing_en": "HARMONi-2 conducted only in Chinese patients; global multi-regional Phase 3 (HARMONi) ongoing; overall survival data immature; FDA/EMA approvals not yet obtained",
+      "headline_zh": "依沃西单抗与帕博利珠单抗的一线单药对照 · 中国 HARMONi-2 研究",
+      "headline_en": "Ivonescimab versus pembrolizumab as first-line monotherapy in China · HARMONi-2",
+      "before_gap_zh": "这项 III 期研究比较两种一线单药方案，主要终点为无进展生存期（PFS）。",
+      "before_gap_en": "This phase 3 trial compared two first-line monotherapies using progression-free survival (PFS) as the primary endpoint.",
+      "achievement_zh": "中国研究纳入 398 名 PD-L1 阳性晚期非小细胞肺癌患者。中位 PFS 为 11.14 个月与 5.82 个月，风险比 0.51（P < 0.0001）。",
+      "achievement_en": "The Chinese trial included 398 participants with PD-L1-positive advanced NSCLC. Median PFS was 11.14 versus 5.82 months, with a hazard ratio of 0.51 (P < 0.0001).",
+      "still_missing_zh": "这项 PFS 比较无法直接说明总生存期差异。另一个项目 HARMONi 研究既往接受 EGFR-TKI 的患者与联合化疗方案。FDA 于 2026 年 11 月对后者的美国申请发出完整回复函。",
+      "still_missing_en": "This PFS comparison does not establish a difference in overall survival. The separate HARMONi programme studied chemotherapy combinations after EGFR-TKI treatment. The FDA issued a complete response letter for that US application in November 2026.",
       "metrics": [
         {
           "label_zh": "PFS风险比（依沃西 vs K药）",
@@ -810,6 +810,26 @@
       "incumbent_product_ids": [],
       "confidence": 0.95,
       "sources": [
+        {
+          "url": "https://akesobio.com/media/2304/wclc-2024-presentation-harmoni-2.pdf#page=6",
+          "title": "Akeso · HARMONi-2 phase 3 PFS analysis, China",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40057343/?fc=20210516190614&ff=20250809163300&v=2.18.0.post9+e462414",
+          "title": "The Lancet · HARMONi-2 randomised phase 3 trial",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://download.open.fda.gov/crl/CRL_BLA761524_20261113.pdf#page=1",
+          "title": "FDA · BLA 761524 complete response letter (2026-11-13)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://smmttx.com/news/press-releases/news-details/2026/Summit-Therapeutics-Provides-Update-Regarding-Ivonescimab-Biologics-License-Application/default.aspx",
+          "title": "Summit · complete response for the HARMONi application (2026-11-15)",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)02722-3/abstract",
           "title": "The Lancet: HARMONi-2 Phase 3 study publication",

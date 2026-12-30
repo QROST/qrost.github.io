@@ -293,6 +293,57 @@
       "confidence": 0.72,
       "last_verified": "2026-06",
       "sources": [{ "url": "https://www.nmpa.gov.cn/", "title": "NMPA — China National Medical Products Administration", "accessed": "2026-06" }]
+    },
+    {
+      "id": "rna-aptamer",
+      "name_zh": "RNA 适配体",
+      "name_en": "RNA aptamer",
+      "class": "rna_oligo",
+      "description_zh": "由折叠后的 RNA 分子识别特定靶标。RBM-007 是 RIBOMIC 的适配体候选药。",
+      "description_en": "An RNA molecule folds into a shape that recognises a target. RIBOMIC describes RBM-007 as an aptamer candidate.",
+      "representative_product_ids": [
+        "rbm007-amd",
+        "rbm007-achondro"
+      ],
+      "confidence": 0.9,
+      "sources": [
+        {
+          "url": "https://www.ribomic.com/eng/pipeline.php",
+          "title": "RIBOMIC · RNA aptamer pipeline",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.ribomic.com/eng/pipeline/rbm007.php",
+          "title": "RIBOMIC · RBM-007 clinical programmes",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
+    },
+    {
+      "id": "cell-mediated-gene-therapy",
+      "name_zh": "细胞介导基因疗法",
+      "name_en": "Cell-mediated gene therapy",
+      "class": "gene_therapy",
+      "description_zh": "以经过基因修饰的细胞为治疗产品组成部分。TG-C 是以膝骨关节炎为研究对象的项目。",
+      "description_en": "Genetically modified cells form part of the therapeutic product. TG-C is a programme for knee osteoarthritis.",
+      "representative_product_ids": [
+        "tg-c-invossa"
+      ],
+      "confidence": 0.9,
+      "sources": [
+        {
+          "url": "https://www.tissuegene.com/en_US/clinical-trials",
+          "title": "Kolon TissueGene · TG-C programme and technology class",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/investors/pr/detail/45/kolon-tissuegene-reports-topline-activion-ii-phase-3",
+          "title": "Kolon TissueGene · US ACTiVION-II phase 3 report (2026-07-20)",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "last_verified": "2026-12-30"
     }
   ]
 }

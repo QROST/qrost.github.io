@@ -32,7 +32,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 VALID_REGION = {"north_america", "europe", "japan", "greater_china", "oceania", "other_apac", "latam", "mea"}
 VALID_COMPANY_TYPE = {"originator_bigpharma", "biotech", "generics", "cdmo_cro", "vaccine", "biosimilar", "tcm", "diversified", "lifesci_tools", "medtech", "consumer_health", "venture_creation"}
 VALID_SITE_TYPE = {"HQ", "RD", "manufacturing", "commercial", "JV"}
-VALID_APPROVAL = {"preclinical", "ph1", "ph2", "ph3", "filed", "approved", "withdrawn"}
+VALID_APPROVAL = {"preclinical", "ph1", "ph2", "ph3", "filed", "approved", "crl", "withdrawn"}
 VALID_DRUG_CLASS = {"originator", "biosimilar", "generic"}
 VALID_MODALITY_CLASS = {
     "small_molecule", "mab", "bispecific", "adc", "fusion_protein", "peptide",
@@ -344,6 +344,19 @@ def main() -> int:
             if (p.get("approval_status") != "approved"
                     or not any(src.get("url", "").startswith("https://www.fda.gov/") for src in p.get("sources", []))):
                 errors.append(f"{ctx}: US approval needs an FDA source and approved status")
+        if p.get("approval_status") == "crl" or p.get("complete_response_date_us"):
+            # A US complete response letter is a decision on one application.
+            # Do not count it as a withdrawal, approval or pending filing.
+            try:
+                response_date = date.fromisoformat(p.get("complete_response_date_us", ""))
+            except (TypeError, ValueError):
+                response_date = None
+            if (p.get("approval_status") != "crl" or response_date is None
+                    or p.get("approval_date_us")
+                    or not any(src.get("url", "").startswith(("https://download.open.fda.gov/crl/",
+                                                              "https://www.fda.gov/"))
+                               for src in p.get("sources", []))):
+                errors.append(f"{ctx}: US CRL needs a valid decision date and FDA source")
         for field, valid in (("approval_status", VALID_APPROVAL), ("drug_class", VALID_DRUG_CLASS), ("region", VALID_REGION)):
             if p.get(field) and p[field] not in valid:
                 errors.append(f"{ctx}: invalid {field}={p.get(field)!r}")

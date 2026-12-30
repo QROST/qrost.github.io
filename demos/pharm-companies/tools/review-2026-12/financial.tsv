@@ -1,0 +1,12 @@
+id	former_year	former_currency	former_value	field	fiscal_year	period_end	kind	currency	value	scope_zh	source_url
+biogen-leqembi	2024	USD	175000000	reported_annual_amount	2025	2025-12-31	collaboration	USD	177700000	百健确认的合作收入 · 已考虑成本分摊，与卫材销售额不可相加	https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm
+bms-eliquis	2024	USD	13300000000	reported_annual_amount	2025	2025-12-31	product_revenue	USD	14443000000	百时美施贵宝确认的收入 · 与辉瑞合作口径不可相加	https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm
+bms-opdivo	2024	USD	9300000000	reported_annual_amount	2025	2025-12-31	product_revenue	USD	10049000000	百时美施贵宝确认的 Opdivo 收入 · 不含单列的 Qvantig	https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm
+dupixent	2024	EUR	13072000000	latest_annual_sales	2025	2025-12-31	sales	EUR	15714000000	赛诺菲全球净销售额 · 与再生元披露的美元金额为同一笔	https://www.sanofi.com/assets/dotcom/content-app/publications/annual-report-on-form-20-f/2025-01-01-form-20-f-2025-en.pdf#page=80
+efgartigimod-vyvgart-zai	2024	USD	93600000	latest_annual_sales	2025	2025-12-31	sales	USD	94198000	再鼎医药确认的 VYVGART 与 Hytrulo 合计收入	https://www.sec.gov/Archives/edgar/data/1704292/000170429226000015/zlab-20251231.htm
+leqembi	2024	JPY	44300000000	latest_annual_sales	2025	2026-03-31	sales	JPY	88000000000	卫材全球销售额 · 财年截至 2026 年 3 月	https://www2.jpx.co.jp/disc/45230/140120260514533726.pdf#page=4
+leqembi-lecanemab	2024	SEK	230400000	reported_annual_amount	2025	2025-12-31	royalties	SEK	502600000	BioArctic 收取的特许权使用费 · 与卫材销售额不可相加	https://www.bioarctic.com/files/Main/9978/4337913/bioarctic-annual-and-sustainability-report-2025.pdf#page=66
+opdivo-ono	2024	JPY	128000000000	latest_annual_sales	2025	2026-03-31	sales	JPY	114300000000	小野药品日本国内静脉制剂销售额 · 财年截至 2026 年 3 月	https://www.ono-pharma.com/sites/default/files/en/ir/library/financial_results/2026_4r_en%5B.pdf#page=23
+pfizer-eliquis	2024	USD	11200000000	reported_annual_amount	2025	2025-12-31	product_revenue	USD	7961000000	辉瑞确认的收入 · 与百时美施贵宝合作口径不可相加	https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm
+regeneron-dupixent	2024	USD	14150000000	reported_annual_amount	2025	2025-12-31	partner_sales	USD	17806700000	再生元披露的赛诺菲全球净销售额 · 与欧元记录不可相加	https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-fourth-quarter-and-full-year-2025-financial
+vyvgart-efgartigimod	2024	USD	2186000000	latest_annual_sales	2025	2025-12-31	sales	USD	4151316000	argenx 披露的产品净销售额 · 含多种剂型	https://www.sec.gov/Archives/edgar/data/1697862/000169786226000032/argx-20251231.htm

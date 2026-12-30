@@ -9087,9 +9087,9 @@
     },
     {
       "id": "gc-skycellflu",
-      "name_zh": "SKYCellflu（流感疫苗）",
-      "name_en": "SKYCellflu",
-      "brand_name": "SKYCellflu",
+      "name_zh": "GC FLU 四价流感疫苗",
+      "name_en": "GC FLU Quadrivalent",
+      "brand_name": "GC FLU Quadrivalent",
       "company_id": "gc-biopharma",
       "modality_id": "inactivated-vaccine",
       "therapeutic_area_id": "vaccines",
@@ -9100,22 +9100,34 @@
       "drug_class": "originator",
       "region": "other_apac",
       "confidence": 0.88,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.gcbiopharma.com/eng/product_view.do?idx=22",
+          "title": "GC Biopharma · GC FLU Quadrivalent product record",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://extranet.who.int/prequal/vaccines/p/gc-flu-quadrivalent-inj",
+          "title": "WHO · GC FLU Quadrivalent, GC Biopharma",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://kind.krx.co.kr/external/2025/03/18/001727/20250318008108/11011.htm",
           "title": "GC Biopharma Business Report",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "GC Biopharma · 四价灭活流感疫苗",
+      "scope_en": "GC Biopharma · quadrivalent inactivated influenza vaccine"
     },
     {
       "id": "gc-singrix",
-      "name_zh": "欣普利克（带状疱疹疫苗）",
+      "name_zh": "Shingrix（带状疱疹疫苗，韩国销售合作）",
       "name_en": "Shingrix (distributed)",
       "brand_name": "Shingrix",
       "company_id": "gc-biopharma",
-      "modality_id": "recombinant-protein",
+      "modality_id": "protein-subunit-vaccine",
       "therapeutic_area_id": "vaccines",
       "indication_zh": "带状疱疹预防",
       "indication_en": "Herpes zoster prevention",
@@ -9124,19 +9136,31 @@
       "drug_class": "originator",
       "region": "other_apac",
       "confidence": 0.88,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/shingrix",
+          "title": "EMA · Shingrix antigen and EU authorisation",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://ca.gsk.com/media/q55ntrsk/shingrix-pm-en.pdf#page=18",
+          "title": "GSK · Shingrix product monograph",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://kind.krx.co.kr/external/2025/03/18/001727/20250318008108/11011.htm",
           "title": "GC Biopharma Business Report",
           "accessed": "2026-06"
         }
       ],
-      "note_en": "GC Biopharma distributes GSK Shingrix in Korea"
+      "note_en": "Historical Korean commercial partnership with GSK.",
+      "scope_zh": "GSK 研发 · 韩国销售合作记录",
+      "scope_en": "GSK vaccine · Korean commercial partnership"
     },
     {
       "id": "sk-bioscience-skycellflu",
-      "name_zh": "SKYCellflu四价流感疫苗",
+      "name_zh": "SKYCellflu 四价流感疫苗",
       "name_en": "SKYCellflu Quadrivalent",
       "brand_name": "SKYCellflu",
       "company_id": "sk-bioscience",
@@ -9149,14 +9173,26 @@
       "drug_class": "originator",
       "region": "other_apac",
       "confidence": 0.88,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.skbioscience.com/en/business/products_01_01?id=4",
+          "title": "SK bioscience · SKYCellflu Quadrivalent product record",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://extranet.who.int/prequal/vaccines/p/skycellflu-quadrivalent-inj",
+          "title": "WHO · SKYCellflu Quadrivalent, SK Bioscience",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.skbioscience.com/en/product/vaccine",
           "title": "SK Bioscience Vaccine Portfolio",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "SK bioscience · 四价流感疫苗",
+      "scope_en": "SK bioscience · quadrivalent influenza vaccine"
     },
     {
       "id": "hugel-botulax",
@@ -9283,8 +9319,8 @@
     },
     {
       "id": "adimmune-adimflu-s",
-      "name_zh": "四价流感疫苗",
-      "name_en": "Quadrivalent Influenza Vaccine",
+      "name_zh": "安定伏裂解型四价流感疫苗",
+      "name_en": "AdimFlu-S (QIS) quadrivalent split influenza vaccine",
       "brand_name": "AdimFlu-S",
       "company_id": "adimmune",
       "modality_id": "inactivated-vaccine",
@@ -9297,13 +9333,20 @@
       "region": "other_apac",
       "sources": [
         {
+          "url": "https://www.adimmune.com.tw/tw/product/detail/_%E5%AE%89%E5%AE%9A%E4%BC%8F_%E8%A3%82%E8%A7%A3%E5%9E%8B%E5%9B%9B%E5%83%B9%E6%B5%81%E6%84%9F%E7%96%AB%E8%8B%97",
+          "title": "Adimmune · AdimFlu-S (QIS) quadrivalent split influenza vaccine",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://en.wikipedia.org/wiki/Adimmune",
           "title": "Adimmune - Wikipedia",
           "accessed": "2026-06"
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "国光生技 · 四价裂解型流感疫苗",
+      "scope_en": "Adimmune · quadrivalent split influenza vaccine"
     },
     {
       "id": "abl-bio-abl301",
@@ -10704,19 +10747,34 @@
     },
     {
       "id": "kolon-life-science-invossa",
-      "name_zh": "Invossa骨关节炎基因疗法",
-      "name_en": "Invossa",
+      "name_zh": "Invossa-K（韩国）",
+      "name_en": "Invossa-K (South Korea)",
       "brand_name": "Invossa",
       "company_id": "kolon-life-science",
-      "modality_id": "car-t",
-      "therapeutic_area_id": "immunology",
-      "indication_zh": "退行性骨关节炎",
-      "indication_en": "Degenerative osteoarthritis",
-      "approval_status": "approved",
+      "modality_id": "cell-mediated-gene-therapy",
+      "therapeutic_area_id": "musculoskeletal",
+      "indication_zh": "膝骨关节炎",
+      "indication_en": "Knee osteoarthritis",
+      "approval_status": "withdrawn",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "other_apac",
       "sources": [
+        {
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156333580",
+          "title": "Korea MFDS · Invossa-K marketing authorisation cancellation",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://kind.krx.co.kr/external/2026/03/18/002494/20260318011728/11011.htm",
+          "title": "Kolon Life Science · FY2025 report on the Korean licence cancellation (KRX, 2026-03-18)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.tissuegene.com/en_US/clinical-trials",
+          "title": "Kolon TissueGene · TG-C programme and technology class",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.koreabiomed.com/news/articleView.html?idxno=27584",
           "title": "Kolon Life Science – KBR",
@@ -10724,7 +10782,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "韩国 · 2019 年撤销上市许可",
+      "scope_en": "South Korea · marketing authorisation revoked in 2019"
     },
     {
       "id": "kangstem-biotech-furestem-ad",
@@ -10744,30 +10804,6 @@
         {
           "url": "https://stockanalysis.com/quote/kosdaq/217730/",
           "title": "KOSDAQ:217730 – Stock Analysis",
-          "accessed": "2026-06-19"
-        }
-      ],
-      "confidence": 0.6,
-      "last_verified": "2026-06"
-    },
-    {
-      "id": "tg-c-invossa",
-      "name_zh": "Invossa（TG-C）",
-      "name_en": "TG-C (Invossa)",
-      "brand_name": "Invossa",
-      "company_id": "kolon-tissuegene",
-      "modality_id": "aav-gene-therapy",
-      "therapeutic_area_id": "rare-disease",
-      "indication_zh": "膝关节骨性关节炎",
-      "indication_en": "Knee osteoarthritis",
-      "approval_status": "ph3",
-      "drug_class": "originator",
-      "is_blockbuster": false,
-      "region": "other_apac",
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/news-releases/kolon-tissuegene-highlights-long-term-safety-data-and-potential-us-fda-pathway-for-tg-c-at-oarsi-world-congress-302439695.html",
-          "title": "Kolon TissueGene OARSI 2025 – PR Newswire",
           "accessed": "2026-06-19"
         }
       ],
@@ -10852,15 +10888,20 @@
       "name_en": "CARTISTEM",
       "brand_name": "CARTISTEM",
       "company_id": "medipost",
-      "modality_id": "recombinant-protein",
-      "therapeutic_area_id": "rare-disease",
-      "indication_zh": "软骨退行性变（骨关节炎）",
-      "indication_en": "Repetitive and/or traumatic cartilage degeneration, degenerative osteoarthritis",
+      "modality_id": "msc-therapy",
+      "therapeutic_area_id": "musculoskeletal",
+      "indication_zh": "骨关节炎患者的膝关节软骨缺损",
+      "indication_en": "Knee articular cartilage defects in osteoarthritis",
       "approval_status": "approved",
       "drug_class": "originator",
       "is_blockbuster": false,
       "region": "other_apac",
       "sources": [
+        {
+          "url": "https://www.mfds.go.kr/eng/brd/m_30/view.do?seq=69798",
+          "title": "Korea MFDS · CARTISTEM product record",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://stockanalysis.com/quote/kosdaq/078160/company/",
           "title": "MEDIPOST Company Description",
@@ -10868,7 +10909,9 @@
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "韩国 · 2012 年获批用于特定膝关节软骨缺损",
+      "scope_en": "South Korea · approved in 2012 for specified knee cartilage defects"
     },
     {
       "id": "medipost-pneumostem",
@@ -12389,8 +12432,8 @@
       "name_en": "ELIXCYTE-OA (allogeneic adipose-derived MSC for knee osteoarthritis)",
       "brand_name": "ELIXCYTE",
       "company_id": "unicocell-biomed",
-      "modality_id": "recombinant-protein",
-      "therapeutic_area_id": "rare-disease",
+      "modality_id": "msc-therapy",
+      "therapeutic_area_id": "musculoskeletal",
       "indication_zh": "膝骨关节炎",
       "indication_en": "Knee osteoarthritis",
       "approval_status": "ph3",
@@ -12399,13 +12442,25 @@
       "region": "other_apac",
       "sources": [
         {
+          "url": "https://www.unicocell.com/news/detail/604",
+          "title": "UnicoCell · ELIXCYTE knee osteoarthritis phase 3 enrolment (2025-11-12)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.unicocell.com/en/website/news/detail/414",
+          "title": "UnicoCell · ELIXCYTE development update (2026-10-01)",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://www.unicocell.com/en/website/news/detail/399",
           "title": "UnicoCell Biomed Completes Patient Enrollment in Phase III",
           "accessed": "2026-06-19"
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "膝骨关节炎 · III 期研究完成入组",
+      "scope_en": "Knee osteoarthritis · phase 3 enrolment completed"
     },
     {
       "id": "elixcyte-ckd",
@@ -12413,8 +12468,8 @@
       "name_en": "ELIXCYTE-CKD (allogeneic adipose-derived MSC for chronic kidney disease)",
       "brand_name": "ELIXCYTE",
       "company_id": "unicocell-biomed",
-      "modality_id": "recombinant-protein",
-      "therapeutic_area_id": "rare-disease",
+      "modality_id": "msc-therapy",
+      "therapeutic_area_id": "nephrology",
       "indication_zh": "慢性肾病",
       "indication_en": "Chronic kidney disease",
       "approval_status": "ph2",
@@ -12423,13 +12478,30 @@
       "region": "other_apac",
       "sources": [
         {
+          "url": "https://www.unicocell.com/en/website/news/detail/401",
+          "title": "UnicoCell · ELIXCYTE-CKD phase 3 trial application (2025-12-22)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.unicocell.com/news/detail/619",
+          "title": "UnicoCell · ELIXCYTE renal phase 1/2 study (2026-02-02)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.unicocell.com/en/website/news/detail/414",
+          "title": "UnicoCell · ELIXCYTE development update (2026-10-01)",
+          "accessed": "2026-12-30"
+        },
+        {
           "url": "https://www.unicocell.com/en/website/news/detail/397",
           "title": "UnicoCell Accelerates Regenerative Medicine Strategy",
           "accessed": "2026-06-19"
         }
       ],
       "confidence": 0.6,
-      "last_verified": "2026-06"
+      "last_verified": "2026-12-30",
+      "scope_zh": "慢性肾病 · I/II 期已完成，另已提交美国 III 期试验申请",
+      "scope_en": "Chronic kidney disease · phase 1/2 completed, US phase 3 trial application submitted"
     },
     {
       "id": "vrn01-voronoi",
@@ -12676,14 +12748,21 @@
       "originator_product_id": "remicade",
       "region": "other_apac",
       "confidence": 0.92,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/remsima",
+          "title": "EMA · Remsima, reference product Remicade",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.koreabiomed.com/news/articleView.html?idxno=26744",
           "title": "Celltrion's 2024 revenue hits record high – Korea BioMed",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "欧盟 · 英夫利西单抗生物类似药",
+      "scope_en": "EU · infliximab biosimilar"
     },
     {
       "id": "yuflyma",
@@ -12701,7 +12780,7 @@
       "indication_zh": "类风湿关节炎、斑块型银屑病、克罗恩病等（阿达木单抗Humira生物类似药）",
       "indication_en": "RA, psoriasis, Crohn's disease (biosimilar to Humira/adalimumab)",
       "approval_status": "approved",
-      "first_approval_year": 2022,
+      "first_approval_year": 2021,
       "key_markets": [
         "FDA",
         "EMA"
@@ -12710,17 +12789,29 @@
       "drug_class": "biosimilar",
       "target_mechanism_zh": "抗TNF-α单克隆抗体",
       "target_mechanism_en": "Anti-TNF-α monoclonal antibody",
-      "originator_product_id": "humira",
+      "originator_product_id": "abbvie-humira",
       "region": "other_apac",
       "confidence": 0.9,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yuflyma",
+          "title": "EMA · Yuflyma, reference product Humira",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/biosimilars/biosimilar-product-information",
+          "title": "FDA · biosimilars and reference products",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.koreabiomed.com/news/articleView.html?idxno=26744",
           "title": "Celltrion's 2024 revenue hits record high – Korea BioMed",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "2021 年欧盟批准，2023 年美国批准",
+      "scope_en": "EU approval in 2021. US approval in 2023."
     },
     {
       "id": "hadlima",
@@ -12747,17 +12838,29 @@
       "drug_class": "biosimilar",
       "target_mechanism_zh": "抗TNF-α单克隆抗体",
       "target_mechanism_en": "Anti-TNF-α monoclonal antibody",
-      "originator_product_id": "humira",
+      "originator_product_id": "abbvie-humira",
       "region": "other_apac",
       "confidence": 0.88,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761059&event=productdetails",
+          "title": "FDA Purple Book · Hadlima (BLA 761059)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/biosimilars/biosimilar-product-information",
+          "title": "FDA · biosimilars and reference products",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://drugstorenews.com/pharmacy/samsung-bioepis-gets-fda-nod-for-biosimilar-hadlima",
           "title": "Samsung Bioepis gets FDA nod for biosimilar Hadlima – Drug Store News",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "美国 · FDA 于 2019 年批准",
+      "scope_en": "US · FDA approval in 2019"
     },
     {
       "id": "byooviz",
@@ -12783,14 +12886,21 @@
       "originator_product_id": "lucentis",
       "region": "other_apac",
       "confidence": 0.9,
-      "last_verified": "2026-06",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "url": "https://www.fda.gov/drugs/biosimilars/biosimilar-product-information",
+          "title": "FDA · biosimilars and reference products",
+          "accessed": "2026-12-30"
+        },
         {
           "url": "https://www.globenewswire.com/news-release/2021/09/20/2299687/0/en/FDA-Approves-Samsung-Bioepis-and-Biogen-s-BYOOVIZ-SB11-LUCENTIS-Biosimilar-ranibizumab-nuna.html",
           "title": "FDA Approves Samsung Bioepis and Biogen's BYOOVIZ (SB11) – GlobeNewswire",
           "accessed": "2026-06"
         }
-      ]
+      ],
+      "scope_zh": "美国 · 雷珠单抗生物类似药",
+      "scope_en": "US · ranibizumab biosimilar"
     },
     {
       "id": "covishield",

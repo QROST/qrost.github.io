@@ -177,8 +177,20 @@
       "name_zh": "可隆集团",
       "type": "conglomerate",
       "country": "KR",
-      "description_en": "Kolon Group is a South Korean conglomerate (chaebol) spanning chemicals, advanced materials, construction, fashion, and biotechnology. Its bio & healthcare arm is anchored by Kolon Life Science, the KOSDAQ-listed flagship that holds Asian commercialization rights to the cell-and-gene osteoarthritis therapy TG-C, and Kolon TissueGene, the KOSDAQ-listed developer of TG-C in which Kolon Life Science is the controlling/major shareholder.",
-      "description_zh": "可隆集团是韩国综合性企业集团（财阀），业务涵盖化工、先进材料、建筑、时尚与生物科技。其生物医疗板块以在 KOSDAQ 上市的旗舰公司可隆生命科学（持有骨关节炎细胞与基因疗法 TG-C 的亚洲商业化权利）为核心，以及在 KOSDAQ 上市、由可隆生命科学控股的 TG-C 开发商科隆组织基因公司。"
+      "description_en": "Kolon Group spans chemicals, materials, construction, fashion and biopharma. Kolon TissueGene develops TG-C. Kolon Life Science holds development and commercial rights in Asia and appears as an affiliate in the July 2026 ownership disclosure.",
+      "description_zh": "可隆集团业务涵盖化学品、材料、建筑、时尚和生物医药。Kolon TissueGene 研发 TG-C，可隆生命科学持有其亚洲开发与商业化权益。2026 年 7 月的交易所披露将可隆生命科学列为关联方。",
+      "sources": [
+        {
+          "url": "https://kind.krx.co.kr/external/2026/07/28/000827/20260728001783/00636.htm",
+          "title": "Kolon TissueGene · ownership disclosure (KRX, 2026-07-28)",
+          "accessed": "2026-12-30"
+        },
+        {
+          "url": "https://www.kolon.com/kr/media/newsDtl?detailsKey=8511",
+          "title": "Kolon Group · TG-C rights in Asia (2026)",
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "lepu-group",
