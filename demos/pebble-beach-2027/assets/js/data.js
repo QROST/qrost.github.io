@@ -89,7 +89,7 @@
       watchTitle: b('官方入口', 'Official links'),
       sourceWatchpoint: b('留意年份', 'Check the year'),
       archiveTitle: b('2026 档案', '2026 archive'),
-      archiveBody: b('上届的活动路线、停车图与交通信息仅供回顾。', 'Previous routes, parking maps and road notices are for historical reference.'),
+      archiveBody: b('上届路线和停车信息仅供回顾。档案中的官网链接可能已切换到下一届。', 'The archive records last year’s routes and parking. Its external links may already show a later edition.'),
       footerDisclaimer: b('CuriousArc 独立整理，与主办方无隶属关系。行程变动请以官方公告为准。', 'CuriousArc is an independent guide, unaffiliated with the organizers. Check official notices for changes.'),
       contact: b('联系', 'Contact')
     },
@@ -283,10 +283,12 @@
         summary: b('普通票含停车和场内接驳。周日无障碍停车点改在 Bird Rock。', 'General admission includes parking and local shuttles. Sunday accessible parking moves to Bird Rock.'),
         facts: [
           fact('普通票观众按工作人员引导停车，再乘接驳车抵达 Concours Village。贵宾票停车证代码在活动前 30 天开放。', 'General admission guests park as directed and take a shuttle to Concours Village. VIP digital parking codes become available 30 days before the event.', 'official-directions', 'official-faq'),
+          fact('拍卖预展及拍卖期间（8 月 11–14 日），Gooding 指引访客从 Forest Lake Road 进入 Lot 12。满位后按指示转至 Alva Lane 的 Lot 8。周五 15:00 起另开放练习场，经 Lot 8 进入。', 'For Gooding events on August 11–14, enter Lot 12 from Forest Lake Road. Overflow goes to Lot 8 on Alva Lane. On Friday, the driving range opens at 15:00 via Lot 8.', 'gooding-auctions'),
           fact('持政府签发的无障碍停车牌者按 ADA 标识行驶。8 月 12–14 日使用 Portola Road 旁的 Lot 9，15 日使用 17-Mile Drive 的 Bird Rock，提供免费接驳。', 'With a state-issued accessible parking placard, follow ADA signs to Lot 9 off Portola Road on August 12–14 or Bird Rock on 17-Mile Drive on August 15. Accessible shuttles are complimentary.', 'official-directions')
         ],
-        needs: [b('官网的汽车周、展区、巡游、普通停车和无障碍接驳五张图仍为 2026 版。', 'The week, village, Tour, general parking and accessible shuttle maps still show the 2026 edition.')],
-        sourceIds: ['official-directions', 'official-faq']
+        needs: [b('官网的汽车周、展区、巡游、普通停车和无障碍接驳五张图仍为 2026 版。', 'The week, village, Tour, general parking and accessible shuttle maps still show the 2026 edition.'),
+          b('拍卖行对周日停车证的日期标注前后不一。8 月 15 日主展请按主办方交通指引和现场标识行驶。', 'Gooding’s Sunday parking pass dates conflict. Follow the Concours directions and on-site signs on August 15.')],
+        sourceIds: ['official-directions', 'official-faq', 'gooding-auctions']
       },
       {
         id: 'commute', icon: '04', status: 'partial',
