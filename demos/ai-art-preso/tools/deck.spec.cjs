@@ -3673,7 +3673,7 @@ test('EBM sampling, noise controls and the driving studies work without remote a
   await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeGreaterThan(0);
 });
 
-test('P21, P25, P26 and P29 align the visible image edges after frame and angle changes',async({page})=>{
+test('P08, P21, P25, P26 and P29 align the visible image edges after frame and angle changes',async({page})=>{
   // Measure the painted area of a contained image, excluding any empty mat.
   async function aligned(selector,count){
     const boxes=await page.locator(selector).evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
@@ -3691,11 +3691,26 @@ test('P21, P25, P26 and P29 align the visible image edges after frame and angle 
   for(const [width,height] of [[1440,900],[920,565]]){
     await page.setViewportSize({width,height});
     if(width===920)await page.locator('#lang-toggle').click();
-    for(const id of ['cave-views','hall-frames']){
+    for(const id of ['facade-study','cave-views','hall-frames']){
       await show(page,id);
       for(const i of [0,1,2]){
         await page.locator('.still-btn').nth(i).click();
         await aligned('.sequence-image img,.still-btn img',4);
+        if(id==='facade-study'){
+          const gaps=await page.locator('#slide-facade-study').evaluate(root=>{
+            const r=selector=>root.querySelector(selector).getBoundingClientRect();
+            const images=Array.from(root.querySelectorAll('.sequence img'));
+            return {
+              mats:images.map(img=>Math.abs(img.height-img.width*img.naturalHeight/img.naturalWidth)),
+              above:r('.sequence-image img').top-r('.slide-header').bottom,
+              below:r('.slide-body').bottom-r('.sequence-rail').bottom
+            };
+          });
+          expect(Math.max(...gaps.mats)).toBeLessThan(1);
+          expect(gaps.above).toBeGreaterThanOrEqual(0);
+          expect(gaps.above).toBeLessThan(20);
+          expect(Math.abs(gaps.below)).toBeLessThan(10);
+        }
       }
     }
     await show(page,'photogrammetry-limit');

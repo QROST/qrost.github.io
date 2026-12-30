@@ -11,6 +11,21 @@
   width:75%;transform-origin:left center;transform:scaleX(calc(4 / 3));
 }
 
+/* The façade photo and its three previews are wider together than a
+   16:9 slide. Size the card to the images and their shared caption row. */
+@media screen and (min-width:901px) and (min-height:561px) {
+  body[data-view="deck"] #slide-facade-study {
+    width: min(100%,calc(100dvh * 16 / 9));
+    aspect-ratio: auto;
+  }
+  body[data-view="deck"] #slide-facade-study .slide-body {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 2.36;
+  }
+}
+
 /* The phone recording includes black edges around a 690 × 1024 active region
    in the 780 × 1040 preview. Keep the filmstrip along its lower edge. */
 #slide-splat [data-film="capture"] { --frame: 690 / 1024; }
@@ -24,6 +39,11 @@
 
   /* Resolve the main image and the three thumbnails together. The reciprocal
      of the summed height/width ratios gives the width of the contact strip. */
+  #slide-facade-study {
+    --main: calc(1200 / 620);
+    --strip: calc(1 / (620 / 1200 + 2 * 703 / 1360));
+  }
+  #slide-facade-study:has(.still-btn:not(:first-child)[aria-pressed=true]) { --main: calc(1360 / 703); }
   #slide-cave-views {
     --main: calc(1350 / 748);
     --strip: calc(1 / (748 / 1350 + 785 / 1250 + 784 / 1250));
@@ -35,7 +55,7 @@
     --strip: calc(1 / (767 / 1360 + 2 * 732 / 1300));
   }
   #slide-hall-frames:has(.still-btn:not(:first-child)[aria-pressed=true]) { --main: calc(1300 / 732); }
-  :is(#slide-cave-views,#slide-hall-frames) {
+  :is(#slide-facade-study,#slide-cave-views,#slide-hall-frames) {
     .slide-body { container-type: size; }
     .sequence {
       --footer: max(28px,2.5cqw);
@@ -56,6 +76,7 @@
     .placard { align-items: center; }
     .contact-print { gap: var(--gap); }
   }
+  #slide-facade-study .contact-print { grid-template-rows: minmax(0,.516667fr) repeat(2,minmax(0,.516912fr)); }
   #slide-cave-views .contact-print { grid-template-rows: minmax(0,.554074fr) minmax(0,.628fr) minmax(0,.6272fr); }
   #slide-hall-frames .contact-print { grid-template-rows: minmax(0,.563971fr) repeat(2,minmax(0,.563077fr)); }
 
@@ -178,6 +199,8 @@
 }
 
 @media screen and (max-width:900px), screen and (max-height:560px) {
+  #slide-facade-study .still-btn { aspect-ratio: 1360 / 703; }
+  #slide-facade-study .still-btn:first-child { aspect-ratio: 1200 / 620; }
   #slide-splat .film-stage {
     width: min(100%,calc(76svh * var(--frame)));
     aspect-ratio: var(--frame);

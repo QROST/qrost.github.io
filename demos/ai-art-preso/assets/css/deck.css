@@ -2264,13 +2264,9 @@ html[lang^="zh"] .bookend .slide-title { font-weight: 600; letter-spacing: -.02e
   }
   :is([data-tab="points"],[data-tab="yolo"],[data-tab="virtual"],
      [data-tab="intuition"],#slide-deepdream-2015) .exhibit-zoom-btn img {height:auto;}
-  #slide-facade-study .sequence-image {
-    align-content:center;grid-template-rows:minmax(0,auto) auto;
-  }
-  #slide-facade-study .sequence-image img {height:auto;}
 }
 @media screen and (max-width:900px),screen and (max-height:560px) {
-  :is(#slide-facade-study,#slide-cave-views,#slide-hall-frames) .still-btn {aspect-ratio:1.7;}
+  :is(#slide-cave-views,#slide-hall-frames) .still-btn {aspect-ratio:1.7;}
   :is(#slide-aerial,#slide-controlnet,#slide-lora-studio,#slide-stable-diffusion,#slide-lingbot,
       #slide-world-model-tracks,#slide-depth-cave-and-print) .film-stage {aspect-ratio:var(--frame,16/9);}
 }
@@ -2400,7 +2396,6 @@ html[lang^="zh"] .bookend .slide-title { font-weight: 600; letter-spacing: -.02e
     align-content:center;grid-template-rows:minmax(0,auto) auto;
   }
   #slide-deepdream-2015 .sequence-image img {height:auto;}
-  #slide-facade-study .sequence {grid-template-columns:minmax(0,3.7fr) minmax(0,1fr);gap:1cqw;}
 
   /* For the tower, the output and its two inputs form a single row. */
   .triptych-stage[data-subject="tower"] {
