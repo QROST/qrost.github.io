@@ -1,4 +1,4 @@
-"""The two manifest-backed homepage summaries and their README projections."""
+"""Manifest-backed homepage summaries and their README projections."""
 
 from __future__ import annotations
 
@@ -55,7 +55,26 @@ def summaries(root: Path) -> list[tuple[str, str, str, str, str]]:
         "founded/ownership/listing/headcount/sales/plant states, pinyin/initials search, HQ vs plant vs "
         "battery/software roles, clusters and sourced 2025 local output figures."
     )
+    pharma = root / "demos/pharm-companies/assets/data/manifest.json"
+    info = json.loads(pharma.read_text(encoding="utf-8"))
+    numbers = []
+    for key in ("companies", "products", "sites", "deals", "milestones"):
+        value = info.get("total_" + key)
+        if type(value) is not int or value < 0:
+            raise ValueError(f"home summaries: invalid pharmaceutical {key} count")
+        numbers.append(f"{value:,}")
+    companies, drugs, sites, deals, milestones = numbers
+    pharm_en = (
+        f"Browse {companies} companies and {drugs} drug records. "
+        "Track approvals, market data and acquisitions."
+    )
+    pharm_zh = (
+        f"检索 {companies} 家企业、{drugs} 条药物记录，查看新药审批、市场销售与并购交易。"
+    )
+    pharm_readme = (f"Global pharmaceutical atlas with {companies} companies, {sites} sites, "
+                    f"{drugs} product records, {deals} deals and {milestones} milestones.")
     return [
+        ("pharm-companies", "cardPharmDesc", pharm_en, pharm_zh, pharm_readme),
         ("architecture-history", "cardArchitectureDesc", architecture_en, architecture_zh,
          "建筑谱系 · Architecture Lineages. " + architecture_readme),
         ("china-auto", "cardAutoDesc", auto_en, auto_zh, auto_readme),

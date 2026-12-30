@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTIONS = ("index.html", "assets/js/home-i18n.js", "README.md")
 MANIFESTS = {
     module: f"demos/{module}/assets/data/manifest.json"
-    for module in ("architecture-history", "china-auto")
+    for module in ("architecture-history", "china-auto", "pharm-companies")
 }
 
 
@@ -55,6 +55,20 @@ class HomeSummariesTest(unittest.TestCase):
         value = json.loads(self.text(name))
         value["counts"].update(counts)
         self.write(name, json.dumps(value, ensure_ascii=False))
+
+    def test_pharma_manifest_counts(self):
+        file = self.root / MANIFESTS["pharm-companies"]
+        manifest = json.loads(file.read_text())
+        manifest.update(total_companies=8765, total_products=4321, total_deals=201)
+        file.write_text(json.dumps(manifest))
+        self.build(check=True, succeeds=False)
+        self.build()
+        self.assertIn("8,765 companies and 4,321 drug records", self.text("index.html"))
+        self.assertIn("4,321 条药物记录", self.text("assets/js/home-i18n.js"))
+        self.assertIn("201 deals", self.text("README.md"))
+        manifest["total_companies"] = False
+        file.write_text(json.dumps(manifest))
+        self.build(succeeds=False)
 
     def test_manifest_changes_update_all_projections_and_content_hash(self):
         self.update_counts("architecture-history", works=1234, people=2345, practices=34,

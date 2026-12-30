@@ -108,16 +108,16 @@
       zh: "全球医药产业",
     },
     cardPharmDesc: {
-      en: "Follow a drug to its developer, explore manufacturing sites and trace deals between companies.",
-      zh: "从药物查到研发企业，查看生产基地、授权交易与并购关系。",
+      en: "Browse 1,916 companies and 2,582 drug records. Track approvals, market data and acquisitions.",
+      zh: "检索 1,916 家企业、2,582 条药物记录，查看新药审批、市场销售与并购交易。",
     },
     cardWfoeTitle: {
       en: "Starting a company in China",
       zh: "在中国设立公司",
     },
     cardWfoeDesc: {
-      en: "Compare incorporation routes and estimate hiring costs in different cities using dated benchmarks.",
-      zh: "比较不同的公司设立路径，按基准年份估算各城市的用人成本。",
+      en: "Compare company setup in mainland China, Hong Kong and Macao. Estimate hiring costs in 24 cities.",
+      zh: "比较内地、香港和澳门的公司设立流程，估算 24 城用工成本。",
     },
     cardAbyssTitle: {
       en: "Data Abyss",
@@ -140,8 +140,8 @@
       zh: "收容所里的猫",
     },
     cardSheltercatsDesc: {
-      en: "Explore shelter records by location and coat. Check availability with the original shelter.",
-      zh: "按地点、花色与毛长找猫，前往收容所原始页面确认领养状态。",
+      en: "Browse the June 2026 shelter archive by location and coat. Follow each shelter to current listings.",
+      zh: "按地点、花色和毛长浏览 2026 年 6 月的猫咪档案，到机构官网查看最新领养名单。",
     },
     cardCatMouseTitle: {
       en: "Cat & Mouse",

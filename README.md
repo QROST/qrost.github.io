@@ -9,7 +9,7 @@
 - `demos/pebble-beach-2027/` — Bilingual day-by-day calendar, admission, featured classes, auctions and travel notes for the August 15 Concours. [Main event tickets](https://www.pebblebeachconcours.net/plan-your-visit/tickets/) are on sale. Transport details still pointing to 2026 are identified separately.
 - `demos/pebble-beach-2026/` — Pebble Beach 2026 · frozen historical archive of the complete public guide. Its itinerary, prices, Tour route, parking diagrams, brand programs, and travel judgments apply to that edition only and are not carried into 2027.
 - `demos/china-industrial-software/` — China industrial software survey.
-- `demos/pharm-companies/` — global pharmaceutical industry atlas.
+- `demos/pharm-companies/` — Global pharmaceutical atlas with 1,916 companies, 3,036 sites, 2,582 product records, 89 deals and 83 milestones.
 - `demos/visual-page/` — 数渊 · Data Abyss (generative-art cosmos fusing housing + industrial + pharma + shelter-cats data into a self-organizing star field, with a waking intro, an emergent generative lo-fi soundtrack, and a tape-flip "radio side" mechanic that periodically turns to a new mix).
 - `demos/neon-abyss/` — 霓虹渊 · Neon Abyss, the after-dark twin of Data Abyss: the same chaotic-attractor star field + SOM, set to a generative 138 BPM trance soundtrack with a 15–25 min DJ-set arc (warmup → lift → peak → afterglow) and an optional silent-mode "bring your own DJ" mic-driven beat pulse.
 - `demos/cat-and-mouse/` — Cat & Mouse · 猫鼠之间, a top-down interactive cat that watches, stalks and chases through an articulated four-phase gait, then sits, loafs, lies down, rolls or curls up when left alone.
