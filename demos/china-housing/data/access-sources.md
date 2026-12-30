@@ -37,3 +37,13 @@ mmdev run . -- python3 -B demos/china-housing/tools/audit_snapshot.py
 [out:json][timeout:32];area["boundary"="administrative"]["name"="臺北市"]["admin_level"="4"]->.city;nwr["shop"="mall"]["name"](area.city);out center;
 [out:json][timeout:35];area["boundary"="administrative"]["name"="臺中市"]["admin_level"="4"]->.city;(nwr["shop"="mall"]["name"](area.city);nwr["amenity"="hospital"]["name"](area.city);node["station"="subway"]["name"](area.city);node["station"="light_rail"]["name"](area.city););out center;
 ```
+
+## 区属与定位精度
+
+[16 个地点的核对结果](../docs/specs/AREA-CHECK-2026-12.md)中有 15 个可确认行政范围。#225 仍有同名歧义，页面标记位置待核。#44、45、151、196、214、215、216、217 使用六个镇县的行政参考点，其中六个样本原先落点偏离较远。原房源的精确位置未获确认。
+
+[行政参考点和本地设施](area-references.json)保留每个地点的 Wikidata 固定修订链接、上级行政区依据及 13 项公开机构资料。位置、海拔、空气质量、交通和周边设施使用同一参考点复核。海拔另取 [Mapzen 地形栅格](https://registry.opendata.aws/terrain-tiles/)。机构资料只说明当地有相应服务。当前距离表有 5,240 条含坐标记录，另有 27 条只有名称。
+
+七个镇级样本采用 6 公里内的 ERA5 参考资料，来源样本编号可在 `climateFrom` 栏查到。#217 改为玉溪市元江县，原气候序列与新位置不对应，改用 [元江站](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/2023/56966099999.csv)单独展示。站号为 56966099999，将链接里的年份换为 2014 到 2023 可查各年原始文件。按 [NOAA GSOD 说明](https://www.ncei.noaa.gov/data/global-summary-of-the-day/doc/readme.txt)换算华氏温度为摄氏温度，同一月份汇总十年有效日均温，再按有效天数平均。共 3,652 天，3,625 个有效温度样本。缺失日跳过，未推算降水或舒适度。独立气象站数据不进入 ERA5 排名。[元江县概况](https://www.yjx.gov.cn/yj/zjyj/20260423/1659565.html)可用于核对区域气候背景。
+
+`tools/reconcile_areas.py --check` 核对现有快照。复查原始资料时传入 `--source-dir`（交通与地形）、`--pm-dir`（空气质量）和 `--station-dir`（按年份存放的 NOAA 站表）。默认在内存副本中检查。使用 `--apply` 才更新项目库。

@@ -114,3 +114,128 @@ test('the six-year air series keeps masked cells empty and uses the same point',
   await expect(air).toContainText('缺测');
   await expect(air.locator('li')).toHaveCount(0);
 });
+
+test('district references use local services and keep station observations out of ERA5', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/china-housing/?county#l=217');
+  await expect(page.locator('#lm-title')).toContainText('玉溪');
+  await expect(page.locator('#lm-sub')).toContainText('县级参考点');
+  await page.locator('[data-lm-tab="near"]').click();
+  await expect(page.locator('#lm-near-list [data-near="train"]')).toContainText('元江');
+  const local = page.locator('#lm-regional');
+  await expect(local).toContainText('元江哈尼族彝族傣族自治县人民医院');
+  await expect(local.locator('a')).toHaveCount(3);
+  await page.locator('[data-lm-tab="climate"]').click();
+  const station = page.locator('#lm-station');
+  await expect(station.locator('li')).toHaveCount(12);
+  await expect(station).toContainText('3625 / 3652');
+  await expect(page.locator('#lm-grid-climate')).toBeHidden();
+  await expect(page.locator('#lm-air li')).toHaveCount(6);
+  expect(await station.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.locator('#lm-close').click();
+  await page.locator('#table-search').fill('#44');
+  await page.locator('[data-listing-detail="44"]:visible').first().click();
+  await expect(page.locator('#lm-sub')).toContainText('小观镇');
+  await page.locator('[data-lm-tab="climate"]').click();
+  await expect(station).toBeHidden();
+  await expect(page.locator('#lm-grid-climate')).toBeVisible();
+  await expect(page.locator('#lm-climate-note')).toContainText('邻近 ERA5');
+  await page.locator('[data-lm-tab="near"]').click();
+  await expect(local).toContainText('小观镇卫生院');
+  await expect(local).not.toContainText('元江');
+});
+
+test('completion evidence separates presale, project year and title review', async ({ page }, testInfo) => {
+  await offline(page);
+  await page.goto('/demos/china-housing/');
+  await page.locator('#tier1-toggle').check();
+  const cards = testInfo.project.name === 'touch' ? '#table-cards' : '#table-body';
+  const pick = async id => {
+    await page.locator('#table-search').fill('#' + id);
+    await page.locator(cards + ' [data-listing-detail="' + id + '"]').click();
+  };
+  await pick(15);
+  await page.locator('[data-lm-tab="climate"]').click();
+  const peers = await page.evaluate(() => Object.entries(window.HOUSING_ENRICHED)
+    .filter(([id, d]) => id !== '15' && d.builtYear && Math.abs(d.builtYear - 2005) <= 7).length);
+  expect(peers).toBeGreaterThanOrEqual(8);
+  await expect(page.locator('#lm-facts')).toContainText('其他 ' + peers + ' 个样本');
+  await page.locator('#lm-close').click();
+  await pick(335);
+  await page.locator('[data-lm-tab="climate"]').click();
+  await expect(page.locator('#lm-facts .year-basis')).toContainText('预售');
+  await page.locator('#lm-close').click();
+  await pick(337);
+  await page.locator('[data-lm-tab="climate"]').click();
+  await expect(page.locator('#lm-facts .year-basis')).toContainText('建成 2026');
+  await expect(page.locator('#lm-facts .year-basis a')).toHaveAttribute('href', /archiposition/);
+  await page.locator('#lm-close').click();
+  for (const [id, wording] of [[113, '登记用途'], [203, '办证延误']]) {
+    await pick(id);
+    await page.locator('[data-lm-tab="policy"]').click();
+    await expect(page.locator('#lm-policy-scope')).toContainText(wording);
+    await expect(page.locator('#lm-policy-tco')).toBeEmpty();
+    await page.locator('#lm-close').click();
+  }
+  await page.locator('#table-search').fill('#335');
+  await page.locator('[data-filter="age20"]').click();
+  await expect(page.locator('[data-listing-detail="335"]')).toHaveCount(0);
+});
+
+test('comparison uses the displayed units and skips incomplete metrics on a narrow screen', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name === 'touch';
+  if (phone) await page.setViewportSize({ width: 320, height: 710 });
+  await offline(page);
+  await page.goto('/demos/china-housing/#c=15,94,322');
+  const modal = page.locator('#cmp-modal');
+  const grid = page.locator('#cmp-body');
+  const years = page.locator('[data-cmp-key="builtAge"]');
+  await expect(modal).toBeVisible();
+  await expect(grid.locator('.cmp-head [data-open]')).toHaveCount(3);
+  await expect(grid.locator('[data-cmp-key="area"] .cmp-emphasis')).toHaveCount(1);
+  await expect(years.locator('.cmp-emphasis')).toHaveCount(0);
+  await expect(years).toContainText('待核');
+  await expect(grid.locator('[data-cmp-key="budgetArea"]')).toContainText('折合面积');
+  expect(await grid.evaluate(n => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(1);
+  await page.locator('#cmp-close').click();
+  await page.goto('/demos/china-housing/?view=compare#c=15,94');
+  await expect(modal).toBeVisible();
+  await expect(grid.locator('.cmp-head [data-open]')).toHaveCount(2);
+  await expect(years.locator('.cmp-emphasis')).toHaveCount(1);
+  await expect(years.locator('[role="cell"]').last()).toHaveClass(/cmp-emphasis/);
+  await grid.locator('[data-open="15"]').click();
+  await page.locator('[data-lm-tab="climate"]').click();
+  await expect(page.locator('#lm-facts .year-basis')).toContainText('项目资料');
+  await expect(page.locator('#lm-facts .year-basis a')).toHaveAttribute('href', /jl\.gov\.cn/);
+});
+
+test('age map and both sort directions agree with dated rows, methodology expands on arrival', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name === 'touch';
+  await offline(page);
+  await page.goto('/demos/china-housing/');
+  await page.locator('[data-dim="builtAge"]').click();
+  await expect(page.locator('#map-dim-note')).toContainText(/可标房龄 \d+ \/ \d+/);
+  await page.locator('#tier1-toggle').check();
+  const region = phone ? '#table-cards' : '#table-body';
+  const rows = page.locator(region + ' [data-listing-detail]');
+  for (const dir of [-1, 1]) {
+    if (phone) await page.locator('#table-sort').selectOption('builtAge:' + dir);
+    else {
+      const head = page.locator('#table-head [data-col="builtAge"]');
+      if (await head.getAttribute('aria-sort') !== (dir === 1 ? 'ascending' : 'descending')) {
+        await head.locator('button').click();
+      }
+      await expect(head).toHaveAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+    }
+    const years = await rows.evaluateAll(nodes => nodes.map(n =>
+      window.HOUSING_ENRICHED[n.dataset.listingDetail]?.builtYear ?? null));
+    expect(years.length).toBe(392);
+    const known = years.filter(y => y != null);
+    expect(known.length).toBeGreaterThan(60);
+    expect(years.slice(0, known.length)).toEqual([...known].sort((a, b) => (b - a) * dir));
+    expect(years.slice(known.length).every(y => y == null)).toBe(true);
+  }
+  await page.locator('#hero-disclaimer a').click();
+  await expect(page.locator('#method-years')).toBeVisible();
+  await expect(page.locator('#method-years a')).toHaveAttribute('href', 'data/completion-review.csv');
+});

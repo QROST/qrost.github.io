@@ -29,6 +29,18 @@
     "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
     "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
   },
+  "113": {
+    "category": "use",
+    "zh": "项目资料同时列有普通住宅、商住公寓和 40 年期限。样本的登记用途待核，暂不试算普通住宅贷款。",
+    "en": "The project page lists residential and mixed-use units with 40-year terms. The registered use of this unit is unconfirmed. No residential loan estimate is shown.",
+    "url": "https://m.jiwu.com/km/loupan/76329.html"
+  },
+  "203": {
+    "category": "acceptance",
+    "zh": "2018 年报道区分交房与验收，涉及部分业主办证延误。样本当前登记情况待核，暂不试算贷款。",
+    "en": "A 2018 report distinguishes handover from acceptance and describes registration delays for some buyers. The current title of this unit is unconfirmed. No loan estimate is shown.",
+    "url": "http://news.bandao.cn/news_html/201808/20180824/news_20180824_2853684.shtml"
+  },
   "214": {
     "category": "area",
     "zh": "原表面积与早期导入的 60 ㎡ 默认值相同。实际面积与月租均待核，单价按旧面积估算。",

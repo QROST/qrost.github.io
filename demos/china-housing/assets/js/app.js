@@ -338,6 +338,7 @@
     return hz.hazards.reduce((s, h) => s + Math.pow(2, (h.freq || 1) - 1), 0);
   }
 
+  const NOW_YEAR = new Date().getFullYear();
   const DATA = RAW.map((d) => {
     const rent = d.rent > 0 ? d.rent : null;          // 0 = 未调研/未知（非"免租"）→ 回报率/月租按未知处理
     const e = ENR[d.id] || ENR[String(d.id)] || null;
@@ -350,7 +351,7 @@
       heatingNote: (HAZ[d.prov] && HAZ[d.prov].heatingNote) || '',
       rent,
       elevation: e && e.elevation != null ? e.elevation : null,
-      builtYear: e && e.builtYear != null ? e.builtYear : null,
+      builtYear: Number.isInteger(e?.builtYear) && e.builtYear <= NOW_YEAR ? e.builtYear : null,
       builtYearSrc: (e && e.builtYearSrc) || null,
       builtYearApprox: !!(e && e.builtYearApprox),
       hospitalKm: hospitalKmOf(e),
@@ -467,20 +468,14 @@
   // distinct from value-green / severity-red / swing-violet; green end nods to
   // value since newer ≈ better condition.
   const AGE_NEW = [5, 150, 105], AGE_OLD = [180, 83, 9];
-  const AGE_FUTURE = '#cbd5e1'; // slate-300 — 未交付期房
   function builtAgeOf(d) {
-    if (d.builtYear == null) return null;
+    if (d.builtYear == null || d.builtYear > NOW_YEAR) return null;
     return NOW_YEAR - d.builtYear;
   }
   function fmtBuiltAgeLabel(age) {
-    if (age == null) return '—';
-    if (age < 0) {
-      const n = -age;
-      return isEn() ? `−${n} yr` : `未交付 · ${n}年后`;
-    }
+    if (age == null || age < 0) return '—';
     return `${age}${isEn() ? ' yr' : '年'}`;
   }
-  const NOW_YEAR = new Date().getFullYear();
 
   // ---- report-card grades -------------------------------------------------
   // z-score per dimension against the DEFAULT-VISIBLE population only — hidden
@@ -558,13 +553,14 @@
   }
 
   // ---- money metrics over existing data ------------------------------------
-  // unit-price standing within the ±7-year built cohort of visible listings.
-  function cohortCheaperPct(d) {
-    if (d.builtYear == null) return null;
-    const cohort = VISIBLE_POP.filter((x) => x.builtYear != null && Math.abs(x.builtYear - d.builtYear) <= 7);
-    if (cohort.length < 8) return null;
-    const cheaper = cohort.filter((x) => x.unitPrice > d.unitPrice).length;
-    return Math.round((cheaper / cohort.length) * 100);
+  // Match the current price scope. A comparable always excludes the selected row.
+  function peerPriceNote(d) {
+    if (d.builtYear == null || !Number.isFinite(d.unitPrice)) return '';
+    const cohort = viewData().filter(x => x.id !== d.id && Number.isFinite(x.unitPrice)
+      && x.builtYear != null && Math.abs(x.builtYear - d.builtYear) <= 7);
+    if (cohort.length < 8) return '';
+    const higher = cohort.filter(x => x.unitPrice > d.unitPrice).length;
+    return t('lmCohort', { n: cohort.length, higher });
   }
 
   // ---- 找城测验: weighted match scoring over baked dims --------------------
@@ -1356,14 +1352,16 @@
   // Interpolate area with a readable minimum; compute the range once per render.
   function mapPriceDomain(listings) {
     const prices = listings.map((d) => d.priceYuan).filter((p) => Number.isFinite(p) && p > 0);
-    return prices.length ? [Math.min(...prices), Math.max(...prices)] : null;
+    if (!prices.length) return null;
+    return { min: Math.min(...prices), max: Math.max(...prices), compact: narrowMap() };
   }
 
   function dotSizeOf(price, domain) {
     if (!domain || !Number.isFinite(price) || price <= 0) return 8;
-    const [min, max] = domain;
+    const { min, max, compact } = domain;
+    const small = compact ? 6 : 8, large = compact ? 15 : 24;
     const fraction = max === min ? 0.5 : clamp((price - min) / (max - min), 0, 1);
-    return Math.sqrt(8 * 8 + fraction * (24 * 24 - 8 * 8));
+    return Math.sqrt(small ** 2 + fraction * (large ** 2 - small ** 2));
   }
 
   function renderMapSizeLegend(domain) {
@@ -1371,7 +1369,7 @@
     if (!legend) return;
     if (!domain) { legend.hidden = true; return; }
     legend.hidden = false;
-    const [min, max] = domain;
+    const { min, max } = domain;
     const samples = min === max ? [min] : [min, (min + max) / 2, max];
     legend.innerHTML = `<span>${t('mapSizeLabel')}</span>` + samples.map((price) =>
       `<span class="map-size-sample" data-price-yuan="${price}"><i aria-hidden="true" style="width:${dotSizeOf(price, domain)}px;height:${dotSizeOf(price, domain)}px"></i>${disp().formatCnyYuan(price)}</span>`
@@ -1391,7 +1389,6 @@
     return listings.filter((d) => dim.get(d) != null).map((d) => {
       const v = dim.get(d);
       const pt = { value: [d.enr.lng, d.enr.lat, v], size: dotSizeOf(d.priceYuan, priceDomain), d };
-      if (dimKey === 'builtAge' && v < 0) pt.itemStyle = { color: AGE_FUTURE };
       return pt;
     });
   }
@@ -1547,7 +1544,7 @@
           const top0 = d.hazard && d.hazard.hazards[0];
           const haz = top0 ? `${trHz(top0.type)} · ${trFc(top0.freq)}${top0.freqLabel ? ` (${trFl(top0.freqLabel)})` : ''}` : '';
           const ageLine = (dimKey === 'builtAge' && d.builtYear != null)
-            ? `<br/>${t('builtYearTitle')} ${d.builtYearApprox ? t('builtApprox') : ''}${d.builtYear}`
+            ? `<br/>${t('builtYearTitle')} ${d.builtYearApprox ? t('builtApprox') : ''}${d.builtYear} · ${yearBasis(d)}`
             : '';
           return `<b>${cityLabel(d)}</b> · ${trGeo(d.enr.geoLabel) || ''}<br/>`
             + `<b style="color:#059669">${dim.label} ${dim.fmt(dim.get(d))}</b>${ageLine}<br/>`
@@ -1610,7 +1607,15 @@
     });
     const note = document.getElementById('map-dim-note');
     if (note) {
-      if (dimKey === 'hazardFreq') {
+      if (dimKey === 'builtAge') {
+        const all = viewGeocoded();
+        const known = all.filter(d => builtAgeOf(d) != null);
+        const approx = known.filter(d => d.builtYearApprox).length;
+        note.textContent = isEn()
+          ? `Year available for ${known.length} of ${all.length} map samples, including ${approx} community estimates.`
+          : `可标房龄 ${known.length} / ${all.length} 个地图样本，其中 ${approx} 个按小区年份估算。`;
+        note.classList.remove('hidden');
+      } else if (dimKey === 'hazardFreq') {
         note.textContent = t('mapHazardNote');
         note.classList.remove('hidden');
       } else {
@@ -1953,21 +1958,58 @@
     const frac = clamp(v / viewScales().rangeMaxT, 0, 1);
     return pill(fmtSwing(v), rangeColor(frac), frac > 0.45 ? '#fff' : '#0f172a');
   }
-  // 房龄 chip: green(new) → amber(old) by age; tooltip carries 建成年份 + source;
-  // unknown years degrade to a muted「未知」so partial research coverage is honest.
-  function builtCell(d) {
-    const y = d.builtYear;
-    if (y == null) return `<span class="${tcx().faint}" title="${t('builtUnknownTitle')}">—<span class="ml-0.5 text-[0.6rem]">${t('builtUnknown')}</span></span>`;
+  const yearNotes = {
+    presale: ['预售，待交付核实', 'Presale, completion unconfirmed'],
+    event: ['仅有当地沿革记录', 'Local history only'],
+    nearby: ['仅有周边项目线索', 'Nearby properties only'],
+    phase: ['分期待核', 'Phase unconfirmed'],
+    conflict: ['年代资料不一致', 'Conflicting dates'],
+    acceptance: ['交付与验收年份不同', 'Handover and acceptance dates differ'],
+    source: ['年份出处待核', 'Source unconfirmed'],
+    indirect: ['资料未确认住宅竣工时间', 'Completion unconfirmed'],
+    location: ['楼址待核', 'Building unconfirmed'],
+  };
+  function yearBasis(d, en = isEn()) {
+    if (d.builtYear == null) {
+      return yearNotes[d.enr?.yearReview]?.[en ? 1 : 0] || (en ? 'Year unknown' : '建成年份未知');
+    }
+    if (d.enr?.builtYearScope === 'project') return en ? 'Project record' : '项目资料';
+    if (d.enr?.builtYearScope === 'community') return en ? 'Community estimate' : '小区参考';
+    if (d.builtYearApprox) return en ? 'Approximate' : '约数';
+    if (d.enr?.builtYearUnrated) return en ? 'Precision unrecorded' : '原资料未标精度';
+    return en ? 'Reported year' : '资料所列年份';
+  }
+  function yearLink(d) {
+    const link = d.builtYearSrc?.trim();
+    return link && !/\s/.test(link) ? sourceURL(link) : null;
+  }
+  function yearDetail(d) {
     const age = builtAgeOf(d);
-    const ap = d.builtYearApprox;
-    const future = age < 0;
-    const ageT = future ? 0 : clamp(age / 45, 0, 1);
-    const label = future ? fmtBuiltAgeLabel(age) : `${ap ? t('builtApprox') : ''}${age}${isEn() ? ' yr' : '年'}`;
-    const title = `${ap && !future ? t('builtApprox') : ''}${t('builtYearTitle')} ${y} · ${t('builtAgeTitle')} ${fmtBuiltAgeLabel(age)}${ap && !future ? t('builtDecadeNote') : (future ? t('builtFutureNote') : '')}`
-      + (d.builtYearSrc && !isEn() ? `\n${t('builtSource')}: ${d.builtYearSrc}` : '');
-    const bg = future ? AGE_FUTURE : mix(AGE_NEW, AGE_OLD, ageT);
-    const fg = future ? '#475569' : '#fff';
-    return `<span class="inline-block rounded px-1.5 py-0.5 text-xs font-medium" style="background:${bg};color:${fg}" title="${title.replace(/"/g, '&quot;')}">${label}</span>`;
+    if (age == null) {
+      if (!d.enr?.yearReview) return '';
+      return `<span class="year-basis">${t('builtAgeTitle')} — · ${yearBasis(d)}</span>`;
+    }
+    const approx = d.builtYearApprox ? t('builtApprox') : '';
+    const txt = `${t('builtYearTitle')} ${approx}${d.builtYear} · ${t('builtAgeTitle')} ${approx}${fmtBuiltAgeLabel(age)}`;
+    const info = ` · ${yearBasis(d)}`;
+    const link = yearLink(d);
+    return `<span class="year-basis">${txt}${info}${link
+      ? ` <a class="policy-source" target="_blank" rel="noopener noreferrer" href="${escapeText(link)}">${t('builtSource')} ↗</a>`
+      : ''}</span>`;
+  }
+  function builtCell(d) {
+    const age = builtAgeOf(d);
+    if (age == null) {
+      const pending = d.enr?.yearReview;
+      const label = pending === 'presale' ? (isEn() ? 'Presale' : '预售')
+        : pending ? (isEn() ? 'Unverified' : '待核') : t('builtUnknown');
+      return `<span class="${tcx().faint}" title="${yearBasis(d)}">—<span class="ml-0.5 text-[0.6rem]">${label}</span></span>`;
+    }
+    const label = `${d.builtYearApprox ? t('builtApprox') : ''}${fmtBuiltAgeLabel(age)}`;
+    const src = isEn() ? yearLink(d) : d.builtYearSrc;
+    const title = `${t('builtYearTitle')} ${d.builtYear} · ${yearBasis(d)}${src ? `\n${t('builtSource')} · ${src}` : ''}`;
+    const bg = mix(AGE_NEW, AGE_OLD, clamp(age / 45, 0, 1));
+    return `<span class="inline-block rounded px-1.5 py-0.5 text-xs font-medium" style="background:${bg};color:#fff" title="${escapeText(title)}">${label}</span>`;
   }
   const HIST_LEVEL_EN = {
     '市': 'city', '区县': 'county', '区镇/街道': 'district/town',
@@ -2057,6 +2099,7 @@
     return en ? 'Archive' : '归档';
   }
   const reviewLabels = {
+    use: ['用途待核', 'Use unconfirmed'], acceptance: ['交付与登记', 'Handover and title'],
     rent: ['租金待核', 'Rent unverified'], area: ['面积待核', 'Size unverified'],
     presale: ['预售资料', 'Presale'], regional: ['邮区对照', 'Postal area'],
     ask: ['同盘挂牌', 'Comparable ask'], resale: ['历史成交线索', 'Past sale record'],
@@ -2103,6 +2146,67 @@
     }
     return { name, reason, url };
   }
+  const areaName = ref => ref[isEn() ? 'en' : 'zh'];
+  function areaLink(url, title) {
+    return sourceURL(url)
+      ? `<a class="policy-source" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(title)} ↗</a>`
+      : escapeText(title);
+  }
+  function areaNotice(d) {
+    const ref = d.enr?.areaReference;
+    if (d.enr?.locationUnverified) return '<p>' + (isEn()
+      ? 'The project name is ambiguous. This map and its distances remain unverified.'
+      : '项目名称有歧义，地图位置与周边距离待核。') + '</p>';
+    if (!ref) return '';
+    return `<p>${areaLink(ref.source, areaName(ref))} · ${isEn()
+      ? 'Distances, terrain and air quality use the regional reference point. The building location is unknown.'
+      : '距离、地形及空气质量按行政地名参考点取值，具体楼栋位置待核。'}</p>`;
+  }
+  function renderAreaServices(e) {
+    const host = document.getElementById('lm-regional');
+    if (!host) return;
+    const ref = e.areaReference;
+    host.hidden = !ref?.services?.length;
+    if (host.hidden) { host.innerHTML = ''; return; }
+    const note = isEn() ? 'In this area · distances unknown' : '区域内设施 · 距离待核';
+    host.innerHTML = `<span>${note}</span>` + ref.services.map(s => areaLink(s.source, areaName(s))).join('');
+  }
+
+  // Keep the observation series outside the ERA5 comparison and rankings.
+  function renderReferenceClimate(d) {
+    const ref = d.enr?.areaReference;
+    const station = ref?.station;
+    const panel = document.getElementById('lm-station');
+    const chart = document.getElementById('lm-grid-climate');
+    const note = document.getElementById('lm-climate-note');
+    if (chart) chart.hidden = !!station;
+    if (note) {
+      const nearby = isEn() ? 'The temperature series uses a nearby ERA5 sample within 6 km.'
+        : '气温序列使用距参考点 6 公里以内的邻近 ERA5 样本。';
+      note.hidden = !!station;
+      note.textContent = (ref?.climateFrom ? nearby + ' ' : '') + t('lmClimateNote');
+    }
+    if (!panel) return !!station;
+    panel.hidden = !station;
+    if (!station) { panel.innerHTML = ''; return false; }
+    const { start, end, days, totalDays, monthlyC } = station;
+    const heading = isEn() ? 'Yuanjiang station · Monthly means' : '元江气象站 · 月均温';
+    const count = isEn() ? `${days} of ${totalDays} daily observations` : `有效观测 ${days} / ${totalDays} 天`;
+    const description = isEn() ? 'Monthly means use available days. The grid rankings exclude this series. Rainfall records are incomplete.'
+      : '按当月有效日均温计算，未计入网格气候排名。降水记录不完整。';
+    const scale = Math.max(...monthlyC.map(c => isEn() ? c * 1.8 + 32 : c));
+    const bars = monthlyC.map((value, i) => {
+      const temperature = (isEn() ? value * 1.8 + 32 : value).toFixed(1);
+      const reading = isEn() ? `Month ${i + 1} · ${temperature}°F · ${station.monthlyDays[i]} days`
+        : `${i + 1} 月 · ${temperature}℃ · ${station.monthlyDays[i]} 天`;
+      return `<li aria-label="${reading}" title="${reading}"><b>${temperature}</b><i style="height:${Number(temperature) / scale * 72}%"></i><span>${i + 1}</span></li>`;
+    }).join('');
+    panel.innerHTML = `<figcaption><b>${heading} (${isEn() ? '°F' : '℃'})</b> ${start}–${end}</figcaption>
+      <ol>${bars}</ol><p>${count} · ${description}</p>
+      <p>${areaLink(station.source, 'NOAA GSOD · 2023')} · ${areaLink(station.profile, isEn() ? 'County profile' : '元江县情')}</p>`;
+    return true;
+  }
+
   function renderProvenance(d) {
     const box = document.getElementById('lm-provenance');
     if (!box) return;
@@ -2122,7 +2226,7 @@
     const fx = I18N().getFxInfo?.(d.prov);
     const fxText = fx && fx.currency !== 'CNY'
       ? `<span>${fx.currency} ${(d.priceWan * 10000).toLocaleString('en-US')} · 1 ${fx.currency} ≈ ${fx.rate.toFixed(4)} CNY · ${escapeText(fx.date || '—')} · ${escapeText(fx.source)}</span>` : '';
-    box.innerHTML = `<p><b>${escapeText(d.updated)} · ${basis.name}</b> ${origin} ${escapeText(basis.reason)} ${rent}</p>${summary}${fxText}`;
+    box.innerHTML = `<p><b>${escapeText(d.updated)} · ${basis.name}</b> ${origin} ${escapeText(basis.reason)} ${rent}</p>${summary}${fxText}${areaNotice(d)}`;
   }
 
   function listingNameControl(d, layout = '') {
@@ -2144,43 +2248,43 @@
       cell: (d) => [listingNameControl(d), worthBadge(d)].filter(Boolean).join(' '), dir: 1 },
     { key: 'record', label: '记录月份', group: 'core', str: true, get: d => d.updated,
       cell: d => `<time datetime="${escapeText(d.updated)}">${escapeText(d.updated)}</time><span class="record-note">${priceEvidence(d).name}</span>` },
-    { key: 'builtAge', label: '房龄', group: 'core', get: (d) => nz(builtAgeOf(d), -999), cell: (d) => builtCell(d) },
-    { key: 'priceWan', label: '总价', group: 'price', num: true, get: (d) => d.priceYuan / 10000, cell: (d) => fmtWanD(d) },
+    { key: 'builtAge', label: '房龄', group: 'core', get: (d) => builtAgeOf(d), cell: (d) => builtCell(d) },
+    { key: 'priceWan', label: '总价', group: 'price', num: true, get: (d) => d.priceYuan == null ? null : d.priceYuan / 10000, cell: (d) => fmtWanD(d) },
     { key: 'area', label: '面积㎡', group: 'price', num: true, get: (d) => d.area, cell: (d) => fmtArea(d.area) },
     { key: 'unitPrice', label: '单价 元/㎡', group: 'price', num: true, get: (d) => d.unitPrice, cell: (d) => fmtUnit(d.unitPrice) },
     { key: 'rent', label: '月租 元', group: 'price', num: true, get: (d) => d.rentCny, cell: (d) => fmtRent(d.rent, d.prov) },
-    { key: 'climateType', label: '气候类型', group: 'live', str: true, get: (d) => d.climateType || '', cell: (d) => climateCell(d) },
-    { key: 'tempRange', label: '年温差', group: 'live', num: true, get: (d) => nz(d.tempRange, -1), cell: (d) => rangeCell(d.tempRange) },
-    { key: 'janTemp', label: '1月均温', group: 'live', num: true, get: (d) => nz(d.janTemp, -999), cell: (d) => tempCell(d.janTemp) },
-    { key: 'julTemp', label: '7月均温', group: 'live', num: true, get: (d) => nz(d.julTemp, -999), cell: (d) => tempCell(d.julTemp) },
+    { key: 'climateType', label: '气候类型', group: 'live', str: true, get: (d) => d.climateType || null, cell: (d) => climateCell(d) },
+    { key: 'tempRange', label: '年温差', group: 'live', num: true, get: (d) => d.tempRange, cell: (d) => rangeCell(d.tempRange) },
+    { key: 'janTemp', label: '1月均温', group: 'live', num: true, get: (d) => d.janTemp, cell: (d) => tempCell(d.janTemp) },
+    { key: 'julTemp', label: '7月均温', group: 'live', num: true, get: (d) => d.julTemp, cell: (d) => tempCell(d.julTemp) },
     { key: 'histTempMax', label: '历史最高温', group: 'live', num: true,
-      get: (d) => nz(d.histTempMax, -999),
+      get: (d) => d.histTempMax,
       cell: (d) => histTempCell(d.histTempMax, d.histTempMaxDate, d.histTempStation, histTempNoteDisplay(d), 'high', d.histTempLevel) },
     { key: 'histTempMin', label: '历史最低温', group: 'live', num: true,
-      get: (d) => nz(d.histTempMin, 999),
+      get: (d) => d.histTempMin,
       cell: (d) => histTempCell(d.histTempMin, d.histTempMinDate, d.histTempStation, histTempNoteDisplay(d), 'low', d.histTempLevel) },
-    { key: 'comfortMonths', label: '舒适日期', group: 'live', get: (d) => nz(d.comfortDayCount, nz(d.comfortMonths, -1)), cell: (d) => comfortCell(d) },
-    { key: 'extremeMonths', label: '极端日期', group: 'live', get: (d) => nz(d.extremeDayCount, nz(d.extremeMonths, 99)), cell: (d) => extremeCell(d) },
-    { key: 'annualPrecip', label: '年降水mm', group: 'live', num: true, get: (d) => nz(d.annualPrecip, -1), cell: (d) => precipCell(d) },
-    { key: 'elevation', label: '海拔m', group: 'live', num: true, get: (d) => nz(d.elevation, -1), cell: (d) => elevationCell(d) },
+    { key: 'comfortMonths', label: '舒适日期', group: 'live', get: (d) => d.comfortDayCount ?? d.comfortMonths, cell: (d) => comfortCell(d) },
+    { key: 'extremeMonths', label: '极端日期', group: 'live', get: (d) => d.extremeDayCount ?? d.extremeMonths, cell: (d) => extremeCell(d) },
+    { key: 'annualPrecip', label: '年降水mm', group: 'live', num: true, get: (d) => d.annualPrecip, cell: (d) => precipCell(d) },
+    { key: 'elevation', label: '海拔m', group: 'live', num: true, get: (d) => d.elevation, cell: (d) => elevationCell(d) },
     { key: 'heating', label: '供暖', group: 'live', get: (d) => (d.heating != null ? HEATING_ORD[d.heating] : -1), cell: (d) => heatingCell(d) },
-    { key: 'hospitalKm', label: '医院km', group: 'infra', num: true, get: (d) => nz(d.hospitalKm, 1e9), cell: (d) => distKmCell(d.hospitalKm, 'hospitalKm') },
+    { key: 'hospitalKm', label: '医院km', group: 'infra', num: true, get: (d) => d.hospitalKm, cell: (d) => distKmCell(d.hospitalKm, 'hospitalKm') },
     { key: 'transitKm', label: '地铁/火车km', group: 'infra', num: true,
-      get: (d) => nz(d.transitKm, 1e9),
+      get: (d) => d.transitKm,
       cell: (d) => distKmCell(d.transitKm, 'transitKm',
         d.transitKm == null ? null : (d.transitKind === 'metro' ? `${t('poiMetro')} ${fmtKm(d.transitKm)}` : `${t('poiTrain')} ${fmtKm(d.transitKm)}`)) },
-    { key: 'airportKm', label: '机场km', group: 'infra', num: true, get: (d) => nz(d.airportKm, 1e9), cell: (d) => distKmCell(d.airportKm, 'airportKm') },
-    { key: 'coastKm', label: '海岸km', group: 'infra', num: true, get: (d) => nz(d.coastKm, 1e9), cell: (d) => distKmCell(d.coastKm, 'coastKm') },
-    { key: 'wastewaterKm', label: '污水厂km', group: 'avoid', num: true, get: (d) => nz(d.wastewaterKm, 1e9), cell: (d) => luluKmCell(d.wastewaterKm, 'wastewaterKm') },
-    { key: 'landfillKm', label: '垃圾填埋km', group: 'avoid', num: true, get: (d) => nz(d.landfillKm, 1e9), cell: (d) => luluKmCell(d.landfillKm, 'landfillKm') },
-    { key: 'incineratorKm', label: '垃圾焚烧km', group: 'avoid', num: true, get: (d) => nz(d.incineratorKm, 1e9), cell: (d) => luluKmCell(d.incineratorKm, 'incineratorKm') },
-    { key: 'nuclearKm', label: '核电站km', group: 'avoid', num: true, get: (d) => nz(d.nuclearKm, 1e9), cell: (d) => luluKmCell(d.nuclearKm, 'nuclearKm') },
-    { key: 'substationKm', label: '大变电站km', group: 'avoid', num: true, get: (d) => nz(d.substationKm, 1e9), cell: (d) => luluKmCell(d.substationKm, 'substationKm') },
-    { key: 'chemicalKm', label: '化工危化km', group: 'avoid', num: true, get: (d) => nz(d.chemicalKm, 1e9), cell: (d) => luluKmCell(d.chemicalKm, 'chemicalKm') },
-    { key: 'sensitiveKm', label: '敏感地点km', group: 'avoid', num: true, get: (d) => nz(d.sensitiveKm, 1e9), cell: (d) => luluKmCell(d.sensitiveKm, 'sensitiveKm') },
-    { key: 'seismic', label: '地震带', group: 'risk', get: (d) => SEISMIC_ORD[d.seismic] || 0, cell: (d) => bandCell(d.seismic, 'seismic') },
-    { key: 'typhoon', label: '台风', group: 'risk', get: (d) => TYPH_ORD[d.typhoon] || 0, cell: (d) => bandCell(d.typhoon, 'typhoon') },
-    { key: 'hazard', label: '当地灾种·常见度', group: 'risk', get: (d) => d.hazard ? d.hazard.hazards[0].freq * 10 + d.hazard.hazards.length : 0, cell: (d) => hazardCell(d) },
+    { key: 'airportKm', label: '机场km', group: 'infra', num: true, get: (d) => d.airportKm, cell: (d) => distKmCell(d.airportKm, 'airportKm') },
+    { key: 'coastKm', label: '海岸km', group: 'infra', num: true, get: (d) => d.coastKm, cell: (d) => distKmCell(d.coastKm, 'coastKm') },
+    { key: 'wastewaterKm', label: '污水厂km', group: 'avoid', num: true, get: (d) => d.wastewaterKm, cell: (d) => luluKmCell(d.wastewaterKm, 'wastewaterKm') },
+    { key: 'landfillKm', label: '垃圾填埋km', group: 'avoid', num: true, get: (d) => d.landfillKm, cell: (d) => luluKmCell(d.landfillKm, 'landfillKm') },
+    { key: 'incineratorKm', label: '垃圾焚烧km', group: 'avoid', num: true, get: (d) => d.incineratorKm, cell: (d) => luluKmCell(d.incineratorKm, 'incineratorKm') },
+    { key: 'nuclearKm', label: '核电站km', group: 'avoid', num: true, get: (d) => d.nuclearKm, cell: (d) => luluKmCell(d.nuclearKm, 'nuclearKm') },
+    { key: 'substationKm', label: '大变电站km', group: 'avoid', num: true, get: (d) => d.substationKm, cell: (d) => luluKmCell(d.substationKm, 'substationKm') },
+    { key: 'chemicalKm', label: '化工危化km', group: 'avoid', num: true, get: (d) => d.chemicalKm, cell: (d) => luluKmCell(d.chemicalKm, 'chemicalKm') },
+    { key: 'sensitiveKm', label: '敏感地点km', group: 'avoid', num: true, get: (d) => d.sensitiveKm, cell: (d) => luluKmCell(d.sensitiveKm, 'sensitiveKm') },
+    { key: 'seismic', label: '地震带', group: 'risk', get: (d) => SEISMIC_ORD[d.seismic] ?? null, cell: (d) => bandCell(d.seismic, 'seismic') },
+    { key: 'typhoon', label: '台风', group: 'risk', get: (d) => TYPH_ORD[d.typhoon] ?? null, cell: (d) => bandCell(d.typhoon, 'typhoon') },
+    { key: 'hazard', label: '当地灾种·常见度', group: 'risk', get: (d) => d.hazard?.hazards?.length ? d.hazard.hazards[0].freq * 10 + d.hazard.hazards.length : null, cell: (d) => hazardCell(d) },
     { key: 'yieldPct', label: '年租售比', group: 'invest', num: true, get: (d) => d.yieldPct, cell: (d) => yieldCell(d) },
     { key: 'payback', label: '售价÷年租', group: 'invest', num: true, get: (d) => d.payback, cell: (d) => fmtYrs(d.payback) },
   ];
@@ -2193,7 +2297,7 @@
     hasSource: { labelKey: 'fcSource', pass: d => !!reportedAsks[d.id] || datedOffers(d).some(o => o.evidence === 'page') },
     budget30: { labelKey: 'fcBudget30', pass: (d) => d.priceYuan <= 300000 },
     unit5000: { labelKey: 'fcUnit5000', pass: (d) => d.unitPrice != null && d.unitPrice <= 5000 },
-    age20: { labelKey: 'fcAge20', pass: (d) => d.builtYear != null && (new Date().getFullYear() - d.builtYear) <= 20 },
+    age20: { labelKey: 'fcAge20', pass: (d) => (builtAgeOf(d) ?? Infinity) <= 20 },
     warmWinter: { labelKey: 'fcWarmWinter', pass: (d) => d.janTemp != null && d.janTemp >= 5 },
     coolSummer: { labelKey: 'fcCoolSummer', pass: (d) => d.julTemp != null && d.julTemp <= 26 },
     heated: { labelKey: 'fcHeated', pass: (d) => d.heating === '集中供暖' || d.heating === '部分供暖' },
@@ -2243,7 +2347,8 @@
     rows.sort((a, b) => {
       const av = col.get(a), bv = col.get(b);
       // Always push null/undefined to the bottom, regardless of sort direction.
-      const aNul = av == null, bNul = bv == null;
+      const aNul = av == null || av === '' || Number.isNaN(av);
+      const bNul = bv == null || bv === '' || Number.isNaN(bv);
       if (aNul && bNul) return 0;
       if (aNul) return 1;
       if (bNul) return -1;
@@ -2303,7 +2408,7 @@
   // Mobile sort <select>: mirrors th-click sorting (option value = "colKey:dir").
   const SORT_OPTIONS = [
     ['comfortMonths', -1], ['extremeMonths', 1], ['priceWan', 1], ['record', -1],
-    ['unitPrice', 1], ['builtAge', -1], ['rent', 1],
+    ['unitPrice', 1], ['builtAge', 1], ['builtAge', -1], ['rent', 1],
   ];
   function syncSortSelect() {
     const sel = document.getElementById('table-sort');
@@ -2557,10 +2662,17 @@
       ['主要灾害(频率)', (d) => d.hazard ? d.hazard.hazards.map((h) => `${h.type}(${h.freqLabel})`).join('、') : ''],
       ['年租售比(%)', (d) => d.yieldPct == null ? '' : d.yieldPct.toFixed(1)], ['售价÷年租(年)', (d) => d.payback == null ? '' : d.payback.toFixed(1)],
       ['主样本记录月', (d) => d.updated],
+      ['建成年份', d => d.builtYear ?? ''],
+      ['建成年份口径', d => yearBasis(d, false)],
+      ['建成年份出处', d => d.builtYear == null ? '' : d.builtYearSrc || ''],
       ['价格口径', d => priceEvidence(d, false).name],
       ['价格说明', d => priceEvidence(d, false).reason],
       ['价格出处', d => priceEvidence(d, false).url],
       ['定位精度', d => d.enr?.geoLabel || ''],
+      ['行政参考点', d => d.enr?.areaReference?.zh || ''],
+      ['行政参考点出处', d => d.enr?.areaReference?.source || ''],
+      ['气候参考', d => d.enr?.areaReference?.station ? '气象站单列，未纳入排名'
+        : d.enr?.areaReference?.climateFrom ? '邻近 ERA5 样本（6 公里内）' : ''],
       ['带日期补充报价数', d => datedOffers(d).length],
       ['最新补充报价发布日期', d => datedOffers(d)[0]?.published || ''],
       ['原页核查数', d => datedOffers(d).filter(o => o.evidence === 'page').length],
@@ -2719,11 +2831,13 @@
   }
 
   // The records do not verify title, project delivery or the buyer's eligibility.
+  const holdLoanEstimate = d => d.id === 322 ||
+    ['use', 'acceptance'].includes(d.enr?.priceReview?.category);
   function policyScope(d) {
-    const zh = d.id === 322 || presaleRecords.has(d.id)
+    const zh = holdLoanEstimate(d) || presaleRecords.has(d.id)
       ? priceEvidence(d, false).reason
       : '未逐套核验产权和交付情况。实际购房和贷款资格需按家庭及房屋条件另行核实。';
-    const en = d.id === 322 || presaleRecords.has(d.id)
+    const en = holdLoanEstimate(d) || presaleRecords.has(d.id)
       ? priceEvidence(d, true).reason
       : 'Title and delivery are unverified. Purchase and financing eligibility depend on the household and property.';
     return `<p class="text-xs leading-relaxed ${tcx().body}">${isEn() ? en : zh}</p>`;
@@ -2735,7 +2849,7 @@
     return '¥' + Math.round(yuan).toLocaleString('en-US');
   }
   function tcoHtml(d, pol) {
-    if (d.id === 322 || !(d.priceYuan > 0) || !(d.area > 0)) return '';
+    if (holdLoanEstimate(d) || !(d.priceYuan > 0) || !(d.area > 0)) return '';
     const tc = tcx();
     const deedRule = NP['契税']?.value_struct || {};
     const down = pol.loan_policy?.first_down_pct ?? NP['首付']?.value_struct?.minimumPct;
@@ -3099,10 +3213,10 @@
           const coarse = window.QrostTouchGate && QrostTouchGate.coarsePointer();
           lmSatMap = L.map('lm-sat-map', {
             scrollWheelZoom: !coarse, dragging: !coarse, touchZoom: !coarse,
-          }).setView([e.lat, e.lng], ZOOM_BY_LEVEL[e.geoLevel] || 14);
+          }).setView([e.lat, e.lng], e.areaReference || e.locationUnverified ? 11 : ZOOM_BY_LEVEL[e.geoLevel] || 14);
           const satTiles = L.tileLayer(TILE_SAT, { maxZoom: 19, attribution: '© Esri World Imagery' });
           wireTileFailure(satTiles, lmSatMap); satTiles.addTo(lmSatMap);
-          L.circleMarker([e.lat, e.lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#059669', fillOpacity: 1 }).addTo(lmSatMap).bindPopup(escapeText(d.loc));
+          L.circleMarker([e.lat, e.lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#059669', fillOpacity: 1 }).addTo(lmSatMap).bindPopup(escapeText(e.areaReference ? areaName(e.areaReference) : e.locationUnverified ? trGeo(e.geoLabel) : d.loc));
           lmSatTouchGate = attachLeafletGate(document.getElementById('lm-sat-map'), 'sat');
           deferListing(() => lmSatMap && lmSatMap.invalidateSize(), 180);
         }, 60);
@@ -3120,16 +3234,18 @@
   function lmRenderNearList(d, markers = {}) {
     const e = d.enr, pois = e.pois || {};
     const locName = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
+    renderAreaServices(e);
     const host = document.getElementById('lm-near-list');
     host.innerHTML = Object.keys(POI_META_KEYS).map((cat) => {
       const m = poiMeta(cat);
       const community = cat === 'community';
       const p = community ? { name: locName } : cat === 'hospital' ? hospitalPoi(e) : pois[cat];
-      const label = community && d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
+      const label = community && (e.areaReference || e.locationUnverified) ? trGeo(e.geoLabel)
+        : community && d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
       const tag = p?.source === 'research' ? ` <span class="text-xs ${tcx().muted}">${t('poiResearch')}</span>` : '';
       const kind = cat === 'train' ? trainKindTag(p) : '';
       const distance = community ? '' : p?.distKm != null ? fmtKm(p.distKm) : p?.name ? t('poiUnlocated') : '—';
-      const name = cat === 'coast' ? '' : escapeText(p?.name);
+      const name = cat === 'coast' ? '' : escapeText(community && e.areaReference ? areaName(e.areaReference) : p?.name);
       const row = `<span class="near-label">${nearPoiSwatch(m)} <b>${label}</b> ${name}${kind}${tag}</span><b>${distance}</b>`;
       return markers[cat] ? `<button class="near-row" type="button" data-near="${cat}">${row}</button>`
         : `<div class="near-row ${p ? '' : tcx().muted}">${row}</div>`;
@@ -3169,8 +3285,9 @@
     Object.keys(POI_META_KEYS).forEach((cat) => {
       const m = poiMeta(cat);
       if (cat === 'community') {
-        const cmLabel = d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
-        markers[cat] = L.circleMarker(pts[0], nearPoiMarkerOpts(m)).addTo(lmNearMap).bindPopup(`${cmLabel} · ${escapeText(locName)}`);
+        const cmLabel = e.areaReference || e.locationUnverified ? trGeo(e.geoLabel)
+          : d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
+        markers[cat] = L.circleMarker(pts[0], nearPoiMarkerOpts(m)).addTo(lmNearMap).bindPopup(`${cmLabel} · ${escapeText(e.areaReference ? areaName(e.areaReference) : locName)}`);
         return;
       }
       const p = cat === 'hospital' ? hospitalPoi(e) : pois[cat];
@@ -3240,12 +3357,10 @@
     const cs = climateSummary(d);
     if (cs) rows.push(`<div class="${tc.body}">${cs}</div>`);
     const money = [`${t('lmUnit')} ${fmtUnit(d.unitPrice)}`];
-    const pct = cohortCheaperPct(d);
-    if (pct != null) money.push(t('lmCohort', { p: pct }));
-    const age = builtAgeOf(d);
-    if (age != null && age >= 0) {
-      money.push(t('col_builtAge') + ' ' + (d.builtYearApprox ? t('builtApprox') : '') + fmtBuiltAgeLabel(age));
-    }
+    const peers = peerPriceNote(d);
+    if (peers) money.push(peers);
+    const ageDetail = yearDetail(d);
+    if (ageDetail) money.push(ageDetail);
     rows.push(`<div class="${tc.muted} text-xs">${money.join(' · ')}</div>`);
     // environment line: PM2.5 (1km satellite bake) + extended daily-climate counts
     const eo = d.enr || {};
@@ -3358,7 +3473,7 @@
     }
     document.getElementById('lm-risk').innerHTML = (riskLine || `<span class="${tc.muted}">${t('noRiskData')}</span>`) + histLine + heatLine + hazLine;
     if (lmClimateChart) { lmClimateChart.destroy(); lmClimateChart = null; }
-    if (!window.Chart) return;
+    if (renderReferenceClimate(d) || !window.Chart) return;
     const ctxEl = document.getElementById('lm-climate-chart');
     const dy = d.daily;
     if (dy && dy.curve && dy.curve.tmean) {
@@ -3460,9 +3575,11 @@
   function updateCmpFab() {
     const fab = document.getElementById('cmp-fab');
     if (!fab) return;
-    fab.textContent = t('cmpFab', { n: cmp.size });
-    fab.title = cmp.size < 2 ? t('cmpNeedTwo') : '';
-    fab.classList.toggle('hidden', cmp.size === 0);
+    const count = cmpItems().length;
+    fab.textContent = t('cmpFab', { n: count });
+    fab.title = count < 2 ? t('cmpNeedTwo') : '';
+    fab.disabled = count < 2;
+    fab.classList.toggle('hidden', count === 0);
   }
   function updateCmpModalBtn() {
     const b = document.getElementById('lm-compare');
@@ -3471,65 +3588,79 @@
   }
   function cmpToggle(id) {
     if (cmp.has(id)) cmp.delete(id);
-    else if (cmp.size < 3) cmp.add(id);
+    else if (cmpItems().length < 3) {
+      // A new selection can replace hidden benchmarks if all slots were used.
+      if (cmp.size === 3) {
+        const shown = new Set(cmpItems().map(d => d.id));
+        const hidden = [...cmp].find(key => !shown.has(key));
+        if (hidden != null) cmp.delete(hidden);
+      }
+      cmp.add(id);
+    }
     updateCmpFab(); updateCmpModalBtn();
     safeRun('renderTable', renderTable);   // refresh card +对比 button states
     saveUiPrefs();
   }
   function cmpDeltas(items) {
-    if (items.length < 2) return '';
-    const [A, B] = items;
-    const an = cityLabel(A), bn = cityLabel(B);
     const lines = [];
-    lines.push(t('cmpDeltaBuy', { a: an, x: (100000 / A.unitPrice).toFixed(1), b: bn, y: (100000 / B.unitPrice).toFixed(1) }));
-    if (A.janTemp != null && B.janTemp != null && Math.round(Math.abs(A.janTemp - B.janTemp)) >= 1) {
-      const [w, c] = A.janTemp >= B.janTemp ? [an, bn] : [bn, an];
-      lines.push(t('cmpDeltaWinter', { a: w, b: c, d: Math.abs(A.janTemp - B.janTemp).toFixed(1) }));
+    // Compare the extrema of the whole selection, only when all have the measure.
+    for (const [key, copy, warmer] of [['janTemp', 'cmpDeltaWinter', true], ['julTemp', 'cmpDeltaSummer', false],
+      ['comfortDayCount', 'cmpDeltaComfort', true]]) {
+      if (items.some(d => !Number.isFinite(d[key]))) continue;
+      const sorted = [...items].sort((a, b) => a[key] - b[key]);
+      const first = sorted[0], last = sorted.at(-1);
+      const delta = last[key] - first[key];
+      if (delta < (key === 'comfortDayCount' ? 1 : .5)) continue;
+      const [a, b] = warmer ? [last, first] : [first, last];
+      lines.push(t(copy, { a: cityLabel(a), b: cityLabel(b), d: key === 'comfortDayCount' ? delta : fmtSwing(delta) }));
     }
-    if (A.julTemp != null && B.julTemp != null && Math.round(Math.abs(A.julTemp - B.julTemp)) >= 1) {
-      const [w, c] = A.julTemp <= B.julTemp ? [an, bn] : [bn, an];
-      lines.push(t('cmpDeltaSummer', { a: w, b: c, d: Math.abs(A.julTemp - B.julTemp).toFixed(1) }));
+    return `<div class="cmp-notes"><p>${t('cmpBasis')}</p>` +
+      lines.map(line => `<p>${escapeText(line)}</p>`).join('') + '</div>';
+  }
+  function compareValue(c, item) {
+    if (c.key === 'comfortMonths' || c.key === 'extremeMonths') {
+      const value = c.key === 'comfortMonths' ? item.comfortDayCount : item.extremeDayCount;
+      return Number.isFinite(value) ? fmtInt(value) + t('daySuffix') : '—';
     }
-    if (A.comfortDayCount != null && B.comfortDayCount != null && A.comfortDayCount !== B.comfortDayCount) {
-      const [m, l] = A.comfortDayCount >= B.comfortDayCount ? [an, bn] : [bn, an];
-      lines.push(t('cmpDeltaComfort', { a: m, b: l, d: Math.abs(A.comfortDayCount - B.comfortDayCount) }));
-    }
-    const tc = tcx();
-    return `<div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/80 space-y-1 text-sm ${tc.body}">`
-      + lines.map((l) => `<div>· ${l}</div>`).join('') + '</div>';
+    return c.cell(item);
   }
   function renderCmpDrawer() {
     const body = document.getElementById('cmp-body');
     if (!body) return;
     const items = cmpItems();
-    const tc = tcx();
     document.getElementById('cmp-title').textContent = t('cmpTitle');
     document.getElementById('cmp-clear').textContent = t('cmpClear');
-    if (items.length < 2) { body.innerHTML = `<div class="${tc.muted}">${t('cmpNeedTwo')}</div>`; return; }
-    const GT = `grid-template-columns: 6rem repeat(${items.length}, minmax(8.5rem, 1fr))`;
-    const head = `<div class="grid gap-2 items-end pb-2 border-b border-slate-100 dark:border-slate-700/80" style="${GT}"><div></div>`
-      + items.map((d) => `<div class="font-medium ${tc.strong} text-xs leading-snug cursor-pointer" data-open="${d.id}" role="button">${cityLabel(d)}</div>`).join('') + '</div>';
-    const rows = CMP_ROW_KEYS.map((k) => {
-      const c = COLS.find((x) => x.key === k);
-      if (!c) return '';
-      // bold the best value on numeric rows (direction: lower is better for
-      // price/extreme/distances, higher for comfort/built year)
-      const betterDir = { priceWan: 1, unitPrice: 1, extremeMonths: 1, hospitalKm: 1, transitKm: 1, airportKm: 1, coastKm: 1, comfortMonths: -1, builtAge: -1, area: -1 }[k] || 0;
-      let bestIdx = -1;
-      if (betterDir && items.length > 1) {
-        const vals = items.map((d) => c.get(d));
-        if (vals.every((v) => v != null && isFinite(v))) {
-          let best = 0;
-          vals.forEach((v, i) => { if ((v - vals[best]) * betterDir < 0) best = i; });
-          if (vals.some((v) => v !== vals[best])) bestIdx = best;
-        }
-      }
-      return `<div class="grid gap-2 items-center py-1.5 border-b border-slate-50 dark:border-slate-700/40" style="${GT}">`
-        + `<div class="text-[0.65rem] uppercase tracking-wide ${tc.muted}">${colLabel(c)}</div>`
-        + items.map((d, i) => `<div class="text-xs ${tc.body}${i === bestIdx ? ' font-semibold' : ''}">${i === bestIdx ? '✓ ' : ''}${c.cell(d)}</div>`).join('')
+    if (items.length < 2) { body.textContent = t('cmpNeedTwo'); return; }
+    const count = items.length;
+    const head = `<div class="cmp-head" role="row"><span role="columnheader" class="cmp-label">${t('cmpRecord')}</span>` +
+      items.map(d => `<div role="columnheader"><button type="button" data-open="${d.id}" title="${escapeText(cityLabel(d))}">
+        <small>${escapeText(trCity(d.city) || trProv(d.prov))} ↗</small>
+        <strong>${escapeText(communityName(d))}</strong>
+        <small>${escapeText(d.updated)} · ${escapeText(priceEvidence(d).name)}</small>
+      </button></div>`).join('') + '</div>';
+    const better = { priceWan: 1, unitPrice: 1, extremeMonths: 1, hospitalKm: 1,
+      transitKm: 1, airportKm: 1, coastKm: 1, comfortMonths: -1, builtAge: 1, area: -1 };
+    const keys = [...CMP_ROW_KEYS];
+    keys.splice(keys.indexOf('unitPrice') + 1, 0, 'budgetArea');
+    const rows = keys.map(k => {
+      const col = k === 'budgetArea' ? {
+        key: k, get: d => d.unitPrice > 0 ? 100000 / d.unitPrice : null,
+        cell: d => d.unitPrice > 0 ? fmtArea(100000 / d.unitPrice) : '—',
+      } : COLS.find(c => c.key === k);
+      if (!col) return '';
+      const label = k === 'budgetArea' ? t('cmpBudgetArea', { amount: disp().formatCnyYuan(100000) })
+        : k === 'comfortMonths' ? t('cmpComfort') : k === 'extremeMonths' ? t('cmpExtreme') : colLabel(col);
+      const values = items.map(d => k === 'comfortMonths' ? d.comfortDayCount
+        : k === 'extremeMonths' ? d.extremeDayCount : col.get(d));
+      const comparable = better[k] && values.every(Number.isFinite) && new Set(values).size > 1;
+      const mark = comparable ? (better[k] === 1 ? Math.min(...values) : Math.max(...values)) : null;
+      return `<div class="cmp-line" role="row" data-cmp-key="${k}">
+          <span class="cmp-label" role="rowheader">${escapeText(label)}</span>`
+        + items.map((d, i) => `<div role="cell"${mark != null && values[i] === mark ? ' class="cmp-emphasis"' : ''}>${compareValue(col, d)}</div>`).join('')
         + '</div>';
     }).join('');
-    body.innerHTML = head + rows + cmpDeltas(items);
+    body.innerHTML = `<div class="cmp-matrix" style="--cmp-count:${count}" role="table" aria-labelledby="cmp-title">${head}${rows}</div>` + cmpDeltas(items);
+    body.scrollTop = 0;
   }
   function openCmp() {
     if (cmpItems().length < 2) return;
@@ -3855,6 +3986,54 @@
     return rateUpdate;
   }
 
+  function wireMethodology() {
+    const target = document.querySelector('#methodology > details');
+    if (!target) return;
+    const reveal = () => { target.open = true; };
+    if (window.location.hash === '#methodology') reveal();
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#methodology') reveal();
+    });
+    document.addEventListener('click', e => {
+      if (e.target.closest?.('a[href="#methodology"]')) reveal();
+    });
+  }
+
+  function wireSectionMenu() {
+    const button = document.getElementById('section-toggle');
+    const links = document.getElementById('section-links');
+    if (!button || !links || !button.closest) return;
+    const bar = button.closest('nav');
+    if (!bar) return;
+    const small = window.matchMedia('(max-width: 58rem)');
+    const close = () => button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+    links.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !small.matches) return;
+      close();
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) {
+        if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+      close();
+      button.focus();
+    });
+    const leave = event => {
+      if (!links.contains(event.target) && !button.contains(event.target)) close();
+    };
+    document.addEventListener('click', leave);
+    document.addEventListener('focusin', leave);
+    small.addEventListener?.('change', close);
+    bar.classList.add('menu-ready');
+  }
+
   function wireLangToggle() {
     const btn = document.getElementById('lang-toggle');
     if (!btn || !I18N().toggleLang) return;
@@ -3885,6 +4064,8 @@
   }
 
   function init() {
+    safeRun('wireMethodology', wireMethodology);
+    wireSectionMenu();
     loadUiPrefs();
     chartBase();
     if (I18N().applyStaticI18n) I18N().applyStaticI18n();
@@ -3958,6 +4139,7 @@
       tier1Toggle.addEventListener('change', () => {
         tier1On = tier1Toggle.checked;
         refreshViews();
+        updateCmpFab();
         saveUiPrefs();
       });
     }

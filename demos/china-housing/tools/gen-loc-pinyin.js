@@ -10,6 +10,17 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/data/loc-pinyin.js');
 
 const MANUAL = {
+  '元江江东住宅': 'Jiangdong Residence, Yuanjiang',
+  '一平浪老住宅': 'Yipinglang Residence',
+  '广通旧民居': 'Guangtong Residence',
+  '干海资煤矿小院': 'Ganhaizi Mine Courtyard',
+  '金海滩阳光城': 'Jinhaitan Sunshine City',
+  '碧桂园大学印象': 'Country Garden University Impression',
+  '月湖新城': 'Yuehu New Town',
+  '碧桂园世纪城（句容）': 'Country Garden Shijicheng (Jurong)',
+  '人和天地': 'Renhe Tiandi',
+  '平昌新城': 'Pingchang New Town',
+  '翡翠城': 'Feicui City',
   '侨鑫汇悦台': 'KWG Grand Mansion',
   '深圳湾1号': 'One Shenzhen Bay',
   '汤臣一品': 'Tomson Riviera',

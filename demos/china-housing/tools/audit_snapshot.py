@@ -8,6 +8,7 @@ established by this test. Review thresholds when adding a new snapshot.
 from __future__ import annotations
 
 import csv
+import json
 import math
 import sqlite3
 from datetime import date
@@ -48,6 +49,66 @@ def audit(db):
     enriched = enrich.emit_enriched(db)
     require({int(k) for k in enriched} == set(indexed), "Enrichment ID mismatch")
     same(manage.ENR_PATH, manage.render_enriched(enriched))
+    with (manage.DB_PATH.parent / "completion-review.csv").open(encoding="utf-8-sig", newline="") as fp:
+        entries = list(csv.DictReader(fp))
+    register = {e["listing_id"]: e for e in entries}
+    review = {k: e for k, e in register.items() if e["scope"] == "held"}
+    require(len(entries) == len(register) == 392 and {int(i) for i in register} == set(indexed),
+            "Check archive coverage and duplicate IDs")
+    require(sum(bool(e["previous_year"]) for e in entries) == 367, "Check original year coverage")
+    permitted = {"phase", "source", "nearby", "location", "presale", "event",
+                 "acceptance", "conflict", "indirect"}
+    completion = {str(r[0]): r[1:] for r in db.execute(
+        "SELECT id, built_year, built_year_src, built_year_approx FROM listings")}
+    for key, (year, source, approx) in completion.items():
+        ui = enriched.get(key) or enriched.get(int(key))
+        entry = register[key]
+        require(entry["reviewed_on"] == REVIEWED.isoformat()
+                and entry["completion_year"] == (str(year) if year else "")
+                and entry["source_url"] == (source or ""), f"Year audit mismatch #{key}")
+        require(not entry["lead_url"] or (year is None and web_link(entry["lead_url"])),
+                f"A contextual reference must remain separate #{key}")
+        if key in review:
+            require(entry["reason"] in permitted and entry["review_basis"] in {"A", "P", "B", "C", "D"}
+                    and ui.get("yearReview") == review[key]["reason"] and year is None,
+                    f"Check held completion date #{key}")
+        elif year is None:
+            require(entry["scope"] == "unknown" and not entry["review_basis"] and
+                    not entry["previous_year"] and not entry["reason"] and "yearReview" not in ui,
+                    f"Unknown completion year #{key}")
+        if year is None:
+            require(source is None and approx is None and "builtYear" not in ui, f"Partial year #{key}")
+        else:
+            require(entry["scope"] == ui.get("builtYearScope")
+                    and (entry["scope"], entry["review_basis"], approx)
+                    in (("project", "A", 0), ("community", "P", 1))
+                    and not entry["reason"] and ui.get("builtYearSrc") == source,
+                    f"Missing project or community source #{key}")
+            require(1900 <= year <= REVIEWED.year and web_link(source) and ui.get("builtYear") == year,
+                    f"Missing evidence or invalid completion year #{key}")
+            require(bool(ui.get("builtYearApprox")) == (approx == 1)
+                    and bool(ui.get("builtYearUnrated")) == (approx is None), f"Year precision #{key}")
+    require(set(review) <= set(completion) and
+            {k for k, v in review.items() if v["reason"] == "presale"} ==
+            {"334", "335", "336", "344", "345"}, "Presale register")
+    checked = {4: 1986, 15: 2005, 31: 2017, 42: 2003, 84: 2013, 94: 2017, 155: 2013, 156: 2008,
+               182: 2022, 230: 2018, 232: 2012, 233: 2017, 256: 2013, 263: 2018, 264: 2016,
+               265: 2017, 287: 2007, 333: 2007, 337: 2026, 342: 2011, 348: 2010, 351: 2017,
+               355: 2017, 357: 2007, 359: 2012, 366: 2015}
+    for name, count in {"community": 72, "project": 8, "held": 288, "unknown": 24}.items():
+        require(sum(e["scope"] == name for e in entries) == count, f"Check year category {name}")
+    require(len([e for e in entries if e["completion_year"]
+                 and e["previous_year"] != e["completion_year"]]) == 16, "Year corrections")
+    require({r["reason"] for r in review.values()} == permitted and
+            all(review[k]["reason"] == "phase" for k in ("46", "75", "201", "227", "229")),
+            "Keep phase-specific dates out of building ages")
+    require(all(completion[str(k)][0] == y for k, y in checked.items()), "Project completion sources")
+    probe = [{"id": 335, "builtYear": date.today().year + 1, "confidence": "high", "source": "test"},
+             {"id": 335, "builtYear": 2025, "expectedDelivery": True, "confidence": "high", "source": "test"}]
+    result = enrich.merge_built_years(db, probe, print, dry_run=True)
+    require(result["set"] == 0 and len(result["rejected"]) == 2, "Estimated dates leaked into age")
+    print(f"Years • {sum(r[0] is not None for r in completion.values())} recorded, "
+          f"{len(review)} held for review")
     for row in rows:
         for field in ("area", "priceWan", "rent"):
             val = row[field]
@@ -62,8 +123,13 @@ def audit(db):
         note = entry.get("histTempNote", "")
         require(not any(word in note for word in ("格点复用", "API 限流", "已烘焙", "样本复用")),
                 "Repeated temperature source text")
-    require(list(scopes.values()) == [6, 6, 130], "Temperature proxy coverage")
+    require(list(scopes.values()) == [6, 6, 134], "Temperature proxy coverage")
     print("Temperature proxies", scopes)
+    sites = {int(k): e for k, e in enriched.items() if e.get("areaReference")}
+    require(set(sites) == {44, 45, 151, 196, 214, 215, 216, 217}, "Regional reference totals")
+    require(sites[217]["areaReference"]["station"]["days"] == 3625 and
+            "climate" not in sites[217] and "daily" not in sites[217], "Mixed station series")
+    require(indexed[217]["city"] == "玉溪市" and indexed[44]["city"] == "威海市", "District mismatch")
     # Six aligned annual grids. A masked cell stays empty, without copying a
     # neighboring cell, a historic estimate or a different address.
     pm_counts = {"covered": 0, "masked": 0, "outside": 0}
@@ -105,7 +171,7 @@ def audit(db):
     same(manage.OFFERS_PATH, manage.render_offers(offers))
     same(manage.DATED_OFFERS_PATH, manage.render_dated_offers(offers))
     reviewed = {int(k): v["priceReview"] for k, v in enriched.items() if "priceReview" in v}
-    require(set(reviewed) == withheld | {403, 404}, "Review coverage changed")
+    require(set(reviewed) == withheld | {113, 203, 403, 404}, "Review coverage changed")
     for k, review in reviewed.items():
         require(web_link(review["url"]) and review["zh"] and review["en"], f"Missing source for {k}")
     dated, seen = [], set()

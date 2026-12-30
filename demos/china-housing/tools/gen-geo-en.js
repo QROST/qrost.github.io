@@ -70,6 +70,20 @@ const CITY_EN = {
 };
 
 const DISTRICT_OVERRIDE = {
+  元江县: 'Yuanjiang County',
+  宝华镇: 'Baohua Town',
+  成山镇: 'Chengshan Town',
+  "文登区 小观镇（南海新区）": "Xiaoguan, Wendeng (Nanhai New Area)",
+  "清城区 石角镇": "Shijiao, Qingcheng",
+  "四会市 大旺街道（肇庆高新区）": "Dawang, Sihui (Zhaoqing High-Tech Zone)",
+  "黄梅街道": "Huangmei Subdistrict",
+  "寻山街道": "Xunshan Subdistrict",
+  "禄丰市 一平浪镇干海资社区": "Ganhaizi, Yipinglang, Lufeng",
+  "禄丰市 一平浪镇": "Yipinglang, Lufeng",
+  "禄丰市 广通镇": "Guangtong, Lufeng",
+  "镇街待核": "Locality unverified",
+  "镇江经开区 丁岗镇": "Dinggang, Zhenjiang Economic Development Zone",
+  "滕州市": "Tengzhou",
   浦东新区: 'Pudong New Area',
   黄浦区: 'Huangpu',
   闵行区: 'Minhang',

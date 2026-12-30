@@ -200,7 +200,7 @@ def migrate(con):
                       ("daily_climate", "TEXT"),    # JSON: 365-day curve + comfort/extreme day-ranges
                       ("built_year", "INTEGER"),    # 小区 construction/completion year (web research)
                       ("built_year_src", "TEXT"),   # provenance: source URL / quoted 建成年代 text
-                      ("built_year_approx", "INTEGER"),  # 1 = cited decade-level estimate, shown as 约
+                      ("built_year_approx", "INTEGER"),  # 1 = community-level reference, shown as 约
                       ("terrain_relief", "REAL"),   # local DEM relief (m, max−min over ~3km ring) — 地质灾害 proxy
                       ("hazards_local", "TEXT"),    # per-listing hazard array JSON (prefecture types × physical freq)
                       ("hist_temp_max", "REAL"), ("hist_temp_min", "REAL"),
@@ -1763,13 +1763,15 @@ def _geohazard_freq(relief):
     return 0
 
 
-def synth_hazards(con, research_by_pref, log):
+def synth_hazards(con, research_by_pref, log, *, only=None):
     """Fold per-prefecture hazard research + per-coords physics into a per-listing
     hazard array (listings.hazards_local JSON = {headline, hazards:[{type,freq,
     freqLabel,freqShort,note,source?}], top}). Falls back to the province profile
     where a prefecture has no research."""
     rows = con.execute("SELECT id, prov, city, terrain_relief FROM listings "
                        "WHERE lat IS NOT NULL ORDER BY id").fetchall()
+    if only is not None:
+        rows = [r for r in rows if r["id"] in only]
     rep = {"listings": 0, "from_research": 0, "from_province": 0,
            "dropped_coastal": 0, "dropped_terrain": 0, "downscaled": 0}
     for r in rows:
@@ -1997,21 +1999,14 @@ def merge_research(con, findings, log, move_flag_km=25.0, poi_max_km=60.0, dry_r
 def merge_built_years(con, findings, log, lo=1900, hi=None, dry_run=False):
     """Fold 建成年代 (construction-year) research findings into listings.built_year.
 
-    finding = {id, builtYear:int|null, source?, yearText?, confidence:'high'|'med'|
-               'approx'|'low'|'none', note?}. Anti-hallucination gate — a year is
-    stored ONLY if: confidence in {high, med, approx}, a non-empty source/quote is
-    given, the year is in [lo, hi] (hi defaults to current calendar year + 3), and
-    it is not after the listing's own update year (+1 slack for pre-sale) unless the
-    year is a cited future delivery (yr > current year → stored as future_delivery,
-    built_year_approx=1, front end shows negative 房龄 in gray). `approx` (a cited
-    decade-level estimate, e.g. from an 老旧小区改造 list or 地方志) is stored with
-    built_year_approx=1 and shown as 约 on the front end. Precedence: fill-null only,
-    or upgrade approx→precise; never overwrite an existing precise year, never
-    downgrade precise→approx, never write null over a year. Everything else stays
-    NULL (shown as 年代未知)."""
+    Findings must identify the completion of this housing project or phase.
+    An attributed decade estimate is allowed with confidence "approx".
+    Published sales schedules belong in the price notes. They do not supply
+    completion dates, even when a projected delivery date has passed.
+    Only fill blanks or upgrade approximate years to precise years.
+    """
     current_year = datetime.now(timezone.utc).year
-    if hi is None:
-        hi = current_year + 3
+    hi = current_year if hi is None else min(current_year, hi)
     rep = {"set": 0, "approx": 0, "future_delivery": 0, "rejected": [],
            "skipped_no_year": 0, "missing_listing": 0, "kept_existing": 0,
            "upgraded_approx": 0, "dry_run": dry_run}
@@ -2035,17 +2030,20 @@ def merge_built_years(con, findings, log, lo=1900, hi=None, dry_run=False):
             continue
         up = (row["updated"] or "")[:4]
         up_year = int(up) if up.isdigit() else current_year
-        future = yr > current_year
+        if yr > current_year or f.get("future_delivery") or f.get("expectedDelivery"):
+            rep["future_delivery"] += 1
+            rep["rejected"].append({"id": lid, "why": "delivery-estimate", "yr": yr})
+            continue
         if yr < lo or yr > hi:
             rep["rejected"].append({"id": lid, "loc": row["loc"], "why": "out-of-range", "yr": yr})
             continue
-        if not future and yr > up_year + 1:
+        if yr > up_year + 1:
             rep["rejected"].append({"id": lid, "loc": row["loc"], "why": "after-listing", "yr": yr, "listed": up_year})
             continue
         if not src:
             rep["rejected"].append({"id": lid, "loc": row["loc"], "why": "no-source", "yr": yr})
             continue
-        approx = 1 if conf == "approx" or future else 0
+        approx = 1 if conf == "approx" else 0
         action = _built_year_merge_action(row["built_year"], row["built_year_approx"], approx)
         if action == "skip":
             rep["kept_existing"] += 1
@@ -2056,9 +2054,7 @@ def merge_built_years(con, findings, log, lo=1900, hi=None, dry_run=False):
         rep["set"] += 1
         if action == "upgrade":
             rep["upgraded_approx"] += 1
-        if future:
-            rep["future_delivery"] += 1
-        elif approx:
+        if approx:
             rep["approx"] += 1
     if not dry_run:
         con.commit()
@@ -2504,7 +2500,11 @@ def temperature_scope(note, level):
 def emit_enriched(con):
     """Return {id: {...}} dict of all baked enrichment for build to serialize."""
     out = {}
-    reviews = json.loads((Path(__file__).resolve().parents[1] / "data/price-reviews.json").read_text(encoding="utf-8"))
+    data_dir = Path(__file__).resolve().parents[1] / "data"
+    reviews = json.loads((data_dir / "price-reviews.json").read_text(encoding="utf-8"))
+    areas = json.loads((data_dir / "area-references.json").read_text(encoding="utf-8"))
+    with (data_dir / "completion-review.csv").open(encoding="utf-8-sig", newline="") as source:
+        years = {entry["listing_id"]: entry for entry in csv.DictReader(source)}
     for r in con.execute("""SELECT id, prov, lat, lng, geo_level, geo_label, geo_source, elevation, daily_climate,
                                    built_year, built_year_src, built_year_approx, hazards_local,
                                    hist_temp_max, hist_temp_min, hist_temp_max_date, hist_temp_min_date,
@@ -2519,6 +2519,16 @@ def emit_enriched(con):
         review = reviews.get(str(r["id"]))
         if review:
             e["priceReview"] = review
+        entry = areas["records"].get(str(r["id"]))
+        if entry and entry.get("point"):
+            area = areas["points"][entry["point"]]
+            e["areaReference"] = {k: area[k] for k in ("zh", "en", "source", "services", "level")}
+            if "station" in area:
+                e["areaReference"]["station"] = area["station"]
+            else:
+                e["areaReference"]["climateFrom"] = entry["climateFrom"]
+        elif entry and entry.get("unresolved"):
+            e["locationUnverified"] = True
         if r["elevation"] is not None:
             e["elevation"] = r["elevation"]
         if r["hazards_local"]:
@@ -2526,12 +2536,19 @@ def emit_enriched(con):
                 e["hazard"] = json.loads(r["hazards_local"])
             except Exception:  # noqa: BLE001
                 pass
+        audit = years.get(str(r["id"]), {})
         if r["built_year"] is not None:
             e["builtYear"] = r["built_year"]
+            if audit.get("completion_year") == str(r["built_year"]):
+                e["builtYearScope"] = audit["scope"]
             if r["built_year_src"]:
                 e["builtYearSrc"] = r["built_year_src"]
             if r["built_year_approx"]:
                 e["builtYearApprox"] = True
+            elif r["built_year_approx"] is None:
+                e["builtYearUnrated"] = True
+        elif audit.get("reason"):
+            e["yearReview"] = audit["reason"]
         if r["daily_climate"]:
             try:
                 daily = json.loads(r["daily_climate"])

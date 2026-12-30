@@ -361,12 +361,15 @@ setTimeout(() => {
     const vmAgeEn = (lastMapVm && lastMapVm[0] && lastMapVm[0].text) || [];
     T('map builtAge legend en', vmAgeEn[0] === 'old' && vmAgeEn[1] === 'new');
     const e335 = w.HOUSING_ENRICHED && w.HOUSING_ENRICHED['335'];
-    T('future builtYear 335 in enrich', e335 && e335.builtYear === 2027);
+    T('presales kept separate from completion', e335 && e335.yearReview === 'presale'
+      && [334, 335, 336, 344, 345].every(i => w.HOUSING_ENRICHED[i].builtYear == null));
     w.__setTier1On(true);
     w.__setLang('zh');
-    T('future built cell zh', /未交付/.test(ids['table-body']._html) && /cbd5e1/i.test(ids['table-body']._html));
+    T('presale has no negative age zh', /预售<\/span>/.test(ids['table-body']._html)
+      && !/未交付 · \d+年后/.test(ids['table-body']._html));
     w.__setLang('en');
-    T('future built cell en', /−\d+ yr/.test(ids['table-body']._html));
+    T('presale has no negative age en', /Presale<\/span>/.test(ids['table-body']._html)
+      && !/−\d+ yr/.test(ids['table-body']._html));
     w.__setLang('zh');
     try {
       const I = w.HOUSING_I18N;

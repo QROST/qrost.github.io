@@ -280,19 +280,18 @@ merge 只**补缺**（不覆盖 OSM 已有 POI），幂等可重跑。findings �
 
 ## 房龄 / 完工年份（built-merge）
 
-每个小区的**建成年代（完工年份）**同样用子代理联网调研补齐，但因其极易被幻觉，走一条**独立的、带确定性校验门**的合并通道（`listings.built_year` / `built_year_src` / `built_year_approx` 三列）：
+房龄按资料支持的住宅建成年份计算。能明确到小区但无法落实到单栋的年数只作小区参考，标「约」。记录所在省市、项目名、分期、来源和原文依据。仅查到建厂、投产、搬迁、预售、改造或相邻小区年份时，使用 `builtYear:null` 和 `confidence:"none"`。预计交付放在预售资料中。多期项目无法对应分期时留空。
 
-1. **agent 只产可验证年份**：联网查 贝壳 / 安居客 / 房天下 的「建成年代」字段，覆盖不到的（老破小 / 厂矿家属院）再换**老旧小区改造名单 / 地方志 / 厂史 / 政府征收公告 / 楼盘库 / 百度高德**；**核对页面城市/省份防重名**，给出 `source`（URL）+ `yearText`（原文引用）+ `confidence`；查不到返回 `builtYear:null, confidence:"none"`，**禁猜**（搜索摘要里的年份若打开页面核不到即弃用）。多期楼盘取**最早一期**。
-2. **三档置信**：`high`/`med` = 权威页明确年份；`approx` = 仅查到**可信来源的年代级估算**（如改造名单「建于上世纪90年代」、三线厂史「XX年投产、家属楼随建」），`built_year_approx=1`，前端标**「约」**+ 虚线圈以示非精确。
-3. **确定性校验门**（`enrich.merge_built_years`）：仅当 `confidence∈{high,med,approx}` **且**有来源 **且** `1900≤year≤(当年+3)` **且**（已交付年不晚于挂牌年+1 容差，**或** cited 未来交付年）才入库；未来交付标 `future_delivery`、前端浅灰负房龄；**仅填空或 approx→精确升级**——已有精确年/已有 approx 均不覆盖；`--dry-run` 可预演 `kept_existing`。`rejected` 打印所有被拒原因。
+- `high`、`med` 要求来源明确记载住宅完工年份。`approx` 仅限平台小区资料明确记载该项目或分期的竣工年，页面标「约」。
+- `enrich.merge_built_years` 接受 1900 至当年、有来源且不晚于收录年次年的建成年份。标记 `future_delivery` 或 `expectedDelivery` 的预期日期及未来年份会被拒绝。已有年份只允许由约数升为精确值。
+- [本轮复核](../docs/specs/BUILT-YEAR-2026-12.md)列出撤下的数字及原因。确认原始出处后，更新 `data/completion-review.csv`、数据库、静态数据和覆盖检查。
 
 ```bash
-# findings.json = [{id, builtYear, yearText, source, confidence, note}, …]（或 {findings:[…]}）
+python3 tools/manage.py built-merge findings.json --dry-run
 python3 tools/manage.py built-merge findings.json
-python3 tools/manage.py build   # 把 built_year 吐进 enriched.js（前端「房龄」色条：绿=新→琥珀=老，浅灰=未交付期房，约=虚线圈）
+python3 tools/manage.py build
 ```
 
-幂等可重跑（重跑覆盖同 id 的更优证据，但 approx 不降级已有精确）。调研分多轮推进：① 贝壳/安居客/房天下「建成年代」字段；② 老旧小区改造名单 / 厂史 / 政府征收深挖；③ 社媒讨论、小区名最早上网时间（建成上界）、单位史等对最难样本做**年代级估算**（approx）。新入库房源按需补跑 `built-merge`；查不到的留「年代未知」。
 
 > ⚠️ 速率：每轮 ≈ 10 个并发 agent + 重度联网，单轮 ~0.8–1.3M subagent tokens，**易撞会话配额（429）**；撞墙的整批不产结构化结果，等配额重置后用同 `scriptPath` 重跑即可（已完成的 agent 会走缓存）。
 

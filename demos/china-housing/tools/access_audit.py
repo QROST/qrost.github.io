@@ -254,13 +254,15 @@ def coast_point(tiles, lat, lon):
     return [('最近海岸线', *point, None)]
 
 
-def reconcile(con, root):
+def reconcile(con, root, *, only=None):
     rail = rail_stops(root)
     airports = passenger_airports(root)
     shores = shore_tiles(root)
     tra, thsr, taipei_mrt, taipei_med = tw_points(root)
     services = city_services(root)
     rows = con.execute('SELECT id, prov, city, lat, lng FROM listings ORDER BY id').fetchall()
+    if only is not None:
+        rows = [r for r in rows if r["id"] in only]
     needs_dem = [r for r in rows if r['prov'] == '台湾' and r['id'] in (347, 348, 349, 350)]
     con.executemany('UPDATE listings SET elevation=?, terrain_relief=? WHERE id=?', dem_heights(root, needs_dem))
     changes = Counter()

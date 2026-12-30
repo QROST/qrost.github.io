@@ -59,3 +59,24 @@ test('housing: higher total prices make larger dots, with a stable colour-indepe
   await legend.scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('price-size-legend.png') });
 });
+
+test('housing: the section menu fits a narrow screen and returns focus', async ({ page }) => {
+  await offline(page);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/demos/china-housing/');
+  const toggle = page.locator('#section-toggle');
+  const menu = page.locator('#section-links');
+  await toggle.click();
+  await expect(menu.locator('a')).toHaveCount(6);
+  expect(await menu.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await page.locator('#nav-nbs').click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#nbs-index')).toBeFocused();
+  await page.setViewportSize({ width: 1152, height: 800 });
+  await expect(toggle).toBeHidden();
+  await expect(menu).toBeVisible();
+});

@@ -1,0 +1,276 @@
+{
+  "checked": "2026-12-30",
+  "datum": "WGS84",
+  "records": {
+    "44": {
+      "city": "威海市",
+      "dist": "文登区 小观镇（南海新区）",
+      "loc": "翡翠城",
+      "point": "Q11034696",
+      "climateFrom": 197
+    },
+    "45": {
+      "city": "威海市",
+      "dist": "文登区 小观镇（南海新区）",
+      "point": "Q11034696",
+      "climateFrom": 197
+    },
+    "77": {
+      "city": "清远市",
+      "dist": "清城区 石角镇"
+    },
+    "134": {
+      "city": "肇庆市",
+      "dist": "四会市 大旺街道（肇庆高新区）"
+    },
+    "151": {
+      "city": "镇江市-句容市",
+      "dist": "宝华镇",
+      "point": "Q10949316",
+      "climateFrom": 143
+    },
+    "155": {
+      "city": "镇江市-句容市",
+      "dist": "黄梅街道"
+    },
+    "196": {
+      "city": "威海市-荣成市",
+      "dist": "成山镇",
+      "point": "Q11074545",
+      "climateFrom": 43
+    },
+    "201": {
+      "city": "威海市-荣成市",
+      "dist": "寻山街道"
+    },
+    "214": {
+      "city": "楚雄州",
+      "dist": "禄丰市 一平浪镇干海资社区",
+      "point": "Q9376898",
+      "climateFrom": 108
+    },
+    "215": {
+      "city": "楚雄州",
+      "dist": "禄丰市 一平浪镇",
+      "point": "Q9376898",
+      "climateFrom": 108
+    },
+    "216": {
+      "city": "楚雄州",
+      "dist": "禄丰市 广通镇",
+      "point": "Q11062568",
+      "climateFrom": 216
+    },
+    "217": {
+      "city": "玉溪市",
+      "dist": "元江县",
+      "point": "Q1200571"
+    },
+    "223": {
+      "city": "镇江市-句容市",
+      "dist": "黄梅街道"
+    },
+    "225": {
+      "city": "镇江市-句容市",
+      "dist": "镇街待核",
+      "unresolved": true
+    },
+    "226": {
+      "city": "镇江市",
+      "dist": "镇江经开区 丁岗镇"
+    },
+    "315": {
+      "city": "枣庄市",
+      "dist": "滕州市"
+    }
+  },
+  "points": {
+    "Q11034696": {
+      "zh": "文登区小观镇",
+      "en": "Xiaoguan, Wendeng",
+      "level": "town",
+      "lat": 36.97675,
+      "lng": 121.86621,
+      "source": "https://www.wikidata.org/wiki/Q11034696?oldid=2523418680",
+      "parent": "https://www.wikidata.org/wiki/Q1207049",
+      "services": [
+        {
+          "zh": "文登区小观镇卫生院",
+          "en": "Xiaoguan Township Health Center",
+          "category": "healthcare",
+          "source": "https://www.weihai.gov.cn/art/2024/11/29/art_59510_5068365.html"
+        },
+        {
+          "zh": "小观镇便民服务中心",
+          "en": "Xiaoguan Public Service Center",
+          "category": "public_service",
+          "source": "https://bnrp.weihai.gov.cn/art/2025/7/29/art_79186_5681649.html"
+        }
+      ]
+    },
+    "Q10949316": {
+      "zh": "句容市宝华镇",
+      "en": "Baohua, Jurong",
+      "level": "town",
+      "lat": 32.14582,
+      "lng": 119.03788,
+      "source": "https://www.wikidata.org/wiki/Q10949316?oldid=2576095879",
+      "parent": "https://www.wikidata.org/wiki/Q1334109",
+      "services": [
+        {
+          "zh": "句容市宝华卫生院",
+          "en": "Baohua Health Center",
+          "category": "healthcare",
+          "source": "https://www.nhc.gov.cn/cms-search/downFiles/fecd2a2ecd414ebebe38cb93fd439c62.pdf#page=20"
+        },
+        {
+          "zh": "宝华镇便民服务中心",
+          "en": "Baohua Public Service Center",
+          "category": "public_service",
+          "source": "https://www.zgjssw.gov.cn/shixianchuanzhen/zhenjiang/202606/t20260609_8577299.shtml"
+        }
+      ]
+    },
+    "Q11074545": {
+      "zh": "荣成市成山镇",
+      "en": "Chengshan, Rongcheng",
+      "level": "town",
+      "lat": 37.36275,
+      "lng": 122.54756,
+      "source": "https://www.wikidata.org/wiki/Q11074545?oldid=2523422437",
+      "parent": "https://www.wikidata.org/wiki/Q1020474",
+      "services": [
+        {
+          "zh": "荣成市成山中心卫生院",
+          "en": "Chengshan Central Health Center",
+          "category": "healthcare",
+          "source": "https://www.weihai.gov.cn/art/2022/12/14/art_78953_3249508.html",
+          "more": "https://www.rongcheng.gov.cn/attach/0/c90f231c1ad841669f50be2a8752ba86.pdf#page=18"
+        },
+        {
+          "zh": "成山镇便民服务中心",
+          "en": "Chengshan Public Service Center",
+          "category": "public_service",
+          "source": "https://bnrp.weihai.gov.cn/art/2025/7/29/art_79186_5681649.html"
+        }
+      ]
+    },
+    "Q9376898": {
+      "zh": "禄丰市一平浪镇",
+      "en": "Yipinglang, Lufeng",
+      "level": "town",
+      "lat": 25.15906,
+      "lng": 101.90084,
+      "source": "https://www.wikidata.org/wiki/Q9376898?oldid=2523467978",
+      "parent": "https://www.wikidata.org/wiki/Q577208",
+      "services": [
+        {
+          "zh": "禄丰市一平浪中心卫生院",
+          "en": "Yipinglang Central Health Center",
+          "category": "healthcare",
+          "source": "https://ynlf.gov.cn/info/1011/165964.htm",
+          "more": "https://ynlf.gov.cn/info/1143/205634.htm"
+        },
+        {
+          "zh": "禄丰市一平浪镇小学",
+          "en": "Yipinglang Primary School",
+          "category": "school",
+          "source": "https://ynlf.gov.cn/info/3874/72679.htm",
+          "more": "https://ynlf.gov.cn/info/1143/208774.htm"
+        }
+      ]
+    },
+    "Q11062568": {
+      "zh": "禄丰市广通镇",
+      "en": "Guangtong, Lufeng",
+      "level": "town",
+      "lat": 25.17038,
+      "lng": 101.74761,
+      "source": "https://www.wikidata.org/wiki/Q11062568?oldid=2523420476",
+      "parent": "https://www.wikidata.org/wiki/Q577208",
+      "services": [
+        {
+          "zh": "禄丰市广通中心卫生院",
+          "en": "Guangtong Central Health Center",
+          "category": "healthcare",
+          "source": "https://ynlf.gov.cn/info/1143/207114.htm"
+        },
+        {
+          "zh": "禄丰市广通镇小学",
+          "en": "Guangtong Primary School",
+          "category": "school",
+          "source": "https://ynlf.gov.cn/info/1143/208904.htm"
+        }
+      ]
+    },
+    "Q1200571": {
+      "zh": "元江县",
+      "en": "Yuanjiang County",
+      "level": "county",
+      "lat": 23.59819,
+      "lng": 102.00063,
+      "source": "https://www.wikidata.org/wiki/Q1200571?oldid=2526578938",
+      "parent": "https://www.wikidata.org/wiki/Q496496",
+      "services": [
+        {
+          "zh": "元江哈尼族彝族傣族自治县人民医院",
+          "en": "Yuanjiang County People’s Hospital",
+          "category": "healthcare",
+          "source": "https://www.yjx.gov.cn/yjxzfxxgk/wsjklyggqsydwxxgk/20231123/1493739.html"
+        },
+        {
+          "zh": "元江站",
+          "en": "Yuanjiang Station",
+          "category": "train",
+          "source": "https://www.yuxi.gov.cn/yxs/ywdtsy/20261209/1693061.html",
+          "more": "https://www.yjx.gov.cn/yjxzfxxgk/gzjdbsc/20220930/1383053.html"
+        },
+        {
+          "zh": "丰元超市",
+          "en": "Fengyuan Supermarket",
+          "category": "supermarket",
+          "source": "https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygehtyjwlgz/20260727/1672656.html",
+          "more": "https://www.yjx.gov.cn/yjxzfxxgk/dtxx/20241028/1564090.html"
+        }
+      ],
+      "station": {
+        "id": "56966099999",
+        "name": "Yuanjiang",
+        "start": 2014,
+        "end": 2023,
+        "days": 3625,
+        "totalDays": 3652,
+        "monthlyC": [
+          17.5,
+          19.6,
+          24.4,
+          27.1,
+          30.0,
+          30.5,
+          29.4,
+          28.8,
+          28.3,
+          25.3,
+          22.2,
+          18.2
+        ],
+        "monthlyDays": [
+          310,
+          278,
+          310,
+          299,
+          310,
+          293,
+          310,
+          308,
+          290,
+          310,
+          297,
+          310
+        ],
+        "source": "https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/2023/56966099999.csv",
+        "profile": "https://www.yjx.gov.cn/yj/zjyj/20260423/1659565.html"
+      }
+    }
+  }
+}

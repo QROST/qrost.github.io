@@ -49,7 +49,7 @@
     </script>
 
     <!-- ② Locally compiled Tailwind utilities (committed for deterministic GitHub Pages rendering) -->
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=6b8a126a0a">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=ec5e4dcafb">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Leaflet — only used inside the per-listing satellite / vicinity modal -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -210,8 +210,8 @@
         #lm-near-list .near-label { overflow-wrap:anywhere; min-width:0; font-size:.8rem }
         #lm-near-list .near-row > b { font-size:.8rem; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
         #lm-near-list button:hover .near-label, #lm-near-list button:focus-visible .near-label { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
-        #lm-near-note, #method-access { line-height:1.65; margin-top:.85rem }
-        #lm-near-note a, #method-access a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-weight:500 }
+        #lm-near-note, #method-access, #method-years { line-height:1.65; margin-top:.85rem }
+        #lm-near-note a, #method-access a, #method-years a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-weight:500 }
         .methodology-details > summary {
             list-style: none;
             cursor: pointer;
@@ -281,7 +281,7 @@
             background: var(--table-sticky-hover-bg);
         }
 
-        /* Mobile: nav links scroll without a visible scrollbar; chips get taller tap targets */
+        /* Compact navigation scrolls as a fallback until its disclosure is available. */
         .nav-links {
             scrollbar-width: none;
             overflow-x: auto;
@@ -396,7 +396,11 @@
                 <a href="../../index.html" id="nav-home"
                     class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100 shrink-0 transition-colors duration-300"
                     aria-label="返回 CuriousArc 实验室">CuriousArc</a>
-                <div class="nav-links flex items-center gap-3 md:gap-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400 overflow-x-auto">
+                <button type="button" id="section-toggle" aria-expanded="false" aria-controls="section-links">
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 4H15M1 8H15M1 12H15"/></svg>
+                    <span id="nav-contents">目录</span>
+                </button>
+                <div id="section-links" class="nav-links flex items-center gap-3 md:gap-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400 overflow-x-auto">
                     <a href="#geo" id="nav-geo" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">宜居地图</a>
                     <a href="#rankings" id="nav-rankings" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">排行</a>
                     <a href="#overview" id="nav-overview" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">便宜×宜居</a>
@@ -707,6 +711,7 @@
                                 class="text-slate-700 dark:text-slate-300">2026-04</strong> 系列帖子，后者主要对应其 <strong
                                 class="text-slate-700 dark:text-slate-300">2025-06</strong> 系列帖子。经整合后，qrost 联网补充了若干样本，并独立计算气候 / 海拔 / 基础设施距离 / 灾害频率等宜居维度（Open-Meteo、OpenStreetMap 及公开史料）。</p></div>
                         <p id="method-access">距离按样本定位点与资料库内设施之间的直线计算。铁路采用 <a href="https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261229-095553">Jeremy Gao 的国铁 GTFS · CC BY 4.0</a>，统计 2026 年 12 月 30 日至 2027 年 1 月 5 日停靠的客车。高铁按<a href="https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html?tab=t2">调图后 G、T、K 车次</a>识别，香港和台湾各用当地车站。机场选 <a href="https://ourairports.com/data/">OurAirports</a> 标记有定期航班的机场，海岸取 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">Natural Earth</a> 的概化海岸线。小区、街镇、城市坐标的精度不同。医院含专科机构，服务范围和路线请另查。<a href="https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/data/access-sources.md">数据日期、署名与校验方法 ↗</a></p>
+                        <p id="method-years">项目资料采用明确记载的住宅建成年份。小区平台年份标「约」，具体楼栋可能有差异。分期不清、年代冲突或仅有预售日期的样本不计算房龄。<a href="data/completion-review.csv" download>建年核查表 CSV ↓</a></p>
                     </div>
                     <div class="grid md:grid-cols-2 gap-5">
                 <div
@@ -894,13 +899,15 @@
                         </div>
                         <div id="lm-near-map" class="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 mb-3"
                             style="height:44vh;min-height:300px"></div>
+                        <div id="lm-regional" hidden></div>
                         <div id="lm-near-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
                         <p id="lm-near-note" class="mt-2 text-xs text-slate-500 dark:text-slate-500">直线距离受定位精度与收录范围影响。地图先显示 20 公里内的点位。选下方设施可定位。© OpenStreetMap 贡献者 · 国铁 GTFS · OurAirports · Natural Earth</p>
                     </div>
                     <div data-lm-pane="climate" class="hidden">
                         <!-- hard facts first (贝壳 ordering): grades / 值得看 / summary / money / temp bands -->
                         <div id="lm-facts" class="mb-4 space-y-2 text-sm"></div>
-                        <div class="relative" style="height:300px"><canvas id="lm-climate-chart" aria-label="该房源全年气温曲线：绿段为舒适日，红段为极端日"></canvas></div>
+                        <figure id="lm-station" hidden></figure>
+                        <div class="relative" id="lm-grid-climate" style="height:300px"><canvas id="lm-climate-chart" aria-label="该房源全年气温曲线：绿段为舒适日，红段为极端日"></canvas></div>
                         <figure id="lm-air" hidden></figure>
                         <div id="lm-risk" class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></div>
                         <p id="lm-climate-note" class="mt-2 text-xs text-slate-500 dark:text-slate-500">气候为 2014–2023 月度均值（Open-Meteo
@@ -931,11 +938,11 @@
     </footer>
 
     <!-- data + libs + app (load order matters) -->
-    <script src="assets/data/listings.js?v=e1a2f888ff"></script>
+    <script src="assets/data/listings.js?v=3728cccfd1"></script>
     <!-- China province boundaries, vendored locally (no runtime third-party fetch) -->
     <script src="assets/data/china-geo.js?v=605e636e92"></script>
     <!-- Baked enrichment: geocode / climate / POIs / risk / elevation (tools/manage.py enrich → build) -->
-    <script src="assets/data/enriched.js?v=16728fa05c"></script>
+    <script src="assets/data/enriched.js?v=56dff12e6c"></script>
     <!-- Curated province natural-hazard profile (tools/manage.py build) -->
     <script src="assets/data/hazards.js?v=d012a847f1"></script>
     <script src="assets/data/policy.js?v=9c9b36d22c"></script>
@@ -943,9 +950,9 @@
     <script src="assets/data/offers.js?v=961a4d1967"></script>
     <!-- Gridded climate/elevation basemap field — isotherms / rainfall / DEM (tools/manage.py field → build) -->
     <script src="assets/data/field.js?v=9616ef1a3e"></script>
-    <script src="assets/data/loc-pinyin.js?v=d3540637d7"></script>
-    <script src="assets/data/geo-en.js?v=c3d6af0e5e"></script>
-    <script src="assets/js/i18n.js?v=705573e267"></script>
+    <script src="assets/data/loc-pinyin.js?v=3e643d0b40"></script>
+    <script src="assets/data/geo-en.js?v=d344029b35"></script>
+    <script src="assets/js/i18n.js?v=59670ef73c"></script>
     <script src="assets/js/touch-gate.js?v=90324415cc"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"
@@ -958,7 +965,7 @@
         onerror="window.HOUSING_LEAFLET_FAILED=true"></script>
     <script src="assets/data/nbs-index.js?v=d2f7637f6d"></script>
     <script src="assets/js/nbs-index.js?v=72daf1f3b8"></script>
-    <script src="assets/js/app.js?v=361abae83c"></script>
+    <script src="assets/js/app.js?v=c9026a9db4"></script>
 
 </body>
 

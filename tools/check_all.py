@@ -51,6 +51,7 @@ GATES = (
     Gate("china-industrial-software", "build idempotence", (sys.executable, "demos/china-industrial-software/tools/test_build_idempotence.py")),
     Gate("china-housing", "primary sample and dated offers", (sys.executable, "demos/china-housing/tools/audit_snapshot.py")),
     Gate("china-housing", "coordinate and service consistency", (sys.executable, "demos/china-housing/tools/access_audit.py", "--check")),
+    Gate("china-housing", "district references and regional measurements", (sys.executable, "demos/china-housing/tools/reconcile_areas.py", "--check")),
     Gate("china-housing", "NBS city and floor-area series", (sys.executable, "demos/china-housing/tools/nbs_index.py", "--check")),
     Gate("china-housing", "cache tokens", ("node", "demos/china-housing/tools/stamp-cache.mjs", "--check")),
     Gate("china-housing", "map and CSV smoke", ("node", "demos/china-housing/tools/_smoke.js")),
