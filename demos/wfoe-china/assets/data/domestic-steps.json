@@ -2,131 +2,221 @@
   {
     "id": "d01",
     "num": 1,
-    "title_html": "Decide <strong>shareholders</strong>, <strong>legal representative</strong>, <strong>registration liaison officer</strong> (登记联络员), and (if used) <strong>supervisor</strong>; prepare PRC ID cards and mobile numbers for real-name verification.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "If you appoint a supervisor, a director or senior manager cannot also serve as supervisor. Under the 2024 Company Law, many small LLCs may <strong>omit a supervisor</strong> by unanimous shareholder consent or use a <strong>board audit committee</strong> instead (Arts. 69 &amp; 83). Designate a <strong>registration liaison officer</strong> with phone and email for AMR contact (mandatory since 2025-02-10)."
+    "title": {
+      "en": "Identify shareholders and officers",
+      "zh": "确定股东、法定代表人和联络员"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d01"
+    "detail": {
+      "en": "Record the legal representative, directors and registration contact. A director or senior manager may not act as supervisor. For a small LLC or one with few shareholders, all shareholders may agree to omit the supervisor.",
+      "zh": "确认法定代表人、董事并备案登记联络员。董事或高级管理人员不得兼任监事。规模较小或股东人数较少的有限公司，经全体股东一致同意可不设监事。"
+    },
+    "sources": [
+      "law",
+      "rules"
+    ],
+    "fee": {
+      "en": "Internal preparation",
+      "zh": "内部准备",
+      "low": 0
     }
   },
   {
     "id": "d02",
     "num": 2,
-    "title_html": "Reserve <strong>3–5 candidate names</strong> and secure a <strong>compliant registered address</strong>—lease + property certificate, or (where permitted) a government/business-park cluster address.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Many cities run name checks inside the same “one-stop” website; the AMR must approve the final name before issuance. Cluster / centralized registration addresses <strong>vary by district</strong>—licensed or high-risk sectors may be barred; note any “集中登记地” label and term limits."
+    "title": {
+      "en": "Check the name and address",
+      "zh": "申报名称，核实住所"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d02"
+    "detail": {
+      "en": "Confirm local address requirements before signing. A commercial lease, an authorized shared address or an alternative proof of use may be accepted under local rules.",
+      "zh": "签约前核对住所使用要求。按当地规则确认租赁房产、集中登记地址或其他使用证明是否适用。"
+    },
+    "sources": [
+      "forms",
+      "reg"
+    ],
+    "fee": {
+      "en": "Rent depends on address",
+      "zh": "住所费用按实际合同"
     }
   },
   {
     "id": "d03",
     "num": 3,
-    "title_html": "Set <strong>subscribed capital</strong>, <strong>shareholding ratios</strong>, payment timeline, and <strong>business scope</strong> (and any license-triggering lines).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Under the 2024 Company Law, subscribed amounts must generally be fully paid within <strong>five years</strong> of incorporation unless transition rules apply—document the schedule in the articles."
+    "title": {
+      "en": "Set the scope, capital and payment dates",
+      "zh": "拟定经营范围、注册资本与出资期限"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d03"
+    "detail": {
+      "en": "Check the market access list and sector licences. Enter each contribution amount, method and date in the articles. New LLCs generally have up to five years from formation, subject to special rules.",
+      "zh": "核对市场准入和行业许可，在章程中写明各股东出资额、出资方式及日期。新设有限公司一般自成立之日起五年内缴足，另有规定的依其规定。"
+    },
+    "sources": [
+      "law",
+      "market",
+      "transition"
+    ],
+    "fee": {
+      "en": "Equity commitment",
+      "zh": "股东出资额另列"
     }
   },
   {
     "id": "d04",
     "num": 4,
-    "title_html": "File online through the provincial <strong>government service portal</strong> / <strong>enterprise “one-stop”</strong> (e.g. 开办企业一窗通)—upload IDs, address proof, generated articles, and e-sign with facial recognition.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Optional: hire a local bookkeeping/agent firm (<strong>代办</strong>)—common for first-time founders; scope should list filing, chops, and tax onboarding. Many cities let you <strong>bundle</strong> seal carving, tax/digital invoicing, and social/housing fund registration in the same online application."
+    "title": {
+      "en": "Submit the registration and ownership information",
+      "zh": "提交设立登记和受益所有人资料"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d04"
+    "detail": {
+      "en": "Use the local registration portal or counter and the current SAMR forms. Check beneficial ownership reporting or a qualifying exemption. Employer social insurance registration runs alongside company registration.",
+      "zh": "通过当地政务网或窗口使用现行登记规范，办理受益所有人备案或符合条件的承诺免报。单位社保登记与企业登记同步办理。"
+    },
+    "sources": [
+      "forms",
+      "ubo",
+      "ins",
+      "fee"
+    ],
+    "fee": {
+      "en": "Optional filing agent",
+      "zh": "可选代办",
+      "low": 500,
+      "high": 3000
     }
   },
   {
     "id": "d05",
     "num": 5,
-    "title_html": "AMR review → receive the <strong>营业执照</strong> (electronic license immediate in many cities; paper optional).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "When materials are complete, many cities finish within <strong>one working day</strong> (some <strong>same-day</strong>) under enterprise “one-stop” flows—longer if the name, scope, or a pre-licence needs fixes."
+    "title": {
+      "en": "Receive the licence and track deadlines",
+      "zh": "领取营业执照，记录后续期限"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d05"
+    "detail": {
+      "en": "Check the licence date, make the required capital disclosures, and arrange the annual report from the following calendar year. The registration fee is suspended. Optional delivery is separate.",
+      "zh": "核对营业执照签发日，按时公示出资信息。从次年开始报送上一年度年报。企业注册登记费停征，选择邮寄另计。"
+    },
+    "sources": [
+      "reg",
+      "rules",
+      "annual",
+      "fee"
+    ],
+    "fee": {
+      "en": "Registration fee suspended",
+      "zh": "企业注册登记费停征",
+      "low": 0
     }
   },
   {
     "id": "d06",
     "num": 6,
-    "title_html": "Carve and file <strong>official seals</strong> (公章, 财务章, 法人章—<strong>invoice chop usually not needed</strong> under nationwide digital invoicing) with the public-security filing system.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Some municipalities bundle <strong>free first seals</strong> for new market entrants (count and types <strong>vary by city</strong>)—check the same one-stop portal. Under nationwide <strong>数电发票</strong>, digital invoices generally need no physical invoice seal."
+    "title": {
+      "en": "Arrange seals and approvals",
+      "zh": "安排印章与使用授权"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d06"
+    "detail": {
+      "en": "Confirm local seal arrangements and whether a first set is provided. Record who can approve, keep and use seals. Check how customers receive digital invoices.",
+      "zh": "查询当地是否提供首套印章，约定审批、保管和用印权限。与客户确认数电发票交付方式。"
+    },
+    "sources": [
+      "invoice"
+    ],
+    "fee": {
+      "en": "Seal set, if charged",
+      "zh": "印章套装，按需",
+      "low": 300,
+      "high": 1200
     }
   },
   {
     "id": "d07",
     "num": 7,
-    "title_html": "Open the <strong>RMB basic bank account</strong> (基本户) with the license and seals—KYC is lighter than a WFOE but still in-person or video per bank policy.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Shareholder capital can be wired from personal accounts per subscribed amounts—no foreign FDI account required. Wire within the <strong>five-year</strong> pay-in schedule, keep bank receipts and accounting vouchers; undocumented transfers may be treated as loans, not paid-in capital."
+    "title": {
+      "en": "Open the operating account",
+      "zh": "办理公司银行账户"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d07"
+    "detail": {
+      "en": "Confirm signatories and documentation directly with the bank. Keep contribution receipts and supporting records separate from loan or operating transfers.",
+      "zh": "确认开户资料和签字权限。股东出资应保留付款凭证，区分出资、借款和营业收款。"
+    },
+    "sources": [
+      "law",
+      "rules"
+    ],
+    "fee": {
+      "en": "Bank tools",
+      "zh": "网银等工具",
+      "low": 0,
+      "high": 500
     }
   },
   {
     "id": "d08",
     "num": 8,
-    "title_html": "Complete <strong>new-taxpayer onboarding</strong> and enable <strong>fully digital e-invoices</strong> (数电票)—often linked through the one-stop flow after 多证合一.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "No separate tax registration certificate is issued—the unified social credit code on the license is shared with the tax bureau. Confirm tax categories and assign accounting rules (small-scale vs. general VAT taxpayer) with your agent before issuing invoices."
+    "title": {
+      "en": "Check taxes and invoice access",
+      "zh": "核对税种及开票权限"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d08"
+    "detail": {
+      "en": "Check VAT taxpayer status, accounting setup and the first filing date with the tax office. Review invoice permissions in the electronic tax system.",
+      "zh": "向主管税务机关确认增值税纳税人身份、核算方式与首个申报期，在电子税务局核对开票权限。"
+    },
+    "sources": [
+      "invoice",
+      "vat",
+      "vat26"
+    ],
+    "fee": {
+      "en": "Tax platform",
+      "zh": "电子发票服务平台",
+      "low": 0
     }
   },
   {
     "id": "d09",
     "num": 9,
-    "title_html": "Register for <strong>social insurance</strong> and <strong>housing fund</strong> unit accounts <strong>before hiring</strong>—optional to bundle at setup.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "In many “one-stop” flows, social insurance and housing fund are <strong>optional</strong> at incorporation—you may defer until you hire. Contribution rates follow local rules—use the same city assumptions as the <a href=\"#costs\" class=\"text-emerald-600 font-semibold underline\">dashboard</a> for planning."
+    "title": {
+      "en": "Check employer and employee accounts",
+      "zh": "分别核对单位登记与员工账户"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d09"
+    "detail": {
+      "en": "Confirm employer social insurance registration at formation. Register for the housing fund within 30 days of formation. Track the separate account deadlines for staff already in post and later hires.",
+      "zh": "在企业设立时核对单位社保登记。自成立之日起 30 日内办理公积金缴存登记，并分别核对在职人员及新录用员工的开户期限。"
+    },
+    "sources": [
+      "ins",
+      "housing",
+      "employee"
+    ],
+    "fee": {
+      "en": "Recurring payroll",
+      "zh": "持续用工成本"
     }
   },
   {
     "id": "d10",
     "num": 10,
-    "title_html": "Stand up <strong>bookkeeping and periodic tax filings</strong> (VAT—<strong>small-scale taxpayers usually quarterly</strong>; general taxpayers usually monthly; CIT prep; payroll withholding)—in-house or via a <strong>代理记账</strong> firm.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Even with <strong>no revenue</strong>, file <strong>zero returns</strong> on schedule after licence issuance—missing deadlines triggers penalties and abnormal-listing risk. Budget this before you take your first paying client."
+    "title": {
+      "en": "Arrange bookkeeping and returns",
+      "zh": "建立账簿，按期申报"
     },
-    "money": {
-      "kind": "data-domestic-fee",
-      "key": "d10"
+    "detail": {
+      "en": "Check outstanding filing obligations even before the first sale. Distinguish VAT status from corporate income tax relief and employment withholding.",
+      "zh": "取得首笔收入前也要确认到期申报事项。区分增值税身份、企业所得税优惠条件和工资薪金代扣代缴。"
+    },
+    "sources": [
+      "vat",
+      "vat26",
+      "cit",
+      "sme",
+      "annual"
+    ],
+    "fee": {
+      "en": "Bookkeeping per month",
+      "zh": "记账，每月",
+      "low": 200,
+      "high": 800
     }
   }
 ]

@@ -1,5 +1,29 @@
 # WFOE China change notes
 
+## 2026-12-30 — company formation and hiring budgets
+
+- Rechecked the mainland formation routes for wholly foreign-owned, domestic
+  and jointly owned limited companies. Each of the 42 steps has matching
+  English and Chinese text. The checklist separates service examples, equity
+  contributions and statutory charges.
+- Added links to 36 official references, with deadlines for capital amendments,
+  disclosures, annual filings, beneficial ownership, social insurance and
+  the housing fund. The tax section covers VAT, small business eligibility,
+  corporate income tax and Hainan incentives. Hong Kong and Macao use their
+  own cost, filing and timetable sections.
+- Kept historical salary and office inputs. The calculator now accepts a
+  temporary per-city, per-role mainland salary and contribution rate. A quote
+  replaces the aggregate employer load for that role. The result excludes tax
+  and formation expenses. Payment dates, local rates and quotes still need
+  local confirmation.
+- The 24-city index opens the calculator for a selected city. An interactive
+  data table remains available if the asynchronous chart library fails.
+  Macao's employer rate keeps two decimal places when necessary. Site-wide
+  language and theme preferences apply unless the reader sets a local override.
+- Expanded the desktop and touch tests to cover route changes, keyboard
+  navigation, deadline links, offline checklist retries, quote round trips,
+  print restoration, preference inheritance and 320px layouts.
+
 ## 2026-09-07 — audit repairs
 
 - **G03:** Numeric costs and step fees render before optional charts. A missing,

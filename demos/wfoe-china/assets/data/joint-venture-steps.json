@@ -2,159 +2,264 @@
   {
     "id": "jv01",
     "num": 1,
-    "title_html": "Partner selection, due diligence & term sheet—<strong>before any filing</strong>.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Before any filing, identify the Chinese partner and run corporate, credit, litigation, and licence checks—not a shell holding the wrong assets.",
-        "Sign a non-binding term sheet or LOI covering equity split, governance intent, capital schedule, and exclusivity.",
-        "Typical timeline: <strong>4–8 weeks</strong> (longer for SOE or multi-party deals).",
-        "Most JV failures trace to the wrong partner, not registration errors—budget counsel and DD separately from incorporation agents."
-      ]
+    "title": {
+      "en": "Check the sector before agreeing an ownership split",
+      "zh": "先核对准入，再讨论持股比例"
     },
-    "money_key": "jv01"
+    "detail": {
+      "en": "An excluded activity cannot be unlocked by adding a mainland shareholder. In a restricted sector, check the exact equity, control and management conditions as well as any local pilot policy.",
+      "zh": "禁止投资的领域不能靠加入中方股东解决。限制投资的领域要逐项核实股比、控制权、管理人员等要求和当地试点政策。"
+    },
+    "sources": [
+      "access",
+      "market"
+    ],
+    "fee": {
+      "en": "Optional scope review",
+      "zh": "可选专项咨询",
+      "low": 5000,
+      "high": 50000
+    }
   },
   {
     "id": "jv02",
     "num": 2,
-    "title_html": "Negotiate the <strong>JV / shareholder agreement</strong> and <strong>Articles of Association</strong> (章程).",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Under the Foreign Investment Law and 2024 Company Law, new JVs are standard limited liability companies—the old EJV/CJV statutes no longer govern new formations.",
-        "The shareholder agreement is private; the Articles are filed with AMR. Governance, deadlock, IP, ROFR/tag-drag, and profit policy belong here.",
-        "Typical timeline: <strong>4–8 weeks</strong>—often the longest pre-filing step.",
-        "Post-2020 law: the shareholders' meeting is the supreme organ—not the board as under legacy EJV rules."
-      ]
+    "title": {
+      "en": "Verify partners, licences and assets",
+      "zh": "核对合作方、资质和拟投入资产"
     },
-    "money_key": "jv02"
+    "detail": {
+      "en": "Check registrations, credit history, ownership of intellectual property and the right to contribute assets. A permit held by one shareholder may not cover the new company.",
+      "zh": "尽调时核对工商信息、信用记录、知识产权归属和资产处分权限。股东已有资质能否覆盖合资公司需要另行确认。"
+    },
+    "sources": [
+      "annual",
+      "license"
+    ],
+    "fee": {
+      "en": "Due diligence",
+      "zh": "尽职调查",
+      "low": 15000,
+      "high": 80000
+    }
   },
   {
     "id": "jv03",
     "num": 3,
-    "title_html": "Map business scope against the <strong>2024 National Negative List</strong> and obtain sector pre-approvals where required.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Off-list sectors follow domestic rules (内外资一致). On-list sectors require a Chinese co-investor at the mandated ownership level.",
-        "Most JVs submit a foreign-investment <strong>initial report</strong> with AMR registration—not a separate MOFCOM approval certificate.",
-        "Restricted sectors may need NDRC project filing/approval or MIIT/CAAC/MOF sector licences before or with registration.",
-        "Timeline: <strong>0–24+ weeks</strong>—0 for unrestricted services; +2–6 months if sector approval is required."
-      ]
+    "title": {
+      "en": "Align the agreement and articles",
+      "zh": "协调合资协议与公司章程"
     },
-    "money_key": "jv03"
+    "detail": {
+      "en": "Set out capital commitments, governance, voting, transfer rights, deadlock procedures, use of intellectual property and exit terms. Keep any private agreement consistent with the filed articles.",
+      "zh": "写明出资安排、治理与表决规则、股权转让、僵局处理、知识产权使用和退出条款。核对股东协议与登记章程是否一致。"
+    },
+    "sources": [
+      "law"
+    ],
+    "fee": {
+      "en": "Optional counsel",
+      "zh": "可选法律服务",
+      "low": 30000,
+      "high": 150000
+    }
   },
   {
     "id": "jv04",
     "num": 4,
-    "title_html": "Reserve the company name via AMR <strong>self-declaration</strong> (名称自主申报).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Four-part format: administrative division + trade name + industry + org form. FIE names follow foreign-investor rules; retention is typically ~2 months. Names containing \"China\" or \"(中国)\" face stricter rules—agent pre-check recommended. Typical review: <strong>1–5 working days</strong>."
+    "title": {
+      "en": "Choose the name and registration contact",
+      "zh": "申报名称并确定登记联络员"
     },
-    "money_key": "jv04"
+    "detail": {
+      "en": "Confirm the name, legal representative and contact information. Keep both partners’ names and signing authorities consistent across the filing pack.",
+      "zh": "确认名称、法定代表人与登记联络员资料。双方股东的主体名称、签字权限在各项材料中需一致。"
+    },
+    "sources": [
+      "forms",
+      "rules"
+    ],
+    "fee": {
+      "en": "Internal preparation",
+      "zh": "内部准备",
+      "low": 0
+    }
   },
   {
     "id": "jv05",
     "num": 5,
-    "title_html": "Secure a <strong>commercial registered address</strong> and legalize foreign investor documents.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Commercial lease + landlord property ownership certificate (residential addresses are generally rejected for trading/manufacturing JVs).",
-        "Foreign corporate investors: notarize and apostille parent documents; individuals: apostille passports. Certified Chinese translations required.",
-        "Chinese partner provides domestic registration materials; align document dates with AMR filing—stale certificates get rejected.",
-        "Overseas apostille often gates the schedule—plan <strong>2–4 weeks</strong> for this step."
-      ]
+    "title": {
+      "en": "Gather address and shareholder evidence",
+      "zh": "备齐住所使用与双方主体证明"
     },
-    "money_key": "jv05"
+    "detail": {
+      "en": "Check proof of use for the address. The foreign investor’s documents may need an apostille or other certification and a translation. Check applicable exemptions before commissioning a service.",
+      "zh": "核对住所使用证明。外方文件可能涉及附加证明书、其他证明程序与中文译件。委托服务前先确认是否符合豁免条件。"
+    },
+    "sources": [
+      "forms",
+      "apo"
+    ],
+    "fee": {
+      "en": "Deposit and first rent",
+      "zh": "押金和首期租金",
+      "low": 30000,
+      "high": 250000
+    }
   },
   {
     "id": "jv06",
     "num": 6,
-    "title_html": "File <strong>AMR establishment registration</strong> with foreign-investment initial report → receive <strong>Business License</strong>.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Submit establishment package: signed Articles, lease, all investor qualification packs, director/supervisor/legal rep appointments, and FDI initial report fields via the enterprise registration system.",
-        "Set subscribed registered capital and a <strong>5-year</strong> pay-in schedule per 2024 Company Law Art. 47 in the Articles.",
-        "Typical review: <strong>5–10 working days</strong> in many cities for unrestricted sectors when materials are complete.",
-        "No statutory minimum for most LLCs since 2014—but industry licences, customs, and banks impose practical floors."
-      ]
+    "title": {
+      "en": "File registration, ownership and foreign investment data",
+      "zh": "办理设立登记、受益所有人及外资信息报送"
     },
-    "money_key": "jv06"
+    "detail": {
+      "en": "Apply with the current forms and signed articles. Submit the foreign-investment initial report and address the separate beneficial ownership filing. Confirm employer social insurance registration and the housing fund deadline at formation.",
+      "zh": "按现行规范提交章程等材料，同步报送外资初始信息，另行核对受益所有人备案。设立时确认单位社保登记和公积金缴存登记期限。"
+    },
+    "sources": [
+      "forms",
+      "fdi",
+      "ubo",
+      "ins",
+      "housing",
+      "fee"
+    ],
+    "fee": {
+      "en": "Optional filing service",
+      "zh": "可选代办",
+      "low": 18000,
+      "high": 55000
+    }
   },
   {
     "id": "jv07",
     "num": 7,
-    "title_html": "Carve and file <strong>company chops</strong> (公章, 财务章, 法人章—<strong>invoice chop usually not needed</strong> under nationwide 数电票)—agree custody in the JV agreement first.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "PSB-filing seal vendor after licence. JV disputes often involve chop access—lock dual-sign and custody policies before the first chop is used. Some cities push electronic seals or offer free first sets for new market entrants. Typical: <strong>3–7 working days</strong>."
+    "title": {
+      "en": "Assign custody of seals and approvals",
+      "zh": "分配印章与审批权限"
     },
-    "money_key": "jv07"
+    "detail": {
+      "en": "Agree who can authorize payments, hold seals, sign contracts and back up each role. Document the process for staff changes or partner disputes.",
+      "zh": "约定付款审批、印章保管、签约权限及替代安排。记录人员变更或股东分歧时的处理办法。"
+    },
+    "sources": [],
+    "fee": {
+      "en": "Seal set, if charged",
+      "zh": "印章套装，按需",
+      "low": 400,
+      "high": 2000
+    }
   },
   {
     "id": "jv08",
     "num": 8,
-    "title_html": "Complete <strong>new-taxpayer information confirmation</strong> (多证合一) and enable <strong>fully digital electronic invoicing (数电发票)</strong>.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Often synchronized with AMR multi-certificate integration. Register for VAT/CIT as applicable. Both shareholders should align on transfer-pricing documentation early if related-party trading is expected. Typical: <strong>1–2 weeks</strong>."
+    "title": {
+      "en": "Set up accounting, returns and invoicing",
+      "zh": "确定核算、申报与开票流程"
     },
-    "money_key": "jv08"
+    "detail": {
+      "en": "Check VAT status, filing periods and digital invoice access. If the shareholders trade with the JV, confirm documentation for related-party transactions.",
+      "zh": "核对增值税身份、申报期和数电发票开通情况。股东与公司有业务往来时，请核实关联交易资料要求。"
+    },
+    "sources": [
+      "invoice",
+      "vat",
+      "cit"
+    ],
+    "fee": {
+      "en": "Optional agent",
+      "zh": "可选代办",
+      "low": 0,
+      "high": 3000
+    }
   },
   {
     "id": "jv09",
     "num": 9,
-    "title_html": "Open <strong>RMB basic</strong> and <strong>foreign-currency capital accounts</strong>; complete <strong>FDI FX registration</strong> at the bank.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Receive the business registration voucher (业务登记凭证) under SAFE's 2024 Capital Account FX Guidance—the gateway for inbound equity.",
-        "Legal representative in-person KYC is commonly required; bank choice matters for outbound payments and FX conversion.",
-        "Do not wire \"registered capital\" before accounts and FDI registration are ready—often the critical-path step (<strong>4–8 weeks</strong>)."
-      ]
+    "title": {
+      "en": "Arrange bank and investment registration",
+      "zh": "核实银行开户和直接投资登记"
     },
-    "money_key": "jv09"
+    "detail": {
+      "en": "Confirm the account and funding route with the receiving bank. Requirements vary by contribution method, currency and investor structure.",
+      "zh": "与收款银行确认账户及入资路径。出资方式、币种和股权结构不同，办理要求会有差异。"
+    },
+    "sources": [
+      "fx"
+    ],
+    "fee": {
+      "en": "Bank onboarding",
+      "zh": "银行开户",
+      "low": 0,
+      "high": 1300
+    }
   },
   {
     "id": "jv10",
     "num": 10,
-    "title_html": "Make <strong>capital contributions</strong> per the subscribed schedule (认缴制; no government验资 report for standard LLCs).",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Foreign investors remit foreign currency to the capital account; Chinese investors contribute RMB or in-kind per appraisal rules.",
-        "In-kind / IP contributions must be valued by a qualified Chinese appraiser before AMR will accept them.",
-        "AMR publishes subscribed/paid amounts via the enterprise credit publicity system; first tranche often <strong>1–2 weeks</strong> after accounts are ready."
-      ]
+    "title": {
+      "en": "Make, document and disclose contributions",
+      "zh": "按期出资并公示"
     },
-    "money_key": "jv10"
+    "detail": {
+      "en": "New LLCs generally have up to five years to pay in subscribed capital. Value and transfer non-cash assets lawfully. Publish contribution details within 20 working days of the relevant information arising.",
+      "zh": "新设有限公司一般应在成立后五年内缴足出资。非货币财产依法评估作价、办理权属转移。出资信息自产生之日起 20 个工作日内公示。"
+    },
+    "sources": [
+      "law",
+      "rules",
+      "transition"
+    ],
+    "fee": {
+      "en": "Sending bank",
+      "zh": "汇款行费用",
+      "low": 200,
+      "high": 1500
+    }
   },
   {
     "id": "jv11",
     "num": 11,
-    "title_html": "Register for <strong>social insurance</strong> and <strong>housing fund</strong> before hiring.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Employer contributions are separate from registered capital and paid from operating cash in the RMB basic account. Model payroll in your city tier on the <a href=\"#costs\" class=\"text-emerald-600 font-semibold underline\">dashboard</a> before hiring. Typical: <strong>1–2 weeks</strong>."
+    "title": {
+      "en": "Check social insurance and housing fund accounts",
+      "zh": "核对单位和职工参保缴存"
     },
-    "money_key": "jv11"
+    "detail": {
+      "en": "Employer social insurance registration runs with formation. Register the unit for the housing fund within 30 days of formation. Track separate staff deadlines and verify work authorization where it applies.",
+      "zh": "单位社保登记与公司登记同步。自设立之日起 30 日内办理公积金缴存登记。员工有独立的办理期限，聘用外籍人员另核实工作许可。"
+    },
+    "sources": [
+      "ins",
+      "housing",
+      "employee",
+      "work"
+    ],
+    "fee": {
+      "en": "Recurring payroll",
+      "zh": "持续用工成本"
+    }
   },
   {
     "id": "jv12",
     "num": 12,
-    "title_html": "Obtain post-licensing permits: <strong>customs</strong>, <strong>ICP</strong>, and sector licences where applicable.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "If importing/exporting, register with customs (海关注册)—separate from the AMR licence.",
-        "Internet platforms need ICP filing or licence; telecom VATS, education, medical, and broadcasting sectors need regulator permits—often the real timeline driver.",
-        "Technology import contracts may require MOFCOM registration/record-filing—budget legal review.",
-        "Annual foreign-investment report due <strong>1 Jan–30 Jun</strong> via the enterprise credit system (starting year 2). Timeline: <strong>2 weeks–6+ months</strong>, sector-dependent."
-      ]
+    "title": {
+      "en": "Track permits, amendments and annual reports",
+      "zh": "跟踪业务许可、变更和年报"
     },
-    "money_key": "jv12"
+    "detail": {
+      "en": "Confirm licences before starting regulated work. File the previous calendar year’s report between 1 January and 30 June through the national enterprise credit system, beginning the year after formation. Check separate change reports.",
+      "zh": "开展受监管的业务之前确认所需许可。自成立次年起，于每年 1 月 1 日至 6 月 30 日通过国家企业信用信息公示系统报送上一年度年报。另核对变更报告义务。"
+    },
+    "sources": [
+      "fdi",
+      "annual",
+      "market"
+    ],
+    "fee": {
+      "en": "Sector-specific",
+      "zh": "按行业核实"
+    }
   }
 ]

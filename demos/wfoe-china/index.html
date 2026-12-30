@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>How to open a company in China — WFOE, domestic, JV, HK/Macau &amp; hiring costs | CuriousArc</title>
-    <meta name="description" content="Step-by-step setup workflows (mainland WFOE, domestic LLC, Sino-foreign JV, HK/Macau SAR) plus an interactive cost dashboard across 24 China hubs and optional global cities. Bilingual EN/中文.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Inter,system-ui,sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='white' letter-spacing='1'%3EQ%3C/text%3E%3C/svg%3E">
+    <title>Company setup in China &amp; hiring costs | CuriousArc</title>
+    <meta name="description" content="Company setup in mainland China, Hong Kong and Macao. Check official registration, capital and tax rules, and compare historical AEC hiring budgets for 24 cities.">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://qrost.github.io/demos/wfoe-china/">
 
     <!-- Theme bootstrap: apply saved/system dark mode before paint to avoid flash -->
     <script>
         (function () {
             try {
-                var t = localStorage.getItem('wfoe-china-theme');
+                var t = localStorage.getItem('wfoe-china-theme') || localStorage.getItem('qrost-home-theme');
                 var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
                 document.documentElement.classList.toggle('dark', dark);
             } catch (e) {}
@@ -22,7 +22,7 @@
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="How to open a company in China — entity paths &amp; hiring costs">
-    <meta property="og:description" content="Four entity paths (WFOE, domestic LLC, JV, HK/Macau) plus a cost dashboard across 24 China hubs and optional global cities. Bilingual EN/中文.">
+    <meta property="og:description" content="Company setup, reporting deadlines and an AEC hiring cost calculator for 24 cities. Bilingual EN/中文.">
     <meta property="og:url" content="https://qrost.github.io/demos/wfoe-china/">
     <meta property="og:site_name" content="CuriousArc">
     <meta property="og:image" content="https://qrost.github.io/demos/wfoe-china/assets/img/wfoe-china-og.png">
@@ -34,38 +34,31 @@
     <meta name="twitter:description" content="Four entity paths plus cost dashboard: 24 China hubs and optional global cities.">
     <meta name="twitter:image" content="https://qrost.github.io/demos/wfoe-china/assets/img/wfoe-china-og.png">
 
-    <!-- Tailwind: built from src/tailwind-input.css via local tailwindcss CLI.
-         To regenerate: cd demos/wfoe-china && npm install && npm run build
-         The CDN script is intentionally NOT loaded here in production; if you
-         need to rapid-prototype new utility classes, temporarily re-add
-         <script src="https://cdn.tailwindcss.com"></script> below this link,
-         confirm the visual, then remove it again, then re-run npm run build. -->
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=ba152eacdbce">
+    <!-- Run npm run build from this directory after editing the assets. -->
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=5cf0dc17d46e">
     <!-- Chart.js pinned to 4.4.7 (jsDelivr) with sha384 SRI; bump version + SRI together. -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    <script async id="wfoe-charts" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Chosen Palette: Slate and Emerald -->
-    <link rel="stylesheet" href="assets/css/china-business.css?v=b7aaa06955f1">
+    <link rel="stylesheet" href="assets/css/china-business.css?v=9ee02b3bd561">
 </head>
 
 <body class="antialiased scroll-smooth">
 
     <a href="#process" class="skip-to-content sr-only focus:not-sr-only" data-i18n="nav.skip">Skip to content</a>
 
-    <nav class="site-nav fixed top-0 w-full z-50 border-b border-slate-200/90 bg-white/85 backdrop-blur-md">
-        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="site-nav">
+        <div class="wrap">
             <div class="flex justify-between h-14 items-center gap-4">
-                <a href="../../index.html" class="text-[0.65rem] font-semibold tracking-tight text-slate-900" aria-label="Back to CuriousArc Lab">CuriousArc</a>
+                <a href="../../index.html" class="brand" aria-label="Back to CuriousArc Lab"><span aria-hidden="true">←</span> CuriousArc</a>
                 <div class="flex items-center gap-4 md:gap-10">
-                    <div class="hidden md:flex items-center gap-10">
-                        <a href="#process" class="text-sm text-slate-500 hover:text-slate-900 transition-colors" data-i18n="nav.setup">Setup</a>
-                        <a href="#regions" class="text-sm text-slate-500 hover:text-slate-900 transition-colors" data-i18n="nav.regions">Regions</a>
-                        <a href="#costs" class="text-sm text-slate-500 hover:text-slate-900 transition-colors" data-i18n="nav.financials">Financials</a>
+                    <div class="desktop-links hidden md:flex items-center gap-10">
+                        <a href="#process" data-i18n="nav.setup">Setup</a>
+                        <a href="#rules" data-i18n="nav.rules">Rules &amp; tax</a>
+                        <a href="#regions" data-i18n="nav.regions">Cities</a>
+                        <a href="#costs" data-i18n="nav.financials">Budget</a>
                     </div>
-                    <button type="button" id="nav-menu-toggle" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors shrink-0"
+                    <button type="button" id="nav-menu-toggle" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-slate-200 text-slate-700 shrink-0"
                         aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
                         <svg class="nav-menu-icon-open w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" d="M3.5 6h13M3.5 10h13M3.5 14h13" />
@@ -74,8 +67,8 @@
                             <path stroke-linecap="round" d="M5 5l10 10M15 5L5 15" />
                         </svg>
                     </button>
-                    <button type="button" id="lang-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-xs font-semibold shrink-0" aria-label="Switch language">中文</button>
-                    <button type="button" id="theme-toggle" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all shrink-0" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <button type="button" id="lang-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-semibold shrink-0" aria-label="Switch language">中文</button>
+                    <button type="button" id="theme-toggle" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shrink-0" aria-label="Toggle dark mode" title="Toggle dark mode">
                         <svg class="sun-icon absolute w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
                             <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
@@ -88,810 +81,490 @@
                     </button>
                 </div>
             </div>
-            <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-2 bg-white/95" role="region" aria-label="Section navigation">
-                <a href="#process" class="block py-2.5 text-sm text-slate-700 hover:text-slate-900" data-mobile-nav-link data-i18n="nav.setup">Setup</a>
-                <a href="#regions" class="block py-2.5 text-sm text-slate-700 hover:text-slate-900 border-t border-slate-100" data-mobile-nav-link data-i18n="nav.regions">Regions</a>
-                <a href="#costs" class="block py-2.5 text-sm text-slate-700 hover:text-slate-900 border-t border-slate-100" data-mobile-nav-link data-i18n="nav.financials">Financials</a>
+            <div id="mobile-menu" class="md:hidden hidden border-t" role="region" aria-label="Section navigation">
+                <a href="#process" class="block" data-mobile-nav-link data-i18n="nav.setup">Setup</a>
+                <a href="#rules" class="block" data-mobile-nav-link data-i18n="nav.rules">Rules &amp; tax</a>
+                <a href="#regions" class="block" data-mobile-nav-link data-i18n="nav.regions">Cities</a>
+                <a href="#costs" class="block" data-mobile-nav-link data-i18n="nav.financials">Budget</a>
             </div>
         </div>
     </nav>
 
-    <header class="pt-28 pb-16 md:pb-20 border-b border-slate-100 bg-white">
-        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <h1 class="text-4xl md:text-[2.75rem] font-semibold tracking-tight text-slate-900 leading-[1.15]" data-i18n="hero.h1">
-                    How to open a company in China
-                </h1>
-                <p class="mt-6 text-lg text-slate-600 leading-relaxed" data-i18n="hero.lead">
-                    Research notes on <strong class="font-medium text-slate-800">opening a company in China</strong> and
-                    <strong class="font-medium text-slate-800">what costs to expect</strong>. Use the tabs for regional setup workflows and the
-                    financials for rough, city-level cost modeling across <strong class="font-medium text-slate-800">24 China hubs</strong> (optional <strong class="font-medium text-slate-800">global cities</strong> in the dashboard)—illustrative only, not legal or tax advice.
-                </p>
-                <p class="mt-4 text-sm text-slate-500">
-                    <span data-i18n="hero.data_as_of">Data as of <strong class="font-medium text-slate-700">2024 Q4</strong>.</span>
-                    <span data-i18n="hero.last_reviewed"> Last reviewed <strong class="font-medium text-slate-700">2026-06</strong>.</span>
-                    <span data-i18n="hero.method_link"> See <a href="#methodology" class="text-emerald-700 underline underline-offset-2 hover:text-emerald-600">methodology</a> for sources.</span>
-                </p>
-            </div>
+    <header class="wrap hero">
+        <div>
+            <p data-i18n="hero.small" class="eyebrow">CuriousArc &nbsp;/&nbsp; Business guide</p>
+            <h1 data-i18n="hero.title">Company setup in China</h1>
+        </div>
+        <div class="hero-note">
+            <p data-i18n="hero.lead">Compare five ways to set up a company and estimate the cost of a CAD or BIM team in 24 cities.</p>
+            <p data-i18n="hero.date" class="stamp">Rules checked 30 Dec 2026 · Costs based on 2024–25</p>
         </div>
     </header>
 
-    <main class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        <!-- Setup Process Section -->
-        <section id="process" class="mb-20">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-800" data-i18n="process.h2">The Setup Process: Step-by-Step</h2>
+    <main class="wrap">
+        <section id="process">
+            <div class="section-head">
+                <h2><span class="num">01</span><span data-i18n="heading.01">Choose a structure</span></h2>
+                <p data-i18n="intro.01">Open a step for details and official sources.</p>
+            </div>
+            <div class="route-tabs" role="tablist" aria-labelledby="process-label">
+                <span data-i18n="tabs.label" id="process-label" class="sr-only">Company structure</span>
+                <button type="button" id="tab-mainland" data-target="step-mainland" class="step-item" role="tab" aria-controls="step-mainland" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span><span data-i18n="tabs.mainland">WFOE</span></button>
+                <button type="button" id="tab-domestic" data-target="step-domestic" class="step-item" role="tab" aria-controls="step-domestic" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span><span data-i18n="tabs.domestic">Domestic LLC</span></button>
+                <button type="button" id="tab-jv" data-target="step-jv" class="step-item" role="tab" aria-controls="step-jv" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span><span data-i18n="tabs.jv">Joint venture</span></button>
+                <button type="button" id="tab-sar" data-target="step-sar" class="step-item" role="tab" aria-controls="step-sar" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span><span data-i18n="tabs.sar">HK &amp; Macao</span></button>
+            </div>
+            <div class="route-grid">
+                <div class="path-guide">
+                    <h3 data-i18n="route.mainland" data-route="mainland">Wholly foreign-owned</h3>
+                    <p data-i18n="route.mainland.text" data-route="mainland">All shareholders are foreign investors. Check the activity against the foreign investment and market access lists before signing a lease.</p>
+                    <h3 data-i18n="route.domestic" data-route="domestic" hidden>Domestic shareholders</h3>
+                    <p data-i18n="route.domestic.text" data-route="domestic" hidden>For mainland domestic shareholders. Check sector permits, shareholder identification and proof of address with the local registry.</p>
+                    <h3 data-i18n="route.jv" data-route="jv" hidden>A shared company</h3>
+                    <p data-i18n="route.jv.text" data-route="jv" hidden>Mainland and foreign shareholders share ownership. Confirm access conditions first, then agree capital commitments, voting rights and exit terms.</p>
+                    <div id="rule-links">
+                        <a href="#capital"><strong data-i18n="deadline.capital">5 years</strong><span data-i18n="deadline.capitalText">Usual pay-in limit for new LLCs</span><span aria-hidden="true">↘</span></a>
+                        <a href="#disclosure"><strong data-i18n="deadline.disclosure">20 workdays</strong><span data-i18n="deadline.disclosureText">Capital disclosure</span><span aria-hidden="true">↘</span></a>
+                        <a href="#employer"><strong data-i18n="deadline.employer">30 days</strong><span data-i18n="deadline.employerText">Housing fund registration after setup</span><span aria-hidden="true">↘</span></a>
+                    </div>
+                    <p data-i18n="route.caution" class="caption">The steps can overlap. Confirm the applicable rules and any exceptions with the local authority.</p>
+                </div>
+                <div class="step-view">
+                    <span data-i18n="route.phases" id="stage-label" class="sr-only">Filter by phase</span>
+                    <div id="stage-filter" role="group" aria-labelledby="stage-label"></div>
+                    <p data-i18n="cost.baseline" class="caption step-caption">Earlier planning examples · CNY. Some fees overlap and should be counted only once.</p>
+                    <div id="step-mainland" role="tabpanel" aria-labelledby="tab-mainland" class="step-content">
+                        <div id="wfoe-steps-mount" aria-busy="true"><p class="loading">…</p></div>
+                    </div>
+                    <div id="step-domestic" role="tabpanel" aria-labelledby="tab-domestic" class="step-content" hidden>
+                        <div id="domestic-steps-mount" aria-busy="true"><p class="loading">…</p></div>
+                    </div>
+                    <div id="step-jv" role="tabpanel" aria-labelledby="tab-jv" class="step-content" hidden>
+                        <div id="jv-steps-mount" aria-busy="true"><p class="loading">…</p></div>
+                    </div>
+                </div>
             </div>
 
-            <div class="mb-6 flex border-b border-slate-200 overflow-x-auto">
-                <button
-                    class="step-item step-active px-5 py-3 text-base font-medium border-b-2 focus:outline-none transition-colors duration-200 text-slate-900 whitespace-nowrap"
-                    data-target="step-mainland" style="border-bottom-color: #0f172a;" data-i18n="process.tab_mainland">
-                    Mainland (WFOE — international)
-                </button>
-                <button
-                    class="step-item px-5 py-3 text-base font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-colors duration-200 whitespace-nowrap"
-                    data-target="step-domestic" data-i18n="process.tab_domestic">
-                    Mainland (domestic LLC)
-                </button>
-                <button
-                    class="step-item px-5 py-3 text-base font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-colors duration-200 whitespace-nowrap"
-                    data-target="step-jv" data-i18n="process.tab_jv">
-                    Mainland (Sino-foreign FIE LLC)
-                </button>
-                <button
-                    class="step-item px-5 py-3 text-base font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-colors duration-200 whitespace-nowrap"
-                    data-target="step-sar" data-i18n="process.tab_sar">
-                    Hong Kong &amp; Macau (SAR)
-                </button>
+            <div id="step-sar" role="tabpanel" aria-labelledby="tab-sar" class="step-content" hidden>
+                <p data-i18n="sar.intro" class="caption">Hong Kong and Macao have separate company registers. Check any mainland operations, licensing or employment separately.</p>
+                <div class="sar-grid">
+                    <article>
+                        <h3><span data-i18n="sar.hk">Hong Kong</span> <small data-i18n="sar.hkType">Private company limited by shares</small></h3>
+                        <ol>
+                            <li data-i18n="sar.hk0">Arrange a Hong Kong registered office and a company secretary. An individual secretary must ordinarily live in Hong Kong. A corporate secretary must have its registered or principal office there.</li>
+                            <li data-i18n="sar.hk1">Appoint at least one individual director. A sole director cannot also be the secretary. Confirm the name, shareholdings and articles.</li>
+                            <li data-i18n="sar.hk2">File NNC1, articles and IRBR1. The incorporation fee is HK$1,545 online or HK$1,720 on paper.</li>
+                            <li data-i18n="sar.hk3">For submissions from 1 Apr 2026 to 31 Mar 2027, add HK$2,350 for one-year business registration including the levy. Electronic filing totals HK$3,895 before professional or office fees.</li>
+                            <li data-i18n="sar.hk4">The registry normally issues certificates within one hour online or four working days on paper for a straightforward application. Bank checks and sector permits take additional time.</li>
+                        </ol>
+                        <div class="sources"><a data-i18n="source.hk" href="https://www.cr.gov.hk/en/faq/local-company/incorporation.htm" target="_blank" rel="noopener noreferrer">Companies Registry</a>
+                        <a data-i18n="source.hkfee" href="https://www.cr.gov.hk/en/forms/specified-forms/details.htm" target="_blank" rel="noopener noreferrer">Incorporation fees</a>
+                        <a data-i18n="source.hkbr" href="https://www.ird.gov.hk/eng/pdf/brfee_table.pdf#page=1" target="_blank" rel="noopener noreferrer">Business registration fees</a></div>
+                    </article>
+                    <article>
+                        <h3><span data-i18n="sar.mo">Macao</span> <small data-i18n="sar.moType">Private limited company</small></h3>
+                        <ol>
+                            <li data-i18n="sar.mo0">Check the name and form of company. The usual minimum capital is MOP 25,000 for a private limited company. Special sectors may have other requirements.</li>
+                            <li data-i18n="sar.mo1">Prepare the incorporation document, articles and signatures in the required form. Check online eligibility and additional evidence for contributions in kind.</li>
+                            <li data-i18n="sar.mo2">First registration costs MOP 300 up to MOP 100,000 in capital, MOP 1,000 above that through MOP 1 million and MOP 3,000 above MOP 1 million. Other fees and taxes are separate.</li>
+                            <li data-i18n="sar.mo3">The registry targets five working days, counted from the next working day after receiving and confirming an eligible application.</li>
+                            <li data-i18n="sar.mo4">Allow for the opening declaration to the Financial Services Bureau. File M/1 at least 30 days before the planned opening date. Check operating licences separately.</li>
+                        </ol>
+                        <div class="sources"><a data-i18n="source.mo" href="https://www.gov.mo/zh-hant/services/ps-1060/ps-1060b/" target="_blank" rel="noopener noreferrer">Macao registry</a>
+                        <a data-i18n="source.mocap" href="https://www.ipim.gov.mo/zh-hant/investment-promotion/business-information/q-a" target="_blank" rel="noopener noreferrer">Macao IPIM</a>
+                        <a data-i18n="source.moM1" href="https://www.gov.mo/zh-hant/services/ps-1351/ps-1351b/" target="_blank" rel="noopener noreferrer">Macao M/1</a></div>
+                    </article>
+                </div>
             </div>
+            <details class="entity-compare">
+                <summary data-i18n="compare.title">Compare ownership and first filings</summary>
+                <dl>
+                    <div><dt data-i18n="compare.0">WFOE</dt><dd data-i18n="compare.0text">Foreign shareholders only. Check both access lists, then submit the initial investment report with registration.</dd></div>
+                    <div><dt data-i18n="compare.1">Domestic LLC</dt><dd data-i18n="compare.1text">Domestic shareholders. Check the market access list, sector rules and local registration requirements.</dd></div>
+                    <div><dt data-i18n="compare.2">Joint venture</dt><dd data-i18n="compare.2text">Mainland and foreign investors. Check both lists, control requirements, articles and the initial investment report.</dd></div>
+                    <div><dt data-i18n="compare.3">Hong Kong</dt><dd data-i18n="compare.3text">Local registered office, secretary and at least one individual director. Incorporation and business registration can be filed together.</dd></div>
+                    <div><dt data-i18n="compare.4">Macao</dt><dd data-i18n="compare.4text">Check the form of company and its capital floor. Schedule commercial registration and the separate opening declaration.</dd></div>
+                </dl>
+                <div class="sources"><a data-i18n="source.access" href="https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202409/t20240907_1392875_ext.html" target="_blank" rel="noopener noreferrer">FDI list · 2024</a>
+                        <a data-i18n="source.market" href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202504/t20250424_1397358.html?xxgkhide=1" target="_blank" rel="noopener noreferrer">Market access · 2025</a>
+                        <a data-i18n="source.fdi" href="https://www.mofcom.gov.cn/zfxxgk/zc/gz/art/2021/art_d12db5f04f8444f894ec5723b7e0e0be.html" target="_blank" rel="noopener noreferrer">FDI reporting rules</a>
+                        <a data-i18n="source.hk" href="https://www.cr.gov.hk/en/faq/local-company/incorporation.htm" target="_blank" rel="noopener noreferrer">Companies Registry</a>
+                        <a data-i18n="source.mo" href="https://www.gov.mo/zh-hant/services/ps-1060/ps-1060b/" target="_blank" rel="noopener noreferrer">Macao registry</a>
+                        <a data-i18n="source.moM1" href="https://www.gov.mo/zh-hant/services/ps-1351/ps-1351b/" target="_blank" rel="noopener noreferrer">Macao M/1</a></div>
+            </details>
+        </section>
 
-            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 min-h-[300px]">
-
-                <!-- MAINLAND STEP-BY-STEP -->
-                <div id="step-mainland" class="step-content block">
-                    <p class="text-slate-500 mb-6 font-medium" data-i18n="process.mainland_intro">This tab is for <strong>international</strong> investors—foreign <strong>individuals</strong> (any nationality; a <strong>U.S. citizen</strong> founder is a common <strong>example</strong>) or a <strong>foreign parent company</strong>—setting up a <strong>WFOE</strong>—a
-                        <strong>wholly foreign-owned enterprise</strong> (外商独资企业), the usual mainland vehicle for foreign investment. Work the steps in order; optional detail is folded below. <strong>Before step 5</strong>, confirm your planned CAD/design activity fits your registered scope, the <strong>2024 FI negative list</strong>, and any sector licence—not a permit-restricted construction-design category. Budget
-                        <strong>registered capital</strong> (steps 8–9) and <strong>operating costs</strong> before you file.
-                    </p>
-                    <p class="text-xs text-slate-600 mb-4 leading-relaxed border-l-2 border-amber-300 bg-amber-50/60 px-3 py-2 rounded-r" data-i18n="process.foreign_hire_callout"><strong>Foreign hires on the mainland:</strong> payroll generally requires a valid <strong>work permit</strong> (e.g. Z visa / 工作许可) tied to this entity—not a tourist or business visa alone.</p>
-                    <p class="text-xs text-slate-500 mb-6 leading-relaxed border-l-2 border-slate-200 pl-3" data-i18n="process.fee_note">Right column:
-                        rough cash-impact hints (2024–2025 style ranges). Not quotes—city, bank, and agent change outcomes.
-                        <strong>Currency rule:</strong> All amounts below are <strong>estimated in RMB first</strong> (what you pay onshore in China, or planning equivalents for overseas bank/notary lines); switch to <strong>English</strong> to see <strong>USD</strong> = RMB ÷ USD/CNY using the same rate as under Financials (live when the feed loads, otherwise a offline fallback of 6.67). The <strong>dashboard</strong> chart still follows the same RMB→USD rule when you pick USD.</p>
-
-                    <div id="wfoe-steps-mount" aria-busy="true">
-                        <noscript><p class="text-sm text-slate-600">JavaScript is required to display the WFOE step list. See <a href="assets/data/wfoe-steps.json" class="text-emerald-700 underline">assets/data/wfoe-steps.json</a> for the raw data.</p></noscript>
-                    
-                    </div>
-                </div>
-
-                <!-- MAINLAND DOMESTIC LLC -->
-                <div id="step-domestic" class="step-content hidden">
-                    <p class="text-slate-500 mb-6 font-medium" data-i18n="process.domestic_intro">For <strong>domestic shareholders</strong> (natural persons or onshore enterprises/organizations), a typical path is a
-                        <strong>有限责任公司</strong> via the local <strong>“one-stop” / 一窗通</strong> enterprise-registration channel—no foreign notarization or
-                        capital-injection account. Steps 5–9 are a <strong>logical split</strong>; in many cities they can be <strong>bundled in parallel</strong> in one online application (seals, tax/digital invoicing, social/housing fund). Timing varies by city; below is a common sequence.</p>
-                    <p class="text-xs text-slate-600 mb-4 leading-relaxed border-l-2 border-amber-300 bg-amber-50/60 px-3 py-2 rounded-r" data-i18n="process.foreign_hire_callout"><strong>Foreign hires on the mainland:</strong> payroll generally requires a valid <strong>work permit</strong> (e.g. Z visa / 工作许可) tied to this entity—not a tourist or business visa alone.</p>
-                    <p class="text-xs text-slate-500 mb-6 leading-relaxed border-l-2 border-slate-200 pl-3" data-i18n="process.fee_note_domestic">Right column: rough cash-impact hints (2024–2025 style). Not quotes—city and bank policies differ. <strong>RMB-only in 中文</strong>; switch to <strong>English</strong> for <strong>¥… (≈ $…)</strong> dual display as RMB ÷ USD/CNY (same rate as under Financials—live when the feed loads, otherwise a offline fallback of 6.67).</p>
-
-                    <div id="domestic-steps-mount" aria-busy="true">
-                        <noscript><p class="text-sm text-slate-600">JavaScript is required to display the domestic LLC step list. See <a href="assets/data/domestic-steps.json" class="text-emerald-700 underline">assets/data/domestic-steps.json</a> for the raw data.</p></noscript>
-                    
-                    </div>
-                </div>
-
-                <!-- MAINLAND SINO-FOREIGN JV -->
-                <div id="step-jv" class="step-content hidden">
-                    <p class="text-slate-500 mb-6 font-medium" data-i18n="process.jv_intro">For a <strong>Sino-foreign FIE LLC</strong> (外商投资有限责任公司)—one or more <strong>foreign investors</strong> partnering with a <strong>Chinese shareholder</strong>—the path mirrors a WFOE on registration but adds partner due diligence, a shareholder/JV agreement, equity-ratio rules under the <strong>2024 Negative List</strong>, and bilingual governance. Work the steps in order; budget <strong>legal fees</strong> (typically higher than WFOE) and <strong>registered capital</strong> before you file.</p>
-                    <p class="text-xs text-slate-600 mb-4 leading-relaxed border-l-2 border-amber-300 bg-amber-50/60 px-3 py-2 rounded-r" data-i18n="process.foreign_hire_callout"><strong>Foreign hires on the mainland:</strong> payroll generally requires a valid <strong>work permit</strong> (e.g. Z visa / 工作许可) tied to this entity—not a tourist or business visa alone.</p>
-                    <p class="text-xs text-slate-500 mb-6 leading-relaxed border-l-2 border-slate-200 pl-3" data-i18n="process.fee_note_jv">Right column: rough cash-impact hints (2024–2026 style ranges, tier-1 city bands). Not quotes—city, bank, partner, and counsel change outcomes. <strong>Currency rule:</strong> All amounts below are <strong>estimated in RMB first</strong>; <strong>USD</strong> = RMB ÷ USD/CNY using the same rate as under Financials (live when the feed loads, otherwise a offline fallback of 6.67).</p>
-
-                    <div id="jv-steps-mount" aria-busy="true">
-                        <noscript><p class="text-sm text-slate-600">JavaScript is required to display the JV step list. See <a href="assets/data/joint-venture-steps.json" class="text-emerald-700 underline">assets/data/joint-venture-steps.json</a> for the raw data.</p></noscript>
-                    
-                    </div>
-                </div>
-
-                <!-- SAR BRIEF -->
-                <div id="step-sar" class="step-content hidden">
-                    <p class="text-slate-500 mb-6 font-medium" data-i18n="sar.intro">Hong Kong and Macau operate under <strong>separate legal systems</strong>—incorporation is faster and lighter than a mainland WFOE, but an HK or Macau company <strong>cannot directly hire staff based on the mainland</strong> or issue <strong>mainland VAT fapiao (数电票)</strong> to mainland clients. For onshore payroll, social insurance, and compliant mainland invoicing you still need a <strong>mainland entity</strong> (WFOE, JV, or branch) or a qualified payroll/PE arrangement—confirm with counsel.</p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <!-- Hong Kong -->
-                        <div class="border border-slate-200 p-6 rounded-lg bg-slate-50">
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="text-2xl" aria-hidden="true">&#127469;&#127472;</div>
-                                <h3 class="font-bold text-xl text-slate-800" data-i18n="sar.hk_title">Hong Kong Setup</h3>
-                            </div>
-                            <ol class="list-decimal pl-5 space-y-3 text-sm text-slate-700">
-                                <li data-i18n="sar.hk1"><strong>Hire a Company Secretary:</strong> By law, you must hire a local HK
-                                    individual or agency to act as your Company Secretary and provide a registered
-                                    office address.</li>
-                                <li data-i18n="sar.hk2"><strong>Provide KYC Docs:</strong> Give the agency a copy of your passport and a
-                                    recent utility bill (proof of address).</li>
-                                <li data-i18n="sar.hk3"><strong>File Online:</strong> The agency will file Form NNC1 (Incorporation Form)
-                                    with the Companies Registry.</li>
-                                <li data-i18n="sar.hk4"><strong>Receive Certificate:</strong> Straightforward <strong>e-Services</strong> filings can complete in <strong>~1 hour</strong>; hard-copy submissions about <strong>4 business days</strong>. No common seal is legally required (director signatures suffice), though banks or mainland counterparties may still ask for a <strong>company chop</strong>—<strong>bank KYC</strong> often remains the bottleneck (weeks, in-person or video).
-                                </li>
-                                <li data-i18n="sar.hk5"><strong>Bank Account (The Hard Part):</strong> Opening a corporate bank account in
-                                    HK is notoriously strict (AML/KYC). Expect <strong>weeks</strong>; banks may require in-person or video interviews, beneficial-owner disclosures, and sometimes a <strong>company chop</strong> even though a common seal is optional.</li>
-                            </ol>
-                        </div>
-
-                        <!-- Macau -->
-                        <div class="border border-slate-200 p-6 rounded-lg bg-slate-50">
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="text-2xl" aria-hidden="true">&#127474;&#127473;</div>
-                                <h3 class="font-bold text-xl text-slate-800" data-i18n="sar.mo_title">Macau Setup</h3>
-                            </div>
-                            <ol class="list-decimal pl-5 space-y-3 text-sm text-slate-700">
-                                <li data-i18n="sar.mo1"><strong>Name Approval:</strong> Submit an application to the Macau Commercial and
-                                    Movable Property Registry (CRCBM) to reserve a company name.</li>
-                                <li data-i18n="sar.mo2"><strong>Draft Articles:</strong> Prepare the Memorandum and Articles of Association.
-                                    Most foreign businesses form a "Limitada" (Lda.).</li>
-                                <li data-i18n="sar.mo3"><strong>Notary Signature:</strong> The founders must sign the incorporation
-                                    documents in front of a Macanese Notary Public.</li>
-                                <li data-i18n="sar.mo4"><strong>Registration:</strong> File the notarized documents with the CRCBM.</li>
-                                <li data-i18n="sar.mo5"><strong>Tax Bureau:</strong> Submit a Declaration of Commencement of Operations to
-                                    the Macau Finance Services Bureau. <em>Total time: roughly 2 to 3 weeks.</em></li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-
+        <section id="rules">
+            <div class="section-head">
+                <h2><span class="num">02</span><span data-i18n="heading.02">Mainland rules &amp; tax</span></h2>
+                <p data-i18n="intro.02">For limited liability companies. Check the linked rules against local practice before filing.</p>
             </div>
-
-            <!-- Entity path comparison (factual planning reference) -->
-            <div class="mt-10 rounded-xl border border-slate-200 bg-slate-50/80 p-6">
-                <h3 class="text-lg font-bold text-slate-800 mb-2" data-i18n="entity.h3">Entity path comparison (at a glance)</h3>
-                <p class="text-xs text-slate-500 mb-4 leading-relaxed" data-i18n="entity.intro">Factual summary for planning—not legal advice. Timelines and fees vary by city, sector, and counsel.</p>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-xs text-left border-collapse min-w-[48rem]">
-                        <thead>
-                            <tr class="border-b border-slate-200 text-slate-600">
-                                <th class="py-2 pr-3 font-semibold" scope="col" data-i18n="entity.col_topic">Topic</th>
-                                <th class="py-2 px-2 font-semibold" scope="col" data-i18n="entity.col_wfoe">WFOE</th>
-                                <th class="py-2 px-2 font-semibold" scope="col" data-i18n="entity.col_domestic">Domestic LLC</th>
-                                <th class="py-2 px-2 font-semibold" scope="col" data-i18n="entity.col_jv">Sino-foreign JV (FIE LLC)</th>
-                                <th class="py-2 px-2 font-semibold" scope="col" data-i18n="entity.col_hk">Hong Kong</th>
-                                <th class="py-2 pl-2 font-semibold" scope="col" data-i18n="entity.col_mo">Macau</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-slate-700 divide-y divide-slate-100">
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_vehicle">Legal vehicle</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_vehicle">Wholly foreign-owned enterprise (外商独资企业)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_vehicle">内资有限责任公司</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_vehicle">外商投资有限责任公司 (post-FIL LLC)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_vehicle">Private company limited by shares</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_vehicle">Lda. (有限公司)</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_ownership">Foreign ownership</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_own">100% foreign (non-restricted sectors)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_own">Domestic shareholders only</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_own">Foreign + Chinese mix per 2024 negative list</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_own">100% foreign allowed</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_own">100% foreign allowed</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_mainland_hire">Mainland-based staff</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_hire">Yes — mainland payroll + 五险一金</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_hire">Yes — mainland payroll + 五险一金</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_hire">Yes — mainland payroll + 五险一金</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_hire">No — SAR employment only; mainland staff need mainland entity</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_hire">No — SAR employment only; mainland staff need mainland entity</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_fapiao">Mainland VAT fapiao (数电票)</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_fp">Yes — via mainland tax bureau</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_fp">Yes — via mainland tax bureau</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_fp">Yes — via mainland tax bureau</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_fp">No — SAR invoices; mainland clients usually need mainland entity fapiao</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_fp">No — SAR invoices; mainland clients usually need mainland entity fapiao</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_timeline">Typical registration</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_time">AMR + FDI report; often 2–8 weeks (bank longer)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_time">一窗通; often 1 business day when complete</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_time">AMR + partner docs; often 4–12+ weeks</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_time">e-Services ~1 hr to 4 business days</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_time">CRCBM + notary; ~2–3 weeks</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_capital">Registered capital</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_cap">Subscribed; 5-year pay-in (2024 Company Law)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_cap">Subscribed; 5-year pay-in (2024 Company Law)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_cap">Subscribed + equity split; 5-year pay-in</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_cap">Nominal share capital (often HKD 1+)</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_cap">MOP subscribed per articles (sector rules apply)</td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 pr-3 font-medium text-slate-800 align-top" scope="row" data-i18n="entity.row_cost">Planning setup band (tier-1)</th>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.wfoe_cost">Agency ¥12k–40k+; full-service ¥100k+ (see step fees)</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.dom_cost">Agent ¥500–15k+ full-service</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.jv_cost">Legal + agency ¥18k–250k+</td>
-                                <td class="py-2 px-2 align-top" data-i18n="entity.hk_cost">Agency ~HKD 3k–10k+ (bank KYC separate)</td>
-                                <td class="py-2 pl-2 align-top" data-i18n="entity.mo_cost">Notary + registration ~MOP 10k+</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="rule-grid">
+                <div>
+                    <h3 data-i18n="rules.group0">Capital & registration</h3>
+                    <details id="capital">
+                        <summary data-i18n="rules.capital">When is capital due?</summary>
+                        <p data-i18n="rules.capital.1">For a mainland LLC formed from 1 July 2024, shareholders generally pay their subscriptions in full within five years of formation. An earlier due date in the articles and special rules for some industries may apply.</p>
+                        <p data-i18n="rules.capital.2">For LLCs registered by 30 June 2024, check the time left on 1 July 2027. If more than five years remain, generally shorten that period to five years or less in the articles by 30 June 2027. This is a deadline to amend the schedule. Check any statutory exception separately.</p>
+                        <div class="sources"><a data-i18n="source.law" href="https://www.wxbh.gov.cn/doc/2024/07/17/4353231.shtml" target="_blank" rel="noopener noreferrer">Company Law</a>
+                        <a data-i18n="source.transition" href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1727" target="_blank" rel="noopener noreferrer">Decree 784</a></div>
+                    </details>
+                    <details id="disclosure">
+                        <summary data-i18n="rules.disclosure">What must be disclosed?</summary>
+                        <p data-i18n="rules.disclosure.1">Publish subscribed and paid-in amounts, the methods of contribution and the relevant dates on the National Enterprise Credit Information Publicity System within 20 working days of the information arising. Keep payment records.</p>
+                        <div class="sources"><a data-i18n="source.rules" href="https://scjgj.cq.gov.cn/zz/wsjjjskfq/zwgk/zcwj_146797/202502/t20250214_14307807.html" target="_blank" rel="noopener noreferrer">Company registration rules</a>
+                        <a data-i18n="source.annual" href="https://www.wnd.gov.cn/doc/2024/04/19/4291921.shtml" target="_blank" rel="noopener noreferrer">Disclosure rules</a></div>
+                    </details>
+                    <details id="owners">
+                        <summary data-i18n="rules.owners">Who reports beneficial ownership?</summary>
+                        <p data-i18n="rules.owners.1">File on formation. Companies with registered capital up to and including ¥10 million may qualify to give an undertaking in lieu of detailed reporting if all shareholders are natural persons, nobody else exercises control or receives benefits, and no other control or benefit arrangement exists.</p>
+                        <p data-i18n="rules.owners.2">If the registration system cannot handle formation, register in person and file ownership information through the system within 30 days of formation. Report ownership changes or loss of eligibility within 30 days.</p>
+                        <div class="sources"><a data-i18n="source.ubo" href="https://jrj.sh.gov.cn/YWTBZCCX166/20240506/fe258503a94f433da0b834ef4977260e.html" target="_blank" rel="noopener noreferrer">Beneficial ownership rules</a></div>
+                    </details>
+                    <details id="annual">
+                        <summary data-i18n="rules.annual">Which filings repeat each year?</summary>
+                        <p data-i18n="rules.annual.1">From the year after formation, submit the previous calendar year’s annual report between 1 January and 30 June via the national credit system. A foreign-invested company files its initial investment report at registration, includes foreign investment information in its annual report and separately checks event-driven changes.</p>
+                        <div class="sources"><a data-i18n="source.annual" href="https://www.wnd.gov.cn/doc/2024/04/19/4291921.shtml" target="_blank" rel="noopener noreferrer">Disclosure rules</a>
+                        <a data-i18n="source.fdi" href="https://www.mofcom.gov.cn/zfxxgk/zc/gz/art/2021/art_d12db5f04f8444f894ec5723b7e0e0be.html" target="_blank" rel="noopener noreferrer">FDI reporting rules</a></div>
+                    </details>
+                    <details id="access">
+                        <summary data-i18n="rules.access">Which forms and permits apply?</summary>
+                        <p data-i18n="rules.access.1">Check the 2024 national foreign investment list and the 2025 market access list. For regulated engineering survey or design work, verify the qualifications needed for the specific contract. Check pilot or free-trade zone rules where relevant.</p>
+                        <p data-i18n="rules.access.2">The 2026 registration forms apply from 1 May. The enterprise registration fee is suspended. Agent, translation, premises and bank charges are separate.</p>
+                        <div class="sources"><a data-i18n="source.access" href="https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202409/t20240907_1392875_ext.html" target="_blank" rel="noopener noreferrer">FDI list · 2024</a>
+                        <a data-i18n="source.market" href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202504/t20250424_1397358.html?xxgkhide=1" target="_blank" rel="noopener noreferrer">Market access · 2025</a>
+                        <a data-i18n="source.license" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcfg/gz/202607/t20260722_4778071.html" target="_blank" rel="noopener noreferrer">Design qualification rules</a>
+                        <a data-i18n="source.forms" href="https://www.jhs.gov.cn/scjdglj/fdzdgknr/bsfw/qyzcjgrbszn/360005061.html" target="_blank" rel="noopener noreferrer">SAMR forms · 2026</a>
+                        <a data-i18n="source.fee" href="https://m.mof.gov.cn/zcfb/201412/t20141229_1173518.htm" target="_blank" rel="noopener noreferrer">MOF fee schedule</a></div>
+                    </details>
+                </div>
+                <div>
+                    <h3 data-i18n="rules.group1">Employment & tax</h3>
+                    <details id="employer">
+                        <summary data-i18n="rules.employer">When do employee filings start?</summary>
+                        <p data-i18n="rules.employer.1">Company registration includes the employer’s social insurance registration. Enrol individual employees within 30 days of starting work. Confirm a foreign hire’s work permit and work-type residence document or applicable exemption before work starts.</p>
+                        <p data-i18n="rules.employer.2">Register the unit for the housing fund within 30 days of formation. Arrange accounts for existing employees within 20 days of that registration. For later hires, arrange the account or transfer within 30 days of hiring.</p>
+                        <div class="sources"><a data-i18n="source.ins" href="https://xzfg.moj.gov.cn/front/law/detail?LawID=1693&Query=" target="_blank" rel="noopener noreferrer">Social insurance §6</a>
+                        <a data-i18n="source.employee" href="https://www.gskanglexian.gov.cn/klx/zfxxgk/xzbmxxgk/xzrmzf/yzz/fdzdgknr/SHBX/art/2026/art_62d403ecba1d46b6b9540f319484c77a.html" target="_blank" rel="noopener noreferrer">Social Insurance Law §58</a>
+                        <a data-i18n="source.housing" href="https://xzfy.moj.gov.cn/c/2021-01-17/488809.shtml" target="_blank" rel="noopener noreferrer">Housing fund §14–15</a>
+                        <a data-i18n="source.work" href="https://ch.china-embassy.gov.cn/chn/ls_fw_s/flfgmqxy/202608/t20260821_12008304.htm" target="_blank" rel="noopener noreferrer">Exit and Entry Law §41</a></div>
+                    </details>
+                    <details id="vat">
+                        <summary data-i18n="rules.vat">Which VAT rate applies?</summary>
+                        <p data-i18n="rules.vat.1">Under the VAT Law effective 1 January 2026, many services fall under the 6% band for general taxpayers. Check the actual transaction. Annual taxable VAT sales of up to ¥5 million are the usual small-scale threshold, subject to registration rules.</p>
+                        <p data-i18n="rules.vat.2">For 2026–27, small-scale thresholds are ¥100,000 per month or ¥300,000 per quarter according to filing period. Eligible sales otherwise subject to the 3% levy can use 1%. The reduction excludes sales or leases of real estate and transfers of land-use rights.</p>
+                        <div class="sources"><a data-i18n="source.vat" href="https://guangdong.chinatax.gov.cn/gdsw/yjsw_yhssyshj2024_zcwj_tgfgzl/2026-01/04/content_3259b76cf1694b049fde16c93a251556.shtml" target="_blank" rel="noopener noreferrer">VAT Law</a>
+                        <a data-i18n="source.vat26" href="https://shanghai.chinatax.gov.cn/zcfw/zcfgk/zzs/202602/t479283.html" target="_blank" rel="noopener noreferrer">VAT transition · 2026</a>
+                        <a data-i18n="source.invoice" href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5236067/content.html" target="_blank" rel="noopener noreferrer">STA · Digital invoices</a></div>
+                    </details>
+                    <details id="income">
+                        <summary data-i18n="rules.income">How is company profit taxed?</summary>
+                        <p data-i18n="rules.income.1">The standard corporate income tax rate is 25% of taxable income. Through 31 December 2027, eligible small low-profit enterprises count 25% of taxable income at 20%, an effective 5%.</p>
+                        <p data-i18n="rules.income.2">The business must be outside restricted and prohibited industries. Annual taxable income may not exceed ¥3 million, average headcount 300 and average assets ¥50 million. Use the prescribed quarterly-average method for staff and assets. VAT status is assessed separately.</p>
+                        <div class="sources"><a data-i18n="source.cit" href="https://jgxt.mof.gov.cn/webfile/flfg/2019-07-25/40.html" target="_blank" rel="noopener noreferrer">Corporate Income Tax Law</a>
+                        <a data-i18n="source.sme" href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html" target="_blank" rel="noopener noreferrer">Small enterprise relief</a></div>
+                    </details>
+                    <details id="hainan">
+                        <summary data-i18n="rules.hainan">What changes in Hainan?</summary>
+                        <p data-i18n="rules.hainan.1">Through 2027 the 15% corporate rate covers qualifying income of eligible encouraged-industry enterprises registered and operating substantively in Hainan. Check the relevant catalogue and the requirement that qualifying main business revenue be at least 60% of total revenue.</p>
+                        <p data-i18n="rules.hainan.2">Through 2027, separate individual relief covers the portion above a 15% effective tax burden on eligible income for high-end or urgently needed talent, subject to annual assessment. Zero-tariff imports depend on importer eligibility, the goods list and how goods are used or moved.</p>
+                        <div class="sources"><a data-i18n="source.hnbase" href="https://www.mof.gov.cn/zcsjtsgb/gfxwj/202006/t20200623_3583820.htm" target="_blank" rel="noopener noreferrer">Hainan corporate tax</a>
+                        <a data-i18n="source.hncit" href="https://www.tid.gov.hk/en/tradecircular/files/2025/ci2025165a.pdf#page=1" target="_blank" rel="noopener noreferrer">Extension to 2027</a>
+                        <a data-i18n="source.hniit" href="https://mof.hainan.gov.cn/sczt/zcfg/202502/28bd363fc59d4779a0752b535ba457cb/files/25a735d4dac34e43b28d1f77257b188a.pdf#page=1" target="_blank" rel="noopener noreferrer">Hainan individual tax</a>
+                        <a data-i18n="source.hn2026" href="https://hrss.sanya.gov.cn/rsjsite/hygq/202612/f3722f3ae62f40fca28f3dd2f29173d9.shtml" target="_blank" rel="noopener noreferrer">Eligibility · 2026</a>
+                        <a data-i18n="source.hn" href="https://hq.mof.gov.cn/tongzhitonggao/202509/t20250929_3973443.htm" target="_blank" rel="noopener noreferrer">MOF · Imports</a></div>
+                    </details>
                 </div>
             </div>
         </section>
 
-        <!-- Regions Section -->
-        <section id="regions" class="mb-20">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-800 mb-4" data-i18n="regions.h2">Engineering Talent Hubs</h2>
-                <p class="text-slate-600 text-lg" data-i18n="regions.intro">
-                    This section organizes <strong>24 cities</strong> across Greater China—the Greater Bay Area, East China,
-                    the northern coast, inland &amp; Central Plains, the southwest, and Hainan—so you can compare salary and
-                    cost patterns without mixing geography.
-                </p>
+        <section id="regions">
+            <div class="section-head">
+                <h2><span class="num">03</span><span data-i18n="heading.03">24 cities</span></h2>
+                <p data-i18n="intro.03">Choose a city to open its budget. The table shows the original assumptions.</p>
             </div>
-
-            <div class="space-y-8">
-
-                <!-- GBA -->
-                <div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2" data-i18n="gba.h3">Greater Bay Area
-                        (GBA) & South</h3>
-                    <details class="hub-region-details mb-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                        <summary
-                            class="cursor-pointer flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-800 select-none">
-                            <span class="sr-only" data-i18n="regions.sr.gba">Show or hide regional context for the Greater Bay Area</span>
-                            <svg class="hub-region-chevron h-4 w-4 shrink-0 text-slate-600" viewBox="0 0 20 20"
-                                fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <span data-i18n="gba.fold_title">Special about the GBA for AEC teams</span>
-                        </summary>
-                        <div
-                            class="text-sm text-slate-600 leading-relaxed px-4 pb-4 pt-0 border-t border-slate-100 space-y-2">
-                            <p data-i18n="gba.fold">The Pearl River Delta ties manufacturing, finance, and design: <strong>Shenzhen</strong>
-                                and <strong>Guangzhou</strong> anchor large engineering talent pools, while
-                                <strong>Hong Kong</strong> and <strong>Macau</strong> (SARs) offer different pay and
-                                contribution profiles. <strong>Zhuhai</strong> is a lower-cost GBA entry point at the
-                                Macau border.</p>
-                        </div>
-                    </details>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-sky-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-gba px-2 py-1 rounded uppercase tracking-wide">GBA</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.shenzhen">Shenzhen</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="gba.sz">Hardware & Tech capital. High demand, fast-paced CAD
-                                talent.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-sky-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-gba px-2 py-1 rounded uppercase tracking-wide">GBA</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.guangzhou">Guangzhou</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="gba.gz">Traditional trade/manufacturing hub. Excellent
-                                engineering base.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-sky-400 transition">
-                            <span class="text-[10px] font-bold badge-gba px-2 py-1 rounded uppercase tracking-wide">GBA
-                                / SAR</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.hongkong">Hong Kong</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="gba.hk">Global finance/design. Highest base pay; lowest modeled <strong>employer payroll statutory</strong> burden (MPF capped).</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-sky-400 transition">
-                            <span class="text-[10px] font-bold badge-gba px-2 py-1 rounded uppercase tracking-wide">GBA
-                                / SAR</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.macau">Macau</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="gba.mo">Hospitality/Architecture focus. Unique labor market; very low modeled <strong>employer payroll statutory</strong> (flat FSS).</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-sky-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-gba px-2 py-1 rounded uppercase tracking-wide">GBA</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.zhuhai">Zhuhai</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="gba.zh">Bordering Macau. Beautiful coastal city,
-                                cost-effective GBA access.</p>
-                        </div>
-                    </div>
+            <div class="region-grid">
+                <div id="region-picker" role="group" aria-labelledby="region-label">
+                    <span data-i18n="region.label" class="sr-only" id="region-label">Region</span>
+                    <button type="button" data-region="gba" aria-pressed="true" aria-controls="region-gba"><span data-i18n="region.gba">Greater Bay Area</span><span class="count">05</span></button>
+                    <button type="button" data-region="east" aria-pressed="false" aria-controls="region-east"><span data-i18n="region.east">East China</span><span class="count">05</span></button>
+                    <button type="button" data-region="north" aria-pressed="false" aria-controls="region-north"><span data-i18n="region.north">North &amp; inland</span><span class="count">09</span></button>
+                    <button type="button" data-region="sw" aria-pressed="false" aria-controls="region-sw"><span data-i18n="region.sw">Southwest</span><span class="count">03</span></button>
+                    <button type="button" data-region="hn" aria-pressed="false" aria-controls="region-hn"><span data-i18n="region.hn">Hainan</span><span class="count">02</span></button>
                 </div>
-
-                <!-- East -->
-                <div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2" data-i18n="east.h3">East China Hubs
-                    </h3>
-                    <details class="hub-region-details mb-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                        <summary
-                            class="cursor-pointer flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-800 select-none">
-                            <span class="sr-only" data-i18n="regions.sr.east">Show or hide regional context for East China hubs</span>
-                            <svg class="hub-region-chevron h-4 w-4 shrink-0 text-slate-600" viewBox="0 0 20 20"
-                                fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <span data-i18n="east.fold_title">Special about East China hubs</span>
-                        </summary>
-                        <div
-                            class="text-sm text-slate-600 leading-relaxed px-4 pb-4 pt-0 border-t border-slate-100 space-y-2">
-                            <p data-i18n="east.fold">The Yangtze corridor combines <strong>Shanghai</strong>’s international practices,
-                                <strong>Hangzhou</strong>’s digital economy, <strong>Nanjing</strong>’s civil-engineering
-                                depth, <strong>Hefei</strong>’s advanced manufacturing, and <strong>Suzhou</strong>’s
-                                industrial-park and manufacturing-adjacent design talent—often the most competitive
-                                salary bands outside the GBA.</p>
-                        </div>
-                    </details>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-east px-2 py-1 rounded uppercase tracking-wide">East</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.shanghai">Shanghai</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="east.sh">Premium international hub. Tongji Univ. architecture
-                                talent.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-east px-2 py-1 rounded uppercase tracking-wide">East</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.hangzhou">Hangzhou</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="east.hz">E-commerce/Tech hub (Alibaba). Highly competitive,
-                                modern skills.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-east px-2 py-1 rounded uppercase tracking-wide">East</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.nanjing">Nanjing</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="east.nj">Historical capital. Elite civil engineering talent
-                                (Southeast Univ).</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-east px-2 py-1 rounded uppercase tracking-wide">East</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.hefei">Hefei</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="east.hf">Rapidly rising EV & tech manufacturing center.
-                                Excellent value.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-purple-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-east px-2 py-1 rounded uppercase tracking-wide">East</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.suzhou">Suzhou</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="east.sz2">SIP &amp; manufacturing belt; strong BIM/CAD demand,
-                                salaries often just below Shanghai.</p>
-                        </div>
+                <div class="region-content">
+                    <div class="region-head">
+                        <span data-i18n="region.city">City</span>
+                        <span data-i18n="region.junior">Junior pay</span>
+                        <span data-i18n="region.senior">Senior pay</span>
+                        <span data-i18n="region.rent">Seat rent</span>
                     </div>
-                </div>
-
-                <!-- North, Inland & Central Plains (north coast + northeast + 中原 / 华中 inland) -->
-                <div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2" data-i18n="north.h3">North, Inland &amp;
-                        Central Plains</h3>
-                    <details class="hub-region-details mb-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                        <summary
-                            class="cursor-pointer flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-800 select-none">
-                            <span class="sr-only" data-i18n="regions.sr.north">Show or hide regional context for north, inland and central plains hubs</span>
-                            <svg class="hub-region-chevron h-4 w-4 shrink-0 text-slate-600" viewBox="0 0 20 20"
-                                fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <span data-i18n="north.fold_title">Special about north, inland &amp; central plains</span>
-                        </summary>
-                        <div
-                            class="text-sm text-slate-600 leading-relaxed px-4 pb-4 pt-0 border-t border-slate-100 space-y-2">
-                            <p data-i18n="north.fold"><strong>North &amp; northeast coast:</strong> <strong>Beijing</strong>, <strong>Tianjin</strong>,
-                                <strong>Harbin</strong>, <strong>Qingdao</strong>, and <strong>Dalian</strong>—policy hubs,
-                                Bohai/Yellow Sea ports, and the lowest salary bands in this row. <strong>Inland &amp;
-                                    plains:</strong> <strong>Zhengzhou</strong> (Henan / Central Plains),
-                                <strong>Wuhan</strong> (Yangtze middle), <strong>Changsha</strong> (Hunan), and
-                                <strong>Xi'an</strong> (northwest interior)—large graduate pools and moderate rents. This
-                                block is <em>not</em> “Southwest China”; see the next section for Sichuan/Chongqing/Yunnan.</p>
-                        </div>
-                    </details>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-amber-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-north px-2 py-1 rounded uppercase tracking-wide">North</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.beijing">Beijing</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.bj">Political & educational center. Premium salaries,
-                                top-tier engineering talent.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-amber-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-north px-2 py-1 rounded uppercase tracking-wide">North</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.tianjin">Tianjin</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.tj">Major port, ~30 min from Beijing South by intercity HSR (station to station). Heavy industrial design focus.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-amber-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-north px-2 py-1 rounded uppercase tracking-wide">North</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.harbin">Harbin</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.hrb">Northeast industrial base. Lowest costs, legendary
-                                technical university.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-amber-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-north px-2 py-1 rounded uppercase tracking-wide">North</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.qingdao">Qingdao</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.qd">Shandong coastal port; manufacturing &amp; marine
-                                engineering; Grade A office costs above inland peers.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-amber-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-north px-2 py-1 rounded uppercase tracking-wide">North</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.dalian">Dalian</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.dl">Liaoning port &amp; shipbuilding heritage; heating
-                                season lifts utility load versus south coast.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-inland px-2 py-1 rounded uppercase tracking-wide">Inland</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.zhengzhou">Zhengzhou</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.zz">Henan / Central Plains logistics hub; north–inland
-                                corridor; affordable Grade A.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-inland px-2 py-1 rounded uppercase tracking-wide">Inland</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.wuhan">Wuhan</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.wh">Yangtze middle hub; huge graduate pipeline.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-inland px-2 py-1 rounded uppercase tracking-wide">Inland</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.changsha">Changsha</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.cs">Hunan capital; engineering &amp; media; central-south
-                                inland.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-inland px-2 py-1 rounded uppercase tracking-wide">Inland</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.xian">Xi'an</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="north.xa">Northwest interior; aerospace/defense; 3D skills.</p>
-                        </div>
+                    <div class="cities" id="region-gba">
+                        <a href="#costs" class="city-row" data-city="shenzhen">
+                            <span><strong data-i18n="hub.shenzhen">Shenzhen</strong><small data-i18n="sector.shenzhen">Hardware design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="guangzhou">
+                            <span><strong data-i18n="hub.guangzhou">Guangzhou</strong><small data-i18n="sector.guangzhou">Manufacturing</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="hongkong">
+                            <span><strong data-i18n="hub.hongkong">Hong Kong</strong><small data-i18n="sector.hongkong">MPF cap</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="macau">
+                            <span><strong data-i18n="hub.macau">Macao</strong><small data-i18n="sector.macau">FSS payment</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="zhuhai">
+                            <span><strong data-i18n="hub.zhuhai">Zhuhai</strong><small data-i18n="sector.zhuhai">Cross-border work</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <p class="region-note"><span data-i18n="region.gbaContext">Hardware, manufacturing and design. Hong Kong and Macao have separate contribution systems.</span></p>
                     </div>
-                </div>
-
-                <!-- Southwest China (川渝滇) -->
-                <div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2" data-i18n="sw.h3">Southwest China</h3>
-                    <details class="hub-region-details mb-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                        <summary
-                            class="cursor-pointer flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-800 select-none">
-                            <span class="sr-only" data-i18n="regions.sr.sw">Show or hide regional context for Southwest China</span>
-                            <svg class="hub-region-chevron h-4 w-4 shrink-0 text-slate-600" viewBox="0 0 20 20"
-                                fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <span data-i18n="sw.fold_title">Special about Southwest China</span>
-                        </summary>
-                        <div
-                            class="text-sm text-slate-600 leading-relaxed px-4 pb-4 pt-0 border-t border-slate-100 space-y-2">
-                            <p data-i18n="sw.fold"><strong>Southwest</strong> here means <strong>Sichuan</strong> (<strong>Chengdu</strong>),
-                                <strong>Chongqing</strong> municipality, and <strong>Yunnan</strong> (<strong>Kunming</strong>)—the
-                                western/southwestern cluster, separate from “Central Plains” (e.g. Zhengzhou) or the
-                                Yangtze-middle inland hubs (e.g. Wuhan) above.</p>
-                        </div>
-                    </details>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-500 transition">
-                            <span
-                                class="text-[10px] font-bold badge-southwest px-2 py-1 rounded uppercase tracking-wide">Southwest</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.chengdu">Chengdu</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="sw.cd">Sichuan basin hub; high quality of life; strong BIM
-                                talent.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-500 transition">
-                            <span
-                                class="text-[10px] font-bold badge-southwest px-2 py-1 rounded uppercase tracking-wide">Southwest</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.chongqing">Chongqing</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="sw.cq">Mountain megacity; huge talent pool; inland delivery
-                                base.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-emerald-500 transition">
-                            <span
-                                class="text-[10px] font-bold badge-southwest px-2 py-1 rounded uppercase tracking-wide">Southwest</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.kunming">Kunming</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="sw.km">Yunnan gateway; mild climate; smaller AEC market than
-                                Chengdu/Chongqing.</p>
-                        </div>
+                    <div class="cities" id="region-east" hidden>
+                        <a href="#costs" class="city-row" data-city="shanghai">
+                            <span><strong data-i18n="hub.shanghai">Shanghai</strong><small data-i18n="sector.shanghai">Architecture</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="hangzhou">
+                            <span><strong data-i18n="hub.hangzhou">Hangzhou</strong><small data-i18n="sector.hangzhou">Digital design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="nanjing">
+                            <span><strong data-i18n="hub.nanjing">Nanjing</strong><small data-i18n="sector.nanjing">Civil engineering</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="hefei">
+                            <span><strong data-i18n="hub.hefei">Hefei</strong><small data-i18n="sector.hefei">Vehicle engineering</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="suzhou">
+                            <span><strong data-i18n="hub.suzhou">Suzhou</strong><small data-i18n="sector.suzhou">Industrial design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <p class="region-note"><span data-i18n="region.eastContext">Compare architecture, civil engineering and manufacturing teams across the Yangtze River Delta.</span></p>
                     </div>
-                </div>
-
-                <!-- Hainan FTP -->
-                <div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2" data-i18n="hn.h3">Hainan Free Trade
-                        Port (Island)</h3>
-                    <details
-                        class="hub-region-details hub-region-details--hainan mb-6 rounded-lg border border-cyan-200 bg-cyan-50/80">
-                        <summary
-                            class="cursor-pointer flex items-center gap-2 px-4 py-3 text-sm font-semibold text-cyan-900 select-none">
-                            <span class="sr-only" data-i18n="regions.sr.hainan">Show or hide Hainan Free Trade Port policy context</span>
-                            <svg class="hub-region-chevron h-4 w-4 shrink-0 text-cyan-800" viewBox="0 0 20 20"
-                                fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <span data-i18n="hn.fold_title">Special about Hainan</span>
-                        </summary>
-                        <div class="text-sm text-slate-700 leading-relaxed px-4 pb-4 pt-0 border-t border-cyan-100/80">
-                            <p class="mb-2" data-i18n="hn.fold_p1">The whole province operates as the <strong>Hainan Free Trade Port</strong>.
-                                Since the <strong>18 Dec 2025</strong> island-wide special customs launch, qualifying FTP entities importing from abroad generally receive <strong>zero import tariff</strong> on goods <strong>not on the taxable negative list</strong> (~74% of tariff lines at zero); VAT and consumption tax follow FTP goods-tax rules—not a blanket “zero everything” for every category. Shipments to the mainland remain subject to “second-line” rules unless substantially transformed on-island. This is aimed at tourism, modern services, high-tech, healthcare, and
-                                logistics.</p>
-                            <ul class="list-disc pl-5 space-y-1 text-slate-600">
-                                <li data-i18n="hn.fold_li1"><strong>Corporate income tax:</strong> <strong>15%</strong> for qualifying enterprises in
-                                    encouraged industries with <strong>≥60% of revenue</strong> from the encouraged main business plus substantive operations (policy extended in phases; verify end dates with counsel).</li>
-                                <li data-i18n="hn.fold_li2"><strong>Personal income tax:</strong> Eligible high-end and urgently-needed talent may
-                                    cap the effective burden at <strong>15%</strong> on qualifying Hainan-sourced income
-                                    (rules for residency and recognition apply; confirm active frameworks with counsel).</li>
-                            </ul>
-                            <p class="mt-2 text-xs text-slate-500" data-i18n="hn.fold_note">Figures below use typical employer social-insurance +
-                                housing-fund burdens for Haikou/Sanya; they do not replace tax or legal advice.</p>
-                        </div>
-                    </details>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-cyan-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-hainan px-2 py-1 rounded uppercase tracking-wide">Hainan
-                                FTP</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.haikou">Haikou</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="hn.hk">Provincial capital and main policy/admin hub. Stronger
-                                pool for corporate, infrastructure, and design roles than smaller island cities; lower
-                                typical engineering base pay than tier-1 coastal cities but improving with FTP
-                                investment. <strong>15% tax rates</strong> require encouraged-industry + substantive operations—not automatic.</p>
-                        </div>
-                        <div
-                            class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 hover:border-cyan-400 transition">
-                            <span
-                                class="text-[10px] font-bold badge-hainan px-2 py-1 rounded uppercase tracking-wide">Hainan
-                                FTP</span>
-                            <h4 class="font-bold text-lg mt-2" data-i18n="hub.sanya">Sanya</h4>
-                            <p class="text-xs text-slate-500 mt-1" data-i18n="hn.sy">Tourism and hospitality economy; higher cost of living
-                                and smaller technical labour market, so CAD/engineering packages often include a
-                                retention premium versus Haikou for comparable seniority. <strong>15% tax rates</strong> require encouraged-industry + substantive operations—not automatic.</p>
-                        </div>
+                    <div class="cities" id="region-north" hidden>
+                        <a href="#costs" class="city-row" data-city="beijing">
+                            <span><strong data-i18n="hub.beijing">Beijing</strong><small data-i18n="sector.beijing">Research &amp; design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="tianjin">
+                            <span><strong data-i18n="hub.tianjin">Tianjin</strong><small data-i18n="sector.tianjin">Port engineering</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="harbin">
+                            <span><strong data-i18n="hub.harbin">Harbin</strong><small data-i18n="sector.harbin">Industrial engineering</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="qingdao">
+                            <span><strong data-i18n="hub.qingdao">Qingdao</strong><small data-i18n="sector.qingdao">Marine engineering</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="dalian">
+                            <span><strong data-i18n="hub.dalian">Dalian</strong><small data-i18n="sector.dalian">Shipbuilding</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="zhengzhou">
+                            <span><strong data-i18n="hub.zhengzhou">Zhengzhou</strong><small data-i18n="sector.zhengzhou">Logistics</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="wuhan">
+                            <span><strong data-i18n="hub.wuhan">Wuhan</strong><small data-i18n="sector.wuhan">Infrastructure</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="changsha">
+                            <span><strong data-i18n="hub.changsha">Changsha</strong><small data-i18n="sector.changsha">Engineering machinery</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="xian">
+                            <span><strong data-i18n="hub.xian">Xi’an</strong><small data-i18n="sector.xian">Aerospace</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <p class="region-note"><span data-i18n="region.northContext">Compare coastal and inland locations. Check how a lease allocates heating, cooling and shared facilities.</span></p>
                     </div>
+                    <div class="cities" id="region-sw" hidden>
+                        <a href="#costs" class="city-row" data-city="chengdu">
+                            <span><strong data-i18n="hub.chengdu">Chengdu</strong><small data-i18n="sector.chengdu">BIM coordination</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="chongqing">
+                            <span><strong data-i18n="hub.chongqing">Chongqing</strong><small data-i18n="sector.chongqing">Urban infrastructure</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="kunming">
+                            <span><strong data-i18n="hub.kunming">Kunming</strong><small data-i18n="sector.kunming">Regional design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <p class="region-note"><span data-i18n="region.swContext">Chengdu, Chongqing and Kunming use the same comparison basis for CAD and BIM work.</span></p>
+                    </div>
+                    <div class="cities" id="region-hn" hidden>
+                        <a href="#costs" class="city-row" data-city="haikou">
+                            <span><strong data-i18n="hub.haikou">Haikou</strong><small data-i18n="sector.haikou">Infrastructure</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <a href="#costs" class="city-row" data-city="sanya">
+                            <span><strong data-i18n="hub.sanya">Sanya</strong><small data-i18n="sector.sanya">Hospitality design</small></span>
+                            <span data-pay="junior">…</span><span data-pay="senior">…</span><span data-pay="rent">…</span><span aria-hidden="true">↘</span>
+                        </a>
+                        <p class="region-note"><span data-i18n="region.hnContext">The budget excludes Hainan tax relief. Check the eligibility rules for companies and individuals separately.</span> <a data-i18n="region.tax" href="#hainan">Hainan rules ↗</a></p>
+                    </div>
+                    <p data-i18n="region.note" class="caption">CNY per person per year · 2024–25 pay · Mostly Q3–Q4 2024 rents for 10 m² per seat.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Financial Dashboard -->
-        <section id="costs" class="mb-20 bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
-            <div class="mb-8 border-b border-slate-100 pb-6">
-                <h2 class="text-3xl font-bold text-slate-800 mb-4" data-i18n="costs.h2">Annual Financial Modeling Dashboard</h2>
-                <p class="text-slate-600 text-lg" data-i18n="costs.intro">
-                    This interactive dashboard calculates the <strong>Annual Total Cost of Employment</strong>. It
-                    automatically multiplies base salaries by 12 and calculates the localized employer statutory
-                    contributions (5 Insurances & 1 Fund / MPF) for all 24 cities. Base salaries follow 2024–2025 hiring
-                    surveys (e.g. Liepin, 51job, i人事); office rent uses citywide Grade A/B effective averages from CIH,
-                    JLL, Savills, Knight Frank, Colliers (mostly Q3–Q4 2024), with utilities scaled for climate/heating.
-                    All figures remain planning estimates, not quotes. <strong>Currency rule:</strong> City and overhead inputs are stored in <strong>RMB</strong>; when you pick <strong>USD</strong>, the chart divides by USD/CNY (live when the feed loads, otherwise a offline fallback of 6.67)—never the other way around. Optionally add
-                    <strong>modeled overhead per employee</strong>—rent, workspace kit, utilities, and AEC software
-                    (see methodology below). <strong>Click any city's bar</strong> for the micro breakdown.
-                    For setup context, see <a href="#process"
-                        class="text-emerald-600 font-semibold underline underline-offset-2">Setup Steps 8–9</a>.
-                </p>
-                <p id="overhead-method" class="text-slate-500 text-sm mt-3 leading-relaxed hidden" data-i18n="costs.overhead_method">
-                    <strong>Overhead model (per employee-year, illustrative):</strong>
-                    <strong>Rent</strong>—Grade A/B effective average (RMB/m²/mo) × ~10 m² × 12 per headcount (assumes one desk per employee; shared offices scale down in practice), aligned to published
-                    market indices; SARs use prime-office RMB equivalents.
-                    <strong>Hardware &amp; furniture</strong>—engineering-class workstation (incl. RAM/GPU for BIM),
-                    dual monitors, desk/chair amortized over ~3 years (~¥13.8k/year).
-                    <strong>Utilities &amp; facilities</strong>—allocated share of electricity, district heating/cooling
-                    or HVAC, gas where used, and common-area cleaning (varies by city climate).
-                    <strong>Software</strong>—Autodesk <em>AEC Collection</em> annual subscription (Revit, AutoCAD,
-                    etc.; public US list pricing ~USD 3,560–3,795/user/year in 2025–2026) plus
-                    <em>Rhino</em> commercial seat (perpetual USD ~995; modeled as ~3-year amortization + maintenance
-                    allowance); USD prices are translated to RMB using the same USD/CNY rate as the chart (live when the feed loads, otherwise a offline fallback of 6.67). Software seat-year modeled at <strong>~¥29k–30k</strong> (list-price derivation ~¥29.7k; small buffer for reseller/regional variance). Reseller, regional, and negotiated license terms differ—treat as
-                    order-of-magnitude.
-                </p>
+        <section id="costs">
+            <div class="section-head">
+                <h2><span class="num">04</span><span data-i18n="heading.04">Annual hiring budget</span></h2>
+                <p data-i18n="intro.04">Start with 2024–25 planning figures or enter your own mainland pay and contribution assumptions.</p>
             </div>
-
-            <div class="flex flex-wrap justify-start items-center mb-10 gap-6 bg-slate-50 p-4 rounded-lg">
-                <div class="flex flex-wrap gap-6 w-full md:w-auto items-end">
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" data-i18n="dash.role">Role</label>
-                        <div class="flex space-x-1 bg-slate-200 p-1 rounded-lg">
-                            <button id="btn-junior"
-                                class="px-4 py-2 text-sm rounded-md bg-white shadow-sm font-semibold text-slate-800 transition" data-i18n="dash.junior">Junior
-                                CAD</button>
-                            <button id="btn-senior"
-                                class="px-4 py-2 text-sm rounded-md text-slate-600 hover:text-slate-800 transition" data-i18n="dash.senior">Senior
-                                Modeler</button>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5 mb-2">
-                            <label
-                                class="text-xs font-bold text-slate-500 uppercase tracking-wider" data-i18n="dash.currency">Currency</label>
-                            <span id="fx-status-chip" class="fx-status-chip fx-pending" aria-live="polite"></span>
-                            <button type="button" id="fx-info-trigger" class="fx-info-trigger fx-pending"
-                                aria-describedby="fx-info-tooltip" aria-label="Exchange rate details">
-                                <svg class="fx-info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0-9H7v2h1V6zm0 4H7v2h1v-2z" clip-rule="evenodd" />
-                                </svg>
-                                <span id="fx-info-tooltip" class="fx-info-tooltip" role="tooltip" aria-live="polite"></span>
-                            </button>
-                        </div>
-                        <div class="flex space-x-1 bg-slate-200 p-1 rounded-lg">
-                            <button id="btn-usd"
-                                class="px-4 py-2 text-sm rounded-md bg-white shadow-sm font-semibold text-slate-800 transition" data-i18n="dash.usd">USD
-                                ($)</button>
-                            <button id="btn-rmb"
-                                class="px-4 py-2 text-sm rounded-md text-slate-600 hover:text-slate-800 transition" data-i18n="dash.rmb">RMB
-                                (¥)</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label
-                            class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" for="headcount-input" data-i18n="dash.headcount">Headcount</label>
-                        <input type="number" id="headcount-input" value="1" min="1" step="1" aria-describedby="headcount-status"
-                            class="px-4 py-2 text-sm rounded-md border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-24">
-                        <p id="headcount-status" class="text-xs text-slate-500" role="status"></p>
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" for="city-nav-select" data-i18n="dash.city_select">City focus</label>
-                        <select id="city-nav-select"
-                            class="px-3 py-2 text-sm rounded-md border border-slate-300 font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 min-w-[10rem]"
-                            aria-label="Highlight a city in the chart"></select>
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" data-i18n="dash.overhead">Overhead
-                            (per employee)</label>
-                        <div class="flex space-x-1 bg-slate-200 p-1 rounded-lg">
-                            <button id="btn-overhead-exclude" type="button"
-                                class="px-3 py-2 text-sm rounded-md bg-white shadow-sm font-semibold text-slate-800 transition" data-i18n="dash.exclude">Exclude</button>
-                            <button id="btn-overhead-include" type="button"
-                                class="px-3 py-2 text-sm rounded-md text-slate-600 hover:text-slate-800 transition" data-i18n="dash.include">Include</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block" data-i18n="dash.international">Global cities</label>
-                        <div class="flex space-x-1 bg-slate-200 p-1 rounded-lg">
-                            <button id="btn-international-hide" type="button"
-                                class="px-3 py-2 text-sm rounded-md bg-white shadow-sm font-semibold text-slate-800 transition" data-i18n="dash.international_hide">China only</button>
-                            <button id="btn-international-show" type="button"
-                                class="px-3 py-2 text-sm rounded-md text-slate-600 hover:text-slate-800 transition" data-i18n="dash.international_show">Include global</button>
-                        </div>
-                    </div>
+            <div class="budget-bar">
+                <div>
+                    <p data-i18n="cost.basis" class="eyebrow">Team total per year</p>
+                    <div id="estimate" role="status" aria-atomic="true"><span id="estimate-place"></span><strong id="estimate-total"></strong></div>
+                </div>
+                <div class="estimate-parts">
+                    <div><p data-i18n="estimate.salary">Base pay</p><strong id="estimate-salary"></strong></div>
+                    <div><p data-i18n="estimate.employer">Employer payments</p><strong id="estimate-employer"></strong></div>
+                    <div><p data-i18n="estimate.office">Office &amp; tools</p><strong id="estimate-office"></strong></div>
                 </div>
             </div>
-
-            <div id="international-alert" class="hidden mb-8 bg-sky-50 border-l-4 border-sky-500 p-4 rounded">
-                <div class="flex">
-                    <div class="flex-shrink-0">
-                        <span class="text-sky-500 text-xl" aria-hidden="true">&#8505;</span>
+            <div class="budget-controls">
+                    <div>
+                        <label data-i18n="dash.city_select" for="city-nav-select">City focus</label>
+                        <select id="city-nav-select"></select>
                     </div>
-                    <div class="ml-3">
-                        <h3 class="text-sm font-medium text-sky-800" data-i18n="dash.intl_title">International benchmark notice</h3>
-                        <div class="mt-2 text-sm text-sky-700">
-                            <p data-i18n="dash.intl_body">You have selected a global city outside Greater China. Salaries and local occupancy are modeled in <strong>USD</strong> and converted to RMB for comparison using the same USD/CNY rate as the chart. Employer statutory loads are planning percentages—not mainland social insurance.</p>
+                    <fieldset>
+                        <legend data-i18n="dash.role">Role</legend>
+                        <div class="switch">
+                            <button data-i18n="dash.junior" id="btn-junior" type="button" aria-pressed="true">Junior CAD</button>
+                            <button data-i18n="dash.senior" id="btn-senior" type="button" aria-pressed="false">Senior BIM</button>
                         </div>
+                    </fieldset>
+                    <div>
+                        <label data-i18n="dash.headcount" for="headcount-input">Headcount</label>
+                        <input type="number" id="headcount-input" value="1" min="1" step="1" aria-describedby="headcount-status" inputmode="numeric">
                     </div>
+                    <fieldset>
+                        <legend data-i18n="dash.overhead">Office &amp; tools</legend>
+                        <div class="switch">
+                            <button data-i18n="dash.overhead-exclude" id="btn-overhead-exclude" type="button" aria-pressed="true">Exclude</button>
+                            <button data-i18n="dash.overhead-include" id="btn-overhead-include" type="button" aria-pressed="false">Include</button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-i18n="dash.international">Cities</legend>
+                        <div class="switch">
+                            <button data-i18n="dash.international-hide" id="btn-international-hide" type="button" aria-pressed="true">China</button>
+                            <button data-i18n="dash.international-show" id="btn-international-show" type="button" aria-pressed="false">Global</button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-i18n="dash.currency">Currency</legend>
+                        <div class="switch">
+                            <button data-i18n="dash.usd" id="btn-usd" type="button" aria-pressed="true">USD</button>
+                            <button data-i18n="dash.rmb" id="btn-rmb" type="button" aria-pressed="false">CNY</button>
+                        </div>
+                    </fieldset>
+            </div>
+            <p id="headcount-status" role="status"></p>
+            <div class="budget-meta">
+                <div>
+                    <span data-i18n="cost.assume">Historical model · Includes illustrative contributions. Taxes and formation costs excluded.</span>
+                    <a data-i18n="cost.method" href="#assumptions">Assumptions ↘</a>
+                </div>
+                <div class="fx-wrap">
+                    <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>
+                    <span id="fx-status-chip" aria-live="polite"></span>
+                    <button type="button" id="fx-info-trigger" aria-describedby="fx-info-tooltip" aria-controls="fx-info-tooltip" aria-expanded="false" aria-label="Exchange rate details">i</button>
+                    <span id="fx-info-tooltip" role="note" hidden></span>
                 </div>
             </div>
-
-            <div id="sar-alert" class="hidden mb-8 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
-                <div class="flex">
-                    <div class="flex-shrink-0">
-                        <span class="text-amber-500 text-xl" aria-hidden="true">&#9888;</span>
+            <details id="quote-panel">
+                <summary><span data-i18n="quote.title">Use a local quote</span> <span id="quote-current"></span></summary>
+                <p data-i18n="quote.text">Adjust the selected mainland city and role. The rate is your total contribution estimate relative to annual base pay. Changes last until this page reloads.</p>
+                <form id="quote-form" autocomplete="off">
+                    <div>
+                        <label data-i18n="quote.salary" for="quote-pay">Annual base per person (CNY)</label>
+                        <input type="number" id="quote-pay" step="1" min="1" max="100000000" required inputmode="numeric">
                     </div>
-                    <div class="ml-3">
-                        <h3 class="text-sm font-medium text-amber-800" data-i18n="dash.sar_title">SAR Legal Structure Notice</h3>
-                        <div class="mt-2 text-sm text-amber-700">
-                            <p data-i18n="dash.sar_body">You have selected a Special Administrative Region. Base salaries are generally higher, but employer statutory payroll uses <strong>MPF</strong> (HK, capped) or flat <strong>FSS</strong> (MO)—not mainland 五险一金. <strong>An SAR company cannot hire mainland-based staff or issue mainland VAT fapiao (数电票)</strong>; use a mainland WFOE/JV for onshore payroll and invoicing. Chart values are RMB/USD equivalents for comparison only.</p>
-                        </div>
+                    <div>
+                        <label data-i18n="quote.rate" for="quote-rate">Employer payments (%)</label>
+                        <input type="number" id="quote-rate" step="0.01" min="0" max="100" required inputmode="decimal">
                     </div>
-                </div>
+                    <button data-i18n="quote.apply" type="submit">Apply</button>
+                    <button data-i18n="quote.reset" type="button" id="quote-reset">Restore baseline</button>
+                </form>
+            </details>
+            <p data-i18n="cost.overhead" class="notice hidden" id="overhead-method">Office costs include 10 m² per seat, local utility assumptions and annual allowances of ¥13,800 for equipment and ¥29,000 for software per person.</p>
+            <p data-i18n="cost.global" class="notice hidden" id="international-alert">International pay, rent and utilities start in USD. Local payroll charges are illustrative.</p>
+            <div id="sar-alert" class="notice hidden">
+                <span data-i18n="cost.sar">For covered employees this model uses only Hong Kong MPF or Macao FSS. Other obligations may apply.</span>
+                <div class="sources"><a data-i18n="source.mpf" href="https://www.mpfa.org.hk/en/MPF-system/mandatory-contributions/employees" target="_blank" rel="noopener noreferrer">MPFA</a>
+                        <a data-i18n="source.fss" href="https://www.fss.gov.mo/zh-hant/social/social-mandatory" target="_blank" rel="noopener noreferrer">Macao FSS</a></div>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-
-                <!-- Master Chart (Horizontal Bar for readability) -->
-                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 w-full">
-                    <p class="text-xs text-slate-500 mb-4 leading-relaxed border-l-2 border-amber-300 pl-3" data-i18n="dash.macro_disclaimer">Cross-city bars compare <strong>modeled annual employment cost</strong> using planning assumptions—mainland cities use illustrative 五险一金-style loads; Hong Kong/Macau use MPF/FSS (not mainland social insurance). SAR and international bars are <strong>not</strong> substitutes for a mainland entity when you need onshore staff or mainland fapiao.</p>
-                    <h3 class="text-xl font-bold text-center mb-2 text-slate-800"><span data-i18n="dash.macro_prefix">Annual Macro Comparison:</span> <span
-                            id="macro-title-role" class="text-emerald-600">Junior CAD</span></h3>
-                    <p class="text-xs text-center text-slate-500 mb-6"><span id="macro-cost-label">Total Annual Cost
-                            (Base + Contributions)</span> <span data-i18n="dash.macro_connector">for</span>
-                        <span id="hc-display">1</span> <span data-i18n="dash.macro_emp_suffix">employee(s).</span></p>
-                    <div class="chart-container-tall">
-                        <canvas id="barChartAllCities"></canvas>
-                    </div>
-                    <div id="macro-data-fallback" class="hidden mt-4"></div>
+            <div class="charts">
+                <div class="city-view">
+                    <h3><span data-i18n="chart.detail">Breakdown</span> <span id="micro-title-city"></span></h3>
+                    <p class="caption"><span id="micro-breakdown-label"></span> <span id="micro-contrib-pct-wrap">(<span id="micro-contrib-pct"></span>)</span></p>
+                    <div class="chart-container"><canvas id="doughnutCityDetail" aria-hidden="true"></canvas></div>
+                    <div id="micro-detail-list"></div>
+                    <p id="micro-desc-text" class="caption"></p>
                 </div>
-
-                <!-- Detail Chart (Doughnut) -->
-                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 sticky top-24">
-                    <h3 class="text-xl font-bold text-center mb-2 text-slate-800"><span data-i18n="dash.micro_prefix">Annual Micro Breakdown:</span> <span
-                            id="micro-title-city" class="text-emerald-600">Shanghai</span></h3>
-                    <p class="text-xs text-center text-slate-500 mb-6"><span id="micro-breakdown-label">Annual base vs.
-                            modeled employer contributions</span> <span id="micro-contrib-pct-wrap">(<span
-                                id="micro-contrib-pct"></span>)</span></p>
-                    <div class="chart-container">
-                        <canvas id="doughnutCityDetail"></canvas>
-                    </div>
-
-                    <!-- New Itemized Breakdown List -->
-                    <div id="micro-detail-list" class="mt-6 bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
-                        <!-- Content injected by JavaScript -->
-                    </div>
-
-                    <div class="mt-6 text-sm text-slate-600 bg-white p-4 rounded border border-slate-200">
-                        <p id="micro-desc-text"><strong>Mainland planning assumptions:</strong> Every mainland city uses the same illustrative split: pension 16%, medical 9%, unemployment 0.5%, and work injury 0.5%. Housing fund is the remainder of the city’s modeled total contribution rate. These are not verified current local rates; contribution-base floors/caps and policy variations are not implemented.</p>
-                    </div>
+                <div class="cities-view">
+                    <h3><span data-i18n="chart.compare">Compare cities</span> <span id="macro-title-role"></span></h3>
+                    <p class="caption"><span id="macro-cost-label"></span> · <span id="hc-display"></span> <span data-i18n="dash.macro_emp_suffix">staff</span></p>
+                    <div class="chart-container-tall"><canvas id="barChartAllCities" aria-hidden="true"></canvas></div>
+                    <div id="macro-data-fallback" class="hidden"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Methodology & disclosure (folded; non-load-bearing for first-paint) -->
-        <section id="methodology" class="mb-20">
-            <details class="rounded-xl border border-slate-200 bg-slate-50/60 group">
-                <summary class="cursor-pointer flex items-center gap-2 px-5 py-4 text-base font-semibold text-slate-800 select-none">
-                    <svg class="h-4 w-4 shrink-0 text-slate-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                    <span data-i18n="method.h2">Methodology, sources &amp; disclosure</span>
-                </summary>
-                <div class="px-5 pb-6 pt-0 border-t border-slate-200 space-y-4 text-sm text-slate-600 leading-relaxed">
+        <section id="methodology">
+            <details id="assumptions">
+                <summary data-i18n="method.title">Cost assumptions &amp; sources</summary>
+                <div class="method-grid">
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-2" data-i18n="method.sources_h">Data sources</h3>
-                        <p data-i18n="method.sources_body">Base salaries follow <strong>2024–2025</strong> hiring surveys (Liepin, 51job, i人事); office rent uses citywide Grade A/B effective averages from <strong>CIH, JLL, Savills, Knight Frank, Colliers</strong> (mostly Q3–Q4 2024), with utilities scaled for climate/heating. Software pricing uses Autodesk AEC Collection public US list (~USD 3,560–3,795/user/year, 2025–2026) and Rhino commercial (~USD 995 perpetual). All figures are <strong>planning estimates, not quotes</strong>.</p>
+                        <h3 data-i18n="method.0">Inputs</h3>
+                        <p data-i18n="method.0Text">The original study used salary references from Liepin, 51job and iHR (2024–25) and office reports from CIH, JLL, Savills, Knight Frank and Colliers (mostly Q3–Q4 2024). The figures are planning assumptions. Exact samples by city and current quotes are unavailable.</p>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-2" data-i18n="method.modeling_h">Modeling rule</h3>
-                        <p data-i18n="method.modeling_body">Salaries, rent, contributions, and overhead are stored <strong>RMB-first</strong>; USD display always divides RMB totals by USD/CNY (live feed when available, otherwise a <strong>offline fallback rate of 6.67</strong>). Hong Kong and Macau figures are stored as <strong>pre-converted RMB planning equivalents</strong> (reviewed Q4 2024)—HK MPF is capped at HKD 1,500/month employer; Macau FSS employer share is a flat MOP 60/month.</p>
+                        <h3 data-i18n="method.1">Company setup</h3>
+                        <p data-i18n="method.1Text">Mainland service ranges are earlier budget examples. A zero means no separate charge in that example. Confirm agent scope, translation, address, bank and recurring charges locally. Capital contributions finance operations and are excluded from the expense total.</p>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-2" data-i18n="method.timestamp_h">Last reviewed</h3>
-                        <p data-i18n="method.timestamp_body"><strong>Data as of 2024 Q4</strong>; last reviewed <strong>2026-04</strong>. Regulatory references (e.g. PRC Company Law revised 1 Jul 2024) are noted inline at the relevant step.</p>
+                        <h3 data-i18n="method.2">Payroll</h3>
+                        <p data-i18n="method.2Text">Annual base assumes twelve months. Mainland contribution percentages are simplified estimates without local contribution floors or caps. The housing fund line is a balancing item. Your custom rate replaces the entire split. Bonuses, severance and recruiting fees are outside the model.</p>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-2" data-i18n="method.ai_h">AI assistance</h3>
-                        <p data-i18n="method.ai_body">This page was compiled with <strong>AI assistance (Gemini 3.1 Pro, April 2026)</strong> from the public sources listed above and reviewed by the author. Treat as a starting outline, not as authoritative legal or tax advice.</p>
+                        <h3 data-i18n="method.3">Office costs</h3>
+                        <p data-i18n="method.3Text">Rent is monthly rent per square metre × 10 m² × 12 per person. Utilities are an allocation. Equipment includes workstation and furniture over about three years. Software uses a fixed CNY budget for AEC Collection and Rhino.</p>
+                    </div>
+                    <div>
+                        <h3 data-i18n="method.4">Currency</h3>
+                        <p data-i18n="method.4Text">Mainland and SAR inputs use CNY. For ordinary covered employees the illustration uses 5% MPF up to HK$1,500 a month at ¥0.93/HK$ or MOP 60 a month at ¥0.89/MOP. International inputs start in USD. The display uses the fetched USD/CNY reference or 6.67 offline. Display totals sum rounded components.</p>
+                        <div class="sources"><a data-i18n="source.mpf" href="https://www.mpfa.org.hk/en/MPF-system/mandatory-contributions/employees" target="_blank" rel="noopener noreferrer">MPFA</a>
+                        <a data-i18n="source.fss" href="https://www.fss.gov.mo/zh-hant/social/social-mandatory" target="_blank" rel="noopener noreferrer">Macao FSS</a></div>
+                    </div>
+                    <div>
+                        <h3 data-i18n="method.5">Review</h3>
+                        <p data-i18n="method.5Text">Registration and tax references were checked on 30 December 2026. This did not refresh the historical salary, rent or agent estimates. The original guide used Gemini 3.1 Pro in April 2026. This revision also used AI assistance.</p>
                     </div>
                 </div>
             </details>
         </section>
-
     </main>
 
-    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm border-t border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 space-y-3">
-            <p class="text-slate-300 font-semibold" data-i18n="footer.rights">&copy; 2026 CuriousArc LLC. All rights reserved.</p>
-            <p class="text-slate-500 italic text-xs leading-relaxed" data-i18n="footer.disclaimer">
-                Disclaimer: The information provided in this portal is for educational and strategic planning purposes only. We make no promises or guarantees regarding its absolute accuracy, completeness, or current validity. CuriousArc assumes no liability for any business, legal, or financial decisions made based on this content. Always consult with certified local legal counsel and accounting professionals before any operations.
-            </p>
-        </div>
+    <footer class="wrap">
+        <p>© 2026 CuriousArc LLC.</p>
+        <p data-i18n="footer.note">For general planning only. Verify local requirements with the relevant authorities and qualified legal and tax advisers.</p>
     </footer>
 
-    <script src="assets/js/steps-render.js?v=5fe0b0121907"></script>
-    <script src="assets/js/i18n-china-business.js?v=05cfb1933060"></script>
-    <script src="assets/js/china-business.js?v=fed8480ef98b"></script>
+    <script src="assets/js/i18n-china-business.js?v=7bfb84a88492"></script>
+    <script src="assets/js/steps-render.js?v=358329847939"></script>
+    <script src="assets/js/china-business.js?v=30eefa9f32e0"></script>
 </body>
 
 </html>

@@ -2,219 +2,423 @@
   {
     "id": "s01",
     "num": 1,
-    "title_html": "Draft a company name using the pattern <em>[City] + [Brand] + [Industry] + Co., Ltd.</em>",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "The legal format is strict—e.g. Shanghai Acme CAD Design Co., Ltd.",
-        "Final name approval is part of filing; your agent can pre-check availability."
-      ]
+    "title": {
+      "en": "Check the business scope and draft a name",
+      "zh": "核对经营范围，拟定公司名称"
     },
-    "money_key": "s01"
+    "detail": {
+      "en": "Check both national access lists before a lease or service contract. A CAD support team and an engineering practice signing regulated design work may have different licensing requirements. A common name format combines locality, trade name, activity and company form.",
+      "zh": "签约前先核对两份准入清单。提供 CAD 制图和以本公司名义承接受监管的工程设计，所需资质可能不同。名称一般由行政区划、字号、行业和组织形式组成。"
+    },
+    "sources": [
+      "access",
+      "market",
+      "license"
+    ],
+    "fee": {
+      "en": "Name check",
+      "zh": "名称自查",
+      "low": 0
+    }
   },
   {
     "id": "s02",
     "num": 2,
-    "title_html": "Secure a <strong>business-eligible</strong> registered address (commercial or approved mixed-use)—pure residential addresses are usually rejected.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "AMR requires an address that permits business registration with proper lease/ownership proof. Many cities accept approved <strong>mixed commercial-residential (商住/商办)</strong> properties or compliant centralized registration addresses—verify with AMR before you sign."
+    "title": {
+      "en": "Confirm the address can be registered",
+      "zh": "确认住所能否登记"
     },
-    "money_key": "s02"
+    "detail": {
+      "en": "Check permitted use with the local registration office. Rules for shared offices, residential conversions and registered addresses in business parks vary by location and activity.",
+      "zh": "向属地登记机关核实用途。共享办公、住宅改作经营场所和园区集中登记的条件，随地区及业务变化。"
+    },
+    "sources": [
+      "forms",
+      "reg"
+    ],
+    "fee": {
+      "en": "Site review",
+      "zh": "选址自查",
+      "low": 0
+    }
   },
   {
     "id": "s03",
     "num": 3,
-    "title_html": "Get the landlord’s red Property Ownership Certificate (or equivalent) for the filing.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Without this document, the AMR typically rejects the application."
+    "title": {
+      "en": "Collect proof of the right to use the premises",
+      "zh": "准备住所使用证明"
     },
-    "money_key": "s03"
+    "detail": {
+      "en": "Check which ownership, tenancy or other evidence the local office accepts. Some registration systems can verify property records directly.",
+      "zh": "按所在地清单准备产权、租赁或其他使用证明。登记系统可直接核验的材料按当地要求办理。"
+    },
+    "sources": [
+      "forms",
+      "reg"
+    ],
+    "fee": {
+      "en": "Document check",
+      "zh": "材料自查",
+      "low": 0
+    }
   },
   {
     "id": "s04",
     "num": 4,
-    "title_html": "Sign the commercial lease (deposits often paid personally or by your offshore parent).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "The tenant may not exist on paper yet; after incorporation and chops, the WFOE may reimburse allowable pre-establishment costs—confirm with your agent and accountant."
+    "title": {
+      "en": "Agree the lease, deposit and payer",
+      "zh": "约定租约、押金和付款人"
     },
-    "money_key": "s04"
+    "detail": {
+      "en": "Separate the refundable deposit from rent. If a founder or parent pays before incorporation, document the payer, invoices and agreed reimbursement terms. The example combines the first rent and deposit for a small office.",
+      "zh": "区分可退押金和租金。股东或母公司先行支付时，保留付款凭证和票据，约定费用承担。右侧示例含小型办公室首期租金和押金。"
+    },
+    "sources": [],
+    "fee": {
+      "en": "Rent and deposit",
+      "zh": "首期租金与押金",
+      "low": 30000,
+      "high": 250000
+    }
   },
   {
     "id": "s05",
     "num": 5,
-    "title_html": "Retain a <strong>corporate services firm</strong> (WFOE registration agent) with a written scope—AMR filing, chops, and optional bank / bookkeeping support.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "<strong>Before you sign</strong>, map your planned CAD/design activity against the <strong>2024 FI negative list</strong> and sector licensing rules (see step 8)—construction engineering design often differs from general technical consulting.",
-        "Chinese law does not universally <strong>require</strong> a foreign founder to use an agent, but AMR online portals, templates, and local practice are almost entirely in Chinese—<strong>most overseas investors hire</strong> a firm to draft articles, run the AMR package, and coordinate chops and bank KYC.",
-        "Compare quotes before you finalize notarized / apostille packs: “incorporation only” vs. full-service (bank onboarding, bookkeeping, annual compliance). Tier‑1 cities often sit at the high end of quoted bands.",
-        "Government AMR filing charges are usually modest; the main cash outlay here is <strong>professional service fees</strong>."
-      ]
+    "title": {
+      "en": "Compare self-filing and an agent’s scope",
+      "zh": "比较自行办理与代理服务"
     },
-    "money_key": "s05"
+    "detail": {
+      "en": "Request separate quotes for registration, bank support, seals and bookkeeping. Earlier examples ranged from ¥5,000–16,000 for filing alone to ¥35,000–100,000 or more for a package. The displayed band covers a standard service example.",
+      "zh": "询价时分别列出登记、银行协助、印章和记账。历史示例中，仅递交为 5,000 至 16,000 元，组合服务为 35,000 至 100,000 元或以上。表内为普通服务情景。"
+    },
+    "sources": [
+      "forms",
+      "fee"
+    ],
+    "fee": {
+      "en": "Optional agent",
+      "zh": "可选代理",
+      "low": 12000,
+      "high": 40000
+    }
   },
   {
     "id": "s06",
     "num": 6,
-    "title_html": "Notarize your passport or parent-company documents with a notary in your home country (e.g. a U.S. Notary Public is typical for U.S. passport holders).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Individual investor = passport; corporate parent = entity docs—your agent will list exactly what is needed."
+    "title": {
+      "en": "Identify the investor and document type",
+      "zh": "区分自然人和公司股东材料"
     },
-    "money_key": "s06"
+    "detail": {
+      "en": "An individual provides identity evidence. A corporate investor provides proof of legal status and authority to sign. Check the 2026 filing list and available identity checks before ordering notarization.",
+      "zh": "自然人准备身份证明，公司股东准备主体资格及签字授权文件。先查 2026 年登记材料规范和身份核验方式，再确认是否需要公证。"
+    },
+    "sources": [
+      "forms"
+    ],
+    "fee": {
+      "en": "Notary, if required",
+      "zh": "公证材料包，按需",
+      "low": 70,
+      "high": 1050
+    }
   },
   {
     "id": "s07",
     "num": 7,
-    "title_html": "Obtain an Apostille from your country’s designated Hague authority (e.g. a U.S. state Secretary of State for documents originating in the United States).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "For <strong>Hague Convention member states</strong>, notarization + apostille replaces PRC embassy legalization (in force for China since 2023-11-07). <strong>Non-Hague countries</strong> still need consular legalization. Provide <strong>certified Chinese translations</strong> of foreign documents—confirm the local AMR checklist."
+    "title": {
+      "en": "Check apostille, legalization and translation",
+      "zh": "核对附加证明书、认证和译文"
     },
-    "money_key": "s07"
+    "detail": {
+      "en": "For covered public documents exchanged between jurisdictions where the Apostille Convention applies, an apostille generally replaces consular legalization. Other treaties and exemptions may apply. Check the issuing authority and local translation requirements.",
+      "zh": "对公约在双方之间生效且属于适用范围的公文书，附加证明书通常可替代领事认证。另有条约或豁免时按相应规定办理。核对签发机构和中文译件要求。"
+    },
+    "sources": [
+      "apo",
+      "forms"
+    ],
+    "fee": {
+      "en": "Per document, if needed",
+      "zh": "每份，按需",
+      "low": 70,
+      "high": 350
+    }
   },
   {
     "id": "s08",
     "num": 8,
-    "title_html": "Set registered capital and pay-in schedule in the articles—<strong>do not wire equity yet</strong>.",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Registered capital (注册资本) is the subscribed total on the license; it is not the same as annual rent or payroll.",
-        "Under PRC Company Law (revised 1 Jul 2024), full pay-in within <strong>five years</strong> of establishment unless transition rules apply for older companies.",
-        "Before filing: confirm your planned activity against the <strong>2024 foreign-investment negative list</strong> and <strong>market-access negative list</strong>; draft business scope with “（须经批准后方可经营）” where permits apply. <strong>Construction engineering design</strong> is separately regulated and often requires Sino-foreign cooperative design—distinct from general CAD/consulting.",
-        "Choose amount using: minimum viable for your sector, business plan, license minimums, banking credibility, and repatriation plans—align with your accountant.",
-        "Employer social insurance + housing fund is separate from this line—see step 9 and the dashboard."
-      ]
+    "title": {
+      "en": "Record each shareholder’s contribution date",
+      "zh": "将股东出资日期写进章程"
     },
-    "money_key": "s08"
+    "detail": {
+      "en": "For new mainland LLCs, subscribed capital is generally due within five years of formation. Sector-specific rules and earlier deadlines in the articles matter. Existing companies have a separate transition rule below.",
+      "zh": "内地新设有限公司通常应自成立之日起五年内缴足认缴出资。章程约定更早期限或行业另有规定时需一并遵守。存量公司的过渡规则见下方。"
+    },
+    "sources": [
+      "law",
+      "transition"
+    ],
+    "fee": {
+      "en": "Equity commitment",
+      "zh": "股东出资额另列"
+    }
   },
   {
     "id": "s09",
     "num": 9,
-    "title_html": "Model a 12-month budget: rent, agents, payroll, and statutory “five insurances + fund.”",
-    "detail": {
-      "kind": "list",
-      "items_html": [
-        "Pre-WFOE costs (lease, travel) often come from personal or parent funds; reimbursement after setup may be possible—confirm with your agent.",
-        "Payroll + statutory is usually the largest variable for a CAD shop—use the <a href=\"#costs\" class=\"text-emerald-600 font-semibold underline\">dashboard</a>.",
-        "Assume onshore operating cash in China after capital injection (steps 17–18) and revenue."
-      ]
+    "title": {
+      "en": "Separate funding from operating expenses",
+      "zh": "分开计算出资和经营支出"
     },
-    "money_key": "s09"
+    "detail": {
+      "en": "Prepare a twelve-month cash plan for rent, payroll, employer payments, equipment and outsourced services. Registered capital is a funding commitment. Adding it to the expenses it pays for would double-count cash.",
+      "zh": "按十二个月列出租金、工资、雇主缴费、设备和外包费用。注册资本是资金来源，和使用这笔资金支付的开销相加会重复计算。"
+    },
+    "sources": [],
+    "fee": {
+      "en": "Optional budget review",
+      "zh": "可选财务测算",
+      "low": 1400,
+      "high": 14000
+    }
   },
   {
     "id": "s10",
     "num": 10,
-    "title_html": "Appoint legal representative, director(s), and (if used) supervisor—<strong>supervisor must be separate from legal rep/director</strong>.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Legal representative and sole director are commonly the <strong>same person</strong>. If you retain a supervisor, they cannot also be legal representative or director. Under the 2024 Company Law, many small single-shareholder WFOEs may <strong>omit a supervisor</strong> by unanimous shareholder consent or use a <strong>board audit committee</strong> instead—confirm local AMR forms."
+    "title": {
+      "en": "Appoint officers and a registration contact",
+      "zh": "确定公司治理人员与登记联络员"
     },
-    "money_key": "s10"
+    "detail": {
+      "en": "The legal representative is a director or manager who carries out company affairs. For a small LLC or one with few shareholders, unanimous consent can dispense with a supervisor. Check the audit committee option and file contact details.",
+      "zh": "法定代表人由代表公司执行公司事务的董事或经理担任。规模较小或股东人数较少的有限公司，经全体股东一致同意可不设监事。也可核对董事会审计委员会方案，备案登记联络员。"
+    },
+    "sources": [
+      "law",
+      "rules"
+    ],
+    "fee": {
+      "en": "Internal appointments",
+      "zh": "内部任职",
+      "low": 0
+    }
   },
   {
     "id": "s11",
     "num": 11,
-    "title_html": "File the incorporation package with the AMR (lease + apostille + articles).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Submit to the local Administration for Market Regulation (AMR): lease, apostilled identity/parent docs, articles (capital, pay-in schedule, roles), and other required company rules. During online establishment, complete the <strong>foreign-investment initial information report</strong> (investor, UBO, investment transaction data) in the registration system."
+    "title": {
+      "en": "File the company, investment and ownership reports",
+      "zh": "提交设立登记、外资信息与受益所有人资料"
     },
-    "money_key": "s11"
+    "detail": {
+      "en": "Use the registration system to submit the initial foreign-investment report at formation. Beneficial ownership filing is a separate obligation with a conditional exemption. Confirm employer social insurance registration at the same time.",
+      "zh": "办理设立登记时通过企业登记系统一并提交外商投资初始报告。受益所有人备案是另一项义务，达到条件方可承诺免报。同时确认单位社保登记。"
+    },
+    "sources": [
+      "forms",
+      "fdi",
+      "ubo",
+      "ins",
+      "fee"
+    ],
+    "fee": {
+      "en": "Registration fee suspended",
+      "zh": "企业注册登记费停征",
+      "low": 0
+    }
   },
   {
     "id": "s12",
     "num": 12,
-    "title_html": "Collect your Business License (营业执照)—the company legally exists.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "You still have no operational corporate bank accounts until steps 14–15."
+    "title": {
+      "en": "Receive the licence and start the filing calendar",
+      "zh": "领取营业执照，记录后续期限"
     },
-    "money_key": "s12"
+    "detail": {
+      "en": "The licence issue date is the formation date. Check housing fund registration within 30 days, capital disclosures and the annual report cycle. Banking and business permits may follow their own schedules.",
+      "zh": "营业执照签发日是公司成立日。及时核对成立后 30 日内的公积金缴存登记、出资信息公示和年报期限。银行开户、行业许可另行安排。"
+    },
+    "sources": [
+      "law",
+      "housing",
+      "rules",
+      "annual"
+    ],
+    "fee": {
+      "en": "Collection",
+      "zh": "领照示例",
+      "low": 0
+    }
   },
   {
     "id": "s13",
     "num": 13,
-    "title_html": "Register and carve your company chops (official + financial seals—<strong>invoice chop usually not needed</strong> under nationwide 数电票).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "PSB + licensed vendor. A red chop on a contract is often decisive—secure storage; whoever holds chops controls signing. Carve an invoice seal only if you still use legacy paper invoicing or a bank requires it."
+    "title": {
+      "en": "Arrange seals and custody rules",
+      "zh": "办理印章并约定保管权限"
     },
-    "money_key": "s13"
+    "detail": {
+      "en": "Check local arrangements for seals and the electronic alternatives accepted by banks and counterparties. Keep a use log and separate financial approvals from seal custody.",
+      "zh": "核对当地刻章服务和银行、交易方接受的电子方式。建立用印记录，区分财务审批和印章保管职责。"
+    },
+    "sources": [],
+    "fee": {
+      "en": "Seal set, if charged",
+      "zh": "印章套装，按需",
+      "low": 400,
+      "high": 2000
+    }
   },
   {
     "id": "s14",
     "num": 14,
-    "title_html": "Open the RMB basic deposit account (基本户) with license + chops.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Primary operating RMB account; statutory channel for wage/bonus <strong>cash withdrawals</strong>; payroll is normally transferred electronically from this account. KYC applies."
+    "title": {
+      "en": "Agree bank checks and the basic RMB account",
+      "zh": "核对银行尽调，办理人民币基本户"
     },
-    "money_key": "s14"
+    "detail": {
+      "en": "Request the bank’s checklist for signatories, control structure, source of funds and operating premises. Confirm the actual opening conditions and which fees are annual.",
+      "zh": "索取银行对签字人、控制关系、资金来源及经营场所的资料清单。确认开户条件和各项收费周期。"
+    },
+    "sources": [],
+    "fee": {
+      "en": "Bank onboarding",
+      "zh": "银行开户",
+      "low": 0,
+      "high": 800
+    }
   },
   {
     "id": "s15",
     "num": 15,
-    "title_html": "Open the foreign-investment capital account for inbound equity (FCY).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Name varies by bank (FDI / capital account). Pairs with SAFE registration of the foreign-invested enterprise."
+    "title": {
+      "en": "Choose how equity will reach the company",
+      "zh": "核对入资路径和账户"
     },
-    "money_key": "s15"
+    "detail": {
+      "en": "Ask the bank which direct investment registration and account are needed for the proposed currency and contribution method. A foreign-currency wire is one possible route.",
+      "zh": "根据出资方式、币种确认直接投资登记与账户要求。境外汇入外币只是其中一种情形。"
+    },
+    "sources": [
+      "fx"
+    ],
+    "fee": {
+      "en": "Additional account",
+      "zh": "另开账户，按需",
+      "low": 0,
+      "high": 500
+    }
   },
   {
     "id": "s16",
     "num": 16,
-    "title_html": "Prepare the bank’s capital-contribution / FX forms with your agent (投资款 wording).",
-    "detail": {
-      "kind": "paragraph",
-      "html": "The remittance must be coded as registered capital—not an informal “transfer.” Codes differ by bank."
+    "title": {
+      "en": "Match the transfer purpose to the filing",
+      "zh": "确认汇款用途与出资记录一致"
     },
-    "money_key": "s16"
+    "detail": {
+      "en": "Before remitting, check the registered investor, amount, recipient account and bank reference with the receiving bank. Distinguish an equity contribution from a shareholder loan.",
+      "zh": "汇款前与收款行核对登记投资人、金额、账户和用途说明。区分股权出资和股东借款，保留对应文件。"
+    },
+    "sources": [
+      "fx"
+    ],
+    "fee": {
+      "en": "Extra support per hour",
+      "zh": "额外协助，每小时",
+      "low": 350,
+      "high": 1400
+    }
   },
   {
     "id": "s17",
     "num": 17,
-    "title_html": "Wire registered capital from abroad in foreign currency to the designated inbound account.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "After inbound wire, the bank completes <strong>capital contribution receipt registration (货币出资入账登记)</strong> via SAFE’s capital-project system; obtain FX settlement documents only after receipt registration. Multiple tranches allowed within five-year pay-in (step 8)."
+    "title": {
+      "en": "Contribute and disclose the payment",
+      "zh": "按章程出资并公示"
     },
-    "money_key": "s17"
+    "detail": {
+      "en": "Retain receipts for each instalment. The company generally has 20 working days from formation of the relevant information to disclose the amount, method and date of subscribed and paid contributions.",
+      "zh": "每次出资保留凭证。公司应当自认缴、实缴出资额、出资方式和出资日期等信息产生之日起 20 个工作日内通过国家企业信用信息公示系统公示。"
+    },
+    "sources": [
+      "rules",
+      "fx"
+    ],
+    "fee": {
+      "en": "Sending bank",
+      "zh": "汇款行费用",
+      "low": 200,
+      "high": 1500
+    }
   },
   {
     "id": "s18",
     "num": 18,
-    "title_html": "Settle FX (资本金结汇) and move RMB into the basic account for operations.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "Follow the bank’s process; this is company capital settlement, not personal remittance."
+    "title": {
+      "en": "Document settlement and use of funds",
+      "zh": "记录结汇和资金支付用途"
     },
-    "money_key": "s18"
+    "detail": {
+      "en": "For foreign-currency capital, confirm which conversion and payment route applies. Keep supporting records for the business use, conversion rate, spread and bank charges.",
+      "zh": "外币资本金按适用路径办理结汇与支付。留存实际经营用途、汇率、汇差和银行收费凭证。"
+    },
+    "sources": [
+      "fx"
+    ],
+    "fee": {
+      "en": "Settlement, excluding spread",
+      "zh": "结汇，另计汇差",
+      "low": 0,
+      "high": 300
+    }
   },
   {
     "id": "s19",
     "num": 19,
-    "title_html": "Complete tax onboarding and enable <strong>fully digital electronic invoicing (数电发票)</strong>.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "After nationwide digital invoicing rollout (Dec 2024), most new entities onboard via the electronic tax bureau—no golden-tax hardware required. You need this to bill customers compliantly on the mainland."
+    "title": {
+      "en": "Confirm tax filing and digital invoice access",
+      "zh": "确认申报税种，核对数电发票权限"
     },
-    "money_key": "s19"
+    "detail": {
+      "en": "Check taxpayer status, first filing periods and invoice permissions with the tax office. These steps can run alongside banking. The national digital invoicing platform provides free basic services.",
+      "zh": "核对纳税人身份、首个申报期和开票权限，可与银行流程并行。全国统一电子发票服务平台免费提供基础服务。"
+    },
+    "sources": [
+      "invoice",
+      "vat",
+      "vat26"
+    ],
+    "fee": {
+      "en": "Tax platform",
+      "zh": "电子发票服务平台",
+      "low": 0
+    }
   },
   {
     "id": "s20",
     "num": 20,
-    "title_html": "Register <strong>social insurance and housing fund</strong> unit accounts <strong>before hiring</strong>—optional to bundle at 一窗通 filing.",
-    "detail": {
-      "kind": "paragraph",
-      "html": "You may tick “no” for社保/公积金 at setup and open later; there is usually <strong>no immediate mandate</strong> with zero employees. Once you hire, mandatory contributions are paid from the RMB basic account, funded by capital (steps 17–18) and revenue. Compare cities on the <a href=\"#costs\" class=\"text-emerald-600 font-semibold underline\">dashboard</a>."
+    "title": {
+      "en": "Check employer registration and enrol each hire",
+      "zh": "核对单位登记并为新员工办理参保"
     },
-    "money_key": "s20"
+    "detail": {
+      "en": "Employer social insurance registration runs with company registration. Housing fund registration for a new employer is due within 30 days of formation. Employee accounts have separate deadlines. Check work authorization before a foreign hire starts.",
+      "zh": "单位社保登记与公司登记同步，新单位自成立之日起 30 日内办理公积金缴存登记。员工个人账户另有期限。外籍员工上岗前核对工作许可和居留证件。"
+    },
+    "sources": [
+      "ins",
+      "housing",
+      "employee",
+      "work"
+    ],
+    "fee": {
+      "en": "Recurring payroll",
+      "zh": "持续用工成本"
+    }
   }
 ]
