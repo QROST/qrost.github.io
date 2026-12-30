@@ -3145,6 +3145,36 @@ test('P50 draws a left-to-right tree of problems, studio works and observations'
   }
 });
 
+test('narrow outline keeps keyboard focus and explains an empty result',async({page})=>{
+  await page.setViewportSize({width:320,height:640});
+  const outline=page.locator('#outline-body');
+  const modes=outline.locator('.outline-mode-tabs button');
+  const search=outline.locator('.outline-search');
+  const feedback=outline.getByRole('status');
+  for(const english of [false,true]){
+    if(english)await page.locator('#lang-toggle').click();
+    await page.keyboard.press('o');
+    await expect(outline).toBeVisible();
+    const mode=english?modes.first():modes.last();
+    await mode.focus();
+    await page.keyboard.press('Enter');
+    await expect(mode).toBeFocused();
+    await expect(mode).toHaveAttribute('aria-pressed','true');
+    if(english)await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(search).toBeFocused();
+    expect(await outline.locator('.outline-list').evaluateAll(nodes=>
+      nodes.every(list=>list.scrollWidth<=list.clientWidth+1))).toBe(true);
+    await search.fill('no-such-lecture');
+    await expect(feedback).toBeVisible();
+    await expect(feedback).toContainText(english?'No matching slides':'没有找到');
+    await search.fill('P08');
+    await expect(feedback).toHaveText(english?'1 matching slide':'找到 1 页');
+    await expect(outline.locator('.outline-index')).toHaveText(['08']);
+    await page.locator('#outline-close').click();
+  }
+});
+
 test('outline search prioritizes page numbers over dates in both grouping modes',async({page})=>{
   const search=page.locator('.outline-search');
   const matches=page.locator('.outline-item-btn .outline-index');

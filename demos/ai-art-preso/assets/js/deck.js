@@ -2747,7 +2747,16 @@
 
     var modes = el('div', 'outline-mode-tabs');
     [['chapter', ui.outlineByChapter], ['problem', ui.outlineByProblem]].forEach(function (mode) {
-      var tab = control(mode[1], function () { state.outlineMode = mode[0]; renderOutline(); }, 'ctrl-btn');
+      var tab = control(mode[1], function () {
+        if (state.outlineMode === mode[0]) return;
+        // Keep the controls mounted so Tab continues from the activated button.
+        state.outlineMode = mode[0];
+        modes.querySelectorAll('button').forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button === tab));
+        });
+        if (outlineTitle) outlineTitle.textContent = mode[0] === 'problem' ? ui.outlineProblemTitle : ui.outlineTitle;
+        fillGroups();
+      }, 'ctrl-btn');
       tab.setAttribute('aria-pressed', String(state.outlineMode === mode[0]));
       modes.appendChild(tab);
     });
@@ -2759,6 +2768,9 @@
     modes.appendChild(search);
     outlineBody.appendChild(modes);
 
+    var status = el('p', 'visually-hidden');
+    status.setAttribute('role', 'status');
+    outlineBody.appendChild(status);
     var groupsHost = el('div', 'outline-groups');
     outlineBody.appendChild(groupsHost);
     var firstMatchIdx = null;
@@ -2809,6 +2821,12 @@
         });
       }
 
+      var matchCount = groups.reduce(function (count, group) { return count + group.items.length; }, 0);
+      var en = state.lang === 'en';
+      status.className = matchCount ? 'visually-hidden' : 'outline-empty';
+      status.textContent = !q ? '' : matchCount
+        ? (en ? matchCount + (matchCount === 1 ? ' matching slide' : ' matching slides') : '找到 ' + matchCount + ' 页')
+        : (en ? 'No matching slides. Try a title or page number.' : '没有找到相关页面，请换个标题关键词或输入页码。');
       groups.forEach(function (grp) {
         if (q && !grp.items.length) return;
         var sec = el('section', '');
