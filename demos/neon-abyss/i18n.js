@@ -1,6 +1,6 @@
-/** Neon Abyss · 霓虹渊 — default EN; click 霓虹渊 to toggle 中文 */
+/** Neon Abyss · 霓虹渊 — start in the language selected before the FX bundle loads. */
 
-let lang = 'en';
+let lang = document.documentElement?.lang?.startsWith('zh') ? 'zh' : 'en';
 
 const UI = {
   pageTitle: {

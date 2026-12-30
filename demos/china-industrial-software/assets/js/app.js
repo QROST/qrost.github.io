@@ -1568,6 +1568,7 @@
     refreshCompare();
   }
   function setTheme(dark) {
+    delete document.documentElement.dataset.systemTheme;
     document.documentElement.classList.toggle('dark', dark);
     try { localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
     applyTheme();
@@ -1613,7 +1614,7 @@
     try {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
       mq.addEventListener('change', (e) => {
-        if (!localStorage.getItem(THEME_STORAGE_KEY) && !localStorage.getItem('qrost-home-theme')) {
+        if (document.documentElement.dataset.systemTheme) {
           document.documentElement.classList.toggle('dark', e.matches);
           applyTheme();
         }

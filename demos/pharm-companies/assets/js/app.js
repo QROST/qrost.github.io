@@ -938,7 +938,6 @@
 
   // ---------- init ----------
   async function init() {
-    I18N.applyLangToUI();
     var foot = $('foot-build');
     bind(); renderFxNote(); $('init-error').classList.add('hidden');
     $('core-load-retry').disabled = true;

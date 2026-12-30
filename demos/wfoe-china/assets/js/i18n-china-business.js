@@ -322,10 +322,6 @@
     }
 
     window.ChinaBizI18n = { getLang, setLang, toggleLang, zh: ZH };
-    let saved;
-    try {
-        saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('qrost-home-lang');
-    } catch (e) { /* storage disabled */ }
-    setLang(saved === 'zh' ? 'zh' : 'en', false);
+    setLang(getLang(), false);
     document.getElementById('lang-toggle').addEventListener('click', toggleLang);
 })();

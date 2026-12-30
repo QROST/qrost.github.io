@@ -153,14 +153,10 @@ ${notes(tickets)}
   const LANG_KEY = 'qrost-pebble-guide-lang';
   const THEME_KEY = 'qrost-pebble-guide-theme';
   const state = {
-    lang: (readStored(LANG_KEY) || readStored('qrost-pebble-2026-lang') || readStored('qrost-home-lang')) === 'en' ? 'en' : 'zh',
+    lang: document.documentElement.lang === 'en' ? 'en' : 'zh',
     theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
     day: 'all'
   };
-
-  function readStored(key) {
-    try { return localStorage.getItem(key); } catch (_) { return null; }
-  }
 
   function writeStored(key, value) {
     try { localStorage.setItem(key, value); } catch (_) {}

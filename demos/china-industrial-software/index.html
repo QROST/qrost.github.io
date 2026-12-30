@@ -24,19 +24,30 @@
     <meta name="twitter:description" content="300+ externally sourced product entries across EDA, CAD, CAE, PLM, DCS/MES, ERP, BIM/GIS, 3D slicers and IIoT, with candidate leads labeled.">
     <meta name="twitter:image" content="https://qrost.github.io/demos/china-industrial-software/assets/img/china-industrial-software-og.png">
 
-    <!-- Theme bootstrap: apply saved/system dark mode BEFORE first paint to avoid flash -->
+    <!-- Resolve language and theme before the first paint. -->
     <script>
       (function () {
-        try {
-          var t = localStorage.getItem('industrial-software-theme') || localStorage.getItem('qrost-home-theme');
-          var dark = t ? t === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
-        } catch (e) {}
+        function saved(keys, allowed) {
+          try {
+            for (var i = 0; i < keys.length; i++) {
+              var value = localStorage.getItem(keys[i]);
+              if (allowed.indexOf(value) >= 0) return value;
+            }
+          } catch (_) {}
+        }
+        var root = document.documentElement;
+        var lang = saved(['industrial-software-lang', 'qrost-home-lang'], ['zh', 'en']) ||
+          (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+        var theme = saved(['industrial-software-theme', 'qrost-home-theme'], ['light', 'dark']);
+        root.lang = lang;
+        if (!theme) root.dataset.systemTheme = 'true';
+        root.classList.toggle('dark', theme ? theme === 'dark' :
+          !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
       })();
     </script>
 
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=3d4c4f3ba8ee">
-    <link rel="stylesheet" href="assets/css/industrial-software.css?v=3d4c4f3ba8ee">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=4cf362dfcac2">
+    <link rel="stylesheet" href="assets/css/industrial-software.css?v=4cf362dfcac2">
 </head>
 
 <body class="antialiased scroll-smooth">
@@ -400,12 +411,12 @@
         </div>
     </div>
 
-    <script src="assets/js/i18n.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/catalog-loader.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/charts.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/compare.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/matrix.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/overview.js?v=3d4c4f3ba8ee"></script>
-    <script src="assets/js/app.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/i18n.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/catalog-loader.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/charts.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/compare.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/matrix.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/overview.js?v=4cf362dfcac2"></script>
+    <script src="assets/js/app.js?v=4cf362dfcac2"></script>
 </body>
 </html>

@@ -2,8 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'china-auto-lang';
-  var lang = 'zh';
-  try { var s = localStorage.getItem(KEY) || localStorage.getItem('qrost-home-lang'); if (s === 'en' || s === 'zh') lang = s; } catch (e) {}
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
   var listeners = [];
 
   var L = {
@@ -393,4 +392,5 @@
     applyLangToUI: applyLangToUI, setLang: setLang, toggleLang: toggleLang, onChange: onChange,
     get lang() { return lang; }
   };
+  applyLangToUI();
 })();

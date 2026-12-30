@@ -27,11 +27,22 @@
 
   <script>
     (function () {
-      try {
-        var stored = localStorage.getItem('qrost-pebble-2026-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) document.documentElement.classList.add('dark');
-      } catch (_) {}
+      function saved(keys, allowed) {
+        try {
+          for (var i = 0; i < keys.length; i++) {
+            var value = localStorage.getItem(keys[i]);
+            if (allowed.indexOf(value) >= 0) return value;
+          }
+        } catch (_) {}
+      }
+      var root = document.documentElement;
+      var lang = saved(['qrost-pebble-2026-lang', 'qrost-pebble-guide-lang', 'qrost-home-lang'], ['zh', 'en']) ||
+        (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+      var theme = saved(['qrost-pebble-2026-theme', 'qrost-pebble-guide-theme', 'qrost-home-theme'], ['light', 'dark']);
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      if (!theme) root.dataset.systemTheme = 'true';
+      root.classList.toggle('dark', theme ? theme === 'dark' :
+        !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
     })();
   </script>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
@@ -540,6 +551,6 @@
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/js/data.js?v=ba1c45e57d"></script>
-  <script src="assets/js/app.js?v=9129350da0"></script>
+  <script src="assets/js/app.js?v=172340464e"></script>
 </body>
 </html>

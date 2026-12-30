@@ -7,7 +7,7 @@
   const BASE = 'assets/data/';
   // Cache-bust the data shards (manifest, vendors, category JSON, etc.) so that
   // returning visitors pick up data changes. Bump on any data-file edit.
-  const DATA_VERSION = '3d4c4f3ba8ee';
+  const DATA_VERSION = '4cf362dfcac2';
   let manifest = null;
   let vendors = null;
   let kernels = null;

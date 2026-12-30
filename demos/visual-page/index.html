@@ -27,10 +27,15 @@
   <noscript><style>#wg-enter, #wg-lang, .wg-footer, #wg-partial { display: none; }</style></noscript>
   <script>
     (function () {
-      var next;
-      try { next = localStorage.getItem('qrost-visual-page-lang') || localStorage.getItem('qrost-home-lang'); } catch (_) {}
-      if (!next) next = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
-      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+      var lang;
+      try {
+        lang = localStorage.getItem('qrost-visual-page-lang');
+        if (lang !== 'zh' && lang !== 'en') lang = localStorage.getItem('qrost-home-lang');
+      } catch (_) {}
+      if (lang !== 'zh' && lang !== 'en') {
+        lang = typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+      }
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.documentElement.dataset.coverLanguage = document.documentElement.lang;
     })();
   </script>
@@ -271,14 +276,14 @@
   </script>
 
   <!-- Shared bundled FX only: do not call its live-rate or page-update fetchers. -->
-  <script src="../china-housing/assets/js/i18n.js?v=397362025f"></script>
+  <script src="../china-housing/assets/js/i18n.js?v=705573e267"></script>
 
   <!-- Housing sets <html lang> as a side effect. Keep the artwork's chosen locale. -->
   <script>document.documentElement.lang = document.documentElement.dataset.coverLanguage;</script>
 
   <!-- china-housing baked globals (classic scripts run before the module) -->
-  <script src="../china-housing/assets/data/listings.js?v=146208fdef"></script>
-  <script src="../china-housing/assets/data/enriched.js?v=c221772db0"></script>
+  <script src="../china-housing/assets/data/listings.js?v=e1a2f888ff"></script>
+  <script src="../china-housing/assets/data/enriched.js?v=16728fa05c"></script>
   <script src="../china-housing/assets/data/hazards.js?v=d012a847f1"></script>
 
   <!-- 提前并行拉取 three（模块顶部 import 的最大阻塞项）→ 缩短冷网下模块加载耗时；音频解锁本身已经不再
@@ -293,6 +298,6 @@
     }
   }
   </script>
-  <script type="module" src="app.js?v=f5e6d5771b" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
+  <script type="module" src="app.js?v=84b3e1171a" onerror="window.__abyssModuleFallback && window.__abyssModuleFallback('app-module')"></script>
 </body>
 </html>

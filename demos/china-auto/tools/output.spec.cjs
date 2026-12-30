@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 test('china-auto: city output keeps separate evidence, periods and source links', async ({ page, isMobile }) => {
   await offline(page);
   // Test both an unavailable CDN and a delayed renderer. The local

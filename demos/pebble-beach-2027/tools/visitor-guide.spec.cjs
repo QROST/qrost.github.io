@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 
 const guide = '/demos/pebble-beach-2027/';
-test.use({ reducedMotion: 'reduce' });
+test.use({ reducedMotion: 'reduce', locale: 'zh-CN' });
 
 test('Pebble Beach daily schedule, ticket sources and class list remain usable across languages', async ({ page, isMobile }) => {
   const errors = [];

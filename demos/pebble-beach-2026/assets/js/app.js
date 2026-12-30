@@ -16,7 +16,7 @@
   // page never reads the visitor's clock or query-string simulation values.
   const ARCHIVE_REFERENCE_DATE = '2026-08-18';
   const state = {
-    lang: 'zh',
+    lang: document.documentElement.lang === 'en' ? 'en' : 'zh',
     day: 'all',
     type: 'all',
     area: 'all',
@@ -2284,6 +2284,7 @@
   function setTheme(dark, persist) {
     document.documentElement.classList.toggle('dark', Boolean(dark));
     if (persist) {
+      delete document.documentElement.dataset.systemTheme;
       try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
     }
     updateToggleUi();
@@ -2498,15 +2499,10 @@
 
     try {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-        if (!localStorage.getItem(THEME_KEY)) setTheme(event.matches, false);
+        if (document.documentElement.dataset.systemTheme) setTheme(event.matches, false);
       });
     } catch (_) {}
   }
-
-  try {
-    const storedLanguage = localStorage.getItem(LANG_KEY);
-    if (storedLanguage === 'en' || storedLanguage === 'zh') state.lang = storedLanguage;
-  } catch (_) {}
 
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage();

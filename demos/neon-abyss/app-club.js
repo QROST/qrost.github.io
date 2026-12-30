@@ -12,12 +12,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {
   applyUi, registerPanelNode, housingPriceNote, sensorBtnLabel, setLang, isZh,
-} from './i18n.js?v=72cc8a4b6b';
+} from './i18n.js?v=786a62584b';
 import { Sonifier } from './audio-club.js?v=1d94ad448e';   // 生成式 Trance 音乐引擎（zero-dep Web Audio）+ beatPulse + groove-style(A/B/C) + DJ 呼吸弧 + 每宇宙调/速多样化
-
-try {
-  setLang(localStorage.getItem('qrost-neon-lang') || localStorage.getItem('qrost-home-lang'));
-} catch (_) {}
 
 const sonifier = new Sonifier();   // 由「Motion & sound」按钮在用户手势内 start()
 
@@ -2001,7 +1997,7 @@ addEventListener('keydown', (e) => {
   closeInspector();
 });
 
-// ---------- 标题 = 三模式循环 toggle：隐藏 → EN → 中文（首屏默认隐藏文字；左上角 hover/触控 浮现大标题，点击进入 EN）----------
+// ---------- 标题：隐藏 → 首选语言 → 另一种语言 → 隐藏 ----------
 {
   const hud = document.getElementById('hud'), title = document.getElementById('title');
   let uiMode = 0;                                                   // 0 HIDDEN · 1 EN · 2 ZH（默认 0 = 首屏纯画面）
@@ -2022,9 +2018,12 @@ addEventListener('keydown', (e) => {
     hud.style.opacity = ''; clearTimeout(hudT);
     hudT = setTimeout(() => { hud.style.opacity = '0'; }, 5000);
   };
+  const firstLanguage = isZh() ? 2 : 1;
+  const nextMode = () => uiMode === 0 ? firstLanguage : uiMode === firstLanguage ? 3 - firstLanguage : 0;
   const hint = () => {
-    title.title = uiMode === 0 ? text('Show title in English', '显示英文标题') :
-      uiMode === 1 ? 'Show Chinese title · 中文标题' : '隐藏标题';
+    const next = nextMode();
+    title.title = next === 0 ? text('Hide title', '隐藏标题') :
+      next === 1 ? text('Show English title', '显示英文标题') : text('Show Chinese title', '显示中文标题');
   };
   const peek = (ms) => { peeking = true; title.classList.add('peek'); clearTimeout(peekT); peekT = setTimeout(() => { peeking = false; title.classList.remove('peek'); }, ms || 2800); };   // 触控/进隐藏：短暂浮现大标题
   const setMode = (m) => {
@@ -2041,14 +2040,14 @@ addEventListener('keydown', (e) => {
   title.addEventListener('pointerdown', (e) => { lastPtr = e.pointerType || 'mouse'; }, true);
   title.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (uiMode !== 0) { setMode(uiMode + 1); return; }
+    if (uiMode !== 0) { setMode(nextMode()); return; }
     if (lastPtr === 'touch' && !peeking) peek(2800);               // 隐藏态触控：首点浮现、再点(浮现中)循环；桌面 hover 已显 → 直接循环
-    else setMode(uiMode + 1);
+    else setMode(nextMode());
   });
   title.addEventListener('keydown', (e) => {                       // 键盘可达：Enter/Space 等效点击（无 touch 概念 → 走桌面分支直接循环）
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
     e.preventDefault(); e.stopPropagation();
-    setMode(uiMode + 1);
+    setMode(nextMode());
   });
 
   addEventListener('pointermove', showHud); addEventListener('pointerdown', showHud); addEventListener('keydown', showHud);

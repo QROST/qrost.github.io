@@ -24,18 +24,28 @@
 
   <script>
     (function () {
-      try {
-        var t = localStorage.getItem('china-auto-theme') || localStorage.getItem('qrost-home-theme');
-        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', dark);
-      } catch (e) {}
+      function saved(keys, allowed) {
+        try {
+          for (var i = 0; i < keys.length; i++) {
+            var value = localStorage.getItem(keys[i]);
+            if (allowed.indexOf(value) >= 0) return value;
+          }
+        } catch (_) {}
+      }
+      var root = document.documentElement;
+      var lang = saved(['china-auto-lang', 'qrost-home-lang'], ['zh', 'en']) ||
+        (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+      var theme = saved(['china-auto-theme', 'qrost-home-theme'], ['light', 'dark']);
+      root.lang = lang;
+      root.classList.toggle('dark', theme ? theme === 'dark' :
+        !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
     })();
     window.CHINA_AUTO_ECHARTS_LOADING = true;
-    window.CHINA_AUTO_DATA_VERSION = '2914709ce2';
+    window.CHINA_AUTO_DATA_VERSION = '07914e2f5f';
   </script>
 
-  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=2914709ce2" />
-  <link rel="stylesheet" href="assets/css/china-auto.css?v=2914709ce2" />
+  <link rel="stylesheet" href="assets/css/tailwind-built.css?v=07914e2f5f" />
+  <link rel="stylesheet" href="assets/css/china-auto.css?v=07914e2f5f" />
   <style>
     #theme-toggle .sun-icon,
     #theme-toggle .moon-icon { transition: opacity 0.25s, transform 0.3s; }
@@ -285,14 +295,14 @@
     </div>
   </div>
 
-  <script src="assets/data/china-geo.js?v=2914709ce2"></script>
+  <script src="assets/js/i18n.js?v=07914e2f5f"></script>
+  <script src="assets/data/china-geo.js?v=07914e2f5f"></script>
   <script async id="echarts-lib" src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.CHINA_AUTO_ECHARTS_LOADING=false" onerror="window.CHINA_AUTO_ECHARTS_LOADING=false;window.CHINA_AUTO_ECHARTS_FAILED=true"></script>
-  <script src="assets/js/i18n.js?v=2914709ce2"></script>
-  <script src="assets/js/data-loader.js?v=2914709ce2"></script>
-  <script src="assets/js/search.js?v=2914709ce2"></script>
-  <script src="assets/js/touch-gate.js?v=2914709ce2"></script>
-  <script src="assets/js/charts.js?v=2914709ce2"></script>
-  <script src="assets/js/map.js?v=2914709ce2"></script>
-  <script src="assets/js/app.js?v=2914709ce2"></script>
+  <script src="assets/js/data-loader.js?v=07914e2f5f"></script>
+  <script src="assets/js/search.js?v=07914e2f5f"></script>
+  <script src="assets/js/touch-gate.js?v=07914e2f5f"></script>
+  <script src="assets/js/charts.js?v=07914e2f5f"></script>
+  <script src="assets/js/map.js?v=07914e2f5f"></script>
+  <script src="assets/js/app.js?v=07914e2f5f"></script>
 </body>
 </html>

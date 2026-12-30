@@ -1,18 +1,13 @@
 /**
- * China Industrial Software Survey — zh/en (default zh).
+ * China Industrial Software Survey — zh/en.
  * Persists to localStorage key `industrial-software-lang`.
  */
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'industrial-software-lang';
-  let lang = 'zh';
+  let lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
   let onChangeCb = null;
-
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('qrost-home-lang');
-    if (stored === 'en' || stored === 'zh') lang = stored;
-  } catch (e) { /* private mode */ }
 
   const LABELS = {
     zh: {
@@ -587,9 +582,9 @@
     kernelLicenseLabel, productTypeLabel, tagLabel, labelForKernelField, listField,
   };
 
+  applyLangToUI();
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('lang-toggle');
     if (btn) btn.addEventListener('click', toggleLang);
-    applyLangToUI();
   });
 })();

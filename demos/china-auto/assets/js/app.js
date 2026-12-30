@@ -1550,7 +1550,6 @@
   }
 
   async function init() {
-    I18N.applyLangToUI();
     renderRuntimeFallbacks();
     try {
       await D.initCore();

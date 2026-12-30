@@ -28,11 +28,21 @@
 
   <script>
     (function () {
-      try {
-        var stored = localStorage.getItem('qrost-pebble-guide-theme') || localStorage.getItem('qrost-pebble-2026-theme') || localStorage.getItem('qrost-home-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) document.documentElement.classList.add('dark');
-      } catch (_) {}
+      function saved(keys, allowed) {
+        try {
+          for (var i = 0; i < keys.length; i++) {
+            var value = localStorage.getItem(keys[i]);
+            if (allowed.indexOf(value) >= 0) return value;
+          }
+        } catch (_) {}
+      }
+      var root = document.documentElement;
+      var lang = saved(['qrost-pebble-guide-lang', 'qrost-pebble-2026-lang', 'qrost-home-lang'], ['zh', 'en']) ||
+        (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+      var theme = saved(['qrost-pebble-guide-theme', 'qrost-pebble-2026-theme', 'qrost-home-theme'], ['light', 'dark']);
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      root.classList.toggle('dark', theme ? theme === 'dark' :
+        !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
     })();
   </script>
   <link rel="stylesheet" href="assets/css/pebble-beach-2027.css?v=2107c66e5a">
@@ -421,6 +431,6 @@
   </footer>
 
   <script src="assets/js/data.js?v=4b06351d0b"></script>
-  <script src="assets/js/app.js?v=b351fb0196"></script>
+  <script src="assets/js/app.js?v=35b10cf1f7"></script>
 </body>
 </html>

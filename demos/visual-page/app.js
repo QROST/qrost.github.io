@@ -1925,8 +1925,11 @@ addEventListener('keydown', (e) => {
     uiMode = ((m % 3) + 3) % 3;
     if (uiMode !== 0) {
       const next = uiMode === 1 ? 'en' : 'zh';
-      if (isZh() !== (next === 'zh')) { setLang(next); applyLang(); }
-      try { localStorage.setItem('qrost-visual-page-lang', next); } catch (_) {}
+      if (isZh() !== (next === 'zh')) {
+        setLang(next);
+        applyLang();
+        try { localStorage.setItem('qrost-visual-page-lang', next); } catch (_) {}
+      }
     }
     document.body.classList.toggle('ui-hidden', uiMode === 0);
     hint();

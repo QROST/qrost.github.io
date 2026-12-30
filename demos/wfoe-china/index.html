@@ -9,14 +9,24 @@
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://qrost.github.io/demos/wfoe-china/">
 
-    <!-- Theme bootstrap: apply saved/system dark mode before paint to avoid flash -->
+    <!-- Resolve language and theme before the first paint. -->
     <script>
         (function () {
-            try {
-                var t = localStorage.getItem('wfoe-china-theme') || localStorage.getItem('qrost-home-theme');
-                var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.classList.toggle('dark', dark);
-            } catch (e) {}
+            function saved(keys, allowed) {
+                try {
+                    for (var i = 0; i < keys.length; i++) {
+                        var value = localStorage.getItem(keys[i]);
+                        if (allowed.indexOf(value) >= 0) return value;
+                    }
+                } catch (_) {}
+            }
+            var root = document.documentElement;
+            var lang = saved(['china-biz-lang', 'qrost-home-lang'], ['zh', 'en']) ||
+                (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+            var theme = saved(['wfoe-china-theme', 'qrost-home-theme'], ['light', 'dark']);
+            root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            root.classList.toggle('dark', theme ? theme === 'dark' :
+                !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
         })();
     </script>
 
@@ -562,7 +572,7 @@
         <p data-i18n="footer.note">For general planning only. Verify local requirements with the relevant authorities and qualified legal and tax advisers.</p>
     </footer>
 
-    <script src="assets/js/i18n-china-business.js?v=7bfb84a88492"></script>
+    <script src="assets/js/i18n-china-business.js?v=d5f99da492f7"></script>
     <script src="assets/js/steps-render.js?v=358329847939"></script>
     <script src="assets/js/china-business.js?v=30eefa9f32e0"></script>
 </body>
