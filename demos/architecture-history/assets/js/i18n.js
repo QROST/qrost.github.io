@@ -8,8 +8,8 @@
   const STRINGS = {
     pageTitle: { zh: '建筑谱系 · Architecture Lineages — CuriousArc', en: 'Architecture Lineages · 建筑谱系 — CuriousArc' },
     metaDescription: {
-      zh: '一个来源优先、候选与核验分离的全球建筑史双语浏览器：建筑、建筑师、事务所、地点与待审知识传递线索。',
-      en: 'A bilingual, source-first browser for global architectural history: works, architects, practices, places, and knowledge-transfer clues kept separate from verified facts.',
+      zh: '按建筑查设计者，按建筑师查作品、合作与师承。中英双语检索，区分来源记录与待核线索。',
+      en: 'Search buildings and architects in English or Chinese. Follow project credits, collaborations and teaching relationships back to their sources.',
     },
     skipToContent: { zh: '跳到主要内容', en: 'Skip to main content' },
     homeLabel: { zh: 'CuriousArc 实验室', en: 'CuriousArc Lab' },
@@ -21,50 +21,86 @@
     navLineage: { zh: '关系', en: 'Relations' },
     navCoverage: { zh: '覆盖', en: 'Coverage' },
     navMethod: { zh: '方法', en: 'Method' },
-    heroEyebrow: { zh: 'ARCHITECTURE LINEAGES · 数据基线 01', en: 'ARCHITECTURE LINEAGES · DATA BASELINE 01' },
+    guideSearch: { zh: '搜索建筑或建筑师…', en: 'Find a building or architect…' },
+    guidePresets: { zh: '建筑师选读', en: 'Featured architects' },
+    guideLoading: { zh: '正在整理建筑与人物资料…', en: 'Loading works and people…' },
+    guideBuildings: { zh: '建筑作品', en: 'Buildings' },
+    guideConnections: { zh: '人物关系', en: 'Connections' },
+    guideShared: { zh: '同一项目署名 · {count} 件', en: 'Co-credited · {count}' },
+    guideNoLinks: { zh: '暂无关联记录', en: 'No connections recorded' },
+    guideProfile: { zh: '人物档案', en: 'Profile' },
+    guideAll: { zh: '查看全部', en: 'View all' },
+    guideBack: { zh: '返回', en: 'Back' },
+    guideSource: { zh: '出处', en: 'Source' },
+    guideSharedTitle: { zh: '同一项目署名 · {count} 人', en: 'People credited on the same work · {count}' },
+    catalogFacts: { zh: '编目资料', en: 'Catalog information' },
+    guideJump: { zh: '浏览作品与人物关系', en: 'Explore works and connections' },
+    guideIndex: { zh: '专题选读', en: 'Selected references' },
+    guideNew: { zh: '补充署名', en: 'Additional credits' },
+    showAllRelated: { zh: '还找到 {count} 条关系，展开对应类型', en: 'Show {count} more matching records across categories' },
+    showMoreRows: { zh: '显示更多 · {count} / {total}', en: 'Show more · {count} / {total}' },
+    guidePairToggle: { zh: '查两人关系', en: 'Connect two people' },
+    guidePairSearch: { zh: '输入另一位建筑师的姓名', en: 'Find a second architect' },
+    guidePairsCandidates: { zh: '含待核关系', en: 'Include unreviewed links' },
+    guidePairsShared: { zh: '含共同署名', en: 'Include shared credits' },
+    guidePairExamples: { zh: '试试', en: 'Try' },
+    guidePairNone: { zh: '按当前条件没有找到两人的联系。', en: 'No connection found with these filters.' },
+    guidePairSteps: { zh: '相隔 {count} 步，点击中间的关系查看依据。', en: '{count} steps apart. Select a link to inspect its source.' },
+    guideSharedOnly: { zh: '两人列在同一项目下，点击查看分期署名。', en: 'Both people are credited on one work. Select it to see the credits.' },
+    guideRight: { zh: '从左指向右', en: 'left to right' },
+    guideLeft: { zh: '从右指向左', en: 'right to left' },
+    guidePairDirect: { zh: '两人有直接记录，点击关系查看依据。', en: 'There is a direct record. Select the link to inspect its source.' },
+    guidePairWarning: { zh: '共同署名可能来自不同阶段，不能据此推断两人共事。', en: 'Credits can refer to different phases of a project. The two people may not have worked together.' },
+    guidePairCredit: { zh: '共同署名', en: 'Shared credit' },
+    guidePairSwap: { zh: '互换两人', en: 'Swap people' },
+    guideOpened: { zh: '{year} 年开放', en: 'Opened in {year}' },
+    guideDoctorNote: { zh: '箭头从资料所列的博士生导师指向学生。此项来自 Wikidata，尚待档案核实。', en: 'The arrow runs from a doctoral advisor to their student. This Wikidata record awaits review.' },
+    guideInfluenceNote: { zh: '箭头从影响者指向受影响者。Wikidata 记录的影响可能来自作品或出版物，不能据此推断两人见过面。', en: 'The arrow runs from the person cited as an influence to the person influenced. The Wikidata record does not imply that they met.' },
+    guidePartnerNote: { zh: 'Wikidata 将两人列为职业合作伙伴。具体项目和合作时间仍待核实。', en: 'Wikidata lists these people as professional collaborators. The project and dates are still unconfirmed.' },
+    guideStudies: { zh: '新增关系', en: 'New links' },
+    instructionType: { zh: '教学与学徒', en: 'Teaching & apprenticeships' },
+    guideMoreMatches: { zh: '共 {count} 条建筑与人物匹配，在目录中继续查找 ↘', en: '{count} matching works and people · Search the catalog ↘' },
+    browseLinks: { zh: '查看此人关系图', en: 'View this person’s connections' },
+    guideWright: { zh: '原记录把沙利文与弗兰克·劳埃德·赖特的任职关系错连到赖特之子。此条已从关系图与人物列表中排除。', en: 'The source links Sullivan to Wright’s son despite describing Frank Lloyd Wright. This record is excluded from the graph and profiles.' },
+    guideRelated: { zh: '关联条目', en: 'Related records' },
+    guideCreditScope: { zh: '以下署名来自已收录的资料，项目成员可能尚未列全。', en: 'Credits reflect the available sources. The project team may include other contributors.' },
+    guideBoston: { zh: '馆方将中央馆分为两栋建筑。麦金楼由查尔斯·麦金设计。原记录中的菲利普·约翰逊负责另一栋博伊尔斯顿街馆舍。', en: 'Boston Public Library identifies Charles McKim as the designer of this building. The original record also names Philip Johnson, who designed the separate Boylston Street Building.' },
+    guideBarry: { zh: '原始署名指向小查尔斯·巴里。英国议会记载的重建设计人为其父查尔斯·巴里，人物关联按议会记录列示。', en: 'The original credit links to Charles Barry Jr. UK Parliament credits his father Charles Barry for the rebuilding. This index follows Parliament’s account.' },
+    guideStudyNote: { zh: '箭头从来源所列的老师指向学生。此处按 Wikidata 学习关系收录，具体授课时间和形式待核。', en: 'The arrow goes from the recorded teacher to the student. This is a Wikidata study record. Dates and the form of instruction remain unconfirmed.' },
+    guideCounts: { zh: '在原库之外，检索另收 {works} 件建筑、{people} 位人物和 {links} 条人物关系。合并检索后，共有 {shared} 对人物在同一项目中署名。', en: 'Search also includes {works} works, {people} people and {links} relationship records beyond the original catalog. The combined index contains {shared} pairs of people credited on the same work.' },
+    guideScope: { zh: '专题选读按项目列出署名与出处，年份对应来源所述阶段。中文补译可用于检索。Wikidata 的补充署名、开放年份与人物关系保留原始修订链接，均待核验。', en: 'Selected readings cite each project and link. Years refer to the phase in the source. Chinese search aids include editorial translations. Additional Wikidata credits, opening years and personal connections link to their revisions and await review.' },
+    heroEyebrow: { zh: 'ARCHITECTURE LINEAGES', en: '建筑谱系' },
     heroTitle: { zh: '建筑谱系', en: 'Architecture Lineages' },
     heroSubtitle: { zh: 'Architecture Lineages', en: '建筑谱系' },
-    heroLead: {
-      zh: '把建筑、建筑师、工作室与知识传递关系放进同一张可追溯的历史图谱。现在展示的是用于校验数据管线的跨区域候选样本，不是全球建筑史全集。',
-      en: 'A traceable historical graph connecting works, architects, practices, and knowledge-transfer records. The current release is a cross-regional candidate sample for validating the data pipeline—not a complete global history.',
-    },
-    browseCatalog: { zh: '浏览候选目录', en: 'Browse candidate catalog' },
+    heroLead: { zh: '点击姓名查看相关作品。共同署名只表示列在同一项目下，未必同时参与设计。', en: 'Select a name to explore related work. People credited on one building may have worked on different phases.' },
+    browseCatalog: { zh: '浏览目录', en: 'Browse catalog' },
     readMethod: { zh: '先看方法与边界', en: 'Read methods and limits first' },
-    truthTitle: { zh: '当前发布状态', en: 'Current release state' },
+    truthTitle: { zh: '原始资料库', en: 'Original catalog' },
     candidate: { zh: '候选', en: 'Candidate' },
     verified: { zh: '已核验', en: 'Verified' },
     contested: { zh: '有争议', en: 'Contested' },
     declined: { zh: '已拒绝', en: 'Declined' },
     verifiedFacts: { zh: '条已核验实体或关系', en: 'verified entities or relations' },
-    truthCopy: {
-      zh: '国家地点、事务所、可映射职业的人物，以及 period 未知的无署名作品，已由 agentic reviewer 基于固定修订证据核验。已知时期作品、署名作品、缺中文名人物与知识传递关系保持候选。Getty ULAN 互惠身份 overlay 仍受 vocab.getty.edu LOD 故障阻塞。',
-      en: 'Country places, practices, occupation-mapped people, and no-credit unknown-period works have passed agentic verification on revision-pinned evidence. Known-period works, credited works, people missing Chinese labels, and knowledge-transfer relations remain candidates. The Getty ULAN reciprocal identity overlay remains blocked by the vocab.getty.edu LOD outage.',
-    },
+    truthCopy: { zh: '原库按字段保存出处与审核记录。人物已核验，不代表其所有署名和师承关系均已核实。审核记录标明经手人或 agentic reviewer。', en: 'Original field records retain their sources and review history. A reviewed person may still have unverified credits and relationships. Review records identify human or agentic verification.' },
     dataAsOf: { zh: '数据时点', en: 'Data as of' },
     coverageRun: { zh: '覆盖单元', en: 'Coverage cells' },
     dataVersion: { zh: '数据版本', en: 'Data version' },
     dataScaleLabel: { zh: '数据规模', en: 'Data scale' },
-    metricWorks: { zh: '标志性建筑候选', en: 'candidate built works' },
-    metricWorksSub: { zh: '跨 9 个宏观区域的种子作品', en: 'seed works across 9 macroregions' },
+    metricWorks: { zh: '建筑作品', en: 'Works' },
+    metricWorksSub: { zh: '原库建筑与项目记录', en: 'Buildings and projects in the original catalog' },
     metricPeople: { zh: '建筑师与相关人物', en: 'architects and related people' },
-    metricPeopleSub: { zh: '中文名缺失会被明确标出', en: 'missing Chinese labels remain explicit' },
+    metricPeopleSub: { zh: '含建筑教育者与协作者', en: 'Including educators and collaborators' },
     metricPractices: { zh: '工作室 / 事务所', en: 'studios / practices' },
     metricPracticesSub: { zh: '不把个人与机构混为一谈', en: 'people and organizations stay distinct' },
     metricClaims: { zh: '字段级来源主张', en: 'field-level source claims' },
     metricClaimsSub: { zh: '绑定固定修订与记录哈希', en: 'bound to pinned revisions and record hashes' },
     scopeNoticeLabel: { zh: '范围声明', en: 'Scope notice' },
-    boundaryTitle: { zh: '先读这条边界', en: 'Read this boundary first' },
-    boundaryCopy: {
-      zh: '当前目录是事先选定、并钉死 Wikidata 修订版本的种子作品：用来校验映射与溯源流程，不是全球全库普查。右侧 9×8 发现矩阵做加深抽样侦察（每格最多 8 条，按从新到老分波推进），不会自动整库导入；人物、事务所与关系的审核富集在这份种子目录上继续加密。',
-      en: 'The catalog is curated seed works pinned to exact Wikidata revisions—used to validate mapping and provenance, not a world census. The 9×8 discovery matrix deepens scouting (≤8 works per cell, newest-to-oldest waves) and does not bulk-import the world; person, practice, and relation review densifies on this seed catalog.',
-    },
+    boundaryTitle: { zh: '收录范围', en: 'Scope' },
+    boundaryCopy: { zh: '原库是跨地区抽样，不是全球建筑史全集。发现矩阵按 9 个区域和 8 个时期记录取样情况，不能据此推算每个地区的建筑总量。', en: 'This cross-regional sample is not a complete global history. The matrix covers nine regions and eight periods. It tracks sampling activity, not the total number of buildings in each region.' },
     inspectCoverage: { zh: '查看覆盖矩阵', en: 'Inspect coverage matrix' },
     atlasKicker: { zh: '01 · 地理浏览', en: '01 · GEOGRAPHIC BROWSER' },
-    atlasTitle: { zh: '候选作品世界图谱', en: 'World atlas of candidate works' },
-    atlasIntro: {
-      zh: '地图只绘制数据中带坐标的作品；点击标记打开同一份证据详情。缺失坐标不会被猜测补齐。',
-      en: 'The map plots only works with source coordinates. Select a marker to open the same evidence record; missing coordinates are never guessed.',
-    },
+    atlasTitle: { zh: '建筑地图', en: 'Map of works' },
+    atlasIntro: { zh: '地图只显示原库中带坐标的项目。选择标记查看署名与出处。', en: 'The map shows original records with coordinates. Select a marker for credits and sources.' },
     mapVisible: { zh: '当前可见坐标点', en: 'visible coordinate points' },
     mapAria: { zh: '候选建筑物世界地图', en: 'World map of candidate built works' },
     mapTouchEnable: { zh: '移动地图', en: 'Move map' },
@@ -77,12 +113,9 @@
     regionLegendLabel: { zh: '区域图例', en: 'Region legend' },
     mapNote: { zh: '当前 {withCoordinates}/{total} 件作品带来源坐标；其余 {missing} 件保持缺失，不猜测补齐。', en: '{withCoordinates} of {total} works carry source coordinates; the remaining {missing} stay explicitly missing with no guessed coordinates.' },
     coordinateListTitle: { zh: '不用地图浏览：坐标作品清单', en: 'Browse without the map: coordinate-bearing works' },
-    catalogKicker: { zh: '02 · 检索与证据', en: '02 · SEARCH AND EVIDENCE' },
-    catalogTitle: { zh: '建筑史候选目录', en: 'Candidate architectural-history catalog' },
-    catalogIntro: {
-      zh: '中英文名、别名、Wikidata ID、地点与署名均可搜索。搜索、区域、来源派生时期与证据筛选同步驱动地图和目录；实体类型标签只整理目录。',
-      en: 'Search Chinese and English names, aliases, Wikidata IDs, places, and credits. Search, region, source-derived period, and evidence filters drive both map and catalog; entity-type tabs organize the catalog only.',
-    },
+    catalogKicker: { zh: '02 · 查找建筑与人物', en: '02 · FIND WORKS AND PEOPLE' },
+    catalogTitle: { zh: '建筑与建筑师', en: 'Buildings and architects' },
+    catalogIntro: { zh: '查名称、别名、署名、地点或 Wikidata 编号。地点和年代筛选同步更新地图。', en: 'Search names, aliases, contributors, places or Wikidata IDs. The map follows the geographic and period filters.' },
     searchLabel: { zh: '搜索目录', en: 'Search catalog' },
     searchPlaceholder: { zh: '搜索中文名、英文名、别名或 ID…', en: 'Search Chinese/English names, aliases, or IDs…' },
     resetFilters: { zh: '重置筛选', en: 'Reset filters' },
@@ -107,7 +140,7 @@
     mappedExact: { zh: '精确映射', en: 'Exact mapping' },
     ambiguous: { zh: '含混', en: 'Ambiguous' },
     unmapped: { zh: '未映射', en: 'Unmapped' },
-    hasChinese: { zh: '有中文来源名', en: 'Has source Chinese label' },
+    hasChinese: { zh: '有中文名', en: 'Has Chinese name' },
     hasCoordinates: { zh: '有来源坐标', en: 'Has source coordinates' },
     hasCredits: { zh: '有候选署名', en: 'Has candidate credits' },
     openHint: { zh: '点击一行查看来源与关联记录', en: 'Select a row for sources and connected records' },
@@ -123,13 +156,10 @@
     catalogPrevious: { zh: '上一页', en: 'Previous' },
     catalogNext: { zh: '下一页', en: 'Next' },
     catalogPageStatus: { zh: '当前显示 {start}–{end}，筛选结果共 {filtered} 条', en: 'Showing {start}–{end} of {filtered} filtered records' },
-    lineageKicker: { zh: '03 · 待审知识传递', en: '03 · KNOWLEDGE-TRANSFER REVIEW' },
-    lineageTitle: { zh: '原始关系复核图', en: 'Raw relation review graph' },
-    lineageIntro: {
-      zh: '图中虚线只展示人物间的学习与影响线索；右侧清单还可筛选事务所任职、门下任职与共同创立。全部关系均为来源记录的候选线索，不能自动证明师承。',
-      en: 'The dashed graph shows only person-to-person study and influence clues. The semantic list can also filter practice employment, employment-under, and co-founding. Every relation remains a source-recorded candidate and cannot by itself establish lineage.',
-    },
-    lineageCountLabel: { zh: '条候选待审边', en: 'candidate review edges' },
+    lineageKicker: { zh: '03 · 人物关系', en: '03 · CONNECTIONS' },
+    lineageTitle: { zh: '建筑师之间', en: 'Between architects' },
+    lineageIntro: { zh: '图中箭头从老师指向学生，从影响者指向受其影响的人，选读中的任职箭头由雇主指向雇员。共同创立与合作项目用无箭头连线。原库任职与机构记录可在清单里查看。', en: 'Arrows lead from teacher to student, from an influence to its recipient or, in the selected references, from employer to employee. Co-founders and collaborators have undirected links. The list also covers original employment and practice records.' },
+    lineageCountLabel: { zh: '条关系记录', en: 'relationship records' },
     lineageSearchLabel: { zh: '搜索建筑师（含暂无关系边者）', en: 'Search architects (including those without relation edges)' },
     lineageSearchPlaceholder: {
       zh: '搜索中文名、英文名、别名或 Wikidata ID…',
@@ -141,43 +171,37 @@
     lineageTypeInfluence: { zh: '影响关系', en: 'Influence' },
     lineageTypePractice: { zh: '事务所任职', en: 'Practice employment' },
     lineageTypeWorkedFor: { zh: '门下任职', en: 'Employment under' },
-    lineageTypeCofounded: { zh: '共同创立', en: 'Co-founded' },
+    lineageTypeCofounded: { zh: '创办事务所', en: 'Practice founders' },
     lineageEmptyTitle: { zh: '没有符合条件的关系', en: 'No relations match' },
     lineageEmptyCopy: {
       zh: '请放宽搜索或关系类型筛选，或重置后重新浏览。',
       en: 'Broaden the search or relation-type filters, or reset and browse again.',
     },
     lineageEdgelessTitle: { zh: '在册建筑师 · 未在当前图中', en: 'In catalog · not in this graph' },
-    lineageEdgelessCopy: {
-      zh: '以下人物匹配搜索，但未出现在当前筛选的关系图中——通常因为尚无人物↔人物待审关系边（多数为近年收录的建筑师）。点击姓名可查看人物详情。',
-      en: 'These architects match the search but do not appear in the filtered relation graph — usually because they have no person-to-person review edges yet (many were added recently). Click a name to open their record.',
-    },
-    lineageEdgelessNote: { zh: '暂无待审边', en: 'no review edges yet' },
+    lineageEdgelessCopy: { zh: '下列姓名匹配搜索，但不在当前筛选的关系清单中。打开人物档案可查看其他关联。', en: 'These people match your search but have no links in the current selection. Open their profiles to see other connections.' },
+    lineageEdgelessNote: { zh: '当前筛选无记录', en: 'Outside this selection' },
     lineageEdgelessMore: { zh: '另有', en: 'plus' },
     lineageEdgelessMoreSuffix: { zh: '位未列出', en: 'more not shown' },
     lineageWarningTitle: { zh: '关系线索不等于已确认师承。', en: 'Relation clues are not verified lineage.' },
-    lineageWarningCopy: {
-      zh: '本图仅展示人物↔人物知识传递线索；任职与创立关系见人物详情。任何来源记录都不能自动等同于教师、导师或学徒关系，需逐条人工核验。',
-      en: 'This graph shows person-to-person knowledge-transfer clues only; practice employment and founding appear in person details. No source record automatically establishes teaching, mentorship, or apprenticeship; every edge requires human review.',
-    },
+    lineageWarningCopy: { zh: '图中只连接人物↔人物。新增来源与原始学习记录分别显示，点击连线查看出处。', en: 'The graph shows person-to-person links only. New sources and original study records are separate. Select a link for the source.' },
     lineageGraphAria: { zh: '候选知识传递关系图', en: 'Candidate knowledge-transfer review graph' },
-    lineageSizeTitle: { zh: '节点大小 · 全库人物间学习 / 影响候选记录数', en: 'Node size · all cataloged person-to-person study / influence candidates' },
+    lineageSizeTitle: { zh: '节点大小 · 图层内人物关系记录数', en: 'Node size · relationship records in this layer' },
     lineageRecordCount: { zh: '{count} 条', en: 'Records: {count}' },
-    lineageTotalCount: { zh: '全库关联学习 / 影响候选：{count} 条', en: 'Related study / influence candidates in the full catalog: {count}' },
+    lineageTotalCount: { zh: '该图层中的关系记录共 {count} 条', en: 'Related records in this layer · {count}' },
     lineageVisibleCount: { zh: '当前图中可见：{count} 条', en: 'Visible in the current graph: {count}' },
     lineageCountMeaning: { zh: '记录数量不代表历史地位或关系可信度。', en: 'Record counts do not measure historical standing or relationship reliability.' },
     lineageSizeNote: {
-      zh: '按关系 ID 去重，每条记录对每位关联人物计一次。完整人物间学习 / 影响候选记录决定固定大小标尺；搜索与类型筛选不改变同一人物的节点大小。记录数量不代表历史地位或关系可信度；虚线仍是待审线索。',
-      en: 'Each relation ID counts once per associated person. All cataloged person-to-person study / influence candidates set a fixed size scale; search and type filters do not resize the same person. Counts do not measure historical standing or relationship reliability; dashed edges remain clues awaiting review.',
+      zh: '按关系 ID 去重，每条记录对每位关联人物计一次。基础图层包含全部学习与影响记录，选读和新增记录按开启的图层计入。搜索时节点大小保持不变。记录数量不代表历史地位或关系可信度；虚线仍是待审线索。',
+      en: 'Each relation ID counts once per associated person. The scale covers the base study and influence records plus any additional layers in use. Searching does not resize the same person. Counts do not measure historical standing or relationship reliability; dashed edges remain clues awaiting review.',
     },
     lineageOpenEvidence: { zh: '点击关系线查看原始记录与证据。', en: 'Click the edge to inspect its raw record and evidence.' },
     graphUnavailableTitle: { zh: '关系图未能加载', en: 'Relation graph could not load' },
     graphUnavailableCopy: { zh: '右侧的语义化关系清单仍可完整浏览。', en: 'The semantic relation list remains fully available.' },
-    coverageKicker: { zh: '04 · 覆盖诚实度', en: '04 · COVERAGE HONESTY' },
-    coverageTitle: { zh: '9 区域 × 8 时期发现矩阵', en: '9-region × 8-period discovery matrix' },
+    coverageKicker: { zh: '04 · 区域与时期', en: '04 · REGIONS AND PERIODS' },
+    coverageTitle: { zh: '9 个地区，8 个时期', en: '9 regions, 8 periods' },
     coverageIntro: {
-      zh: '发现矩阵共 72 个区域×时期单元，回答“去 Wikidata 侦察时能不能找到候选”；每格最多抽 8 条作为发现回执，并按从新到老分波扩入种子目录。它不等于全球全库，也不替代对人物、建筑、事务所与关系的逐条审核富集。',
-      en: 'The discovery matrix has 72 region × period cells and answers whether Wikidata yields candidates (≤8 scouted receipts each), promoted into the seed catalog in newest-to-oldest waves. It is not a world census and does not replace person, work, practice, and relation review.',
+      zh: '表格按地区和时期列出 72 个样本组。每格括号内的两个数字分别是该次抽样选中的建筑数与找到的候选数。',
+      en: 'The 72 region × period cells show the number of buildings sampled and the number of candidates found in each search.',
     },
     coverageProgressAria: { zh: '覆盖进度', en: 'Coverage progress' },
     coverageComplete: { zh: '发现单元已运行', en: 'discovery cells run' },
@@ -188,18 +212,18 @@
     blocked: { zh: '受阻', en: 'Blocked' },
     partial: { zh: '部分运行', en: 'Partial' },
     complete: { zh: '已运行', en: 'Run' },
-    fixtureTitle: { zh: '种子作品的区域分布', en: 'Regional distribution of seed works' },
+    fixtureTitle: { zh: '原库建筑的地区分布', en: 'Original works by region' },
     fixtureCopy: {
-      zh: '柱状图只说明这批钉死修订的种子作品落在哪些宏观区域，用来验管线；不等于该区域已普查完成。',
-      en: 'The bars show where these revision-pinned seed works land by macroregion—for pipeline validation, not a claim that each region has been fully surveyed.',
+      zh: '柱长表示原库收录的建筑数量，便于比较各地区的资料覆盖情况。',
+      en: 'The bars compare the number of buildings in the original catalog across regions.',
     },
     methodKicker: { zh: '05 · 方法、来源与许可', en: '05 · METHOD, SOURCES, AND RIGHTS' },
-    methodTitle: { zh: '复用前人研究，但不跳过证据治理', en: 'Reuse prior research without skipping evidence governance' },
+    methodTitle: { zh: '来源与核验', en: 'Sources and verification' },
     methodIntro: {
-      zh: '来源登记表区分“可以发现候选”“可以发布字段”“适合证明关系”与“适合覆盖研究”。适配器可用性也与来源权威性分开记录。',
-      en: 'The source registry separates candidate discovery, publishable fields, relationship authority, and coverage utility. Adapter readiness is also tracked separately from source authority.',
+      zh: '每条专题选读都附有出处。原库的来源、取样情况和审核记录列在下方。',
+      en: 'Each selected reading links to its source. The original catalog’s sources, sampling and review history are summarized below.',
     },
-    methodOneTitle: { zh: '先接权威聚合', en: 'Start with established aggregators' },
+    methodOneTitle: { zh: '独立来源', en: 'Independent sources' },
     methodOneCopy: { zh: '优先接入 Wikidata、Getty Vocabularies、Archnet、GAHTC 等已登记的外部知识组织。证据只接受 independent_external 发布者；qrost 自写研究简报不作为信息来源或证据。', en: 'Prioritize registered external knowledge organizations such as Wikidata, Getty Vocabularies, Archnet, and GAHTC. Evidence accepts only independent_external publishers; research briefs written by qrost are never an information source or evidence authority.' },
     methodTwoTitle: { zh: '字段级溯源', en: 'Field-level provenance' },
     methodTwoCopy: { zh: '名称、坐标、署名与关系分别保存证据；一个来源的“有记录”不等于本项目“已核验”。', en: 'Names, coordinates, credits, and relations keep separate evidence. “Recorded by a source” is not “verified by this project.”' },
@@ -217,7 +241,7 @@
     initErrorTitle: { zh: '数据浏览器未能初始化', en: 'The data browser could not initialize' },
     initErrorCopy: { zh: '请通过本地 HTTP 服务器或 GitHub Pages 打开；静态说明仍可阅读。', en: 'Open through a local HTTP server or GitHub Pages; the static methodology remains readable.' },
     sourceCount: { zh: '{count} 个登记来源', en: '{count} registered sources' },
-    resultCount: { zh: '显示 {shown} / {total} 条候选目录记录', en: 'Showing {shown} of {total} candidate catalog records' },
+    resultCount: { zh: '共匹配 {shown} / {total} 条记录', en: 'Matched {shown} of {total} catalog records' },
     noChineseLabel: { zh: '中文来源名缺失', en: 'No source Chinese label' },
     claimsCount: { zh: '{count} 条主张', en: '{count} claims' },
     creditsCount: { zh: '{count} 项候选署名', en: '{count} candidate credits' },
@@ -436,11 +460,24 @@
       discovery_and_citation_only: { zh: '仅发现与引用', en: 'Discovery and citation only' },
     },
     relation_type: {
-      student_of_recorded: { zh: '来源记录的学习关系候选', en: 'Source-recorded student relation candidate' },
-      documented_influence: { zh: '来源记录的影响关系候选', en: 'Source-recorded influence candidate' },
-      worked_at_practice: { zh: '来源记录的任职关系候选', en: 'Source-recorded practice employment candidate' },
-      worked_for: { zh: '来源记录的门下任职候选', en: 'Source-recorded employment-under candidate' },
-      cofounded_with: { zh: '来源记录的共同创立候选', en: 'Source-recorded co-founded candidate' },
+      student_of_recorded: { zh: '学习记录', en: 'Study record' },
+      doctoral_advisor: { zh: '博士指导', en: 'Doctoral supervision' },
+      professional_collaborator: { zh: '职业合作', en: 'Professional collaboration' },
+      documented_influence: { zh: '影响记录', en: 'Recorded influence' },
+      worked_at_practice: { zh: '任职于', en: 'Employed by' },
+      worked_for: { zh: '为其工作', en: 'Worked for' },
+      cofounded_with: { zh: '创办事务所', en: 'Founded practice' },
+      formal_teacher: { zh: '教学记录', en: 'Teaching record' },
+      master_of_apprentice: { zh: '学徒记录', en: 'Apprenticeship record' },
+      teacher: { zh: '教学', en: 'Taught' },
+      mentor: { zh: '导师指导', en: 'Mentored' },
+      apprentice: { zh: '学徒实践', en: 'Apprenticeship' },
+      office: { zh: '事务所任职', en: 'Office employment' },
+      founders: { zh: '共同创立', en: 'Co-founders' },
+      project: { zh: '项目合作', en: 'Project partners' },
+      teaching: { zh: '共同执教', en: 'Co-teachers' },
+      influence: { zh: '影响', en: 'Influence' },
+      successor: { zh: '项目接续', en: 'Succession' },
     },
     predicate: {
       student_of_recorded: { zh: '来源记录的学习关系', en: 'Source-recorded student relation' },
@@ -487,13 +524,15 @@
   }
 
   function name(entity) {
-    return pick(entity && entity.name_zh, entity && entity.name_en);
+    const translated = entity && (entity.readingProfile || entity.reading);
+    return pick(entity?.name_zh || translated?.zh, entity?.name_en || translated?.en);
   }
 
   function secondaryName(entity) {
     if (!entity) return '';
     const primary = name(entity);
-    const alternate = language === 'zh' ? entity.name_en : entity.name_zh;
+    const translated = entity.readingProfile || entity.reading;
+    const alternate = language === 'zh' ? entity.name_en || translated?.en : entity.name_zh || translated?.zh;
     return alternate && alternate !== primary ? alternate : '';
   }
 
@@ -546,9 +585,9 @@
     setLanguage(language === 'zh' ? 'en' : 'zh');
   }
 
-  function setTheme(dark) {
+  function setTheme(dark, remember = true) {
     document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
+    try { if (remember) localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
     applyThemeUi();
     window.dispatchEvent(new CustomEvent('architecturehistory:themechange', {
       detail: { dark: dark },
@@ -564,13 +603,13 @@
     });
     try {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (event) {
-        if (!localStorage.getItem(THEME_KEY)) setTheme(event.matches);
+        if (!localStorage.getItem(THEME_KEY) && !localStorage.getItem('qrost-home-theme')) setTheme(event.matches, false);
       });
     } catch (_) {}
   }
 
   try {
-    const saved = localStorage.getItem(LANG_KEY);
+    const saved = localStorage.getItem(LANG_KEY) || localStorage.getItem('qrost-home-lang');
     if (saved === 'zh' || saved === 'en') language = saved;
   } catch (_) {}
 

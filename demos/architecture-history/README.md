@@ -4,30 +4,78 @@
 practices, built works, places, credits, and documented knowledge-transfer
 relationships.
 
-The project is intentionally a **curated pilot**, not a claim to have completed
-global architectural history. Public counts distinguish discovered candidates,
-reviewed facts, contested claims, and gaps in coverage.
+The browser opens on a building–architect–relationship index. Select a
+building to see its named contributors and project phases. Select a person
+to move between their works, colleagues, teachers, and students. Search accepts
+Chinese and English names, transliterations, and Wikidata IDs. The catalog
+and relationship lists also cover results outside the featured profiles.
 
-The current catalog contains 17078 works, 11418 people, 247 practices, 135 places, 3547 relationship edges, and 142055 source claims. Exact
-direct-P31 mapping currently classifies 3917 works, while 3083 remain unmapped and
-83 remain ambiguous. Wikidata is the primary structured source; a refreshed
-24-anchor Getty ULAN P245 crosswalk is regenerated locally per re-hydrate
-(gitignored infra), but the reciprocal Getty identity overlay is blocked as of
-2026-08-07 because `vocab.getty.edu` returns HTTP 499 (`Service temporarily
-degraded`) for JSON-LD and RDF downloads. Public people therefore still carry
-zero `ulan` external ids. Agentic verification (`reviewer-agentic-cursor`,
-2026-11-28) has verified all 113 places, all 159 practices, 1075
-people, and 168 works (1515 verified entities and relations). Known-period works
-stay candidate because `field_period` is only indirectly evidenced from
-P571/P1619. All 2842 relations remain `candidate` by design — Wikidata's
-relationship dimension is `candidate`-authority, so verified lineage requires a
-stronger source (Getty ULAN relationships, academic literature) than Wikidata
-alone provides.
+## Scope and provenance
+
+The base release contains 17,078 works, 11,418 people, 247 practices, 135
+places, 3,547 relationship records, and 142,055 source claims. Direct P31
+mapping classifies 14,027 works. Another 2,749 are unmapped and 302 are
+ambiguous. The verified total of 2,681 covers 135 places, 247 practices,
+2,132 people, and 167 works. All base relationships remain candidates.
+The release manifest and map counts refer to this base collection.
+
+The browser joins two supplemental indexes in memory. Neither changes
+verification status, invents a coordinate, or writes to the published JSON.
+
+- `assets/js/reading.js` contains bilingual project and relationship readings.
+  Each cites a specific publication. Dates refer to the phase in that source.
+  Project credits can include competition entries, separate extensions and
+  restoration work. Chinese transliterations also serve as search terms.
+- `assets/js/reading-candidates.js` includes candidate architect credits (P84)
+  and explicit opening dates (P1619), study records (P1066, P802), doctoral
+  advising (P184, P185), influences (P737) and professional collaborators
+  (P1327). Each record links to a Wikidata revision. The base release remains
+  available if the candidate file is unavailable. Opening dates are labeled
+  separately from design and completion. Coverage of projects and people is
+  incomplete, especially for non-European architects and early periods.
+- To rebuild the supplemental projection, use
+  `python3 tools/reading_candidates.py --scratch PATH --fetch --extend`.
+  A refresh resolves new Wikidata revisions. Use the same raw responses without
+  `--fetch` to reproduce a given pass. The published records are sufficient
+  for offline checks with `python3 tools/reading_candidates.py --check`.
+  Regenerate the home counts with `node tools/test_reading_index.js --write`,
+  refresh the HTML asset tokens, and run `python3 tools/build.py` at the site root.
+- The two-person search finds one shortest chain in the enabled data. It
+  traverses both directions and keeps each arrow in the source direction.
+  The default includes unreviewed records. Switching them off leaves sourced
+  readings and verified links. Co-credits are optional and link to the work.
+  A missing chain only describes the current index. The overview groups
+  connected nodes for readability. Neither distance nor placement is evidence.
+- `assets/js/reading-index.js` joins on IDs. A shared credit is an undirected
+  link through a building. It does not assert collaboration, acquaintance,
+  or teaching. Direct links retain their individual sources. The reading
+  layer distinguishes studio employment, teaching, mentorship, influence,
+  project succession, joint projects, joint teaching, and shared practices.
+  Teaching, influence and office links in this layer begin at the teacher,
+  influence or employer. The original employment records keep their original
+  direction and label. Select additional layers in the relationship browser.
+- The public index hides two father/son mistakes and a misplaced credit from navigation.
+  A disputed Sullivan–Lloyd Wright record is available through the teaching
+  review note. The Palace of Westminster keeps the original evidence and
+  shows Parliament’s attribution to Charles Barry alongside a correction.
+  Boston Public Library links to its McKim and Boylston Street buildings
+  separately. Philip Johnson’s credit belongs on Boylston Street. A shared
+  institution alone adds no connection between the two buildings’ designers.
+  Repeated identical roles and phases are displayed once. Source claims
+  remain unchanged.
+
+Run `node tools/test_reading_index.js` to check the join and report its
+current coverage. Run `python3 tools/reading_candidates.py --check` to check
+the Wikidata subset offline. After changing any local script or stylesheet,
+refresh asset versions with
+`PYTHONPATH=tools python3 -c 'import build; build.refresh_html_tokens()'`
+and run `python3 tools/test_page_contract.py`. The browser tests are in
+`tools/reading.spec.cjs`. See `tools/README.md` for the release pipeline.
 
 ## Data authority
 
 The **local SQLite store** (`data/architecture-history.db`, gitignored) is the
-single editable source of truth. Edits flow one direction — SQLite → catalog
+single editable source of truth for the base release. Edits flow one direction — SQLite → catalog
 shard → public JSON — via `python3 tools/db.py export` (which also runs the
 full validate/test gate). The public JSON below is a projection; never hand-edit
 it. See `tools/README.md` for the complete edit flow and the Wikidata re-hydrate
@@ -42,7 +90,7 @@ The public data graph lives in `assets/data/`:
 
 - `source-registry.json` — source access, reuse, attribution, and bias decisions;
 - `reviewers.json` — explicitly authorized human or agentic editorial reviewers;
-- `people.json`, `practices.json`, `places.json`, `works.json` — entities;
+- `people.json`, `practices.json`, `places.json`, `works/shard-*.json` — entities;
 - `claims/` — field- and relation-level evidence, sharded by subject id
   (`claims/shard-00.json` … `shard-31.json`, bucketed via
   `tools/claims_shards.py`);

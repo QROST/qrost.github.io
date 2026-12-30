@@ -32,12 +32,24 @@ def summaries(root: Path) -> list[tuple[str, str, str, str, str]]:
         f"{practices} practices and {places} places — searchable map, field-level evidence, raw relation "
         f"review and a 9 × 8 coverage ledger, with {verified} verified entity/relationship records."
     )
+    reading_path = root / "demos/architecture-history/tools/reading-summary.json"
+    reading = json.loads(reading_path.read_text(encoding="utf-8"))
+    for key in ("works", "people", "personLinks", "coCredits"):
+        if type(reading.get(key)) is not int or reading[key] < 0:
+            raise ValueError(f"home summaries: invalid reading index {key}")
+    if (reading["baseWorks"], reading["basePeople"]) != (architecture["works"], architecture["people"]):
+        raise ValueError("home summaries: reread architecture catalog before projecting home counts")
+    works, people, links = (f"{reading[key]:,}" for key in ("works", "people", "personLinks"))
     architecture_en = (
-        f"Explore the base catalog of {works} works and {people} people. "
-        "Follow building credits, collaborations and teaching links."
+        f"Explore {works} works and {people} people. "
+        f"Trace {links} relationship records back to their sources."
     )
     architecture_zh = (
-        f"从基础目录中的 {works} 件作品和 {people} 位人物出发，查找建筑署名、师承和合作关系。"
+        f"检索 {works} 件作品和 {people} 位人物，追溯 {links} 条人物关系的出处。"
+    )
+    architecture_readme += (
+        f" The combined index covers {works} works, {people} people and {links} person-to-person "
+        f"records, with {reading['coCredits']:,} pairs of co-credited people counted separately."
     )
     cities, core, specialist = (f"{auto[key]:,}" for key in ("cities", "core_cities", "specialist_cities"))
     organizations, facilities, media = (f"{auto[key]:,}" for key in ("organizations", "facilities", "media"))

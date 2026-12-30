@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+/* Offline contract for the view-time join. Run from any working directory. */
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+global.window = {};
+for (const file of ['reading', 'reading-candidates', 'reading-index']) require('../assets/js/' + file + '.js');
+const reading = window.ARCH_READING;
+const candidates = window.ARCH_READING_CANDIDATES;
+const { create } = window.ARCH_INDEX;
+const dir = path.resolve(__dirname, '../assets/data');
+const read = key => require(path.join(dir, key + '.json'))[key];
+const data = {
+  people: read('people'), places: read('places'), practices: read('practices'), relations: read('relations'),
+  works: fs.readdirSync(path.join(dir, 'works')).filter(name => /^shard-\d+\.json$/.test(name))
+    .flatMap(file => require(path.join(dir, 'works', file)).works),
+};
+const baseCredits = data.works.map(work => work.credits.length);
+const index = create(data, reading, candidates);
+const person = key => reading.people[key].id;
+const work = id => index.entities[id];
+const people = Object.values(reading.people);
+const checkLanguage = row => assert.ok(row.zh && row.en, JSON.stringify(row));
+assert.equal(index.all.length, data.works.length + data.people.length + data.practices.length + data.places.length +
+  index.all.filter(e => e.supplement).length, 'new items must not replace catalog entities');
+assert.deepEqual(data.works.map(work => work.credits.length), baseCredits, 'original credits mutated');
+assert.equal(people.length, new Set(people.map(row => row.id)).size);
+assert.equal(reading.works.length, new Set(reading.works.map(row => row.id)).size);
+for (const source of Object.values(reading.sources)) {
+  checkLanguage(source);
+  assert.equal(new URL(source.url).protocol, 'https:');
+}
+for (const row of people.concat(reading.works)) {
+  checkLanguage(row);
+  const entity = index.entities[row.id];
+  if (row.id.includes('-wd-')) assert.ok(!entity.supplement, 'unknown catalog ID ' + row.id);
+  assert.ok(index.references.get(row.id)?.length, 'missing source ' + row.id);
+  if (!row.authors) {
+    assert.ok(index.byPerson.has(row.id) || index.worksByPerson.has(row.id), 'orphan profile ' + row.id);
+    continue;
+  }
+  assert.ok(reading.sources[row.ref]);
+  assert.ok(row.cityZh && row.cityEn && row.authors.length && row.region);
+  if (row.institution) {
+    assert.ok(index.related.get(row.id).includes(row.institution));
+    assert.ok(index.related.get(row.institution).includes(row.id));
+  }
+  assert.equal(row.authors.length, new Set(row.authors).size);
+  for (const [id, phase] of Object.entries(row.phases || {})) {
+    checkLanguage(phase);
+    if (phase.ref) assert.ok(index.references.get(row.id).includes(reading.sources[phase.ref]));
+    assert.ok(row.authors.includes(id));
+  }
+  for (const id of row.authors) assert.ok(index.worksByPerson.get(id).includes(entity));
+}
+const ids = new Set();
+for (const row of index.relations) {
+  assert.ok(!ids.has(row.id), row.id);
+  ids.add(row.id);
+  assert.notEqual(row.from_id, row.to_id);
+  for (const id of [row.from_id, row.to_id]) {
+    assert.ok(index.entities[id] && index.byPerson.get(id).includes(row), 'missing endpoint ' + id);
+    if (row.source) assert.equal(index.entities[id].entity_type, 'person');
+  }
+  if (row.group === 'reading') {
+    checkLanguage(row);
+    assert.ok(reading.sources[row.ref]);
+    assert.equal(row.undirected, ['project', 'founders', 'teaching'].includes(row.relation_type));
+  }
+  if (row.group === 'fresh') {
+    const kinds = { P1066: 'student_of_recorded', P802: 'student_of_recorded',
+      P184: 'doctoral_advisor', P185: 'doctoral_advisor', P737: 'documented_influence', P1327: 'professional_collaborator' };
+    assert.equal(row.relation_type, kinds[row.property]);
+    assert.equal(row.undirected, row.property === 'P1327');
+    assert.match(row.source.url, /&oldid=\d+$/);
+  }
+}
+assert.equal(index.relations.filter(row => row.group === 'reading').length, reading.relations.length);
+assert.equal(index.relations.filter(row => row.group === 'fresh').length, candidates.relations.length);
+for (const row of index.works) {
+  const credits = new Set();
+  for (const credit of row.credits) {
+    const key = [credit.entity_id, credit.role, credit.phase].join('|');
+    assert.ok(!credits.has(key), 'duplicate contributor ' + row.id);
+    credits.add(key);
+    assert.ok(index.entities[credit.entity_id] && (credit.claim_id || credit.source?.url));
+  }
+}
+for (const row of candidates.works) {
+  assert.ok(index.references.get(row.id).some(source => source.url === row.url), row.id);
+  for (const { entity_id: id } of row.credits) {
+    assert.ok(index.worksByPerson.get(id).some(w => w.id === row.id), row.id);
+  }
+}
+// Same work across generations must not imply that the architects met.
+const shared = index.shared.get(person('murphy')).get(person('guan'));
+assert.ok(shared.some(w => w.id === 'work-reading-tsinghua-library'));
+assert.ok(!index.byPerson.get(person('guan')).some(r => [r.from_id, r.to_id].includes(person('murphy'))));
+assert.ok(index.byPerson.get(person('guan')).some(r =>
+  r.from_id === person('lin') && r.to_id === person('guan') && r.relation_type === 'mentor' && !r.undirected));
+assert.ok(index.shared.get(person('wang')).has(person('lu')));
+assert.ok(work('work-wd-q54854431').credits.some(c => c.entity_id === person('liu')));
+assert.ok(work('work-wd-q62408').credits.some(c => c.entity_id === person('barry')));
+assert.ok(!work('work-wd-q62408').credits.some(c => c.entity_id === 'person-wd-q5075445'));
+assert.ok(!work('work-wd-q4948040').credits.some(c => c.entity_id === person('johnson')));
+assert.ok(work('work-reading-boylston').credits.some(c => c.entity_id === person('johnson')));
+assert.equal(index.related.get('work-wd-q894583').length, 2);
+assert.ok(data.relations.some(r => r.id === index.excludedRelation));
+assert.ok(!ids.has(index.excludedRelation));
+// Exercise both an incoming study record and a repeated source with reversed
+// endpoints on a tiny fixture, including when the optional dataset is empty.
+const sample = { people: data.people.slice(0, 3), works: [], practices: [], places: [], relations: [] };
+const [a, b, c] = sample.people.map(row => row.id);
+sample.relations.push({ id: 'old', relation_type: 'student_of_recorded', from_id: a, to_id: b });
+const emptyReading = { people: {}, works: [], relations: [] };
+const example = create(sample, emptyReading, {
+  works: [],
+  relations: [
+    { from_id: b, to_id: a, property: 'P1066' },
+    { from_id: a, to_id: c, property: 'P802', url: 'https://www.wikidata.org/w/index.php?oldid=1' },
+    { from_id: a, to_id: c, property: 'P1066' },
+  ],
+});
+assert.equal(example.relations.length, 2);
+assert.equal(example.byPerson.get(c)[0].group, 'fresh');
+assert.equal(example.byPerson.get(c)[0].source.en, 'Wikidata · P802');
+assert.equal(example.byPerson.get(c)[0].from_id, a);
+const approved = { includeCandidates: false };
+assert.equal(index.connect(person('lin'), person('guan'), approved)[0].link.relation_type, 'mentor');
+assert.equal(index.connect(person('guan'), person('lin'), approved)[0].link.from_id, person('lin'));
+const shareOnly = index.connect(person('guan'), person('murphy'), { ...approved, includeShared: true });
+assert.equal(shareOnly.length, 1);
+assert.equal(shareOnly[0].work.id, 'work-reading-tsinghua-library');
+assert.ok(!index.connect(person('guan'), person('murphy'), approved)?.some(step => step.work));
+assert.deepEqual(example.connect(a, a), []);
+assert.equal(example.connect(a, 'missing'), null);
+assert.equal(example.connect(a, b, approved), null);
+const journey = example.connect(b, c);
+assert.equal(journey.length, 2);
+assert.equal(journey[0].link.from_id, a);
+assert.equal(journey[0].from, b);
+assert.equal(journey[1].from, a);
+assert.equal(journey[1].to, c);
+assert.equal(journey[1].link.property, 'P802');
+const unlinked = index.people.filter(p => !index.worksByPerson.has(p.id) && !index.byPerson.has(p.id));
+const contact = index.relations.filter(row =>
+  [row.from_id, row.to_id].every(id => index.entities[id].entity_type === 'person'));
+const report = {
+  baseWorks: data.works.length,
+  basePeople: data.people.length,
+  works: index.works.length,
+  people: index.people.length,
+  credits: index.works.reduce((sum, work) => sum + work.credits.length, 0),
+  personLinks: contact.length,
+  practiceLinks: index.relations.length - contact.length,
+  uniquePairs: new Set(contact.map(row => [row.from_id, row.to_id].sort().join('|'))).size,
+  coCredits: index.sharedPairs,
+  isolatedPeople: unlinked.length,
+  peopleWithWorks: index.people.filter(p => index.worksByPerson.has(p.id)).length,
+  selectedProjects: reading.works.length,
+  selectedPeople: people.length,
+  selectedCredits: reading.works.reduce((sum, row) => sum + row.authors.length, 0),
+  selectedLinks: reading.relations.length,
+  selectedSources: Object.keys(reading.sources).length,
+  candidateWorks: candidates.works.length,
+  candidateCredits: candidates.works.reduce((sum, row) => sum + row.credits.length, 0),
+  candidateLinks: index.relations.filter(row => row.group === 'fresh').length,
+  openingYears: candidates.works.filter(work => work.opened).length,
+};
+const file = path.join(__dirname, 'reading-summary.json');
+if (process.argv.includes('--write')) fs.writeFileSync(file, JSON.stringify(report, null, 2) + '\n');
+assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), report, 'Regenerate with node tools/test_reading_index.js --write');
+console.log('Reading index OK', report);

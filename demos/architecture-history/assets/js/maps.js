@@ -46,7 +46,7 @@
     const element = document.getElementById('world-map');
     if (!element) return null;
     if (!worldChart) {
-      worldChart = window.echarts.init(element, null, { renderer: 'canvas' });
+      worldChart = window.echarts.init(element, null, { renderer: 'canvas', devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5) });
       worldChart.on('click', function (params) {
         if (params.data && params.data.entityId && worldClick) {
           worldClick(params.data.entityId);
@@ -63,6 +63,7 @@
       const i18n = window.ARCH_I18N;
       const entitiesById = context.entitiesById || {};
       worldClick = context.onClick || worldClick;
+      const dense = works.length > 1000;
       const points = works
       .filter(function (work) {
         return work.coordinates &&
@@ -70,6 +71,15 @@
           typeof work.coordinates.lng === 'number';
       })
       .map(function (work) {
+        if (dense) {
+          // Names and credits are needed only when the pointer reaches a dot.
+          return {
+            entityId: work.id,
+            value: [work.coordinates.lng, work.coordinates.lat],
+            itemStyle: { color: REGION_COLORS[work.region] || REGION_COLORS.unknown, borderWidth: 0, opacity: .82 },
+            symbolSize: 6,
+          };
+        }
         const place = entitiesById[work.place_id];
         const creditNames = (work.credits || []).map(function (credit) {
           return i18n.name(entitiesById[credit.entity_id] || { name_en: credit.entity_id });
@@ -94,7 +104,8 @@
       });
 
       chart.setOption({
-      animationDuration: 450,
+      animation: !dense,
+      animationDuration: 320,
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'item',
@@ -106,6 +117,16 @@
         extraCssText: 'box-shadow:0 12px 30px rgba(0,0,0,.14);border-radius:6px;',
         formatter: function (params) {
           if (!params.data || !params.data.entityId) return '';
+          if (dense) {
+            const work = entitiesById[params.data.entityId];
+            if (!work) return '';
+            const place = entitiesById[work.place_id];
+            const contributors = work.credits.map(c => entitiesById[c.entity_id]).filter(Boolean).map(e => i18n.name(e));
+            return '<strong>' + escapeHtml(i18n.name(work)) + '</strong><br>' +
+              escapeHtml(place ? i18n.name(place) : i18n.t('unknown')) + ' · ' +
+              escapeHtml(i18n.enumLabel('region', work.region)) +
+              (contributors.length ? '<br>' + escapeHtml(contributors.join(' · ')) : '');
+          }
           const credits = params.data.creditNames.length
             ? '<br><span style="color:' + cssVar('--ink-faint') + '">' +
               escapeHtml(params.data.creditNames.join(' · ')) + '</span>'
@@ -174,7 +195,7 @@
     const element = document.getElementById('lineage-graph');
     if (!element) return null;
     if (!lineageChart) {
-      lineageChart = window.echarts.init(element, null, { renderer: 'canvas' });
+      lineageChart = window.echarts.init(element, null, { renderer: 'canvas', devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5) });
       lineageChart.on('click', function (params) {
         if (params.dataType === 'node' && params.data && params.data.entityId && lineageClick) {
           lineageClick(params.data.entityId);
@@ -214,8 +235,10 @@
   }
 
   function lineageSize(count, maximum) {
-    // Keep small nodes selectable, then use a square-root scale without a count cap.
-    return Math.sqrt(24 * 24 + (56 * 56 - 24 * 24) * count / Math.max(1, maximum));
+    // A fixed scale within each layer, independent of the current query.
+    const min = maximum > 45 ? 4 : 12;
+    const max = maximum > 45 ? 24 : 32;
+    return Math.sqrt(min * min + (max * max - min * min) * count / Math.max(1, maximum));
   }
 
   function renderLineageLegend(maximum) {
@@ -233,6 +256,84 @@
           escapeHtml(i18n.t('lineageRecordCount', { count: count })) + '</span>';
       }).join('') +
       '<span class="lineage-size-note">' + escapeHtml(i18n.t('lineageSizeNote')) + '</span>';
+  }
+
+  // A finite layout keeps the same people together across locale changes.
+  // Each hub gets a rectangle proportional to the number of people around it.
+  // Cross-group links remain in the chart. No inferred links are added.
+  function placePeople(nodes, links) {
+    if (!nodes.length) return;
+    const peers = new Map(nodes.map(node => [node.id, new Set()]));
+    for (const {source, target} of links) {
+      peers.get(source).add(target);
+      peers.get(target).add(source);
+    }
+    const ranked = nodes.slice().sort((a, b) =>
+      peers.get(b.id).size - peers.get(a.id).size || a.id.localeCompare(b.id, 'en'));
+    const groups = [], membership = new Map();
+    for (const node of ranked) {
+      if (membership.has(node.id)) continue;
+      const neighbors = peers.get(node.id);
+      const assigned = [...neighbors].find(id => membership.has(id));
+      const central = neighbors.size >= 5 && neighbors.size * 2 >=
+        Math.max(0, ...Array.from(neighbors, id => peers.get(id).size));
+      let group = assigned && !central && membership.get(assigned);
+      if (!group) {
+        group = [];
+        groups.push(group);
+      }
+      group.push(node);
+      membership.set(node.id, group);
+    }
+
+    const overview = nodes.length > 45;
+    const names = new Set(ranked.slice(0, 12).filter(node =>
+      !overview || peers.get(node.id).size >= 4).map(node => node.id));
+    const place = (node, x, y) => {
+      node.x = x;
+      node.y = y;
+      const label = node.label = {
+        show: nodes.length <= 18 || names.has(node.id),
+        position: x < 0.5 ? 'right' : 'left',
+      };
+      if (!overview && nodes.length <= 18 && Math.abs(x - .5) < .14) {
+        label.position = y > .32 ? 'top' : 'bottom';
+      }
+    };
+    function fill(group, x, y, w, h) {
+      const mx = x + w / 2, my = y + h / 2;
+      if (group.length === 2) {
+        const dx = w >= h ? w * .27 : 0, dy = w < h ? h * .27 : 0;
+        place(group[0], mx - dx, my - dy);
+        place(group[1], mx + dx, my + dy);
+        return;
+      }
+      const count = group.length - 1;
+      const ring = count < 13;
+      place(group[0], mx, my);
+      for (let i = 0; i < count; i++) {
+        const angle = ring ? (i / count * 2 + .12) * Math.PI : (i + 1) * 2.39996323;
+        const radius = ring ? .416 : .47 * Math.sqrt((i + 1) / count);
+        place(group[i + 1], mx + w * radius * Math.cos(angle), my + h * radius * Math.sin(angle));
+      }
+    }
+    function pack(parts, x, y, w, h) {
+      if (parts.length === 1) return fill(parts[0], x, y, w, h);
+      const total = parts.reduce((sum, group) => sum + group.length, 0);
+      let k = 1, first = parts[0].length;
+      while (k + 1 < parts.length && first + parts[k].length / 2 < total / 2) {
+        first += parts[k++].length;
+      }
+      const ratio = first / total;
+      if (w > h) {
+        pack(parts.slice(0, k), x, y, w * ratio, h);
+        pack(parts.slice(k), x + w * ratio, y, w * (1 - ratio), h);
+      } else {
+        pack(parts.slice(0, k), x, y, w, h * ratio);
+        pack(parts.slice(k), x, y + h * ratio, w, h * (1 - ratio));
+      }
+    }
+    pack(groups, 0, 0, 1, .64);
   }
 
   function renderLineage(relations, context) {
@@ -253,6 +354,9 @@
       const allCounts = relationCounts(allRelations);
       const visibleCounts = relationCounts(visibleRelations);
       const maximum = Math.max(0, ...allCounts.values());
+      const overview = visibleCounts.size > 45;
+      const nodeColor = cssVar('--cobalt'), nodeBorder = cssVar('--surface-strong');
+      const edgeColor = cssVar('--terracotta');
       const nodes = Array.from(visibleCounts.keys()).map(function (id) {
       const entity = entitiesById[id] || { name_en: id };
       const totalCount = allCounts.get(id) || 0;
@@ -265,9 +369,9 @@
         visibleRelationCount: visibleCounts.get(id),
         symbolSize: lineageSize(totalCount, maximum),
         itemStyle: {
-          color: cssVar('--cobalt'),
-          borderColor: cssVar('--surface-strong'),
-          borderWidth: 2,
+          color: nodeColor,
+          borderColor: nodeBorder,
+          borderWidth: overview ? .65 : 1.2,
         },
       };
       });
@@ -277,18 +381,20 @@
           target: relation.to_id,
           relationId: relation.id,
           relationType: relation.relation_type,
+          ...(relation.undirected ? { symbol: ['none', 'none'] } : {}),
           lineStyle: {
-            color: cssVar('--terracotta'),
+            color: edgeColor,
             type: 'dashed',
-            width: 1.2,
-            opacity: 0.68,
-            curveness: 0.08,
+            width: overview ? .78 : 1.3,
+            opacity: overview ? .25 : .8,
+            curveness: overview ? .09 : .05,
           },
         };
       });
 
+      placePeople(nodes, links);
       chart.setOption({
-      animationDuration: 450,
+      animation: false,
       backgroundColor: 'transparent',
       tooltip: {
         confine: true,
@@ -311,27 +417,29 @@
       },
       series: [{
         type: 'graph',
-        layout: 'force',
+        layout: 'none',
+        left: '7%', right: '7%', top: '9%', bottom: '9%',
+        scaleLimit: { min: .6, max: 16 },
         roam: lineageGate ? lineageGate.isInteractive() : (!window.QrostTouchGate || !window.QrostTouchGate.coarsePointer()),
         draggable: lineageGate ? lineageGate.isInteractive() : (!window.QrostTouchGate || !window.QrostTouchGate.coarsePointer()),
         data: nodes,
         links: links,
         edgeSymbol: ['none', 'arrow'],
-        edgeSymbolSize: [0, 7],
-        force: {
-          repulsion: 210,
-          gravity: 0.06,
-          edgeLength: [90, 155],
-        },
+        edgeSymbolSize: [0, overview ? 3 : 6],
+        labelLayout: { hideOverlap: true },
         label: {
           show: true,
           position: 'right',
           color: cssVar('--ink'),
-          fontSize: 10,
+          fontSize: overview ? 11 : 13,
+          backgroundColor: cssVar('--surface-strong'),
+          padding: [2, 4],
           formatter: '{b}',
         },
         emphasis: {
           focus: 'adjacency',
+          scale: 1.4,
+          label: { show: true },
           lineStyle: { width: 2.5, opacity: 1 },
         },
       }],

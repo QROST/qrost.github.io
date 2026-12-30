@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+READING = "demos/architecture-history/tools/reading-summary.json"
 PROJECTIONS = ("index.html", "assets/js/home-i18n.js", "README.md")
 MANIFESTS = {
     module: f"demos/{module}/assets/data/manifest.json"
@@ -25,7 +26,7 @@ class HomeSummariesTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in (*PROJECTIONS, "assets/css/home-built.css", "assets/js/home-figures.js", "tools/build.py",
+        for name in (*PROJECTIONS, READING, "assets/css/home-built.css", "assets/js/home-figures.js", "tools/build.py",
                      "tools/home_summaries.py", *MANIFESTS.values()):
             destination = self.root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -56,6 +57,10 @@ class HomeSummariesTest(unittest.TestCase):
         value["counts"].update(counts)
         self.write(name, json.dumps(value, ensure_ascii=False))
 
+    def test_mismatched_architecture_base(self):
+        self.update_counts("architecture-history", works=3)
+        self.build(succeeds=False)
+
     def test_pharma_manifest_counts(self):
         file = self.root / MANIFESTS["pharm-companies"]
         manifest = json.loads(file.read_text())
@@ -73,6 +78,9 @@ class HomeSummariesTest(unittest.TestCase):
     def test_manifest_changes_update_all_projections_and_content_hash(self):
         self.update_counts("architecture-history", works=1234, people=2345, practices=34,
                            places=45, verified_entities_and_relations=56)
+        index = json.loads(self.text(READING))
+        index.update(works=1357, people=2468, personLinks=4512, baseWorks=1234, basePeople=2345)
+        self.write(READING, json.dumps(index))
         self.update_counts("china-auto", cities=67, core_cities=40, specialist_cities=27,
                            organizations=89, facilities=90, media=12)
         manifests_before = {name: (self.root / name).read_bytes() for name in MANIFESTS.values()}
@@ -80,14 +88,15 @@ class HomeSummariesTest(unittest.TestCase):
         self.build()
         for name in PROJECTIONS[:2]:
             content = self.text(name)
-            for expected in ("1,234 works and 2,345 people", "89 organizations and 90 facilities across 67 cities"):
+            for expected in ("1,357 works and 2,468 people", "89 organizations and 90 facilities across 67 cities"):
                 self.assertIn(expected, content, name)
         for expected in ("1,234 revision-pinned works, 2,345 people, 34 practices and 45 places",
                          "56 verified entity/relationship records", "40 core + 27 specialist",
                          "89 organizations", "90 facility records"):
             self.assertIn(expected, self.text("README.md"))
         translations = self.text("assets/js/home-i18n.js")
-        self.assertIn("1,234 件作品和 2,345 位人物", translations)
+        self.assertIn("1,357 件作品和 2,468 位人物", translations)
+        self.assertIn("4,512 条人物关系", translations)
         self.assertIn("67 座城市查找 89 家机构与 90 条设施记录", translations)
         self.assertIn("12 auto media titles", self.text("README.md"))
         self.assertNotIn("56 verified people", translations)
@@ -149,7 +158,7 @@ class HomeSummariesTest(unittest.TestCase):
 
     def test_missing_projection_fails_without_partial_writes(self):
         self.write("README.md", self.text("README.md").replace("`demos/china-auto/`", "`missing-auto/`", 1))
-        self.update_counts("architecture-history", works=123456)
+        self.update_counts("architecture-history", places=123456)
         before = self.snapshot()
         self.build(succeeds=False)
         self.assertEqual(before, self.snapshot())

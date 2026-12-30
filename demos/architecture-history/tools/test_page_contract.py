@@ -143,6 +143,10 @@ class PageContractTests(unittest.TestCase):
             "assets/js/touch-gate.js",
             "assets/js/data-loader.js",
             "assets/js/maps.js",
+            "assets/js/reading.js",
+            "assets/js/reading-candidates.js",
+            "assets/js/reading-index.js",
+            "assets/js/focus.js",
             "assets/js/app.js",
         ]
         self.assertEqual([source for source in sources if source], expected)

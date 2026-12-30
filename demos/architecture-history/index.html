@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>建筑谱系 · Architecture Lineages — CuriousArc</title>
-  <meta name="description" content="一个来源优先、候选与核验分离的全球建筑史双语浏览器：建筑、建筑师、事务所、地点与待审知识传递线索。">
+  <meta name="description" content="按建筑查设计者，按建筑师查作品、合作与师承。中英双语检索，区分来源记录与待核线索。">
   <meta name="theme-color" content="#f4f0e8">
   <link rel="canonical" href="https://qrost.github.io/demos/architecture-history/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qrost.github.io/demos/architecture-history/">
   <meta property="og:site_name" content="CuriousArc">
   <meta property="og:title" content="建筑谱系 · Architecture Lineages">
-  <meta property="og:description" content="来源优先的全球建筑史双语浏览器：候选样本、证据、覆盖缺口与待审知识传递线索。">
+  <meta property="og:description" content="来源优先的全球建筑史双语浏览器：按作品追踪建筑师、合作者、事务所与教学关系。">
   <meta property="og:image" content="https://qrost.github.io/demos/architecture-history/assets/img/architecture-history-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="建筑谱系 · Architecture Lineages">
-  <meta name="twitter:description" content="来源优先的全球建筑史双语浏览器：候选样本、证据、覆盖缺口与待审知识传递线索。">
+  <meta name="twitter:description" content="来源优先的全球建筑史双语浏览器：按作品追踪建筑师、合作者、事务所与教学关系。">
   <meta name="twitter:image" content="https://qrost.github.io/demos/architecture-history/assets/img/architecture-history-og.png">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('qrost-architecture-history-theme');
+        var saved = localStorage.getItem('qrost-architecture-history-theme') || localStorage.getItem('qrost-home-theme');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
       } catch (_) {}
@@ -31,6 +31,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/tailwind-built.css?v=0df5e1cb47">
   <link rel="stylesheet" href="assets/css/architecture-history.css?v=adf69c3bbb">
+  <link rel="stylesheet" href="assets/css/focus.css?v=43b47f4d8e">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
@@ -73,67 +74,49 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">
-            <span class="eyebrow-line" aria-hidden="true"></span>
-            <span data-i18n="heroEyebrow">ARCHITECTURE LINEAGES · 数据基线 01</span>
-          </p>
-          <h1 id="page-title">
-            <span data-i18n="heroTitle">建筑谱系</span>
-            <em data-i18n="heroSubtitle">Architecture Lineages</em>
-          </h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            把建筑、建筑师、工作室与知识传递关系放进同一张可追溯的历史图谱。现在展示的是用于校验数据管线的跨区域候选样本，不是全球建筑史全集。
-          </p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#catalog">
-              <span data-i18n="browseCatalog">浏览候选目录</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </a>
-            <a class="text-link" href="#methodology" data-i18n="readMethod">先看方法与边界</a>
-          </div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="heroEyebrow">ARCHITECTURE LINEAGES</span></p>
+          <h1 id="page-title" data-i18n="heroTitle">建筑谱系</h1>
         </div>
-
-        <aside class="truth-card" aria-labelledby="truth-title">
-          <div class="truth-card-top">
-            <span class="status-light" aria-hidden="true"></span>
-            <p id="truth-title" data-i18n="truthTitle">当前发布状态</p>
-            <span class="candidate-chip" data-i18n="candidate">候选</span>
-          </div>
-          <p class="truth-number"><strong id="hero-verified">2681</strong><span data-i18n="verifiedFacts">条已核验实体或关系</span></p>
-          <p class="truth-copy" data-i18n="truthCopy">
-            国家地点、事务所、可映射职业的人物，以及 period 未知的无署名作品，已由 agentic reviewer 基于固定修订证据核验。已知时期作品、署名作品、缺中文名人物与知识传递关系保持候选。Getty ULAN 互惠身份 overlay 仍受 vocab.getty.edu LOD 故障阻塞。
-          </p>
-          <dl class="truth-meta">
-            <div><dt data-i18n="dataAsOf">数据时点</dt><dd id="data-as-of">—</dd></div>
-            <div><dt data-i18n="coverageRun">覆盖单元</dt><dd><span id="coverage-run">0</span>/<span id="coverage-total">72</span></dd></div>
-            <div><dt data-i18n="dataVersion">数据版本</dt><dd id="data-version">—</dd></div>
-          </dl>
-        </aside>
+        <div class="guide-tools">
+          <label class="guide-query" for="guide-search">
+            <span class="sr-only" data-i18n="guideSearch">搜索建筑或建筑师</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input type="search" id="guide-search" autocomplete="off" aria-controls="guide-matches" placeholder="搜索建筑或建筑师…" data-i18n-placeholder="guideSearch" disabled>
+          </label>
+          <div id="guide-matches" aria-live="polite" hidden></div>
+          <div id="guide-presets" aria-label="建筑师选读" data-i18n-aria-label="guidePresets"></div>
+        </div>
       </div>
-
-      <div class="metric-grid" aria-label="数据规模" data-i18n-aria-label="dataScaleLabel">
-        <article><strong id="metric-works">—</strong><span data-i18n="metricWorks">标志性建筑候选</span><small data-i18n="metricWorksSub">跨 9 个宏观区域的种子作品</small></article>
-        <article><strong id="metric-people">—</strong><span data-i18n="metricPeople">建筑师与相关人物</span><small data-i18n="metricPeopleSub">中文名缺失会被明确标出</small></article>
-        <article><strong id="metric-practices">—</strong><span data-i18n="metricPractices">工作室 / 事务所</span><small data-i18n="metricPracticesSub">不把个人与机构混为一谈</small></article>
-        <article><strong id="metric-claims">—</strong><span data-i18n="metricClaims">字段级来源主张</span><small data-i18n="metricClaimsSub">绑定固定修订与记录哈希</small></article>
+      <div id="guide-columns" aria-live="polite">
+        <p class="guide-loading" data-i18n="guideLoading">正在整理建筑与人物资料…</p>
       </div>
-    </section>
-
-    <section class="boundary-strip" aria-label="范围声明" data-i18n-aria-label="scopeNoticeLabel">
-      <div class="boundary-icon" aria-hidden="true">!</div>
-      <div>
-        <strong data-i18n="boundaryTitle">先读这条边界</strong>
-        <p data-i18n="boundaryCopy">当前目录是事先选定、并钉死 Wikidata 修订版本的种子作品：用来校验映射与溯源流程，不是全球全库普查。右侧 9×8 发现矩阵做加深抽样侦察（每格最多 8 条，按从新到老分波推进），不会自动整库导入；人物、事务所与关系的审核富集在这份种子目录上继续加密。</p>
+      <div class="guide-caption">
+        <p data-i18n="heroLead">点击姓名查看相关作品。共同署名只表示列在同一项目下，未必同时参与设计。</p>
+        <div><button class="text-link" type="button" id="guide-pair-toggle" aria-expanded="false" aria-controls="guide-pair" data-i18n="guidePairToggle">查两人关系</button>
+          <a class="text-link" href="#catalog" data-i18n="browseCatalog">浏览目录</a>
+          <a class="text-link" href="#lineage" id="guide-lineage" data-i18n="browseLinks">查看此人关系图</a></div>
       </div>
-      <a href="#coverage" data-i18n="inspectCoverage">查看覆盖矩阵</a>
+      <section id="guide-pair" aria-labelledby="guide-pair-toggle" hidden>
+        <div class="guide-pair-tools">
+          <label for="guide-peer">
+            <strong id="guide-pair-start"></strong>
+            <span aria-hidden="true">↔</span>
+            <input type="search" id="guide-peer" autocomplete="off" aria-controls="guide-peer-hits" data-i18n-placeholder="guidePairSearch" data-i18n-aria-label="guidePairSearch" placeholder="输入另一位建筑师的姓名">
+          </label>
+          <label><input type="checkbox" id="guide-raw" checked> <span data-i18n="guidePairsCandidates">含待核关系</span></label>
+          <label><input type="checkbox" id="guide-shared"> <span data-i18n="guidePairsShared">含共同署名</span></label>
+        </div>
+        <div id="guide-peer-hits" aria-live="polite"></div>
+        <div id="guide-path" aria-live="polite"></div>
+      </section>
     </section>
 
     <section id="atlas" class="section-shell" aria-labelledby="atlas-title">
       <div class="section-heading">
         <div>
           <p class="section-kicker" data-i18n="atlasKicker">01 · 地理浏览</p>
-          <h2 id="atlas-title" data-i18n="atlasTitle">候选作品世界图谱</h2>
-          <p data-i18n="atlasIntro">地图只绘制数据中带坐标的作品；点击标记打开同一份证据详情。缺失坐标不会被猜测补齐。</p>
+          <h2 id="atlas-title" data-i18n="atlasTitle">建筑地图</h2>
+          <p data-i18n="atlasIntro">地图只显示原库中带坐标的项目。选择标记查看署名与出处。</p>
         </div>
         <div class="section-stat"><strong id="map-visible-count">—</strong><span data-i18n="mapVisible">当前可见坐标点</span></div>
       </div>
@@ -158,9 +141,9 @@
     <section id="catalog" class="section-shell catalog-section" aria-labelledby="catalog-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker" data-i18n="catalogKicker">02 · 检索与证据</p>
-          <h2 id="catalog-title" data-i18n="catalogTitle">建筑史候选目录</h2>
-          <p data-i18n="catalogIntro">中英文名、别名、Wikidata ID、地点与署名均可搜索。搜索、区域与证据筛选同步驱动地图和目录；实体类型标签只整理目录。</p>
+          <p class="section-kicker" data-i18n="catalogKicker">02 · 查找建筑与人物</p>
+          <h2 id="catalog-title" data-i18n="catalogTitle">建筑与建筑师</h2>
+          <p data-i18n="catalogIntro">查名称、别名、署名、地点或 Wikidata 编号。地点和年代筛选同步更新地图。</p>
         </div>
       </div>
 
@@ -218,8 +201,10 @@
         </div>
 
         <div class="toggle-filters">
-          <label><input id="has-zh-filter" type="checkbox"><span data-i18n="hasChinese">有中文来源名</span></label>
+          <label><input id="has-zh-filter" type="checkbox"><span data-i18n="hasChinese">有中文名</span></label>
           <label><input id="has-coordinates-filter" type="checkbox"><span data-i18n="hasCoordinates">有来源坐标</span></label>
+          <label><input id="reading-filter" type="checkbox"><span data-i18n="guideIndex">专题选读</span></label>
+          <label><input id="candidate-filter" type="checkbox"><span data-i18n="guideNew">新补署名</span></label>
           <label><input id="has-credits-filter" type="checkbox"><span data-i18n="hasCredits">有候选署名</span></label>
         </div>
       </div>
@@ -259,15 +244,15 @@
     <section id="lineage" class="section-shell" aria-labelledby="lineage-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker" data-i18n="lineageKicker">03 · 待审知识传递</p>
-          <h2 id="lineage-title" data-i18n="lineageTitle">原始关系复核图</h2>
-          <p data-i18n="lineageIntro">图中虚线只展示人物间的学习与影响线索；右侧清单还可筛选任职、门下任职与共同创立。全部关系均为来源记录的候选线索，不能自动证明师承。</p>
+          <p class="section-kicker" data-i18n="lineageKicker">03 · 人物关系</p>
+          <h2 id="lineage-title" data-i18n="lineageTitle">建筑师之间</h2>
+          <p data-i18n="lineageIntro">图中箭头从老师指向学生，从影响者指向受其影响的人，选读中的任职箭头由雇主指向雇员。共同创立与合作项目用无箭头连线。原库任职与机构记录可在清单里查看。</p>
         </div>
-        <div class="section-stat"><strong id="lineage-count">—</strong><span data-i18n="lineageCountLabel">条候选待审边</span></div>
+        <div class="section-stat"><strong id="lineage-count">—</strong><span data-i18n="lineageCountLabel">条关系记录</span></div>
       </div>
       <div class="lineage-warning">
         <span aria-hidden="true">≠</span>
-        <p><strong data-i18n="lineageWarningTitle">关系线索不等于已确认师承。</strong> <span data-i18n="lineageWarningCopy">本图仅展示人物↔人物知识传递线索；任职与创立关系见人物详情。任何来源记录都不能自动等同于教师、导师或学徒关系，需逐条人工核验。</span></p>
+        <p><strong data-i18n="lineageWarningTitle">关系线索不等于已确认师承。</strong> <span data-i18n="lineageWarningCopy">图中只连接人物↔人物。新增来源与原始学习记录分别显示，点击连线查看出处。</span></p>
       </div>
       <div class="lineage-toolbar">
         <label class="search-field" for="lineage-search">
@@ -281,9 +266,12 @@
         <div class="lineage-type-tabs">
           <button type="button" class="active" data-lineage-type="student_of_recorded" aria-pressed="true"><span data-i18n="lineageTypeStudent">学习关系</span></button>
           <button type="button" class="active" data-lineage-type="documented_influence" aria-pressed="true"><span data-i18n="lineageTypeInfluence">影响关系</span></button>
+          <button type="button" data-lineage-type="instruction" aria-pressed="false"><span data-i18n="instructionType">教学与学徒</span></button>
+          <button type="button" data-lineage-type="reading" aria-pressed="false"><span data-i18n="guideIndex">专题选读</span></button>
+          <button type="button" data-lineage-type="fresh" aria-pressed="false"><span data-i18n="guideStudies">新增关系</span></button>
           <button type="button" data-lineage-type="worked_at_practice" aria-pressed="false"><span data-i18n="lineageTypePractice">事务所任职</span></button>
           <button type="button" data-lineage-type="worked_for" aria-pressed="false"><span data-i18n="lineageTypeWorkedFor">门下任职</span></button>
-          <button type="button" data-lineage-type="cofounded_with" aria-pressed="false"><span data-i18n="lineageTypeCofounded">共同创立</span></button>
+          <button type="button" data-lineage-type="cofounded_with" aria-pressed="false"><span data-i18n="lineageTypeCofounded">创办事务所</span></button>
         </div>
       </div>
       <div id="lineage-empty" class="empty-state hidden">
@@ -292,10 +280,11 @@
       </div>
       <div id="lineage-edgeless" class="lineage-edgeless hidden">
         <h3 data-i18n="lineageEdgelessTitle">在册建筑师 · 暂无待审边</h3>
-        <p data-i18n="lineageEdgelessCopy">以下人物已在目录中，但尚无人物↔人物待审关系边，因此不出现在关系图中；点击姓名可查看人物详情。</p>
+        <p data-i18n="lineageEdgelessCopy">下列姓名匹配搜索，但不在当前筛选的关系清单中。打开人物档案可查看其他关联。</p>
         <ol id="lineage-edgeless-list" class="lineage-list"></ol>
         <p id="lineage-edgeless-more" class="lineage-edgeless-more hidden"></p>
       </div>
+      <div id="lineage-review"></div>
       <div class="lineage-layout">
         <div class="lineage-graph-card">
           <div id="lineage-graph" class="lineage-graph" role="img" aria-label="候选知识传递关系图" aria-describedby="lineage-size-legend" data-i18n-aria-label="lineageGraphAria"></div>
@@ -312,9 +301,9 @@
     <section id="coverage" class="section-shell" aria-labelledby="coverage-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker" data-i18n="coverageKicker">04 · 覆盖诚实度</p>
-          <h2 id="coverage-title" data-i18n="coverageTitle">9 区域 × 8 时期发现矩阵</h2>
-          <p data-i18n="coverageIntro">发现矩阵共 72 个区域×时期单元，回答“去 Wikidata 侦察时能不能找到候选”；每格最多抽 4 条作为发现回执。它不等于已导入目录，也不替代对人物与关系的逐条审核富集。</p>
+          <p class="section-kicker" data-i18n="coverageKicker">04 · 区域与时期</p>
+          <h2 id="coverage-title" data-i18n="coverageTitle">9 个地区，8 个时期</h2>
+          <p data-i18n="coverageIntro">表格按地区和时期列出 72 个样本组。每格括号内的两个数字分别是该次抽样选中的建筑数与找到的候选数。</p>
         </div>
         <div class="coverage-progress" aria-label="覆盖进度" data-i18n-aria-label="coverageProgressAria">
           <span><strong id="coverage-percent">0%</strong><small data-i18n="coverageComplete">发现单元已运行</small></span>
@@ -331,8 +320,8 @@
       </div>
       <div class="fixture-panel">
         <div>
-          <h3 data-i18n="fixtureTitle">种子作品的区域分布</h3>
-          <p data-i18n="fixtureCopy">柱状图只说明这批钉死修订的种子作品落在哪些宏观区域，用来验管线；不等于该区域已普查完成。</p>
+          <h3 data-i18n="fixtureTitle">原库建筑的地区分布</h3>
+          <p data-i18n="fixtureCopy">柱长表示原库收录的建筑数量，便于比较各地区的资料覆盖情况。</p>
         </div>
         <div id="fixture-bars" class="fixture-bars"></div>
       </div>
@@ -342,14 +331,49 @@
       <div class="section-heading">
         <div>
           <p class="section-kicker" data-i18n="methodKicker">05 · 方法、来源与许可</p>
-          <h2 id="method-title" data-i18n="methodTitle">复用前人研究，但不跳过证据治理</h2>
-          <p data-i18n="methodIntro">来源登记表区分“可以发现候选”“可以发布字段”“适合证明关系”与“适合覆盖研究”。适配器可用性也与来源权威性分开记录。</p>
+          <h2 id="method-title" data-i18n="methodTitle">来源与核验</h2>
+          <p data-i18n="methodIntro">每条专题选读都附有出处。原库的来源、取样情况和审核记录列在下方。</p>
         </div>
       </div>
+      <div class="release-grid">
+        <div>
+          <div class="metric-grid" aria-label="数据规模" data-i18n-aria-label="dataScaleLabel">
+            <article><strong id="metric-works">—</strong><span data-i18n="metricWorks">建筑作品</span><small data-i18n="metricWorksSub">原库建筑与项目记录</small></article>
+            <article><strong id="metric-people">—</strong><span data-i18n="metricPeople">建筑师与相关人物</span><small data-i18n="metricPeopleSub">含建筑教育者与协作者</small></article>
+            <article><strong id="metric-practices">—</strong><span data-i18n="metricPractices">工作室 / 事务所</span><small data-i18n="metricPracticesSub">不把个人与机构混为一谈</small></article>
+            <article><strong id="metric-claims">—</strong><span data-i18n="metricClaims">字段级来源主张</span><small data-i18n="metricClaimsSub">绑定固定修订与记录哈希</small></article>
+          </div>
+          <p id="guide-counts" class="guide-counts"></p>
+          <p data-i18n="guideScope" class="guide-counts"></p>
+        </div>
+        <aside class="truth-card" aria-labelledby="truth-title">
+          <div class="truth-card-top">
+            <span class="status-light" aria-hidden="true"></span>
+            <p id="truth-title" data-i18n="truthTitle">原始资料库</p>
+            <span class="candidate-chip" data-i18n="candidate">候选</span>
+          </div>
+          <p class="truth-number"><strong id="hero-verified">2681</strong><span data-i18n="verifiedFacts">条已核验实体或关系</span></p>
+          <p class="truth-copy" data-i18n="truthCopy">原库按字段保存出处与审核记录。人物已核验，不代表其所有署名和师承关系均已核实。审核记录标明经手人或 agentic reviewer。</p>
+          <dl class="truth-meta">
+            <div><dt data-i18n="dataAsOf">数据时点</dt><dd id="data-as-of">—</dd></div>
+            <div><dt data-i18n="coverageRun">覆盖单元</dt><dd><span id="coverage-run">0</span>/<span id="coverage-total">72</span></dd></div>
+            <div><dt data-i18n="dataVersion">数据版本</dt><dd id="data-version">—</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <section class="boundary-strip" aria-label="范围声明" data-i18n-aria-label="scopeNoticeLabel">
+        <div class="boundary-icon" aria-hidden="true">!</div>
+        <div>
+          <strong data-i18n="boundaryTitle">收录范围</strong>
+          <p data-i18n="boundaryCopy">原库是跨地区抽样，不是全球建筑史全集。发现矩阵按 9 个区域和 8 个时期记录取样情况，不能据此推算每个地区的建筑总量。</p>
+        </div>
+        <a href="#coverage" data-i18n="inspectCoverage">查看覆盖矩阵</a>
+      </section>
+
       <div class="method-grid">
         <article>
           <span class="method-number">01</span>
-          <h3 data-i18n="methodOneTitle">先接权威聚合</h3>
+          <h3 data-i18n="methodOneTitle">独立来源</h3>
           <p data-i18n="methodOneCopy">优先接入已登记的外部知识组织；证据只接受 independent_external 发布者，qrost 自写研究简报不作为信息来源或证据。</p>
         </article>
         <article>
@@ -417,10 +441,14 @@
     src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
     integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD"
     crossorigin="anonymous"></script>
-  <script src="assets/js/i18n.js?v=a740347edb"></script>
+  <script src="assets/js/i18n.js?v=7104430b74"></script>
   <script src="assets/js/touch-gate.js?v=b70eab7fa3"></script>
   <script src="assets/js/data-loader.js?v=adff87c62e"></script>
-  <script src="assets/js/maps.js?v=ba5a6c8cab"></script>
-  <script src="assets/js/app.js?v=93138ba122"></script>
+  <script src="assets/js/maps.js?v=9b0c9532d9"></script>
+  <script src="assets/js/reading.js?v=97ada2946f"></script>
+  <script src="assets/js/reading-candidates.js?v=89d148174e"></script>
+  <script src="assets/js/reading-index.js?v=d72f0924d5"></script>
+  <script src="assets/js/focus.js?v=9de31c7fc0"></script>
+  <script src="assets/js/app.js?v=72faa5309f"></script>
 </body>
 </html>

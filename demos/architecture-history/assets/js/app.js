@@ -8,6 +8,8 @@
 
   const state = {
     data: null,
+    index: null,
+    focus: null,
     entities: [],
     entitiesById: {},
     claimsById: {},
@@ -29,6 +31,8 @@
       hasChinese: false,
       hasCoordinates: false,
       hasCredits: false,
+      selectedReadings: false,
+      addedCredits: false,
     },
     sort: { key: 'name', direction: 'ascending' },
     catalogPage: 1,
@@ -50,6 +54,7 @@
   ];
 
   const ALL_RELATION_TYPES = LINEAGE_RELATION_TYPES.concat([
+    'instruction', 'reading', 'fresh',
     'worked_at_practice',
     'worked_for',
     'cofounded_with',
@@ -104,6 +109,7 @@
       .normalize('NFKD')
       .replace(/\p{Diacritic}/gu, '')
       .toLocaleLowerCase()
+      .replace(/[·・•’'.-]/g, '')
       .trim();
   }
 
@@ -131,12 +137,16 @@
     return state.worksByPlace[entityId] || [];
   }
 
+  const searchCache = new WeakMap();
+
   function entitySearchText(entity) {
+    if (searchCache.has(entity)) return searchCache.get(entity);
     const parts = [
       entity.id,
       entity.name_zh,
       entity.name_en,
       entity.name_native,
+      ...(state.index.aliases.get(entity.id) || []),
       ...(entity.aliases_zh || []),
       ...(entity.aliases_en || []),
       ...Object.values(entity.external_ids || {}),
@@ -146,13 +156,16 @@
       if (place) parts.push(place.name_zh, place.name_en, place.country_code);
       (entity.credits || []).forEach(function (credit) {
         const contributor = state.entitiesById[credit.entity_id];
-        if (contributor) parts.push(contributor.name_zh, contributor.name_en);
+        if (contributor) parts.push(contributor.name_zh, contributor.name_en,
+          ...(state.index.aliases.get(credit.entity_id) || []));
       });
       (entity.unresolved_credits || []).forEach(function (credit) {
         parts.push(credit.source_label_zh, credit.source_label_en, credit.source_entity_qid);
       });
     }
-    return normalize(parts.join(' '));
+    const text = normalize(parts.join(' '));
+    searchCache.set(entity, text);
+    return text;
   }
 
   function passesCommonFilters(entity, ignoreEntityType) {
@@ -168,7 +181,9 @@
     if (filters.workTypeMapping !== 'all') {
       if (entity.entity_type !== 'work' || entity.work_type_mapping_status !== filters.workTypeMapping) return false;
     }
-    if (filters.hasChinese && !entity.name_zh) return false;
+    if (filters.selectedReadings && !state.index.featured.has(entity.id)) return false;
+    if (filters.addedCredits && !state.index.donated.has(entity.id)) return false;
+    if (filters.hasChinese && !entity.name_zh && !entity.readingProfile?.zh && !entity.reading?.zh) return false;
     if (filters.hasCoordinates && !hasCoordinates(entity)) return false;
     if (filters.hasCredits) {
       if (entity.entity_type !== 'work' || !(entity.credits || []).length) return false;
@@ -183,6 +198,7 @@
     });
     const direction = state.sort.direction === 'descending' ? -1 : 1;
     const key = state.sort.key;
+    const collator = new Intl.Collator(i18n.getLanguage() === 'zh' ? 'zh-CN' : 'en');
     rows.sort(function (a, b) {
       let left;
       let right;
@@ -193,7 +209,7 @@
         left = a[key] || '';
         right = b[key] || '';
       }
-      const compared = String(left).localeCompare(String(right), i18n.getLanguage() === 'zh' ? 'zh-CN' : 'en');
+      const compared = collator.compare(left, right);
       if (compared) return compared * direction;
       return a.id.localeCompare(b.id) * direction;
     });
@@ -201,27 +217,22 @@
   }
 
   function filteredMapWorks() {
-    return state.data.works.filter(function (work) {
+    return state.index.works.filter(function (work) {
       return passesCommonFilters(work, true) && hasCoordinates(work);
     });
   }
 
   function buildIndexes(data) {
-    state.entities = [].concat(data.works, data.people, data.practices, data.places);
-    state.entitiesById = Object.fromEntries(state.entities.map(function (entity) {
-      return [entity.id, entity];
-    }));
+    state.index = window.ARCH_INDEX.create(data, window.ARCH_READING,
+      window.ARCH_READING_CANDIDATES || { works: [], relations: [] });
+    state.entities = state.index.all;
+    state.entitiesById = state.index.entities;
     state.claimsById = {};
-    state.relationsById = Object.fromEntries(data.relations.map(function (relation) {
-      return [relation.id, relation];
-    }));
-    state.worksByContributor = {};
+    state.relationsById = Object.fromEntries(data.relations.concat(state.index.relations)
+      .map(relation => [relation.id, relation]));
+    state.worksByContributor = Object.fromEntries(state.index.worksByPerson);
     state.worksByPlace = {};
-    data.works.forEach(function (work) {
-      (work.credits || []).forEach(function (credit) {
-        if (!state.worksByContributor[credit.entity_id]) state.worksByContributor[credit.entity_id] = [];
-        state.worksByContributor[credit.entity_id].push(work);
-      });
+    state.index.works.forEach(function (work) {
       if (work.place_id) {
         if (!state.worksByPlace[work.place_id]) state.worksByPlace[work.place_id] = [];
         state.worksByPlace[work.place_id].push(work);
@@ -242,8 +253,15 @@
     putText('#metric-claims', manifest.counts.claims);
     putText('#source-count', i18n.t('sourceCount', { count: manifest.counts.sources }));
     putText('#tab-count-all', state.entities.length);
-    putText('#tab-count-work', state.data.works.length);
-    putText('#tab-count-person', state.data.people.length);
+    putText('#tab-count-work', state.index.works.length);
+    putText('#guide-counts', i18n.t('guideCounts', {
+      works: state.index.works.length - state.data.works.length,
+      people: state.index.people.length - state.data.people.length,
+      links: state.index.relations.filter(row => row.group === 'reading' || row.group === 'fresh').length,
+      shared: state.index.sharedPairs,
+    }));
+    $('[data-lineage-type="fresh"]').hidden = !state.index.relations.some(row => row.group === 'fresh');
+    putText('#tab-count-person', state.index.people.length);
     putText('#tab-count-practice', state.data.practices.length);
     putText('#tab-count-place', state.data.places.length);
     const coordinateCount = state.data.works.filter(hasCoordinates).length;
@@ -319,7 +337,12 @@
     if (entity.entity_type === 'work') {
       const place = state.entitiesById[entity.place_id];
       const pieces = [];
-      if (place) pieces.push(i18n.name(place));
+      if (entity.reading) {
+        pieces.push(i18n.pick(entity.reading.cityZh, entity.reading.cityEn));
+        if (entity.reading.year) pieces.push(entity.reading.year);
+      }
+      if (entity.opened) pieces.push(i18n.t('guideOpened', { year: entity.opened }));
+      if (place && !entity.reading) pieces.push(i18n.name(place));
       if ((entity.credits || []).length) {
         pieces.push(i18n.t('creditsCount', { count: entity.credits.length }));
       }
@@ -340,7 +363,7 @@
 
   function typeLabel(entity) {
     if (entity.entity_type === 'work') {
-      return i18n.enumLabel('work_type', entity.work_type);
+      return entity.supplement ? i18n.t('typeWork') : i18n.enumLabel('work_type', entity.work_type);
     }
     return i18n.enumLabel('entity_type', entity.entity_type);
   }
@@ -382,7 +405,8 @@
         '<td>' + escapeHtml(i18n.enumLabel('region', entity.region)) + '</td>' +
         '<td>' + escapeHtml(contextFor(entity)) + '</td>' +
         '<td><span class="evidence-count">' +
-          escapeHtml(i18n.t('claimsCount', { count: (entity.claim_ids || []).length })) +
+          escapeHtml(entity.supplement ? i18n.t('guideSource') :
+            i18n.t('claimsCount', { count: (entity.claim_ids || []).length })) +
           '</span></td>' +
         '<td>' + statusChip(entity) + '</td>' +
       '</tr>';
@@ -426,18 +450,43 @@
     });
   }
 
+  // Search and graph counts still use the full collection. Populate only a
+  // screenful of the two long text alternatives at a time, especially on mobile.
+  function renderWindow(list, rows, size, rowHtml) {
+    list.replaceChildren();
+    let cursor = 0;
+    function append() {
+      const start = cursor;
+      cursor = Math.min(rows.length, start + size);
+      list.insertAdjacentHTML('beforeend', rows.slice(start, cursor).map(rowHtml).join(''));
+      if (cursor < rows.length) {
+        const next = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.nextRecords = '';
+        button.textContent = i18n.t('showMoreRows', { count: cursor, total: rows.length });
+        button.addEventListener('click', function () {
+          next.remove();
+          append();
+        }, { once: true });
+        next.appendChild(button);
+        list.appendChild(next);
+      }
+      if (start) list.children[start]?.querySelector('button')?.focus({ preventScroll: true });
+    }
+    append();
+  }
+
   function renderCoordinateList(works) {
     const list = $('#coordinate-list');
-    list.replaceChildren();
-    works.forEach(function (work) {
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.openEntity = work.id;
-      button.textContent = i18n.name(work) + ' · ' +
-        work.coordinates.lat.toFixed(3) + ', ' + work.coordinates.lng.toFixed(3);
-      item.appendChild(button);
-      list.appendChild(item);
+    if (!list.closest('details').open) {
+      list.replaceChildren();
+      return;
+    }
+    renderWindow(list, works, 100, function (work) {
+      return '<li><button type="button" data-open-entity="' + escapeHtml(work.id) + '">' +
+        escapeHtml(i18n.name(work)) + ' · ' + work.coordinates.lat.toFixed(3) +
+        ', ' + work.coordinates.lng.toFixed(3) + '</button></li>';
     });
   }
 
@@ -460,6 +509,7 @@
   }
 
   function relationEndpointMatchesQuery(entityId, query) {
+    if (state.lineageFilters.personId) return entityId === state.lineageFilters.personId;
     if (!query) return true;
     const entity = state.entitiesById[entityId];
     if (!entity) return normalize(entityId).includes(query);
@@ -471,9 +521,14 @@
     return Boolean(entity && entity.entity_type === 'person');
   }
 
+  function graphType(relation) {
+    if (relation.group) return state.lineageFilters.relationTypes.has(relation.group);
+    return LINEAGE_RELATION_TYPES.includes(relation.relation_type);
+  }
+
   function personLineageReviewRelations() {
-    return state.data.relations.filter(function (relation) {
-      if (!LINEAGE_RELATION_TYPES.includes(relation.relation_type)) return false;
+    return state.index.relations.filter(function (relation) {
+      if (!graphType(relation)) return false;
       return isPersonLineageEndpoint(relation.from_id) &&
         isPersonLineageEndpoint(relation.to_id);
     });
@@ -482,9 +537,9 @@
   function filteredLineageRelations() {
     const filters = state.lineageFilters;
     const query = normalize(filters.query);
-    return state.data.relations.filter(function (relation) {
-      if (!ALL_RELATION_TYPES.includes(relation.relation_type)) return false;
-      if (!filters.relationTypes.has(relation.relation_type)) return false;
+    return state.index.relations.filter(function (relation) {
+      const group = relation.group || relation.relation_type;
+      if (!ALL_RELATION_TYPES.includes(group) || !filters.relationTypes.has(group)) return false;
       if (!query) return true;
       return relationEndpointMatchesQuery(relation.from_id, query) ||
         relationEndpointMatchesQuery(relation.to_id, query);
@@ -500,9 +555,9 @@
       endpoints.add(relation.from_id);
       endpoints.add(relation.to_id);
     });
-    return state.data.people.filter(function (person) {
+    return state.index.people.filter(function (person) {
       if (endpoints.has(person.id)) return false;
-      return entitySearchText(person).includes(query);
+      return relationEndpointMatchesQuery(person.id, query);
     });
   }
 
@@ -531,40 +586,68 @@
   }
 
   function renderLineage() {
-    const total = state.data.relations.length;
+    const total = state.index.relations.length;
     const relations = filteredLineageRelations();
     putText('#lineage-count', relations.length + ' / ' + total);
     const edgeless = lineageEdgelessPersonMatches(
-      personLineageReviewRelations(),
+      relations,
       normalize(state.lineageFilters.query)
     );
     renderLineageEdgeless(edgeless);
     const empty = $('#lineage-empty');
     if (empty) empty.classList.toggle('hidden', relations.length > 0 || edgeless.length > 0);
+    const review = $('#lineage-review');
+    const query = normalize(state.lineageFilters.query);
+    const reviewed = state.lineageFilters.relationTypes.has('instruction') &&
+      (!query || ['person-wd-q243240', 'person-wd-q1866958', 'person-wd-q5604']
+        .some(id => relationEndpointMatchesQuery(id, query)));
+    review.innerHTML = reviewed ? '<p class="guide-flag">' + escapeHtml(i18n.t('guideWright')) +
+      ' <button type="button" data-open-relation="' + escapeHtml(state.index.excludedRelation) +
+      '">' + escapeHtml(i18n.t('relationEvidence')) + ' ↗</button></p>' : '';
+    if (query.length >= 2) {
+      const hidden = state.index.relations.filter(row =>
+        !state.lineageFilters.relationTypes.has(row.group || row.relation_type) &&
+        (relationEndpointMatchesQuery(row.from_id, query) ||
+         relationEndpointMatchesQuery(row.to_id, query)));
+      if (hidden.length) {
+        const all = document.createElement('button');
+        all.id = 'show-all-related';
+        all.className = 'secondary-button';
+        all.type = 'button';
+        all.textContent = i18n.t('showAllRelated', { count: hidden.length });
+        all.addEventListener('click', function () {
+          for (const row of hidden) state.lineageFilters.relationTypes.add(row.group || row.relation_type);
+          syncLineageFilters();
+          renderLineage();
+          $('#lineage-search').focus({ preventScroll: true });
+        });
+        review.appendChild(all);
+      }
+    }
     const list = $('#lineage-list');
-    list.innerHTML = relations.map(function (relation) {
+    renderWindow(list, relations, 50, function (relation) {
       const from = state.entitiesById[relation.from_id] || { name_en: relation.from_id };
       const to = state.entitiesById[relation.to_id] || { name_en: relation.to_id };
-      const note = relation.context
-        ? i18n.pick(relation.context.note_zh, relation.context.note_en)
-        : i18n.t('relationReviewOnly');
+      const label = i18n.enumLabel('relation_type', relation.relation_type);
+      const note = relation.group === 'reading' ? i18n.pick(relation.zh, relation.en) :
+        relation.source ? relation.source.en : i18n.t('candidate');
       return '<li>' +
         '<div class="lineage-edge">' +
           '<button type="button" data-open-entity="' + escapeHtml(relation.from_id) + '">' +
             escapeHtml(i18n.name(from)) + '</button>' +
           '<button class="lineage-relation-button" type="button" data-open-relation="' +
             escapeHtml(relation.id) + '">' +
-            '<span aria-hidden="true">⇢</span>' +
+            '<span aria-hidden="true">' + (relation.undirected ? '×' : '⇢') + '</span>' +
             '<span class="sr-only">' + escapeHtml(i18n.t('relationEvidence')) + '</span>' +
           '</button>' +
           '<button type="button" data-open-entity="' + escapeHtml(relation.to_id) + '">' +
             escapeHtml(i18n.name(to)) + '</button>' +
         '</div>' +
-        '<small>' + escapeHtml(note) + '</small>' +
+        '<small>' + escapeHtml(label) + ' · ' + escapeHtml(note) + '</small>' +
       '</li>';
-    }).join('');
+    });
     const graphRelations = relations.filter(function (relation) {
-      return LINEAGE_RELATION_TYPES.includes(relation.relation_type) &&
+      return graphType(relation) &&
         isPersonLineageEndpoint(relation.from_id) &&
         isPersonLineageEndpoint(relation.to_id);
     });
@@ -725,15 +808,14 @@
   }
 
   function linkedRelationRows(entity) {
-    return state.data.relations.filter(function (relation) {
-      return relation.from_id === entity.id || relation.to_id === entity.id;
-    });
+    return state.index.byPerson.get(entity.id) || [];
   }
 
   function practiceAffiliationsHtml(entity) {
-    if (entity.entity_type !== 'person') return '';
+    if (entity.entity_type !== 'person' && entity.entity_type !== 'practice') return '';
     const affiliations = linkedRelationRows(entity).filter(function (relation) {
-      return PRACTICE_AFFILIATION_TYPES.has(relation.relation_type);
+      return PRACTICE_AFFILIATION_TYPES.has(relation.relation_type) &&
+        relation.relation_type !== 'worked_for';
     });
     if (!affiliations.length) return '';
     return '<section class="detail-section"><h3>' +
@@ -743,6 +825,7 @@
         const practiceId = outbound ? relation.to_id : relation.from_id;
         const practice = state.entitiesById[practiceId] || { name_en: practiceId };
         return '<li>' +
+          (outbound ? '→ ' : '← ') +
           '<button type="button" data-open-entity="' + escapeHtml(practiceId) + '">' +
             escapeHtml(i18n.name(practice)) + '</button> · ' +
           escapeHtml(i18n.enumLabel('relation_type', relation.relation_type)) + ' · ' +
@@ -756,7 +839,7 @@
 
   function relationListHtml(entity) {
     const relations = linkedRelationRows(entity).filter(function (relation) {
-      if (!LINEAGE_RELATION_TYPES.includes(relation.relation_type)) return false;
+      if (PRACTICE_AFFILIATION_TYPES.has(relation.relation_type) && relation.relation_type !== 'worked_for') return false;
       const otherId = relation.from_id === entity.id ? relation.to_id : relation.from_id;
       return isPersonLineageEndpoint(otherId);
     });
@@ -767,7 +850,7 @@
         const otherId = outbound ? relation.to_id : relation.from_id;
         const other = state.entitiesById[otherId] || { name_en: otherId };
         return '<li>' +
-          (outbound ? '→ ' : '← ') +
+          (relation.undirected ? '× ' : outbound ? '→ ' : '← ') +
           '<button type="button" data-open-entity="' + escapeHtml(otherId) + '">' +
             escapeHtml(i18n.name(other)) + '</button> · ' +
           escapeHtml(i18n.enumLabel('relation_type', relation.relation_type)) + ' · ' +
@@ -883,16 +966,94 @@
       }).join('') + '</ul></details>';
   }
 
+  function sourceLink(source) {
+    const url = source && safeUrl(source.url);
+    if (!url) return '';
+    return '<a class="guide-source" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(i18n.pick(source.zh, source.en)) + ' ↗</a>';
+  }
+
+  function readingDetail(entity) {
+    const reading = entity.reading;
+    const refs = state.index.references.get(entity.id) || [];
+    const links = [...new Set(refs.map(sourceLink))];
+    let content = '';
+    if (entity.entity_type === 'person') {
+      content = '<button class="guide-jump" type="button" data-guide-person="' + escapeHtml(entity.id) +
+        '">' + escapeHtml(i18n.t('guideJump')) + ' ↗</button>';
+    } else if (reading) {
+      const note = [reading.year, i18n.pick(reading.cityZh, reading.cityEn),
+        i18n.pick(reading.zh, reading.en)].filter(Boolean).join(' · ');
+      content = '<p>' + escapeHtml(note) + '</p>';
+    }
+    if (entity.correction) {
+      content += '<p class="guide-flag">' + escapeHtml(i18n.t(entity.correction)) + '</p>';
+    }
+    const related = state.index.related.get(entity.id);
+    if (related) {
+      content += '<div class="guide-sources">' + escapeHtml(i18n.t('guideRelated')) + ' · ' +
+        related.map(id => '<button class="guide-jump" type="button" data-open-entity="' +
+          escapeHtml(id) + '">' + escapeHtml(i18n.name(state.entitiesById[id])) + ' ↗</button>').join(' ') +
+      '</div>';
+    }
+    if (links.length && (entity.entity_type === 'work' || entity.supplement)) {
+      content += '<div class="guide-sources">' + links.join(' ') + '</div>';
+    }
+    return content ? '<div class="guide-record">' + content + '</div>' : '';
+  }
+
+  function sharedHtml(entity) {
+    const shared = state.index.shared.get(entity.id);
+    if (!shared) return '';
+    const rows = Array.from(shared.entries()).sort((a, b) => b[1].length - a[1].length);
+    return '<details class="detail-section claims-disclosure" data-detail-group="shared"><summary>' +
+      escapeHtml(i18n.t('guideSharedTitle', { count: rows.length })) +
+      '</summary><p>' + escapeHtml(i18n.t('heroLead')) + '</p><ul class="detail-list">' +
+      rows.map(function ([id, works]) {
+        return '<li><button type="button" data-open-entity="' + escapeHtml(id) + '">' +
+          escapeHtml(i18n.name(state.entitiesById[id])) + '</button> · ' +
+          works.map(work => '<button type="button" data-open-entity="' + escapeHtml(work.id) + '">' +
+            escapeHtml(i18n.name(work)) + '</button>').join(' / ') + '</li>';
+      }).join('') + '</ul></details>';
+  }
+
+  function supplementalRelationHtml(relation, from, to) {
+    const label = i18n.enumLabel('relation_type', relation.relation_type);
+    const note = relation.group === 'reading'
+      ? i18n.pick(relation.zh, relation.en) : i18n.t(({
+        doctoral_advisor: 'guideDoctorNote', documented_influence: 'guideInfluenceNote',
+        professional_collaborator: 'guidePartnerNote',
+      })[relation.relation_type] || 'guideStudyNote');
+    return '<p class="detail-eyebrow">' + escapeHtml(i18n.t('relationDetail')) +
+      ' · ' + escapeHtml(i18n.t('candidate')) + '</p><h2 id="detail-title">' +
+      escapeHtml(label) + '</h2><div class="guide-source-pair">' +
+      '<button type="button" data-open-entity="' + escapeHtml(from.id) + '">' +
+      escapeHtml(i18n.name(from)) + '</button>' + (relation.undirected ? ' × ' : ' → ') +
+      '<button type="button" data-open-entity="' + escapeHtml(to.id) + '">' +
+      escapeHtml(i18n.name(to)) + '</button></div>' +
+      '<p>' + escapeHtml(note) + '</p>' + sourceLink(relation.source);
+  }
+
   function creditsHtml(work) {
     if (!(work.credits || []).length && !(work.unresolved_credits || []).length) return '';
-    let html = '<section class="detail-section"><h3>' + escapeHtml(i18n.t('detailCredits')) + '</h3>';
+    let html = '<section class="detail-section" data-guide-work="' + escapeHtml(work.id) +
+      '"><h3>' + escapeHtml(i18n.t('detailCredits')) + '</h3>';
+    if (work.credits.some(row => row.source)) {
+      html += '<p class="guide-empty">' + escapeHtml(i18n.t('guideCreditScope')) + '</p>';
+    }
     if (work.credits.length) {
       html += '<ul class="detail-list">' + work.credits.map(function (credit) {
         const contributor = state.entitiesById[credit.entity_id] || { name_en: credit.entity_id };
+        const phase = work.reading?.phases?.[credit.entity_id];
         return '<li><button type="button" data-open-entity="' + escapeHtml(credit.entity_id) + '">' +
           escapeHtml(i18n.name(contributor)) + '</button> · ' +
-          escapeHtml(i18n.enumLabel('role', credit.role)) + ' · ' +
-          escapeHtml(i18n.enumLabel('verification_status', credit.credit_status)) +
+          (phase ? escapeHtml(i18n.pick(phase.zh, phase.en)) + ' · ' : '') +
+          (phase?.ref ? sourceLink(credit.source || window.ARCH_READING.sources[phase.ref]) :
+           credit.source ? escapeHtml(i18n.t('candidate')) :
+            escapeHtml(i18n.enumLabel('role', credit.role)) + ' · ' +
+            escapeHtml(i18n.enumLabel('verification_status', credit.credit_status))) +
+          (contributor.entity_type === 'person' ? ' · <button type="button" data-guide-person="' +
+            escapeHtml(contributor.id) + '">' + escapeHtml(i18n.t('guideJump')) + '</button>' : '') +
         '</li>';
       }).join('') + '</ul>';
     }
@@ -945,7 +1106,11 @@
       detailFact(i18n.t('detailConfidence'), Math.round((entity.confidence || 0) * 100) + '%'),
       detailFact(i18n.t('detailExternalId'), external ? external[0] + ': ' + external[1] : i18n.t('noData')),
     ];
-    if (entity.entity_type === 'work') {
+    if (entity.supplement) {
+      facts.splice(2, 2);
+      if (external) facts.push(detailFact(i18n.t('detailExternalId'), external[1]));
+    }
+    if (entity.entity_type === 'work' && !entity.supplement) {
       const place = state.entitiesById[entity.place_id];
       facts.push(detailFact(i18n.t('detailPlace'), place ? i18n.name(place) : i18n.t('noData')));
       facts.push(detailFact(i18n.t('detailPeriod'), i18n.enumLabel('period', entity.period)));
@@ -958,7 +1123,7 @@
           : i18n.t('noData')
       ));
     }
-    if (entity.entity_type === 'person') {
+    if (entity.entity_type === 'person' && !entity.supplement) {
       facts.push(detailFact(i18n.t('detailNameStatus'), i18n.enumLabel('name_zh_status', entity.name_zh_status)));
       facts.push(detailFact(
         i18n.t('detailRoles'),
@@ -979,22 +1144,28 @@
       '<div class="detail-chips">' +
         '<span class="type-chip">' + escapeHtml(typeLabel(entity)) + '</span>' +
         statusChip(entity) +
-        (entity.entity_type === 'work'
+        (entity.entity_type === 'work' && !entity.supplement
           ? '<span class="mapping-chip type-chip">' +
             escapeHtml(i18n.enumLabel('work_type_mapping_status', entity.work_type_mapping_status)) +
             '</span>'
           : '') +
       '</div>' +
-      '<dl class="detail-summary-grid">' + facts.join('') + '</dl>' +
-      (entity.entity_type === 'work' ? creditsHtml(entity) : linkedWorksHtml(entity)) +
-      practiceAffiliationsHtml(entity) +
+      readingDetail(entity) +
+      (entity.entity_type === 'work' ? creditsHtml(entity) : '') +
+      '<details class="detail-section claims-disclosure" data-detail-group="catalog"><summary>' +
+        escapeHtml(i18n.t('catalogFacts')) + '</summary><dl class="detail-summary-grid">' +
+          facts.join('') + '</dl></details>' +
       relationListHtml(entity) +
+      practiceAffiliationsHtml(entity) +
+      sharedHtml(entity) +
+      (entity.entity_type === 'work' ? '' : linkedWorksHtml(entity)) +
       claimsHtml(entity);
   }
 
   function relationDetailHtml(relation) {
     const from = state.entitiesById[relation.from_id] || { name_en: relation.from_id };
     const to = state.entitiesById[relation.to_id] || { name_en: relation.to_id };
+    if (relation.source) return supplementalRelationHtml(relation, from, to);
     const note = relation.context
       ? i18n.pick(relation.context.note_zh, relation.context.note_en)
       : i18n.t('relationReviewOnly');
@@ -1015,7 +1186,10 @@
       ),
       detailFact(i18n.t('detailExternalId'), relation.id),
     ];
-    return '<p class="detail-eyebrow">' + escapeHtml(i18n.t('relationDetail')) + '</p>' +
+    const warning = relation.id === state.index.excludedRelation ?
+      '<p class="guide-flag">' + escapeHtml(i18n.t('guideWright')) + ' ' +
+        sourceLink(window.ARCH_READING.sources.wright) + '</p>' : '';
+    return warning + '<p class="detail-eyebrow">' + escapeHtml(i18n.t('relationDetail')) + '</p>' +
       '<h2 id="detail-title">' +
         escapeHtml(i18n.name(from)) + ' ⇢ ' + escapeHtml(i18n.name(to)) +
       '</h2>' +
@@ -1050,7 +1224,14 @@
     const panel = $('.detail-panel', modal);
     const previousScroll = panel.scrollTop;
     if (wasHidden) state.lastFocused = document.activeElement;
+    const expanded = preserveScroll ? $$('#detail-content [data-detail-group][open]')
+      .map(section => section.dataset.detailGroup) : [];
     $('#detail-content').innerHTML = html;
+    if (expanded.length) {
+      $$('#detail-content [data-detail-group]').forEach(section => {
+        section.open = expanded.includes(section.dataset.detailGroup);
+      });
+    }
     modal.classList.remove('hidden');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -1111,7 +1292,7 @@
     state.detailEntityId = entityId;
     state.detailRelationId = null;
     showDetailContent(detailHtml(entity), false);
-    loadClaimsForDetail();
+    if (!entity.supplement) loadClaimsForDetail();
   }
 
   function openRelationDetail(relationId) {
@@ -1120,7 +1301,7 @@
     state.detailEntityId = null;
     state.detailRelationId = relationId;
     showDetailContent(relationDetailHtml(relation), false);
-    loadClaimsForDetail();
+    if (!relation.source) loadClaimsForDetail();
   }
 
   function closeDetail() {
@@ -1139,10 +1320,11 @@
     const modal = $('#detail-modal');
     if (modal.classList.contains('hidden')) return;
     const focusable = $$(
-      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
       modal
     ).filter(function (element) {
-      return !element.closest('.hidden');
+      return !element.closest('.hidden') &&
+        (element.tagName === 'SUMMARY' || !element.closest('details:not([open])'));
     });
     if (!focusable.length) return;
     const first = focusable[0];
@@ -1167,11 +1349,26 @@
     };
     const search = $('#lineage-search');
     if (search) search.value = '';
+    syncLineageFilters();
+    renderLineage();
+  }
+
+  function syncLineageFilters() {
     $$('[data-lineage-type]').forEach(function (button) {
       const active = state.lineageFilters.relationTypes.has(button.dataset.lineageType);
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+  }
+
+  function showPersonRelations(id, name) {
+    const relationTypes = new Set(LINEAGE_RELATION_TYPES);
+    for (const row of state.index.byPerson.get(id) || []) {
+      relationTypes.add(row.group || row.relation_type);
+    }
+    state.lineageFilters = { query: name, personId: id, relationTypes };
+    $('#lineage-search').value = name;
+    syncLineageFilters();
     renderLineage();
   }
 
@@ -1179,6 +1376,7 @@
     const search = $('#lineage-search');
     if (search) {
       search.addEventListener('input', function (event) {
+        state.lineageFilters.personId = null;
         state.lineageFilters.query = event.target.value;
         renderLineage();
       });
@@ -1203,9 +1401,9 @@
     });
   }
 
-  function resetFilters() {
+  function resetFilters(query) {
     state.filters = {
-      query: '',
+      query: typeof query === 'string' ? query : '',
       entityType: 'all',
       region: 'all',
       period: 'all',
@@ -1214,9 +1412,11 @@
       hasChinese: false,
       hasCoordinates: false,
       hasCredits: false,
+      selectedReadings: false,
+      addedCredits: false,
     };
     state.catalogPage = 1;
-    $('#catalog-search').value = '';
+    $('#catalog-search').value = state.filters.query;
     $('#region-filter').value = 'all';
     $('#period-filter').value = 'all';
     $('#status-filter').value = 'all';
@@ -1224,6 +1424,8 @@
     $('#has-zh-filter').checked = false;
     $('#has-coordinates-filter').checked = false;
     $('#has-credits-filter').checked = false;
+    $('#reading-filter').checked = false;
+    $('#candidate-filter').checked = false;
     $$('[data-entity-filter]').forEach(function (button) {
       const active = button.dataset.entityFilter === 'all';
       button.classList.toggle('active', active);
@@ -1234,6 +1436,9 @@
   }
 
   function wireFilters() {
+    $('.coordinate-details').addEventListener('toggle', function () {
+      renderCoordinateList(filteredMapWorks());
+    });
     $('#catalog-search').addEventListener('input', function (event) {
       state.filters.query = event.target.value;
       state.catalogPage = 1;
@@ -1268,6 +1473,8 @@
       ['#has-zh-filter', 'hasChinese'],
       ['#has-coordinates-filter', 'hasCoordinates'],
       ['#has-credits-filter', 'hasCredits'],
+      ['#reading-filter', 'selectedReadings'],
+      ['#candidate-filter', 'addedCredits'],
     ].forEach(function (entry) {
       $(entry[0]).addEventListener('change', function (event) {
         state.filters[entry[1]] = event.target.checked;
@@ -1360,6 +1567,7 @@
   }
 
   function renderAll() {
+    state.focus.render();
     renderMetrics();
     renderRegionOptions();
     renderPeriodOptions();
@@ -1412,6 +1620,10 @@
       }
       state.data = data;
       buildIndexes(data);
+      state.focus = window.ARCH_FOCUS.mount(state.index, {
+        escapeHtml, normalize, searchText: entitySearchText, openDetail, closeDetail, sourceLink,
+        showPersonRelations, searchCatalog: resetFilters,
+      });
       wireFilters();
       wireLineageFilters();
       wireDelegation();
