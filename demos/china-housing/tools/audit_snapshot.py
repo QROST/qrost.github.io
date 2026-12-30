@@ -54,6 +54,30 @@ def audit(db):
             require(math.isfinite(val) and (val > 0 or (field == "rent" and val == 0)),
                     f"Nonpositive price/area or negative rent {row['id']}")
         require(date.fromisoformat(row['updated'] + '-01') <= REVIEWED, "Unexpected record month")
+    # Six aligned annual grids. A masked cell stays empty, without copying a
+    # neighboring cell, a historic estimate or a different address.
+    pm_counts = {"covered": 0, "masked": 0, "outside": 0}
+    for row in rows:
+        e = enriched[row["id"]] if row["id"] in enriched else enriched[str(row["id"])]
+        series = e.get("pm25History")
+        if row["prov"] in {"California", "澳洲"}:
+            require(series is None and "pm25Annual" not in e, "Out-of-grid listing")
+            pm_counts["outside"] += 1
+            continue
+        require(series and series["start"] == 2020 and len(series["annual"]) == 6,
+                f"Air quality period {row['id']}")
+        years = series["annual"]
+        if years[-1] is None:
+            require(all(n is None for n in years) and "pm25Annual" not in e and "pm25Heating" not in e,
+                    f"Masked air cell {row['id']}")
+            pm_counts["masked"] += 1
+        else:
+            require(e.get("pm25Year") == 2025 and "21770406" in e["pm25Src"] and
+                    e["pm25Annual"] == years[-1] and 0 < e["pm25Heating"] < 500 and
+                    all(v is not None and 0 < v < 500 for v in years), f"Air quality sample {row['id']}")
+            pm_counts["covered"] += 1
+    require(pm_counts == {"covered": 367, "masked": 19, "outside": 6}, "PM2.5 coverage changed")
+    print(f"CHAP 2020–2025 • {pm_counts}")
     visible = [r for r in rows if not manage.is_default_hidden(r)]
     require((len(visible), len({r["prov"] for r in visible})) == (249, 26), "Visible totals")
     lo, hi = min(r["updated"] for r in visible), max(r["updated"] for r in visible)

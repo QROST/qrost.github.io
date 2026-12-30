@@ -161,7 +161,7 @@ streaming 地图瓦片（Esri 卫星 / OSM 街道）。逻辑全在 [`tools/enri
 | 周边 | 国铁 GTFS、台铁、高铁、台北市公开资料、OSM | 见[核查方式](../data/access-sources.md)。铁路客站与高铁分别计算，未定位的记录不推算距离。 |
 | 机场·海边 | OurAirports + Natural Earth | 使用有定期航班标记的机场，以及概化海岸折线上的近点。 |
 | 风险 | 派生 | 距海距离 + 省级地震动概念带（GB18306）+ 台风暴露启发式。**粗略近似，非工程依据**。 |
-| PM2.5 | [ChinaHighPM2.5](https://doi.org/10.5281/zenodo.6398971) (CHAP) | 1 km WGS-84 网格；年均 + 采暖季（Nov(Y−1)–Mar(Y)）最近格点采样；离线缓存于 `data/chinahighpm25/`（gitignore）。 |
+| PM2.5 | [ChinaHighPM2.5](https://doi.org/10.5281/zenodo.21770406) (CHAP) | 1 km WGS-84 网格；年均 + 采暖季（Nov(Y−1)–Mar(Y)）最近格点采样；离线缓存于 `data/chinahighpm25/`（gitignore）。 |
 
 ### 命令
 
@@ -223,16 +223,19 @@ python3 tools/manage.py build
 ```bash
 python3 -m venv tools/.venv
 tools/.venv/bin/pip install -r tools/requirements-pm25.txt
-python3 tools/manage.py pm25 --year 2020   # 默认 2020；幂等，缺列才补
+python3 tools/manage.py pm25 --year 2025 --force   # 重采当前点位及六年年均值
 ```
 
-缓存路径 `data/chinahighpm25/`：`CHAP_PM2.5_Y1K_{year}_V4.nc`（~6 MB/年）+
-采暖季所需 `CHAP_PM2.5_M1K_{year}_V4.rar` 内按月 nc（`bsdtar` 解压）。
+缓存使用环境变量 `QROST_PM25_CACHE` 指定的开发盘目录。未指定时使用 `data/chinahighpm25/`。
+`CHAP_PM2.5_Y1K_{year}_V4.nc`（~6 MB/年）+
+冬季五份单月 M1K 文件。旧版在 2021 年及以前按年打包月均值，使用 `bsdtar` 解压。
+2020–2021 年源自[上一批数据](https://doi.org/10.5281/zenodo.6398971)，2022–2025 年来自[当前版本](https://doi.org/10.5281/zenodo.21770406)。
+`pm25_history` 按样本保存 2020–2025 年的同一位置年均值和掩膜空值。
 入库列 `pm25_annual` / `pm25_heating` / `pm25_year` / `pm25_src` → `enriched.js`
 的 `pm25Annual` / `pm25Heating` / `pm25Year` / `pm25Src`。近海/填海盘格点可能为
-null（海域 mask）。加州样本跳过（网格外）。
+null（海域 mask）。加州与澳洲样本跳过（网格外）。
 
-**方法学 stub**：参考年默认 2020；年均 = Y1K 日历年均值；采暖季 = M1K 五个月
+参考年默认为 2025。年均取 Y1K 日历年均值，冬季取 M1K 五个月
 （上年 11–12 月 + 当年 1–3 月）算术平均；单位 µg/m³；最近 1 km 格点、无插值。
 引用：Wei et al., RSE 2021; Wei et al., ACP 2020。
 

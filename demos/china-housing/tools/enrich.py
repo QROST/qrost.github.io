@@ -2566,6 +2566,13 @@ def emit_enriched(con):
         if r["pm25_src"]:
             e["pm25Src"] = r["pm25_src"]
         out[r["id"]] = e
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pm25_history'").fetchone():
+        for item in con.execute("SELECT listing_id, first_year, annual_values FROM pm25_history"):
+            target = out.get(item["listing_id"])
+            if target is not None:
+                target["pm25History"] = {
+                    "start": item["first_year"], "annual": json.loads(item["annual_values"]),
+                }
     for r in con.execute("SELECT listing_id, month, tmean, tmax, tmin, precip FROM climate ORDER BY listing_id, month"):
         e = out.get(r["listing_id"])
         if e is None:

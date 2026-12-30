@@ -82,3 +82,20 @@ test('links keep the budget until the visitor opens the full listing or comparis
   await expect(page.locator('#scope-missing')).toBeVisible();
   await expect(page.locator('#open-scope-link')).toBeHidden();
 });
+
+test('the six-year air series keeps masked cells empty and uses the same point', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/china-housing/?climate#l=1');
+  await page.locator('[data-lm-tab="climate"]').click();
+  const air = page.locator('#lm-air');
+  await expect(air.locator('li')).toHaveCount(6);
+  await expect(air.locator('li').last()).toContainText('25.0');
+  await expect(air.locator('li').last()).toContainText('2025');
+  await expect(air.locator('a').last()).toHaveAttribute('href','https://doi.org/10.5281/zenodo.21770406');
+  expect(await air.evaluate(n => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(1);
+  await page.locator('#lm-close').click();
+  await page.goto('/demos/china-housing/?coast#l=61');
+  await page.locator('[data-lm-tab="climate"]').click();
+  await expect(air).toContainText('缺测');
+  await expect(air.locator('li')).toHaveCount(0);
+});

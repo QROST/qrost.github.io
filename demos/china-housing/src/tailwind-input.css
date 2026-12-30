@@ -384,3 +384,32 @@ a.policy-source {
     #geo #map-wrap, #geo #map-fallback { order:-1; margin-bottom:.85rem }
     #geo .geo-options { border-top:1px solid var(--border);padding-top:.75rem }
 }
+
+/* Annual concentrations share a zero baseline across the December snapshot. */
+#lm-air {
+  margin-block: 1.15rem;
+  border-block: 1px solid color-mix(in srgb,currentColor 18%,transparent);
+  padding: 1rem 0;
+  color: #3b535c;
+}
+.dark #lm-air { color: #c0ced6; }
+#lm-air figcaption { font-size: .9rem; font-weight: 650; }
+#lm-air ol {
+  display: grid;
+  grid-template-columns: repeat(var(--air-columns),minmax(0,1fr));
+  margin: .75rem 0 .6rem;
+  font-size: .79rem;
+  font-variant-numeric: tabular-nums;
+}
+#lm-air li { display: grid; text-align: center; gap: .22rem; }
+#lm-air li i {
+  display: block;
+  height: 4rem;
+  background: linear-gradient(to top, currentColor var(--air-h),transparent 0) center / min(50%,2.8rem) 100% no-repeat;
+  color: #5d8787;
+  border-bottom: 1px solid currentColor;
+}
+#lm-air li:last-child i { color: #14615c; }
+.dark #lm-air li:last-child i { color: #97dfca; }
+#lm-air p { font-size: .76rem; line-height: 1.65; }
+#lm-air p a { text-decoration: underline; text-underline-offset: .2em; }

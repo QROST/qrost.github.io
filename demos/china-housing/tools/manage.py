@@ -1091,7 +1091,7 @@ def main(argv=None):
     sp_ts = era5_sub.add_parser("self-test", help="offline aggregation smoke (no CDS)")
     sp_ts.set_defaults(fn=cmd_era5_bulk)
     sp = sub.add_parser("pm25", help="sample ChinaHighPM2.5 annual + heating-season at listing coords")
-    sp.add_argument("--year", type=int, default=2020, help="reference year (default 2020; Y1K + Nov(Y-1)–Mar(Y))")
+    sp.add_argument("--year", type=int, default=2025, help="reference year (default 2025, Y1K + Nov(Y-1)–Mar(Y))")
     sp.add_argument("--force", action="store_true", help="re-sample rows that already have pm25_annual")
     sp.set_defaults(fn=cmd_pm25)
     sub.add_parser("pois", help="bake nearest metro/train/airport/hospital/mall/coast").set_defaults(fn=cmd_pois)

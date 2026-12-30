@@ -3258,7 +3258,39 @@
     return rows.join('');
   }
 
+  function renderAirHistory(d) {
+    const panel = document.getElementById('lm-air');
+    if (!panel) return;
+    const history = d.enr?.pm25History;
+    panel.hidden = !history;
+    panel.replaceChildren();
+    if (!history) return;
+    const label = (zh, en) => isEn() ? en : zh;
+    const values = history.annual;
+    const end = history.start + values.length - 1;
+    const years = values.length > 1 ? history.start + '–' + end : end;
+    const name = label('PM2.5 年均浓度', 'Annual PM2.5');
+    const caption = name + ' · ' + years + ' · µg/m³';
+    const source = (doi, text) => '<a href="https://doi.org/10.5281/zenodo.' + doi +
+      '" target="_blank" rel="noopener noreferrer">' + text + ' ↗</a>';
+    const refs = [];
+    if (history.start <= 2021) refs.push(source('6398971', label('至 2021 年', 'Through 2021')));
+    if (end > 2021) refs.push(source('21770406', label('2022 年起', 'From 2022')));
+    const complete = values.some(value => Number.isFinite(value));
+    const ceiling = Math.max(60, ...values.filter(Number.isFinite));
+    const chart = complete ? '<ol style="--air-columns:' + values.length + '">' +
+      values.map((value, i) => '<li><b>' + (Number.isFinite(value) ? value.toFixed(1) : '—') +
+        '</b><i aria-hidden="true" style="--air-h:' + ((value || 0) / ceiling * 100) + '%"></i>' +
+        '<span>' + (history.start + i) + '</span></li>').join('') + '</ol>' : '';
+    const note = complete ? label('按样本位置取最近 1 公里网格。结果受定位精度影响。',
+      'Nearest 1 km grid cell. Location precision affects the estimate.') :
+      label('该位置没有有效网格值，保留缺测。','No valid grid cell at this location.');
+    panel.innerHTML = '<figcaption>' + caption + '</figcaption>' + chart + '<p>' + note + ' ' +
+      'Wei et al. · CHAP V4 · CC BY 4.0 · ' + refs.join(' · ') + '</p>';
+  }
+
   function lmRenderClimate(d) {
+    renderAirHistory(d);
     const e = d.enr, risk = e.risk, cl = e.climate;
     const tc = tcx();
     const facts = document.getElementById('lm-facts');
