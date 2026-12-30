@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+
+import { stampHousingScripts } from './housing-scripts.mjs';
 
 const checkOnly = process.argv.includes('--check');
 const root = new URL('../', import.meta.url);
@@ -11,14 +13,6 @@ const cssVersion = createHash('sha256')
   .digest('hex')
   .slice(0, 10);
 
-const assetHash = createHash('sha1');
-for (const directory of ['assets/data/', 'assets/js/']) {
-  const dirURL = new URL(directory, root);
-  const files = (await readdir(dirURL)).filter((name) => name.endsWith('.js')).sort();
-  for (const name of files) assetHash.update(await readFile(new URL(name, dirURL)));
-}
-const assetVersion = assetHash.digest('hex').slice(0, 10);
-
 const source = await readFile(indexURL, 'utf8');
 let cssMatches = 0;
 let stamped = source.replace(
@@ -28,18 +22,10 @@ let stamped = source.replace(
     return `${path}?v=${cssVersion}${quote}`;
   },
 );
-let assetMatches = 0;
-stamped = stamped.replace(
-  /(src="assets\/(?:data|js)\/[^"?]+\.js)(?:\?v=[^"]*)?(")/g,
-  (_match, path, quote) => {
-    assetMatches += 1;
-    return `${path}?v=${assetVersion}${quote}`;
-  },
-);
+stamped = stampHousingScripts(stamped);
 
 if (cssMatches !== 1) throw new Error(`expected one Tailwind CSS reference, found ${cssMatches}`);
-if (!assetMatches) throw new Error('expected at least one local JS/data reference');
 if (checkOnly && stamped !== source) throw new Error('CSS or local asset cache token is stale; run npm run build:css');
 if (!checkOnly && stamped !== source) await writeFile(indexURL, stamped);
 
-console.log(`PASS: tailwind-built.css=${cssVersion} local-assets=${assetVersion} (${assetMatches} tags)${checkOnly ? ' (checked)' : ' (stamped)'}`);
+console.log(`PASS: tailwind-built.css=${cssVersion} scripts by file${checkOnly ? ' (checked)' : ' (stamped)'}`);

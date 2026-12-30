@@ -54,6 +54,16 @@ def audit(db):
             require(math.isfinite(val) and (val > 0 or (field == "rent" and val == 0)),
                     f"Nonpositive price/area or negative rent {row['id']}")
         require(date.fromisoformat(row['updated'] + '-01') <= REVIEWED, "Unexpected record month")
+    scopes = {"同省样本": 0, "同市样本": 0, "邻近格点": 0}
+    for entry in enriched.values():
+        scope = entry.get("histTempLevel")
+        if scope in scopes:
+            scopes[scope] += 1
+        note = entry.get("histTempNote", "")
+        require(not any(word in note for word in ("格点复用", "API 限流", "已烘焙", "样本复用")),
+                "Repeated temperature source text")
+    require(list(scopes.values()) == [6, 6, 130], "Temperature proxy coverage")
+    print("Temperature proxies", scopes)
     # Six aligned annual grids. A masked cell stays empty, without copying a
     # neighboring cell, a historic estimate or a different address.
     pm_counts = {"covered": 0, "masked": 0, "outside": 0}

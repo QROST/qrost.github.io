@@ -72,6 +72,8 @@ python3 tools/manage.py build
 `build` 会一次性：① 重写 `assets/data/listings.js`；② 刷新 `data/listings.csv` 镜像；
 ③ 就地把 `index.html` 里的「N 套 / N 个省 / 挂牌数据日期范围」改成最新值
 （找不到某个 token 会打印 `! ... update manually` 警告，不会静默失败）。
+每个本地脚本独立更新缓存版本。住房页和两个数据艺术页共享 i18n、listings、enriched、hazards 四个脚本。若其中任意文件有变化，在住房页目录运行 `node ../visual-page/tools/stamp-cache.mjs` 和 `node ../neon-abyss/tools/stamp-cache.mjs`，一并提交受影响的入口文件。用各自的 --check 开关核对版本。
+
 页脚「网页更新于」在浏览器端从 GitHub API 读取 `demos/china-housing` 路径最近一次 commit 时间，**无需每次 commit 后跑 build**。
 
 **提交**（只提交产品文件：DB、生成的 js/csv、改动的 index.html；批次 CSV / research JSON 已被 gitignore）：

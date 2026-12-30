@@ -1972,7 +1972,10 @@
     const fg = future ? '#475569' : '#fff';
     return `<span class="inline-block rounded px-1.5 py-0.5 text-xs font-medium" style="background:${bg};color:${fg}" title="${title.replace(/"/g, '&quot;')}">${label}</span>`;
   }
-  const HIST_LEVEL_EN = { '市': 'city station', '区县': 'county', '区镇/街道': 'district/town' };
+  const HIST_LEVEL_EN = {
+    '市': 'city', '区县': 'county', '区镇/街道': 'district/town',
+    '同省样本': 'same-province proxy', '同市样本': 'same-city proxy', '邻近格点': 'nearby grid cell',
+  };
   function trHistLevel(lv) { return isEn() ? (HIST_LEVEL_EN[lv] || lv) : lv; }
   function histTempNoteDisplay(d) {
     if (!d || !d.histTempNote) return '';
@@ -2524,7 +2527,7 @@
       ['1月均温(℃)', (d) => d.janTemp], ['7月均温(℃)', (d) => d.julTemp],
       ['历史最高温(℃)', (d) => d.histTempMax], ['历史最高温日期', (d) => d.histTempMaxDate || ''],
       ['历史最低温(℃)', (d) => d.histTempMin], ['历史最低温日期', (d) => d.histTempMinDate || ''],
-      ['历史气温来源', (d) => d.histTempSrc || ''], ['历史气温站址说明', (d) => d.histTempStation || d.histTempNote || ''],
+      ['历史气温来源', (d) => d.histTempSrc || ''], ['历史气温站址说明', (d) => [d.histTempLevel, d.histTempStation, d.histTempNote].filter(Boolean).join(' · ')],
       ['舒适天数', (d) => d.comfortDayCount != null ? d.comfortDayCount : d.comfortMonths],
       ['舒适日期', (d) => d.comfortRange],
       ['极端天数', (d) => d.extremeDayCount != null ? d.extremeDayCount : d.extremeMonths],

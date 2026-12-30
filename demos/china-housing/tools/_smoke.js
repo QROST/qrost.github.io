@@ -614,6 +614,7 @@ setTimeout(() => {
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
     T('en modal no zh', !zhRe.test(ids['lm-risk']._html));
     T('en modal heating', /Winter heating|Central heating|No heating/.test(ids['lm-risk']._html));
+    T('province proxy is explicit in EN', /same-province proxy/.test(ids['lm-risk']._html));
     T('en modal has °F', /°F/.test(ids['lm-risk']._html));
     T('en air history', /Annual PM2.5/.test(ids['lm-air']._html) && !zhRe.test(ids['lm-air']._html));
     clickListingRow('61');

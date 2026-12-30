@@ -2485,6 +2485,19 @@ def verify_cities(con, log, ids=None, refresh=False, write=True, pace=1.2):
 # ---------------------------------------------------------------------------
 # Emit — assemble the enriched JS global from the DB
 # ---------------------------------------------------------------------------
+def temperature_scope(note, level):
+    # A copied value sometimes acquired the same marker on every cache pass.
+    # Keep the unabridged provenance in SQLite. Publish the broadest known
+    # scope once, without implying a measurement at the destination address.
+    note = note or ""
+    for phrase, scope in (("同省最近 ERA5", "同省样本"), ("同市", "同市样本"), ("邻近格点", "邻近格点")):
+        if phrase in note:
+            for separator in ("（同省最近 ERA5", "（同市 ERA5", "；小区坐标回退", "（邻近格点", "（API 限流"):
+                note = note.partition(separator)[0]
+            return note, scope
+    return note, level
+
+
 def emit_enriched(con):
     """Return {id: {...}} dict of all baked enrichment for build to serialize."""
     out = {}
@@ -2540,10 +2553,11 @@ def emit_enriched(con):
             e["histTempSrc"] = r["hist_temp_src"]
         if r["hist_temp_station"]:
             e["histTempStation"] = r["hist_temp_station"]
-        if r["hist_temp_note"]:
-            e["histTempNote"] = r["hist_temp_note"]
-        if r["hist_temp_level"]:
-            e["histTempLevel"] = r["hist_temp_level"]
+        note, scope = temperature_scope(r["hist_temp_note"], r["hist_temp_level"])
+        if note:
+            e["histTempNote"] = note
+        if scope:
+            e["histTempLevel"] = scope
         if r["demographics_local"]:
             try:
                 e["demographics"] = json.loads(r["demographics_local"])
