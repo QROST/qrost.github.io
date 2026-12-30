@@ -110,25 +110,32 @@
   const HAZ = window.HOUSING_HAZARDS || {};
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const poiKm = (e, cat) => (e && e.pois && e.pois[cat] && e.pois[cat].distKm != null)
-    ? e.pois[cat].distKm : null;
-  // Table + modal share one hospital POI: OSM `hospital` (nearby map pin) wins;
-  // fall back to curated `hospital_tier3` only when no OSM hospital is baked.
-  const hospitalPoi = (e) => {
-    if (!e || !e.pois) return null;
-    const h = e.pois.hospital;
-    if (h && h.distKm != null) return h;
-    const t = e.pois.hospital_tier3;
-    return (t && t.distKm != null) ? t : null;
-  };
-  const hospitalKmOf = (e) => { const p = hospitalPoi(e); return p ? p.distKm : null; };
-  // Nearest 高铁站 only (`pois.hsr`); fall back to nearest train when it is tagged highspeed.
-  const hsrKmOf = (e) => {
-    const h = poiKm(e, 'hsr');
-    if (h != null) return h;
-    const t = e && e.pois && e.pois.train;
-    return (t && t.trainKind === 'highspeed' && t.distKm != null) ? t.distKm : null;
-  };
+  const validDistance = p => Number.isFinite(p?.distKm) && p.distKm >= 0;
+  const poiKm = (e, cat) => validDistance(e?.pois?.[cat]) ? e.pois[cat].distKm : null;
+  // A record with only a name can be shown, but cannot win a distance comparison.
+  function closestPoi(...candidates) {
+    return candidates.reduce((best, p) =>
+      validDistance(p) && (!best || p.distKm < best.distKm) ? p : best, null);
+  }
+  function accessOf(e) {
+    const { hospital, hospital_tier3: tier, metro, train, hsr } = e?.pois || {};
+    // The supplementary list can reuse a local hospital pin. Its category records
+    // provenance, not verified accreditation. Keep the primary record on ties.
+    const medical = closestPoi(hospital, tier);
+    const highSpeed = closestPoi(hsr, train?.trainKind === 'highspeed' ? train : null);
+    const rail = closestPoi(metro, highSpeed, train);
+    // A tie between two distinct stations does not make a regular stop an HSR stop.
+    const transitKind = !rail ? null : rail === metro ? 'metro' : rail === highSpeed ? 'hsr' : 'train';
+    return {
+      hospitalPoi: medical || hospital || tier || null,
+      hospitalKind: !medical ? null : medical === tier ? 'hospital_tier3' : 'hospital',
+      hospitalKm: medical?.distKm ?? null,
+      metroKm: poiKm(e, 'metro'), trainKm: poiKm(e, 'train'),
+      hsrPoi: highSpeed || hsr || null, hsrKm: highSpeed?.distKm ?? null,
+      transitKind, transitKm: rail?.distKm ?? null,
+    };
+  }
+  const isCentralHeatingRegion = d => d.heating === '集中供暖';
 
   // Pull a [tmean,tmax,tmin,precip] month tuple (climate keys are stringified).
   const moOf = (cl, m) => cl ? (cl[m] || cl[String(m)] || null) : null;
@@ -354,19 +361,8 @@
       builtYear: Number.isInteger(e?.builtYear) && e.builtYear <= NOW_YEAR ? e.builtYear : null,
       builtYearSrc: (e && e.builtYearSrc) || null,
       builtYearApprox: !!(e && e.builtYearApprox),
-      hospitalKm: hospitalKmOf(e),
-      trainKm: poiKm(e, 'train'),
-      hsrKm: hsrKmOf(e),
-      airportKm: poiKm(e, 'airport'), metroKm: poiKm(e, 'metro'),
-      // Prefer metro only when plausibly nearby (matches enrich _CAT_MAX_KM.metro ≈ 12km).
-      transitKm: (() => {
-        const m = poiKm(e, 'metro'), t = poiKm(e, 'train');
-        return m != null && m <= 12 ? m : t;
-      })(),
-      transitKind: (() => {
-        const m = poiKm(e, 'metro');
-        return m != null && m <= 12 ? 'metro' : 'train';
-      })(),
+      ...accessOf(e),
+      airportKm: poiKm(e, 'airport'),
       coastKm: e && e.risk ? e.risk.coastKm : poiKm(e, 'coast'),
       // LULU avoidance (越远越好): nearest-distance to 7 unwanted land uses.
       wastewaterKm: poiKm(e, 'wastewater'), landfillKm: poiKm(e, 'landfill'),
@@ -433,10 +429,15 @@
     const parts = [];
     if (d.prov) parts.push(trProv(d.prov));
     const city = trCity(d.city).replace(/ City$/, '').replace(/市$/, '');
-    if (city) parts.push(city);
+    if (city && !parts.includes(city)) parts.push(city);
     const loc = communityName(d);
-    if (loc) parts.push(loc);
+    if (loc && !parts.includes(loc)) parts.push(loc);
     return parts.join(isEn() ? ', ' : ' · ');
+  };
+  const regionLabel = d => {
+    const province = trProv(d.prov), city = trCity(d.city);
+    const same = d.city?.replace(/市$/, '') === d.prov && ['北京', '上海', '天津', '重庆', '香港', '澳门'].includes(d.prov);
+    return [same ? null : province, city, trDist(d.dist)].filter(Boolean).join(' · ');
   };
   // null-safe sort key
   const nz = (v, def) => (v == null ? def : v);
@@ -600,7 +601,7 @@
   function quizScore(d) {
     if (qz.budget && d.priceYuan / 10000 > qz.budget) return null;
     if (qz.alt && !(d.elevation != null && d.elevation <= 1500)) return null;
-    if (qz.heat && !(d.heating === '集中供暖' || d.heating === '部分供暖')) return null;
+    if (qz.heat && !isCentralHeatingRegion(d)) return null;
     const parts = [];   // [dimKey, weight, subscore 0-1]
     parts.push(['price', 2, clamp((QZ_PRICE_RANGE.max - d.unitPrice) / (QZ_PRICE_RANGE.max - QZ_PRICE_RANGE.min || 1), 0, 1)]);
     parts.push(['climate', 2, d.comfortDayCount != null ? d.comfortDayCount / 365 : 0]);
@@ -645,6 +646,7 @@
       const k = b.dataset.qz;
       b.textContent = t({ heat: 'qzHeat', coast: 'qzCoast', alt: 'qzAlt', rail: 'qzRail', hsr: 'qzHsr', airport: 'qzAirport', hospital: 'qzHospital', avoidLulu: 'qzAvoidLulu' }[k]);
       const on = !!qz[k];
+      b.setAttribute('aria-pressed', String(on));
       b.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors ' +
         (on
           ? 'bg-indigo-600 text-white'
@@ -1550,7 +1552,7 @@
             + `<b style="color:#059669">${dim.label} ${dim.fmt(dim.get(d))}</b>${ageLine}<br/>`
             + `${isEn() ? 'Total' : '总价'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${isEn() ? 'Unit' : '单价'} ${fmtUnit(d.unitPrice)}<br/>`
             + `${trCl(d.climateType) || '—'} · ${t('swingLabel')} ${d.tempRange == null ? '—' : fmtSwing(d.tempRange)} · ${isEn() ? 'Jan' : '1月'} ${fmtTemp(d.janTemp)}/${isEn() ? 'Jul' : '7月'} ${fmtTemp(d.julTemp)} · ${isEn() ? 'Elev' : '海拔'} ${fmtElev(d.elevation)} · ${t('winterHeating')} ${trHeat(d.heating) || '—'}<br/>`
-            + `${t('poiHospital')} ${fmtKm(d.hospitalKm)} · ${d.transitKind === 'metro' ? t('poiMetro') : t('poiTrain')} ${fmtKm(d.transitKm)} · ${t('col_seismic')} ${trSeis(d.seismic) || '—'} · ${t('col_typhoon')} ${trTy(d.typhoon) || '—'}`
+            + `${medicalLabel(d)} ${fmtKm(d.hospitalKm)} · ${transitLabel(d)} ${fmtKm(d.transitKm)} · ${t('col_seismic')} ${trSeis(d.seismic) || '—'} · ${t('col_typhoon')} ${trTy(d.typhoon) || '—'}`
             + (haz ? `<br/><span style="color:${themeMuted()}">${isEn() ? 'Top hazard: ' : '最频灾害：'}${haz}</span>` : '')
             + `<br/><span style="color:#10b981">${t('mapClickHint')}</span>`;
         },
@@ -2267,12 +2269,14 @@
     { key: 'extremeMonths', label: '极端日期', group: 'live', get: (d) => d.extremeDayCount ?? d.extremeMonths, cell: (d) => extremeCell(d) },
     { key: 'annualPrecip', label: '年降水mm', group: 'live', num: true, get: (d) => d.annualPrecip, cell: (d) => precipCell(d) },
     { key: 'elevation', label: '海拔m', group: 'live', num: true, get: (d) => d.elevation, cell: (d) => elevationCell(d) },
-    { key: 'heating', label: '供暖', group: 'live', get: (d) => (d.heating != null ? HEATING_ORD[d.heating] : -1), cell: (d) => heatingCell(d) },
-    { key: 'hospitalKm', label: '医院km', group: 'infra', num: true, get: (d) => d.hospitalKm, cell: (d) => distKmCell(d.hospitalKm, 'hospitalKm') },
-    { key: 'transitKm', label: '地铁/火车km', group: 'infra', num: true,
-      get: (d) => d.transitKm,
-      cell: (d) => distKmCell(d.transitKm, 'transitKm',
-        d.transitKm == null ? null : (d.transitKind === 'metro' ? `${t('poiMetro')} ${fmtKm(d.transitKm)}` : `${t('poiTrain')} ${fmtKm(d.transitKm)}`)) },
+    { key: 'heating', label: '供暖', group: 'live', get: d => HEATING_ORD[d.heating] ?? null, cell: (d) => heatingCell(d) },
+    { key: 'hospitalKm', label: '医院km', group: 'infra', num: true, get: d => d.hospitalKm,
+      cell: d => distKmCell(d.hospitalKm, 'hospitalKm', d.hospitalKind === 'hospital_tier3'
+        ? medicalLabel(d) + ' ' + fmtKm(d.hospitalKm) : null) },
+    { key: 'transitKm', label: '最近轨交km', group: 'infra', num: true, get: d => d.transitKm,
+      cell: d => distKmCell(d.transitKm, 'transitKm', transitLabel(d) + ' ' + fmtKm(d.transitKm)) },
+    { key: 'hsrKm', label: '高铁km', group: 'infra', num: true, get: d => d.hsrKm,
+      cell: d => distKmCell(d.hsrKm, 'hsrKm') },
     { key: 'airportKm', label: '机场km', group: 'infra', num: true, get: (d) => d.airportKm, cell: (d) => distKmCell(d.airportKm, 'airportKm') },
     { key: 'coastKm', label: '海岸km', group: 'infra', num: true, get: (d) => d.coastKm, cell: (d) => distKmCell(d.coastKm, 'coastKm') },
     { key: 'wastewaterKm', label: '污水厂km', group: 'avoid', num: true, get: (d) => d.wastewaterKm, cell: (d) => luluKmCell(d.wastewaterKm, 'wastewaterKm') },
@@ -2300,11 +2304,12 @@
     age20: { labelKey: 'fcAge20', pass: (d) => (builtAgeOf(d) ?? Infinity) <= 20 },
     warmWinter: { labelKey: 'fcWarmWinter', pass: (d) => d.janTemp != null && d.janTemp >= 5 },
     coolSummer: { labelKey: 'fcCoolSummer', pass: (d) => d.julTemp != null && d.julTemp <= 26 },
-    heated: { labelKey: 'fcHeated', pass: (d) => d.heating === '集中供暖' || d.heating === '部分供暖' },
+    heated: { labelKey: 'fcHeated', pass: isCentralHeatingRegion },
     coast50: { labelKey: 'fcCoast50', pass: (d) => d.coastKm != null && d.coastKm <= 50 },
     lowAlt: { labelKey: 'fcLowAlt', pass: (d) => d.elevation != null && d.elevation <= 1500 },
     lowHazard: { labelKey: 'fcLowHazard', pass: (d) => !(d.hazard && d.hazard.hazards && d.hazard.hazards.some((h) => h.freq >= 5)) },
     rail20: { labelKey: 'fcRail20', pass: (d) => d.transitKm != null && d.transitKm <= 20 },
+    metro20: { labelKey: 'fcMetro20', pass: d => d.metroKm != null && d.metroKm <= 20 },
     hsr20: { labelKey: 'fcHsr20', pass: (d) => d.hsrKm != null && d.hsrKm <= 20 },
     // LULU avoidance — 越远越好 (farther-is-better; pass = "at least this far").
     fcFarSensitive: { labelKey: 'fcFarSensitive', pass: (d) => d.sensitiveKm != null && d.sensitiveKm >= 5 },
@@ -2371,7 +2376,7 @@
   }
   function cardRow(d) {
     const x = tcx();
-    const sub = [trProv(d.prov), trCity(d.city), trDist(d.dist)].filter(Boolean).join(' · ');
+    const sub = regionLabel(d);
     const strip = (d.daily && d.daily.comfortDays)
       ? miniDayStrip(d.daily.comfortDays, '#059669', t('comfortLabel') + ' ' + (comfortRangeOf(d) || t('monthNone')), '100%')
       : '';
@@ -2505,20 +2510,17 @@
     btn.className = 'group-chip';
     invest.parentNode.insertBefore(btn, invest.nextSibling);
   }
-  // Inject the 3 LULU avoidance filter chips into the same filter-chip bar as the
-  // others (HTML owned by another worker). Existing [data-filter] wiring styles +
-  // persists them automatically once present.
-  function ensureLuluFilterChips() {
+  function ensureExtraFilters() {
     const anchor = document.querySelector('button[data-filter="hsr20"]');
     if (!anchor) return;
-    const keys = ['fcFarSensitive', 'fcFarNuclear', 'fcFarNuisance'];
-    keys.forEach((k) => {
+    const after = anchor.nextSibling;
+    ['metro20', 'fcFarSensitive', 'fcFarNuclear', 'fcFarNuisance'].forEach(k => {
       if (document.querySelector(`button[data-filter="${k}"]`)) return;
-      if (!FILTERS[k]) return;
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.setAttribute('data-filter', k);
       btn.className = 'filter-chip';
-      anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+      anchor.parentNode.insertBefore(btn, k === 'metro20' ? anchor : after);
     });
   }
 
@@ -2544,6 +2546,7 @@
       if (!f) return;
       b.textContent = t(f.labelKey);
       const on = tstate.chips.has(b.dataset.filter);
+      b.setAttribute('aria-pressed', String(on));
       b.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors ' +
         (on
           ? (dk ? 'bg-indigo-600 text-white' : 'bg-indigo-600 text-white')
@@ -2553,7 +2556,7 @@
 
   function wireTable() {
     ensureAvoidChip(); // inject before the [data-group] click wiring below
-    ensureLuluFilterChips(); // inject before the [data-filter] click wiring below
+    ensureExtraFilters(); // inject before the [data-filter] click wiring below
     updateProvFilter();
     document.getElementById('prov-filter').addEventListener('change', (e) => {
       tstate.prov = e.target.value; renderTable(); saveUiPrefs();
@@ -2650,9 +2653,11 @@
       ['极端天数', (d) => d.extremeDayCount != null ? d.extremeDayCount : d.extremeMonths],
       ['极端日期', (d) => d.extremeRange],
       ['年降水(mm)', (d) => d.annualPrecip], ['海拔(m)', (d) => d.elevation],
-      ['供暖', (d) => d.heating || ''],
-      ['医院(km)', (d) => d.hospitalKm],
-      ['轨交(km)', (d) => d.transitKm == null ? '' : (d.transitKind === 'metro' ? `地铁${d.transitKm}` : `火车${d.transitKm}`)],
+      ['供暖(省级参考)', d => d.heating || ''],
+      ['医院(km)', d => d.hospitalKm], ['医院资料类别', d => d.hospitalKind === 'hospital_tier3'
+        ? '三甲资料库（等级待核）' : d.hospitalKind ? '医院资料库' : ''],
+      ['轨交(km)', d => d.transitKm], ['轨交类型', d => ({ metro: '地铁', train: '铁路客站', hsr: '高铁' })[d.transitKind] || ''],
+      ['地铁(km)', d => d.metroKm], ['铁路客站(km)', d => d.trainKm], ['高铁(km)', d => d.hsrKm],
       ['机场(km)', (d) => d.airportKm], ['海岸(km)', (d) => d.coastKm],
       ['污水厂(km)', (d) => d.wastewaterKm], ['垃圾填埋(km)', (d) => d.landfillKm],
       ['垃圾焚烧(km)', (d) => d.incineratorKm], ['核电站(km)', (d) => d.nuclearKm],
@@ -2732,6 +2737,9 @@
     return ` <span class="text-[10px] rounded px-1 ${p.trainKind === 'highspeed' ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'}">${lbl}</span>`;
   };
   const poiLabel = (cat) => t(POI_META_KEYS[cat].labelKey);
+  const medicalLabel = d => d.hospitalKind === 'hospital_tier3' ? t('poiHospitalTierList') : poiLabel('hospital');
+  const transitLabel = d => d.transitKind ? poiLabel(d.transitKind) : t('qdRail');
+  const nearPoi = (d, cat) => cat === 'hospital' ? d.hospitalPoi : cat === 'hsr' ? d.hsrPoi : d.enr.pois?.[cat];
   const poiMeta = (cat) => ({ label: poiLabel(cat), ...POI_META_KEYS[cat] });
   const nearPoiSwatch = (m) => m.fill
     ? `<span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:${m.fill};box-shadow:inset 0 0 0 2px ${m.stroke}"></span>`
@@ -2799,10 +2807,51 @@
     .replace(/[,，;；]?\s*confidence\s*=\s*\S+/gi, '')
     .trim());
 
-  function policyFor(d) {
+  function policyKeyFor(d) {
     const idx = CP.locIndex || {};
-    const key = idx[`${d.prov}|${d.city}`] || idx[`${d.prov}|${(d.city || '').split('-')[0]}`];
-    return (key && CP.byPref) ? CP.byPref[key] : null;
+    return idx[`${d.prov}|${d.city}`] || idx[`${d.prov}|${(d.city || '').split('-')[0]}`];
+  }
+  const policyFor = d => CP.byPref?.[policyKeyFor(d)] || null;
+
+  // Keep one geography and one source per comparison. A single census count
+  // remains useful, but cannot establish a trend or date an unrelated age share.
+  const populationChange = p => p?.pop_2010 > 0 && p.pop_2020 > 0 && Number.isFinite(p.change_pct)
+    ? p.change_pct : null;
+  const populationDelta = v => v == null ? '—' : (v > 0 ? '+' : '') + v + '%';
+  function populationFor(d) {
+    const key = policyKeyFor(d);
+    const p = CP.byPref?.[key]?.population;
+    if (p) return { key, p };
+    // The legacy series can describe a wider region. Show its own name and
+    // explicit census years only, never borrow fields from another geography.
+    const old = d.enr?.demographics;
+    if (!old?.prefKey || !old.sources?.length || !(old.popCensus6 > 0 || old.popCensus7 > 0)) return null;
+    return { key: old.prefKey, p: { pop_2010: old.popCensus6, pop_2020: old.popCensus7,
+      change_pct: old.popChangePct, source_url: old.sources[0] } };
+  }
+  function populationRegion(key, scope) {
+    const [prov, area] = key.split('|');
+    const label = isEn() ? (disp().displayPolicyArea?.(area) || trCity(area)) : area;
+    const region = prov === area?.replace(/市$/, '') ? label : [trProv(prov), label].filter(Boolean).join(' · ');
+    return scope ? region + ' · ' + (isEn() ? disp().displayPolicyScope?.(scope) || scope : scope) : region;
+  }
+  function populationTotal(value) {
+    return value.toLocaleString('en-US') + (isEn() ? ' residents' : ' 人');
+  }
+  function populationText({ key, p }, compact = false) {
+    const change = populationChange(p);
+    const parts = [];
+    if (!compact || change == null) {
+      if (p.pop_2010 > 0) parts.push(t('census2010') + ' ' + populationTotal(p.pop_2010));
+      if (p.pop_2020 > 0) parts.push(t('census2020') + ' ' + populationTotal(p.pop_2020));
+    }
+    if (change != null) parts.push(t('lmPopTrend', { p: populationDelta(change) }));
+    const hasAge = Number.isFinite(p.aging_65plus_pct) && /^2020(?:-|$)/.test(p.as_of);
+    if (hasAge) parts.push(t('lmAging') + ' ' + p.aging_65plus_pct + '%');
+    if (!parts.length) return '';
+    return escapeText([populationRegion(key, p.scope), ...parts].join(' · '))
+      + (p.source_2010 && p.pop_2010 > 0 ? srcLink({ source_url: p.source_2010, as_of: '2010' }) : '')
+      + (hasAge && p.source_age ? srcLink({ source_url: p.source_age, as_of: '65+' }) : '');
   }
 
   const CONF_DOT = { high: '#059669', med: '#d97706', low: '#dc2626', unknown: '#94a3b8' };
@@ -2826,7 +2875,7 @@
     if (!valueHtml) return '';
     return `<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1 border-b border-slate-100 dark:border-slate-700/50">`
       + `<span class="${tc.muted} text-xs w-24 shrink-0">${label}</span>`
-      + `<span class="${tc.body} flex-1 min-w-[8rem]">${valueHtml}</span>`
+      + `<div class="${tc.body} flex-1 min-w-[8rem]">${valueHtml}</div>`
       + `${confChip(f)}${srcLink(f)}</div>`;
   }
 
@@ -2883,16 +2932,30 @@
     const tc = tcx();
     const chips = [];
     const re = pol.resource_exhausted || {}, pop = pol.population || {};
+    const change = populationChange(pop);
+    const region = () => populationRegion(policyKeyFor(d), pop.scope);
     const chip = (txt, tone) => `<span class="inline-block rounded px-1.5 py-0.5 text-[0.65rem] font-medium" style="background:${tone};color:#fff">${txt}</span>`;
     if (re.flag === true) chips.push(chip(t('whyResource'), '#7c3aed'));
-    if (pop.change_pct != null && pop.change_pct <= -5) chips.push(chip(t('whyShrink', { p: Math.abs(Math.round(pop.change_pct)) }), '#0891b2'));
-    if (pop.aging_65plus_pct != null && pop.aging_65plus_pct >= 20) chips.push(chip(t('whyAging', { p: Math.round(pop.aging_65plus_pct) }), '#db2777'));
+    if (change != null && change <= -5)
+      chips.push(chip(escapeText(t('whyShrink', { region: region(), p: Math.abs(change) })), '#0891b2'));
+    if (pop.aging_65plus_pct >= 20 && /^2020(?:-|$)/.test(pop.as_of))
+      chips.push(chip(escapeText(t('whyAging', { region: region(), p: pop.aging_65plus_pct })), '#db2777'));
     if (d.janTemp != null && d.janTemp <= -10) chips.push(chip(t('whyCold'), '#2563eb'));
     if (d.transitKm != null && d.transitKm > 60) chips.push(chip(t('whyRemote'), '#64748b'));
     if (d.hazard && d.hazard.hazards && d.hazard.hazards.some((h) => h.freq >= 5)) chips.push(chip(t('whyHazard'), '#ea580c'));
     if (d.builtYear != null && (NOW_YEAR - d.builtYear) >= 30) chips.push(chip(t('whyOld'), '#9a3412'));
     if (!chips.length) return `<div class="text-xs ${tc.muted}">${t('whyNone')}</div>`;
     return `<div class="text-xs font-medium ${tc.muted} mb-1.5">${t('whyTitle')}</div><div class="flex flex-wrap gap-1.5">${chips.join('')}</div>`;
+  }
+
+  const policyCategory = value => disp().displayPolicyCategory?.(value) || value || '—';
+  // Keep the exact qualifications in the source language alongside translated fields.
+  function policyNote(value, prefix = true) {
+    if (!value) return '';
+    const note = polText(value);
+    if (!isEn() || !/[\u3400-\u9fff]/.test(value)) return (prefix ? ' · ' : '') + note;
+    return '<details class="mt-1 text-xs"><summary class="cursor-pointer font-medium">'
+      + t('polNotesOriginal') + '</summary><div lang="zh-CN" class="mt-1">' + note + '</div></details>';
   }
 
   function lmRenderPolicy(d) {
@@ -2914,47 +2977,38 @@
     // policy facts
     const rows = [];
     const pl = pol.purchase_limit;
-    if (pl) rows.push(polRow(t('polPurchase'), `<b>${escP(pl.status || '—')}</b>${pl.detail ? ' · ' + polText(pl.detail) : ''}`, pl));
+    if (pl) rows.push(polRow(t('polPurchase'), `<b>${escP(policyCategory(pl.status))}</b>${policyNote(pl.detail)}`, pl));
     const ln = pol.loan_policy;
     if (ln && (ln.first_down_pct != null || ln.recognize)) {
       const bits = [];
       if (ln.first_down_pct != null) bits.push(t('polFirstDown', { p: ln.first_down_pct }));
       if (ln.second_down_pct != null) bits.push(t('polSecondDown', { p: ln.second_down_pct }));
       if (ln.scope && !['天津', '重庆'].includes(ln.scope)) bits.push(isEn() ? 'Regional notice' : '省级文件');
-      if (ln.recognize) bits.push(polText(ln.recognize));
-      rows.push(polRow(t('polLoan'), bits.join(' · '), ln));
+      rows.push(polRow(t('polLoan'), bits.join(' · ') + policyNote(ln.recognize, bits.length > 0), ln));
     }
     const hk = pol.hukou;
-    if (hk) rows.push(polRow(t('polHukou'), `<b>${escP(hk.threshold || '—')}</b>${hk.detail ? ' · ' + polText(hk.detail) : ''}`, hk));
+    if (hk) rows.push(polRow(t('polHukou'), `<b>${escP(policyCategory(hk.threshold))}</b>${policyNote(hk.detail)}`, hk));
     const sub = pol.subsidy;
     if (sub && sub.has) {
-      const bits = [(sub.kinds && sub.kinds.length) ? polText(sub.kinds.join('/')) : t('polYes')];
-      if (sub.amount_note) bits.push(polText(sub.amount_note));
-      rows.push(polRow(t('polSubsidy'), bits.join(' · '), sub));
+      const notes = [sub.kinds?.join('/'), sub.amount_note].filter(Boolean).join(' · ');
+      const label = isEn() || !sub.kinds?.length ? t('polRecorded') : '';
+      rows.push(polRow(t('polSubsidy'), label + policyNote(notes, !!label), sub));
     }
     const pf = pol.provident_fund;
     if (pf && (pf.max_loan_wan != null || pf.cross_city != null || pf.detail)) {
       const bits = [];
       if (pf.max_loan_wan != null) bits.push(t('polFundMax', { n: pf.max_loan_wan }));
       if (pf.cross_city === true) bits.push(t('polFundCross'));
-      if (pf.detail) bits.push(polText(pf.detail));
-      rows.push(polRow(t('polFund'), bits.join(' · '), pf));
+      rows.push(polRow(t('polFund'), bits.join(' · ') + policyNote(pf.detail, bits.length > 0), pf));
     }
     const gp = pol.guide_price;
-    if (gp && gp.has != null) rows.push(polRow(t('polGuide'), `${gp.has ? t('polYes') : t('polNo')}${gp.detail ? ' · ' + polText(gp.detail) : ''}`, gp));
+    if (gp && gp.has != null) rows.push(polRow(t('polGuide'), `${gp.has ? t('polYes') : t('polNo')}${policyNote(gp.detail)}`, gp));
     const ur = pol.urban_renewal;
-    if (ur && ur.active != null) rows.push(polRow(t('polRenewal'), `${ur.active ? t('polYes') : t('polNo')}${ur.detail ? ' · ' + polText(ur.detail) : ''}`, ur));
+    if (ur && ur.active != null) rows.push(polRow(t('polRenewal'), `${ur.active ? t('polYes') : t('polNo')}${policyNote(ur.detail)}`, ur));
     const re = pol.resource_exhausted;
-    if (re && re.flag != null) rows.push(polRow(t('polResource'), `<b>${re.flag ? t('polYes') : t('polNo')}</b>${re.ndrc_batch ? ' · ' + polText(re.ndrc_batch) : ''}`, re));
-    const pop = pol.population;
-    if (pop && pop.pop_2020 != null) {
-      const bits = [Number(pop.pop_2020).toLocaleString('en-US')];
-      if (pop.scope) bits.push(polText(pop.scope));
-      if (pop.source_2010) bits.push(srcLink({ source_url: pop.source_2010, as_of: '2010' }));
-      if (pop.change_pct != null) bits.push((pop.change_pct >= 0 ? '+' : '') + pop.change_pct + '%');
-      if (pop.aging_65plus_pct != null) bits.push(t('lmAging') + ' ' + pop.aging_65plus_pct + '%');
-      rows.push(polRow(t('polPop'), bits.join(' · '), pop));
-    }
+    if (re && re.flag != null) rows.push(polRow(t('polResource'), `<b>${re.flag ? t('polYes') : t('polNo')}</b>${policyNote(re.ndrc_batch)}`, re));
+    const census = populationFor(d);
+    if (census) rows.push(polRow(t('polPop'), populationText(census), census.p));
     const factRows = rows.filter(Boolean);
     factsEl.innerHTML = factRows.length
       ? `<details class="rounded-lg border border-slate-200 dark:border-slate-700">`
@@ -3011,15 +3065,15 @@
   }
 
   // ---- 各省市政策横向对比 (#policy compare tab) --------------------------
-  const _prefShort = (s) => String(s || '').replace(/(市|地区|盟)$/, '');
   const PP_COLS = [
-    { key: 'city', lk: 'ppColCity', f: null, get: (r) => { const ps = _prefShort(r.pref); return ps === r.prov ? r.prov : r.prov + '·' + ps; }, sv: (r) => r.prov + r.pref },
-    { key: 'purchase', lk: 'ppColPurchase', f: (r) => r.p.purchase_limit, get: (r) => (r.p.purchase_limit || {}).status || '—', sv: (r) => (r.p.purchase_limit || {}).status || '~' },
-    { key: 'down', lk: 'ppColDown', f: (r) => r.p.loan_policy, get: (r) => { const v = (r.p.loan_policy || {}).first_down_pct; return v != null ? v + '%' : '—'; }, sv: (r) => { const v = (r.p.loan_policy || {}).first_down_pct; return v == null ? 999 : v; } },
-    { key: 'hukou', lk: 'ppColHukou', f: (r) => r.p.hukou, get: (r) => (r.p.hukou || {}).threshold || '—', sv: (r) => (r.p.hukou || {}).threshold || '~' },
-    { key: 'subsidy', lk: 'ppColSubsidy', f: (r) => r.p.subsidy, get: (r) => { const s = r.p.subsidy || {}; return s.has == null ? '—' : (s.has ? (isEn() ? 'On record' : '曾有') : '—'); }, sv: (r) => { const s = r.p.subsidy || {}; return s.has === true ? 0 : s.has === false ? 1 : 2; } },
-    { key: 'resource', lk: 'ppColResource', f: (r) => r.p.resource_exhausted, get: (r) => { const x = r.p.resource_exhausted || {}; return x.flag == null ? '—' : (x.flag ? t('polYes') : t('polNo')); }, sv: (r) => { const x = r.p.resource_exhausted || {}; return x.flag === true ? 0 : x.flag === false ? 1 : 2; } },
-    { key: 'pop', lk: 'ppColPop', f: (r) => r.p.population, get: (r) => { const pp = r.p.population || {}; return pp.change_pct != null ? ((pp.change_pct >= 0 ? '+' : '') + pp.change_pct + '%') : '—'; }, sv: (r) => { const pp = r.p.population || {}; return pp.change_pct == null ? 9999 : pp.change_pct; } },
+    { key: 'city', lk: 'ppColCity', f: null, get: r => populationRegion(r.prov + '|' + r.pref), sv: r => r.prov + r.pref },
+    { key: 'purchase', lk: 'ppColPurchase', f: (r) => r.p.purchase_limit, get: r => policyCategory(r.p.purchase_limit?.status), sv: r => r.p.purchase_limit?.status ? policyCategory(r.p.purchase_limit.status) : null },
+    { key: 'down', lk: 'ppColDown', f: (r) => r.p.loan_policy, get: (r) => { const v = (r.p.loan_policy || {}).first_down_pct; return v != null ? v + '%' : '—'; }, sv: r => r.p.loan_policy?.first_down_pct ?? null },
+    { key: 'hukou', lk: 'ppColHukou', f: (r) => r.p.hukou, get: r => policyCategory(r.p.hukou?.threshold), sv: r => r.p.hukou?.threshold ? policyCategory(r.p.hukou.threshold) : null },
+    { key: 'subsidy', lk: 'ppColSubsidy', f: (r) => r.p.subsidy, get: (r) => { const s = r.p.subsidy || {}; return s.has == null ? '—' : (s.has ? (isEn() ? 'On record' : '曾有') : '—'); }, sv: (r) => { const s = r.p.subsidy || {}; return s.has === true ? 0 : null; } },
+    { key: 'resource', lk: 'ppColResource', f: (r) => r.p.resource_exhausted, get: (r) => { const x = r.p.resource_exhausted || {}; return x.flag == null ? '—' : (x.flag ? t('polYes') : t('polNo')); }, sv: (r) => { const x = r.p.resource_exhausted || {}; return x.flag === true ? 0 : x.flag === false ? 1 : null; } },
+    { key: 'pop', lk: 'ppColPop', f: r => r.p.population,
+      get: r => populationDelta(populationChange(r.p.population)), sv: r => populationChange(r.p.population) },
   ];
   const ppState = { sort: 'city', dir: 1, prov: '', tab: 'national' };
   function ppData() {
@@ -3033,14 +3087,20 @@
     let rows = ppData();
     if (ppState.prov) rows = rows.filter((r) => r.prov === ppState.prov);
     const col = PP_COLS.find((c) => c.key === ppState.sort) || PP_COLS[0];
-    rows.sort((a, b) => { const av = col.sv(a), bv = col.sv(b); return (av < bv ? -1 : av > bv ? 1 : 0) * ppState.dir; });
+    rows.sort((a, b) => {
+      const av = col.sv(a), bv = col.sv(b);
+      if (av == null || bv == null) return Number(av == null) - Number(bv == null);
+      return (av < bv ? -1 : av > bv ? 1 : 0) * ppState.dir;
+    });
     const arrow = (k) => (k === ppState.sort ? (ppState.dir > 0 ? ' ▲' : ' ▼') : '');
     const head = PP_COLS.map((c) => `<th data-pp-sort="${c.key}" aria-sort="${c.key === ppState.sort ? (ppState.dir > 0 ? 'ascending' : 'descending') : 'none'}" class="cursor-pointer select-none text-left font-medium ${c.key === ppState.sort ? tc.strong : tc.muted} px-2 py-1.5 border-b border-slate-200 dark:border-slate-700 whitespace-nowrap"><button type="button">${t(c.lk)}${arrow(c.key)}</button></th>`).join('');
     const body = rows.map((r) => '<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">' + PP_COLS.map((c) => {
       const v = c.get(r), f = c.f ? c.f(r) : null;
+      const popScope = c.key === 'pop' && f?.scope && v !== '—'
+        ? ' · ' + escapeText(isEn() ? disp().displayPolicyScope(f.scope) : f.scope) : '';
       const cls = c.key === 'city' ? tc.strong + ' font-medium' : tc.body;
       const area = c.key === 'down' && f?.scope && !['天津', '重庆'].includes(f.scope) ? (isEn() ? ' · Prov.' : ' · 省') : '';
-      return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls} whitespace-nowrap">${escP(v)}${area}${v !== '—' ? srcLink(f) : ''}</td>`;
+      return `<td class="px-2 py-1 border-b border-slate-100 dark:border-slate-700/50 ${cls} whitespace-nowrap">${escP(v)}${area}${popScope}${v !== '—' ? srcLink(f) : ''}</td>`;
     }).join('') + '</tr>').join('');
     tbl.innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
     tbl.querySelectorAll('[data-pp-sort]').forEach(th => {
@@ -3055,7 +3115,7 @@
     const sel = document.getElementById('pp-prov-filter');
     if (sel) {
       const provs = [...new Set(ppData().map((r) => r.prov))].sort();
-      sel.innerHTML = `<option value="">${t('ppAllProv')}</option>` + provs.map((p) => `<option value="${escP(p)}"${p === ppState.prov ? ' selected' : ''}>${escP(p)}</option>`).join('');
+      sel.innerHTML = `<option value="">${t('ppAllProv')}</option>` + provs.map((p) => `<option value="${escP(p)}"${p === ppState.prov ? ' selected' : ''}>${escP(trProv(p))}</option>`).join('');
       sel.onchange = () => { ppState.prov = sel.value; renderPolicyCompare(); };
     }
     const note = document.getElementById('pp-compare-note');
@@ -3150,18 +3210,28 @@
   }
 
   function lmSubHtml(d, e) {
-    // The geo prefix (prov · city · dist) repeats the title when loc === dist — the
-    // overseas zip convention (loc = dist = 邮编). Drop it there to avoid a redundant
-    // line; mainland keeps it (the title ends in the 小区名, so 市/镇 here still adds info).
-    // Subtitle geo: the title already carries prov · city · 小区名. On MOBILE we show only
-    // the district (the one piece the title lacks) to save a line; on desktop (sm+) the
-    // prov · city prefix comes back, so desktop is unchanged. The overseas zip convention
-    // (dist === loc) drops the geo entirely — that postcode is already the title's last token.
-    const geo = (d.dist && d.dist !== d.loc)
-      ? `<span class="hidden sm:inline">${trProv(d.prov)} · ${trCity(d.city)} · </span>${trDist(d.dist)} &nbsp;|&nbsp; `
-      : '';
+    // The title already contains the city and the project or postal code.
+    const geo = d.dist && d.dist !== d.loc ? escapeText(trDist(d.dist)) + ' &nbsp;|&nbsp; ' : '';
     return `${geo}${isEn() ? 'Total' : '总价'} ${fmtWanD(d)} · ${fmtArea(d.area)} · ${trCl(d.climateType || '')} `
       + `<span class="ml-1 inline-block rounded px-1.5 py-0.5 text-xs ${tcx().badge}" title="${t('lmGeo')}">📍${trGeo(e.geoLabel) || '?'}</span>`;
+  }
+
+  function renderListingHeader(d) {
+    const e = d.enr;
+    document.getElementById('lm-title').textContent = cityLabel(d);
+    document.getElementById('lm-sub').innerHTML = lmSubHtml(d, e);
+    safeRun('lmRenderOffers', () => lmRenderOffers(d));
+    const tabs = { sat: t('lmSat'), near: t('lmNear'), climate: t('lmClimate'), policy: t('lmPolicy') };
+    document.querySelectorAll('[data-lm-tab]').forEach((b) => { b.textContent = tabs[b.dataset.lmTab]; });
+    updateCmpModalBtn();
+    const shareBtn = document.getElementById('lm-share');
+    if (shareBtn) shareBtn.textContent = t('lmShare');
+  }
+
+  function satLabel(d) {
+    const e = d.enr;
+    return escapeText(e.areaReference ? areaName(e.areaReference)
+      : e.locationUnverified ? trGeo(e.geoLabel) : communityName(d));
   }
 
   function openListing(id, trigger = document.activeElement) {
@@ -3177,15 +3247,7 @@
     if (lmNearMap) { lmNearMap.remove(); lmNearMap = null; }
     if (lmClimateChart) { lmClimateChart.destroy(); lmClimateChart = null; }
     lmCurrent = d; lmActiveTab = 'sat'; lmTabInit = {};
-    const e = d.enr;
-    document.getElementById('lm-title').textContent = cityLabel(d);
-    document.getElementById('lm-sub').innerHTML = lmSubHtml(d, e);
-    safeRun('lmRenderOffers', () => lmRenderOffers(d));
-    const tabs = { sat: t('lmSat'), near: t('lmNear'), climate: t('lmClimate'), policy: t('lmPolicy') };
-    document.querySelectorAll('[data-lm-tab]').forEach((b) => { b.textContent = tabs[b.dataset.lmTab]; });
-    updateCmpModalBtn();
-    const shareBtn = document.getElementById('lm-share');
-    if (shareBtn) shareBtn.textContent = t('lmShare');
+    renderListingHeader(d);
     if (!modalReturnFocus) modalReturnFocus = trigger;
     document.getElementById('listing-modal').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -3216,7 +3278,7 @@
           }).setView([e.lat, e.lng], e.areaReference || e.locationUnverified ? 11 : ZOOM_BY_LEVEL[e.geoLevel] || 14);
           const satTiles = L.tileLayer(TILE_SAT, { maxZoom: 19, attribution: '© Esri World Imagery' });
           wireTileFailure(satTiles, lmSatMap); satTiles.addTo(lmSatMap);
-          L.circleMarker([e.lat, e.lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#059669', fillOpacity: 1 }).addTo(lmSatMap).bindPopup(escapeText(e.areaReference ? areaName(e.areaReference) : e.locationUnverified ? trGeo(e.geoLabel) : d.loc));
+          lmTabInit.satMarker = L.circleMarker([e.lat, e.lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#059669', fillOpacity: 1 }).addTo(lmSatMap).bindPopup(satLabel(d));
           lmSatTouchGate = attachLeafletGate(document.getElementById('lm-sat-map'), 'sat');
           deferListing(() => lmSatMap && lmSatMap.invalidateSize(), 180);
         }, 60);
@@ -3231,21 +3293,29 @@
     }
   }
 
-  function lmRenderNearList(d, markers = {}) {
-    const e = d.enr, pois = e.pois || {};
+  function lmRenderNearList(d, markers = lmTabInit.nearMarkers || {}) {
+    const e = d.enr;
     const locName = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
     renderAreaServices(e);
     const host = document.getElementById('lm-near-list');
     host.innerHTML = Object.keys(POI_META_KEYS).map((cat) => {
       const m = poiMeta(cat);
       const community = cat === 'community';
-      const p = community ? { name: locName } : cat === 'hospital' ? hospitalPoi(e) : pois[cat];
+      const p = community ? { name: locName } : nearPoi(d, cat);
       const label = community && (e.areaReference || e.locationUnverified) ? trGeo(e.geoLabel)
-        : community && d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
+        : community && d.loc && d.loc === d.dist ? t('poiPostcode') : cat === 'hospital' ? medicalLabel(d) : m.label;
       const tag = p?.source === 'research' ? ` <span class="text-xs ${tcx().muted}">${t('poiResearch')}</span>` : '';
       const kind = cat === 'train' ? trainKindTag(p) : '';
       const distance = community ? '' : p?.distKm != null ? fmtKm(p.distKm) : p?.name ? t('poiUnlocated') : '—';
       const name = cat === 'coast' ? '' : escapeText(community && e.areaReference ? areaName(e.areaReference) : p?.name);
+      // Reuse the live marker after a theme, currency or language refresh.
+      // Shared HSR/train markers keep the passenger-station caption and HSR badge.
+      const pin = markers[cat];
+      if (pin && !(cat === 'hsr' && pin === markers.train)) {
+        const caption = label + (name ? ' · ' + name : '') + kind + (distance ? '<br/>' + distance : '');
+        if (pin.getPopup?.()) pin.setPopupContent(caption);
+        else pin.bindPopup(caption);
+      }
       const row = `<span class="near-label">${nearPoiSwatch(m)} <b>${label}</b> ${name}${kind}${tag}</span><b>${distance}</b>`;
       return markers[cat] ? `<button class="near-row" type="button" data-near="${cat}">${row}</button>`
         : `<div class="near-row ${p ? '' : tcx().muted}">${row}</div>`;
@@ -3280,17 +3350,15 @@
     const streetTiles = L.tileLayer(TILE_STREET, { maxZoom: 19, attribution: '© OpenStreetMap' });
     wireTileFailure(streetTiles, lmNearMap); streetTiles.addTo(lmNearMap);
     const pts = [[e.lat, e.lng]], local = pts.slice(), markers = {};
-    const locName = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
     const pois = e.pois || {};
+    lmTabInit.nearMarkers = markers;
     Object.keys(POI_META_KEYS).forEach((cat) => {
       const m = poiMeta(cat);
       if (cat === 'community') {
-        const cmLabel = e.areaReference || e.locationUnverified ? trGeo(e.geoLabel)
-          : d.loc && d.loc === d.dist ? t('poiPostcode') : m.label;
-        markers[cat] = L.circleMarker(pts[0], nearPoiMarkerOpts(m)).addTo(lmNearMap).bindPopup(`${cmLabel} · ${escapeText(e.areaReference ? areaName(e.areaReference) : locName)}`);
+        markers[cat] = L.circleMarker(pts[0], nearPoiMarkerOpts(m)).addTo(lmNearMap);
         return;
       }
-      const p = cat === 'hospital' ? hospitalPoi(e) : pois[cat];
+      const p = nearPoi(d, cat);
       if (p?.lat == null || p.lng == null) return;
       // A single rail facility can appear under both train and high-speed rail.
       if (cat === 'hsr' && markers.train && p.lat === pois.train.lat && p.lng === pois.train.lng) {
@@ -3300,9 +3368,7 @@
       const point = [p.lat, p.lng];
       pts.push(point);
       if (p.distKm != null && p.distKm <= 20) local.push(point);
-      const caption = cat === 'coast' ? m.label : `${m.label} · ${escapeText(p.name)}`;
-      markers[cat] = L.circleMarker(point, nearPoiMarkerOpts(m)).addTo(lmNearMap)
-        .bindPopup(`${caption}${cat === 'train' ? trainKindTag(p) : ''}<br/>${fmtKm(p.distKm)}`);
+      markers[cat] = L.circleMarker(point, nearPoiMarkerOpts(m)).addTo(lmNearMap);
     });
     // A coast or an airport hundreds of km away should not shrink the neighbourhood.
     const frame = (all) => {
@@ -3375,18 +3441,9 @@
     if (d.snowDayCount != null) env.push(`${t('lmSnow')} ${d.snowDayCount}${t('daySuffix')}`);
     if (d.windyDayCount != null) env.push(`${t('lmWindy')} ${d.windyDayCount}${t('daySuffix')}`);
     if (env.length) rows.push(`<div class="${tc.muted} text-xs">${env.join(' · ')}</div>`);
-    // demographics line: 七普 vs 六普 population trend + aging (prefecture-level bake)
-    const dg = eo.demographics;
-    if (dg && dg.popChangePct != null) {
-      const tip = ((dg.headline || '') + (dg.notes ? '\n' + dg.notes : '')
-        + (dg.sources && dg.sources.length ? '\n' + dg.sources.join('\n') : '')).replace(/"/g, '&quot;');
-      const badge = dg.popChangePct <= -5
-        ? `<span class="inline-block rounded px-1.5 py-0.5 text-[0.65rem] font-medium mr-1" style="background:#fee2e2;color:#b91c1c">${t('lmShrink')}</span>`
-        : '';
-      const aging = dg.aging65Plus != null ? ` · ${t('lmAging')} ${(dg.aging65Plus * 100).toFixed(1)}%` : '';
-      rows.push(`<div class="${tc.muted} text-xs"><span title="${tip}">${badge}`
-        + `${t('lmPopTrend', { p: (dg.popChangePct > 0 ? '+' : '') + dg.popChangePct })}${aging}</span></div>`);
-    }
+    const census = populationFor(d);
+    const summary = census && populationText(census, true);
+    if (summary) rows.push(`<div class="${tc.muted} text-xs" data-population>${summary}${srcLink(census.p)}</div>`);
     if (d.daily && d.daily.curve && d.daily.curve.tmean) {
       const names = t('bandNames');
       const legend = BAND_COLORS.map((c, i) =>
@@ -3566,7 +3623,7 @@
   const cmp = new Set();
   const CMP_ROW_KEYS = ['priceWan', 'area', 'unitPrice', 'rent', 'climateType', 'janTemp', 'julTemp',
     'comfortMonths', 'extremeMonths', 'annualPrecip', 'elevation', 'heating',
-    'hospitalKm', 'transitKm', 'airportKm', 'coastKm', 'builtAge', 'hazard'];
+    'hospitalKm', 'transitKm', 'hsrKm', 'airportKm', 'coastKm', 'builtAge', 'hazard'];
   function cmpItems() {
     // tier guard: hidden benchmark rows never render in the drawer either
     return [...cmp].map((id) => DATA.find((d) => d.id === id))
@@ -3639,7 +3696,7 @@
         <small>${escapeText(d.updated)} · ${escapeText(priceEvidence(d).name)}</small>
       </button></div>`).join('') + '</div>';
     const better = { priceWan: 1, unitPrice: 1, extremeMonths: 1, hospitalKm: 1,
-      transitKm: 1, airportKm: 1, coastKm: 1, comfortMonths: -1, builtAge: 1, area: -1 };
+      transitKm: 1, hsrKm: 1, airportKm: 1, coastKm: 1, comfortMonths: -1, builtAge: 1, area: -1 };
     const keys = [...CMP_ROW_KEYS];
     keys.splice(keys.indexOf('unitPrice') + 1, 0, 'budgetArea');
     const rows = keys.map(k => {
@@ -3836,7 +3893,7 @@
     const name = I18N().communityName ? I18N().communityName(d.loc, d.name_en) : d.loc;
     let y = scWrap(ctx, name, PAD, 150, W - PAD * 2, 58, 2);
     ctx.fillStyle = '#94a3b8'; ctx.font = F(400, 26);
-    ctx.fillText([trProv(d.prov), trCity(d.city), trDist(d.dist)].filter(Boolean).join(' · '), PAD, y + 44);
+    ctx.fillText(regionLabel(d), PAD, y + 44);
     y += 44;
     ctx.fillStyle = '#34d399'; ctx.font = F(700, 84);
     ctx.fillText(fmtWanD(d), PAD, y + 110);
@@ -3919,13 +3976,21 @@
   // ---- theme toggle (dark mode) ------------------------------------------
   function refreshModalTheme() {
     if (!lmCurrent) return;
-    const d = lmCurrent, e = d.enr;
-    document.getElementById('lm-sub').innerHTML = lmSubHtml(d, e);
-    safeRun('lmRenderOffers', () => lmRenderOffers(d));
+    const d = lmCurrent;
+    const policyOpen = document.querySelector('#lm-policy-facts > details')?.open;
+    const offersOpen = document.querySelector('#lm-offers > details')?.open;
+    renderListingHeader(d);
+    lmTabInit.satMarker?.setPopupContent?.(satLabel(d));
+    const offers = document.querySelector('#lm-offers > details');
+    if (offers && offersOpen) offers.open = true;
     lmStyleTabs(lmActiveTab);
-    if (lmActiveTab === 'near' && lmTabInit.near) safeRun('lmRenderNearList', () => lmRenderNearList(d));
+    if (lmTabInit.near) safeRun('lmRenderNearList', () => lmRenderNearList(d));
     if (lmActiveTab === 'climate') safeRun('lmRenderClimate', () => lmRenderClimate(d));
-    if (lmActiveTab === 'policy') safeRun('lmRenderPolicy', () => lmRenderPolicy(d));
+    if (lmActiveTab === 'policy') safeRun('lmRenderPolicy', () => {
+      lmRenderPolicy(d);
+      const records = document.querySelector('#lm-policy-facts > details');
+      if (records && policyOpen) records.open = true;
+    });
   }
 
   function applyLangToUI() {

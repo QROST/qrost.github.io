@@ -36,7 +36,31 @@ def same(path, generated):
             f"{path.name} is stale. Rebuild from housing.db and the regional CSV.")
 
 
+def hospital_import_check():
+    """The tier list must never inherit a nearby general map pin."""
+    with sqlite3.connect(":memory:") as sample:
+        sample.row_factory = sqlite3.Row
+        sample.executescript("""
+            CREATE TABLE listings (id, lat, lng);
+            INSERT INTO listings VALUES (1, 0, 0);
+            CREATE TABLE poi (listing_id,category,name,lat,lng,dist_km,source,subtype,
+                              UNIQUE(listing_id,category));
+            INSERT INTO poi VALUES (1,'hospital','Local',0.01,0,1.1,'map',null);
+        """)
+        finding = {"id": 1, "confidence": "high", "hospital_name": "Other",
+                   "hospital_lat": .02, "hospital_lng": 0, "dist_km": 0.1}
+        result = enrich.merge_hospital_tier3(sample, [finding,
+            dict(finding, hospital_lat=0), dict(finding, hospital_lat="nan"),
+            dict(finding, hospital_name="")], lambda line: None)
+        require(result["applied"] == 1 and result["rejected"] == 3,
+                "Hospital import should reject incomplete or coincident pins")
+        rows = sample.execute("SELECT name,dist_km FROM poi ORDER BY category").fetchall()
+        require([tuple(row) for row in rows] == [("Local", 1.1), ("Other", 2.2)],
+                "Imported hospital and general map pin must stay independent")
+
+
 def audit(db):
+    hospital_import_check()
     require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity")
     require(not db.execute("PRAGMA foreign_key_check").fetchall(), "orphaned foreign keys")
     rows = manage.fetch_all(db)
@@ -225,6 +249,17 @@ def audit(db):
                     val.get("confidence") in {"med", "high"} and
                     (val.get("_verify") or {}).get("verdict")
                     not in {"contradicted", "unverifiable", "unsupported"}, f"{key} {field}")
+            if field == "population":
+                for col in ("pop_2010", "pop_2020"):
+                    count = val.get(col)
+                    require(count is None or (type(count) is int and count > 0),
+                            f"{key} {col} must use residents")
+                for col in ("source_2010", "source_age"):
+                    require(col not in val or web_link(val[col]), f"{key} {col} source")
+                if key in {"北京|北京市", "上海|上海市", "天津|天津市", "重庆|重庆市"}:
+                    require(all(val.get(col, 0) > 10_000_000 for col in ("pop_2010", "pop_2020"))
+                            and val.get("source_2010") and val.get("source_age"),
+                            f"{key} municipal census coverage")
             if field == "population" and all(val.get(k) is not None for k in ("pop_2010", "pop_2020", "change_pct")):
                 change = (val["pop_2020"] / val["pop_2010"] - 1) * 100
                 # Older releases round to a single decimal, newer entries use two.

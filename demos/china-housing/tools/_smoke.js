@@ -12,10 +12,10 @@ const SELS = {
   '[data-dim]': ['unitPrice', 'priceWan', 'tempRange', 'janTemp', 'julTemp', 'annualPrecip', 'elevation', 'hazardFreq', 'builtAge'].map((dim) => ({ dim })),
   '[data-base]': ['janTemp', 'julTemp', 'elevation', 'annualPrecip', 'none'].map((base) => ({ base })),
   '[data-group]': ['live', 'infra', 'risk', 'invest'].map((group) => ({ group })),
-  '[data-filter]': ['budget10', 'warmWinter', 'coolSummer', 'heated', 'coast50', 'lowAlt', 'lowHazard', 'rail20', 'hsr20'].map((filter) => ({ filter })),
+  '[data-filter]': ['budget10', 'warmWinter', 'coolSummer', 'heated', 'coast50', 'lowAlt', 'lowHazard', 'rail20', 'metro20', 'hsr20'].map((filter) => ({ filter })),
   '[data-qz]': ['heat', 'coast', 'alt', 'rail', 'hsr', 'airport', 'hospital'].map((qz) => ({ qz })),
-  '[data-lm-tab]': ['sat', 'near', 'climate'].map((lmTab) => ({ lmTab })),
-  '[data-lm-pane]': ['sat', 'near', 'climate'].map((lmPane) => ({ lmPane })),
+  '[data-lm-tab]': ['sat', 'near', 'climate', 'policy'].map((lmTab) => ({ lmTab })),
+  '[data-lm-pane]': ['sat', 'near', 'climate', 'policy'].map((lmPane) => ({ lmPane })),
   '[data-col]': [], '[data-open]': [],
 };
 function el(dataset) {
@@ -89,7 +89,10 @@ const L = { map() { return { setView() { return this; }, addTo() { return this; 
 const store = {};
 const localStorage = { getItem(k) { return store[k] ?? null; }, setItem(k, v) { store[k] = String(v); } };
 const sessionStorage = { getItem() { return null; }, setItem() {} };
-const sandbox = { window: {}, document, Chart, echarts, L, console, setTimeout, JSON, Math, Object, Array, String, Number, Map, Set, parseInt, parseFloat, localStorage, sessionStorage, fetch: () => Promise.reject(new Error('offline')), Blob: function (parts) { this.text = parts.join(''); }, URL: { createObjectURL(blob) { exportedCsv = blob.text; return 'blob:test'; }, revokeObjectURL() {} } };
+const sandbox = { window: {}, document, Chart, echarts, L, console, setTimeout, JSON, Math, Object, Array, String, Number, Map, Set, parseInt, parseFloat, localStorage, sessionStorage, fetch: () => Promise.reject(new Error('offline')), Blob: function (parts) { this.text = parts.join(''); }, URL: class extends URL {
+  static createObjectURL(blob) { exportedCsv = blob.text; return 'blob:test'; }
+  static revokeObjectURL() {}
+} };
 sandbox.window.Chart = Chart; sandbox.window.echarts = echarts; sandbox.window.L = L; sandbox.window.addEventListener = (name, fn) => { (windowListeners[name] ||= []).push(fn); };
 sandbox.window.setTimeout = setTimeout; sandbox.window.clearTimeout = clearTimeout;
 sandbox.window.matchMedia = (q) => ({ matches: /pointer:\s*coarse/.test(q) ? coarseAtStart : /max-width:\s*639px/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -201,12 +204,50 @@ setTimeout(() => {
     T('CSV separates original and index-only prices', byId[4][head.indexOf('最新补充报价证据')] === '公开索引'
       && byId[379][head.indexOf('最新补充报价证据')] === '原页'
       && rows.reduce((n, row) => n + Number(row[head.indexOf('带日期补充报价数')]), 0) === 420);
+    const get = (id, key) => byId[id][head.indexOf(key)];
+    const nearest = (...vals) => {
+      const ds = vals.filter(Number.isFinite);
+      return ds.length ? String(Math.min(...ds)) : '';
+    };
+    T('CSV distances use the same nearest recorded points for all 392 rows', rows.every(([id]) => {
+      const p = w.HOUSING_ENRICHED[id].pois;
+      const hsr = nearest(p.hsr?.distKm, p.train?.trainKind === 'highspeed' ? p.train.distKm : null);
+      const rail = nearest(p.train?.distKm, p.hsr?.distKm, p.metro?.distKm);
+      const type = get(id, '轨交类型');
+      return get(id, '医院(km)') === nearest(p.hospital?.distKm, p.hospital_tier3?.distKm)
+        && get(id, '地铁(km)') === nearest(p.metro?.distKm)
+        && get(id, '铁路客站(km)') === nearest(p.train?.distKm)
+        && get(id, '高铁(km)') === hsr && get(id, '轨交(km)') === rail
+        && (type === '高铁' ? rail === hsr : type === '地铁' ? rail === get(id, '地铁(km)')
+          : type === '铁路客站' && rail === get(id, '铁路客站(km)'));
+    }));
+    T('supplementary hospital is labelled and unmeasured locations stay blank',
+      get(221, '医院(km)') === '1.4' && get(221, '医院资料类别').includes('等级待核')
+      && get(217, '医院(km)') === '' && get(382, '医院(km)') === '');
+    T('passenger stations can beat metro stations', get(160, '轨交(km)') === '2.6'
+      && get(160, '地铁(km)') === '9.3' && get(160, '轨交类型') === '高铁');
     const zhCsv = exportedCsv;
     w.__setLang('en');
     ids['csv-export'].fire('click');
     T('CSV currency basis remains CNY in English UI', exportedCsv === zhCsv);
     w.__setLang('zh');
+    const chip = (filter) => selCache['[data-filter]'].find(b => b.dataset.filter === filter);
+    for (const [filter, field] of [['metro20', '地铁(km)'], ['rail20', '轨交(km)'], ['hsr20', '高铁(km)'], ['heated', '供暖(省级参考)']]) {
+      chip(filter).click();
+      ids['csv-export'].fire('click');
+      const selected = parseCSV(exportedCsv).slice(1).map(row => row[0]);
+      const expected = rows.filter(([id]) => filter === 'heated' ? get(id, field) === '集中供暖'
+        : get(id, field) !== '' && +get(id, field) <= 20).map(row => row[0]);
+      T(filter + ' compares exactly its own field and keeps export order', expected.length > 0
+        && expected.join() === selected.join());
+      chip(filter).click();
+    }
     w.__setTier1On(false);
+    const heat = selCache['[data-qz]'].find(b => b.dataset.qz === 'heat');
+    heat.click();
+    T('central heating gate excludes partial coverage', ids['qz-result']._html.includes('共 96 套')
+      && !ids['qz-result']._html.includes('data-open="228"'));
+    heat.click();
   } catch (e) { T('CSV export — ' + e.message, false); }
 
   T('loc no area suffix', (w.HOUSING_LISTINGS || []).every((r) => !/（\d+\.?\d*\s*㎡?）|\(\d+\.?\d*\s*㎡?\)|\d+\s*(m2|m²|㎡)/i.test(r.loc)));
@@ -536,6 +577,54 @@ setTimeout(() => {
     T('group+sorts', true);
   } catch (e) { T('group+sorts — ' + e.message, false); }
   try {
+    const pane = name => selCache['[data-lm-tab]'].find(b => b.dataset.lmTab === name).click();
+    clickListingRow('326');
+    pane('climate');
+    T('summary uses the local census scope', ids['lm-facts']._html.includes('阿尔山市')
+      && ids['lm-facts']._html.includes('-52.7%') && !ids['lm-facts']._html.includes('-12.2%'));
+    pane('policy');
+    T('policy agrees with summary and avoids a migration inference', ids['lm-policy-facts']._html.includes('32,301 人')
+      && ids['lm-policy-facts']._html.includes('-52.7%') && ids['lm-policy-why']._html.includes('常住人口减少 52.7%')
+      && !ids['lm-policy-why']._html.includes('人口流出'));
+    const pop = w.CITY_POLICY.byPref['内蒙古|阿尔山市'].population;
+    const initial = { ...pop };
+    try {
+      delete pop.pop_2010;
+      delete pop.as_of;
+      pane('climate');
+      T('single census stays a count, no undated ageing or trend',
+        ids['lm-facts']._html.includes('32,301 人') && !ids['lm-facts']._html.includes('-52.7%')
+        && !ids['lm-facts']._html.includes('65 岁'));
+      const region = w.CITY_POLICY.byPref['内蒙古|阿尔山市'];
+      try {
+        delete region.population;
+        pane('climate');
+        T('legacy fallback names the wider area and keeps it separate',
+          ids['lm-facts']._html.includes('兴安盟') && ids['lm-facts']._html.includes('-12.2%')
+          && !ids['lm-facts']._html.includes('阿尔山市'));
+      } finally { region.population = pop; }
+    } finally { Object.assign(pop, initial); }
+    w.__setLang('en');
+    pane('climate');
+    T('English census region and years', ids['lm-facts']._html.includes('Arxan City')
+      && ids['lm-facts']._html.includes('2010–2020 censuses') && ids['lm-facts']._html.includes('-52.7%'));
+    T('all English policy areas translated', Object.keys(w.CITY_POLICY.byPref).every(k =>
+      !zhRe.test(w.HOUSING_I18N.displayPolicyArea(k.split('|')[1]))));
+    w.__setLang('zh');
+    for (const [prov, count] of [['北京', '21,893,095 人'], ['重庆', '32,054,159 人'],
+      ['天津', '13,866,009 人'], ['上海', '24,870,895 人']]) {
+      const index = w.CITY_POLICY.locIndex;
+      const row = w.HOUSING_LISTINGS.find(x => x.prov === prov &&
+        (index[prov + '|' + x.city] || index[prov + '|' + x.city.split('-')[0]]) === prov + '|' + prov + '市');
+      clickListingRow(String(row.id));
+      pane('policy');
+      T(prov + ' census totals use residents and link separate age evidence',
+        ids['lm-policy-facts']._html.includes(count)
+        && ids['lm-policy-facts']._html.includes('t20210511_1817200.html'));
+    }
+    ids['lm-close'].click();
+  } catch (e) { T('population — ' + e.message, false); }
+  try {
     clickListingRow('65');
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
     T('air history includes all six years and both data sources',
@@ -578,9 +667,9 @@ setTimeout(() => {
     T('zh table has ㎡ or km', /㎡|km|°C/.test(ids['table-body']._html));
     T('zh table has mm precip', /\d+mm/.test(ids['table-body']._html));
     T('zh filter hsr20 chip', selCache['[data-filter]'].some((b) => b.dataset.filter === 'hsr20' && /高铁≤20km/.test(b.textContent)));
-    T('zh quiz hsr chip', selCache['[data-qz]'].some((b) => b.dataset.qz === 'hsr' && /要高铁站/.test(b.textContent)));
+    T('zh quiz hsr chip', selCache['[data-qz]'].some((b) => b.dataset.qz === 'hsr' && /偏好近高铁/.test(b.textContent)));
     T('zh quiz airport chip', selCache['[data-qz]'].some((b) => b.dataset.qz === 'airport' && /要近机场/.test(b.textContent)));
-    T('zh quiz hospital chip', selCache['[data-qz]'].some((b) => b.dataset.qz === 'hospital' && /要近医院/.test(b.textContent)));
+    T('zh quiz hospital chip', selCache['[data-qz]'].some((b) => b.dataset.qz === 'hospital' && /偏好近医院/.test(b.textContent)));
     T('hsr poi baked', Object.values(w.HOUSING_ENRICHED || {}).some((e) => {
       if (e.pois?.hsr?.distKm != null) return true;
       const t = e.pois?.train;
@@ -615,9 +704,11 @@ setTimeout(() => {
     T('en table precip in', /\d+(\.\d+)? in/.test(ids['table-body']._html));
     T('en table head elev/precip imperial', /Elev \(ft\)/.test(ids['table-head']._html) && /Rain \(in\)/.test(ids['table-head']._html));
     T('en no °C in table', !/°C/.test(ids['table-body']._html));
-    T('en no km in table cells', !/\bkm\b/.test(ids['table-body']._html));
-    T('en no mm in table cells', !/\bmm\b/.test(ids['table-body']._html));
-    T('en no elev m suffix in table', !/\d[\d,]*m\b/.test(ids['table-body']._html));
+    // URLs can contain area slugs such as /mm/. Keep visible and accessible labels.
+    const cells = ids['table-body']._html.replace(/https?:\/\/[^\s"'<>]+/g, '');
+    T('en no km in table cells', !/\bkm\b/.test(cells));
+    T('en no mm in table cells', !/\bmm\b/.test(cells));
+    T('en no elev m suffix in table', !/\d[\d,]*m\b/.test(cells));
     clickListingRow('1');
     selCache['[data-lm-tab]'].find((b) => b.dataset.lmTab === 'climate').fire('click');
     T('en modal no zh', !zhRe.test(ids['lm-risk']._html));
@@ -648,9 +739,9 @@ setTimeout(() => {
       const hk = w.HOUSING_LISTINGS.find((r) => r.id === 357);
       const tw = w.HOUSING_LISTINGS.find((r) => r.id === 347);
       const sh = w.HOUSING_LISTINGS.find((r) => r.id === 333);
-      return w.__cityLabel(hk) === 'Hong Kong, Hong Kong, The Cullinan'
+      return w.__cityLabel(hk) === 'Hong Kong, The Cullinan'
         && w.__cityLabel(tw).startsWith('Taiwan, Taipei,')
-        && w.__cityLabel(sh).includes('Tomson Riviera')
+        && w.__cityLabel(sh) === 'Shanghai, Tomson Riviera'
         && w.HOUSING_I18N.displayProvince('香港') === 'Hong Kong'
         && w.HOUSING_I18N.displayProvince('台湾') === 'Taiwan';
     })());

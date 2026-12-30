@@ -239,3 +239,43 @@ test('age map and both sort directions agree with dated rows, methodology expand
   await expect(page.locator('#method-years')).toBeVisible();
   await expect(page.locator('#method-years a')).toHaveAttribute('href', 'data/completion-review.csv');
 });
+
+
+test('regional heating gates, distinct rail modes and scoped population agree across views', async ({ page }) => {
+  await offline(page);
+  await page.goto('/demos/china-housing/');
+  const filter = name => page.locator(`[data-filter="${name}"]`);
+  const count = page.locator('#table-count');
+  await filter('heated').click();
+  await expect(filter('heated')).toHaveAttribute('aria-pressed', 'true');
+  await expect(count).toContainText('96 / 249');
+  await page.locator('[data-qz="heat"]').click();
+  await expect(page.locator('#qz-result')).toContainText('共 96 套');
+  await expect(page.locator('#qz-result [data-open="228"]')).toHaveCount(0);
+  await filter('heated').click();
+  await page.locator('#table-search').fill('#2');
+  await filter('hsr20').click();
+  await expect(count).toContainText('1 / 249');
+  await filter('metro20').click();
+  await expect(count).toContainText('0 / 249');
+  await filter('metro20').click();
+  await filter('hsr20').click();
+  await page.locator('#table-search').fill('#326');
+  await page.locator('[data-listing-detail="326"]:visible').first().click();
+  await page.locator('[data-lm-tab="climate"]').click();
+  const summary = page.locator('#lm-facts [data-population]');
+  await expect(summary).toContainText('阿尔山市');
+  await expect(summary).toContainText('-52.7%');
+  await page.evaluate(() => window.__setLang('en'));
+  await expect(summary).toContainText('Arxan City');
+  await expect(summary).toContainText('2010–2020 censuses');
+  await page.locator('[data-lm-tab="policy"]').click();
+  await expect(page.locator('#lm-title')).toContainText('Arxan');
+  await page.locator('#lm-policy-facts > details > summary').click();
+  const sourceNote = page.locator('#lm-policy-facts details details').last();
+  await expect(sourceNote).toContainText('Conditions in Chinese');
+  await sourceNote.locator('summary').click();
+  await expect(sourceNote.locator('[lang="zh-CN"]')).toBeVisible();
+  await expect(page.locator('#lm-policy-facts')).toContainText('32,301 residents');
+  await expect(page.locator('#lm-policy-facts')).toContainText('-52.7%');
+});

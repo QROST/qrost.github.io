@@ -33,7 +33,7 @@
 | `urban_renewal` | field | 棚改/城市更新 `active` + `detail` |
 | `property_tax_pilot` | bool | 房产税试点(沪/渝) |
 | `resource_exhausted` | field | NDRC 资源枯竭城市 `flag` + `ndrc_batch` |
-| `population` | field | `pop_2020`(七普) / `pop_2010`(六普) / `change_pct` / `aging_65plus_pct` ← **补缺 fold-in** |
+| `population` | field | `pop_2020`(七普，整数人) / `pop_2010`(六普，整数人) / `change_pct` / `aging_65plus_pct` ← **补缺 fold-in** |
 
 `field` = `{...typed value..., source_url, as_of, confidence}`。
 

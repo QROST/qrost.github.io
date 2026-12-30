@@ -2253,22 +2253,21 @@ def merge_hospital_tier3(con, findings, log, dry_run=False, max_km=_TIER3_MAX_KM
         if hlat is None or hlng is None:
             rep["skipped"] += 1
             continue
-        hlat, hlng = float(hlat), float(hlng)
-        name = f.get("hospital_name") or "三甲医院"
-        dist = f.get("dist_km")
-        dist = float(dist) if dist is not None else haversine(row["lat"], row["lng"], hlat, hlng)
-        osm = con.execute(
-            "SELECT name, lat, lng, dist_km FROM poi WHERE listing_id=? AND category='hospital'",
-            (lid,)).fetchone()
-        if osm and osm["lat"] is not None and osm["lng"] is not None:
-            osm_dist = (float(osm["dist_km"]) if osm["dist_km"] is not None
-                        else haversine(row["lat"], row["lng"], osm["lat"], osm["lng"]))
-            # Tier-3 coords that collapse onto the listing (or beat a nearer OSM pin) are bad geocodes.
-            if dist < _CAT_MIN_KM.get("hospital", 0.35) or osm_dist < dist:
-                hlat, hlng = float(osm["lat"]), float(osm["lng"])
-                dist = osm_dist
-                if osm["name"]:
-                    name = osm["name"]
+        # This list and the general hospital index are independent sources.
+        # A closer general pin cannot establish a name, position or grade here.
+        name = str(f.get("hospital_name") or "").strip()
+        try:
+            hlat, hlng = float(hlat), float(hlng)
+        except (TypeError, ValueError):
+            rep["rejected"] += 1
+            continue
+        if not name or not (-90 <= hlat <= 90 and -180 <= hlng <= 180):
+            rep["rejected"] += 1
+            continue
+        dist = haversine(row["lat"], row["lng"], hlat, hlng)
+        if dist < 0.05:  # Coincident at the published 0.1 km precision.
+            rep["rejected"] += 1
+            continue
         if dist > max_km:
             rep["rejected"] += 1
             log(f"  ! id{lid} reject tier3 {dist:.1f}km > {max_km}km")

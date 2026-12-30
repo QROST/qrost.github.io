@@ -50,7 +50,21 @@ test('housing detail maps: rapid close and reopen cannot initialize the previous
     document.querySelector('[data-lm-tab="near"]').click();
   });
   await expect(page.locator('#lm-title')).toContainText('双鸭山');
-  await expect(page.locator('#lm-near-list')).toContainText('黑龙江龙煤矿业集团四方台矿医院');
+  const hospital = page.locator('#lm-near-list [data-near="hospital"]');
+  await expect(hospital).toContainText('双鸭山市人民医院');
+  await expect(hospital).toContainText('三甲资料库');
+  await expect(hospital).toContainText('17 km');
+  await hospital.click();
+  const popup = page.locator('#lm-near-map .leaflet-popup-content');
+  await expect(popup).toContainText('双鸭山市人民医院');
+  await expect(popup).toContainText('17 km');
+  await page.evaluate(() => window.__setLang('en'));
+  await expect(hospital).toContainText('Grade III-A list');
+  await expect(popup).toContainText('11 mi');
+  await page.evaluate(() => window.__setLang('zh'));
+  await expect(hospital).toBeEnabled();
+  await expect(popup).toContainText('17 km');
+  await page.locator('#lm-near-local').click();
   await expect(page.locator('#lm-near-local')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#lm-near-all').click();
   await expectMapLayout(page, '#lm-near-map', 13);
@@ -82,7 +96,7 @@ test('housing detail maps: imported offer and POI text remains literal, with web
     window.HOUSING_OFFERS['1'] = [validURL, 'javascript:void(0)', 'data:text/html,test'].map(sourceUrl => ({
       area: 60, priceWan: 2, unitPrice: 333, layout: literal, updated, sourceUrl,
     }));
-    window.HOUSING_ENRICHED['1'].pois.hospital.name = literal;
+    window.HOUSING_ENRICHED['1'].pois.hospital_tier3.name = literal;
     document.querySelector('#table-body [data-open="1"]').click();
   }, { literal, updated, validURL });
   await page.locator('#lm-offers summary').click();
