@@ -158,6 +158,8 @@ svg { display: block; }
 }
 .nav-actions { display: flex; gap: 8px; }
 .icon-button.section-nav-toggle { display: none; }
+html:not(.nav-ready) :is(#lang-toggle, #theme-toggle, .filter-panel, .commute-tool) { display: none; }
+html:not(.nav-ready) .commute-layout { grid-template-columns: 1fr; }
 .section-nav-toggle svg { width: 19px; height: 19px; }
 .section-nav-toggle span { font-size: .68rem; font-weight: 800; }
 .icon-button {
@@ -1854,13 +1856,8 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer-inner strong { margin-right: 12px; color: var(--ink); font-size: .66rem; letter-spacing: .24em; }
 .footer-contact { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .footer-contact span { color: var(--faint); font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.footer-contact a,
-.footer-handle { color: var(--green); font-size: .78rem; font-weight: 700; text-underline-offset: 3px; }
+.footer-contact a { color: var(--green); font-size: .78rem; font-weight: 700; text-underline-offset: 3px; }
 .footer-contact a:hover { color: var(--ink); }
-.footer-handle { letter-spacing: .02em; }
-.only-en { display: none; }
-html[lang="en"] .only-en { display: flex; }
-html[lang="en"] .only-zh { display: none; }
 .footer-inner > p:last-child { max-width: 520px; text-align: right; }
 
 @media (max-width: 980px) {
@@ -1916,6 +1913,7 @@ html[lang="en"] .only-zh { display: none; }
     padding-top: 8px;
     border-top: 1px solid var(--line);
   }
+  html:not(.nav-ready) .site-nav { position: static; }
   .nav-ready .nav-links { display: none; }
   .nav-ready .nav-links.is-open { display: grid; }
   .nav-links a {
@@ -1975,6 +1973,15 @@ html[lang="en"] .only-zh { display: none; }
   .footer-inner > p:last-child { text-align: left; }
 }
 
+@media (max-width: 760px) and (max-height: 420px) {
+  .nav-ready .nav-links.is-open {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 @media (max-width: 530px) {
   .hero-actions { align-items: stretch; flex-direction: column; }
   .button { width: 100%; }
@@ -2026,6 +2033,13 @@ html[lang="en"] .only-zh { display: none; }
     height: min(48dvh, 20rem);
     min-height: 16rem;
   }
+}
+
+@media (max-width: 360px) {
+  .nav-inner { column-gap: 4px; }
+  .nav-ready .icon-button.section-nav-toggle { width: 44px; }
+  .section-nav-toggle span { display: none; }
+  .nav-actions { gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

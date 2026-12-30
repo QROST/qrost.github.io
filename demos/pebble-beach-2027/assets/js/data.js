@@ -91,7 +91,7 @@
       archiveTitle: b('2026 档案', '2026 archive'),
       archiveBody: b('上届路线和停车信息仅供回顾。档案中的官网链接可能已切换到下一届。', 'The archive records last year’s routes and parking. Its external links may already show a later edition.'),
       footerDisclaimer: b('CuriousArc 独立整理，与主办方无隶属关系。行程变动请以官方公告为准。', 'CuriousArc is an independent guide, unaffiliated with the organizers. Check official notices for changes.'),
-      contact: b('联系', 'Contact')
+      contact: b('指南反馈', 'Guide feedback')
     },
     // The public calendar lists the Merchandise Pavilion separately from the seven signature events.
     // Slots cover the five days when these events take place at Pebble Beach.
@@ -249,13 +249,14 @@
         summary: b('周日主展已于 2026 年 11 月 24 日开售。拍卖与论坛单独售票。', 'Sunday ticket sales opened November 24, 2026. The auction and Forum are ticketed separately.'),
         facts: [
           fact('持普通票的成人可免费携带 12 岁及以下儿童。青年票适用于 13–21 岁。', 'Children aged 12 or under enter free with a general admission adult. Youth tickets cover ages 13–21.', 'official-tickets', 'ticket-youth', 'youth-quota'),
-          fact('购票后查收电子邮件，可打印或存入手机钱包。入场扫码后须佩戴腕带。主展门票及论坛报名均不退款。', 'Print the emailed ticket or save it to a mobile wallet. Wear the wristband after scanning. Concours tickets and Forum registrations are nonrefundable.', 'official-faq', 'ticket-refunds'),
-          fact('转让前须获主办方批准，再按官方流程通过票务账户或邮件链接办理。', 'Get the organizer’s approval before transferring a ticket. Follow its procedure through your ticket account or email link.', 'ticket-terms', 'official-faq'),
+          fact('电子票可打印或存入手机钱包。找不到购票邮件时，可在主办方票务支持页申请重发。扫码入场后须佩戴腕带。', 'Print the ticket or save it to your mobile wallet. If the email is missing, request a resend from the organizer’s ticket support page. Wear your wristband after entry.', 'official-faq', 'ticket-support'),
+          fact('展场允许婴儿车，大型推车通行不便。场馆和接驳车不接待宠物，为残障人士提供协助的受训服务动物可随行。', 'Strollers are allowed, though large ones can be hard to maneuver. Venues and shuttles welcome trained service animals assisting people with disabilities. Pets must stay home.', 'official-faq'),
+          fact('主展门票及论坛报名均不退款。转让须先获主办方批准，再通过票务账户或邮件链接办理。', 'Concours tickets and Forum registrations are nonrefundable. Get the organizer’s approval before transferring a ticket through your account or the emailed link.', 'ticket-terms', 'official-faq', 'ticket-refunds'),
           fact('Club d’Elegance、The Venue、Patron’s Patio、Chairman’s Hospitality 和论坛只可转给同场观众，须在活动日前将新持有人信息告知主办方。', 'For Club d’Elegance, The Venue, Patron’s Patio, Chairman’s Hospitality and Forum registrations, transfers are for the same event only. Notify the Concours office of the new holder before the event day.', 'ticket-refunds'),
           fact('五种贵宾票含主展、餐饮及指定停车证，每购 1–4 张配一张停车证。接待区开放前可先凭票进入展场。', 'All five VIP packages include show admission, food and drinks, and one parking pass per one to four tickets. You can enter the show field before hospitality opens.', 'ticket-club', 'ticket-venue', 'ticket-gallery', 'ticket-patio', 'ticket-chairman', 'official-faq')
         ],
         needs: [b('论坛预计在 2027 年夏季开票，场次、票价待公布。', 'Forum tickets are expected in summer 2027. Session times and prices are pending.')],
-        sourceIds: ['official-tickets', 'youth-quota', 'official-faq', 'ticket-terms', 'ticket-refunds', 'official-forum-tickets']
+        sourceIds: ['official-tickets', 'ticket-support', 'youth-quota', 'official-faq', 'ticket-terms', 'ticket-refunds', 'official-forum-tickets']
       },
       {
         id: 'tour', icon: '01', status: 'partial',
@@ -342,6 +343,7 @@
       source('pebble-resort', '举办地', 'Host resort', 'https://www.pebblebeach.com/events/concours-delegance/'),
       source('ticket-general', '普通票', 'General admission', 'plan-your-visit/tickets/general-admission-tickets/'),
       source('youth-quota', '青年票发行量', 'Youth allocation', 'chairmans-message/from-the-drivers-seat/'),
+      source('ticket-support', '主办方票务支持 · 补发门票', 'Ticket support · Resend tickets', 'https://tickets.pebblebeachconcours.net/support'),
       source('ticket-terms', '售票条款', 'Ticket terms', 'https://tickets.pebblebeachconcours.net/agb'),
       source('ticket-refunds', '退改与转让', 'Refunds and transfers', 'https://tickets.pebblebeachconcours.net/p/refund-policy'),
       source('ticket-youth', '青年票公告', 'Youth ticket announcement', 'events/pebble-beach-concours-delegance-announces-new-youth-tickets/'),

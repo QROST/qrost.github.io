@@ -290,7 +290,10 @@ ${notes(tickets)}
     if (id === 'framework-reusable' || id === 'framework-reset') id = 'framework';
     const target = document.getElementById(id);
     if (!target) return;
-    if (id === 'status') document.getElementById('module-calendar').open = true;
+    if (id === 'status' || id === 'module-calendar') {
+      document.getElementById('module-calendar').open = true;
+      if (state.day !== 'all') filterDay('all');
+    }
     if (target.hasAttribute('data-day')) filterDay(target.dataset.day);
     if (target.hasAttribute('data-event') && target.hidden) filterDay('all');
     if (target.tagName === 'DETAILS') target.open = true;

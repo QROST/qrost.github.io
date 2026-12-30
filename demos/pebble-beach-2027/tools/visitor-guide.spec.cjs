@@ -31,6 +31,13 @@ test('Pebble Beach daily schedule, ticket sources and class list remain usable a
   await expect(button(15)).toHaveAttribute('aria-pressed', 'true');
   await expect(rows.first().locator('.event-detail')).toContainText('13:30');
   await expect(rows.first().locator('.event-detail')).toBeVisible();
+  if (isMobile) await page.locator('#section-nav-toggle').click();
+  await page.locator('#primary-nav-links a[href="#status"]').click();
+  await expect(button('all')).toHaveAttribute('aria-pressed', 'true');
+  await expect(rows).toHaveCount(8);
+  await expect(page.locator('#module-tickets a[href="https://tickets.pebblebeachconcours.net/support"]')).toContainText('Resend tickets');
+  await button(11).click();
+  await expect(rows).toHaveCount(2);
   await button('all').click();
   await expect(rows).toHaveCount(8);
   await page.locator('#theme-toggle').click();

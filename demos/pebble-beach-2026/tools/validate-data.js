@@ -307,6 +307,10 @@ if (data) {
         check(value.zh.length <= 70 && value.en.length <= 90, `${label}.summaryByDate.${date} must stay scan-friendly`);
       }
       if (card.lane === 'public-drive') {
+        const schedule = card.sources.filter(s => s.url === brandGuide.directorySource);
+        check(schedule.length === 1, `${label} needs one 2026 schedule link`);
+        checkUrl(schedule[0]?.archivedUrl, `${label} original event URL`);
+        check(!card.sources.some(s => /\/event\/[^/]*drive-experience\//.test(s.url)), `${label} links a retired event page`);
         check(card.accessStatus === 'public-free', `${label} public drive must remain explicitly free and public`);
         check(/^2026-08-\d{2}$/.test(card.driveEndDate || ''), `${label}.driveEndDate must be an ISO August 2026 date`);
         check(card.driveEndDate <= card.endDate, `${label}.driveEndDate cannot exceed endDate`);
@@ -357,10 +361,12 @@ if (data) {
       check(cadillacText.includes('approximately one-hour CELESTIQ wait') && cadillacText.includes('Neither the car nor the wait appears on the official event page'), 'Cadillac CELESTIQ wait must remain a clearly unconfirmed field report');
       const cadillacUrls = cadillac.sources.map((source) => source.url);
       for (const url of [
-        'https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/',
+        brandGuide.directorySource,
         'https://www.pebblebeachconcours.net/plan-your-visit/automotive-week-experiences/ride-drives/',
         'https://www.cadillac.com/electric/celestiq'
       ]) check(cadillacUrls.includes(url), `Cadillac sources missing: ${url}`);
+      check(cadillac.sources.some(s => s.archivedUrl === 'https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/'),
+        'Cadillac original evidence must remain available in the archive');
     }
 
     const mercedes = (brandGuide.cards || []).find((card) => card.id === 'mercedes-benz-drive');
@@ -847,6 +853,16 @@ if (data) {
     }
   }
   check(eventIds.size === 58, `expected exactly 58 events, found ${eventIds.size}`);
+  // Public sites reused several URLs for later editions. Check the actual event links.
+  for (const [id, target] of [
+    ['ace', 'automobilia-collectors-expo-2026-announces-ace-forum'],
+    ['ace-auction', 'automobilia-collectors-expo-2026-announces-ace-forum'],
+    ['motorlux', 'hagerty.com/newsroom/motorlux-'],
+    ...['thu', 'fri', 'sat'].map(day => ['mecum-' + day, 'corvetteblogger.com/2026/08/07/'])
+  ]) {
+    const event = (data.events || []).find(item => item.id === id);
+    check(event?.sources?.some(source => source.url?.includes(target)), id + ' must cite the 2026 edition');
+  }
   const saturdaySpotlightIds = (data.events || []).filter((event) => event.verifiedOn === data.saturdaySpotlightsChecked).map((event) => event.id);
   check(
     JSON.stringify(saturdaySpotlightIds) === JSON.stringify(['exotics', 'gooding-sat', 'rm-sat']),

@@ -352,10 +352,16 @@
       const details = target.querySelector(':scope > [data-temporal-details]');
       if (details) details.open = true;
     }
+    // A bookmark may point inside the inactive map or directly to its tab.
+    const panel = target.closest('.parking-view-panel');
+    const tab = panel ? document.getElementById(panel.getAttribute('aria-labelledby')) : target.closest('[data-parking-view]');
+    const mode = tab?.dataset.parkingView;
+    if (mode && mode !== parkingViewState.active) setParkingView(mode, false);
     invalidateVisibleMaps();
     if (shouldScroll) {
-      const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.setTimeout(() => target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }), 60);
+      window.setTimeout(() => {
+        if (hashTargetElement() === target) target.scrollIntoView({ block: 'start' });
+      }, 60);
     }
   }
 
@@ -1102,9 +1108,15 @@
     const thumbHtml = thumb
       ? `<img class="event-thumb" src="${escapeHtml(thumb.src)}" alt="${escapeHtml(localized(thumb.alt))}" width="${escapeHtml(String(thumb.width))}" height="${escapeHtml(String(thumb.height))}" loading="lazy" decoding="async">`
       : '';
-    const thumbCreditHtml = thumb
-      ? `<p class="event-thumb-credit">${escapeHtml(text('thumbCredit'))}: <a href="${escapeHtml(thumb.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(localized(thumb.credit))}</a></p>`
-      : '';
+    // Keep the original image attribution separate from the current event listing.
+    let thumbCreditHtml = '';
+    if (thumb) {
+      const credit = escapeHtml(localized(thumb.credit));
+      const byline = thumb.sourceRetired
+        ? credit + ' (' + escapeHtml(text('retiredCredit')) + ')'
+        : `<a href="${escapeHtml(thumb.sourceUrl)}" target="_blank" rel="noopener noreferrer">${credit}</a>`;
+      thumbCreditHtml = `<p class="event-thumb-credit">${escapeHtml(text('thumbCredit'))}: ${byline}</p>`;
+    }
     const verifiedHtml = event.verifiedOn
       ? `<span class="tag checked">${escapeHtml(ui('verified'))} ${escapeHtml(event.verifiedOn)}</span>`
       : '';
@@ -1541,7 +1553,7 @@
   function revealParkingMapOnSmallScreen() {
     if (typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 760px)').matches) return;
     const root = document.getElementById('parking-traffic-map');
-    if (root) root.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (root) root.scrollIntoView({ block: 'center' });
   }
 
   function handleParkingDiagramError(root) {
@@ -1850,7 +1862,7 @@
     updateParkingGeographicStatus(localized(item.anchor.name));
     if (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches) {
       const root = document.getElementById('parking-geographic-map');
-      if (root) root.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (root) root.scrollIntoView({ block: 'center' });
     }
   }
 
@@ -2300,7 +2312,6 @@
     const sectionNavToggle = document.getElementById('section-nav-toggle');
     const sectionNavLinks = document.getElementById('primary-nav-links');
     const heroActions = document.querySelector('.hero-actions');
-    const backToTop = document.getElementById('back-to-top');
     const from = document.getElementById('commute-from');
     const to = document.getElementById('commute-to');
     const filterPanel = document.querySelector('.filter-panel');
@@ -2308,23 +2319,32 @@
 
     if (langButton) langButton.addEventListener('click', () => setLanguage(state.lang === 'zh' ? 'en' : 'zh'));
     if (themeButton) themeButton.addEventListener('click', () => setTheme(!isDark(), true));
+    function closeSectionNav() {
+      if (!state.navMenuOpen) return;
+      state.navMenuOpen = false;
+      updateSectionNavUi();
+    }
+    function dismissOutsideNav(event) {
+      if (!sectionNavToggle?.contains(event.target) && !sectionNavLinks?.contains(event.target)) closeSectionNav();
+    }
+    document.addEventListener('click', dismissOutsideNav);
+    document.addEventListener('focusin', dismissOutsideNav);
     if (sectionNavToggle) sectionNavToggle.addEventListener('click', () => {
       state.navMenuOpen = !state.navMenuOpen;
       updateSectionNavUi();
-      if (state.navMenuOpen && sectionNavLinks) {
-        window.requestAnimationFrame(() => sectionNavLinks.querySelector('a')?.focus());
-      }
+      if (state.navMenuOpen) window.requestAnimationFrame(() => {
+        if (state.navMenuOpen) sectionNavLinks?.querySelector('a')?.focus();
+      });
     });
     if (sectionNavLinks) sectionNavLinks.addEventListener('click', (event) => {
-      const link = event.target.closest('a');
-      if (!link || !window.matchMedia('(max-width: 760px)').matches) return;
-      state.navMenuOpen = false;
-      updateSectionNavUi();
-      window.setTimeout(() => focusFragmentTarget(link.hash), 0);
-    });
-    if (backToTop) backToTop.addEventListener('click', () => {
-      state.navMenuOpen = false;
-      updateSectionNavUi();
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      closeSectionNav();
+      // Re-selecting a folded chapter does not fire hashchange.
+      if (link.hash === window.location.hash) revealHashTarget(true);
+      window.setTimeout(() => {
+        if (link.hash === window.location.hash) focusFragmentTarget(link.hash);
+      }, 0);
     });
     if (heroActions) heroActions.addEventListener('click', (event) => {
       const link = event.target.closest('a[data-hero-intent]');
@@ -2361,13 +2381,15 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !state.navMenuOpen) return;
-      state.navMenuOpen = false;
-      updateSectionNavUi();
+      closeSectionNav();
       if (sectionNavToggle) sectionNavToggle.focus();
     });
 
     window.addEventListener('scroll', lockParkingMapsOnPageScroll, { passive: true });
-    window.addEventListener('resize', scheduleFoldableViewport);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) closeSectionNav();
+      scheduleFoldableViewport();
+    });
     window.addEventListener('orientationchange', scheduleFoldableViewport);
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', scheduleFoldableViewport);

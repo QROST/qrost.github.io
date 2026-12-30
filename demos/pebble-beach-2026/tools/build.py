@@ -389,8 +389,16 @@ def validate() -> list[str]:
     for entry_id in brand_entry_ids:
         if html.count(f'id="brand-{entry_id}"') != 1 or html.count(f'data-brand-entry="{entry_id}"') != 1:
             errors.append(f"static brand entry {entry_id} must have one stable deep-link id and one data marker")
+    # Keep the original detail URLs as provenance in data.js only. The four
+    # 2026 cards now point to the organizer's surviving, year-specific schedule.
+    for entry_id in brand_entry_ids[:4]:
+        marker = f'data-brand-entry="{entry_id}"'
+        card = html.partition(marker)[2].partition('</details>')[0]
+        if card.count('href="https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/"') != 1:
+            errors.append(f"missing or duplicate 2026 drive schedule for {entry_id}")
+        if re.search(r'href="[^"]*/event/[^"]*drive-experience/', card):
+            errors.append(f"retired drive link in {entry_id}")
     for source_url in (
-        "https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/",
         "https://www.mbusa.com/en/events-and-partnerships/pebble-beach",
         "https://bentleyexperiences.com/",
         "https://eventsala.com/products/monterey-car-week-2026",

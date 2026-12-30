@@ -42,6 +42,7 @@ const canonical = {
   'official-entrants': 'participants/entrants/',
   'official-accommodations': 'plan-your-visit/accommodations/',
   'official-forum-tickets': 'events/pebble-beach-classic-car-forum/',
+  'ticket-support': 'https://tickets.pebblebeachconcours.net/support',
   'ticket-terms': 'https://tickets.pebblebeachconcours.net/agb',
   'ticket-refunds': 'https://tickets.pebblebeachconcours.net/p/refund-policy',
   'youth-quota': 'chairmans-message/from-the-drivers-seat/',
@@ -154,6 +155,8 @@ for (const lang of ['zh', 'en']) {
   assert.doesNotMatch(output, /undefined|\[object Object\]|prices remain unpublished|具体票价尚未发布/);
   for (const source of data.sources) assert(output.includes(source.url), source.id + ' is not linked');
   const notes = id => data.tickets.find(t => t.id === id).note[lang];
+  assert.match(output, lang === 'zh' ? /补发门票/ : /Resend tickets/);
+  assert.match(output, lang === 'zh' ? /服务动物/ : /service animals/);
   assert.match(notes('youth'), /500/);
   assert.match(notes('club'), /12/);
   const conditions = data.modules.find(m => m.id === 'tickets').facts;

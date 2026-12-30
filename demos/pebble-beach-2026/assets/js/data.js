@@ -196,7 +196,7 @@ window.PEBBLE_DATA = {
     archiveBannerLabel: { zh: '2026 历史存档', en: '2026 historical archive' },
     archiveBannerAria: { zh: '2026 历史存档：内容不适用于 2027 出行', en: '2026 historical archive: content is not guidance for 2027 travel' },
     archiveBannerBody: { zh: '价格、准入、道路与外链可能已经变化；本页不适用于 2027 出行。', en: 'Prices, access, roads, and links may have changed; this page is not guidance for 2027.' },
-    archiveBannerCta: { zh: '前往 2027 规划页 →', en: 'Go to the 2027 planning shell →' },
+    archiveBannerCta: { zh: '前往 2027 活动指南 →', en: 'Open the 2027 guide →' },
     heroEyebrow: { zh: '历史存档 · 2026', en: 'Historical archive · 2026' },
     checkedChip: { zh: '全量核对 8 月 6 日 · Tour 与周六精选复核至 8 月 13 日 · 品牌专题复核至 8 月 14 日', en: 'Full audit Aug 6 · Tour + Saturday picks rechecked Aug 13 · brand chapter rechecked Aug 14' },
     heroTitleTop: { zh: '圆石滩，不只一场车展', en: 'Pebble Beach is not one show' },
@@ -221,6 +221,7 @@ window.PEBBLE_DATA = {
     mapFallback: { zh: '地图未能加载。请确认网络后刷新。', en: 'Map failed to load. Check your network and refresh.' },
     mapCoords: { zh: '坐标', en: 'Coords' },
     thumbCredit: { zh: '图片来源', en: 'Photo credit' },
+    retiredCredit: { zh: '原页已下线', en: 'Original page unavailable' },
     mapOpenOsm: { zh: '在 OpenStreetMap 打开 ↗', en: 'Open in OpenStreetMap ↗' },
     kpiDays: { zh: '天计划窗口', en: 'day planning window' },
     kpiHubs: { zh: '个主要活动区', en: 'main event hubs' },
@@ -410,8 +411,8 @@ window.PEBBLE_DATA = {
     brandHouseKicker: { zh: '8.12–8.16 · 跨日品牌专题', en: 'Aug 12–16 · multi-day brand chapter' },
     brandHouseTitle: { zh: '品牌 House、私人驻地与公众试驾', en: 'Brand houses, private hospitality & public drives' },
     brandHouseIntro: {
-      zh: '先看标签与一行摘要；只展开你需要的项目，查看完整时段、准入、停车与来源。',
-      en: 'Scan the label and one-line summary first; expand only the program you need for full hours, access, parking and sources.'
+      zh: '四个品牌的试驾专页已下线。下列时段与准入规则保留当年记录，链接可查 2026 年官方总日程。',
+      en: 'The four individual drive pages have retired. Times and eligibility are preserved from 2026. The official schedule still lists all four programs.'
     },
     brandHousePublicTitle: { zh: '官方公众体验与试驾', en: 'Official public experiences & drives' },
     brandHousePublicIntro: { zh: '可直接考虑；点开后再核对资格、容量与时段冲突。', en: 'Actionable options; expand one to check eligibility, capacity and timing conflicts.' },
@@ -532,9 +533,7 @@ window.PEBBLE_DATA = {
       en: 'Within 24 hours of departure, recheck the event page, ticket page, parking map, weather and road status.'
     },
     footerTagline: { zh: '一个面向公众的 Monterey Car Week 独立计划页。', en: 'An independent public planning page for Monterey Car Week.' },
-    footerContact: { zh: '联系', en: 'Contact' },
-    footerWeChat: { zh: '微信', en: 'WeChat' },
-    footerInstagram: { zh: 'Instagram', en: 'Instagram' },
+    footerContact: { zh: '指南反馈', en: 'Guide feedback' },
     footerDisclaimer: {
       zh: '全量目录核对于 2026-08-06；Tour 与周六精选于 8 月 13 日复核，品牌专题于 8 月 14 日复核，其余动态事实更新至 8 月 10 日。非官方、非主办方关联；现场回报不构成准入、车型、候位、停车或交通保证。',
       en: 'Full catalog audited Aug 6; Tour and Saturday picks rechecked Aug 13, and the brand chapter rechecked Aug 14, with other dynamic facts checked through Aug 10, 2026. Independent and unaffiliated; field reports do not guarantee admission, vehicles, waits, parking or transportation.'
@@ -758,7 +757,7 @@ window.PEBBLE_DATA = {
         parking: { zh: '不要导航到朋友提供的住宅参照点。按 Concours Village / Hay Hill 标识及交通人员指示抵达；官方未承诺任何私人住宅门口 valet。', en: 'Do not navigate to the residential reference supplied by a friend. Follow Concours Village / Hay Hill signs and traffic staff; no official source promises door-side valet at a private residence.' },
         fieldReport: { date: '2026-08-13', body: { zh: '朋友当天看到 CELESTIQ 候位约 1 小时。该车型与候位时间均未出现在官方活动页，只能作为到场后向 Cadillac 工作人员复核的即时线索。', en: 'A friend reported an approximately one-hour CELESTIQ wait that day. Neither the car nor the wait appears on the official event page; treat both only as a live lead to confirm with Cadillac staff onsite.' } },
         sources: [
-          { url: 'https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/', label: { zh: '官方 Cadillac 体验日程与规则', en: 'Official Cadillac experience schedule and rules' } },
+          { url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/', archivedUrl: 'https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/', label: { zh: '2026 官方展示与试驾日程', en: '2026 official display and drive schedule' } },
           { url: 'https://www.pebblebeachconcours.net/plan-your-visit/automotive-week-experiences/ride-drives/', label: { zh: '官方免费展示与试驾总览', en: 'Official free displays and ride-and-drives overview' } },
           { url: 'https://www.pebblebeachconcours.net/plan-your-visit/directions-parking-event-maps/', label: { zh: '官方方向与停车说明', en: 'Official directions and parking guidance' } },
           { url: 'https://www.cadillac.com/electric/celestiq', label: { zh: 'Cadillac CELESTIQ 官方车型页', en: 'Official Cadillac CELESTIQ page' } }
@@ -778,7 +777,7 @@ window.PEBBLE_DATA = {
         parking: { zh: '把 Auction House 当作活动地点而非独立停车场；按 Pebble Beach 场内标识停车后步行至 Village。', en: 'Treat the Auction House as the activity venue, not a standalone parking lot. Park as directed inside Pebble Beach and continue to the Village on foot.' },
         sources: [
           { url: 'https://www.mbusa.com/en/events-and-partnerships/pebble-beach', label: { zh: 'Mercedes-Benz USA · House 与试驾时段', en: 'Mercedes-Benz USA · house and drive hours' } },
-          { url: 'https://www.pebblebeachconcours.net/event/mercedes-benz-drive-experience/', label: { zh: '官方 Concours 试驾规则', en: 'Official Concours drive rules' } },
+          { url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/', archivedUrl: 'https://www.pebblebeachconcours.net/event/mercedes-benz-drive-experience/', label: { zh: '2026 官方展示与试驾日程', en: '2026 official display and drive schedule' } },
           { url: 'https://www.pebblebeachconcours.net/plan-your-visit/automotive-week-experiences/ride-drives/', label: { zh: '官方免费展示与试驾总览', en: 'Official free displays and ride-and-drives overview' } }
         ]
       },
@@ -795,7 +794,7 @@ window.PEBBLE_DATA = {
         drive: { zh: '官方列举 GX 550、LC 500 Convertible 与全电 ES 等车型；实际车辆以现场为准。', en: 'The official page lists models including GX 550, LC 500 Convertible and the all-electric ES; onsite availability governs.' },
         parking: { zh: '第三球道是体验区，不等于普通观众停车位；按活动交通图与工作人员指示停车后步行。', en: 'The 3rd Fairway is the experience area, not a general-spectator parking promise. Park as directed by event signs and staff, then walk.' },
         sources: [
-          { url: 'https://www.pebblebeachconcours.net/event/lexus-drive-experience/', label: { zh: '官方 Lexus 试驾活动页', en: 'Official Lexus drive page' } },
+          { url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/', archivedUrl: 'https://www.pebblebeachconcours.net/event/lexus-drive-experience/', label: { zh: '2026 官方展示与试驾日程', en: '2026 official display and drive schedule' } },
           { url: 'https://www.pebblebeachconcours.net/plan-your-visit/automotive-week-experiences/ride-drives/', label: { zh: '官方免费展示与试驾总览', en: 'Official free displays and ride-and-drives overview' } }
         ]
       },
@@ -812,8 +811,7 @@ window.PEBBLE_DATA = {
         drive: { zh: 'Air、Gravity 与 Air Sapphire 视现场车辆供应；由 Lucid 专家陪同。', en: 'Air, Gravity and Air Sapphire are subject to onsite vehicle availability, with a Lucid specialist.' },
         parking: { zh: 'Concours Village 是活动地点，不是停车保证；按 Pebble Beach 现场标识停车后步行。', en: 'Concours Village is the activity venue, not a parking guarantee. Park as directed inside Pebble Beach and continue on foot.' },
         sources: [
-          { url: 'https://www.pebblebeachconcours.net/event/lucid-demo-drive-experience/', label: { zh: '官方 Lucid 试驾活动页', en: 'Official Lucid demo-drive page' } },
-          { url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/', label: { zh: '官方展示与试驾总日程', en: 'Official displays and ride-and-drive schedule' } }
+          { url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/', archivedUrl: 'https://www.pebblebeachconcours.net/event/lucid-demo-drive-experience/', label: { zh: '2026 官方展示与试驾日程', en: '2026 official display and drive schedule' } }
         ]
       },
       {
@@ -845,7 +843,7 @@ window.PEBBLE_DATA = {
         sources: [
           { url: 'https://eventsala.com/products/monterey-car-week-2026', label: { zh: 'Lamborghini America 活动票务门户 · 2026 套案', en: 'Lamborghini America event ticket portal · 2026 packages' } },
           { url: 'https://eventsala.com/pages/monterey-car-week-2026-faq', label: { zh: 'Lamborghini America 活动票务门户 · 2026 FAQ', en: 'Lamborghini America event ticket portal · 2026 FAQ' } },
-          { url: 'https://www.lamborghini.com/cn-en/%E6%96%B0%E9%97%BB/lamborghini-marks-miuras-60th-anniversary', label: { zh: 'Lamborghini · Miura 60 周年官方公告', en: 'Lamborghini · official Miura 60th-anniversary announcement' } }
+          { url: 'https://www.lamborghini.com/en-en/newsroom/news/lamborghini-celebrates-heritage-and-future-at-monterey', label: { zh: 'Lamborghini · 蒙特雷 Miura 60 周年回顾', en: 'Lamborghini · Miura 60 at Monterey' } }
         ]
       },
       {
@@ -915,7 +913,7 @@ window.PEBBLE_DATA = {
         parking: { zh: '套案含一个 Residence 车位、机场接送与活动周接驳；不要把酒店当作公众参观点。', en: 'The package includes one Residence parking space, airport transfers and Car Week shuttles; do not treat the hotel as a public viewing stop.' },
         publicAction: { zh: '只能先走官方预订请求；收到 concierge 确认并完成付款后再纳入行程，临时到访者跳过。', en: 'Use the official reservation request first; add it only after concierge confirmation and payment. Walk-up visitors should skip it.' },
         sources: [
-          { url: 'https://media.landrover.com/en-us/news/2026/05/residence-range-rover-house-new-expression-luxury-hospitality-monterey-car-week', label: { zh: 'Range Rover · 2026 Residence 官方公告', en: 'Range Rover · official 2026 Residence announcement' } },
+          { url: 'https://media.jlr.com/range-rover/en-us/news/2026/05/residence-range-rover-house-new-expression-luxury-hospitality-monterey-car-week', label: { zh: 'Range Rover · 2026 Residence 官方公告', en: 'Range Rover · official 2026 Residence announcement' } },
           { url: 'https://www.rsvprangerover.com/residence/packagedetails.aspx', label: { zh: 'Range Rover · 当届官方套案', en: 'Range Rover · official package page for that edition' } },
           { url: 'https://www.rsvprangerover.com/residence/faqs.aspx', label: { zh: 'Range Rover · 官方交通与停车 FAQ', en: 'Range Rover · official transport and parking FAQ' } }
         ]
@@ -1646,7 +1644,7 @@ window.PEBBLE_DATA = {
       src: "assets/img/events/woodies.webp", width: 240, height: 160, license: "organizer-press",
       alt: { zh: "Woodies in the Woods 官方宣传图", en: "Official Woodies in the Woods image" },
       credit: { zh: "Asilomar / Visit Asilomar", en: "Asilomar / Visit Asilomar" },
-      sourceUrl: "https://www.visitasilomar.com/things-to-do/car-week"
+      sourceUrl: "https://www.visitasilomar.com/things-to-do/car-week", sourceRetired: true
     },
     'village-thu': {
       src: "assets/img/events/village-thu.webp", width: 240, height: 160, license: "organizer-press",
@@ -1790,7 +1788,7 @@ window.PEBBLE_DATA = {
       src: "assets/img/events/barnyard-ferrari.webp", width: 240, height: 160, license: "organizer-press",
       alt: { zh: "2022 Barnyard Ferrari 活动", en: "2022 Ferrari Event at The Barnyard" },
       credit: { zh: "Big Sur Food & Wine / Kris Evered", en: "Big Sur Food & Wine / Kris Evered" },
-      sourceUrl: "https://www.bigsurfoodandwine.org/popup-events/28th-annual-ferrari-event-at-the-barnyard"
+      sourceUrl: "https://www.bigsurfoodandwine.org/popup-events/28th-annual-ferrari-event-at-the-barnyard", sourceRetired: true
     },
     'exotics': {
       src: "assets/img/events/exotics.webp", width: 240, height: 160, license: "public-domain",
@@ -1889,7 +1887,7 @@ window.PEBBLE_DATA = {
       access: { zh: 'Asilomar 园区内活动；按现场指示牌停车，周末车位先到先得。', en: 'Events inside Asilomar grounds; follow onsite parking signs—weekend spots are first come.' },
       price: { zh: '免费', en: 'Free' }, tags: ['free'], categories: ['free'], score: '4.0',
       sources: [
-        { url: 'https://www.montereybayparent.com/event/asilomar-day-in-pacific-grove/', label: { zh: '活动详情 ↗', en: 'Event details ↗' } },
+        { url: 'https://www.mshpa.org/post/celebrate-asilomar-day', label: { zh: '蒙特雷州立历史公园协会 · 活动公告 ↗', en: 'Monterey State Historic Park Association · Event notice ↗' } },
         { url: 'https://www.parks.ca.gov/', label: { zh: '加州州立公园 ↗', en: 'California State Parks ↗' } }
       ]
     },
@@ -1918,7 +1916,7 @@ window.PEBBLE_DATA = {
       why: { zh: '轻量免费补充，适合周一抵达或想先看 EV 趋势再进主周的访客。', en: 'A light free add-on for Monday arrivals or visitors who want an EV preview before peak week.' },
       access: { zh: 'Asilomar Lot B；按园区指示牌停车。', en: 'Asilomar Lot B; follow grounds parking signs.' },
       price: { zh: '免费', en: 'Free' }, tags: ['free'], categories: ['free'], score: '3.5',
-      source: 'https://www.visitasilomar.com/things-to-do/car-week'
+      sources: [{ url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/', label: { zh: 'Pacific Grove 商会 · 2026 日程 ↗', en: 'Pacific Grove Chamber · 2026 schedule ↗' } }]
     },
     {
       id: 'monterey-british', thumbId: 'monterey-british', area: 'carmelvalley', date: '2026-08-10', time: '11:00–14:00', timeNote: { zh: '公众时段', en: 'public hours' },
@@ -1946,9 +1944,7 @@ window.PEBBLE_DATA = {
       access: { zh: '1441 Canyon Del Rey Blvd；购票页另有 Forum / VIP 升级。周二另有现场藏品拍卖。', en: '1441 Canyon Del Rey Blvd; Forum/VIP upgrades on the ticket page. Live automobilia auction is Tuesday.' },
       price: { zh: '单日 $30 · 三日 $60 · VIP $165（早鸟标价，以购票页为准）', en: '1-day $30 · 3-day $60 · VIP $165 (early-bird listed; recheck ticket page)' }, tags: ['paid', 'subjectTag'], categories: ['essential', 'paid'], score: '4.0',
       sources: [
-        { url: 'https://automobiliacollectorsexpo.com/', label: { zh: 'ACE 官网 ↗', en: 'ACE official ↗' } },
-        { url: 'https://automobiliacollectorsexpo.com/attendees/get-tickets', label: { zh: '购票 ↗', en: 'Tickets ↗' } },
-        { url: 'https://automobiliacollectorsexpo.com/attendees/schedule', label: { zh: '日程 ↗', en: 'Schedule ↗' } }
+        { url: 'https://automobiliacollectorsexpo.com/blog/press-releases/automobilia-collectors-expo-2026-announces-ace-forum', label: { zh: 'ACE · 2026 官方展会日程 ↗', en: 'ACE · official 2026 dates ↗' } }
       ]
     },
     {
@@ -1980,8 +1976,7 @@ window.PEBBLE_DATA = {
       access: { zh: '竞拍需另行注册；预展与入场规则以 ACE 拍卖页为准。', en: 'Bidding requires separate registration; preview and entry rules follow the ACE auction pages.' },
       price: { zh: '含于 ACE 票种 · 竞拍另注册', en: 'Included with ACE passes · bidder reg. separate' }, tags: ['paid'], categories: ['paid'], score: '3.5',
       sources: [
-        { url: 'https://automobiliacollectorsexpo.com/auction/overview', label: { zh: '拍卖概览 ↗', en: 'Auction overview ↗' } },
-        { url: 'https://automobiliacollectorsexpo.com/attendees/schedule', label: { zh: '日程 ↗', en: 'Schedule ↗' } }
+        { url: 'https://automobiliacollectorsexpo.com/blog/press-releases/automobilia-collectors-expo-2026-announces-ace-forum', label: { zh: 'ACE · 2026 官方拍卖日程 ↗', en: 'ACE · official 2026 auction schedule ↗' } }
       ]
     },
     {
@@ -1991,7 +1986,7 @@ window.PEBBLE_DATA = {
       why: { zh: '可接在 Concours for a Cause 之后，半天完成 Carmel 街展 + PG 电动车主题。', en: 'Follow Concours for a Cause for a half-day pairing Carmel street show with PG’s EV theme.' },
       access: { zh: 'Asilomar Lot B；从 Carmel 转场约 15–25 分钟。', en: 'Asilomar Lot B; roughly 15–25 minutes from Carmel.' },
       price: { zh: '免费', en: 'Free' }, tags: ['free'], categories: ['free'], score: '3.5',
-      source: 'https://www.visitasilomar.com/things-to-do/car-week'
+      sources: [{ url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/', label: { zh: 'Pacific Grove 商会 · 2026 日程 ↗', en: 'Pacific Grove Chamber · 2026 schedule ↗' } }]
     },
     {
       id: 'night-rider', thumbId: 'night-rider', area: 'pacificgrove', date: '2026-08-11', time: '18:00–21:00', timeNote: { zh: '地下车库夜场', en: 'underground garage evening' },
@@ -2001,7 +1996,7 @@ window.PEBBLE_DATA = {
       access: { zh: 'Asilomar Lot D 地下车库；Eventbrite 成人 $65（含 2 杯饮品）、儿童 $33；停车以 Asilomar / Eventbrite 为准。', en: 'Asilomar underground Garage Lot D; Eventbrite adult $65 (includes 2 drinks), child $33—recheck Asilomar/Eventbrite for parking.' },
       price: { zh: '成人 $65 · 儿童 $33', en: '$65 adult · $33 child' }, tags: ['paid'], categories: ['paid'], score: '4.0',
       sources: [
-        { url: 'https://www.visitasilomar.com/things-to-do/car-week', label: { zh: 'Asilomar Car Week ↗', en: 'Asilomar Car Week ↗' } },
+        { url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/', label: { zh: 'Pacific Grove 商会 · 汽车周日程 ↗', en: 'Pacific Grove Chamber · Car Week schedule ↗' } },
         { url: 'https://www.eventbrite.com/e/1990827025224', label: { zh: '购票 Eventbrite ↗', en: 'Tickets on Eventbrite ↗' } }
       ]
     },
@@ -2055,7 +2050,7 @@ window.PEBBLE_DATA = {
       access: { zh: 'Asilomar Grand Cypress Meadow；成人 $70（含入场、晚餐与演出），Eventbrite 购票。', en: 'Asilomar Grand Cypress Meadow; $70 adult including entry, dinner and show via Eventbrite.' },
       price: { zh: '$70 / 人 · 核对时售罄', en: '$70 / person · sold out when checked' }, tags: ['paid', 'soldOutTag'], categories: ['paid'], score: '3.5',
       sources: [
-        { url: 'https://www.visitasilomar.com/things-to-do/car-week', label: { zh: 'Asilomar Car Week ↗', en: 'Asilomar Car Week ↗' } },
+        { url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/', label: { zh: 'Pacific Grove 商会 · 汽车周日程 ↗', en: 'Pacific Grove Chamber · Car Week schedule ↗' } },
         { url: 'https://www.eventbrite.com/e/1990913936177', label: { zh: '购票 Eventbrite ↗', en: 'Tickets on Eventbrite ↗' } }
       ]
     },
@@ -2066,7 +2061,10 @@ window.PEBBLE_DATA = {
       why: { zh: '周三最高规格社交夜场；票价极高。持票可获 Broad Arrow @ The Quail 拍卖竞拍注册（Quail 入场另购）。多数公众应跳过，改看免费抵达或另寻晚场。', en: 'Wednesday’s highest-spec social night—and extremely expensive. Tickets include Broad Arrow @ The Quail bidder registration (Quail entry separate). Most visitors should skip for free arrivals or another evening.' },
       access: { zh: 'Monterey Jet Center；成人 $845，21+，鸡尾酒着装，禁牛仔裤/人字拖；VIP 停机坪停车已售罄。', en: 'Monterey Jet Center; adult $845, ages 21+, cocktail attire, no jeans/flip-flops; VIP Tarmac Parking is sold out.' },
       price: { zh: '成人 $845 · VIP 停机坪停车已售罄', en: 'Adult $845 · VIP Tarmac Parking sold out' }, tags: ['paid', 'soldOutTag'], categories: ['paid'], score: '3.0',
-      source: 'https://motorlux.com/tickets/'
+      sources: [
+        { url: 'https://www.hagerty.com/newsroom/motorlux-pairs-global-culinary-inspiration-with-legendary-car-classes-for-monterey-car-weeks-iconic-opening-night', label: { zh: 'Hagerty · 2026 活动公告 ↗', en: 'Hagerty · 2026 announcement ↗' } },
+        { url: 'https://whatsupmonterey.com/article/monterey-car-week/motorlux-party-at-the-pinnacle-of-all-things-automotive', label: { zh: '2026 竞拍权益 ↗', en: '2026 bidder access ↗' } }
+      ]
     },
     {
       id: 'rm-wed', thumbId: 'rm-wed', area: 'monterey', date: '2026-08-12', time: '10:00–18:00', timeNote: { zh: '公开预展', en: 'public preview' },
@@ -2116,7 +2114,7 @@ window.PEBBLE_DATA = {
       why: { zh: 'Tour 上午之后的轻松下午选择；若不想在 Village/Legends 之间赶场，这里是冲浪文化与老爷车的低压力替代。', en: 'A relaxed Thursday afternoon after the Tour morning; a low-pressure surf-culture alternative if you do not want to rush between Village and Legends.' },
       access: { zh: 'Asilomar Grand Cypress Meadow；园区内免费停车。', en: 'Asilomar Grand Cypress Meadow; free parking inside the grounds.' },
       price: { zh: '免费', en: 'Free' }, tags: ['free'], categories: ['free'], score: '4.0',
-      source: 'https://www.visitasilomar.com/things-to-do/car-week'
+      sources: [{ url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/', label: { zh: 'Pacific Grove 商会 · 2026 日程 ↗', en: 'Pacific Grove Chamber · 2026 schedule ↗' } }]
     },
     {
       id: 'village-thu', thumbId: 'village-thu', area: 'pebble', date: '2026-08-13', time: '08:00–18:00', timeNote: { zh: '官方开放时间', en: 'official hours' },
@@ -2155,7 +2153,7 @@ window.PEBBLE_DATA = {
       sources: [
         { url: 'https://www.mecum.com/auctions/monterey-2026/', label: { zh: 'Mecum Monterey 2026 ↗', en: 'Mecum Monterey 2026 ↗' } },
         { url: 'https://www.mecum.com/tickets/', label: { zh: 'Mecum 票务 ↗', en: 'Mecum tickets ↗' } },
-        { url: 'https://whatsupmonterey.com/events/monterey-car-week/mecum-auto-auctions-muscle-cars-more/447', label: { zh: 'What’s Up Monterey · 票价 ↗', en: 'What’s Up Monterey · pricing ↗' } }
+        { url: 'https://www.corvetteblogger.com/2026/08/07/these-fantastic-corvettes-will-be-offered-at-mecums-monterey-sale/', label: { zh: 'CorvetteBlogger · 2026 票价 ↗', en: 'CorvetteBlogger · 2026 admission ↗' } }
       ]
     },
     {
@@ -2252,7 +2250,7 @@ window.PEBBLE_DATA = {
       sources: [
         { url: 'https://www.mecum.com/auctions/monterey-2026/', label: { zh: 'Mecum Monterey 2026 ↗', en: 'Mecum Monterey 2026 ↗' } },
         { url: 'https://www.mecum.com/tickets/', label: { zh: 'Mecum 票务 ↗', en: 'Mecum tickets ↗' } },
-        { url: 'https://whatsupmonterey.com/events/monterey-car-week/mecum-auto-auctions-muscle-cars-more/447', label: { zh: 'What’s Up Monterey · 票价 ↗', en: 'What’s Up Monterey · pricing ↗' } }
+        { url: 'https://www.corvetteblogger.com/2026/08/07/these-fantastic-corvettes-will-be-offered-at-mecums-monterey-sale/', label: { zh: 'CorvetteBlogger · 2026 票价 ↗', en: 'CorvetteBlogger · 2026 admission ↗' } }
       ]
     },
     {
@@ -2277,7 +2275,7 @@ window.PEBBLE_DATA = {
       sources: [
         { url: 'https://bid.broadarrowauctions.com/auctions/1-CQGJK8/the-quail-auction-2026', label: { zh: '在线图录 / 竞拍 ↗', en: 'Online catalog / bidding ↗' } },
         { url: 'https://www.broadarrowauctions.com/events/event/The%20Quail%20Auction%202026', label: { zh: 'Broad Arrow 活动页 ↗', en: 'Broad Arrow event page ↗' } },
-        { url: 'https://motorlux.com/tickets/', label: { zh: 'Motorlux 票页（竞拍权益）↗', en: 'Motorlux tickets (bidder perk) ↗' } }
+        { url: 'https://whatsupmonterey.com/article/monterey-car-week/motorlux-party-at-the-pinnacle-of-all-things-automotive', label: { zh: 'Motorlux · 2026 竞拍权益 ↗', en: 'Motorlux · 2026 bidder access ↗' } }
       ]
     },
     {
@@ -2327,7 +2325,7 @@ window.PEBBLE_DATA = {
       access: { zh: 'The Barnyard Shopping Village（3663 The Barnyard）；16+ GA，≤15 免费；品酒 21+。当届核对时预售票可购，现场票更贵。', en: 'The Barnyard Shopping Village (3663 The Barnyard); GA ages 16+, ≤15 free; wine tastings 21+. Advance tickets were in stock when checked, and day-of gate admission cost more.' },
       price: { zh: '预售 GA $85.81 含费用 · 现场 $107.01 含费用', en: 'Advance GA $85.81 all-in · day-of $107.01 all-in' }, tags: ['paid'], categories: ['paid'], score: '3.5',
       sources: [
-        { url: 'https://www.bigsurfoodandwine.org/popup-events/28th-annual-ferrari-event-at-the-barnyard', label: { zh: '主办方活动页 ↗', en: 'Organizer event page ↗' } },
+        { url: 'https://montereybayevents.com/event/annual-ferrari-event-at-the-barnyard/', label: { zh: 'Monterey Bay Events · 2026 活动记录 ↗', en: 'Monterey Bay Events · 2026 listing ↗' } },
         { url: 'https://bsfw.ticketsauce.com/e/ferrari-event-at-the-barnyard-6/tickets', label: { zh: '购票 ↗', en: 'Tickets ↗' } }
       ]
     },
@@ -2394,7 +2392,7 @@ window.PEBBLE_DATA = {
       sources: [
         { url: 'https://www.mecum.com/auctions/monterey-2026/', label: { zh: 'Mecum Monterey 2026 ↗', en: 'Mecum Monterey 2026 ↗' } },
         { url: 'https://www.mecum.com/tickets/', label: { zh: 'Mecum 票务 ↗', en: 'Mecum tickets ↗' } },
-        { url: 'https://whatsupmonterey.com/events/monterey-car-week/mecum-auto-auctions-muscle-cars-more/447', label: { zh: 'What’s Up Monterey · 票价 ↗', en: 'What’s Up Monterey · pricing ↗' } }
+        { url: 'https://www.corvetteblogger.com/2026/08/07/these-fantastic-corvettes-will-be-offered-at-mecums-monterey-sale/', label: { zh: 'CorvetteBlogger · 2026 票价 ↗', en: 'CorvetteBlogger · 2026 admission ↗' } }
       ]
     },
     {
@@ -2681,30 +2679,26 @@ window.PEBBLE_DATA = {
   sources: [
     { label: { zh: 'Velocity · Monterey Car Week App', en: 'Velocity · Monterey Car Week App' }, url: 'https://www.viavelocity.com/monterey-car-week-app' },
     { label: { zh: 'See Monterey · Car Week 逐日活动', en: 'See Monterey · Car Week by day' }, url: 'https://www.seemonterey.com/monterey-car-week-events-by-day/' },
-    { label: { zh: 'Automobilia Collectors Expo (ACE)', en: 'Automobilia Collectors Expo (ACE)' }, url: 'https://automobiliacollectorsexpo.com/' },
-    { label: { zh: 'Motorlux · Monterey Jet Center', en: 'Motorlux · Monterey Jet Center' }, url: 'https://motorlux.com/tickets/' },
+    { label: { zh: 'Automobilia Collectors Expo (ACE)', en: 'Automobilia Collectors Expo (ACE)' }, url: 'https://automobiliacollectorsexpo.com/blog/press-releases/automobilia-collectors-expo-2026-announces-ace-forum' },
+    { label: { zh: 'Motorlux · Monterey Jet Center', en: 'Motorlux · Monterey Jet Center' }, url: 'https://www.hagerty.com/newsroom/motorlux-pairs-global-culinary-inspiration-with-legendary-car-classes-for-monterey-car-weeks-iconic-opening-night' },
     { label: { zh: 'Broad Arrow · The Quail Auction', en: 'Broad Arrow · The Quail Auction' }, url: 'https://bid.broadarrowauctions.com/auctions/1-CQGJK8/the-quail-auction-2026' },
     { label: { zh: 'The Paddock Monterey · TicketSpice', en: 'The Paddock Monterey · TicketSpice' }, url: 'https://concorso.ticketspice.com/international-car-week' },
     { label: { zh: 'Central Coast Poker Rally', en: 'Central Coast Poker Rally' }, url: 'https://centralcoastpokerrally.com/itinerary/' },
-    { label: { zh: 'Ferrari Event at The Barnyard', en: 'Ferrari Event at The Barnyard' }, url: 'https://www.bigsurfoodandwine.org/popup-events/28th-annual-ferrari-event-at-the-barnyard' },
+    { label: { zh: 'The Barnyard 法拉利聚会 · 2026 活动记录', en: 'Ferrari Event at The Barnyard · 2026 listing' }, url: 'https://montereybayevents.com/event/annual-ferrari-event-at-the-barnyard/' },
     { label: { zh: 'The Little Car Show', en: 'The Little Car Show' }, url: 'https://www.thelittlecarshow.com/the-little-car-show-schedule/' },
-    { label: { zh: 'Asilomar · Car Week 活动', en: 'Asilomar · Car Week events' }, url: 'https://www.visitasilomar.com/things-to-do/car-week' },
+    { label: { zh: 'Pacific Grove 商会 · Asilomar 汽车周', en: 'Pacific Grove Chamber · Asilomar Car Week' }, url: 'https://www.pacificgrove.org/pacific-grove-car-week-events-2026/' },
     { label: { zh: 'Pre-Reunion · 官方活动页', en: 'Pre-Reunion · official event page' }, url: 'https://weathertechraceway.com/pages/monterey-pre-reunion-and-corkscrew-hillclimb' },
-    { label: { zh: 'Asilomar · Woodies in the Woods', en: 'Asilomar · Woodies in the Woods' }, url: 'https://www.visitasilomar.com/things-to-do/car-week' },
     { label: { zh: 'HOLO-FEST 2.0 · Eventbrite', en: 'HOLO-FEST 2.0 · Eventbrite' }, url: 'https://www.eventbrite.com/e/july-31-aug-2nd-holo-fest-20-featuring-jerry-garcia-b-day-bash-and-more-tickets-1993501930939' },
     { label: { zh: 'Watsonville Strawberry Festival', en: 'Watsonville Strawberry Festival' }, url: 'https://www.watsonville.gov/1117/Watsonville-Strawberry-Festival' },
     { label: { zh: 'Pebble Beach Concours · 周日主展', en: 'Pebble Beach Concours · Sunday show' }, url: 'https://www.pebblebeachconcours.net/event/pebble-beach-concours-delegance/' },
     { label: { zh: 'Tour d’Elegance · 官方日程', en: 'Tour d’Elegance · official schedule' }, url: 'https://www.pebblebeachconcours.net/event/pebble-beach-tour-delegance/' },
     { label: { zh: 'Tour d’Elegance · 8 月 12 日路线更新', en: 'Tour d’Elegance · Aug 12 route update' }, url: 'https://www.pebblebeachconcours.net/updates/' },
     { label: { zh: 'Tour d’Elegance · 8 月 11 日新版路线图 PDF', en: 'Tour d’Elegance · Aug 11 revised route map PDF' }, url: 'https://www.pebblebeachconcours.net/wp-content/uploads/2026/08/2026-Concours-Tour-Map-8-11-26-web.pdf' },
-    { label: { zh: 'Village / 展示与试驾日程', en: 'Village / displays and drives' }, url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/' },
+    { label: { zh: '2026 展示与试驾总日程 · Cadillac、Mercedes-Benz、Lexus、Lucid', en: '2026 displays and drives · Cadillac, Mercedes-Benz, Lexus, Lucid' }, url: 'https://www.pebblebeachconcours.net/displays-and-ride-amp-drive-schedule/' },
     { label: { zh: 'Concours 门票商店', en: 'Concours official ticket store' }, url: 'https://theconcoursstore.com/collections/tickets' },
     { label: { zh: 'Pebble Beach 停车与接驳', en: 'Pebble Beach parking and shuttles' }, url: 'https://www.pebblebeachconcours.net/plan-your-visit/directions-parking-event-maps/' },
-    { label: { zh: 'Cadillac V-Series Drive Experience', en: 'Cadillac V-Series Drive Experience' }, url: 'https://www.pebblebeachconcours.net/event/cadillac-v-series-drive-experience/' },
     { label: { zh: 'Cadillac CELESTIQ 官方车型页', en: 'Official Cadillac CELESTIQ page' }, url: 'https://www.cadillac.com/electric/celestiq' },
     { label: { zh: 'Mercedes-Benz USA · Future Classics House', en: 'Mercedes-Benz USA · Future Classics House' }, url: 'https://www.mbusa.com/en/events-and-partnerships/pebble-beach' },
-    { label: { zh: 'Lexus Driving Experience', en: 'Lexus Driving Experience' }, url: 'https://www.pebblebeachconcours.net/event/lexus-drive-experience/' },
-    { label: { zh: 'Lucid Demo Drive Experience', en: 'Lucid Demo Drive Experience' }, url: 'https://www.pebblebeachconcours.net/event/lucid-demo-drive-experience/' },
     { label: { zh: 'Home of Bentley · Pebble Beach 2026', en: 'Home of Bentley · Pebble Beach 2026' }, url: 'https://bentleyexperiences.com/' },
     { label: { zh: 'Lamborghini Villa · 2026 凭证与交通', en: 'Lamborghini Villa · 2026 credentials and transport' }, url: 'https://eventsala.com/pages/monterey-car-week-2026-faq' },
     { label: { zh: 'Lamborghini Villa · 2026 套案价格', en: 'Lamborghini Villa · 2026 package prices' }, url: 'https://eventsala.com/products/monterey-car-week-2026' },
@@ -2726,7 +2720,7 @@ window.PEBBLE_DATA = {
     { label: { zh: 'RM Sotheby’s Monterey 2026', en: 'RM Sotheby’s Monterey 2026' }, url: 'https://www.rmsothebys.com/auctions/mo26/' },
     { label: { zh: 'Sotheby’s Concierge Auctions · Monterey 场次', en: 'Sotheby’s Concierge Auctions · Monterey session' }, url: 'https://www.conciergeauctions.com/collection/monterey-car-week-rm-sothebys-1' },
     { label: { zh: 'Bonhams Laguna Seca Auction 2026', en: 'Bonhams Laguna Seca Auction 2026' }, url: 'https://cars.bonhams.com/auction/31959/the-laguna-seca-auction' },
-    { label: { zh: 'What’s Up Monterey · Mecum', en: 'What’s Up Monterey · Mecum' }, url: 'https://whatsupmonterey.com/events/monterey-car-week/mecum-auto-auctions-muscle-cars-more/447' },
+    { label: { zh: 'CorvetteBlogger · Mecum 2026', en: 'CorvetteBlogger · Mecum 2026' }, url: 'https://www.corvetteblogger.com/2026/08/07/these-fantastic-corvettes-will-be-offered-at-mecums-monterey-sale/' },
     { label: { zh: 'Monterey Car Week 交通提醒', en: 'Monterey Car Week travel alerts' }, url: 'https://www.seemonterey.com/events/monterey-car-week/monterey-car-week-travel-alerts/' },
     { label: { zh: 'Carmel → Concours 周日接驳', en: 'Carmel → Concours Sunday shuttle' }, url: 'https://members.carmelchamber.org/events/details/carmel-shuttles-to-pebble-beach-concours-d-elegance-2026-63225' },
     { label: { zh: 'Stanton Center · 历史展', en: 'Stanton Center · history exhibit' }, url: 'https://www.montereyhistory.org/stanton-center/exhibits/' },
