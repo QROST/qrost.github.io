@@ -21,7 +21,7 @@
 | 页面 | 问题与改动 |
 | --- | --- |
 | [首页](https://qrost.github.io/) | 补上生成艺术分类入口。项目索引、序号与插画相互联动，鼠标、键盘与直达链接共享选中状态。保留无脚本可用的普通链接 |
-
+| [全站标志](https://curiousarcs.com/) | 首页、404 和两份应用文档采用官网的弧线标志。17 个公开页面统一使用[官网 SVG](https://curiousarcs.com/favicon.svg) 和[触屏图标](https://curiousarcs.com/apple-touch-icon.png)，离线讲稿也带有同一份资源。构建检查对照所有图标文件和版本号 |
 | [收容所里的猫](https://qrost.github.io/demos/shelter-cats/) | 2026 年 6 月 21–22 日的 258 份档案分为当时待领养 128 份、入所或在所 120 份、已下架 10 份。校准异常年龄，标示暂用名，移除静态展示数据中的多余个人字段。五家机构的官网提供当前名单入口 |
 | [数渊](https://qrost.github.io/demos/visual-page/) | 统一工业软件成熟度、本地化枚举和货币口径。营收在同币种中排序，研发占比要求同币种、同财年。加载失败可重试或查来源，隐藏组不再响应点选 |
 | [霓虹渊](https://qrost.github.io/demos/neon-abyss/) | 与数渊同步数据口径、触屏图层和来源入口，频闪默认关闭，跟随系统减少动态效果。暂停停止采集。两页的四层数据校验均为 9,281 个点，实际显示以载入量为准。见[双页同步记录](../../demos/ABYSS-SYNC.md) |
@@ -38,8 +38,11 @@
 
 - [梁思成到郑方](https://qrost.github.io/demos/architecture-history/?architect=liang&with=zheng&candidates=0&shared=0#guide-pair)关闭候选资料和共同署名后，仍可沿着李道增、庄惟敏找到三段教学关系。庄惟敏和郑方有[教学记录](https://www.tsinghua.edu.cn/info/1182/87228.htm)，也有[项目合作记录](https://paper.people.com.cn/zgcsb/html/2023-11/27/content_26029074.htm)。点两人之间的不同关系可查各自出处。
 - [柏林国立歌剧院](https://qrost.github.io/demos/architecture-history/?work=work-wd-q312576)有七个分期年份。用「柏林 鲍立克 1955」可查战后重建。两百多年前负责初建的人与后来的重建者[共享作品记录](https://qrost.github.io/demos/architecture-history/?architect=knobelsdorff&with=paulick&candidates=0&shared=0#guide-pair)，共同署名默认不计入人物关系。
-- [合并索引](../../demos/architecture-history/tools/reading-summary.json)有 23,216 件作品、11,502 位人物、27,092 条署名和 3,636 条人物关系。3,481 对人物有直接关系记录，另按作品统计出 5,754 对共同署名，两者可能重叠。专题选读收录 259 位人物、341 项作品、554 条署名和 252 条关系，附 336 份出处。
-- 合并索引包含有修订号的候选条目。8,975 位人物至少有一件署名作品，仍有 1,627 位既没有项目也没有关系记录。未收录不等于没有发生，同名、跨年代项目和机构署名仍需查原始档案。
+- [纽约现代艺术博物馆](https://qrost.github.io/demos/architecture-history/?work=work-wd-q188740)可从 1939、1964、1984、2004、2019 年查到同一建筑各期的参与者。[馆方年表](https://press.moma.org/wp-content/uploads/2019/10/1_MoMA_FactSheet_Final.pdf#page=4)与[建筑资料](https://press.moma.org/wp-content/uploads/2019/10/2_MoMA_BuildingInformation_October2019_AH-FINAL.pdf#page=1)分别说明初建与扩建。检索「谷口吉生 MoMA 2004」可以直接打开该馆。
+- [贝聿铭到叶润康](https://qrost.github.io/demos/architecture-history/?architect=pei&with=yip&candidates=0&shared=0#guide-pair)可以沿[刘太格的任职记录](https://www.zaobao.com.sg/znews/singapore/story20190518-957387)和[叶润康的受指导经历](https://pda.designsingapore.org/award-recipients/2012/19-sunset-place/)查到两段关系。[黄金坊](https://qrost.github.io/demos/architecture-history/?work=work-wd-q14874437)按[市区重建局档案](https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/gmc-00001/)分列三位主创及两位项目核心成员。
+- [肯雅塔国际会议中心](https://qrost.github.io/demos/architecture-history/?work=work-wd-q3272625)将[场馆沿革](https://kicc.co.ke/kicc-history/)与[原图纸及访谈核查](https://africacheck.org/fact-checks/blog/analysis-inspiration-behind-kenyas-architectural-icon-kicc)分列，保留前期分工的争议。巴瓦和古纳塞卡拉曾[同为事务所合伙人](https://www.archdaily.com/460721/remembering-bawa)，[唐加勒湾酒店](https://qrost.github.io/demos/architecture-history/?work=work-reading-tangalle-bay)的[共同设计者](https://world-architects.com/en/architecture-news/insight/models-of-independence)是古纳塞卡拉和德萨拉姆。
+- [合并索引](../../demos/architecture-history/tools/reading-summary.json)有 27,075 件作品、11,514 位人物、31,364 条署名和 3,684 条人物关系。3,520 对人物有直接关系记录，另按作品统计出 6,135 对共同署名，两者可能重叠。专题选读收录 331 位人物、390 项作品、637 条署名和 300 条关系，附 436 份出处。
+- 合并索引包含 9,738 件带修订号的候选作品。10,021 位人物至少有一件署名作品，仍有 679 位既没有项目也没有关系记录。补充资料中有 632 项带开放年份，其中 73 条署名的开放时间早于出生、当时未满 16 岁或在去世后。页面提示参与阶段待核，保留后期改造、身后落成等可能。未收录不等于没有发生，同名、跨年代项目和机构署名仍需查原始档案。
 
 ### 住房
 
