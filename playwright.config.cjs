@@ -1,5 +1,10 @@
 const { defineConfig, devices } = require('@playwright/test');
 
+// Parallel local page reviews can use independent loopback fixture servers.
+const port = Number(process.env.QROST_TEST_PORT || 8766);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid QROST_TEST_PORT');
+const baseURL = `http://127.0.0.1:${port}`;
+
 module.exports = defineConfig({
   testDir: '.',
   testMatch: ['tools/browser/**/*.spec.cjs', 'demos/**/tools/*.spec.cjs'],
@@ -11,7 +16,7 @@ module.exports = defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:8766',
+    baseURL,
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -22,8 +27,8 @@ module.exports = defineConfig({
   ],
   webServer: {
     command: 'python3 tools/browser/serve.py',
-    url: 'http://127.0.0.1:8766',
-    reuseExistingServer: !process.env.CI,
+    url: baseURL,
+    reuseExistingServer: !process.env.CI && !process.env.QROST_TEST_PORT,
     timeout: 15000,
     stdout: 'ignore',
     stderr: 'ignore',
