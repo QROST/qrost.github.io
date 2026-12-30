@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html as html_lib
+import json
 import re
 import struct
 import subprocess
@@ -64,9 +66,47 @@ def replace_token(document: str, asset: str) -> tuple[str, int]:
     return re.subn(pattern, rf"\g<1>?v={short_hash(DEMO_DIR / asset)}\g<2>", document)
 
 
+def snapshot(document: str) -> str:
+    """Use the same dated, sourced records for static visitors and the interactive guide."""
+    script = """
+        global.window = global;
+        require('./assets/js/data.js');
+        const data = window.PEBBLE_2027_DATA;
+        const { render } = require('./assets/js/app.js');
+        process.stdout.write(JSON.stringify({
+          content: render('zh'), meta: data.meta, labels: data.labels, date: data.factsCheckedOn
+        }));
+    """
+    page = json.loads(subprocess.check_output(["node", "-e", script], cwd=DEMO_DIR, text=True))
+    document = re.sub(
+        r'(<main id="main" data-lang="zh">).*?(</main>)',
+        lambda m: m[1] + page["content"] + m[2], document, count=1, flags=re.S,
+    )
+    document = re.sub(
+        r'(<time id="checked-date">).*?(</time>)',
+        lambda m: m[1] + page["date"] + m[2], document,
+    )
+    document = re.sub(
+        r'(<[a-z]+[^>]* data-i18n="([a-zA-Z]+)">)[^<]*',
+        lambda m: m[1] + html_lib.escape(page["labels"][m[2]]["zh"]), document,
+    )
+    meta = page["meta"]
+    document = re.sub(r'<title>.*?</title>', '<title>' + html_lib.escape(meta["title"]["zh"]) + '</title>', document)
+    for tag, key, language in [
+        ("description", "description", "zh"), ("og:title", "title", "zh"),
+        ("og:description", "description", "zh"), ("og:image:alt", "imageAlt", "zh"),
+        ("twitter:title", "title", "en"), ("twitter:description", "description", "en"),
+    ]:
+        document = re.sub(
+            rf'(<meta (?:name|property)="{tag}" content=")[^"]*(">)',
+            lambda match: match[1] + html_lib.escape(meta[key][language]) + match[2], document,
+        )
+    return document
+
+
 def sync_hashes() -> list[str]:
     html = DEMO_HTML.read_text(encoding="utf-8")
-    stamped = html
+    stamped = snapshot(html)
     for asset in DEMO_ASSETS:
         stamped, count = replace_token(stamped, asset)
         if count != 1:
@@ -98,7 +138,7 @@ def validate() -> list[str]:
         DEMO_HTML,
         *(DEMO_DIR / asset for asset in DEMO_ASSETS),
         DEMO_DIR / "assets/img/pebble-beach-2027-og.svg",
-        DEMO_DIR / "assets/img/pebble-beach-2027-og.png",
+        DEMO_DIR / "assets/img/pebble-beach-2027-preview.png",
         HOME_HTML,
         README,
         ARCHIVE_HTML,
@@ -123,6 +163,9 @@ def validate() -> list[str]:
             errors.append(f"cache token mismatch: expected {expected}")
     if "?v=dev" in html:
         errors.append("development cache token remains in demo HTML")
+
+    if snapshot(html) != html:
+        errors.append("static fallback, dates or metadata differ from the current guide")
 
     parser = PageParser()
     parser.feed(html)
@@ -189,10 +232,10 @@ def validate() -> list[str]:
         errors.append("data layer must expose the seven confirmed signature-event ranges")
     if "factsCheckedOn: checkedOn" not in data_js or "official-current-year-only" not in data_js:
         errors.append("data layer must expose a current-year provenance check date and policy")
-    if "https://www.pebblebeachconcours.net/event-calendar/" not in data_js:
+    if "https://www.pebblebeachconcours.net/event-calendar/" not in html:
         errors.append("data layer must use the official Event Calendar canonical URL")
 
-    expected_sections = ["status", "framework", "watchlist", "archive"]
+    expected_sections = ["status", "framework", "visit", "watchlist", "archive"]
     section_positions = [html.find(f'id="{section_id}"') for section_id in expected_sections]
     if any(position < 0 for position in section_positions):
         errors.append("one or more required planning sections are missing")
@@ -203,24 +246,20 @@ def validate() -> list[str]:
         errors.append("static fallback must expose exactly seven planning modules")
     if html.count('class="module-detail"') != 7:
         errors.append("static fallback must keep facts or pending fields inside all seven disclosures")
-    static_partial_ids = re.findall(
-        r'<details[^>]+data-module-id="([^"]+)"[^>]*>(?:(?!</details>).)*?status-partial',
-        html,
-        flags=re.DOTALL,
-    )
-    if static_partial_ids != ["calendar", "tour", "tickets", "parking", "commute"]:
-        errors.append("static fallback must expose five partial modules")
-    for root_id in ["module-grid", "framework-reusable", "framework-reset", "source-watchlist"]:
-        if html.count(f'id="{root_id}"') != 1:
-            errors.append(f"expected exactly one renderer root: {root_id}")
-        if app_js.count(f"getElementById('{root_id}')") != 1:
-            errors.append(f"app must bind renderer root exactly once: {root_id}")
-    if "renderModules();" not in app_js or "renderFramework();" not in app_js or "renderSources();" not in app_js:
-        errors.append("language application must render modules, framework, and watchlist")
-    if ".filter((source) => source.watchlist !== false)" not in app_js:
-        errors.append("source overview must omit detail-only evidence links")
-    if "DATA.confirmedEvents.flatMap((event) => event.sourceIds || [])" not in app_js:
-        errors.append("calendar disclosure must expose the sources behind detailed event facts")
+    for item_id in ["module-calendar", "module-tickets", "module-tour", "module-brands",
+                    "module-parking", "module-commute", "module-stay", "class-list", "source-watchlist"]:
+        if item_id not in parser.ids:
+            errors.append(f"missing static visitor section: {item_id}")
+    if html.count('data-event="') != 8:
+        errors.append("all seven signature events and the pavilion must be present without JavaScript")
+    if html.count('data-day="') != 6:
+        errors.append("the full calendar and five Pebble Beach dates must be selectable")
+    if html.count('class="event-detail"') != 8:
+        errors.append("all eight rows must include visitor timing and source information")
+    if "2026-08-21" in html or "具体票价尚未发布" in html or "prices remain unpublished" in html:
+        errors.append("stale pre-sale status remains visible")
+    if "https://www.goodingco.com/auction/pebble-beach-auctions-2027" not in html:
+        errors.append("auction admission must cite the dated Gooding Christie's page")
 
     if "demos/pebble-beach-2027/index.html" not in home:
         errors.append("homepage current card must point to pebble-beach-2027")
@@ -244,12 +283,12 @@ def validate() -> list[str]:
         if forbidden in public_text:
             errors.append(f"2027 public files contain {label}")
     if re.search(r"\$\s*\d", data_js):
-        errors.append("2027 data contains a monetary amount")
+        errors.append("prices must be numeric and source-checked rather than embedded in prose")
     if "leaflet" in public_text.lower() or "tileLayer" in app_js:
         errors.append("partial guide must not initialize a map before 2027 geography is verified")
 
     try:
-        dimensions = png_dimensions(DEMO_DIR / "assets/img/pebble-beach-2027-og.png")
+        dimensions = png_dimensions(DEMO_DIR / "assets/img/pebble-beach-2027-preview.png")
         if dimensions != (1200, 630):
             errors.append(f"OG PNG dimensions are {dimensions}, expected (1200, 630)")
     except ValueError as exc:
@@ -269,17 +308,17 @@ def run_checked(command: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="validate without rewriting cache tokens")
+    parser.add_argument("--check", action="store_true", help="validate without rewriting HTML")
     args = parser.parse_args()
 
     if not args.check:
         changed = sync_hashes()
         if changed:
-            print("updated cache tokens:")
+            print("updated static guide and cache tokens:")
             for path in changed:
                 print(f"- {path}")
         else:
-            print("cache tokens already current")
+            print("static guide and cache tokens already current")
 
     errors = validate()
     if errors:

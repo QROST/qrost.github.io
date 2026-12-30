@@ -1,353 +1,346 @@
 'use strict';
 
 (function () {
-  const bilingual = (zh, en) => ({ zh, en });
-  const checkedOn = '2026-08-21';
+  const b = (zh, en) => ({ zh, en });
+  const checkedOn = '2026-12-30';
+  const official = 'https://www.pebblebeachconcours.net/';
+  const source = (id, zh, en, path, watchlist = false, role = 'evidence') => ({
+    id, label: b(zh, en), url: new URL(path, official).href, role, checkedOn, watchlist
+  });
+  const fact = (zh, en, ...sourceIds) => ({ text: b(zh, en), sourceIds, checkedOn });
+  const hours = (time, zh, en) => ({ time, caption: b(zh, en) });
+  const openHours = (time) => hours(time, '开放', 'Open');
+  const ticket = (id, zh, en, usd, sourceId, noteZh, noteEn) => ({
+    id, title: b(zh, en), usd, sourceId, note: b(noteZh, noteEn), checkedOn
+  });
 
   window.PEBBLE_2027_DATA = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     year: 2027,
     status: 'partial',
     initializedOn: '2026-08-21',
     factsCheckedOn: checkedOn,
     confirmedEventCount: 7,
     provenance: {
-      scope: 'official-current-year-only',
-      checkedOn,
-      note: bilingual(
-        '只收录明确标注 2027 的 Pebble Beach Concours 官方页面；旧年地图、路线、价格和品牌安排不跨年复制。',
-        'Only official Pebble Beach Concours pages that explicitly identify 2027 are admitted; prior-year maps, routes, prices, and brand programs are never carried forward.'
+      scope: 'official-current-year-only', checkedOn,
+      note: b(
+        '依据主办方、举办地与官方拍卖行的当届公告。地图、接驳车购票及试驾链接须单独核对年份。',
+        'Based on current notices from the organizer, host resort and official auction house. Map downloads, shuttle sales and drive schedules require a separate year check.'
       )
     },
     meta: {
-      title: bilingual('Pebble Beach 2027 初步规划 · 官方日期已确认 | CuriousArc', 'Pebble Beach 2027 early guide · official dates confirmed | CuriousArc'),
-      description: bilingual('Pebble Beach 2027 独立双语规划页：已核实 7 项官方 signature event 日期及少量 Tour、门票、停车与接驳信息；路线图、票价、品牌活动和住宿仍待发布。', 'An independent bilingual Pebble Beach 2027 guide with seven official signature-event date ranges and limited Tour, ticket, parking, and shuttle facts verified. Route maps, prices, brand programs, and stays remain pending.'),
-      imageAlt: bilingual('Pebble Beach 2027 初步规划，官方日历已就位，路线与票价仍待发布', 'Pebble Beach 2027 early guide with the official calendar recorded and routes and prices still pending')
+      title: b('Pebble Beach 2027 · 汽车周日程、门票与观展指南 | CuriousArc', 'Pebble Beach 2027 · Calendar, tickets and visitor guide | CuriousArc'),
+      description: b('第 76 届 Pebble Beach Concours d’Elegance 将于 2027 年 8 月 15 日举行，门票已开售。按日期查询汽车周活动、免费展区、特色组别、停车和住宿。', 'The 76th Pebble Beach Concours d’Elegance takes place on August 15, 2027. Tickets are on sale. Browse events by day, free displays, featured classes, parking and lodging.'),
+      imageAlt: b('Pebble Beach 2027 汽车周，8 月 15 日周日主展', 'Pebble Beach 2027 Automotive Week, Concours Sunday on August 15')
     },
     archive: {
       year: 2026,
       href: '../pebble-beach-2026/',
-      label: bilingual('打开 2026 完整档案', 'Open the complete 2026 archive')
+      label: b('查阅 2026 档案', 'Open the 2026 archive')
     },
     labels: {
-      skip: bilingual('跳到正文', 'Skip to content'),
-      home: bilingual('返回 CuriousArc 实验室', 'Back to CuriousArc Lab'),
-      navStatus: bilingual('已知与待补', 'Known & pending'),
-      navFramework: bilingual('沿用框架', 'Framework'),
-      navWatchlist: bilingual('官方来源', 'Official sources'),
-      navArchive: bilingual('2026 档案', '2026 archive'),
-      navMenu: bilingual('章节', 'Sections'),
-      navMenuOpen: bilingual('打开章节菜单', 'Open section menu'),
-      navMenuClose: bilingual('关闭章节菜单', 'Close section menu'),
-      navBackTop: bilingual('回到顶部', 'Back to top'),
-      navAria: bilingual('主要导航', 'Primary navigation'),
-      navSectionsAria: bilingual('页面章节', 'Page sections'),
-      bannerAria: bilingual('2027 页面状态', '2027 page status'),
-      boardAria: bilingual('规划状态概览', 'Planning status overview'),
-      kpiAria: bilingual('规划状态摘要', 'Planning status summary'),
-      langToggle: bilingual('Switch to English', '切换为中文'),
-      themeLight: bilingual('切换为浅色模式', 'Switch to light mode'),
-      themeDark: bilingual('切换为深色模式', 'Switch to dark mode'),
-      heroEyebrow: bilingual('2027 · 初步规划', '2027 · early guide'),
-      heroChip: bilingual('7 项官方活动日期已确认', '7 official event ranges confirmed'),
-      heroTitle: bilingual('Pebble Beach 2027', 'Pebble Beach 2027'),
-      heroSubtitle: bilingual('官方日期已就位，出行细节继续等待', 'Official dates are in; travel details are still developing'),
-      heroLead: bilingual(
-        '2026 版本已经整体归档。2027 官方日历现已列出 7 项 signature events；Tour 基础时段、部分准入、停车和接驳规则也已记录。尚未发布的路线图、票价、品牌 House 与住宿继续保持占位，不从旧版推断。',
-        'The 2026 edition is archived in full. The official 2027 calendar now lists seven signature events, and a limited baseline for the Tour, access, parking, and shuttles is recorded. Unpublished route maps, prices, brand houses, and stays remain placeholders and are not inferred from the prior edition.'
-      ),
-      heroPrimary: bilingual('查看已知与待补', 'Review known and pending'),
-      heroSecondary: bilingual('打开 2026 档案', 'Open the 2026 archive'),
-      heroFineprint: bilingual(
-        '本页仍不完整；购票、导航或预订前请打开对应官方原始来源复核。',
-        'This guide remains incomplete; open the linked primary source before buying, navigating, or booking.'
-      ),
-      boardTitle: bilingual('年度数据闸门', 'Annual data gates'),
-      boardBody: bilingual('已确认事实与待发布内容分开呈现；模块只有完整后才会升级为“已确认”。', 'Confirmed facts and unpublished details stay separate; a module becomes “confirmed” only when it is complete.'),
-      boardReady: bilingual('页面基础设施', 'Page infrastructure'),
-      boardReadyValue: bilingual('已就绪', 'Ready'),
-      boardPending: bilingual('年度事实模块', 'Annual fact modules'),
-      boardPendingValue: bilingual('5 部分确认 · 2 待核实', '5 partial · 2 pending'),
-      boardArchive: bilingual('历史参考', 'Historical reference'),
-      boardArchiveValue: bilingual('2026 已归档', '2026 archived'),
-      kpiEvents: bilingual('项官方活动日期', 'official event ranges'),
-      kpiPartial: bilingual('个模块部分确认', 'partially confirmed modules'),
-      kpiUnpublished: bilingual('份路线图或票价', 'route maps or prices published here'),
-      kpiArchive: bilingual('历史版本可回看', 'historical edition retained'),
-      statusKicker: bilingual('Current state · 当前状态', 'Current state · 当前状态'),
-      statusTitle: bilingual('先看已知，再看仍缺什么', 'See what is known, then what is still missing'),
-      statusIntro: bilingual(
-        '卡片默认保持折叠，只显示当前结论。展开后可查看已核实事实、官方来源和仍待补齐的字段，避免未完成信息吞噬注意力。',
-        'Cards stay folded by default and lead with the current conclusion. Expand one for verified facts, official sources, and the remaining gaps without letting incomplete detail dominate the page.'
-      ),
-      pendingBadge: bilingual('待核实', 'Pending'),
-      partialBadge: bilingual('部分确认', 'Partial'),
-      confirmedBadge: bilingual('已确认', 'Confirmed'),
-      moduleExpand: bilingual('展开事实与待补项', 'Expand facts and gaps'),
-      moduleKnown: bilingual('当前已确认', 'Confirmed so far'),
-      moduleDates: bilingual('官方 Signature Events', 'Official signature events'),
-      moduleNeeds: bilingual('仍待发布 / 核实', 'Still pending'),
-      moduleSources: bilingual('原始来源', 'Primary sources'),
-      checkedLabel: bilingual('核实日期', 'Checked'),
-      frameworkKicker: bilingual('Reusable infrastructure · 可复用基础', 'Reusable infrastructure · 可复用基础'),
-      frameworkTitle: bilingual('沿用体验，年度事实逐项重建', 'Keep the experience; rebuild annual facts one by one'),
-      frameworkIntro: bilingual(
-        '视觉、双语、深色模式、折叠、键盘操作和验证工具可以跨年复用；会影响出行判断的内容必须按年份重新核实。',
-        'Visual design, bilingual controls, dark mode, disclosures, keyboard behavior, and validation tooling carry forward; anything that affects a travel decision must be reverified for the new year.'
-      ),
-      reusableTitle: bilingual('继续沿用', 'Carries forward'),
-      resetTitle: bilingual('每年重新核实', 'Reverified yearly'),
-      watchKicker: bilingual('Official sources · 官方来源', 'Official sources · 官方来源'),
-      watchTitle: bilingual('证据页与后续监测入口', 'Evidence pages and future watchpoints'),
-      watchIntro: bilingual(
-        '标记为“2027 证据”的页面支持当前已知事实；Updates 仅作为后续监测入口。所有来源均在 2026-08-21 复核。',
-        'Pages marked “2027 evidence” support the facts currently shown; Updates remains a future watchpoint only. Every source was checked on 2026-08-21.'
-      ),
-      sourceOpen: bilingual('打开官方页面 ↗', 'Open official page ↗'),
-      sourceEvidence: bilingual('2027 证据', '2027 evidence'),
-      sourceWatchpoint: bilingual('后续监测', 'Watchpoint'),
-      archiveKicker: bilingual('Historical edition · 历史版本', 'Historical edition · 历史版本'),
-      archiveTitle: bilingual('2026 内容原样保留，单独查阅', 'The 2026 edition remains available as a separate archive'),
-      archiveBody: bilingual(
-        '旧版的日程、Tour 路线、停车图、品牌活动、票价与旅行判断只属于 2026。它们没有被复制到 2027 数据层。',
-        'The old schedule, Tour route, parking diagrams, brand programs, prices, and travel judgments belong to 2026 only. None were copied into the 2027 data layer.'
-      ),
-      archiveAction: bilingual('进入 2026 完整档案', 'Enter the complete 2026 archive'),
-      footerTagline: bilingual('Pebble Beach 2027 独立初步规划。', 'An independent early guide to Pebble Beach 2027.'),
-      footerDisclaimer: bilingual(
-        '2027 日历与少量基础事实已核实，但路线、票价及多项出行细节仍未发布。非官方、非主办方关联；行动前请回查原始来源。',
-        'The 2027 calendar and a limited baseline are verified, but routes, prices, and many travel details remain unpublished. Independent and unaffiliated; check primary sources before acting.'
-      ),
-      contact: bilingual('联系', 'Contact'),
-      initialized: bilingual('初步事实核实于 2026-08-21', 'Initial facts checked 2026-08-21')
+      skip: b('跳到正文', 'Skip to content'),
+      home: b('返回 CuriousArc 实验室', 'Back to CuriousArc Lab'),
+      navStatus: b('日程', 'Calendar'),
+      navTickets: b('门票', 'Tickets'),
+      navFramework: b('组别', 'Classes'),
+      navVisit: b('出行', 'Travel'),
+      navWatchlist: b('官方来源', 'Sources'),
+      navArchive: b('2026 档案', '2026 archive'),
+      navMenu: b('目录', 'Menu'),
+      navMenuOpen: b('打开目录', 'Open menu'),
+      navMenuClose: b('关闭目录', 'Close menu'),
+      navBackTop: b('回到顶部', 'Back to top'),
+      navAria: b('主要导航', 'Primary navigation'),
+      navSectionsAria: b('页面章节', 'Page sections'),
+      langToggle: b('Switch to English', '切换为中文'),
+      themeLight: b('切换为浅色模式', 'Switch to light mode'),
+      themeDark: b('切换为深色模式', 'Switch to dark mode'),
+      heroTitle: b('Pebble Beach', 'Pebble Beach'),
+      heroDate: b('8 月 15 日 · 周日主展', 'Concours Sunday · August 15'),
+      heroVenue: b('Pebble Beach Golf Links 第 18 球道', '18th fairway, Pebble Beach Golf Links'),
+      heroHours: b('05:30 入场　08:00 评审　13:30–17:00 颁奖', '05:30 gates　08:00 judging　13:30–17:00 awards'),
+      heroTickets: b('主展门票已开售', 'Sunday tickets on sale'),
+      heroPrimary: b('官方购票', 'Official tickets'),
+      heroSecondary: b('票种对照', 'Compare tickets'),
+      heroFineprint: b('8 月 1 日起普通票调至 {price}。青年票限量，入场须出示年龄证明。', 'General admission rises to {price} on August 1. Youth tickets are limited and require proof of age.'),
+      heroGA: b('普通票', 'General'),
+      heroYouth: b('13–21 岁', 'Ages 13–21'),
+      heroChildren: b('12 岁及以下随持普通票的成人免费入场。', 'Children 12 and under enter free with a general admission adult.'),
+      checkedLabel: b('核对日期', 'Checked'),
+      calendarTitle: b('8 月日程', 'August calendar'),
+      calendarIntro: b('7 项主活动及纪念品馆 · 加州时间 PDT', 'Seven signature events and the merchandise pavilion. All times are local (PDT).'),
+      calendarFilter: b('按日期筛选八月活动', 'Filter August events by date'),
+      allDays: b('全部', 'All'),
+      eventUnit: b('项活动', 'events'),
+      dayLink: b('8 月', 'Aug'),
+      admissionRules: b('主展入场规则', 'Sunday ticket policies'),
+      priceIntro: b('美元标价。实际余票及结算总额以主办方售票页为准。', 'Listed in USD. Check availability and the final total at checkout.'),
+      prices: b('主展票价', 'Sunday admission'),
+      priceChange: b('2027 年 8 月 1 日起', 'From August 1, 2027'),
+      auctionRates: b('拍卖另行收费', 'Auction admission is separate'),
+      frameworkTitle: b('七个特色主题', 'Seven featured themes'),
+      frameworkIntro: b('主办方已公布 23 个拟设评审组。部分主题跨两个组，最终分组仍可能调整。', 'The organizer lists 23 proposed judging classes. Some features span two classes. The final lineup may change.'),
+      allClasses: b('查看全部 23 个拟设评审组', 'All 23 proposed judging classes'),
+      visitTitle: b('观展与抵达', 'Plan your visit'),
+      visitIntro: b('官网文字已更新至 2027 年，部分下载附件和外部票务链接仍指向上一届。', 'The main guidance is for 2027. Some downloads and external ticket links still lead to the previous edition.'),
+      moduleNeeds: b('尚待确认', 'Still to be confirmed'),
+      moduleSources: b('资料来源', 'Sources'),
+      watchTitle: b('官方入口', 'Official links'),
+      sourceWatchpoint: b('留意年份', 'Check the year'),
+      archiveTitle: b('2026 档案', '2026 archive'),
+      archiveBody: b('上届的活动路线、停车图与交通信息仅供回顾。', 'Previous routes, parking maps and road notices are for historical reference.'),
+      footerDisclaimer: b('CuriousArc 独立整理，与主办方无隶属关系。行程变动请以官方公告为准。', 'CuriousArc is an independent guide, unaffiliated with the organizers. Check official notices for changes.'),
+      contact: b('联系', 'Contact')
     },
+    // The public calendar lists the Merchandise Pavilion separately from the seven signature events.
+    // Slots cover the five days when these events take place at Pebble Beach.
     confirmedEvents: [
       {
         id: 'motoring-classic',
-        title: bilingual('Pebble Beach Motoring Classic', 'Pebble Beach Motoring Classic'),
+        title: b('Motoring Classic', 'Motoring Classic'),
+        location: b('Casa Palmero 抵达仪式', 'Arrival at Casa Palmero'),
+        access: b('可迎接车队', 'Welcome the cars'),
         startDate: '2027-08-02', endDate: '2027-08-11',
-        dateLabel: bilingual('8 月 2–11 日', 'Aug 2–11'),
-        details: bilingual('8/2 集结、8/3 出发、8/11 抵达 Casa Palmero；两个官方页面分别写 Seattle / 4:00 PM 与 Kirkland / 4:30 PM，且均提示时间可能调整，出发前须再确认。', 'Gathers Aug 2, departs Aug 3, and reaches Casa Palmero Aug 11. Two official pages conflict—Seattle / 4:00 PM versus Kirkland / 4:30 PM—and both say timing may change, so recheck before acting.'),
-        sourceIds: ['official-calendar', 'official-motoring-event', 'official-motoring-info'], checkedOn
+        slots: { 11: hours('16:00 / 16:30', '预计抵达，待定', 'Arrival, tentative') },
+        details: b('8 月 2 日集结，3 日出发，11 日抵达 Casa Palmero。活动页写 Seattle、16:00 抵达，参赛者页写 Kirkland、16:30 抵达。两页均注明时间可能调整。', 'The group gathers August 2, leaves August 3 and reaches Casa Palmero August 11. The public schedule gives Seattle and a 16:00 arrival. Participant information gives Kirkland and 16:30. Both are estimates.'),
+        sourceIds: ['official-motoring-event', 'official-motoring-info'], checkedOn
       },
       {
         id: 'pebble-beach-auctions',
-        title: bilingual('Pebble Beach Auctions', 'Pebble Beach Auctions'),
+        title: b('Gooding Christie’s 拍卖', 'Gooding Christie’s Auctions'),
+        location: b('Parc du Concours', 'Parc du Concours'),
+        access: b('单独购票', 'Separate ticket'),
         startDate: '2027-08-11', endDate: '2027-08-14',
-        dateLabel: bilingual('8 月 11–14 日', 'Aug 11–14'),
-        details: bilingual('预展：8/11 10:00 AM–6:00 PM、8/12 9:00 AM–6:00 PM、8/13 9:00 AM–9:00 PM、8/14 9:00 AM–5:00 PM；拍卖：8/13 4:00 PM、8/14 11:00 AM。', 'Viewing: Aug 11 10:00 AM–6:00 PM, Aug 12 9:00 AM–6:00 PM, Aug 13 9:00 AM–9:00 PM, and Aug 14 9:00 AM–5:00 PM; auctions: Aug 13 at 4:00 PM and Aug 14 at 11:00 AM.'),
-        sourceIds: ['official-calendar', 'official-auctions'], checkedOn
+        slots: {
+          11: hours('10:00–18:00', '预展', 'Viewing'),
+          12: hours('09:00–18:00', '预展', 'Viewing'),
+          13: hours('09:00–21:00', '预展 · 16:00 开拍', 'View · sale 16:00'),
+          14: hours('09:00–17:00', '预展 · 11:00 开拍', 'View · sale 11:00')
+        },
+        details: b('拍卖场位于 Stevenson Drive 与 Portola Road 交会处。周五 16:00、周六 11:00 开拍。预展及拍卖入场券与竞价登记由拍卖行单独办理。', 'Find the auction at Stevenson Drive and Portola Road. Bidding starts Friday at 16:00 and Saturday at 11:00. The auction house handles admission and bidder registration separately.'),
+        sourceIds: ['official-auctions', 'gooding-auctions'], checkedOn
       },
       {
         id: 'tour-delegance',
-        title: bilingual('Pebble Beach Tour d’Elegance', 'Pebble Beach Tour d’Elegance'),
+        title: b('Tour d’Elegance 巡游', 'Tour d’Elegance'),
+        location: b('Portola Road 起终点', 'Start and finish on Portola Road'),
+        access: b('免费观赏', 'Free to watch'),
         startDate: '2027-08-12', endDate: '2027-08-12',
-        dateLabel: bilingual('8 月 12 日（周四）', 'Thu, Aug 12'),
-        details: bilingual('7:00 AM 集结，9:30 AM 发车，约 12:00 PM 返回；时间可能调整。', 'Lineup at 7:00 AM, departure at 9:30 AM, return around 12:00 PM; times are subject to change.'),
-        sourceIds: ['official-calendar', 'official-tour'], checkedOn
+        slots: { 12: hours('07:00–12:00', '09:30 发车', 'Start 09:30') },
+        details: b('车辆在 07:00 前开始集结，09:30 出发，约中午返回。时刻可能调整。巡游仅限入选车辆参加，沿途可免费观赏。', 'Cars start lining up before 07:00, depart at 09:30 and return around noon. Times may change. Only entrants drive the Tour. Spectators may watch for free.'),
+        sourceIds: ['official-tour', 'official-faq'], checkedOn
       },
       {
         id: 'retroauto',
-        title: bilingual('Pebble Beach RetroAuto', 'Pebble Beach RetroAuto'),
+        title: b('RetroAuto 收藏品展', 'RetroAuto'),
+        location: b('Concours Village', 'Concours Village'),
+        access: b('免费', 'Free'),
         startDate: '2027-08-12', endDate: '2027-08-15',
-        dateLabel: bilingual('8 月 12–15 日', 'Aug 12–15'),
-        details: bilingual('周四 8:00 AM–6:00 PM；周五至周六 9:00 AM–6:00 PM；周日 8:00 AM–6:00 PM。', 'Thu 8:00 AM–6:00 PM; Fri–Sat 9:00 AM–6:00 PM; Sun 8:00 AM–6:00 PM.'),
-        sourceIds: ['official-calendar', 'official-retroauto'], checkedOn
+        slots: { 12: hours('08:00 / 09:00', '开门待定 · 18:00 闭馆', 'Start TBD · ends 18:00'), 13: openHours('09:00–18:00'), 14: openHours('09:00–18:00'), 15: openHours('08:00–18:00') },
+        details: b('汽车收藏品、书刊与艺术品展售。周四开门时间在活动页为 08:00，官方常见问题页为 09:00，两处均写 18:00 闭馆。', 'Automotive art, literature and collectibles. The event page gives 08:00 for Thursday opening and the FAQ gives 09:00. Both list an 18:00 close.'),
+        sourceIds: ['official-retroauto', 'official-faq'], checkedOn
       },
       {
         id: 'classic-car-forum',
-        title: bilingual('Pebble Beach Classic Car Forum', 'Pebble Beach Classic Car Forum'),
+        title: b('Classic Car Forum 论坛', 'Classic Car Forum'),
+        location: b('Concours Village', 'Concours Village'),
+        access: b('夏季开票', 'Summer release'),
         startDate: '2027-08-12', endDate: '2027-08-14',
-        dateLabel: bilingual('8 月 12–14 日', 'Aug 12–14'),
-        sourceIds: ['official-calendar', 'official-forum'], checkedOn
+        slots: { 12: null, 13: null, 14: null },
+        details: b('周四至周六举办。主办方预计于 2027 年夏季开放论坛购票，具体场次、嘉宾与费用尚待公布。', 'Thursday through Saturday. Forum tickets are due in summer 2027. Session times, guests and prices are still pending.'),
+        sourceIds: ['official-forum', 'official-forum-tickets'], checkedOn
       },
       {
         id: 'concours-village',
-        title: bilingual('Concours Village', 'Concours Village'),
+        title: b('Concours Village 展区', 'Concours Village'),
+        location: b('Forest Lake Rd × Stevenson Dr', 'Forest Lake Rd × Stevenson Dr'),
+        access: b('免费', 'Free'),
         startDate: '2027-08-12', endDate: '2027-08-15',
-        dateLabel: bilingual('8 月 12–15 日', 'Aug 12–15'),
-        details: bilingual('周四 8:00 AM–6:00 PM；周五至周六 9:00 AM–6:00 PM；周日 8:00 AM–6:00 PM，公众免费开放。', 'Thu 8:00 AM–6:00 PM; Fri–Sat 9:00 AM–6:00 PM; Sun 8:00 AM–6:00 PM, open to the public at no cost.'),
-        sourceIds: ['official-calendar', 'official-village'], checkedOn
+        slots: { 12: openHours('08:00–18:00'), 13: openHours('09:00–18:00'), 14: openHours('09:00–18:00'), 15: openHours('08:00–18:00') },
+        details: b('公众可免费进入品牌展区。展区内设有 RetroAuto 和论坛，论坛须另查票务。周日网约车接送点也在这里。', 'The manufacturer displays are free to visit. The village also hosts RetroAuto and the separately ticketed Forum. Sunday rideshare uses this location.'),
+        sourceIds: ['official-village', 'official-directions'], checkedOn
       },
       {
         id: 'concours-delegance',
-        title: bilingual('Pebble Beach Concours d’Elegance', 'Pebble Beach Concours d’Elegance'),
+        title: b('Concours d’Elegance 主展', 'Concours d’Elegance'),
+        location: b('Pebble Beach 第 18 球道', '18th fairway at Pebble Beach'),
+        access: b('凭票入场', 'Ticket required'),
         startDate: '2027-08-15', endDate: '2027-08-15',
-        dateLabel: bilingual('8 月 15 日（周日）', 'Sun, Aug 15'),
-        details: bilingual('5:30 AM 持证观众入场；8:00 AM 评审开始；1:30–5:00 PM 颁奖与直播。', 'Credentialed spectator entry at 5:30 AM; judging at 8:00 AM; awards and live show 1:30–5:00 PM.'),
-        sourceIds: ['official-calendar', 'official-concours'], checkedOn
+        slots: { 15: hours('05:30–17:00', '08:00 评审', 'Judging 08:00') },
+        details: b('持票观众 05:30 入场，08:00 开始评审，13:30–17:00 举行颁奖仪式并直播。贵宾接待区的开放时间晚于展场。', 'Ticket holders enter at 05:30. Judging starts at 08:00, with awards and the live show from 13:30 to 17:00. VIP hospitality opens later than the field.'),
+        sourceIds: ['official-concours', 'official-tickets', 'pebble-resort'], checkedOn
       }
     ],
+    pavilion: {
+      id: 'merchandise-pavilion',
+      title: b('Merchandise Pavilion 纪念品馆', 'Merchandise Pavilion'),
+      location: b('游客中心旁', 'Beside the Visitor Center'),
+      access: b('免费', 'Free'),
+      startDate: '2027-08-12', endDate: '2027-08-15',
+      slots: { 12: openHours('09:00–18:00'), 13: openHours('09:00–18:00'), 14: openHours('09:00–18:00'), 15: openHours('09:00–18:00') },
+      details: b('Ralph Lauren 呈现的官方纪念品馆紧邻 Pebble Beach 游客中心。主办方将它单独列在七项主活动之外。', 'The Ralph Lauren merchandise pavilion is next to the Pebble Beach Visitor Center. It is listed separately from the seven signature events.'),
+      sourceIds: ['official-pavilion', 'official-directions'], checkedOn
+    },
+    // Each price links to a dated 2027 product or announcement. USD amounts are list prices, not availability.
+    tickets: [
+      { ...ticket('general', '普通票', 'General admission', 595, 'ticket-general', '含普通停车、场内接驳、展场、概念车草坪及活动手册。', 'Includes parking, local shuttle, show field, Concept Lawn and event program.'), increase: { date: '2027-08-01', usd: 695 } },
+      ticket('youth', '青年票 · 13–21 岁', 'Youth · ages 13–21', 200, 'ticket-youth', '新增限量票种，现场查验年龄证明。', 'New, limited allocation. Proof of age is required at entry.'),
+      ticket('club', 'Club d’Elegance', 'Club d’Elegance', 1400, 'ticket-club', '09:00 开放，Parc du Concours 帐篷，接驳往返。', 'Opens at 09:00. A tent at Parc du Concours with shuttle service.'),
+      ticket('venue', 'The Venue', 'The Venue', 2250, 'ticket-venue', '10:30 开放，俯瞰概念车草坪。', 'Opens at 10:30 above the Concept Lawn.'),
+      ticket('gallery', 'Concours Gallery', 'Concours Gallery', 2750, 'ticket-gallery', '10:30 开放，可观赏概念车草坪与第一球道展车。', 'Opens at 10:30 overlooking the Concept Lawn and First Fairway.'),
+      ticket('patio', 'Patron’s Patio', 'Patron’s Patio', 3850, 'ticket-patio', '10:30 开放，紧邻颁奖坡道的户外席。', 'Opens at 10:30 with outdoor seating beside the Awards Ramp.'),
+      ticket('chairman', 'Chairman’s Hospitality', 'Chairman’s Hospitality', 5300, 'ticket-chairman', '10:30 开放，The Lodge 内 Stillwater 餐厅，可俯瞰展场与颁奖坡道。', 'Opens at 10:30 at Stillwater in The Lodge, facing the show field and Awards Ramp.')
+    ],
+    auctionTickets: [
+      ticket('auction', '拍卖入场券', 'Auction admission', 50, 'gooding-auctions', '每张限一人，含预展与拍卖，仅收信用卡。未满 12 岁免费。', 'One person for viewing and auction days. Credit card only. Children under 12 enter free.'),
+      ticket('bidder', '竞买登记', 'Bidder registration', 200, 'gooding-auctions', '含两人预展和拍卖入场资格。预留座位视供应情况而定。', 'Admits two to viewing and auction days. Reserved seats are subject to availability.')
+    ],
+    // Class codes are transcribed from the prospective entrant list, not a list of accepted cars.
+    classes: [
+      ['A', b('古董车', 'Antique')],
+      ['B-1', b('前舱敞开式轿车 · 古董与早期车型', 'Open-front town cars · Antique and Vintage')],
+      ['B-2', b('前舱敞开式轿车 · 经典时期及以后', 'Open-front town cars · Classic and later')],
+      ['C', b('美国经典车', 'American Classic')],
+      ['D', b('Packard', 'Packard')],
+      ['E', b('Harley Earl 与通用汽车设计部门百年', 'Harley Earl and GM Art & Colour centennial')],
+      ['G', b('Duesenberg', 'Duesenberg')],
+      ['H', b('战前 Rolls-Royce', 'Prewar Rolls-Royce')],
+      ['I', b('战前 Mercedes-Benz', 'Prewar Mercedes-Benz')],
+      ['J', b('欧洲经典车', 'European Classic')],
+      ['K-1', b('战前 Delage 赛车', 'Prewar Delage racing')],
+      ['K-2', b('Delage', 'Delage')],
+      ['K-3', b('Delahaye', 'Delahaye')],
+      ['L-1', b('战前原状保存车', 'Prewar preservation')],
+      ['L-2', b('战后原状保存车', 'Postwar preservation')],
+      ['M-1', b('Ferrari 赛车', 'Ferrari competition')],
+      ['M-2', b('Ferrari GT', 'Ferrari grand touring')],
+      ['M-3', b('Ferrari F40 四十周年', 'Ferrari F40 at 40')],
+      ['N', b('Mille Miglia 百年', 'Mille Miglia centennial')],
+      ['O-1', b('战后运动赛车', 'Postwar sports racing')],
+      ['O-2', b('战后运动旅行车', 'Postwar sports touring')],
+      ['O-3', b('战后豪华旅行车', 'Postwar luxury touring')],
+      ['S', b('意式海滩车', 'La Dolce Vita beach cars')]
+    ],
+    featured: [
+      { codes: ['M-3'], title: b('Ferrari F40 四十周年', 'Ferrari F40 at 40'), note: b('从前身 288 GTO Evoluzione 到 LM 和 GTE 赛车版本。', 'From the 288 GTO Evoluzione precursor to LM and GTE racing variants.') },
+      { codes: ['N'], title: b('Mille Miglia 百年', 'Mille Miglia centennial'), note: b('首次单设意大利千里赛组，并设 1000 Miglia 奖杯。', 'The Italian road race gets its first dedicated class here and a 1000 Miglia Trophy.') },
+      { codes: ['E'], title: b('Harley Earl 与通用设计百年', 'Harley Earl and GM design'), note: b('纪念 1927 年通用汽车成立艺术与色彩部门。', 'A century since GM formed its Art and Colour Section in 1927.') },
+      { codes: ['K-1', 'K-2'], title: b('Delage', 'Delage'), note: b('战前赛车独立成组，纪念 1927 年大奖赛夺冠。', 'A separate racing class marks a century since the 1927 championship.') },
+      { codes: ['K-3'], title: b('Delahaye', 'Delahaye'), note: b('以法国车身制造商为底盘定制的流线造型为看点。', 'French coachbuilders shaped these streamlined bodies around a bare chassis.') },
+      { codes: ['B-1', 'B-2'], title: b('前舱敞开式轿车', 'Open-front town cars'), note: b('司机坐在敞开前舱，后方乘员舱封闭。按年代分为两组。', 'The chauffeur sits in the open ahead of an enclosed passenger cabin. Two classes divide the eras.') },
+      { codes: ['S'], title: b('意式海滩车', 'La Dolce Vita beach cars'), note: b('从基于 Fiat 500 改造的 Jolly 看战后意大利的海滩车。', 'Beach cars of postwar Italy, including the Fiat 500–based Jolly.') }
+    ],
+    classSourceIds: ['official-classes', 'official-entrants', 'official-miglia'],
     modules: [
       {
-        id: 'calendar', icon: '01',
-        title: bilingual('日期与逐日日程', 'Dates and daily schedule'),
-        summary: bilingual('7 项官方 signature event 日期与部分时段已记录；完整逐日计划仍待补。', 'Seven official signature-event ranges and selected hours are recorded; a complete day-by-day plan remains pending.'),
-        status: 'partial',
-        facts: [{
-          text: bilingual('官方日历目前覆盖 8 月 2 日至 15 日的 7 项 signature events；下方按开始日期连续排列。', 'The official calendar currently spans seven signature events from August 2 through 15, shown below in start-date order.'),
-          sourceIds: ['official-calendar'], checkedOn
-        }],
-        needs: [
-          bilingual('各活动完整开放时段、地点与公众准入', 'Complete hours, venues, and public access for each event'),
-          bilingual('同日活动的可执行连续时间表', 'An actionable chronological plan for overlapping events'),
-          bilingual('新增活动与临时变更的持续复核', 'Ongoing checks for added events and schedule changes')
+        id: 'calendar', icon: '01', status: 'partial',
+        title: b('8 月日程', 'August calendar'),
+        summary: b('长途车队 8 月 2 日集结，11 日抵达 Pebble Beach。', 'The Motoring Classic gathers August 2 and arrives at Pebble Beach on August 11.'),
+        facts: [
+          fact('官方日历列有七项主活动和纪念品馆。', 'The official calendar lists seven signature events and the merchandise pavilion.', 'official-calendar')
         ],
-        sourceIds: ['official-calendar', 'official-home', 'official-updates']
+        needs: [b('车队抵达和 RetroAuto 周四开门时间各有两个官方版本。', 'Arrival and RetroAuto’s Thursday opening times differ by source. Forum times are pending.')],
+        sourceIds: ['official-calendar']
       },
       {
-        id: 'tour', icon: '02',
-        title: bilingual('Tour d’Elegance', 'Tour d’Elegance'),
-        summary: bilingual('8 月 12 日基础时段与起终点已确认；2027 路线图仍待发布。', 'The August 12 baseline and start/finish are confirmed; the 2027 route map remains pending.'),
-        status: 'partial',
+        id: 'tickets', icon: '02', status: 'partial',
+        title: b('门票与准入', 'Tickets and admission'),
+        summary: b('周日主展已于 2026 年 11 月 24 日开售。拍卖与论坛单独售票。', 'Sunday ticket sales opened November 24, 2026. The auction and Forum are ticketed separately.'),
         facts: [
-          {
-            text: bilingual('车辆在 7:00 AM 前开始于 Portola Road 集结；9:30 AM 发车，约 12:00 PM 返回。官方注明时间为约数、可能调整。', 'Cars begin lining up on Portola Road before 7:00 AM, depart at 9:30 AM, and return around 12:00 PM. Official times are approximate and subject to change.'),
-            sourceIds: ['official-tour'], checkedOn
-          },
-          {
-            text: bilingual('公众可在若干观看点免费观看；当前页面尚未据此推断具体沿途点位。', 'The public may watch without fee at several points; this guide does not yet infer specific roadside locations.'),
-            sourceIds: ['official-tour'], checkedOn
-          }
+          fact('持普通票的成人可免费携带 12 岁及以下儿童。青年票适用于 13–21 岁。', 'Children aged 12 or under enter free with a general admission adult. Youth tickets cover ages 13–21.', 'official-tickets', 'ticket-youth'),
+          fact('购票后查收电子邮件，可打印或存入手机钱包。入场扫码后须佩戴腕带。主展门票售出不退，可通过票务账户或购票邮件转让。', 'Print the emailed ticket or save it to a mobile wallet. Wear the wristband after scanning. Sales are final. Transfer tickets through the ticket account or email link.', 'official-faq'),
+          fact('五种贵宾票含主展、餐饮及指定停车证，每购 1–4 张配一张停车证。接待区开放前可先凭票进入展场。', 'All five VIP packages include show admission, food and drinks, and one parking pass per one to four tickets. You can enter the show field before hospitality opens.', 'ticket-club', 'ticket-venue', 'ticket-gallery', 'ticket-patio', 'ticket-chairman', 'official-faq')
         ],
-        needs: [
-          bilingual('明确标注 2027 的官方路线图与更新通知', 'An official route map and update notice explicitly marked 2027'),
-          bilingual('经确认的观看点、步行关系与安全边界', 'Verified viewing points, walkability, and safety boundaries'),
-          bilingual('临近活动日再次复核时段与交通安排', 'A near-event recheck of timing and traffic arrangements')
+        needs: [b('论坛预计在 2027 年夏季开票，场次、票价待公布。', 'Forum tickets are expected in summer 2027. Session times and prices are pending.')],
+        sourceIds: ['official-tickets', 'official-faq', 'official-forum-tickets']
+      },
+      {
+        id: 'tour', icon: '01', status: 'partial',
+        title: b('观看巡游', 'Watch the Tour'),
+        summary: b('8 月 12 日周四，Portola Road，09:30 发车。', 'Thursday, August 12 on Portola Road. Cars depart at 09:30.'),
+        facts: [
+          fact('车辆在 07:00 前开始排队，约中午返回。公众可免费观看，现场按路牌停车。', 'Cars start queuing before 07:00 and return around noon. Spectators watch for free. Follow parking signs inside Pebble Beach.', 'official-tour', 'official-directions'),
+          fact('交通与地图页的巡游路线下载仍是 2026 年文件。', 'The Tour map download on the directions page still shows the 2026 route.', 'official-directions')
         ],
+        needs: [b('2027 年路线、沿途观赏点与临时改道。', 'The 2027 route, viewing points and any diversions.')],
         sourceIds: ['official-tour', 'official-directions', 'official-updates']
       },
       {
-        id: 'tickets', icon: '03',
-        title: bilingual('门票、预约与准入', 'Tickets, reservations, and access'),
-        summary: bilingual('开售窗口与部分公众准入已说明；具体票价尚未发布。', 'The sales window and some public-access rules are stated; specific prices remain unpublished.'),
-        status: 'partial',
+        id: 'brands', icon: '02', status: 'partial',
+        title: b('免费展区与试驾', 'Free displays and drives'),
+        summary: b('8 月 12–15 日，Concours Village、RetroAuto 与纪念品馆免费。', 'August 12–15. Concours Village, RetroAuto and the merchandise pavilion are free.'),
         facts: [
-          {
-            text: bilingual('Concours 官方票务页称 2027 门票将在 2026 年末开售，尚未列出价格。', 'The official ticket page says 2027 Concours tickets will become available in late 2026; prices are not listed yet.'),
-            sourceIds: ['official-tickets'], checkedOn
-          },
-          {
-            text: bilingual('Classic Car Forum 面向公众，但需要预先注册，费用因场次而异。', 'The Classic Car Forum is open to the public, but preregistration is required and cost varies.'),
-            sourceIds: ['official-forum'], checkedOn
-          },
-          {
-            text: bilingual('Concours Village、赞助商展示与 Merchandise Pavilion 在 8 月 12–15 日向公众免费开放。', 'Concours Village, sponsor displays, and the Merchandise Pavilion are open to the public at no cost August 12–15.'),
-            sourceIds: ['official-directions'], checkedOn
-          }
+          fact('品牌展区位于 Forest Lake Road 与 Stevenson Drive 交会处，拍卖场对面。试乘试驾和私人接待的资格须向相应品牌确认。', 'The manufacturer displays are opposite the auction site at Forest Lake Road and Stevenson Drive. Check eligibility with each brand for drives and private hospitality.', 'official-village', 'official-directions'),
+          fact('纪念品馆位于游客中心旁。RetroAuto 在 Concours Village 内，周四开馆时间有两种说法。', 'The merchandise pavilion is beside the Visitor Center. RetroAuto is in Concours Village. Its official pages disagree on Thursday opening.', 'official-pavilion', 'official-retroauto', 'official-faq')
         ],
-        needs: [
-          bilingual('各票种基础价格、费用与销售链接', 'Base prices, fees, and sales links for each ticket type'),
-          bilingual('售罄、候补、转让与退款规则', 'Sellout, waitlist, transfer, and refund rules'),
-          bilingual('各活动免费、需票或受邀准入的完整矩阵', 'A complete free, ticketed, and invitation-only access matrix')
-        ],
-        sourceIds: ['official-tickets', 'official-forum', 'official-directions', 'official-updates']
+        needs: [b('2027 年品牌展位、试驾时段和预约条件。官网试驾表仍标为 2026。', 'Brand displays, test drives and booking terms for 2027. The posted drive schedule is still labeled 2026.')],
+        sourceIds: ['official-village', 'official-retroauto', 'official-pavilion', 'official-faq', 'official-home']
       },
       {
-        id: 'parking', icon: '04',
-        title: bilingual('停车、地图与交通管制', 'Parking, maps, and traffic controls'),
-        summary: bilingual('官方文字规则已记录；2027 停车图与真实地理图层仍未收入。', 'Official text guidance is recorded; no 2027 parking diagram or geographic layer is admitted yet.'),
-        status: 'partial',
+        id: 'parking', icon: '03', status: 'partial',
+        title: b('普通与无障碍停车', 'Parking and accessibility'),
+        summary: b('普通票含停车和场内接驳。周日无障碍停车点改在 Bird Rock。', 'General admission includes parking and local shuttles. Sunday accessible parking moves to Bird Rock.'),
         facts: [
-          {
-            text: bilingual('Tour 起终点在 Portola Road；进入 Pebble Beach 后应按指示牌前往附近停车区。', 'The Tour starts and finishes on Portola Road; once inside Pebble Beach, follow directional signage to nearby parking areas.'),
-            sourceIds: ['official-directions'], checkedOn
-          },
-          {
-            text: bilingual('Concours 周日普通票观众应服从现场停车指挥，再乘接驳车前往活动区。', 'On Concours Sunday, General Admission guests should park as directed and use the provided shuttle to the event.'),
-            sourceIds: ['official-directions'], checkedOn
-          },
-          {
-            text: bilingual('无障碍停车：8 月 12–14 日为 Portola Road 附近 Lot 9；8 月 15 日为 Bird Rock，均须按 ADA 指示。', 'ADA parking is listed at Lot 9 off Portola Road on August 12–14 and at Bird Rock on August 15; follow ADA signage.'),
-            sourceIds: ['official-directions'], checkedOn
-          }
+          fact('普通票观众按工作人员引导停车，再乘接驳车抵达 Concours Village。贵宾票停车证代码在活动前 30 天开放。', 'General admission guests park as directed and take a shuttle to Concours Village. VIP digital parking codes become available 30 days before the event.', 'official-directions', 'official-faq'),
+          fact('持政府签发的无障碍停车牌者按 ADA 标识行驶。8 月 12–14 日使用 Portola Road 旁的 Lot 9，15 日使用 17-Mile Drive 的 Bird Rock，提供免费接驳。', 'With a state-issued accessible parking placard, follow ADA signs to Lot 9 off Portola Road on August 12–14 or Bird Rock on 17-Mile Drive on August 15. Accessible shuttles are complimentary.', 'official-directions')
         ],
-        needs: [
-          bilingual('确认下载文件明确标注 2027 后，再收入官方停车示意图', 'Admit an official parking diagram only after its download is explicitly marked 2027'),
-          bilingual('单独建立并人工校准真实地理底图', 'Build and manually calibrate a separate geographic basemap'),
-          bilingual('普通、VIP、无障碍与活动专用停车的完整边界', 'Complete boundaries for General, VIP, ADA, and event-specific parking')
+        needs: [b('官网的汽车周、展区、巡游、普通停车和无障碍接驳五张图仍为 2026 版。', 'The week, village, Tour, general parking and accessible shuttle maps still show the 2026 edition.')],
+        sourceIds: ['official-directions', 'official-faq']
+      },
+      {
+        id: 'commute', icon: '04', status: 'partial',
+        title: b('道路、接驳与网约车', 'Road access, shuttles and rideshare'),
+        summary: b('8 月 12–15 日，17-Mile Drive 限制与活动无关的车辆进入。', 'August 12–15. Restrictions on unrelated traffic apply on 17-Mile Drive.'),
+        facts: [
+          fact('活动访客、居民、俱乐部会员及已有正常通行证者可按规则进入。周日网约车统一在 Concours Village 上下客。', 'Event visitors, residents, club members and regular pass holders retain access. Sunday rideshare pickup and drop-off is at Concours Village.', 'official-directions'),
+          fact('8 月 15 日另有收费接驳车从 Carmel Plaza 的 Ocean 与 Mission 路口出发。主办方列有预售和当日购票方式，但链接仍指向 2026 年。', 'A separate paid shuttle is announced for August 15 from Carmel Plaza at Ocean and Mission. The organizer lists advance and on-site sales, but its booking link still opens the 2026 event.', 'official-directions')
         ],
+        needs: [b('Carmel 往返班次、票价及 2027 年购票链接。', 'Carmel departure and return times, fares and the 2027 booking link.')],
         sourceIds: ['official-directions', 'official-updates']
       },
       {
-        id: 'brands', icon: '05',
-        title: bilingual('品牌 House 与公众体验', 'Brand houses and public experiences'),
-        summary: bilingual('2027 品牌名单、试驾与 hospitality 尚未发布。', 'The 2027 brand lineup, drives, and hospitality programs are not yet published.'),
-        status: 'placeholder', facts: [],
-        needs: [
-          bilingual('明确标注 2027 的官方品牌展示与 Ride & Drive 日程', 'An official 2027 display and Ride & Drive schedule'),
-          bilingual('公众体验与私人 hospitality 分栏', 'Separate public experiences from private hospitality'),
-          bilingual('日期、准入、驾驶资格与停车说明', 'Dates, access, driver eligibility, and parking')
-        ],
-        sourceIds: ['official-calendar', 'official-updates']
-      },
-      {
-        id: 'stay', icon: '06',
-        title: bilingual('住宿与价格快照', 'Stay and price snapshot'),
-        summary: bilingual('没有录入 2027 房价、库存或预订建议。', 'No 2027 room prices, inventory, or booking advice is recorded.'),
-        status: 'placeholder', facts: [],
-        needs: [
-          bilingual('明确入住日期与可取消条件', 'Explicit stay dates and cancellation terms'),
-          bilingual('同一时点、同一口径的价格快照', 'A same-time, like-for-like price snapshot'),
-          bilingual('住宿位置与活动日通勤取舍', 'Location and event-day travel tradeoffs')
-        ],
-        sourceIds: ['official-home', 'official-directions']
-      },
-      {
-        id: 'commute', icon: '07',
-        title: bilingual('通勤、接驳与道路状态', 'Travel, shuttles, and road status'),
-        summary: bilingual('活动周道路准入与周日接驳基线已确认；实时行车时间仍待临近复核。', 'Event-week road access and Sunday shuttle basics are confirmed; live travel times await a near-event check.'),
-        status: 'partial',
+        id: 'stay', icon: '05', status: 'partial',
+        title: b('住宿与团体房源', 'Accommodation and room blocks'),
+        summary: b('主办方协议房覆盖 8 月 12–16 日，至少四晚。', 'Official room blocks require a minimum four-night stay, August 12–16.'),
         facts: [
-          {
-            text: bilingual('8 月 12–15 日，17-Mile Drive 对非 Concours 相关车流关闭；相关活动访客、居民及正常通行证持有人仍可按规则进入。', 'From August 12–15, 17-Mile Drive is closed to non-Concours-related traffic; event visitors, residents, and normal pass holders remain eligible for access under the stated rules.'),
-            sourceIds: ['official-directions'], checkedOn
-          },
-          {
-            text: bilingual('Concours 周日网约车上下客统一引导至 Concours Village。', 'On Concours Sunday, rideshare pickup and drop-off is directed to Concours Village.'),
-            sourceIds: ['official-directions'], checkedOn
-          },
-          {
-            text: bilingual('8 月 15 日可从 Carmel Plaza 乘收费接驳前往 Concours，车票可提前或当天购买。', 'On August 15, a paid shuttle runs from Carmel Plaza to the Concours, with passes sold in advance or on the day.'),
-            sourceIds: ['official-directions'], checkedOn
-          }
+          fact('主办方列出的观众协议酒店为 Monterey Plaza Hotel & Spa 和 Lighthouse Lodge & Cottages。可在住宿页提交询问。', 'The organizer lists spectator blocks at Monterey Plaza Hotel & Spa and Lighthouse Lodge & Cottages. Use the accommodation form for inquiries.', 'official-accommodations'),
+          fact('The Lodge、The Inn at Spanish Bay 和 Casa Palmero 在活动期间留给参赛者、工作人员与赞助商。', 'The Lodge, The Inn at Spanish Bay and Casa Palmero are reserved for entrants, officials and sponsors during the event.', 'official-accommodations')
         ],
-        needs: [
-          bilingual('活动日入口、临时改道与接驳班次', 'Event-day gates, temporary detours, and shuttle frequency'),
-          bilingual('普通时段与活动时段的实测行车时间', 'Measured travel times for normal and event conditions'),
-          bilingual('临行前道路、天气与突发更新复核', 'Pre-departure checks for roads, weather, and urgent updates')
-        ],
-        sourceIds: ['official-directions', 'official-updates']
+        needs: [b('协议价、税费、空房、取消条款及个别酒店的实际入住要求，请向主办方确认。', 'Confirm rates, taxes, availability, cancellation terms and hotel-specific requirements with the organizer.')],
+        sourceIds: ['official-accommodations']
       }
     ],
-    framework: {
-      reusable: [
-        bilingual('双语、深色模式与无障碍交互', 'Bilingual, dark-mode, and accessible interactions'),
-        bilingual('当前优先、历史折叠与连续日期排序', 'Current-first display, folded history, and chronological ordering'),
-        bilingual('官方示意图与真实地图的独立图层', 'Separate official-diagram and geographic-map layers'),
-        bilingual('数据验证、缓存戳与公开元数据检查', 'Data validation, cache tokens, and public-metadata checks')
-      ],
-      reset: [
-        bilingual('活动日期、时段与先后顺序', 'Event dates, hours, and sequence'),
-        bilingual('票价、库存、预约与准入规则', 'Prices, inventory, reservations, and access rules'),
-        bilingual('路线、停车、道路管制与接驳', 'Routes, parking, traffic controls, and shuttles'),
-        bilingual('品牌活动、住宿价格与通勤判断', 'Brand programs, stay prices, and travel judgments')
-      ]
-    },
     sources: [
-      { id: 'official-home', label: bilingual('Pebble Beach Concours 官方首页', 'Pebble Beach Concours official home'), url: 'https://www.pebblebeachconcours.net/', role: 'evidence', checkedOn },
-      { id: 'official-calendar', label: bilingual('官方 Event Calendar', 'Official Event Calendar'), url: 'https://www.pebblebeachconcours.net/event-calendar/', role: 'evidence', checkedOn },
-      { id: 'official-tour', label: bilingual('Tour d’Elegance 官方活动页', 'Official Tour d’Elegance event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-tour-delegance/', role: 'evidence', checkedOn },
-      { id: 'official-tickets', label: bilingual('官方 Tickets 页面', 'Official Tickets page'), url: 'https://www.pebblebeachconcours.net/plan-your-visit/tickets/', role: 'evidence', checkedOn },
-      { id: 'official-forum', label: bilingual('Classic Car Forum 官方活动页', 'Official Classic Car Forum event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-classic-car-forum/', role: 'evidence', checkedOn },
-      { id: 'official-directions', label: bilingual('官方 Directions、Parking 与 Maps', 'Official directions, parking, and maps'), url: 'https://www.pebblebeachconcours.net/plan-your-visit/directions-parking-event-maps/', role: 'evidence', checkedOn },
-      { id: 'official-updates', label: bilingual('官方 Updates（后续监测）', 'Official Updates (future watchpoint)'), url: 'https://www.pebblebeachconcours.net/updates/', role: 'watchpoint', checkedOn },
-      { id: 'official-motoring-event', label: bilingual('Motoring Classic 官方公开活动页', 'Official Motoring Classic public event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-motoring-classic/', role: 'evidence', checkedOn, watchlist: false },
-      { id: 'official-motoring-info', label: bilingual('Motoring Classic 官方行程信息', 'Official Motoring Classic schedule'), url: 'https://www.pebblebeachconcours.net/participants/pebble-beach-motoring-classic-information/', role: 'evidence', checkedOn, watchlist: false },
-      { id: 'official-auctions', label: bilingual('Pebble Beach Auctions 官方活动页', 'Official Pebble Beach Auctions event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-auctions-presented-by-gooding-company-2/', role: 'evidence', checkedOn, watchlist: false },
-      { id: 'official-retroauto', label: bilingual('RetroAuto 官方活动页', 'Official RetroAuto event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-retroauto/', role: 'evidence', checkedOn, watchlist: false },
-      { id: 'official-village', label: bilingual('Concours Village 官方活动页', 'Official Concours Village event page'), url: 'https://www.pebblebeachconcours.net/event/concours-village/', role: 'evidence', checkedOn, watchlist: false },
-      { id: 'official-concours', label: bilingual('Concours d’Elegance 官方活动页', 'Official Concours d’Elegance event page'), url: 'https://www.pebblebeachconcours.net/event/pebble-beach-concours-delegance/', role: 'evidence', checkedOn, watchlist: false }
+      source('official-home', 'Concours 首页', 'Concours home', '/'),
+      source('official-calendar', '官方活动日历', 'Event calendar', 'event-calendar/', true),
+      source('official-tickets', '主展购票', 'Concours tickets', 'plan-your-visit/tickets/', true),
+      source('official-classes', '特色组别', 'Featured classes', 'cars/2027-featured-classes/', true),
+      source('official-entrants', '参赛组别目录', 'Entrant class list', 'participants/entrants/'),
+      source('official-miglia', '千里赛百年公告', 'Mille Miglia announcement', 'media-press/pebble-beach-concours-delegance-collaborates-with-1000-miglia-to-celebrate-historic-100-year-milestone/'),
+      source('official-faq', '常见问题', 'Visitor FAQ', 'plan-your-visit/faqs/', true),
+      source('official-directions', '交通与地图', 'Parking and maps', 'plan-your-visit/directions-parking-event-maps/', true),
+      source('official-accommodations', '住宿询问', 'Accommodation requests', 'plan-your-visit/accommodations/', true),
+      source('official-updates', '临时公告', 'Event alerts', 'updates/', true, 'watchpoint'),
+      source('official-motoring-event', '公开日程', 'Public schedule', 'event/pebble-beach-motoring-classic/'),
+      source('official-motoring-info', '参赛者日程', 'Participant schedule', 'participants/pebble-beach-motoring-classic-information/'),
+      source('official-auctions', '拍卖日程', 'Auction schedule', 'event/pebble-beach-auctions-presented-by-gooding-company-2/'),
+      source('gooding-auctions', 'Gooding Christie’s 2027', 'Gooding Christie’s 2027', 'https://www.goodingco.com/auction/pebble-beach-auctions-2027'),
+      source('official-tour', '巡游日程', 'Tour schedule', 'event/pebble-beach-tour-delegance/'),
+      source('official-retroauto', 'RetroAuto', 'RetroAuto', 'event/pebble-beach-retroauto/'),
+      source('official-forum', '论坛日程', 'Forum schedule', 'event/pebble-beach-classic-car-forum/'),
+      source('official-forum-tickets', '论坛票务', 'Forum tickets', 'events/pebble-beach-classic-car-forum/'),
+      source('official-village', 'Concours Village', 'Concours Village', 'event/concours-village/'),
+      source('official-pavilion', '纪念品馆', 'Merchandise pavilion', 'event/pebble-beach-concours-merchandise-pavilion/'),
+      source('official-concours', '主展日程', 'Sunday schedule', 'event/pebble-beach-concours-delegance/'),
+      source('pebble-resort', '举办地', 'Host resort', 'https://www.pebblebeach.com/events/concours-delegance/'),
+      source('ticket-general', '普通票', 'General admission', 'plan-your-visit/tickets/general-admission-tickets/'),
+      source('ticket-youth', '青年票公告', 'Youth ticket announcement', 'events/pebble-beach-concours-delegance-announces-new-youth-tickets/'),
+      source('ticket-club', 'Club d’Elegance', 'Club d’Elegance', 'plan-your-visit/tickets/club-delegance-tickets/'),
+      source('ticket-venue', 'The Venue', 'The Venue', 'plan-your-visit/tickets/venue-above-the-concept-lawn-tickets/'),
+      source('ticket-gallery', 'Concours Gallery', 'Concours Gallery', 'plan-your-visit/tickets/concours-gallery-at-the-gallery-cafe-tickets/'),
+      source('ticket-patio', 'Patron’s Patio', 'Patron’s Patio', 'plan-your-visit/tickets/patrons-patio-tickets/'),
+      source('ticket-chairman', 'Chairman’s Hospitality', 'Chairman’s Hospitality', 'plan-your-visit/tickets/chairmans-hospitality-at-the-lodge-tickets/')
     ]
   };
 })();
