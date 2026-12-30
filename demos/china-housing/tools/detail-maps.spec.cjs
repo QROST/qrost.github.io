@@ -150,15 +150,18 @@ for (const lang of ['zh', 'en']) {
     await page.keyboard.press('Tab'); // Policy tab
     await page.keyboard.press('Tab'); // Scrollable content
     await expect(content).toBeFocused();
-    // Visit both visible CHAP sources before wrapping. Neither hidden pane
-    // should capture focus on the way back through the dialog.
+    // The census citation precedes both CHAP links. All three must be
+    // keyboard-reachable in both directions without visiting hidden panes.
+    const census = content.locator('#lm-facts [data-population] a');
+    await expect(census).toHaveCount(1);
+    await expect(census).toHaveText(/2020/);
     const refs = page.locator('#lm-air a');
     await expect(refs).toHaveCount(2);
-    for (const ref of [refs.first(), refs.last(), modalCompare]) {
+    for (const ref of [census, refs.first(), refs.last(), modalCompare]) {
       await page.keyboard.press('Tab');
       await expect(ref).toBeFocused();
     }
-    for (const ref of [refs.last(), refs.first(), content]) {
+    for (const ref of [refs.last(), refs.first(), census, content]) {
       await page.keyboard.press('Shift+Tab');
       await expect(ref).toBeFocused();
     }
