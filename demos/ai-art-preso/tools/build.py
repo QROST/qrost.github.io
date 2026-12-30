@@ -223,12 +223,18 @@ def validate() -> list[str]:
     if video_total > 24 * 1024 * 1024:
         errors.append("bundled videos exceed 24 MiB")
 
+    # The portable deck carries the same touch icon as the site, even when offline.
+    touch_icon = DEMO_DIR / "assets" / "apple-touch-icon.png"
+    if (touch_icon.is_symlink() or not touch_icon.is_file()
+            or touch_icon.read_bytes() != (REPO_ROOT / "apple-touch-icon.png").read_bytes()):
+        errors.append("offline touch icon must match the shared CuriousArc icon")
+
     works_total = detail_total = 0
     for path in (DEMO_DIR / "assets").rglob("*"):
         if not path.is_file():
             continue
         ext = path.suffix.lower()
-        if ext in FORBIDDEN_IMAGE_EXTS and path not in BUNDLED_VIDEO:
+        if ext in FORBIDDEN_IMAGE_EXTS and path != touch_icon and path not in BUNDLED_VIDEO:
             errors.append(f"unexpected binary asset in assets/: {path.relative_to(REPO_ROOT)}")
         elif ext == ".webp":
             size = path.stat().st_size

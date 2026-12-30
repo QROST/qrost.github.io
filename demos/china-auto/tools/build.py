@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets" / "data"
 HTML = ROOT / "index.html"
-TOKEN_RE = re.compile(r"(\?v=)[^\"'\s>]+")
+# The site's shared icons carry their own file hashes. Stamp only this demo's assets.
+TOKEN_RE = re.compile(r"""((?:href|src)=["']assets/[^"'\s?]+\?v=)[^"'\s>]+""")
 VERSION_RE = re.compile(r"(window\.CHINA_AUTO_DATA_VERSION\s*=\s*')([^']*)(')")
 
 

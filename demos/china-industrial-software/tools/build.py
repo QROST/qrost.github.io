@@ -19,7 +19,8 @@ HTML = ROOT / "index.html"
 CATALOG_LOADER = ROOT / "assets" / "js" / "catalog-loader.js"
 MIGRATION = ROOT / "tools" / "migrate_breakthrough_contract.py"
 
-TOKEN_RE = re.compile(r"(\?v=)[^\"'\s>]+")
+# The site's shared icons carry their own file hashes. Stamp only this demo's assets.
+TOKEN_RE = re.compile(r"""((?:href|src)=["']assets/[^"'\s?]+\?v=)[^"'\s>]+""")
 DATA_VERSION_RE = re.compile(r"(const DATA_VERSION\s*=\s*')([^']*)(')")
 
 # Map agent output filenames → category bundle keys
