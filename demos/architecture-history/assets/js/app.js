@@ -148,7 +148,7 @@
       parts.push(entity.birth?.earliest);
     }
     if (entity.entity_type === 'work') {
-      parts.push(entity.reading?.year, entity.opened, entity.dates?.completion?.earliest);
+      parts.push(...(entity.readingYears || []), entity.opened, entity.dates?.completion?.earliest);
       const place = state.entitiesById[entity.place_id];
       if (place) parts.push(place.name_zh, place.name_en, place.country_code);
       (entity.credits || []).forEach(function (credit) {
@@ -343,7 +343,7 @@
       const pieces = [];
       if (entity.reading) {
         pieces.push(i18n.pick(entity.reading.cityZh, entity.reading.cityEn));
-        if (entity.reading.year) pieces.push(entity.reading.year);
+        if (entity.readingYears?.length) pieces.push(entity.readingYears.join(' / '));
       }
       if (entity.opened) pieces.push(i18n.t('guideOpened', { year: entity.opened }));
       if (place && !entity.reading) pieces.push(i18n.name(place));
@@ -1000,10 +1000,8 @@
       content = '<button class="guide-jump" type="button" data-guide-person="' + escapeHtml(entity.id) +
         '">' + escapeHtml(i18n.t('guideJump')) + ' ↗</button>';
     } else if (reading) {
-      const years = new Set([reading.year]);
-      for (const phase of Object.values(reading.phases || {})) years.add(phase.year);
       const note = [i18n.pick(reading.cityZh, reading.cityEn),
-        [...years].filter(Boolean).sort((a, b) => a - b).join(' / ')].filter(Boolean).join(' · ');
+        entity.readingYears?.join(' / ')].filter(Boolean).join(' · ');
       content = '<p>' + escapeHtml(note) + '</p>';
     }
     if (entity.correction) {
@@ -1045,13 +1043,16 @@
         professional_collaborator: 'guidePartnerNote',
       })[relation.relation_type] || 'guideStudyNote');
     return '<p class="detail-eyebrow">' + escapeHtml(i18n.t('relationDetail')) +
-      ' · ' + escapeHtml(i18n.t('candidate')) + '</p><h2 id="detail-title">' +
+      ' · ' + escapeHtml(i18n.t(relation.group === 'reading' ? 'guideIndex' : 'candidate')) +
+      '</p><h2 id="detail-title">' +
       escapeHtml(label) + '</h2><div class="guide-source-pair">' +
       '<button type="button" data-open-entity="' + escapeHtml(from.id) + '">' +
       escapeHtml(i18n.name(from)) + '</button>' + (relation.undirected ? ' × ' : ' → ') +
       '<button type="button" data-open-entity="' + escapeHtml(to.id) + '">' +
       escapeHtml(i18n.name(to)) + '</button></div>' +
-      '<p>' + escapeHtml(note) + '</p>' + sourceLink(relation.source);
+      '<p>' + escapeHtml(note) + '</p><div class="guide-sources">' +
+      [relation.source, ...(relation.moreRefs || []).map(key => window.ARCH_READING.sources[key])]
+        .map(sourceLink).join(' ') + '</div>';
   }
 
   function creditsHtml(work) {

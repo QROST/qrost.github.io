@@ -542,14 +542,16 @@
 
   function name(entity) {
     const translated = entity && (entity.readingProfile || entity.reading);
-    return pick(entity?.name_zh || translated?.zh, entity?.name_en || translated?.en);
+    // Keep the featured name consistent across search, credits and the drawer.
+    // The original labels stay available in the search index and source record.
+    return pick(translated?.zh || entity?.name_zh, translated?.en || entity?.name_en);
   }
 
   function secondaryName(entity) {
     if (!entity) return '';
     const primary = name(entity);
     const translated = entity.readingProfile || entity.reading;
-    const alternate = language === 'zh' ? entity.name_en || translated?.en : entity.name_zh || translated?.zh;
+    const alternate = language === 'zh' ? translated?.en || entity.name_en : translated?.zh || entity.name_zh;
     return alternate && alternate !== primary ? alternate : '';
   }
 

@@ -68,8 +68,8 @@
       zh: "建筑谱系",
     },
     cardArchitectureDesc: {
-      en: "Explore 23,180 works and 11,478 people. Trace 3,518 relationship records back to their sources.",
-      zh: "检索 23,180 件作品和 11,478 位人物，追溯 3,518 条人物关系的出处。",
+      en: "Explore 23,216 works and 11,502 people. Trace 3,636 relationship records back to their sources.",
+      zh: "检索 23,216 件作品和 11,502 位人物，追溯 3,636 条人物关系的出处。",
     },
     cardHousingTitle: {
       en: "Housing in China",

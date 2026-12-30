@@ -30,12 +30,13 @@ window.ARCH_READING = (function () {
   function institution(qid) {
     works.at(-1).institution = 'work-wd-q' + qid;
   }
-  function link(ref, from, type, to, zh, en) {
-    relations.push({ ref, from_id: people[from].id, to_id: people[to].id, type, zh, en });
+  function link(ref, from, type, to, zh, en, ...moreRefs) {
+    relations.push({ ref, from_id: people[from].id, to_id: people[to].id, type, zh, en, moreRefs });
   }
   const east = 'east_asia', south = 'south_asia', eu = 'europe', us = 'north_america';
   const latin = 'latin_america_caribbean', africa = 'africa';
 
+  person('zongjiang', null, '莫宗江', 'Mo Zongjiang');
   person('liu', 132988850, '刘家琨', 'Liu Jiakun', '劉家琨 Jiakun Liu 家琨建筑 Jiakun Architects');
   person('tang', null, '汤桦', 'Tang Hua', '湯樺 Hua Tang');
   person('wang', 336620, '王澍', 'Wang Shu', 'Shu Wang 业余建筑工作室 Amateur Architecture Studio');
@@ -120,7 +121,10 @@ window.ARCH_READING = (function () {
   source('monument', '清华大学美术学院', 'Academy of Arts & Design, Tsinghua', 'https://www.ad.tsinghua.edu.cn/info/1061/30297.htm');
   source('cctv', 'OMA · 央视总部', 'OMA · CCTV', 'https://www.oma.com/projects/cctv-headquarters');
 
-  work(536955, 'monument', null, east, '人民英雄纪念碑设计方案', 'Monument to the People’s Heroes · Design', '北京', 'Beijing', 'liang', 'lin');
+  work(536955, 'monument', 1958, east, '人民英雄纪念碑', 'Monument to the People’s Heroes', '北京', 'Beijing', 'liang', 'lin', 'zongjiang');
+  phase('liang', '参与方案设计 · 建筑设计组组长', 'Design proposal · head of the architectural design team', 'moDesign');
+  phase('lin', '参与方案设计 · 纪念碑于 1958 年建成', 'Design proposal · monument completed in 1958', 'moHero');
+  phase('zongjiang', '建筑设计组副组长', 'Deputy head of the architectural design team', 'moDesign');
   link('monument', 'lin', 'project', 'liang', '纪念碑以两人的方案为主，也采纳了其他设计意见。', 'Their joint proposal formed the basis of the monument, alongside other proposals.');
   link('penn', 'cret', 'teacher', 'lin', '林徽因于 1924 年赴宾夕法尼亚大学，随克雷特学习。', 'Lin came to Penn in 1924 to study under Cret.');
   link('penn', 'cret', 'teacher', 'liang', '宾大将梁思成和林徽因列为跟随克雷特学习的同辈学生。', 'Penn identifies Liang and Lin among Cret’s students.');
@@ -613,7 +617,9 @@ window.ARCH_READING = (function () {
   link('kwan', 'kwan', 'office', 'zhubin', '朱彬在关颂声创办的天津基泰工程司担任建筑工程师，成为事务所合伙人。', 'Zhu joined the Tianjin practice founded by Guan as an architect and became a partner.');
   link('jitai', 'kwan', 'office', 'yang', '1927 年，杨廷宝加入关颂声创办的基泰工程司，承担主要设计工作。', 'Yang joined Guan’s practice in 1927 and took a leading role in architectural design.');
   source('chungshan', '阳明山中山楼 · 建筑沿革', 'Chung-Shan Hall · Building history', 'https://chungshanhall.ntl.edu.tw/cht/index.php?code=list&ids=101');
-  work('chung-shan', 'chungshan', 1966, east, '阳明山中山楼', 'Chung-Shan Hall · Yangmingshan', '台北', 'Taipei', 'xiu');
+  work('chung-shan', 'chungshan', 1966, east, '阳明山中山楼', 'Chung-Shan Hall · Yangmingshan', '台北', 'Taipei', 'xiu', 'fu');
+  phase('xiu', '建筑设计与监造', 'Architectural design and construction supervision');
+  phase('fu', '工程师 · 负责无柱会堂等结构计算', 'Engineer · structural calculations including the column-free hall', 'fuStr');
   source('yuyi', 'ArchDaily · 于漪教育教学思想研究中心', 'ArchDaily · Research Centre for Yu Yi Educational Thought', 'https://www.archdaily.com/1027710/research-centre-for-yu-yi-educational-thought-tm-studio');
   source('dishui', 'ArchDaily · 滴水湖一号码头', 'ArchDaily · Pier One Dishui Lake', 'https://www.archdaily.com/1032816/pier-one-dishui-lake-tm-studio');
   work('yuyi', 'yuyi', 2024, east, '于漪教育教学思想研究中心', 'Research Centre for Yu Yi Educational Thought', '上海', 'Shanghai', 'tongming');
@@ -787,7 +793,7 @@ window.ARCH_READING = (function () {
   // Professional training and partnerships in Dhaka and Sri Lanka.
   person('tabassum', 27451427, '玛丽娜·塔巴苏姆', 'Marina Tabassum', '玛丽娜·塔巴瑟姆 MTA URBANA');
   person('chowdhury', 6374223, '卡谢夫·马布布·乔杜里', 'Kashef Mahboob Chowdhury', 'Kashef Chowdhury URBANA');
-  person('shaha', null, '乌塔姆·库马尔·沙哈', 'Uttam Kumar Shaha', 'Nandan Architects');
+  person('shaha', null, '乌塔姆·库马尔·沙哈', 'Uttam Kumar Saha', 'Uttam Kumar Shaha Nandan Architects');
   person('lari', 8049815, '亚丝明·拉里', 'Yasmeen Lari', '雅斯敏·拉里');
   person('bawa', 3610582, '杰弗里·巴瓦', 'Geoffrey Bawa', '杰弗里·包瓦 乔佛瑞·包瓦');
   person('plesner', 2902277, '乌尔里克·普莱斯纳', 'Ulrik Plesner');
@@ -805,7 +811,7 @@ window.ARCH_READING = (function () {
   source('bawaSpace', '杰弗里·巴瓦基金会 · 巴瓦空间', 'Geoffrey Bawa Trust · The Bawa Space', 'https://geoffreybawa.com/bawa-space');
   source('lankaParliament', '斯里兰卡议会 · 议会建筑群', 'Parliament of Sri Lanka · The Parliamentary Complex',
     'https://www.parliament.lk/files/pdf/cpc/nb_20120908.pdf#page=2');
-  link('tabassumYale', 'shaha', 'mentor', 'tabassum', '塔巴苏姆在 Nandan Architects 接受沙哈的建筑实践指导，随后与乔杜里创办 URBANA。', 'Shaha trained Tabassum in architectural practice at Nandan Architects before she co-founded URBANA with Chowdhury.');
+  link('tabassumYale', 'shaha', 'mentor', 'tabassum', '塔巴苏姆在 Nandan Architects 接受沙哈的建筑实践指导，随后与乔杜里创办 URBANA。', 'Saha trained Tabassum in architectural practice at Nandan Architects before she co-founded URBANA with Chowdhury.');
   link('tabassumYale', 'tabassum', 'founders', 'chowdhury', '塔巴苏姆与乔杜里共同创办 URBANA，1997 年赢得达卡独立纪念塔及博物馆竞赛。', 'Tabassum and Chowdhury co-founded URBANA. In 1997 they won the Dhaka Independence Monument and Museum competition.');
   link('polontalawa', 'bawa', 'project', 'plesner', '普莱斯纳提议把庄园住宅移到巨石间。巴瓦与他一同勘察现场，用木棍和绳子放样。', 'Plesner proposed moving the plantation house into a field of boulders. He and Bawa surveyed the site and laid out the plan with sticks and string.');
   work('friendship-gaibandha', 'friendship', 2011, south, '盖班达友谊中心', 'Friendship Centre', '盖班达', 'Gaibandha', 'chowdhury');
@@ -974,7 +980,6 @@ window.ARCH_READING = (function () {
   // a student contribution. The project does not imply personal supervision.
   person('kaiji', 11067059, '张开济', 'Zhang Kaiji', '張開濟');
   person('jinqiu', 9085791, '张锦秋', 'Zhang Jinqiu', '張錦秋');
-  person('zongjiang', null, '莫宗江', 'Mo Zongjiang');
   source('kaijiSeu', '东南大学 · 张开济访谈', 'Southeast University · Interview with Zhang Kaiji',
     'https://news.seu.edu.cn/2010/0525/c5524a53996/page.htm');
   source('kaijiSquare', '光明网 · 张开济谈观礼台与博物馆', 'Guangming · Zhang Kaiji on Tiananmen Square',
@@ -1083,6 +1088,715 @@ window.ARCH_READING = (function () {
   phase('jianmin', '2017 年主持建筑设计', 'Architectural design lead · 2017');
   work('shenzhen-tcm-guangming', 'mengSzu', 2017, east, '深圳市中医院光明院区', 'Shenzhen Traditional Chinese Medicine Hospital · Guangming Campus', '深圳', 'Shenzhen', 'jianmin');
   phase('jianmin', '2017 年主持规划与建筑设计', 'Planning and architectural design lead · 2017');
+
+  // Project roles, collaborations and teaching records.
+  person('gandelsonas', 20986594, '马里奥·甘德尔索纳斯', 'Mario Gandelsonas', 'Agrest and Gandelsonas');
+  person('fpo', null, '费尔南多·佩雷斯·奥亚尔孙', 'Fernando Pérez Oyarzún', 'Fernando Perez Oyarzun');
+  person('scully', 6135502, '文森特·斯卡利', 'Vincent Scully', 'Vincent Joseph Scully 文森特·史考利');
+  person('artigas', 1791191, '若昂·巴蒂斯塔·维拉诺瓦·阿蒂加斯', 'João Batista Vilanova Artigas', 'Vilanova Artigas Villanova Artigas');
+  person('hilberseimer', 62598, '路德维希·希尔伯斯埃默', 'Ludwig Hilberseimer');
+  person('mcharg', 3089963, '伊恩·麦克哈格', 'Ian McHarg', 'Ian L. McHarg 麦克哈格 英·瑪哈');
+  person('zumthor', 123179, '彼得·卒姆托', 'Peter Zumthor', '彼得·祖姆托');
+  person('wangDH', 30110196, '王大闳', 'Wang Da-hong', '王大閎 Wang Dahong 大洪建筑师事务所');
+  person('jinShi', null, '金石开', 'Jin Shikai', '金石開');
+  person('anZy', null, 'Zhongyu An', 'Zhongyu An', 'An Zhongyu 同济大学 Tongji University');
+  person('bu', null, '卜骁骏', 'Xiaojun Bu', '卜驍駿 Bu Xiaojun 时境建筑 Atelier Alter');
+  person('zhaoYang', null, '赵扬', 'Zhao Yang', '趙揚 Yang Zhao ZhaoYang Architects');
+  person('luYanzhi', 10918370, '吕彦直', 'Lü Yanzhi', '呂彥直 Lu Yanzhi');
+  person('daoZeng', null, '李道增', 'Li Daozeng', 'Daozeng Li');
+  person('mengZz', null, '孟兆祯', 'Meng Zhaozhen', '孟兆禎');
+  person('luoXw', null, '罗小未', 'Luo Xiaowei', '羅小未');
+  person('zhangM', null, '章明', 'Zhang Ming', '同济 原作设计工作室 Original Design Studio');
+  person('zhangZi', null, '张姿', 'Zhang Zi', '張姿 原作设计工作室');
+  person('bertin', null, '柏庭卫', 'Vito Bertin', '柏庭衛');
+  person('zhangBo', 11067739, '张镈', 'Zhang Bo', '張鎛');
+  person('huangYq', null, '黄远强', 'Huang Yuanqiang', '黃遠強');
+  person('qiK', 7267585, '齐康', 'Qi Kang', '齊康 Kang Qi');
+  person('eero', 167073, '埃罗·沙里宁', 'Eero Saarinen', '埃罗·萨里宁 埃羅·沙里寧');
+  person('xuYL', null, '许以立', 'Xu Yili', '許以立');
+  person('caoBin', null, '曹斌', 'Cao Bin');
+  person('zhongDK', null, '仲德崑', 'Zhong Dekun', '仲德昆');
+  person('zhangJY', null, '张继元', 'Yingfan Zhang', 'Zhang Jiyuan 张继元 时境建筑 Atelier Alter');
+  person('huZ', null, '胡铮', 'Hu Zheng', 'Hu Zheng 境象建筑 CCDI');
+  person('chenSM', null, '陈世民', 'Chen Shimin', '陳世民');
+
+  source('agOffice', '阿格雷斯特与甘德尔索纳斯事务所 · 沿革', 'Agrest and Gandelsonas · Practice',
+    'https://ag-architects.com/Information');
+  source('agMelrose', '纽约市立大学雷曼学院 · 梅尔罗斯社区中心', 'CUNY Lehman College · Melrose Community Center',
+    'https://www.lehman.edu/public-art-bronx/architecture/architects/AgrestGandelsonas.php');
+  source('agPark', '得梅因艺术中心 · 帕帕约翰雕塑公园', 'Des Moines Art Center · Pappajohn Sculpture Park',
+    'https://desmoinesartcenter.org/visit/pappajohn-sculpture-park/');
+  source('agRdg', 'RDG · 公园项目与完成时间', 'RDG · Park collaboration and completion',
+    'https://rdgusa.com/work/project/john-and-mary-pappajohn-sculpture-park');
+  source('chowdhuryOffice', '瑞士建筑奖 · 乔杜里履历', 'Swiss Architectural Award · Kashef Chowdhury',
+    'https://swissarchitecturalaward.com/en/editions/2019-2020/candidates/profiles/kashef-mahboob-chowdhury-urbana/');
+  source('saha1057', '阿迦汗文化信托 · 世界文学中心', 'Aga Khan Trust for Culture · Bishwa Shahitya Kendra',
+    'https://www.archnet.org/sites/1057');
+  source('saha909', '阿迦汗文化信托 · 库尔纳 SOS 社区中心', 'Aga Khan Trust for Culture · SOS Social Center Khulna',
+    'https://www.archnet.org/sites/909');
+  source('saha1428', '阿迦汗文化信托 · 迪普希卡小学与职业培训中心', 'Aga Khan Trust for Culture · Deep Shikha Primary School and Vocational Center',
+    'https://www.archnet.org/sites/1428');
+  source('saha1430', '阿迦汗文化信托 · 拉赫曼住宅', 'Aga Khan Trust for Culture · Rahman Residence',
+    'https://www.archnet.org/sites/1430');
+  source('saha1429', '阿迦汗文化信托 · 沙哈住宅露台', 'Aga Khan Trust for Culture · Saha House Terrace',
+    'https://www.archnet.org/sites/1429');
+  source('kereInterview', 'PIN–UP · 凯雷访谈', 'PIN–UP · Francis Kéré interview',
+    'https://archive.pinupmagazine.org/articles/interview-2020-architect-francis-kere');
+  source('aravenaSpeech', '阿拉维纳 · 普利兹克建筑奖致辞', 'Alejandro Aravena · Pritzker Prize speech',
+    'https://www.archdaily.com/786226/alejandro-aravenas-pritzker-prize-acceptance-speech');
+  source('mayaGehry', '纽约客 · 林璎访谈', 'The New Yorker · Maya Lin',
+    'https://www.newyorker.com/magazine/2002/07/08/maya-lin-the-reluctant-memorialist');
+  source('scullyYale', '耶鲁大学 · 林璎谈斯卡利', 'Yale University · Maya Lin on Vincent Scully',
+    'https://news.yale.edu/2018/01/22/former-students-and-colleagues-gather-honor-late-vincent-scully');
+  source('artigasPrize', '普利兹克建筑奖 · 达·罗查评传', 'Pritzker Prize · Francesco Dal Co on Mendes da Rocha',
+    'https://www.pritzkerprize.com/sites/default/files/file_fields/field_files_inline/2006_essay_0.pdf#page=1');
+  source('chibaProfile', '窗研究所 · 千叶学', 'Window Research Institute · Manabu Chiba',
+    'https://madogaku.madoken.jp/en/profile/353/');
+  source('yoshidaPrague', '查理大学 · 吉田铁郎研究', 'Charles University · Study of Tetsuro Yoshida',
+    'https://dspace.cuni.cz/bitstream/handle/20.500.11956/103447/140065883.pdf?isAllowed=y&sequence=1#page=62');
+  source('lariCorb', 'PIN–UP · 亚丝明·拉里访谈', 'PIN–UP · Yasmeen Lari',
+    'https://www.pinupmagazine.org/articles/pinup-40-yasmeen-lari-interview');
+  source('lariFathy', 'Glass · 亚丝明·拉里访谈', 'Glass · Yasmeen Lari',
+    'https://theglassmagazine.com/interview-yasmeen-lari-pakistans-first-female-architect/');
+  source('renfroOffice', 'Hotbook · 伦弗罗访谈', 'Hotbook · Charles Renfro',
+    'https://hotbook.us/diller-scofidio-renfro-architecture-interview/');
+  source('cornerRogers', '宾夕法尼亚大学 · 詹姆斯·科纳履历', 'Penn Today · James Corner',
+    'https://penntoday.upenn.edu/news/james-corner-named-chair-landscape-university-pennsylvania');
+  source('cornerMcHarg', 'Metropolis · 詹姆斯·科纳访谈', 'Metropolis · James Corner',
+    'https://metropolismag.com/projects/the-long-view-james-corner-landscape-postindustrial-potential/');
+  source('oudolfCorner', 'Icon · 皮特·奥多夫访谈', 'Icon · Piet Oudolf',
+    'https://www.iconeye.com/architecture/piet-oudolf');
+  source('oudolfZumthor', '蛇形画廊 · 2011 年展亭', 'Serpentine · 2011 Pavilion',
+    'https://www.serpentinegalleries.org/whats-on/serpentine-gallery-pavilion-2011-peter-zumthor/');
+  source('dillerTalk', 'The Grand Tourist · 伊丽莎白·迪勒访谈', 'The Grand Tourist · Elizabeth Diller',
+    'https://thegrandtourist.net/elizabeth-diller-pushing-the-creative-boundaries-in-architecture/');
+  source('mchargWood', '文化景观基金会 · 林地新城', 'The Cultural Landscape Foundation · The Woodlands',
+    'https://www.tclf.org/woodlands-tx');
+  source('santiagoMed', 'ARQ · 智利天主教大学医学院', 'ARQ · Escuela de Medicina, Pontificia Universidad Católica de Chile',
+    'https://www.scielo.cl/scielo.php?lng=en&nrm=iso&pid=S0717-69962005005900007&script=sci_arttext&tlng=es');
+  source('scullyWood', '康涅狄格州历史保护审查委员会 · 斯卡利自宅', 'Connecticut State Historic Preservation Office · Scully House',
+    'https://portal.ct.gov/-/media/decd/historic-preservation/06_about_shpo/state-review-board/2025-meetings/september-12/srb-draft--minutes_061325.pdf?rev=31fd781cbf204fa7b57e3ae91cc33baa#page=4');
+  source('tangR', '有方 · 两塘书院暨金石博物馆', 'Archiposition · Riverside Academy and Epigraphy Museum',
+    'https://www.archiposition.com/items/20180525114104');
+  source('tangFirm', '汤桦建筑设计 · 两塘书院', 'Tanghua Architects · Riverside Academy',
+    'https://tanghuaarchitects.com/en/project/riverside-academy-epigraphy-museum/');
+  source('tangShekou', '汤桦建筑设计 · 蛇口文体公园', 'Tanghua Architects · Shekou Culture and Sports Park',
+    'https://tanghuaarchitects.com/en/project/蛇口文体公园/');
+  source('ntuChem', '台湾大学 · 化学工程馆', 'National Taiwan University · Chemical Engineering Building',
+    'https://ga.ntu.edu.tw/main_ch/docDetail/2623/2585/44553/260929');
+  source('ntuChemPaper', '新北市立淡水古迹博物馆 · 建筑图纸', 'Tamsui Historical Museum · Architectural drawings',
+    'https://www.tshs.ntpc.gov.tw/files/file_pool/1/0N305329571153596212/%EF%BC%88%E5%96%AE%E9%A0%81-%E9%9B%BB%E5%AD%90%E6%9B%B8%E7%89%88%E6%9C%AC%EF%BC%89%E5%8D%9A%E7%89%A9%E6%B7%A1%E6%B0%B4vol.015-1031.pdf#page=77');
+  source('sysMemorial', '国父纪念馆 · 建设记录', 'National Dr. Sun Yat-sen Memorial Hall · Construction',
+    'https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202301/f73a9dac-c980-4b3e-90b7-d0ffb2d1cbe8.pdf#page=2');
+  source('panSYS', '欣传媒 · 王大闳与潘有光', 'Xinmedia · Wang Da-hong and Pan Youguang',
+    'https://www.xinmedia.com/article/132522');
+  source('fuGirl', '台北市政府 · 中山女高', 'Taipei City · Zhongshan Girls High School',
+    'https://www-ws.gov.taipei/001/Upload/686/relfile/10173/8947426/87674e69-0b3b-4169-a936-43cdf55bdac0.pdf#page=1');
+  source('fuStr', '中山楼 · 设计与结构', 'Chungshan Hall · Design and engineering',
+    'https://www.architw.org.tw/ftp/magazine/mag86/P0886.pdf#page=4');
+  source('moDesign', '清华大学校史馆 · 人民英雄纪念碑设计组', 'Tsinghua University Archives · Monument design team',
+    'https://xsg.tsinghua.edu.cn/info/1003/1356.htm');
+  source('moHero', '清华大学美术学院 · 人民英雄纪念碑建设历程', 'Tsinghua Academy of Arts and Design · Monument to the People’s Heroes',
+    'https://www.ad.tsinghua.edu.cn/info/1061/7003.htm');
+  source('moLin', '清华校友总会 · 林徽因墓', 'Tsinghua Alumni Association · Lin Huiyin’s tomb',
+    'https://www.tsinghua.org.cn/info/1952/16723.htm');
+  source('pengPavilion', '天津大学 · 求是亭', 'Tianjin University · Qiushi Pavilion',
+    'https://news.tju.edu.cn/info/1690/483149.htm');
+  source('pengTeaching', '天津大学 · 彭一刚的学生', 'Tianjin University · Peng Yigang’s students',
+    'https://www.tju.edu.cn/info/1026/6829.htm');
+  source('pengWeihai', '中国科协 · 彭一刚与刘公岛', 'China Association for Science and Technology · Peng Yigang on Liugong Island',
+    'https://mmcs.cast.org.cn/xwz/kxjrl/art/2026/art_00efddb544414acd90d5a130c57f3336.html');
+  source('liuStudy', 'CIB · 可变住宅框架体系研究', 'CIB · Structural Flexibility With Frame System for Adaptable Housing',
+    'https://www.irbnet.de/daten/iconda/CIB12294.pdf#page=1');
+  source('liuFrame', 'CIB · 住宅原型图 10', 'CIB · Housing proposals in Figure 10',
+    'https://www.irbnet.de/daten/iconda/CIB12294.pdf#page=8');
+  source('buCareer', '有方 · 卜骁骏访谈', 'Archiposition · Bu Xiaojun',
+    'https://www.archiposition.com/items/badc7c8637');
+  source('zhaoZhang', '赵扬访谈 · 尼洋河游客中心', 'Zhao Yang · Niyang River Visitor Center',
+    'https://www.sohu.com/a/452494672_395900');
+  source('zhaoSejima', '北京建筑大学 · 赵扬', 'Beijing University of Civil Engineering and Architecture · Zhao Yang',
+    'https://jzxy.bucea.edu.cn/xyxx/xzxx/155719.htm');
+  source('niyangTeam', 'ArchDaily · 尼洋河游客中心', 'ArchDaily · Niyang River Visitor Center',
+    'https://www.archdaily.com/480334/niyang-river-visitor-center-standardarchitecture-zhaoyang-architects');
+  source('lvMurphy', '复旦大学 · 吕彦直生平', 'Fudan University · Lü Yanzhi',
+    'https://news.fudan.edu.cn/2021/0215/c31a107968/page.htm');
+  source('daoStudy', '中国科学家博物馆 · 李道增', 'National Museum for Modern Chinese Scientists · Li Daozeng',
+    'https://www.mmcs.org.cn/kxjfc/kxjfc/ldz5703/index.html');
+  source('zhangLiOral', '清华大学 · 张利访谈', 'Tsinghua University · Zhang Li interview',
+    'https://www.tsinghua.edu.cn/info/1182/105189.htm');
+  source('zhuangAdvisor', '清华大学 · 追思李道增', 'Tsinghua University · Remembering Li Daozeng',
+    'https://www.tsinghua.edu.cn/info/1179/17392.htm');
+  source('zhengDoctor', '清华大学 · 郑方访谈', 'Tsinghua University · Zheng Fang',
+    'https://www.tsinghua.edu.cn/info/1182/87228.htm');
+  source('zhengSport', '中国城市报 · 清华综合体育中心', 'China City News · Tsinghua Sports Center',
+    'https://paper.people.com.cn/zgcsb/html/2023-11/27/content_26029074.htm');
+  source('zhuMentors', '杭州市勘察设计行业协会 · 朱育帆', 'Hangzhou Association of Survey and Design · Zhu Yufan',
+    'https://hangzhoueda.com/index.php?ac=Article&at=Read&did=72');
+  source('fengTeaching', '时代建筑 · 郑时龄忆冯纪忠', 'Time + Architecture · Zheng Shiling on Feng Jizhong',
+    'https://www.sohu.com/a/999904464_121124716');
+  source('luoZheng', '同济大学 · 郑时龄的求学经历', 'Tongji University · Zheng Shiling',
+    'https://news.tongji.edu.cn/info/1006/74030.htm');
+  source('zhangTongji', '同济大学 · 章明访谈', 'Tongji University · Zhang Ming',
+    'https://news.tongji.edu.cn/info/1002/70927.htm');
+  source('tongTeaching', '东南大学 · 童明访谈', 'Southeast University · Tong Ming',
+    'https://arch.seu.edu.cn/2017/1125/c9122a214011/page.htm');
+  source('libraryBj', '北京日报 · 北京图书馆新馆', 'Beijing Daily · Beijing Library',
+    'https://xinwen.bjd.com.cn/content/s685a84d1d5decae6632735ae.html');
+  source('yangCareer', '清华校史馆 · 杨鸿勋', 'Tsinghua University Archives · Yang Hongxun',
+    'https://xsg.tsinghua.edu.cn/info/1004/1553.htm');
+  source('mengASC', '中国建筑学会 · 孟建民履历和代表作', 'Architectural Society of China · Meng Jianmin',
+    'https://www.chinaasc.org.cn/news/110381.html');
+  source('qiCareer', '东南大学 · 齐康访谈', 'Southeast University · Qi Kang interview',
+    'https://news.seu.edu.cn/2014/0516/c5541a52967/page.htm');
+  source('wuSaarinen', '清华大学 · 吴良镛的美国求学经历', 'Tsinghua University · Wu Liangyong in the US',
+    'https://www.tsinghua.edu.cn/info/1660/32841.htm');
+  source('buMuseum', '时境建筑 · 福建圣农博物馆', 'Atelier Alter · Sunner Museum',
+    'https://atelieralter.com/projects/sunner-museum.html');
+  source('newHall', '清华大学 · 新清华学堂', 'Tsinghua University · New Tsinghua Auditorium',
+    'https://www.arts.tsinghua.edu.cn/cgzy/xqhxt.htm');
+  source('xintiandiLuo', '三联生活周刊 · 上海新天地访谈', 'Lifeweek · Xintiandi project interview',
+    'https://old.lifeweek.com.cn/2003/0408/4508.shtml');
+  source('xintiandiYear', '上海市文化和旅游局 · 新天地', 'Shanghai Municipal Administration of Culture and Tourism · Xintiandi',
+    'https://whlyj.sh.gov.cn/jqxxgk/20231228/a8a082f4a09649e39bfe857dd24a2b15.html');
+  source('zhangYP', '谷德 · 杨浦滨江公共空间示范段', 'Gooood · Yangpu Riverside demonstration section',
+    'https://www.gooood.cn/demonstration-section-of-yangpu-riverside-public-space-by-original-design-studio.htm');
+  source('mengLake', '清华大学校史馆 · 孟兆祯', 'Tsinghua University Archives · Meng Zhaozhen',
+    'https://xsg.tsinghua.edu.cn/info/1004/3611.htm');
+  source('bertinVenice', '香港艺术发展局年报 · 威尼斯双年展', 'Hong Kong Arts Development Council · Venice Biennale',
+    'https://www.hkadc.org.hk/media/files/aboutus/publications/annual_report/AnnualReport_2005-06_full.pdf#page=33');
+  source('oya', '共有之家 · 大谷渔港', 'Home-for-All · Oya Fishing Port',
+    'https://www.home-for-all.org/oya');
+  source('oyaHandover', 'ArchDaily · 气仙沼共有之家', 'ArchDaily · Home-for-All in Kesennuma',
+    'https://www.archdaily.com/473994/home-for-all-in-kesennuma-zhaoyang-architects');
+  source('qiMeiyuan', '东南大学 · 梅园新村纪念馆', 'Southeast University · Meiyuan Xincun Memorial Hall',
+    'https://arch.seu.edu.cn/2021/0517/c23101a371480/page.htm');
+  source('qGym', '清华大学 · 综合体育馆', 'Tsinghua University · Gymnasium',
+    'https://www.tsinghua.edu.cn/info/1360/1409.htm');
+  source('zhangBu', '有方 · 张继元与卜骁骏访谈', 'Archiposition · Atelier Alter founders',
+    'https://www.archiposition.com/items/03d8471b42');
+  source('huJS', '有方 · 深圳简上体育综合体', 'Archiposition · Jianshang Sports Complex',
+    'https://www.archiposition.com/items/20220315124904');
+  source('zhouG', '中共淮安市委党校 · 周恩来纪念馆', 'Huai’an Party School · Zhou Enlai Memorial Hall',
+    'https://dx.huaian.gov.cn/col/8606_525263/art/m/201908/1565156001014uOxFKOp5.html');
+  source('tangOral', '有方 · 汤桦口述', 'Archiposition · Tang Hua interview',
+    'https://www.archiposition.com/items/77437c3ff1');
+  source('huMentor', '有方 · 胡铮自述', 'Archiposition · Hu Zheng',
+    'https://www.archiposition.com/items/20180910104836');
+  source('huOpen', '深圳市龙华区 · 简上体育综合体', 'Longhua District, Shenzhen · Jianshang Sports Complex',
+    'https://www.szlhq.gov.cn/bmxxgk/whgdlytyj/dtxx_168174/gzdt_168175/content/post_11977956.html');
+  work('melrose-center', 'agMelrose', 2001, us, '梅尔罗斯社区中心', 'Melrose Community Center', '纽约', 'New York', 'agrest', 'gandelsonas');
+  phase('agrest', '共同设计，年份据雷曼学院档案', 'Co-design · date in the Lehman College register');
+  phase('gandelsonas', '共同设计，年份据雷曼学院档案', 'Co-design · date in the Lehman College register');
+  work('pappajohn-park', 'agPark', 2009, us, '帕帕约翰雕塑公园', 'John and Mary Pappajohn Sculpture Park', '得梅因', 'Des Moines', 'agrest', 'gandelsonas');
+  phase('agrest', '与 RDG 团队合作设计景观', 'Landscape design with the RDG team', 'agRdg');
+  phase('gandelsonas', '与 RDG 团队合作设计景观', 'Landscape design with the RDG team', 'agRdg');
+  work('bishwa-centre', 'saha1057', 1983, south, '世界文学中心', 'Bishwa Shahitya Kendra', '达卡', 'Dhaka', 'shaha');
+  phase('shaha', '建筑设计 · Archnet 档案列年', 'Architect · project year in Archnet');
+  work('sos-khulna', 'saha909', 1986, south, '库尔纳 SOS 社区中心', 'SOS Social Center Khulna', '库尔纳', 'Khulna', 'shaha');
+  phase('shaha', '建筑设计 · Archnet 档案列年', 'Architect · project year in Archnet');
+  work('deep-shikha', 'saha1428', 1992, south, '迪普希卡小学与职业培训中心', 'Deep Shikha Primary School and Vocational Center', '达卡', 'Dhaka', 'shaha');
+  phase('shaha', '建筑设计 · Archnet 档案列年', 'Architect · project year in Archnet');
+  work('rahman-dhaka', 'saha1430', 1994, south, '拉赫曼住宅', 'Rahman Residence', '达卡', 'Dhaka', 'shaha');
+  phase('shaha', '建筑设计 · Archnet 档案列年', 'Architect · project year in Archnet');
+  work('saha-terrace', 'saha1429', 1994, south, '沙哈住宅露台', 'Saha House Terrace', '达卡', 'Dhaka', 'shaha');
+  phase('shaha', '建筑设计 · Archnet 档案列年', 'Architect · project year in Archnet');
+  work('uc-medicine', 'santiagoMed', 2004, latin, '智利天主教大学医学院', 'School of Medicine · Pontificia Universidad Católica de Chile', '圣地亚哥', 'Santiago', 'aravena', 'fpo');
+  phase('aravena', '与 SEREX 团队合作 · 2001–2002 年设计，2004 年建成', 'With SEREX · design 2001–2002, completed 2004');
+  phase('fpo', '与 SEREX 团队合作 · 2001–2002 年设计，2004 年建成', 'With SEREX · design 2001–2002, completed 2004');
+  work('scully-house', 'scullyWood', 1950, us, '文森特与苏珊娜·斯卡利自宅', 'Vincent J. and Susannah K. Scully House', '伍德布里奇', 'Woodbridge', 'scully');
+  phase('scully', '建筑史家自宅 · 住宅和部分家具设计', 'Historian’s own home · architecture and selected furniture');
+  work('woodlands-plan', 'mchargWood', 1970, us, '林地新城 · 生态规划', 'The Woodlands · Ecological Planning', '得克萨斯州林地新城', 'The Woodlands, Texas', 'mcharg');
+  phase('mcharg', '主持 WMRT 团队的生态分析与设计', 'Led the WMRT team’s ecological analysis and design');
+  work(117048872, 'oudolfZumthor', 2011, eu, '蛇形画廊展亭 · 2011', 'Serpentine Gallery Pavilion 2011', '伦敦', 'London', 'zumthor', 'oudolf');
+  phase('zumthor', '展亭建筑设计', 'Pavilion architect');
+  phase('oudolf', '中央花园种植设计', 'Planting design for the enclosed garden');
+  work('riverside-academy', 'tangFirm', 2017, east, '韶关两塘书院暨金石博物馆', 'Riverside Academy and Epigraphy Museum', '韶关', 'Shaoguan', 'tang');
+  phase('tang', '主创建筑师 · 2014–2016 年设计，2017 年建成', 'Lead architect · design 2014–2016, completed 2017', 'tangR');
+  work('shekou-cultural-park', 'tangShekou', 2024, east, '蛇口文体公园', 'Shekou Culture and Sports Park', '深圳', 'Shenzhen', 'tang');
+  phase('tang', '汤桦建筑设计 · 2018–2024', 'Tanghua Architects · 2018–2024');
+  work('ntu-chemical-engineering', 'ntuChem', 1963, east, '台湾大学化学工程馆', 'National Taiwan University · Chemical Engineering Building I', '台北', 'Taipei', 'wangDH', 'pan', 'jinShi');
+  phase('wangDH', '原馆建筑设计 · 1963 年建成', 'Architect of the original 1963 building', 'ntuChemPaper');
+  phase('pan', '绘制平面、立面、剖面及门窗详图', 'Plans, elevations, sections and door and window details', 'ntuChemPaper');
+  phase('jinShi', '绘制实验室构造图', 'Construction drawings for the laboratories', 'ntuChemPaper');
+  work(697314, 'sysMemorial', 1972, east, '国立国父纪念馆', 'National Dr. Sun Yat-sen Memorial Hall', '台北', 'Taipei', 'wangDH', 'pan', 'jinShi');
+  phase('wangDH', '主持建筑设计', 'Lead architect', 'panSYS');
+  phase('pan', '参与草图、方案调整、细部与施工图设计', 'Sketches, revisions, detailing and construction drawings', 'panSYS');
+  phase('jinShi', '参与潘有光带领的细部设计小组', 'Detailing team led by Pan Youguang', 'panSYS');
+  work('zs-gate', 'fuGirl', 1962, east, '台北中山女高校门', 'Zhongshan Girls’ High School · Gate', '台北', 'Taipei', 'xiu', 'fu');
+  phase('xiu', '建筑师 · 共同设计', 'Architect · co-design');
+  phase('fu', '工程师 · 共同设计', 'Engineer · co-design');
+  work('zs-hall', 'fuGirl', 1972, east, '台北中山女高大礼堂', 'Zhongshan Girls’ High School · Auditorium', '台北', 'Taipei', 'xiu', 'fu');
+  phase('xiu', '建筑师 · 共同设计', 'Architect · co-design');
+  phase('fu', '工程师 · 共同设计', 'Engineer · co-design');
+  work('lin-grave', 'moLin', null, east, '林徽因墓', 'Tomb of Lin Huiyin', '北京', 'Beijing', 'liang', 'zongjiang');
+  phase('liang', '墓体设计', 'Tomb design');
+  phase('zongjiang', '勾绘碑文', 'Drew the lettering for the inscription');
+  work('qiushi-pavilion', 'pengPavilion', 1984, east, '天津大学求是亭', 'Qiushi Pavilion · Tianjin University', '天津', 'Tianjin', 'pengYi');
+  phase('pengYi', '1984 年原亭设计 · 2016 年原址复建', 'Original pavilion design, 1984 · rebuilt on site in 2016');
+  work('jiawu-memorial', 'pengWeihai', 1995, east, '刘公岛甲午海战纪念馆', 'Jiawu Naval Battle Memorial Hall · Liugong Island', '威海', 'Weihai', 'pengYi');
+  phase('pengYi', '主持建筑设计', 'Lead architect');
+  work('adaptable-housing', 'liuStudy', 2003, east, '可变住宅 · 框架结构原型研究', 'Adaptable Housing · Frame System Design Study', '上海', 'Shanghai', 'zhaoru', 'anZy');
+  phase('zhaoru', '同济大学 · 合作提出两套住宅原型方案，见图 10', 'Tongji University · co-authored two housing proposals in Figure 10', 'liuFrame');
+  phase('anZy', '同济大学 · 合作提出两套住宅原型方案，见图 10', 'Tongji University · co-authored two housing proposals in Figure 10', 'liuFrame');
+  work('sunner-museum', 'buMuseum', 2024, east, '福建圣农博物馆', 'Sunner Museum', '南平', 'Nanping', 'bu', 'zhangJY');
+  phase('bu', '时境建筑 · 项目共同主创', 'Atelier Alter · co-lead architect');
+  phase('zhangJY', '时境建筑 · 项目共同主创', 'Atelier Alter · co-lead architect');
+  work('niyang-visitor', 'niyangTeam', 2009, east, '尼洋河游客中心', 'Niyang River Visitor Center', '林芝', 'Nyingchi', 'zhaoYang', 'zhang');
+  phase('zhaoYang', '设计组', 'Design team');
+  phase('zhang', '评议组 · 方案指导', 'Design review and guidance');
+  work('oya-home', 'oya', 2013, east, '气仙沼大谷渔港共有之家', 'Home-for-All in Oya', '气仙沼', 'Kesennuma', 'zhaoYang', 'sejima');
+  phase('zhaoYang', '建筑设计 · 2013 年交接', 'Architect · handed over in 2013', 'oyaHandover');
+  phase('sejima', '设计顾问', 'Design adviser');
+  work('new-tsinghua', 'newHall', 2011, east, '新清华学堂', 'New Tsinghua Auditorium', '北京', 'Beijing', 'daoZeng');
+  phase('daoZeng', '主持设计 · 2011 年落成，2012 年启用', 'Lead architect · completed 2011, opened 2012');
+  work('tsinghua-sports', 'qGym', 2000, east, '清华大学综合体育馆', 'Tsinghua University Gymnasium', '北京', 'Beijing', 'zhuang', 'zheng');
+  phase('zhuang', '综合体育中心设计 · 屋顶采光方案', 'Sports complex design · roof daylighting', 'zhengSport');
+  phase('zheng', '负责建筑专业设计', 'Architectural discipline lead', 'zhengDoctor');
+  work('tsinghua-life', 'zhangLiOral', null, east, '清华生命科学馆', 'Life Sciences Building · Tsinghua University', '北京', 'Beijing', 'guan', 'zhangli');
+  phase('guan', '主持设计', 'Lead architect');
+  phase('zhangli', '参与制图', 'Contributed to architectural drawings');
+  work('fairylake', 'mengLake', 1987, east, '深圳仙湖风景植物园', 'Fairylake Botanical Garden', '深圳', 'Shenzhen', 'mengZz');
+  phase('mengZz', '与同事共同完成设计 · 1987 年', 'Design with colleagues, completed in 1987');
+  work('xintiandi-research', 'xintiandiYear', 2001, east, '上海新天地 · 石库门街区保护改造', 'Xintiandi · Shikumen conservation', '上海', 'Shanghai', 'luoXw');
+  phase('luoXw', '保护研究 · 石库门历史和细节复原考证', 'Conservation research on shikumen history and the reconstruction of architectural details', 'xintiandiLuo');
+  work('yangpu-riverside', 'zhangYP', 2016, east, '杨浦滨江公共空间示范段', 'Demonstration Section of Yangpu Riverside Public Space', '上海', 'Shanghai', 'zhangM', 'zhangZi');
+  phase('zhangM', '同济原作设计工作室 · 共同主创', 'Original Design Studio · co-lead architect');
+  phase('zhangZi', '同济原作设计工作室 · 共同主创', 'Original Design Studio · co-lead architect');
+  work('bertin-containers', 'bertinVenice', 2006, eu, '货柜 · 越位与错置（香港馆展览作品）', 'Containers · Displacement / Misplacement, Hong Kong exhibition', '威尼斯', 'Venice', 'bertin');
+  phase('bertin', '威尼斯建筑双年展 · 与顾大庆、胡佩玲共同署名', 'Venice Architecture Biennale · with Gu Daqing and Woo Pui-leng');
+  work('beijing-library-design', 'libraryBj', null, east, '北京图书馆新馆 · 书库居中方案', 'Beijing Library · Central stacks proposal', '北京', 'Beijing', 'yang', 'nianci', 'zhangBo', 'wu', 'huangYq');
+  phase('yang', '入选方案 · 后续由杨芸等深化，1987 年建成', 'Selected proposal · later developed by Yang Yun and colleagues, completed in 1987');
+  phase('nianci', '入选方案 · 后续由杨芸等深化，1987 年建成', 'Selected proposal · later developed by Yang Yun and colleagues, completed in 1987');
+  phase('zhangBo', '入选方案 · 后续由杨芸等深化，1987 年建成', 'Selected proposal · later developed by Yang Yun and colleagues, completed in 1987');
+  phase('wu', '入选方案 · 后续由杨芸等深化，1987 年建成', 'Selected proposal · later developed by Yang Yun and colleagues, completed in 1987');
+  phase('huangYq', '入选方案 · 后续由杨芸等深化，1987 年建成', 'Selected proposal · later developed by Yang Yun and colleagues, completed in 1987');
+  work('meiyuan-memorial', 'qiMeiyuan', 1991, east, '中共代表团梅园新村纪念馆 · 陈列馆', 'Meiyuan Xincun Memorial Hall of the CPC Delegation · Exhibition Building', '南京', 'Nanjing', 'qiK', 'xuYL', 'jianmin', 'caoBin', 'zhongDK');
+  phase('qiK', '主持设计', 'Design lead');
+  phase('xuYL', '参与纪念馆设计', 'Design team');
+  phase('jianmin', '参与纪念馆设计', 'Design team');
+  phase('caoBin', '参与纪念馆设计', 'Design team');
+  phase('zhongDK', '参与纪念馆设计', 'Design team');
+  work('zhou-memorial', 'mengASC', 1992, east, '周恩来纪念馆', 'Zhou Enlai Memorial Hall', '淮安', 'Huai’an', 'qiK', 'jianmin');
+  phase('qiK', '合作设计 · 1992 年落成', 'Co-design · completed in 1992', 'zhouG');
+  phase('jianmin', '合作设计 · 1992 年落成', 'Co-design · completed in 1992', 'zhouG');
+  work('mao-proposal', 'qiCareer', 1976, east, '毛主席纪念堂 · 设计方案', 'Chairman Mao Memorial Hall · Design proposal', '北京', 'Beijing', 'yang', 'qiK');
+  phase('yang', '1976 年参与方案设计', 'Joint design study in 1976');
+  phase('qiK', '1976 年参与方案设计', 'Joint design study in 1976');
+  work('hu-jianshang', 'huJS', 2022, east, '简上体育综合体', 'Jianshang Sports Complex', '深圳', 'Shenzhen', 'huZ');
+  phase('huZ', '主创建筑师 · 2022 年开馆', 'Lead architect · opened in 2022', 'huOpen');
+  work('nara-study', 'tangOral', null, east, '奈良中国文化城 · 华艺设计方案', 'Chinese Cultural Park in Nara · Design study', '奈良', 'Nara', 'chenSM', 'tang');
+  phase('chenSM', '华艺设计团队负责人', 'Practice lead at Huayi');
+  phase('tang', '参与方案设计和古建筑制图', 'Contributed to the design study and architectural drawings');
+  link('agOffice', 'agrest', 'founders', 'gandelsonas', '1980 年，阿格雷斯特与甘德尔索纳斯在纽约共同创办建筑事务所。', 'Agrest and Gandelsonas founded their New York practice in 1980.');
+  link('chowdhuryOffice', 'shaha', 'office', 'chowdhury', '乔杜里曾与沙哈共事，1995 年参与创办 URBANA。', 'Chowdhury worked with Saha before co-founding URBANA in 1995.');
+  link('kereInterview', 'mies', 'influence', 'kere', '凯雷谈到，密斯作品中的简洁与理性影响了他。', 'Kéré identified the clarity and rationalism of Mies as an influence.');
+  link('kereInterview', 'kahn', 'influence', 'kere', '凯雷以康在艾哈迈达巴德的砖建筑为例，谈到建筑如何适应当地环境。', 'Kéré cited Kahn’s use of brick in Ahmedabad as an example of responding to place.');
+  link('aravenaSpeech', 'fpo', 'teacher', 'aravena', '阿拉维纳在获奖致辞中提到，佩雷斯是他的大学老师，也给了他设计数学学院的机会。', 'In his acceptance speech, Aravena credited his teacher Pérez with the opportunity to design the mathematics school.');
+  link('santiagoMed', 'fpo', 'project', 'aravena', '两人与 SEREX 团队合作设计智利天主教大学医学院。', 'They designed the school of medicine in Santiago with the SEREX team.');
+  link('mayaGehry', 'gehry', 'teacher', 'maya', '盖里是林璎在耶鲁大学的老师之一。', 'Gehry was one of Lin’s teachers at Yale.');
+  link('scullyYale', 'scully', 'teacher', 'maya', '林璎回忆，建筑史家斯卡利是她在耶鲁本科期间受益最大的老师。', 'Lin recalled the architectural historian Scully as her most influential teacher at Yale College.');
+  link('artigasPrize', 'artigas', 'influence', 'rocha', '两人在圣保罗大学共事。阿蒂加斯加深了达·罗查对人的尺度和建筑社会责任的关注。', 'Their time together at the University of São Paulo reinforced Mendes da Rocha’s concern for human scale and architecture’s social responsibilities.');
+  link('chibaProfile', 'ando', 'teaching', 'chiba', '1998–2001 年，千叶学在东京大学安藤忠雄研究室担任助教。', 'Chiba was a teaching assistant in Ando’s laboratory at the University of Tokyo from 1998 to 2001.');
+  link('yoshidaPrague', 'haering', 'influence', 'yoshida', '吉田铁郎在欧洲演讲后，黑林和希尔伯斯埃默建议他写一本介绍日本住宅的书。', 'After a lecture in Europe, Häring and Hilberseimer encouraged Yoshida to write a book on Japanese houses.');
+  link('yoshidaPrague', 'hilberseimer', 'influence', 'yoshida', '吉田铁郎在欧洲演讲后，黑林和希尔伯斯埃默建议他写一本介绍日本住宅的书。', 'After a lecture in Europe, Häring and Hilberseimer encouraged Yoshida to write a book on Japanese houses.');
+  link('lariCorb', 'corb', 'influence', 'lari', '拉里在访谈中回忆，早年曾希望追随勒·柯布西耶的实践。', 'Lari recalled her early desire to follow the example of Le Corbusier.');
+  link('lariFathy', 'fathy', 'influence', 'lari', '拉里提到，法西采用日晒砖的实践影响了她。', 'Lari credited Fathy’s work with sun-dried brick as an influence.');
+  link('renfroOffice', 'diller', 'office', 'renfro', '伦弗罗于 1997 年加入迪勒与斯科菲迪奥的事务所，2004 年成为合伙人。', 'Renfro joined Diller + Scofidio in 1997 and became a partner in 2004.');
+  link('renfroOffice', 'scofidio', 'office', 'renfro', '伦弗罗于 1997 年加入迪勒与斯科菲迪奥的事务所，2004 年成为合伙人。', 'Renfro joined Diller + Scofidio in 1997 and became a partner in 2004.');
+  link('cornerRogers', 'rogers', 'office', 'jamesCorner', '科纳在罗杰斯事务所参与伦敦皇家码头更新。', 'Corner worked on the redevelopment of London’s Royal Docks at Richard Rogers and Partners.');
+  link('cornerMcHarg', 'mcharg', 'teacher', 'jamesCorner', '科纳在宾夕法尼亚大学读研究生时师从麦克哈格。', 'Corner studied with McHarg as a graduate student at the University of Pennsylvania.');
+  link('oudolfCorner', 'jamesCorner', 'project', 'oudolf', '科纳邀请奥多夫加入纽约高线公园首期团队。', 'Corner asked Oudolf to join the team for the first phase of the High Line.');
+  link('oudolfZumthor', 'zumthor', 'project', 'oudolf', '两人合作完成 2011 年蛇形画廊展亭，卒姆托设计围合空间，奥多夫设计园中种植。', 'Zumthor designed the enclosure and Oudolf the planting for the 2011 Serpentine Pavilion.');
+  link('dillerTalk', 'diller', 'project', 'jamesCorner', '迪勒回忆，她和詹姆斯·科纳、皮特·奥多夫组队参加了纽约高线公园设计竞赛。', 'Diller recalled teaming up with James Corner and Piet Oudolf for the High Line competition.');
+  link('dillerTalk', 'diller', 'project', 'oudolf', '迪勒回忆，她和詹姆斯·科纳、皮特·奥多夫组队参加了纽约高线公园设计竞赛。', 'Diller recalled teaming up with James Corner and Piet Oudolf for the High Line competition.');
+  link('panSYS', 'wangDH', 'office', 'pan', '潘有光曾在王大闳主持的大洪建筑师事务所任职，参与国父纪念馆设计。', 'Pan worked in Wang’s office and contributed to the Sun Yat-sen Memorial Hall.');
+  link('moDesign', 'liang', 'project', 'zongjiang', '人民英雄纪念碑建筑设计组由梁思成任组长，莫宗江任副组长。', 'Liang headed the architectural design team for the monument. Mo was deputy head.');
+  link('moLin', 'lin', 'project', 'zongjiang', '林徽因与助手莫宗江共同起草过国徽图案。', 'Lin and her assistant Mo drafted a proposal for the national emblem together.');
+  link('pengTeaching', 'pengYi', 'teacher', 'liX', '李兴钢在天津大学读研究生时师从彭一刚。', 'Li studied under Peng as a graduate student at Tianjin University.');
+  link('liuStudy', 'zhaoru', 'project', 'anZy', '两人在同济大学共同研究可变住宅的框架结构，并提出住宅平面方案。', 'At Tongji University, Liu and An proposed floor plans for an adaptable housing system.');
+  link('buCareer', 'zhang', 'office', 'bu', '卜骁骏在清华读书时曾在张轲的标准营造工作数年。', 'As a Tsinghua student, Bu worked for several years at Zhang’s Standardarchitecture.');
+  link('zhaoZhang', 'zhang', 'mentor', 'zhaoYang', '张轲在尼洋河游客中心项目中指导赵扬反复推敲方案。', 'Zhang guided Zhao through successive proposals for the Niyang River Visitor Center.');
+  link('zhaoSejima', 'sejima', 'mentor', 'zhaoYang', '赵扬于 2012 年入选艺术导师计划，在妹岛和世指导下设计气仙沼共有之家。', 'Selected in 2012 for a mentorship, Zhao designed Home-for-All in Kesennuma with guidance from Sejima.');
+  link('lvMurphy', 'murphy', 'office', 'luYanzhi', '吕彦直曾担任亨利·墨菲的助手。', 'Lü Yanzhi worked as an assistant to Henry Murphy.');
+  link('daoStudy', 'liang', 'teacher', 'daoZeng', '李道增在清华大学建筑系师从梁思成。', 'Li studied architecture under Liang at Tsinghua University.');
+  link('zhuangAdvisor', 'daoZeng', 'teacher', 'zhuang', '李道增指导庄惟敏推敲博士论文题目和「建筑策划」的中文表述。', 'Li advised Zhuang on his doctoral research and on the Chinese term for architectural programming.');
+  link('zhengDoctor', 'zhuang', 'teacher', 'zheng', '郑方在庄惟敏指导下攻读博士学位，2014 年毕业。', 'Zheng completed a doctorate under Zhuang in 2014.');
+  link('zhengSport', 'zhuang', 'project', 'zheng', '郑方与庄惟敏合作设计清华大学综合体育中心，负责建筑专业设计。', 'Zheng led the architectural discipline while working with Zhuang on the Tsinghua sports center.');
+  link('zhangLiOral', 'guan', 'teacher', 'zhangli', '张利在清华大学师从关肇邺。', 'Guan taught Zhang Li at Tsinghua University.');
+  link('zhangLiOral', 'guan', 'project', 'zhangli', '关肇邺主持清华生命科学馆设计，张利负责画图等工作。', 'Guan led the design of Tsinghua’s Life Sciences Building. Zhang worked on the drawings.');
+  link('zhuMentors', 'mengZz', 'teacher', 'yufan', '朱育帆在风景园林领域师从孟兆祯。', 'Zhu studied landscape architecture under Meng.');
+  link('zhuMentors', 'wu', 'mentor', 'yufan', '1998 至 2000 年，朱育帆在清华跟随吴良镛开展中国园林设计的博士后研究。', 'Wu supervised Zhu’s postdoctoral research on Chinese garden design at Tsinghua from 1998 to 2000.');
+  link('fengTeaching', 'feng', 'teacher', 'shiling', '郑时龄回忆，在同济从二年级到六年级系统学习了冯纪忠的空间组合课程。', 'Zheng recalled studying Feng’s spatial composition curriculum from his second to sixth year at Tongji.');
+  link('luoZheng', 'luoXw', 'teacher', 'shiling', '1990 年起，郑时龄在罗小未指导下攻读建筑历史与理论博士。', 'In 1990 Zheng began doctoral studies in architectural history and theory under Luo.');
+  link('zhangTongji', 'shiling', 'teacher', 'zhangM', '章明在同济大学攻读硕士、博士学位时均师从郑时龄。', 'Zheng supervised both Zhang Ming’s master’s and doctoral studies at Tongji.');
+  link('zhangYP', 'zhangM', 'project', 'zhangZi', '章明和张姿共同主持杨浦滨江公共空间示范段设计。', 'Zhang Ming and Zhang Zi led the design of the Yangpu Riverside demonstration section.');
+  link('tongTeaching', 'bertin', 'teacher', 'tongming', '童明在东南大学一年级下学期进入柏庭卫的教学组，学习模型和制图。', 'Bertin taught Tong model making and drawing during his second semester at Southeast University.');
+  link('libraryBj', 'nianci', 'project', 'yang', '戴念慈和杨廷宝参与五人合作的北京图书馆新馆「书库居中」方案，后由杨芸等深化。', 'Dai and Yang were on the five-person team proposing a central stack for Beijing Library. Yang Yun and colleagues developed the design.');
+  link('libraryBj', 'nianci', 'project', 'wu', '戴念慈和吴良镛参与五人合作的北京图书馆新馆「书库居中」方案，后由杨芸等深化。', 'Dai and Wu were on the five-person team proposing a central stack for Beijing Library. Yang Yun and colleagues developed the design.');
+  link('libraryBj', 'nianci', 'project', 'zhangBo', '戴念慈和张镈参与五人合作的北京图书馆新馆「书库居中」方案，后由杨芸等深化。', 'Dai and Zhang were on the five-person team proposing a central stack for Beijing Library. Yang Yun and colleagues developed the design.');
+  link('libraryBj', 'nianci', 'project', 'huangYq', '戴念慈和黄远强参与五人合作的北京图书馆新馆「书库居中」方案，后由杨芸等深化。', 'Dai and Huang were on the five-person team proposing a central stack for Beijing Library. Yang Yun and colleagues developed the design.');
+  link('yangCareer', 'liang', 'teacher', 'hongxun', '杨鸿勋是梁思成的学生，毕业后又成为他在中国科学院的助手。', 'Yang studied with Liang and later assisted him at the Chinese Academy of Sciences.');
+  link('mengASC', 'yang', 'teacher', 'jianmin', '杨廷宝与齐康同为孟建民硕士阶段的导师。', 'Yang and Qi jointly supervised Meng’s master’s studies.');
+  link('mengASC', 'qiK', 'teacher', 'jianmin', '齐康指导孟建民的硕士与博士研究。', 'Qi supervised Meng’s graduate work at both master’s and doctoral levels.');
+  link('mengASC', 'qiK', 'project', 'jianmin', '齐康与孟建民合作设计南京梅园新村纪念馆和淮安周恩来纪念馆。', 'Qi and Meng collaborated on the Meiyuan Xincun and Zhou Enlai memorial halls.');
+  link('qiCareer', 'yang', 'teacher', 'qiK', '齐康在访谈中回忆了老师杨廷宝对设计工作的指导。', 'Qi recalled the guidance he received from his teacher Yang.');
+  link('qiCareer', 'yang', 'project', 'qiK', '1976 年，齐康和杨廷宝在北京共同参与毛主席纪念堂方案设计。', 'Qi and Yang worked together in Beijing on a proposal for the Chairman Mao Memorial Hall in 1976.');
+  link('wuSaarinen', 'eero', 'project', 'wu', '吴良镛回忆，自己与埃罗·沙里宁参与通用汽车公司大楼设计，两人常在晚上讨论草图。', 'Wu recalled designing a General Motors building with Eero Saarinen and discussing sketches in the evenings.');
+  link('zhangBu', 'zhangJY', 'founders', 'bu', '张继元与卜骁骏共同创办时境建筑。', 'Zhang and Bu co-founded Atelier Alter Architects.');
+  link('huMentor', 'tang', 'mentor', 'huZ', '胡铮称汤桦是自己刚从业时的职业导师。', 'Hu credits Tang as his mentor at the start of his career.');
+  link('tangOral', 'chenSM', 'office', 'tang', '汤桦回忆，自己早年在陈世民主持的华艺参与奈良项目。', 'Tang recalled working on the Nara proposal at Huayi under Chen.');
+
+  // Reference projects for teachers, collaborators and multi-phase works.
+  person('richardson', 723234, '亨利·霍布森·理查森', 'Henry Hobson Richardson', 'H. H. Richardson');
+  person('white', 572735, '斯坦福·怀特', 'Stanford White', '麦金米德怀特 McKim Mead White');
+  person('mead', 362550, '威廉·卢瑟福·米德', 'William Rutherford Mead', 'William R. Mead 麦金米德怀特 McKim Mead White');
+  person('roche', 332610, '凯文·罗奇', 'Kevin Roche', '凯文·洛奇 KRJDA');
+  person('dinkeloo', 55218512, '约翰·丁克卢', 'John Dinkeloo', 'John Gerard Dinkeloo KRJDA');
+  source('trinityHome', '波士顿三一堂 · 历史', 'Trinity Church Boston · History',
+    'https://trinitychurchboston.org/about-trinity/');
+  source('trinityBoston', '波士顿三一堂 · 艺术与建筑', 'Trinity Church Boston · Art and architecture',
+    'https://trinitychurchboston.org/art-and-architecture/');
+  source('whiteNYC', '纽约市公园局 · 华盛顿广场拱门', 'NYC Parks · Washington Square Arch',
+    'https://nycgovparks.org/parks/washington-square-park/pressrelease/21317');
+  source('redtopSAH', '建筑史学会 · 豪威尔斯住宅', 'SAH Archipedia · William Dean Howells House',
+    'https://sah-archipedia.org/buildings/MA-01-BL4');
+  source('meadAmherst', '阿默斯特学院 · 米德档案', 'Amherst College · William Rutherford Mead papers',
+    'https://archivesspace.amherst.edu/repositories/2/resources/53');
+  source('seagramPark', '摩天大楼博物馆 · 公园大道', 'The Skyscraper Museum · Park Avenue',
+    'https://www.skyscraper.org/the-invention-of-park-avenue/second-era/');
+  source('gmCenter', '美国国家公园管理局 · 通用汽车技术中心，第 4–5 页', 'National Park Service · GM Technical Center, pp. 4–5',
+    'https://irma.nps.gov/DataStore/FileSource/Get/2314878?filename=General_Motors_Tech_Center_NHL_SecFinal_2014-08-25.pdf#page=4');
+  source('birkVenturi', '密歇根现代建筑档案 · 比尔克茨', 'Michigan Modern · Gunnar Birkerts',
+    'https://www.michiganmodern.org/modern-designers/gunnar-birkerts/');
+  source('mckimCareer', '美国国家公园管理局 · 查尔斯·麦金', 'National Park Service · Charles Follen McKim',
+    'https://www.nps.gov/people/charles-follen-mckim.htm');
+  source('richardsonWhite', '美国国家公园管理局 · 斯坦福·怀特', 'National Park Service · Stanford White',
+    'https://www.nps.gov/people/stanford-white.htm');
+  source('rocheCareer', '普利兹克建筑奖 · 凯文·罗奇', 'Pritzker Prize · Kevin Roche',
+    'https://www.pritzkerprize.com/laureates/1982');
+  source('gravesEis', '艾森曼事务所 · 合作回顾', 'Eisenman Architects · By Other Means',
+    'https://eisenmanarchitects.com/By-Other-Means');
+  source('gravesTod', '村落保护协会 · 托德·威廉姆斯口述，第 3 页', 'Village Preservation · Tod Williams interview, p. 3',
+    'https://media.villagepreservation.org/wp-content/uploads/2020/05/12162338/williams_transcript.pdf#page=3');
+  source('gravesHouse', '迈克尔·格雷夫斯事务所 · 汉塞尔曼住宅', 'Michael Graves · Hanselmann House',
+    'https://michaelgraves.com/legacy-project/hanselmann-house/');
+  source('langhansEarly', '德国人物传记 · 老朗汉斯', 'Deutsche Biographie · Carl Gotthard Langhans',
+    'https://www.deutsche-biographie.de/sfz48107.html');
+  source('langhansYounger', '德国人物传记 · 小朗汉斯', 'Deutsche Biographie · Carl Ferdinand Langhans',
+    'https://www.deutsche-biographie.de/gnd119047365.html');
+  source('fischerOffice', '卡尔斯鲁厄理工学院 · 费舍尔档案', 'Karlsruhe Institute of Technology · Theodor Fischer',
+    'https://www.saai.kit.edu/bestand/theodor-fischer.php');
+  source('merzInfluence', '《每日镜报》· H. G. 梅尔茨访谈', 'Der Tagesspiegel · HG Merz interview',
+    'https://www.tagesspiegel.de/kultur/form-muss-dienen-1319812.html');
+  source('kaijiPractice', '张永和访谈 · 暑假里的阴影练习', 'Yung Ho Chang · A summer exercise in shadows',
+    'https://www.sohu.com/a/487722742_121119353');
+  source('kaijiInfluence', '东南大学 · 张永和访谈', 'Southeast University · Interview with Yung Ho Chang',
+    'https://www.seu.edu.cn/2009/0116/c124a49536/page.htm');
+  source('qiCao', 'HKS · 曹斌访谈', 'HKS · Interview with Cao Bin',
+    'https://www.jzda001.com/index/index/details?id=4936&type=1');
+  source('szuteachers', '深圳大学 · 建筑概论课程', 'Shenzhen University · Introduction to Architecture',
+    'https://saup.szu.edu.cn/info/1017/1855.htm');
+  source('yeCenter', '中国建科 · 叶水清的职务', 'China Construction Technology Consulting · Ye Shuiqing',
+    'https://www.cctc.cn/xwzx/qydt/2023/84469.shtml');
+  source('yeCADG', '本土设计研究中心 · 机构介绍', 'CADG Local Design Research Center · About',
+    'https://cuikaistudio.cadg.com.cn/about/');
+  source('wangJin', '郭肇立整理 · 王大闳年表（转载）', 'Wang Da-hong chronology, compiled by Kuo Chao-li (reprint)',
+    'https://hcpeople.blogspot.com/2018/06/1917-2018.html');
+  source('isabelMacba', '巴塞罗那当代艺术博物馆 · 伊莎贝尔·巴克斯访谈', 'Ràdio Web MACBA · Isabel Bachs interview',
+    'https://rwm.macba.cat/en/podcasts/sonia-153-isabel-bachs-2/');
+  source('gilOffice', '美国建筑师学会纽约分会 · 吉尔马丁，第 3 页', 'AIA New York · Benjamin Gilmartin, p. 3',
+    'https://www.aiany.org/wp-content/uploads/2024/12/2024_1219_AIANY-Board-Inaugural-Press-Release_FINAL.pdf#page=3');
+
+  person('photiadis', 113517145, '迈克尔·福蒂亚迪斯', 'Michael Photiadis', 'Michalis Fotiadis 米哈利斯·福蒂亚迪斯');
+  person('rutten', null, '乔尔·鲁滕', 'Joel Rutten');
+  person('freelon', 7183567, '菲尔·弗里隆', 'Phil Freelon', 'Philip Freelon 菲利普·弗里隆');
+  person('hamiltonSmith', 105751863, '汉密尔顿·史密斯', 'Hamilton P. Smith', 'Hamilton Smith');
+  person('knobelsdorff', 65901, '格奥尔格·温策斯劳斯·冯·克诺伯斯多夫', 'Georg Wenzeslaus von Knobelsdorff', '克诺贝尔斯多夫');
+  person('langhansG', 313181, '卡尔·戈特哈德·朗汉斯', 'Carl Gotthard Langhans', '郎汉斯');
+  person('langhansF', 64434, '卡尔·费迪南德·朗汉斯', 'Carl Ferdinand Langhans', '郎汉斯');
+  person('fuerstenau', null, '爱德华·菲尔斯滕瑙', 'Eduard Fürstenau', 'Eduard Fuerstenau');
+  person('meffert', null, '埃里希·梅费特', 'Erich Meffert');
+  person('merz', 1563610, 'H. G. 梅尔茨', 'HG Merz', 'H. G. Merz');
+  person('wallot', 77357, '保罗·瓦洛特', 'Paul Wallot');
+  person('baumgarten', 99324, '保罗·鲍姆加滕', 'Paul Baumgarten', 'Paul G. R. Baumgarten 1900–1984');
+  person('caldwell', 1647188, '阿尔弗雷德·考德威尔', 'Alfred Caldwell');
+  person('kiley', 355946, '丹·凯利', 'Dan Kiley', 'Daniel Urban Kiley');
+  person('fieger', 1037770, '卡尔·菲格尔', 'Carl Fieger');
+  person('neufert', 66726, '恩斯特·诺伊费特', 'Ernst Neufert', '诺伊弗特 诺伊费尔特');
+  person('ottens', null, '奥托·迈耶-奥滕斯', 'Otto Meyer-Ottens');
+  person('sturtzkopf', null, '贝恩哈德·施图茨科普夫', 'Bernhard Sturtzkopf');
+  person('fischerT', 61259, '特奥多尔·费舍尔', 'Theodor Fischer', '西奥多·费舍尔');
+  person('veneris', null, '埃利亚斯·维内里斯', 'Elias Veneris', 'Ilias Veneris');
+  person('gigantes', 124867282, '埃莱妮·吉甘特斯', 'Eleni Gigantes', 'Eleni Tsigantes');
+  person('pilafian', 117048655, '苏伦·皮拉菲安', 'Suren Pilafian');
+  person('birkerts', 1554720, '贡纳尔·比尔克茨', 'Gunnar Birkerts', 'Gunnars Birkerts');
+  person('graves', 314636, '迈克尔·格雷夫斯', 'Michael Graves', '迈克尔·格雷夫兹');
+  source('umedaOsaka', '大阪市 · 梅田蓝天大厦', 'City of Osaka · Umeda Sky Building',
+    'https://www.city.osaka.lg.jp/toshiseibi/page/0000643953.html');
+  source('edoMuseum', '钱高组 · 江户东京博物馆', 'Zenitaka · Edo-Tokyo Museum',
+    'https://www.zenitaka.co.jp/english/works/achievements/02-49.html');
+  source('edoFacts', '江户东京博物馆 · 设施概要', 'Edo-Tokyo Museum · Facility outline',
+    'https://edo-tokyo-museum.or.jp/about/facilities/');
+  source('wallHouseNL', '格罗宁根博物馆 · 墙宅二号', 'Groninger Museum · Wall House 2',
+    'https://www.groningermuseum.nl/wall-house-2');
+  source('byeHouse', '加拿大建筑中心 · 海杜克档案，墙宅二号', 'Canadian Centre for Architecture · John Hejduk fonds, Wall House 2',
+    'https://www.cca.qc.ca/en/archives/381969/fonds-john-hejduk/403639/professional-work/407143/wall-house/407385/wall-house-2-bye-house');
+  source('berlinStelae', '欧洲被害犹太人纪念碑基金会 · 碑林', 'Foundation Memorial to the Murdered Jews of Europe · Field of Stelae',
+    'https://www.stiftung-denkmal.de/en/memorials/memorial-to-the-murdered-jews-of-europe/');
+  source('acropolisTime', '卫城博物馆 · 建馆史', 'Acropolis Museum · Museum history',
+    'https://www.theacropolismuseum.gr/en/museum-history');
+  source('acropolisBuilding', '卫城博物馆 · 设计团队', 'Acropolis Museum · Building and design team',
+    'https://www.theacropolismuseum.gr/en/museum-building');
+  source('serralvesMuseum', '塞拉尔维斯基金会 · 美术馆建筑', 'Serralves Foundation · Museum architecture',
+    'https://www.serralves.pt/en/institucional-serralves/museu_4_visitar/');
+  source('serp2005', '蛇形画廊 · 2005 年展亭', 'Serpentine Galleries · Serpentine Gallery Pavilion 2005',
+    'https://www.serpentinegalleries.org/whats-on/serpentine-gallery-pavilion-2005-alvaro-siza-and-eduardo-souto-de-moura-cecil-balmond-0/');
+  source('fallingHistory', '流水别墅 · 设计与施工年表', 'Fallingwater · Facts and dates',
+    'https://fallingwater.org/media-resources/fallingwater-facts/');
+  source('charnleyHome', '查恩利故居博物馆 · 住宅历史', 'Charnley–Persky House Museum · History',
+    'https://charnleyperskyhouse.org/about/');
+  source('charnleyFLW', '弗兰克·劳埃德·赖特基金会 · 查恩利宅', 'Frank Lloyd Wright Foundation · Charnley–Persky House Museum',
+    'https://franklloydwright.org/site/charnley-persky-house-museum/');
+  source('helsinkiStation', '赫尔辛基中央车站 · 历史', 'Helsinki Central Railway Station · History',
+    'https://paarautatieasema.fi/en/info/history');
+  source('nmaahcLead', 'Perkins&Will · 非裔美国人历史与文化博物馆十周年', 'Perkins&Will · NMAAHC at ten',
+    'https://perkinswill.com/celebrating-nmaahcs-ten-year-anniversary/');
+  source('dundeeOpen', 'V&A 邓迪 · 建成与开放', 'V&A Dundee · Kengo Kuma visits the completed museum',
+    'https://www.vam.ac.uk/dundee/info/kengo-kuma-visits-completed-museum');
+  source('dundeeKuma', '隈研吾建筑都市设计事务所 · V&A 邓迪', 'Kengo Kuma and Associates · V&A Dundee',
+    'https://kkaa.co.jp/project/va-dundee/?language=en');
+  source('pauChurch', '法国文化部 · 波城圣伯多禄教堂', 'Ministère de la Culture · Église Saint-Pierre de Pau',
+    'https://pop.culture.gouv.fr/notice/merimee/PA64000120');
+  source('breuerWhitney', '惠特尼美术馆 · 布鲁尔馆舍', 'Whitney Museum of American Art · The Breuer Building',
+    'https://whitney.org/about/breuer-building');
+  source('tokyoArts', '东京艺术剧场 · 建设沿革', 'Tokyo Metropolitan Theatre · Development history',
+    'https://www.geigeki.jp/about/development_history/');
+  source('reichstagYears', '德国联邦议院 · 建筑年表', 'Deutscher Bundestag · Reichstag chronology',
+    'https://www.bundestag.de/besuche/architektur/reichstag/geschichte/verlauf-246958');
+  source('reichstagPaul', '德国联邦议院 · 保罗·鲍姆加滕', 'Deutscher Bundestag · Paul Baumgarten',
+    'https://www.bundestag.de/besuche/architektur/reichstag/architektur/architekten/baumgarten-246948');
+  source('bundestagDome', '德国联邦议院 · 1999 年国会大厦交接', 'Deutscher Bundestag · Handover of the Reichstag, 1999',
+    'https://www.bundestag.de/dokumente/textarchiv/1999-04-19-reichstag-631994');
+  source('operPast', '柏林国立歌剧院 · 院史', 'Staatsoper Unter den Linden · History',
+    'https://www.staatsoper-berlin.de/en/staatsoper/unter-den-linden/history/');
+  source('operListed', '柏林文保档案 · 国立歌剧院', 'Landesdenkmalamt Berlin · Staatsoper Unter den Linden',
+    'https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09095952');
+  source('operParliament', '柏林议会 · 歌剧院修缮档案，第 26–27 页', 'Berlin House of Representatives · Opera archive, pp. 26–27',
+    'https://www.parlament-berlin.de/ados/16/Kult/vorgang/k16-0138-v.Anlage.pdf#page=27');
+  source('operRebuild', '柏林国立歌剧院 · 重建与修缮', 'Staatsoper Unter den Linden · Reconstruction and renovation',
+    'https://www.staatsoper-berlin.de/de/staatsoper/unter-den-linden/sanierung/');
+  source('philBerlin', '柏林爱乐乐团 · 爱乐厅', 'Berliner Philharmoniker · Philharmonie Berlin',
+    'https://www.berliner-philharmoniker.de/en/about-us/philharmonie/');
+  source('haeringHaus', '巴登-符腾堡文物基金会 · 雨果·黑林', 'Denkmalstiftung Baden-Württemberg · Hugo Häring',
+    'https://denkmalstiftung-baden-wuerttemberg.de/wissen/baumeister/g-i-baumeister/hugo-haering-1882-1958/');
+  source('zedekYear', '底特律历史学会 · 沙阿雷·泽德克会堂', 'Detroit Historical Society · Congregation Shaarey Zedek',
+    'https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/congregation-shaarey-zedek');
+  source('goodmanHouse', '密歇根现代建筑档案 · 沙阿雷·泽德克会堂', 'Michigan Modern · Congregation Shaarey Zedek Synagogue',
+    'https://www.michiganmodern.org/modern-buildings/congregation-shaarey-zedek-synagogue/');
+  source('morumbiYears', '圣保罗足球俱乐部 · 体育场落成纪事', 'São Paulo FC · Stadium completion',
+    'https://www.saopaulofc.net/a-conclusao-do-estadio-do-morumbis/');
+  source('morumbiTeam', '圣保罗足球俱乐部 · 体育场竞赛与团队', 'São Paulo FC · Stadium competition and team',
+    'https://www.saopaulofc.net/o-clube/historia/morumbis/');
+  source('lafayettePark', '底特律历史学会 · 拉斐特公园住区', 'Detroit Historical Society · Lafayette Park',
+    'https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/mies-van-der-rohe-residential-district-lafayette-park');
+  source('lafayetteTriplet', '密歇根现代建筑档案 · 拉斐特公园住区，第 2 页', 'Michigan Modern · Lafayette Park, p. 2',
+    'https://www.michiganmodern.org/wp-content/uploads/2023/04/mm_det-laf-elm_final.pdf#page=2');
+  source('sunBuild', '中山陵园管理局 · 中山陵景区', 'Sun Yat-sen Mausoleum Administration · Construction phases',
+    'https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/');
+  source('sunDesign', '中山陵园管理局 · 中山陵设计', 'Sun Yat-sen Mausoleum Administration · Design selection',
+    'https://zschina.nanjing.gov.cn/lyzx/202411/t20241121_5015757.html');
+  source('gateArchSite', '美国国家公园管理局 · 纪念地景观', 'National Park Service · National Expansion Memorial landscape',
+    'https://www.nps.gov/articles/national-expansion-memorial-landscape-450006.htm');
+  source('gateArch', '美国国家公园管理局 · 圣路易斯拱门', 'National Park Service · Gateway Arch history',
+    'https://www.nps.gov/jeff/learn/historyculture/index.htm');
+  source('dessauBuilding', '德绍包豪斯基金会 · 包豪斯校舍', 'Bauhaus Dessau Foundation · Bauhaus Building',
+    'https://bauhaus-dessau.de/en/venues/bauhaus-building/');
+  source('pfullingen', '普富林根市 · 普富林根会堂', 'Stadt Pfullingen · Pfullinger Hallen',
+    'https://www.pfullingen.de/adresse/Pfullinger-Hallen-address2902');
+  source('wiesbadenMuseum', '威斯巴登博物馆 · 建馆史', 'Museum Wiesbaden · History',
+    'https://museum-wiesbaden.de/geschichte');
+  source('chalkVilla', '帕纳约蒂斯·察科普洛斯 · OMA 在希腊的项目，第 533 页与注 17', 'Panayotis Tsakopoulos · OMA projects in Greece, p. 533 and n. 17',
+    'https://www.researchgate.net/publication/400299458_Architecture_in_Neverland_OMA_projects_in_Greece_1980-1987');
+  source('diaReopen', '底特律美术馆 · 馆长回顾', 'Detroit Institute of Arts · Director’s letter',
+    'https://dia.org/about/blog/director-december-2019');
+  source('diaCret', '底特律美术馆 · 建筑沿革', 'Detroit Institute of Arts · Museum history',
+    'https://dia.org/about');
+  source('diaCourt', '底特律美术馆馆刊 · 第 38 卷第 3 期，第 45 页', 'Bulletin of the Detroit Institute of Arts · 38(3), p. 45',
+    'https://www.jstor.org/stable/41505760');
+  source('diaWings', '底特律美术馆 · 建筑简表', 'Detroit Institute of Arts · Fact sheet',
+    'https://dia.org/about/media-room/fact-sheet');
+  source('diaGraves', '迈克尔·格雷夫斯事务所 · 底特律美术馆', 'Michael Graves · The Detroit Institute of Arts',
+    'https://michaelgraves.com/project/the-detroit-institute-of-arts/');
+  source('patrasGigantes', '帕特雷大学 · 吉甘特斯与曾格里斯', 'University of Patras · Gigantes and Zenghelis',
+    'https://www.arch.upatras.gr/en/node/5523');
+  work(1151808, 'umedaOsaka', 1993, east, '梅田蓝天大厦', 'Umeda Sky Building', '大阪', 'Osaka', 'hara');
+  phase('hara', '与 Atelier Φ 共同设计 · 1993 年建成', 'Designed with Atelier Φ · completed 1993');
+  work(1191042, 'edoMuseum', 1992, east, '江户东京博物馆', 'Edo-Tokyo Museum', '东京', 'Tokyo', 'kikutake');
+  phase('kikutake', '菊竹清训建筑设计事务所 · 1992 年竣工，1993 年开馆', 'Kikutake Architects · completed 1992, opened 1993', 'edoFacts', 1993);
+  work(17514866, 'wallHouseNL', 2001, eu, '墙宅二号（拜伊住宅）', 'Wall House II (Bye House)', '格罗宁根', 'Groningen', 'hejduk');
+  phase('hejduk', '美国原方案 · 海杜克去世后在格罗宁根建成', 'Original US design · realised posthumously in Groningen', 'byeHouse');
+  work(160700, 'berlinStelae', 2005, eu, '欧洲被害犹太人纪念碑', 'Memorial to the Murdered Jews of Europe', '柏林', 'Berlin', 'eisenman');
+  phase('eisenman', '地面碑林设计 · 2005 年揭幕', 'Field of Stelae · inaugurated 2005');
+  work(421084, 'acropolisTime', 2009, eu, '卫城博物馆', 'Acropolis Museum', '雅典', 'Athens', 'tschumi', 'photiadis', 'rutten');
+  phase('tschumi', '主创建筑师 · 2009 年开馆', 'Architect and lead designer · opened 2009', 'acropolisBuilding');
+  phase('photiadis', '合作建筑师 · 雅典', 'Associate architect · Athens', 'acropolisBuilding');
+  phase('rutten', '项目建筑师 · 伯纳德·屈米建筑事务所', 'Project architect · Bernard Tschumi Architects', 'acropolisBuilding');
+  work(1954380, 'serralvesMuseum', 1999, eu, '塞拉尔维斯当代艺术博物馆', 'Serralves Museum of Contemporary Art', '波尔图', 'Porto', 'siza');
+  phase('siza', '原馆设计 · 1991 年启动，1999 年开馆', 'Original museum · design began 1991, opened 1999');
+  work(117048894, 'serp2005', 2005, eu, '蛇形画廊展亭 · 2005', 'Serpentine Gallery Pavilion 2005', '伦敦', 'London', 'siza', 'moura', 'balmond');
+  phase('siza', '与德·莫拉共同设计', 'Co-design with Souto de Moura');
+  phase('moura', '与西扎共同设计', 'Co-design with Siza');
+  phase('balmond', '设计协作 · 奥雅纳', 'Design collaboration · Arup');
+  work(463179, 'fallingHistory', 1938, us, '流水别墅（落水山庄）', 'Fallingwater', '米尔伦', 'Mill Run', 'wright');
+  phase('wright', '1935 年设计 · 主宅 1938 年落成，客宅 1939 年建成', 'Designed 1935 · main house completed 1938, guest house 1939', null, 1935);
+  work(6131262, 'charnleyHome', 1892, us, '詹姆斯·查恩利宅', 'James Charnley House (Charnley–Persky House)', '芝加哥', 'Chicago', 'sullivan', 'wright');
+  phase('sullivan', '1891 年受托 · 1892 年建成', 'Commissioned 1891 · completed 1892');
+  phase('wright', '首席绘图员，参与设计 · 具体分工有争议', 'Chief draftsman and design contributor · exact scope debated', 'charnleyFLW');
+  work(1044613, 'helsinkiStation', 1919, eu, '赫尔辛基中央车站', 'Helsinki Central Railway Station', '赫尔辛基', 'Helsinki', 'eliel');
+  phase('eliel', '主站房设计 · 1919 年启用，部分工程仍在继续', 'Station building · inaugurated in 1919 before all work was complete');
+  work(3073495, 'nmaahcLead', 2016, us, '美国国家非裔美国人历史与文化博物馆', 'National Museum of African American History and Culture', '华盛顿特区', 'Washington, DC', 'adjaye', 'freelon');
+  phase('adjaye', '联合团队主创设计师 · 2016 年开馆', 'Lead designer · Freelon Adjaye Bond / SmithGroup');
+  phase('freelon', '主责建筑师 · 统筹各阶段团队工作', 'Lead architect · coordinated the team across all phases');
+  work(43674688, 'dundeeOpen', 2018, eu, 'V&A 邓迪设计博物馆', 'V&A Dundee', '邓迪', 'Dundee', 'kuma');
+  phase('kuma', '隈研吾建筑都市设计事务所 · 2018 年建成', 'Kengo Kuma and Associates · completed 2018', 'dundeeKuma');
+  work(60391322, 'pauChurch', 1970, eu, '波城圣伯多禄教堂', 'Église Saint-Pierre de Pau', '波城', 'Pau', 'remondet');
+  phase('remondet', '教堂建筑设计 · 1969–1970 年建造', 'Church design · built 1969–1970');
+  work(105724647, 'breuerWhitney', 1966, us, '惠特尼美术馆原馆（布鲁尔大楼）', 'The Breuer Building (945 Madison Avenue)', '纽约', 'New York', 'breuer', 'hamiltonSmith');
+  phase('breuer', '原美术馆设计 · 1966 年建成', 'Original Whitney Museum building · completed 1966');
+  phase('hamiltonSmith', '与布鲁尔合作设计', 'Design collaboration with Breuer');
+  work(1956181, 'tokyoArts', 1990, east, '东京艺术剧场', 'Tokyo Metropolitan Theatre', '东京', 'Tokyo', 'ashihara');
+  phase('ashihara', '1985 年基本设计，1986 年实施设计 · 1990 年开馆', 'Preliminary design 1985, detailed design 1986 · opened 1990', null, 1985);
+  work(151897, 'reichstagYears', 1894, eu, '德国国会大厦', 'Reichstag', '柏林', 'Berlin', 'wallot', 'fischerT', 'baumgarten', 'foster');
+  phase('wallot', '初建与原穹顶 · 1884–1894', 'Original building and dome · 1884–1894', null, 1894);
+  phase('fischerT', '瓦洛特的国会大厦项目办公室 · 1886–1889', 'Wallot’s project office for the Reichstag · 1886–1889', 'fischerOffice', 1889);
+  phase('baumgarten', '战后重建 · 1961–1973', 'Postwar reconstruction · 1961–1973', 'reichstagPaul', 1973);
+  phase('foster', '议事厅改建与玻璃穹顶 · 1999 年移交', 'New debating chamber and glass dome · handed over 1999', 'bundestagDome', 1999);
+  work(312576, 'operPast', 1742, eu, '柏林国立歌剧院', 'Staatsoper Unter den Linden (Berlin State Opera)', '柏林', 'Berlin', 'knobelsdorff', 'langhansG', 'langhansF', 'fuerstenau', 'meffert', 'paulick', 'merz');
+  phase('knobelsdorff', '歌剧院初建 · 1742 年首演', 'Original opera house · first performance 1742', 'operPast', 1742);
+  phase('langhansG', '内部改造 · 1787', 'Interior remodelling · 1787', 'operListed', 1787);
+  phase('langhansF', '火灾后重建，保留外观 · 1843–1844', 'Rebuilt after a fire, preserving the exterior · 1843–1844', 'operListed', 1844);
+  phase('fuerstenau', '舞台扩建 · 1926–1928', 'Stage extension · 1926–1928', 'operParliament', 1928);
+  phase('meffert', '战时修复 · 1941–1942', 'Wartime reconstruction · 1941–1942', 'operParliament', 1942);
+  phase('paulick', '主持战后重建与观众厅设计 · 1955 年重开', 'Postwar reconstruction and auditorium design · reopened 1955', 'operRebuild', 1955);
+  phase('merz', '保护修缮与声学改造 · 2010–2017', 'Conservation and acoustic improvements · 2010–2017', 'operRebuild', 2017);
+  work(32653910, 'philBerlin', 1963, eu, '柏林爱乐厅', 'Philharmonie Berlin', '柏林', 'Berlin', 'scharoun');
+  phase('scharoun', '主音乐厅设计 · 1963 年开幕', 'Main concert hall · opened 1963');
+  work(67704915, 'haeringHaus', 1950, eu, '比伯拉赫黑林住宅', 'Hugo-Häring-Haus', '比伯拉赫', 'Biberach an der Riß', 'haering');
+  phase('haering', '1950 年为施密茨家族设计的两宅之一', 'One of two houses designed for the Schmitz family in 1950');
+  work(5160670, 'zedekYear', 1963, us, '沙阿雷·泽德克犹太会堂', 'Congregation Shaarey Zedek Synagogue', '绍斯菲尔德', 'Southfield', 'goodman');
+  phase('goodman', '整体设计 · Albert Kahn Associates 负责施工图及工程，1963 年奉献典礼', 'Overall design. Albert Kahn Associates handled drawings and engineering · dedicated 1963', 'goodmanHouse');
+  work(821761, 'morumbiYears', 1960, latin, '莫伦比体育场', 'Morumbi Stadium', '圣保罗', 'São Paulo', 'artigas');
+  phase('artigas', '团队方案中选 · 1960 年部分开放，1970 年全面落成', 'Winning team design · opened in part in 1960, completed in 1970', 'morumbiTeam', 1970);
+  work('lafayette-park-detroit', 'lafayettePark', 1956, us, '拉斐特公园住区', 'Lafayette Park, Detroit', '底特律', 'Detroit', 'hilberseimer', 'mies', 'caldwell');
+  phase('hilberseimer', '城市规划 · 1956 年开工', 'Urban planning · construction started 1956', 'lafayetteTriplet');
+  phase('mies', '住区建筑设计', 'Residential architecture', 'lafayetteTriplet');
+  phase('caldwell', '景观设计', 'Landscape architecture', 'lafayetteTriplet');
+  work(1338405, 'sunBuild', 1929, east, '中山陵', 'Sun Yat-sen Mausoleum', '南京', 'Nanjing', 'luYanzhi');
+  phase('luYanzhi', '1925 年设计中选，负责详图和监理 · 1929 年主体竣工，1931 年全期完成', 'Winning design in 1925, drawings and supervision · main works completed 1929, full complex 1931', 'sunDesign', 1925);
+  work(2027162, 'gateArchSite', 1965, us, '圣路易斯大拱门', 'Gateway Arch', '圣路易斯', 'St. Louis', 'eero', 'kiley', 'roche', 'dinkeloo');
+  phase('eero', '拱门设计 · 1948 年方案中选，1965 年建成', 'Arch design · competition won in 1948, completed in 1965', 'gateArch', 1948);
+  phase('kiley', '纪念地景观设计 · 1948 年中选方案', 'Memorial grounds · landscape architect on the 1948 winning team', null, 1948);
+  phase('roche', '沙里宁去世后与丁克卢共同完成项目', 'Completed the project with Dinkeloo after Saarinen’s death', 'rocheCareer', 1965);
+  phase('dinkeloo', '沙里宁去世后与罗奇共同完成项目', 'Completed the project with Roche after Saarinen’s death', 'rocheCareer', 1965);
+  work(516770, 'dessauBuilding', 1926, eu, '德绍包豪斯校舍', 'Bauhaus Building, Dessau', '德绍', 'Dessau', 'gropius', 'fieger', 'neufert', 'ottens', 'sturtzkopf', 'breuer');
+  phase('gropius', '由私人事务所主持设计与实施 · 1926 年开幕', 'Design and execution led by his private office · opened 1926');
+  phase('fieger', '格罗皮乌斯事务所主要成员', 'Key contributor in Gropius’s office');
+  phase('neufert', '格罗皮乌斯事务所主要成员', 'Key contributor in Gropius’s office');
+  phase('ottens', '格罗皮乌斯事务所主要成员', 'Key contributor in Gropius’s office');
+  phase('sturtzkopf', '格罗皮乌斯事务所主要成员', 'Key contributor in Gropius’s office');
+  phase('breuer', '礼堂、餐厅等空间的钢管家具', 'Tubular steel furniture for the auditorium, dining room and other spaces');
+  work(61743247, 'pfullingen', 1907, eu, '普富林根会堂', 'Pfullinger Hallen', '普富林根', 'Pfullingen', 'fischerT');
+  phase('fischerT', '会堂设计 · 1907 年建成', 'Hall design · completed 1907');
+  work(128215538, 'wiesbadenMuseum', 1915, eu, '威斯巴登博物馆', 'Museum Wiesbaden', '威斯巴登', 'Wiesbaden', 'fischerT');
+  phase('fischerT', '新馆设计 · 1913–1915 年建造', 'New museum building · built 1913–1915');
+  work(141203756, 'chalkVilla', 1984, eu, '查尔基亚迪斯别墅', 'Villa Chalkiadis (Chalkiades)', '米蒂利尼', 'Mytilene', 'elia', 'veneris', 'gigantes');
+  phase('elia', '与维内里斯共同设计 · 1978–1984', 'Co-design with Veneris · 1978–1984');
+  phase('veneris', '与曾格里斯共同设计 · 1978–1984', 'Co-design with Zenghelis · 1978–1984');
+  phase('gigantes', '设计协作 · 1978–1984 年方案', 'Design collaboration · 1978–1984 scheme');
+  work(1201549, 'diaReopen', 1927, us, '底特律美术馆', 'Detroit Institute of Arts', '底特律', 'Detroit', 'cret', 'pilafian', 'birkerts', 'graves');
+  phase('cret', '伍德沃德大道主楼设计 · 1927 年迁入', 'Original Woodward Avenue building · occupied in 1927', 'diaCret', 1927);
+  phase('pilafian', '里维拉庭院地坪和喷泉改造 · 1958', 'Rivera Court floor and fountain renovation · 1958', 'diaCourt', 1958);
+  phase('birkerts', '南翼 1966 年，北翼 1971 年', 'South wing in 1966 and north wing in 1971', 'diaWings', 1971);
+  phase('graves', '事务所负责改扩建 · 馆方 2007 年重开，事务所列 2008 年完工', 'Renovation and expansion · reopened 2007, firm lists completion in 2008', 'diaGraves', 2007);
+  link('acropolisBuilding', 'tschumi', 'project', 'photiadis', '卫城博物馆由屈米主创，福蒂亚迪斯担任雅典合作建筑师。', 'Tschumi led the design of the Acropolis Museum with Photiadis as associate architect in Athens.');
+  link('acropolisBuilding', 'tschumi', 'project', 'rutten', '在屈米团队里，鲁滕担任卫城博物馆的项目建筑师。', 'Rutten was project architect on Tschumi’s team for the Acropolis Museum.');
+  link('serp2005', 'siza', 'project', 'moura', '西扎和德·莫拉共同设计了伦敦 2005 年的蛇形画廊展亭。', 'Siza and Souto de Moura co-designed the 2005 Serpentine Pavilion in London.');
+  link('serp2005', 'moura', 'project', 'balmond', '德·莫拉和西扎与巴尔蒙德、奥雅纳合作完成 2005 年展亭。', 'Souto de Moura and Siza worked with Balmond and Arup on the 2005 pavilion.');
+  link('serp2005', 'siza', 'project', 'balmond', '巴尔蒙德和奥雅纳参与了西扎与德·莫拉的 2005 年展亭。', 'Balmond and Arup collaborated with Siza and Souto de Moura on the 2005 pavilion.');
+  link('charnleyFLW', 'sullivan', 'project', 'wright', '沙利文受托设计芝加哥的查恩利宅，赖特以首席绘图员身份参与。两人的具体分工仍有争议。', 'Sullivan received the Charnley House commission. Wright contributed as chief draftsman. Their exact shares remain debated.');
+  link('nmaahcLead', 'freelon', 'project', 'adjaye', '在华盛顿的非裔美国人历史与文化博物馆，弗里隆统筹建筑团队，阿贾耶主持设计。', 'At the National Museum of African American History and Culture, Freelon led the architectural team and Adjaye led design.');
+  link('breuerWhitney', 'breuer', 'project', 'hamiltonSmith', '布鲁尔与汉密尔顿·史密斯合作设计了纽约麦迪逊大道上的惠特尼美术馆原馆。', 'Breuer and Hamilton Smith designed the former Whitney Museum building on Madison Avenue together.');
+  link('lafayetteTriplet', 'hilberseimer', 'project', 'mies', '在拉斐特公园住区，希尔伯斯埃默负责规划，密斯负责建筑。', 'Hilberseimer and Mies devised the plan for Lafayette Park, with Mies designing the buildings.');
+  link('lafayettePark', 'mies', 'project', 'caldwell', '密斯与考德威尔合作，把拉斐特公园住区的住宅和景观组织在一起。', 'Mies and Caldwell worked together on the buildings and landscape of Lafayette Park.');
+  link('lafayetteTriplet', 'hilberseimer', 'project', 'caldwell', '希尔伯斯埃默与景观建筑师考德威尔参与底特律拉斐特公园的总体布局。', 'Hilberseimer and landscape architect Caldwell helped shape the site plan for Lafayette Park in Detroit.');
+  link('gateArchSite', 'eero', 'project', 'kiley', '沙里宁与凯利的圣路易斯方案在 1948 年中选，分别负责拱门与纪念地景观。', 'Saarinen designed the arch and Kiley the landscape for the winning 1948 proposal in St. Louis.');
+  link('haeringHaus', 'fischerT', 'teacher', 'haering', '黑林在斯图加特师从费舍尔，1903 年通过建筑学国家考试。', 'Häring studied under Fischer in Stuttgart and passed his state examination in architecture in 1903.');
+  link('dessauBuilding', 'gropius', 'office', 'fieger', '菲格尔是格罗皮乌斯私人事务所负责德绍包豪斯校舍的主要成员之一。', 'Fieger was a key member of Gropius’s private office on the Dessau Bauhaus building.');
+  link('dessauBuilding', 'gropius', 'office', 'neufert', '诺伊费特在格罗皮乌斯事务所参与德绍包豪斯校舍的设计和实施。', 'Neufert worked with Gropius’s office on the design and construction of the Dessau Bauhaus.');
+  link('dessauBuilding', 'gropius', 'office', 'ottens', '迈耶-奥滕斯在格罗皮乌斯事务所参与了德绍包豪斯校舍项目。', 'Meyer-Ottens was an associate in Gropius’s office on the Dessau Bauhaus project.');
+  link('dessauBuilding', 'gropius', 'office', 'sturtzkopf', '施图茨科普夫是格罗皮乌斯事务所德绍包豪斯校舍项目组成员。', 'Sturtzkopf worked in Gropius’s office on the Dessau Bauhaus building.');
+  link('chalkVilla', 'elia', 'teacher', 'veneris', '维内里斯在伦敦建筑联盟学院跟随曾格里斯学习，后来一起在希腊开展设计工作。', 'Veneris studied under Zenghelis at the Architectural Association in London before they worked together in Greece.');
+  link('chalkVilla', 'elia', 'project', 'veneris', '米蒂利尼的查尔基亚迪斯别墅是曾格里斯与维内里斯在希腊共同设计的第一个项目。', 'Villa Chalkiadis in Mytilene was the first project Zenghelis and Veneris designed together in Greece.');
+  link('chalkVilla', 'elia', 'project', 'gigantes', '吉甘特斯与曾格里斯、维内里斯合作设计查尔基亚迪斯别墅。', 'Gigantes worked with Zenghelis and Veneris on the design of Villa Chalkiadis.');
+  link('chalkVilla', 'zaha', 'teacher', 'gigantes', '吉甘特斯在伦敦建筑联盟学院是扎哈·哈迪德的学生。', 'Gigantes studied under Zaha Hadid at the Architectural Association in London.');
+  link('chalkVilla', 'rem', 'teacher', 'veneris', '维内里斯在建筑联盟学院第九设计组学习，导师是库哈斯和曾格里斯。', 'Veneris studied in Diploma Unit 9 at the Architectural Association with Koolhaas and Zenghelis.');
+  link('patrasGigantes', 'elia', 'founders', 'gigantes', '1987 年，曾格里斯和吉甘特斯在雅典共同成立 Gigantes Zenghelis Architects。', 'Zenghelis and Gigantes founded Gigantes Zenghelis Architects in Athens in 1987.');
+
+  // Offices, partnerships, instruction and later phases documented separately.
+  work(901259, 'trinityHome', 1877, us, '波士顿三一堂', 'Trinity Church, Boston', '波士顿', 'Boston', 'richardson');
+  phase('richardson', '科普利广场教堂设计 · 1877 年启用', 'Church at Copley Square · in use since 1877', 'trinityBoston');
+  work(2550491, 'whiteNYC', 1895, us, '华盛顿广场拱门', 'Washington Square Arch', '纽约', 'New York', 'white');
+  phase('white', '石拱门设计 · 1895 年举行落成典礼', 'Design of the stone arch · dedicated 1895');
+  work(7306310, 'redtopSAH', 1878, us, '豪威尔斯住宅（红顶屋）', 'William Dean Howells House (Redtop)', '贝尔蒙特', 'Belmont, Massachusetts', 'mead', 'mckim');
+  phase('mead', '阿默斯特学院藏米德住宅设计档案 · 1876–1878', 'Amherst College holds Mead’s designs for the house, 1876–1878', 'meadAmherst');
+  phase('mckim', '建筑史学会将设计归于麦金及当时的事务所', 'SAH Archipedia identifies McKim and the firm of McKim, Mead and Bigelow');
+  work(737484, 'seagramPark', 1958, us, '西格拉姆大厦', 'Seagram Building', '纽约', 'New York', 'mies', 'johnson');
+  phase('mies', '建筑设计 · 1958 年建成', 'Building design · completed 1958');
+  phase('johnson', '与密斯合作完成部分设计', 'Collaborated with Mies on elements of the design');
+  work(5532055, 'gmCenter', 1956, us, '通用汽车技术中心', 'General Motors Technical Center', '沃伦', 'Warren, Michigan', 'eliel', 'eero', 'birkerts', 'roche', 'dinkeloo', 'venturi');
+  phase('eliel', '主持首轮规划设计 · 1944–1945', 'Led initial planning and design · 1944–1945', null, 1945);
+  phase('eero', '1949 年起主持主要阶段，1956 年启用', 'Led the main phase from 1949 · dedicated in 1956', null, 1949);
+  phase('birkerts', '1951 年加入沙里宁事务所后参加设计', 'Joined Saarinen’s office in 1951 and worked on the project', 'birkVenturi', 1951);
+  phase('roche', '沙里宁事务所项目团队', 'Saarinen project team', 'birkVenturi');
+  phase('dinkeloo', '沙里宁事务所项目团队', 'Saarinen project team', 'birkVenturi');
+  phase('venturi', '项目设计协作', 'Project collaborator', 'birkVenturi');
+  link('mckimCareer', 'richardson', 'mentor', 'mckim', '麦金在甘布里尔与理查森事务所当绘图员，理查森是他的导师。', 'McKim worked as a draftsman at Gambrill and Richardson, where Richardson was his mentor.');
+  link('richardsonWhite', 'richardson', 'office', 'white', '理查森着手设计波士顿三一堂时，怀特进入其事务所学习。', 'White trained in Richardson’s office as work began on Trinity Church in Boston.');
+  link('mckimCareer', 'mckim', 'founders', 'white', '1879 年，麦金、米德和怀特合伙成立事务所。', 'McKim, Mead and White established their partnership in 1879.');
+  link('mckimCareer', 'mckim', 'founders', 'mead', '麦金与米德在 1879 年和怀特成立三人合伙事务所。', 'McKim and Mead formed a three-way partnership with White in 1879.');
+  link('mckimCareer', 'mead', 'founders', 'white', '米德与怀特是麦金、米德与怀特事务所的共同创办人。', 'Mead and White co-founded McKim, Mead and White.');
+  link('seagramPark', 'mies', 'project', 'johnson', '在纽约西格拉姆大厦项目中，约翰逊与密斯合作完成了部分设计。', 'Johnson collaborated with Mies on elements of the Seagram Building in New York.');
+  link('gmCenter', 'eliel', 'project', 'eero', '通用汽车技术中心早期由埃利尔主持。1949 年埃罗接手主要阶段，两人继续合作。', 'Eliel led early planning for the GM Technical Center. He and Eero worked together as Eero took the design lead in 1949.');
+  link('rocheCareer', 'eero', 'office', 'roche', '罗奇在沙里宁事务所工作，1954 年起担任主要设计助手。', 'Roche became Eero Saarinen’s principal design associate in 1954.');
+  link('rocheCareer', 'eero', 'office', 'dinkeloo', '丁克卢于 1951 年加入沙里宁事务所。', 'Dinkeloo joined the Saarinen office in 1951.');
+  link('rocheCareer', 'roche', 'project', 'dinkeloo', '沙里宁去世后，罗奇和丁克卢共同完成了圣路易斯拱门等在建项目。', 'After Saarinen died, Roche and Dinkeloo completed ongoing projects including the Gateway Arch.');
+  link('birkVenturi', 'eero', 'office', 'birkerts', '比尔克茨于 1951 年进入沙里宁事务所，参与通用汽车技术中心设计。', 'Birkerts joined Saarinen’s office in 1951 and worked on the General Motors Technical Center.');
+  link('birkVenturi', 'birkerts', 'project', 'venturi', '比尔克茨与文丘里在通用汽车技术中心项目上共事。', 'Birkerts and Venturi worked together on the General Motors Technical Center.');
+  link('gravesEis', 'graves', 'project', 'eisenman', '两人从 1963 年起在普林斯顿合作，研究了新泽西走廊线性城市和曼哈顿滨水区。', 'Graves and Eisenman began working together at Princeton in 1963. Their studies included the Jersey Corridor Linear City and Manhattan waterfront.');
+  link('gravesTod', 'graves', 'teaching', 'meier', '托德·威廉姆斯回忆，格雷夫斯与迈耶在普林斯顿共同讲授过他早期的一门建筑课。', 'Tod Williams recalls that Graves and Meier co-taught one of his first architecture courses at Princeton.');
+  link('gravesTod', 'graves', 'teacher', 'williams', '格雷夫斯教过威廉姆斯，后来又向他介绍在迈耶事务所工作的机会。', 'Graves taught Williams at Princeton and later told him about a job with Meier.');
+  link('gravesTod', 'meier', 'teacher', 'williams', '威廉姆斯在普林斯顿学习建筑时上过迈耶的课。', 'Williams took an architecture course with Meier at Princeton.');
+  link('gravesTod', 'meier', 'office', 'williams', '威廉姆斯在迈耶事务所工作了六年半，早期项目包括西贝斯艺术家住宅。', 'Williams worked in Meier’s office for six and a half years. His early assignments included Westbeth.');
+  link('gravesHouse', 'corb', 'influence', 'graves', '格雷夫斯事务所将汉塞尔曼住宅的几何构成追溯到勒·柯布西耶的影响。', 'Graves’s practice traces the geometry of the Hanselmann House to the influence of Le Corbusier.');
+  link('langhansEarly', 'palladio', 'influence', 'langhansG', '老朗汉斯设计柏林兽医学校的解剖讲堂时，外观借鉴了帕拉第奥的别墅。', 'The exterior of Langhans’s anatomy theatre for the Berlin veterinary school draws on Palladio’s villas.');
+  link('langhansYounger', 'langhansG', 'teacher', 'langhansF', '小朗汉斯受过父亲的专业训练，并在 1800–1802 年参与了父亲设计的柏林剧院工程。', 'The younger Langhans trained with his father and took part in building the Berlin theatre designed by him in 1800–1802.');
+  link('fischerOffice', 'wallot', 'office', 'fischerT', '19 世纪 80 年代后期，费舍尔在瓦洛特负责柏林国会大厦的项目办公室工作。', 'In the late 1880s Fischer worked in Wallot’s office on the Berlin Reichstag.');
+  link('merzInfluence', 'mies', 'influence', 'merz', '梅尔茨在采访中把密斯列为榜样，特别提到结构和形式。', 'In an interview, Merz named Mies as a model for his approach to construction and form.');
+  link('kaijiPractice', 'kaiji', 'influence', 'chang', '张永和回忆，学建筑时张开济让他画一间小屋，推算屋檐在墙面投下的阴影。', 'Yung Ho Chang recalls that Zhang Kaiji asked him to draw a small house and work out the shadow its eaves cast on the wall.', 'kaijiInfluence');
+  link('qiCao', 'qiK', 'teacher', 'caoBin', '曹斌在导师齐康指导下参与梅园新村纪念馆设计，这也是他的硕士毕业课题。', 'Cao Bin worked on the Meiyuan Xincun Memorial Hall under his supervisor Qi Kang as part of his master’s work.');
+  link('szuteachers', 'zhongDK', 'teaching', 'jianmin', '深圳大学在仲德崑推动的课程改革中开设《建筑概论》，他与孟建民同为该课导师。', 'Zhong Dekun helped introduce the architecture course at Shenzhen University. He and Meng Jianmin were among its tutors.');
+  link('yeCenter', 'cuikai', 'office', 'yeshuiqing', '叶水清在崔愷主持的中国院本土设计研究中心担任主任建筑师。', 'Ye Shuiqing served as a principal architect at CADG’s Local Design Research Center, led by Cui Kai.', 'yeCADG');
+  link('panSYS', 'wangDH', 'office', 'jinShi', '金石开在王大闳的事务所工作，参与台北国父纪念馆细部设计。', 'Jin Shikai worked in Wang Da-hong’s office on the detailing of the memorial hall in Taipei.', 'wangJin');
+  link('panSYS', 'pan', 'project', 'jinShi', '潘有光带领国父纪念馆细部设计小组，金石开是小组成员。', 'Jin Shikai worked on Pan Youguang’s team developing details for the National Dr. Sun Yat-sen Memorial Hall.');
+  link('mies', 'cirici', 'project', 'sola-morales', '西里西、索拉-莫拉莱斯和拉莫斯受托研究、设计和监督巴塞罗那德国馆重建。', 'Cirici, Solà-Morales and Ramos were commissioned to research, design and oversee the reconstruction of the Barcelona Pavilion.');
+  link('mies', 'ramos-galino', 'project', 'cirici', '拉莫斯与西里西合作研究和复建 1929 年德国馆。', 'Ramos and Cirici worked together to research and reconstruct the 1929 German Pavilion.');
+  link('mies', 'ramos-galino', 'project', 'sola-morales', '拉莫斯和索拉-莫拉莱斯共同负责德国馆重建的研究、设计和监理。', 'Ramos and Solà-Morales were on the team responsible for research, design and supervision of the pavilion reconstruction.');
+  link('isabelMacba', 'bachs', 'project', 'ramos-galino', '巴克斯与拉莫斯同属巴塞罗那当代艺术博物馆的本地合作团队。', 'Bachs and Ramos were members of the local partnership on the MACBA project.', 'macba');
+  link('isabelMacba', 'meier', 'project', 'bachs', '在巴塞罗那当代艺术博物馆项目上，迈耶的纽约事务所与巴克斯等本地建筑师组成合作团队。', 'Meier’s New York office formed a partnership with Bachs and other local architects to design MACBA.', 'macba');
+  link('otto', 'otto', 'project', 'leonhardt', '奥托与莱昂哈特合作设计了慕尼黑奥运场馆的张拉屋盖。', 'Otto and Leonhardt collaborated on the tensile roofs for the Munich Olympics.');
+  link('otto', 'behnisch', 'project', 'leonhardt', '贝尼施、奥托和莱昂哈特共同设计了慕尼黑奥运场馆屋盖。', 'Behnisch, Otto and Leonhardt worked together on the roofs for the Munich Olympics.');
+  link('gilOffice', 'diller', 'office', 'gilmartin', '吉尔马丁于 2004 年加入 DS+R，与迪勒合作设计，2015 年成为合伙人。', 'Gilmartin joined DS+R in 2004, collaborated with Diller and became a partner in 2015.', 'renfroOffice');
+  link('gilOffice', 'scofidio', 'office', 'gilmartin', '吉尔马丁在 DS+R 与斯科菲迪奥合作，2015 年成为合伙人。', 'Gilmartin worked with Scofidio at DS+R and became a partner in 2015.');
 
   return { people, sources, works, relations };
 })();

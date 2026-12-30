@@ -116,6 +116,8 @@ window.ARCH_INDEX = (function () {
       const work = { ...prev, credits };
       if (kind === 'reading') {
         work.reading = item;
+        const dates = [item.year, ...Object.values(item.phases || {}).map(phase => phase.year)];
+        work.readingYears = [...new Set(dates.filter(Number.isInteger))].sort((a, b) => a - b);
         if (item.institution && entities[item.institution]) {
           add(related, item.institution, id);
           add(related, id, item.institution);
@@ -129,10 +131,8 @@ window.ARCH_INDEX = (function () {
       }
       // Search by the source period OR a documented later phase / opening.
       // Neither changes the period used for the pinned coverage grid.
-      const periods = new Set([work.period, period(work.reading?.year), period(work.opened)]);
-      for (const part of Object.values(work.reading?.phases || {})) {
-        if (part.year) periods.add(period(part.year));
-      }
+      const periods = new Set([work.period, period(work.opened)]);
+      for (const year of work.readingYears || []) periods.add(period(year));
       if (periods.size > 1) periods.delete('unknown');
       work.catalogPeriods = [...periods];
       add(references, id, source);
@@ -167,9 +167,11 @@ window.ARCH_INDEX = (function () {
         }
       }
     }
-    for (const list of worksByPerson.values()) {
-      list.sort((a, b) => Number(Boolean(b.reading)) - Number(Boolean(a.reading)) ||
-        (b.reading?.year || 0) - (a.reading?.year || 0));
+    for (const [personId, list] of worksByPerson) {
+      // A recent renovation belongs with this contributor’s recent work.
+      const priority = work => work.reading?.authors.includes(personId) ? 2 : (work.reading ? 1 : 0);
+      const year = work => work.reading?.phases?.[personId]?.year ?? work.reading?.year ?? work.opened ?? 0;
+      list.sort((a, b) => priority(b) - priority(a) || year(b) - year(a));
     }
 
     function relation(row) {
@@ -190,6 +192,10 @@ window.ARCH_INDEX = (function () {
       });
       add(references, item.from_id, source);
       add(references, item.to_id, source);
+      for (const ref of item.moreRefs || []) {
+        add(references, item.from_id, reading.sources[ref]);
+        add(references, item.to_id, reading.sources[ref]);
+      }
     }
     for (const item of data.relations) {
       // This claim describes the father (Q5604) but targets his son (Q1866958).

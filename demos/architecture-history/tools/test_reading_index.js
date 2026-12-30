@@ -31,13 +31,18 @@ for (const source of Object.values(reading.sources)) {
   checkLanguage(source);
   assert.equal(new URL(source.url).protocol, 'https:');
 }
+const candidateWorkIds = new Set(candidates.works.map(work => work.id));
+const selectedAuthors = new Set(reading.works.flatMap(work => work.authors));
 for (const row of people.concat(reading.works)) {
   checkLanguage(row);
   const entity = index.entities[row.id];
-  if (row.id.includes('-wd-')) assert.ok(!entity.supplement, 'unknown catalog ID ' + row.id);
+  if (row.id.includes('-wd-')) {
+    assert.ok(!entity.supplement || (row.authors && candidateWorkIds.has(row.id)), 'unknown catalog ID ' + row.id);
+  }
   assert.ok(index.references.get(row.id)?.length, 'missing source ' + row.id);
   if (!row.authors) {
-    assert.ok(index.byPerson.has(row.id) || index.worksByPerson.has(row.id), 'orphan profile ' + row.id);
+    assert.ok(selectedAuthors.has(row.id), 'profile needs a directly cited project ' + row.id);
+    assert.ok(index.worksByPerson.has(row.id), 'orphan profile ' + row.id);
     continue;
   }
   assert.ok(reading.sources[row.ref]);
@@ -66,6 +71,14 @@ for (const row of index.relations) {
   if (row.group === 'reading') {
     checkLanguage(row);
     assert.ok(reading.sources[row.ref]);
+    const refIds = [row.ref, ...row.moreRefs];
+    assert.equal(new Set(refIds).size, refIds.length);
+    for (const key of refIds) {
+      assert.ok(reading.sources[key], key);
+      for (const id of [row.from_id, row.to_id]) {
+        assert.ok(index.references.get(id).includes(reading.sources[key]), key);
+      }
+    }
     assert.equal(row.undirected, ['project', 'founders', 'teaching'].includes(row.relation_type));
   }
   if (row.group === 'fresh') {
@@ -144,6 +157,43 @@ assert.equal(example.byPerson.get(c)[0].group, 'fresh');
 assert.equal(example.byPerson.get(c)[0].source.en, 'Wikidata · P802');
 assert.equal(example.byPerson.get(c)[0].from_id, a);
 const approved = { includeCandidates: false };
+// An imported candidate and its later editorial source describe the same work.
+// Both references must survive without multiplying the credit.
+const zedek = work('work-wd-q5160670');
+assert.equal(zedek.reading.ref, 'zedekYear');
+assert.ok(zedek.supplement && index.donated.has(zedek.id) && index.featured.has(zedek.id));
+assert.equal(index.worksByPerson.get(person('goodman')).filter(w => w.id === zedek.id).length, 1);
+assert.equal(zedek.credits.filter(c => c.entity_id === person('goodman')).length, 1);
+assert.ok(index.references.get(zedek.id).some(r => r.url.includes('michiganmodern.org')));
+const opera = work('work-wd-q312576');
+assert.deepEqual(opera.readingYears, [1742, 1787, 1844, 1928, 1942, 1955, 2017]);
+assert.deepEqual(work('work-wd-q2027162').readingYears, [1948, 1965]);
+assert.equal(index.connect(person('kaiji'), person('chang'), approved)[0].link.moreRefs[0], 'kaijiInfluence');
+assert.equal(index.connect(person('diller'), person('renfro'), approved)[0].link.relation_type, 'office');
+assert.equal(index.sharedWorks(person('diller'), person('renfro'), false).length, 8);
+assert.equal(work('work-wd-q697314').reading.phases[person('jinShi')].ref, 'panSYS');
+assert.deepEqual(work('work-wd-q151897').readingYears, [1889, 1894, 1973, 1999]);
+for (const profile of people) {
+  const selected = index.worksByPerson.get(profile.id).filter(row => row.reading?.authors.includes(profile.id));
+  const dates = selected.map(row => row.reading.phases?.[profile.id]?.year ?? row.reading.year ?? 0);
+  assert.deepEqual(dates, [...dates].sort((a, b) => b - a), profile.en);
+}
+assert.equal(opera.reading.phases[person('knobelsdorff')].year, 1742);
+assert.equal(opera.reading.phases[person('paulick')].year, 1955);
+assert.ok(['1500_1799', '1800_1918', '1919_1945', '1946_1979', '2000_present']
+  .every(period => opera.catalogPeriods.includes(period)));
+assert.equal(index.connect(person('knobelsdorff'), person('paulick'), approved), null);
+assert.equal(index.sharedWorks(person('knobelsdorff'), person('paulick'), false)[0], opera);
+assert.equal(index.entities[person('baumgarten')].birth.earliest, 1900);
+assert.ok(!work('work-wd-q151897').credits.some(c => c.entity_id === 'person-wd-q2058838'));
+assert.equal(work('work-reading-ntu-chemical-engineering').reading.phases[person('jinShi')].ref, 'ntuChemPaper');
+assert.ok(work('work-wd-q536955').reading.authors.includes(person('zongjiang')));
+assert.deepEqual(index.connect(person('liang'), person('zheng'), approved).map(s => s.to),
+  ['daoZeng', 'zhuang', 'zheng'].map(person));
+for (const [a, b] of [['zhuang', 'zheng'], ['elia', 'veneris']]) {
+  const records = index.linksFor(person(a), false).filter(r => r.to_id === person(b));
+  assert.deepEqual(records.map(r => r.relation_type).sort(), ['project', 'teacher']);
+}
 assert.equal(index.connect(person('lin'), person('guan'), approved)[0].link.relation_type, 'mentor');
 assert.equal(index.connect(person('guan'), person('lin'), approved)[0].link.from_id, person('lin'));
 const shareOnly = index.connect(person('guan'), person('murphy'), { ...approved, includeShared: true });

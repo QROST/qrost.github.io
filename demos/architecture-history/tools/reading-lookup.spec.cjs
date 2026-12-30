@@ -64,9 +64,21 @@ test('mobile pair lookup distinguishes shared credits from several direct record
   await expect(examples.locator('button').first()).toBeFocused();
   await peer.fill('Elizabeth Diller');
   await peer.press('Enter');
-  await expect(path.locator('.guide-path-edge')).toHaveCount(0);
+  // Renfro's own account documents employment as well as the eight joint credits.
+  await expect(path.locator('.guide-path-edge[data-open-relation^="reading-office"]')).toHaveCount(1);
+  await path.locator('.guide-shared-projects summary').click();
   await expect(path.locator('.guide-shared-projects button').nth(7)).toBeVisible();
   await expect(path).toContainText('different phases');
+  await page.locator('#guide-shared').check();
+  await expect(path.locator('.guide-path-edge.shared')).toHaveCount(0);
+  await expect(path.locator('.guide-path-edge[data-open-relation]')).toHaveCount(1);
+
+  // Separate interventions in the same opera house, two centuries apart.
+  await page.goto(root + '?architect=knobelsdorff&with=paulick&candidates=0&shared=0#guide-pair');
+  await expect(path.locator('.guide-shared-projects button')).toHaveCount(1);
+  await expect(path.locator('.guide-path-edge')).toHaveCount(0);
+  await expect(path).toContainText('1742');
+  await expect(path).toContainText('1955');
   await page.locator('#guide-shared').check();
   await expect(path.locator('.guide-path-edge.shared')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -103,4 +115,33 @@ test('former project links preserve the two phases of the Barcelona pavilion', a
   await expect(record).toContainText('1929');
   await expect(record).toContainText('1981–1986');
   await expect(record.locator('[data-open-entity="person-reading-ramos-galino"]').first()).toBeVisible();
+});
+
+test('phase dates and distinct publications survive person, pair and work lookup', async ({ page }) => {
+  await offline(page);
+  await page.goto(root + '?architect=liang&with=zheng&candidates=0&shared=0#guide-pair');
+  const path = page.locator('#guide-path');
+  await expect(path.locator('.guide-path-edge')).toHaveCount(3);
+  await expect(path).toContainText('李道增');
+  await expect(path).toContainText('庄惟敏');
+  await expect.poll(() => page.evaluate(() => {
+    const title = document.getElementById('page-title').getBoundingClientRect();
+    return title.top >= document.querySelector('.site-header').getBoundingClientRect().bottom;
+  })).toBe(true);
+  await page.goto(root + '?architect=kaiji&with=chang&candidates=0&shared=0#guide-pair');
+  await path.locator('[data-open-relation]').first().click();
+  const detail = page.locator('#detail-content');
+  await expect(detail.locator('.guide-source')).toHaveCount(2);
+  await expect(detail.locator('.detail-eyebrow')).toContainText('专题选读');
+  await expect(detail).toContainText('屋檐');
+  await page.locator('#detail-close').click();
+  const search = page.locator('#guide-search');
+  await search.fill('鲍立克 1955 柏林');
+  const hit = page.locator('#guide-matches [data-guide-hit="work-wd-q312576"]');
+  await expect(hit).toContainText('柏林国立歌剧院');
+  await expect(hit).toContainText('鲍立克');
+  await hit.click();
+  await expect(detail).toContainText('理查德·鲍立克');
+  await expect(detail).toContainText('1955 年重开');
+  await expect(detail).toContainText('2010–2017');
 });

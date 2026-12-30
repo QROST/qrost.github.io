@@ -40,16 +40,21 @@ verification status, invents a coordinate, or writes to the published JSON.
   for offline checks with `python3 tools/reading_candidates.py --check`.
   Regenerate the home counts with `node tools/test_reading_index.js --write`,
   refresh the HTML asset tokens, and run `python3 tools/build.py` at the site root.
-The [current joined index](tools/reading-summary.json) covers 23,180 works,
-11,478 people and 26,998 credit records. Of these people, 8,940 have at
-least one linked project. There are 3,518 person-to-person records across
-3,379 pairs. The 5,654 pairs with a shared project are counted separately.
-These totals include candidates. The editorial selection covers 270 projects
-and 134 relationships with [individual citations](assets/js/reading.js).
+
+The [current joined index](tools/reading-summary.json) covers 23,216 works,
+11,502 people and 27,092 credit records. Of these people, 8,975 have at
+least one linked project. There are 3,636 person-to-person records across
+3,481 pairs. The 5,754 pairs with a shared project are counted separately.
+These totals include candidates. The editorial selection links 259 people
+to 341 projects through 554 credits. It also documents 252 relationships.
+Its [336 sources](assets/js/reading.js) include archives, institutional
+histories and interviews.
 
 ## Looking up a project or a person
 
-- Search can combine a name with a building or place. Pick a named result
+- Search can combine a name with a building, place or recorded phase year.
+  For example, try “Paulick 1955 Berlin”. Each person’s selected projects
+  use their own intervention date when available. Pick a named result
   to distinguish people who share a surname. Project details can be shared
   even when there is no map point. A count of zero mapped results leaves
   the project and its sources accessible here.

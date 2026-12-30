@@ -60,8 +60,7 @@ window.ARCH_FOCUS = (function () {
     let ambiguousPeer = false;
 
     function display(entity) {
-      const profile = index.profiles.get(entity.id) || entity.reading;
-      return profile ? i18n.pick(profile.zh, profile.en) : i18n.name(entity);
+      return i18n.name(entity);
     }
 
     function sources(entity) {
@@ -102,17 +101,24 @@ window.ARCH_FOCUS = (function () {
       const note = work.reading;
       const place = index.entities[work.place_id];
       const city = note?.cityZh || note?.cityEn ? i18n.pick(note.cityZh, note.cityEn) : place && i18n.name(place);
-      const year = note?.year || (work.opened && t('guideOpened', { year: work.opened })) ||
+      const year = work.readingYears?.join(' / ') || (work.opened && t('guideOpened', { year: work.opened })) ||
         work.dates?.completion?.earliest ||
         (work.period && work.period !== 'unknown' && i18n.enumLabel('period', work.period));
       return [city, year].filter(Boolean).join(' · ');
     }
 
-    function searchHint(row, group) {
+    function searchHint(row, group, query = '') {
       const identifier = row.external_ids?.wikidata || row.id;
       const bits = [];
       if (row.entity_type === 'work') {
-        const author = index.entities[row.credits[0]?.entity_id];
+        const terms = query.split(/\s+/);
+        const dates = terms.filter(term => /^\d{4}$/.test(term)).map(Number);
+        const credits = row.credits.map(credit => index.entities[credit.entity_id]).filter(Boolean);
+        const phaseMatches = dates.length ? credits.filter(person =>
+          dates.includes(row.reading?.phases?.[person.id]?.year)) : [];
+        const pool = phaseMatches.length ? phaseMatches : credits;
+        const author = pool.find(person => terms.some(term => term.length > 1 &&
+          normalize(display(person)).includes(term))) || pool[0];
         bits.push(locationAndDate(row), author && display(author));
       } else {
         bits.push(i18n.secondaryName(row));
@@ -138,7 +144,7 @@ window.ARCH_FOCUS = (function () {
       hits = matches.slice(0, 8).map(hit => hit.row);
       result.innerHTML = hits.map(entity => {
         const isWork = entity.entity_type === 'work';
-        const hint = searchHint(entity, hits);
+        const hint = searchHint(entity, hits, query);
         return '<button type="button" data-guide-hit="' + esc(entity.id) + '">' +
           '<small>' + esc(t(isWork ? 'typeWork' : 'typePerson')) + '</small>' +
           '<strong>' + esc(display(entity)) + '</strong>' +
@@ -226,6 +232,17 @@ window.ARCH_FOCUS = (function () {
       }
     });
 
+    function alignPair() {
+      // Keep the title and search usable when there is room above the path.
+      const heading = $('.hero-grid');
+      const headerHeight = $('.site-header').getBoundingClientRect().height;
+      const available = window.innerHeight - headerHeight;
+      const space = heading.getBoundingClientRect().height;
+      const anchor = space + Math.min(300, panel.offsetHeight) <= available ? heading : panel;
+      const y = window.scrollY + anchor.getBoundingClientRect().top - headerHeight;
+      window.scrollTo({ top: Math.max(0, y - (anchor === heading ? 20 : 0)), behavior: 'instant' });
+    }
+
     const entry = fromParam('architect', 'person');
     const work = fromParam('work', 'work');
     if (entry) {
@@ -239,7 +256,7 @@ window.ARCH_FOCUS = (function () {
         pairToggle.setAttribute('aria-expanded', 'true');
         candidates.checked = query.get('candidates') !== '0';
         coCredits.checked = query.get('shared') === '1';
-        requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }));
+        requestAnimationFrame(alignPair);
       }
     } else if (work) {
       // Wait for the parent to finish wiring the dialog and initial render.
@@ -458,7 +475,7 @@ window.ARCH_FOCUS = (function () {
       panel.hidden = false;
       pairToggle.setAttribute('aria-expanded', 'true');
       pickPeer(peer.dataset.viewPair);
-      panel.scrollIntoView({ block: 'start' });
+      alignPair();
     });
 
     function drawer(title, rows, render, moreButton) {
