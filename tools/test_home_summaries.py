@@ -25,7 +25,7 @@ class HomeSummariesTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in (*PROJECTIONS, "assets/css/home-built.css", "tools/build.py",
+        for name in (*PROJECTIONS, "assets/css/home-built.css", "assets/js/home-figures.js", "tools/build.py",
                      "tools/home_summaries.py", *MANIFESTS.values()):
             destination = self.root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -64,16 +64,17 @@ class HomeSummariesTest(unittest.TestCase):
         manifests_before = {name: (self.root / name).read_bytes() for name in MANIFESTS.values()}
         self.build(check=True, succeeds=False)
         self.build()
-        for name in PROJECTIONS:
+        for name in PROJECTIONS[:2]:
             content = self.text(name)
-            for expected in ("1,234 revision-pinned works, 2,345 people, 34 practices and 45 places",
-                             "56 verified entity/relationship records", "40 core + 27 specialist",
-                             "89 organizations", "90 facility records"):
+            for expected in ("1,234 works and 2,345 people", "89 organizations and 90 facilities across 67 cities"):
                 self.assertIn(expected, content, name)
+        for expected in ("1,234 revision-pinned works, 2,345 people, 34 practices and 45 places",
+                         "56 verified entity/relationship records", "40 core + 27 specialist",
+                         "89 organizations", "90 facility records"):
+            self.assertIn(expected, self.text("README.md"))
         translations = self.text("assets/js/home-i18n.js")
-        self.assertIn("1,234 件固定修订作品、2,345 位人物、34 家事务所与 45 个地点", translations)
-        self.assertIn("已核验 56 条实体/关系记录", translations)
-        self.assertIn("67 座汽车城市（40 核心 + 27 专业）、89 家机构与 90 条设施记录", translations)
+        self.assertIn("1,234 件作品和 2,345 位人物", translations)
+        self.assertIn("67 座城市查找 89 家机构与 90 条设施记录", translations)
         self.assertIn("12 auto media titles", self.text("README.md"))
         self.assertNotIn("56 verified people", translations)
         digest = hashlib.sha1((self.root / "assets/js/home-i18n.js").read_bytes()).hexdigest()[:10]
@@ -116,6 +117,12 @@ class HomeSummariesTest(unittest.TestCase):
         self.build()
         self.assertEqual(before, self.snapshot())
         self.assertFalse((self.root / "tools/__pycache__").exists())
+
+    def test_index_illustration_cache_tracked(self):
+        self.write("assets/js/home-figures.js", "/* fixture */")
+        self.build(check=True, succeeds=False)
+        self.build()
+        self.build(check=True)
 
     def test_invalid_count_fails_before_writing_any_projection(self):
         for value in (-1, True, None, "128"):

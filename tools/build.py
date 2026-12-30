@@ -42,6 +42,7 @@ def main() -> None:
         stamped, js_version = stamp(projected["index.html"], HOME_I18N, "assets/js/home-i18n.js",
                                     projected["assets/js/home-i18n.js"].encode("utf-8"))
         stamped, css_version = stamp(stamped, HOME_CSS, "assets/css/home-built.css")
+        stamped, _ = stamp(stamped, ROOT / "assets/js/home-figures.js", "assets/js/home-figures.js")
         projected["index.html"] = stamped
     except (ValueError, KeyError, OSError) as exc:
         raise SystemExit(str(exc)) from exc

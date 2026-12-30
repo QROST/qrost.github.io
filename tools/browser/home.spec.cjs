@@ -158,3 +158,26 @@ test('页脚更新日期由各模块 manifest 构建期投影', async ({ page })
   await page.locator('#lang-toggle').click();
   await expect(page.locator('[data-i18n="footerUpdated"]')).toContainText(`最后更新 ${expected}。`);
 });
+
+test('首页三个栏目都可直达，键盘预览覆盖全部项目，线稿不被裁切', async ({ page, isMobile }) => {
+  await page.goto('/#generative');
+  await expect(page.locator('#plate-label')).toHaveText('Data Abyss');
+  await page.locator('nav [href="#research"]').click();
+  const cards = page.locator('.card-link');
+  await expect(cards).toHaveCount(11);
+  for (const card of await cards.all()) {
+    await card.focus();
+    await expect(page.locator('#plate-label')).toHaveText(await card.locator('h3').innerText());
+    const bounds = await page.locator('#drawing').evaluate(el => {
+      const box = el.getBBox();
+      const { width, height } = el.ownerSVGElement.viewBox.baseVal;
+      return [box.x, box.y, width - box.x - box.width, height - box.y - box.height];
+    });
+    expect(Math.min(...bounds)).toBeGreaterThan(0);
+  }
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('#plate-label')).toHaveText('猫与鼠标');
+  await expect(page.locator('nav [href="#generative"]')).toHaveText('艺术');
+  if (isMobile) await page.setViewportSize({width: 320, height: 680});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

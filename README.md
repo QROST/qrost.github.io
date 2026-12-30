@@ -6,7 +6,7 @@
 - `demos/wfoe-china/` contains the China WFOE + hiring costs interactive page.
 - `demos/china-housing/` — small-city housing & rent data visualization.
 - `demos/china-auto/` — China auto city atlas: 28 cities (17 core + 11 specialist), 168 organizations, 128 facility records, and 56 auto media titles (including national review-video KOLs) grouped by beat; every org has a headquarters city, explicit founded/ownership/listing/headcount/sales/plant states, pinyin/initials search, HQ vs plant vs battery/software roles, clusters and sourced 2025 local output figures.
-- `demos/pebble-beach-2027/` — Pebble Beach 2027 · current bilingual planning guide. Seven official signature-event date ranges are recorded, including Concours Sunday on August 15; schedules, prices, routes, maps, brand programs, lodging, and travel details stay visibly partial or pending until year-specific sources are verified.
+- `demos/pebble-beach-2027/` — Bilingual day-by-day calendar, admission, featured classes, auctions and travel notes for the August 15 Concours. [Main event tickets](https://www.pebblebeachconcours.net/plan-your-visit/tickets/) are on sale. Transport details still pointing to 2026 are identified separately.
 - `demos/pebble-beach-2026/` — Pebble Beach 2026 · frozen historical archive of the complete public guide. Its itinerary, prices, Tour route, parking diagrams, brand programs, and travel judgments apply to that edition only and are not carried into 2027.
 - `demos/china-industrial-software/` — China industrial software survey.
 - `demos/pharm-companies/` — global pharmaceutical industry atlas.

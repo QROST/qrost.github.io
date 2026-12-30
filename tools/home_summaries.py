@@ -27,28 +27,26 @@ def summaries(root: Path) -> list[tuple[str, str, str, str, str]]:
     works, people = f"{architecture['works']:,}", f"{architecture['people']:,}"
     practices, places = f"{architecture['practices']:,}", f"{architecture['places']:,}"
     verified = f"{architecture['verified_entities_and_relations']:,}"
-    architecture_en = (
+    architecture_readme = (
         f"A source-first bilingual browser for {works} revision-pinned works, {people} people, "
         f"{practices} practices and {places} places — searchable map, field-level evidence, raw relation "
         f"review and a 9 × 8 coverage ledger, with {verified} verified entity/relationship records."
     )
+    architecture_en = (
+        f"Explore the base catalog of {works} works and {people} people. "
+        "Follow building credits, collaborations and teaching links."
+    )
     architecture_zh = (
-        f"来源优先的双语浏览器：{works} 件固定修订作品、{people} 位人物、{practices} 家事务所与 {places} 个地点；"
-        f"可搜索地图、字段级证据、原始关系复核及 9 × 8 覆盖账本，已核验 {verified} 条实体/关系记录。"
+        f"从基础目录中的 {works} 件作品和 {people} 位人物出发，查找建筑署名、师承和合作关系。"
     )
     cities, core, specialist = (f"{auto[key]:,}" for key in ("cities", "core_cities", "specialist_cities"))
     organizations, facilities, media = (f"{auto[key]:,}" for key in ("organizations", "facilities", "media"))
     auto_en = (
-        f"{cities} Chinese auto cities ({core} core + {specialist} specialist), {organizations} organizations "
-        f"and {facilities} facility records — HQ, plants, batteries, software, media, review-video KOLs and "
-        "universities as separate roles. Every org has explicit founded, ownership, listing, headcount, "
-        "sales and plant-availability states. Pinyin / initials search, China map, cluster graph, sourced "
-        "2025 local output. Dark mode · EN/中文."
+        f"Locate {organizations} organizations and {facilities} facilities across {cities} cities. "
+        "Compare headquarters, plant locations and local output."
     )
     auto_zh = (
-        f"{cities} 座汽车城市（{core} 核心 + {specialist} 专业）、{organizations} 家机构与 {facilities} 条设施记录，"
-        "用角色标签分开总部、工厂、电池、软件、媒体、评测KOL和院校。每家机构均明确展示成立、所有制、上市、"
-        "员工、销量与工厂可得性状态。支持拼音/首字母/简写搜索，中国地图、产业集群图、带来源的 2025 年地方产量拼合。深色模式 · 中英切换。"
+        f"在 {cities} 座城市查找 {organizations} 家机构与 {facilities} 条设施记录，比较总部、工厂与当地汽车产量。"
     )
     auto_readme = (
         f"China auto city atlas: {cities} cities ({core} core + {specialist} specialist), {organizations} "
@@ -59,7 +57,7 @@ def summaries(root: Path) -> list[tuple[str, str, str, str, str]]:
     )
     return [
         ("architecture-history", "cardArchitectureDesc", architecture_en, architecture_zh,
-         "建筑谱系 · Architecture Lineages. " + architecture_en),
+         "建筑谱系 · Architecture Lineages. " + architecture_readme),
         ("china-auto", "cardAutoDesc", auto_en, auto_zh, auto_readme),
     ]
 
@@ -125,7 +123,7 @@ def project(root: Path) -> dict[str, str]:
         matches = list(re.finditer(pattern, projected["index.html"], re.DOTALL))
         if len(matches) != 1:
             raise ValueError(f"home summaries: expected one HTML {key}, found {len(matches)}")
-        replacement = matches[0][1] + "\n                            " + html.escape(english, quote=False) + "\n                        " + matches[0][2]
+        replacement = matches[0][1] + html.escape(english, quote=False) + matches[0][2]
         projected["index.html"] = replace_once(pattern, replacement, projected["index.html"], f"HTML {key}", re.DOTALL)
         quote = lambda value: json.dumps(value, ensure_ascii=False)
         replacement = f"    {key}: {{\n      en: {quote(english)},\n      zh: {quote(chinese)},\n    }},"

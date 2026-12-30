@@ -1,5 +1,5 @@
 /**
- * CuriousArc lab homepage — EN default · toggle 中文 · dark mode
+ * CuriousArc lab homepage — Browser language · toggle 中文 · dark mode
  * Persists lang → `qrost-home-lang`, theme → `qrost-home-theme`.
  */
 (function () {
@@ -19,115 +19,142 @@
       en: 'The CuriousArc lab, written and built by qrost: interactive research, data atlases, generative art, and product prototypes.',
       zh: 'CuriousArc 实验室，由 qrost 写作与制作：交互研究、数据图谱、生成艺术与产品原型。',
     },
-    navResearch: { en: 'Research', zh: '研究' },
-    navDemos: { en: 'Demos', zh: '演示' },
-    heroEyebrow: { en: 'by qrost', zh: 'qrost' },
-    heroH1: { en: 'I build and write.', zh: '我在实践中记录。' },
-    heroLead: {
-      en: 'Notes and build logs — a few <strong class="font-medium text-slate-800 dark:text-slate-200">interactive data atlases</strong>: a global view seen through Chinese eyes, plus occasional product prototypes. A small public shelf — take what\'s useful.',
-      zh: '几份 <strong class="font-medium text-slate-800 dark:text-slate-200">交互式数据图谱</strong>，一个中国人的全球视角，也有一些动手做的产品原型。随手记下来、摆在这里，有用就拿走。',
+    navResearch: {
+      en: "Research",
+      zh: "研究",
     },
-    sectionResearch: { en: 'Research & notes', zh: '研究与笔记' },
-    sectionGenerative: { en: 'Generative art', zh: '生成艺术' },
-    sectionDemos: { en: 'Product demos', zh: '产品演示' },
-    badgeResearch: { en: 'Research · interactive', zh: '研究 · 交互' },
-    badgeGenerative: { en: 'Generative art', zh: '生成艺术' },
-    badgePrototype: { en: 'Prototype · interactive', zh: '原型 · 交互' },
-    openPage: { en: 'Open page', zh: '打开页面' },
+    navGenerative: {
+      en: "Art",
+      zh: "艺术",
+    },
+    navDemos: {
+      en: "Demos",
+      zh: "交互",
+    },
+    heroH1: {
+      en: "I build and write.",
+      zh: "我在实践中记录。",
+    },
+    heroLead: {
+      en: "Interactive atlases, generative art and prototypes by qrost.",
+      zh: "qrost 的交互图谱、生成艺术与产品原型。",
+    },
+    sectionResearch: {
+      en: "Research & notes",
+      zh: "研究与笔记",
+    },
+    sectionGenerative: {
+      en: "Generative art",
+      zh: "生成艺术",
+    },
+    sectionDemos: {
+      en: "Interactive projects",
+      zh: "交互作品",
+    },
+    skip: {
+      en: "Skip to projects",
+      zh: "跳至项目目录",
+    },
+    footerStudio: {
+      en: "Studio site",
+      zh: "工作室网站",
+    },
+    footerCopyright: {
+      en: "© 2026 CuriousArc LLC. All rights reserved.",
+      zh: "© 2026 CuriousArc LLC. 保留所有权利。",
+    },
     cardArchitectureTitle: {
-      en: 'Architecture Lineages · global architectural-history evidence atlas',
-      zh: '建筑谱系 · 全球建筑史证据图谱',
+      en: "Architecture Lineages",
+      zh: "建筑谱系",
     },
     cardArchitectureDesc: {
-      en: "A source-first bilingual browser for 17,078 revision-pinned works, 11,418 people, 247 practices and 135 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,681 verified entity/relationship records.",
-      zh: "来源优先的双语浏览器：17,078 件固定修订作品、11,418 位人物、247 家事务所与 135 个地点；可搜索地图、字段级证据、原始关系复核及 9 × 8 覆盖账本，已核验 2,681 条实体/关系记录。",
+      en: "Explore the base catalog of 17,078 works and 11,418 people. Follow building credits, collaborations and teaching links.",
+      zh: "从基础目录中的 17,078 件作品和 11,418 位人物出发，查找建筑署名、师承和合作关系。",
     },
     cardHousingTitle: {
-      en: 'Where to live well — and cheap · China small-city housing',
-      zh: '哪里既宜居又便宜 · 全国小城市住房数据',
+      en: "Housing in China",
+      zh: "房价与宜居度",
     },
     cardHousingDesc: {
-      en: 'A growing set of housing listing samples across China — price × livability on an interactive map with ERA5 climate overlays, hazard layers, rankings and a sortable table. Tier-1 outliers hidden by default. Dark mode · EN/中文.',
-      zh: '覆盖全国、持续扩充的住房挂牌样本——价格 × 宜居：ERA5 气候底图、灾害层、排行榜与可排序表格。默认隐藏一线城市高价样本。深色模式 · 中英切换。',
+      en: "Compare local prices and rents alongside climate, transport and access to hospitals.",
+      zh: "按地区比较房价、租金、气候、交通与医疗配套。",
     },
     cardAutoTitle: {
-      en: 'China auto city atlas · headquarters are not output',
-      zh: '中国汽车城市图谱 · 总部不等于产量',
+      en: "China’s auto cities",
+      zh: "中国汽车城市",
     },
     cardAutoDesc: {
-      en: "28 Chinese auto cities (17 core + 11 specialist), 168 organizations and 128 facility records — HQ, plants, batteries, software, media, review-video KOLs and universities as separate roles. Every org has explicit founded, ownership, listing, headcount, sales and plant-availability states. Pinyin / initials search, China map, cluster graph, sourced 2025 local output. Dark mode · EN/中文.",
-      zh: "28 座汽车城市（17 核心 + 11 专业）、168 家机构与 128 条设施记录，用角色标签分开总部、工厂、电池、软件、媒体、评测KOL和院校。每家机构均明确展示成立、所有制、上市、员工、销量与工厂可得性状态。支持拼音/首字母/简写搜索，中国地图、产业集群图、带来源的 2025 年地方产量拼合。深色模式 · 中英切换。",
+      en: "Locate 168 organizations and 128 facilities across 28 cities. Compare headquarters, plant locations and local output.",
+      zh: "在 28 座城市查找 168 家机构与 128 条设施记录，比较总部、工厂与当地汽车产量。",
     },
     cardPebbleTitle: {
-      en: 'Pebble Beach 2027 · Monterey Car Week planning guide',
-      zh: 'Pebble Beach 2027 · 蒙特雷汽车周规划页',
+      en: "Pebble Beach 2027",
+      zh: "Pebble Beach 2027",
     },
     cardPebbleDesc: {
-      en: 'Seven official 2027 signature-event date ranges are recorded, including Concours Sunday on Aug 15. Detailed schedules, prices, routes, maps, brand programs, stays and travel guidance remain visibly partial or pending; the complete 2026 guide is preserved as an archive.',
-      zh: '已录入 7 项 2027 官方标志性活动日期，包括 8 月 15 日 Concours Sunday；详细时段、票价、路线、地图、品牌活动、住宿与通勤仍明确标为部分确认或待补，并保留完整的 2026 历史存档。',
+      en: "Concours Sunday is August 15. Tickets are on sale. Explore the week’s calendar and featured classes.",
+      zh: "8 月 15 日周日主展，门票已开售。按日期查活动、票价和特色组别。",
     },
     cardIndustrialTitle: {
-      en: 'China industrial software survey',
-      zh: '中国工业软件现状综述',
+      en: "Industrial software in China",
+      zh: "中国工业软件",
     },
     cardIndustrialDesc: {
-      en: 'Traceable products and geometry kernels across EDA, CAD, CAE/CAM, PLM, DCS/MES, ERP, BIM/GIS, slicers and IIoT — sunburst taxonomy, capability matrix, benchmark compare. Bilingual EN/中文 · last verified 2026-06.',
-      zh: '可追溯的产品与几何内核，覆盖 EDA、CAD、CAE/CAM、PLM、DCS/MES、ERP、BIM/GIS、切片与工业互联网——旭日图品类、能力矩阵、对标比较。中英界面 · 最近核验 2026-06。',
+      en: "Compare products by task, geometry kernel and capability, from chip design to factory operations.",
+      zh: "从芯片设计到工厂运营，按应用场景比较产品、几何内核与功能。",
     },
     cardPharmTitle: {
-      en: 'Global pharmaceutical industry atlas',
-      zh: '全球医药行业图谱',
+      en: "The pharmaceutical atlas",
+      zh: "全球医药产业",
     },
     cardPharmDesc: {
-      en: 'Companies, drugs and sites across dozens of countries — world map (by site / HQ country / therapeutic area), a China pharma-policy board, a deal & M&A network, corporate-group graphs, country radar and China ↔ incumbent benchmarks. Sourced records with confidence scores. Dark mode · EN/中文.',
-      zh: '覆盖数十国的企业、药物与站点——世界地图（按站点/总部国家/治疗领域着色）、中国医药政策板块、交易与并购关系网、集团关系图、国家雷达图与中国 ↔ 国际对标。带来源与置信度标注。深色模式 · 中英切换。',
-    },
-    cardAbyssTitle: {
-      en: 'Data Abyss · 数渊',
-      zh: '数渊 · Data Abyss',
-    },
-    cardAbyssDesc: {
-      en: 'A full-bleed cosmos that wakes and breathes — countless points drift, cluster and self-organize into a living lattice, its generative lo-fi soundtrack read out from the field itself and turning to a new side as it plays on. Chaos · breath · drift · weave.',
-      zh: '一片会苏醒、会呼吸的全屏星海——无数光点漂流、聚拢，自组织为流动的晶格，生成式 lo-fi 乐声自星场本身涌出，播着播着便翻向新的一面。沌 · 息 · 漂 · 织。',
-    },
-    cardNeonTitle: {
-      en: 'Neon Abyss · 霓虹渊',
-      zh: '霓虹渊 · Neon Abyss',
-    },
-    cardNeonDesc: {
-      en: 'The same cosmos, after dark — the lattice now pulses to a four-on-the-floor trance set that arcs across a whole night, warmup to peak to afterglow, the field lit in neon. The dance-floor twin of the piece above. Kick · build · drop · rise.',
-      zh: '同一片星海，入了夜——晶格随四四鼓机起伏，一整晚的 Trance 长弧从热场铺到高潮再到余韵，星场亮成霓虹。上面那件作品的舞池孪生。鼓 · 升 · 泻 · 起。',
+      en: "Follow a drug to its developer, explore manufacturing sites and trace deals between companies.",
+      zh: "从药物查到研发企业，查看生产基地、授权交易与并购关系。",
     },
     cardWfoeTitle: {
-      en: 'How to open a company in China — entity paths & hiring costs',
-      zh: '在中国开公司 — 设立路径与用人成本',
+      en: "Starting a company in China",
+      zh: "在中国设立公司",
     },
     cardWfoeDesc: {
-      en: 'Four entity paths (mainland WFOE, domestic LLC, Sino-foreign JV, HK/Macau SAR) plus an interactive cost dashboard across major China hubs with optional global city benchmarks. Data as of 2024 Q4 · last reviewed 2026-06. Bilingual EN/中文.',
-      zh: '四条设立路径（大陆 WFOE、内资 LLC、中外合资、港澳 SAR）及主要人才枢纽的城市级成本仪表盘（可选国际城市对标）。数据时点 2024 Q4 · 最近复核 2026-06。中英双语。',
+      en: "Compare incorporation routes and estimate hiring costs in different cities using dated benchmarks.",
+      zh: "比较不同的公司设立路径，按基准年份估算各城市的用人成本。",
+    },
+    cardAbyssTitle: {
+      en: "Data Abyss",
+      zh: "数渊",
+    },
+    cardAbyssDesc: {
+      en: "A field of data points drifts into clusters and plays a slow, generative lo-fi score.",
+      zh: "房价、工业、医药与收容所数据化作星群，随聚散生成 lo-fi 乐声。",
+    },
+    cardNeonTitle: {
+      en: "Neon Abyss",
+      zh: "霓虹渊",
+    },
+    cardNeonDesc: {
+      en: "A second interpretation of the same data, set to a 138 BPM trance pulse.",
+      zh: "用同一组数据驱动另一片星场，跟随每分钟 138 拍的 Trance 节奏。",
     },
     cardSheltercatsTitle: {
-      en: 'Shelter Cats — a world platform for adoption',
-      zh: '全球收容所猫 — 领养统一平台',
+      en: "Shelter Cats",
+      zh: "收容所里的猫",
     },
     cardSheltercatsDesc: {
-      en: 'Cached open-data shelter-cat records on one map — filter by color, pattern, coat and distance, then follow the source link to confirm current availability. Every cat gets a deterministic pixel avatar and an attribute-driven personality preview. Dark mode · EN/中文.',
-      zh: '把开放数据源中的收容所猫缓存档案汇到一张地图——可按颜色、花纹、毛长与距离筛选，并通过来源链接确认当前领养状态。每只猫会按真实属性生成像素形象与性格预览。深色模式 · 中英双语。',
+      en: "Explore shelter records by location and coat. Check availability with the original shelter.",
+      zh: "按地点、花色与毛长找猫，前往收容所原始页面确认领养状态。",
     },
     cardCatMouseTitle: {
-      en: 'Cat & Mouse — quadruped gait playground',
-      zh: '猫与鼠标 — 四足步态实验',
+      en: "Cat & Mouse",
+      zh: "猫与鼠标",
     },
     cardCatMouseDesc: {
-      en: 'A top-down illustrated cat watches, stalks and chases your pointer-as-mouse with an articulated four-phase gait, then sits, loafs, lies down, rolls or curls up when left alone. A live-preview appearance panel lets you restyle the coat — pattern chips, real-color swatches, fur length and light markings — using the Shelter Cats vocabulary. Dark mode · EN/中文.',
-      zh: '一只俯视角插画小猫会盯梢、潜行并追逐化作小老鼠的指针；安静时则会蹲坐、揣手、侧躺、打滚或蜷卧。外观面板带实时预览，可用花纹芯片、真实配色色卡、毛长与浅色斑区域自定义猫咪，分类沿用 Shelter Cats 受控词表。关节化四相步态 · 深色模式 · 中英切换。',
+      en: "Move the pointer to guide a cat through a four-beat gait. Change its coat or let it settle down.",
+      zh: "移动指针观察猫的四足步态，给它换上不同的花色，或等它蜷起来休息。",
     },
     footerUpdated: {
       en: "Last updated 2026-12. Nothing here is financial, legal or tax advice.",
       zh: "最后更新 2026-12。本站内容不构成财务、法律或税务建议。",
     },
-    footerStudio: { en: 'Studio site', zh: '工作室网站' },
-    footerCopyright: { en: '© 2026 CuriousArc LLC. All rights reserved.', zh: '© 2026 CuriousArc LLC. 保留所有权利。' },
     langToggleAria: { en: 'Switch to 中文', zh: '切换到英文（EN）' },
     themeToggleAriaDark: { en: 'Switch to dark mode', zh: '切换深色模式' },
     themeToggleAriaLight: { en: 'Switch to light mode', zh: '切换浅色模式' },
@@ -160,6 +187,9 @@
   function apply() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.title = t('pageTitle');
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => {
+      el.setAttribute('content', document.title);
+    });
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', t('metaDescription'));
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -171,11 +201,6 @@
       const key = el.getAttribute('data-i18n');
       if (STR[key]) el.textContent = t(key);
     });
-    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-html');
-      if (STR[key]) el.innerHTML = t(key);
-    });
-
     const btn = document.getElementById('lang-toggle');
     if (btn) {
       btn.textContent = lang === 'en' ? '中' : 'EN';
