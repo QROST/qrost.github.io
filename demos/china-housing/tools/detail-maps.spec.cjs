@@ -49,7 +49,9 @@ test('housing detail maps: rapid close and reopen cannot initialize the previous
   });
   await expect(page.locator('#lm-title')).toContainText('双鸭山');
   await expect(page.locator('#lm-near-list')).toContainText('黑龙江龙煤矿业集团四方台矿医院');
-  await expectMapLayout(page, '#lm-near-map', 11);
+  await expect(page.locator('#lm-near-local')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#lm-near-all').click();
+  await expectMapLayout(page, '#lm-near-map', 13);
   expect(errors).toEqual([]);
   if (testInfo.project.name === 'touch') {
     const gate = page.locator('[data-touch-for="lm-near-map"]');
@@ -112,6 +114,12 @@ for (const lang of ['zh', 'en']) {
     await expect(details).toBeVisible();
     await page.locator('#csv-export').focus();
     await page.keyboard.press('Tab');
+    if (!touch) {
+      const sortButtons = page.locator('#table-head button');
+      await expect(sortButtons.first()).toBeFocused();
+      await sortButtons.last().focus();
+      await page.keyboard.press('Tab');
+    }
     await expect(details).toBeFocused();
     await expect(details).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press(touch ? 'Space' : 'Enter');
@@ -192,9 +200,17 @@ for (const listing of [
     for (const distance of offset) expect(distance).toBeLessThanOrEqual(2);
     await page.screenshot({ path: testInfo.outputPath('satellite.png') });
     await page.locator('[data-lm-tab="near"]').click();
-    // These two baked records each have ten located POIs plus the community.
-    // Distance-only coast records and unlocated shops must not acquire pins.
-    await expectMapLayout(page, '#lm-near-map', 11);
+    // The shore has a real foot point now. Where the two rail services
+    // use one station, draw it once and give both list rows the same target.
+    await expect(page.locator('#lm-near-local')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#lm-near-all').click();
+    await expectMapLayout(page, '#lm-near-map', listing.id === 1 ? 13 : 12);
+    await page.locator('#lm-near-local').click();
+    await expect(page.locator('#lm-near-all')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#lm-near-list [data-near="hsr"]').click();
+    await expect(page.locator('#lm-near-map .leaflet-popup-content')).toContainText(listing.id === 1 ? '佳木斯' : '泰安');
+    await page.locator('#lm-near-local').click();
+    await expect(page.locator('#lm-near-local')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#lm-near-list')).toContainText(listing.hospital);
     await page.screenshot({ path: testInfo.outputPath('nearby.png') });
     await page.locator('[data-lm-tab="sat"]').click();

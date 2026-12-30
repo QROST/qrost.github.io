@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>哪里既宜居又便宜 · 全国小城市住房宜居度可视化 | CuriousArc</title>
     <meta name="description"
-        content="249 套全国小城市 / 县城二手房样本，把价格与宜居度放在一起：气候舒适度、1月/7月气温、年降水、海拔、到医院/火车站/机场/海岸的距离，以及省级自然灾害概况。覆盖 26 省，帮你找到既便宜又住得舒服的地方。">
+        content="249 套低总价住房样本，覆盖 26 省区市。对照价格、面积、租金、气候和交通，查看样本来源、70 城房价指数与购房政策。">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="canonical" href="https://qrost.github.io/demos/china-housing/">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="哪里既宜居又便宜 · 全国小城市住房宜居度可视化">
-    <meta property="og:description" content="249 套小城市二手房样本，价格 × 宜居（气候/海拔/基础设施距离/自然灾害风险）横向对比，覆盖 26 省。找到便宜又住得舒服的地方。">
+    <meta property="og:description" content="249 套低总价住房样本，覆盖 26 省区市。对照价格、面积、租金、气候和交通，查看样本来源、70 城房价指数与购房政策。">
     <meta property="og:url" content="https://qrost.github.io/demos/china-housing/">
     <meta property="og:site_name" content="CuriousArc">
     <meta property="og:image" content="https://qrost.github.io/demos/china-housing/assets/img/og-image.png">
@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="哪里既宜居又便宜 · 全国小城市住房宜居度可视化">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="哪里既宜居又便宜 · 小城市住房宜居度可视化">
-    <meta name="twitter:description" content="249 套小城市二手房样本，价格 × 宜居（气候/海拔/基础设施/灾害风险）横向对比，覆盖 26 省。">
+    <meta name="twitter:description" content="249 套低总价住房样本，覆盖 26 省区市。对照价格、面积、租金、气候和交通，查看样本来源、70 城房价指数与购房政策。">
     <meta name="twitter:image" content="https://qrost.github.io/demos/china-housing/assets/img/og-image.png">
 
     <!-- Theme color for mobile browser chrome -->
@@ -39,7 +39,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('housing-theme');
+          var stored = localStorage.getItem('housing-theme') || localStorage.getItem('qrost-home-theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (stored === 'dark' || (!stored && prefersDark)) {
             document.documentElement.classList.add('dark');
@@ -49,7 +49,7 @@
     </script>
 
     <!-- ② Locally compiled Tailwind utilities (committed for deterministic GitHub Pages rendering) -->
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=0950f83943">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=3c784a3ecc">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Leaflet — only used inside the per-listing satellite / vicinity modal -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -57,23 +57,23 @@
     <style>
         :root {
             color-scheme: light;
-            --page-bg: #f1f5f9;
+            --page-bg: #f5f4ef;
             --shell-bg: #ffffff;
             --surface: #ffffff;
-            --surface-muted: #f8fafc;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --text-secondary: #475569;
-            --text-body: #334155;
-            --heading: #0f172a;
-            --heading-soft: #1e293b;
-            --accent: #047857;
+            --surface-muted: #f8f8f4;
+            --text: #1d2928;
+            --text-muted: #5b6866;
+            --text-secondary: #495b59;
+            --text-body: #30403e;
+            --heading: #1d2928;
+            --heading-soft: #283735;
+            --accent: #096e60;
             --accent-soft: #4338ca;
             --control-bg: #ffffff;
             --control-hover: #f8fafc;
-            --control-text: #334155;
+            --control-text: #30403e;
             --placeholder: #94a3b8;
-            --border: #e2e8f0;
+            --border: #d7dbd4;
             --table-sticky-head-bg: #f8fafc;
             --table-sticky-bg: #ffffff;
             --table-sticky-hover-bg: rgba(248, 250, 252, 0.85);
@@ -201,6 +201,17 @@
         #theme-toggle .moon-icon { opacity: 1; transform: rotate(0deg) scale(1); }
 
         /* Methodology collapsible (default closed) */
+        #lm-near-tools { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.45rem; font-size:.8rem; margin-bottom:.55rem }
+        #lm-near-tools[hidden] { display:none }
+        #lm-near-tools button { padding:.35rem .66rem; border:1px solid var(--border); border-radius:2px }
+        #lm-near-tools button[aria-pressed="true"] { color:var(--page-bg); background:var(--accent); border-color:var(--accent) }
+        #lm-near-list { row-gap:0; column-gap:1.5rem; grid-auto-rows:minmax(min-content,auto) }
+        #lm-near-list .near-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.55rem; align-items:baseline; padding:.52rem 0; min-width:0; border-bottom:1px solid var(--border); text-align:left; line-height:1.45 }
+        #lm-near-list .near-label { overflow-wrap:anywhere; min-width:0; font-size:.8rem }
+        #lm-near-list .near-row > b { font-size:.8rem; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+        #lm-near-list button:hover .near-label, #lm-near-list button:focus-visible .near-label { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+        #lm-near-note, #method-access { line-height:1.65; margin-top:.85rem }
+        #lm-near-note a, #method-access a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-weight:500 }
         .methodology-details > summary {
             list-style: none;
             cursor: pointer;
@@ -390,6 +401,7 @@
                     <a href="#rankings" id="nav-rankings" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">排行</a>
                     <a href="#overview" id="nav-overview" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">便宜×宜居</a>
                     <a href="#table" id="nav-table" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">数据表</a>
+                    <a href="#nbs-index" id="nav-nbs" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">70 城房价</a>
                     <a href="#policy" id="nav-policy" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap">购房政策</a>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -421,74 +433,69 @@
         </div>
     </div>
 
-    <header class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p id="hero-eyebrow" class="text-xs font-medium uppercase tracking-[0.2em] text-slate-500 dark:text-slate-500 mb-4">Data · 宜居 × 便宜</p>
-            <h1 id="hero-title" class="text-3xl md:text-[2.6rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50 leading-tight max-w-3xl">
-                哪里既<span class="text-emerald-700 dark:text-emerald-400">宜居</span>，又<span class="text-emerald-700 dark:text-emerald-400">便宜</span>？
-            </h1>
-            <p id="hero-body" class="mt-6 text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-                <strong class="font-medium text-slate-800 dark:text-slate-200" id="hero-count">249 套</strong>来自全国小城市、县城与度假区的二手房<strong
-                    class="font-medium text-slate-800 dark:text-slate-200">挂牌样本</strong>，覆盖 <strong class="font-medium text-slate-800 dark:text-slate-200"
-                    id="hero-provs">26 个省 / 直辖市</strong>。
-                便宜只是起点——这里把每套房的<strong class="font-medium text-slate-800 dark:text-slate-200">气候舒适度</strong>、<strong
-                    class="font-medium text-slate-800 dark:text-slate-200">冬夏气温</strong>、<strong
-                    class="font-medium text-slate-800 dark:text-slate-200">年降水</strong>、<strong
-                    class="font-medium text-slate-800 dark:text-slate-200">海拔</strong>、
-                到<strong class="font-medium text-slate-800 dark:text-slate-200">医院 / 火车站 / 机场 / 海岸</strong>的距离，以及<strong
-                    class="font-medium text-slate-800 dark:text-slate-200">在地自然灾害</strong>风险，
-                和价格放进<strong class="font-medium text-slate-800 dark:text-slate-200">同一张表</strong>横向对比，帮你挑出住着舒服、风险可接受、又花得起的地方。
-            </p>
-            <p id="hero-disclaimer" class="mt-4 text-sm text-slate-500 dark:text-slate-500 max-w-2xl">
-                数据更新于 <strong class="font-medium text-slate-700 dark:text-slate-300">2021-03 ~ 2026-07</strong>。每行是<strong
-                    class="font-medium text-slate-700 dark:text-slate-300">单一挂牌报价</strong>（往往是当地能找到的最便宜的房子），属轶事样本，
-                <strong class="font-medium text-slate-700 dark:text-slate-300">非市场指数</strong>；宜居与灾害为<strong
-                    class="font-medium text-slate-700 dark:text-slate-300">粗略近似口径</strong>（灾害已细化到小区，仍含估算），不构成投资或安家建议。口径见<a
-                    href="#methodology"
-                    class="text-emerald-700 dark:text-emerald-400 underline underline-offset-2 hover:text-emerald-600 dark:hover:text-emerald-300">说明</a>。
-            </p>
+    <header class="housing-hero">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 housing-lede">
+            <div>
+                <p id="hero-eyebrow">住房样本 · 价格与宜居度</p>
+                <h1 id="hero-title">哪里既宜居，又便宜？</h1>
+            </div>
+            <div class="housing-scope">
+                <div class="scope-controls">
+                    <p id="hero-body" aria-live="polite"><strong id="hero-count">249 套</strong> · <span id="hero-provs">26 个省区市</span></p>
+                    <label class="scope-toggle">
+                        <input type="checkbox" id="tier1-toggle">
+                        <span id="tier1-label">全部价位</span>
+                    </label>
+                </div>
+                <p id="scope-rule">总价 ≤ 20 万元，且单价 ≤ 5,000 元/㎡</p>
+                <p id="hero-disclaimer">主样本记录于 2024-06 ~ 2026-06，含折算值。<a href="#methodology">数据口径</a></p>
+                <p id="scope-link" hidden>
+                    <span id="scope-outside">分享的样本超出当前价格范围。</span>
+                    <span id="scope-missing" hidden>这条分享链接中的样本已不可用。</span>
+                    <button type="button" id="open-scope-link">查看全部价位并打开</button>
+                </p>
+            </div>
         </div>
     </header>
 
-    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-16">
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full housing-content">
 
         <!-- KPI -->
         <section aria-label="关键指标">
-            <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4"></div>
+            <div id="kpi-grid" class="housing-metrics"></div>
         </section>
 
         <!-- Geo: full-width zoomable overlay map -->
         <section id="geo" class="scroll-mt-20">
             <h2 id="sec-geo-h" class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-500 mb-1">宜居地图 · Livability overlay
             </h2>
-            <p id="sec-geo-p" class="text-slate-600 dark:text-slate-400 mb-5 max-w-3xl text-sm leading-relaxed">每个圆点是一套房，<strong class="text-slate-800 dark:text-slate-200">总价越高，圆点越大</strong>，颜色按<strong class="text-emerald-700 dark:text-emerald-400">点·叠加维度</strong>变化（单价 / 总价 / 年温差 / 冬夏等温 / 年降水 / 海拔 /
-                突发灾害频率）。再叠一层<strong class="text-emerald-700 dark:text-emerald-400">连续底图</strong>——全国<strong class="text-slate-800 dark:text-slate-200">等温线 / 降水 /
-                    海拔</strong>栅格场（全国 1°，放大到省内自动切换 0.25° ERA5 格点）。<strong class="text-slate-800 dark:text-slate-200">滚轮 / 双指捏合 / 右上角
-                    +−</strong> 缩放。手机竖屏默认把单指滑动留给页面滚动，点「移动地图」后再拖动平移；点击圆点看卫星图 / 周边 / 气候与灾害。</p>
-            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 md:p-6 transition-colors duration-300">
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span id="dim-overlay-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">点·叠加维度</span>
-                    <button data-dim="unitPrice" class="dim-tab"></button>
-                    <button data-dim="priceWan" class="dim-tab"></button>
-                    <button data-dim="tempRange" class="dim-tab"></button>
-                    <button data-dim="janTemp" class="dim-tab"></button>
-                    <button data-dim="julTemp" class="dim-tab"></button>
-                    <button data-dim="annualPrecip" class="dim-tab"></button>
-                    <button data-dim="elevation" class="dim-tab"></button>
-                    <button data-dim="hazardFreq" class="dim-tab"></button>
-                    <button data-dim="builtAge" class="dim-tab"></button>
+            <p id="sec-geo-p" class="text-slate-600 dark:text-slate-400 mb-5 max-w-3xl text-sm leading-relaxed">圆点越大，样本总价越高。切换颜色和底图，点击圆点查看位置精度与周边。</p>
+            <div class="geo-workspace rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 md:p-6 transition-colors duration-300">
+                <div class="geo-options">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span id="dim-overlay-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">点·叠加维度</span>
+                        <button data-dim="unitPrice" class="dim-tab"></button>
+                        <button data-dim="priceWan" class="dim-tab"></button>
+                        <button data-dim="tempRange" class="dim-tab"></button>
+                        <button data-dim="janTemp" class="dim-tab"></button>
+                        <button data-dim="julTemp" class="dim-tab"></button>
+                        <button data-dim="annualPrecip" class="dim-tab"></button>
+                        <button data-dim="elevation" class="dim-tab"></button>
+                        <button data-dim="hazardFreq" class="dim-tab"></button>
+                        <button data-dim="builtAge" class="dim-tab"></button>
+                    </div>
+                    <p id="map-dim-note" class="hidden text-[0.7rem] text-slate-500 dark:text-slate-500 mb-2 -mt-1"></p>
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <span id="base-overlay-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">连续底图</span>
+                        <button data-base="janTemp" class="base-tab"></button>
+                        <button data-base="julTemp" class="base-tab"></button>
+                        <button data-base="elevation" class="base-tab"></button>
+                        <button data-base="annualPrecip" class="base-tab"></button>
+                        <button data-base="none" class="base-tab"></button>
+                        <span id="base-legend" class="hidden items-center gap-2 ml-1 sm:ml-3" style="display:none"></span>
+                    </div>
+                    <div id="map-size-legend" hidden></div>
                 </div>
-                <p id="map-dim-note" class="hidden text-[0.7rem] text-slate-500 dark:text-slate-500 mb-2 -mt-1"></p>
-                <div class="flex flex-wrap items-center gap-2 mb-4">
-                    <span id="base-overlay-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">连续底图</span>
-                    <button data-base="janTemp" class="base-tab"></button>
-                    <button data-base="julTemp" class="base-tab"></button>
-                    <button data-base="elevation" class="base-tab"></button>
-                    <button data-base="annualPrecip" class="base-tab"></button>
-                    <button data-base="none" class="base-tab"></button>
-                    <span id="base-legend" class="hidden items-center gap-2 ml-1 sm:ml-3" style="display:none"></span>
-                </div>
-                <div id="map-size-legend" hidden></div>
                 <div id="map-wrap" class="relative w-full map-wrap">
                     <div id="china-map" class="w-full h-full"></div>
                     <div class="absolute top-3 right-3 z-[5] flex flex-col gap-1.5">
@@ -541,11 +548,9 @@
 
         <!-- Table -->
         <section id="table" class="scroll-mt-20">
-            <h2 id="sec-table-h" class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-500 mb-1">数据表 · 总信息源</h2>
-            <p id="sec-table-p" class="text-slate-600 dark:text-slate-400 mb-5 max-w-3xl text-sm leading-relaxed">这张表是<strong
-                    class="text-slate-800 dark:text-slate-200">一切图表与地图的来源</strong>——价格、宜居（气温 / 降水 / 海拔 /
-                舒适日 / 极端日、气温 / 降水 / 海拔）、基础设施距离、在地灾害风险全部并列，便于横向对比。点击表头排序，用下方按钮切换<strong
-                    class="text-emerald-700 dark:text-emerald-400">列分组</strong>，按省份筛选或搜索。所有派生指标实时计算。</p>
+            <h2 id="sec-table-h">住房样本</h2>
+            <p id="sec-table-p">点小区名称查看记录月份、价格口径和补充报价。点表头排序。</p>
+            <p id="source-rollup"></p>
             <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span id="show-cols-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">显示列</span>
                 <button data-group="live" class="group-chip">宜居</button>
@@ -556,6 +561,7 @@
             <!-- Row filters (AND-combined, thresholds in the labels; indigo ≠ emerald column-group chips) -->
             <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span id="filter-chips-label" class="text-xs font-medium text-slate-500 dark:text-slate-500 mr-1 self-center">条件筛选</span>
+                <button data-filter="hasSource" class="filter-chip"></button>
                 <button data-filter="budget30" class="filter-chip"></button>
                 <button data-filter="unit5000" class="filter-chip"></button>
                 <button data-filter="age20" class="filter-chip"></button>
@@ -651,10 +657,14 @@
             </div>
         </section>
 
+        <section id="nbs-index" class="scroll-mt-20">
+            <a href="https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html" target="_blank" rel="noopener noreferrer">国家统计局 · 2026 年 11 月 70 城住宅价格指数 ↗</a>
+        </section>
+
         <!-- National + city home-buying policy -->
         <section id="policy" class="scroll-mt-20">
             <h2 id="sec-policy-h" class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-500 mb-1">购房政策 · Buying policy</h2>
-            <p id="sec-policy-p" class="text-slate-600 dark:text-slate-400 mb-5 max-w-3xl text-sm leading-relaxed">先看<strong class="text-slate-800 dark:text-slate-200">全国通行规则</strong>（利率 / 首付 / 契税 / 认房不认贷 / 户籍改革），再点任意房源的「政策」页看<strong class="text-slate-800 dark:text-slate-200">该市限购·落户·补贴</strong>与<strong class="text-slate-800 dark:text-slate-200">能买→划算→落户→宜居→交付</strong>决策漏斗。每条政策附<strong class="text-slate-800 dark:text-slate-200">来源·时点·置信度</strong>。</p>
+            <p id="sec-policy-p" class="text-slate-600 dark:text-slate-400 mb-5 max-w-3xl text-sm leading-relaxed">全国文件与地方资料分列，按来源日期阅读。点击样本可查看当地政策和按揭试算。</p>
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 <button data-pp-tab="national" class="pp-tab"></button>
                 <button data-pp-tab="compare" class="pp-tab"></button>
@@ -696,6 +706,7 @@
                                 class="font-medium text-slate-700 dark:text-slate-300">无偿分享</strong>的房产 / 旅居笔记——前者主要对应其 <strong
                                 class="text-slate-700 dark:text-slate-300">2026-04</strong> 系列帖子，后者主要对应其 <strong
                                 class="text-slate-700 dark:text-slate-300">2025-06</strong> 系列帖子。经整合后，qrost 联网补充了若干样本，并独立计算气候 / 海拔 / 基础设施距离 / 灾害频率等宜居维度（Open-Meteo、OpenStreetMap 及公开史料）。</p></div>
+                        <p id="method-access">距离按样本定位点与资料库内设施之间的直线计算。铁路采用 <a href="https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261229-095553">Jeremy Gao 的国铁 GTFS · CC BY 4.0</a>，统计 2026 年 12 月 30 日至 2027 年 1 月 5 日停靠的客车。高铁按<a href="https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html?tab=t2">调图后 G、T、K 车次</a>识别，香港和台湾各用当地车站。机场选 <a href="https://ourairports.com/data/">OurAirports</a> 标记有定期航班的机场，海岸取 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">Natural Earth</a> 的概化海岸线。小区、街镇、城市坐标的精度不同。医院含专科机构，服务范围和路线请另查。<a href="https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/data/access-sources.md">数据日期、署名与校验方法 ↗</a></p>
                     </div>
                     <div class="grid md:grid-cols-2 gap-5">
                 <div
@@ -730,8 +741,8 @@
                             R≥20；<strong>长夏无冬</strong>（一直暖）最冷月≥18℃；<strong>常年凉冷</strong>（一直凉）最热月≤18℃；<strong>夏热冬暖</strong>
                             最热月≥27℃且最冷月≥8℃；<strong>四季如春</strong> R≤12 且 14≤Ta≤22；<strong>常年温暖</strong> R≤14
                             且最冷月≥12℃；<strong>冬暖夏凉</strong> 最热月≤26℃；其余为<strong>温和过渡</strong>。</li>
-                        <li><strong class="text-slate-700 dark:text-slate-300">海拔</strong>：Open-Meteo Copernicus DEM；<strong
-                                class="text-slate-700 dark:text-slate-300">医院/火车/机场/海岸距离</strong>：最近一处的直线距离（OSM Overpass + 离线机场/海岸线）。</li>
+                        <li><strong class="text-slate-700 dark:text-slate-300">海拔</strong>来自公开地形栅格。<strong
+                                class="text-slate-700 dark:text-slate-300">医院、车站、机场和海岸</strong>采用资料库内最近点的直线距离。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">供暖</strong>：按<strong
                                 class="text-slate-700 dark:text-slate-300">秦岭–淮河集中供暖线</strong>的省级口径——以北为<strong>集中供暖</strong>，江苏/安徽跨线为<strong>部分供暖</strong>，以南分<strong>无·冬暖</strong>（暖和、无需供暖）与<strong>无·湿冷</strong>（冬季湿冷却无集中供暖的"夹心层"）。<strong
                                 class="text-slate-700 dark:text-slate-300">严寒本身不算灾害</strong>，已由气候指标体现，供暖列只回答"冬天有没有暖气"。</li>
@@ -742,7 +753,7 @@
                                 class="text-slate-700 dark:text-slate-300">回本年限</strong> = 总价 ÷ 年租金（毛口径，作参考保留）。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">美国样本（加州）</strong>：挂牌价来自 Compass / Realtor 等公开页面；<strong
                                 class="text-slate-700 dark:text-slate-300">纯租赁公寓</strong>（如 90293）无二手房成交价时，总价按 <strong
-                                class="text-slate-700 dark:text-slate-300">月租×12 ÷ 4.5% 资本化率</strong> 折算隐含资产价值（便于与可售样本比回报），并在调研 JSON 注明来源；机场/海岸距离用 SoCal 离线顶点而非中国数据集。</li>
+                                class="text-slate-700 dark:text-slate-300">月租×12 ÷ 4.5% 资本化率</strong> 折算隐含资产价值。按租金推算总价的记录不计算回报率。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">房龄 / 完工年份</strong>：逐个小区<strong
                                 class="text-slate-700 dark:text-slate-300">联网调研</strong>建成年代——先查贝壳 / 安居客 / 房天下的「建成年代 / 竣工年限」字段，查不到的（老破小 /
                             厂矿家属院 / 村镇）再<strong class="text-slate-700 dark:text-slate-300">旁敲侧击</strong>：老旧小区改造名单、厂史 / 三线建设史料、政府征收公告、社媒讨论（贴吧
@@ -777,8 +788,8 @@
                     <p id="method-policy-title" class="font-medium text-slate-800 dark:text-slate-200 mt-0">购房政策（国家 + 各市）</p>
                     <ul id="method-policy-body" class="space-y-2 list-disc list-inside mt-2 text-sm">
                         <li><strong class="text-slate-700 dark:text-slate-300">粒度</strong>：政策按<strong class="text-slate-700 dark:text-slate-300">地级市</strong>归并（限购 / 限贷 / 落户 / 补贴 / 公积金 / 二手房指导价 / 棚改 / 资源枯竭 / 七普人口），国家级常量（LPR / 首付下限 / 契税分档 / 认房不认贷 / 户籍改革 / 保交楼）单列。一套房按其市映射到对应政策。</li>
-                        <li><strong class="text-slate-700 dark:text-slate-300">溯源</strong>：每个政策字段附<strong class="text-slate-700 dark:text-slate-300">来源链接 · 时点 · 置信度</strong>（高=政府原文 / 中=权威媒体或地方门户 / 低=间接推断）；查无可靠源即标「未知」，<strong class="text-slate-700 dark:text-slate-300">绝不臆测</strong>。多轮联网调研 + 对抗式事实核查（仅下调、不上调置信度）。</li>
-                        <li><strong class="text-slate-700 dark:text-slate-300">决策漏斗</strong>：能买（限购）→ 划算（契税 + 月供）→ 落户（门槛）→ 宜居（本页评分）→ 交付（二手现房无烂尾风险）。五闸为<strong class="text-slate-700 dark:text-slate-300">提示性</strong>，非审批结论。</li>
+                        <li><strong class="text-slate-700 dark:text-slate-300">溯源</strong>按文件日期和适用地区核对。证据冲突或缺少来源的地方条目暂不展示。</li>
+                        <li>月供按家庭唯一住房、等额本息、5 年期以上 LPR 试算。实际首付、利率和产权以银行与登记机构核验结果为准。</li>
                         <li><strong class="text-amber-700 dark:text-amber-400">时效</strong>：政策是<strong class="text-amber-700 dark:text-amber-400">快照</strong>，利率 / 限购 / 补贴变动频繁；<strong class="text-amber-700 dark:text-amber-400">购房前务必向当地住建局 / 不动产登记中心 / 公积金中心核实最新口径</strong>。总价 / 月供为粗略估算，不含贷款审批、评估价差异、维修基金等。</li>
                     </ul>
                 </div>
@@ -786,8 +797,7 @@
                     class="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/30 p-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed space-y-3 transition-colors duration-300">
                     <p id="method-limits-title" class="font-medium text-amber-800 dark:text-amber-400">务必注意的局限</p>
                     <ul id="method-limits-body" class="space-y-2 list-disc list-inside">
-                        <li>每行是<strong class="text-slate-700 dark:text-slate-300">单一挂牌报价</strong>，多为当地最低价房源，<strong
-                                class="text-slate-700 dark:text-slate-300">不代表区域均价</strong>；价格含"约"，部分为公寓/度假盘，产权与流动性差异大。</li>
+                        <li>主样本含历史报价、均价折算和估算值，不能代表区域均价；价格含"约"，部分为公寓/度假盘，产权与流动性差异大。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">气候 / 海拔</strong>取自小区的<strong
                                 class="text-slate-700 dark:text-slate-300">定位坐标</strong>，而小区名常回退到<strong class="text-slate-700 dark:text-slate-300">街道 /
                                 城市级</strong>，故为<strong class="text-slate-700 dark:text-slate-300">区域近似</strong>；周边设施在小城可能缺漏。</li>
@@ -849,8 +859,6 @@
                         <p id="lm-sub" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
                     </div>
                     <div class="flex items-start gap-2 shrink-0">
-                        <!-- mobile: stack 对比 / 保存分享图 vertically to free horizontal room for the title;
-                             sm+: side by side as before -->
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                             <button id="lm-compare"
                                 class="text-xs font-medium border border-slate-200 dark:border-slate-600 rounded-lg px-2.5 py-1.5 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors whitespace-nowrap"></button>
@@ -861,7 +869,8 @@
                             class="shrink-0 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 text-3xl leading-none -mt-1 transition-colors">×</button>
                     </div>
                 </div>
-                <!-- 一楼盘多价格挂牌 (同坐标多套在售) — populated from window.HOUSING_OFFERS by app.js -->
+                <div id="lm-provenance" class="sample-provenance"></div>
+                <!-- 同项目补充报价 — populated from window.HOUSING_OFFERS by app.js -->
                 <div id="lm-offers" class="hidden px-5 pt-3"></div>
                 <div class="flex gap-1.5 px-5 pt-3">
                     <button data-lm-tab="sat" class="lm-tab"></button>
@@ -876,10 +885,17 @@
                         <p id="lm-sat-note" class="mt-2 text-xs text-slate-500 dark:text-slate-500">卫星影像 © Esri World Imagery。定位精度见上方标注。</p>
                     </div>
                     <div data-lm-pane="near" class="hidden">
+                        <div id="lm-near-tools" hidden>
+                            <span id="lm-near-caption">直线距离</span>
+                            <div>
+                                <button type="button" id="lm-near-local" aria-pressed="true">附近 20 公里</button>
+                                <button type="button" id="lm-near-all" aria-pressed="false">全部点位</button>
+                            </div>
+                        </div>
                         <div id="lm-near-map" class="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 mb-3"
                             style="height:44vh;min-height:300px"></div>
                         <div id="lm-near-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
-                        <p id="lm-near-note" class="mt-2 text-xs text-slate-500 dark:text-slate-500">周边设施来自 OpenStreetMap（小城/县城覆盖可能不全）；机场/海岸线为离线计算。</p>
+                        <p id="lm-near-note" class="mt-2 text-xs text-slate-500 dark:text-slate-500">直线距离受定位精度与收录范围影响。地图先显示 20 公里内的点位。选下方设施可定位。© OpenStreetMap 贡献者 · 国铁 GTFS · OurAirports · Natural Earth</p>
                     </div>
                     <div data-lm-pane="climate" class="hidden">
                         <!-- hard facts first (贝壳 ordering): grades / 值得看 / summary / money / temp bands -->
@@ -891,7 +907,7 @@
                     </div>
                     <div data-lm-pane="policy" class="hidden">
                         <!-- decision funnel → city policy facts → total-cost/月供 → why-cheap → disclaimer -->
-                        <div id="lm-policy-funnel" class="mb-4"></div>
+                        <div id="lm-policy-scope" class="mb-4"></div>
                         <div id="lm-policy-facts" class="mb-4 space-y-2 text-sm"></div>
                         <div id="lm-policy-tco" class="mb-4"></div>
                         <div id="lm-policy-why" class="mb-3"></div>
@@ -909,32 +925,27 @@
                 qrost 独立调研整理，建成年代等附可核查来源（点击表格行查看）。</p>
             <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
                 <span id="footer-disclaimer">&copy; 2026 CuriousArc LLC. 本页不构成任何投资、法律或税务建议。</span>
-                <label class="inline-flex items-center gap-1.5 text-slate-400/80 dark:text-slate-500/80 cursor-pointer select-none shrink-0">
-                    <input type="checkbox" id="tier1-toggle"
-                        class="rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500/30 scale-90">
-                    <span id="tier1-label" class="text-[11px]">显示全部</span>
-                </label>
             </p>
         </div>
     </footer>
 
     <!-- data + libs + app (load order matters) -->
-    <script src="assets/data/listings.js?v=28829f2607"></script>
+    <script src="assets/data/listings.js?v=0f09063a4c"></script>
     <!-- China province boundaries, vendored locally (no runtime third-party fetch) -->
-    <script src="assets/data/china-geo.js?v=28829f2607"></script>
+    <script src="assets/data/china-geo.js?v=0f09063a4c"></script>
     <!-- Baked enrichment: geocode / climate / POIs / risk / elevation (tools/manage.py enrich → build) -->
-    <script src="assets/data/enriched.js?v=28829f2607"></script>
+    <script src="assets/data/enriched.js?v=0f09063a4c"></script>
     <!-- Curated province natural-hazard profile (tools/manage.py build) -->
-    <script src="assets/data/hazards.js?v=28829f2607"></script>
-    <script src="assets/data/policy.js?v=28829f2607"></script>
-    <!-- Multiple price offers per listing (一楼盘多价格挂牌) — tools/manage.py import-offers → build -->
-    <script src="assets/data/offers.js?v=28829f2607"></script>
+    <script src="assets/data/hazards.js?v=0f09063a4c"></script>
+    <script src="assets/data/policy.js?v=0f09063a4c"></script>
+    <!-- Multiple price offers per listing (补充报价) — tools/manage.py import-offers → build -->
+    <script src="assets/data/offers.js?v=0f09063a4c"></script>
     <!-- Gridded climate/elevation basemap field — isotherms / rainfall / DEM (tools/manage.py field → build) -->
-    <script src="assets/data/field.js?v=28829f2607"></script>
-    <script src="assets/data/loc-pinyin.js?v=28829f2607"></script>
-    <script src="assets/data/geo-en.js?v=28829f2607"></script>
-    <script src="assets/js/i18n.js?v=28829f2607"></script>
-    <script src="assets/js/touch-gate.js?v=28829f2607"></script>
+    <script src="assets/data/field.js?v=0f09063a4c"></script>
+    <script src="assets/data/loc-pinyin.js?v=0f09063a4c"></script>
+    <script src="assets/data/geo-en.js?v=0f09063a4c"></script>
+    <script src="assets/js/i18n.js?v=0f09063a4c"></script>
+    <script src="assets/js/touch-gate.js?v=0f09063a4c"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"
         referrerpolicy="no-referrer" onerror="window.HOUSING_CHART_FAILED=true"></script>
@@ -944,7 +955,9 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"
         onerror="window.HOUSING_LEAFLET_FAILED=true"></script>
-    <script src="assets/js/app.js?v=28829f2607"></script>
+    <script src="assets/data/nbs-index.js?v=0f09063a4c"></script>
+    <script src="assets/js/nbs-index.js?v=0f09063a4c"></script>
+    <script src="assets/js/app.js?v=0f09063a4c"></script>
 
 </body>
 

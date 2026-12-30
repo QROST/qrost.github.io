@@ -158,8 +158,8 @@ streaming 地图瓦片（Esri 卫星 / OSM 街道）。逻辑全在 [`tools/enri
 |------|----|------|
 | 经纬度 | Nominatim (OSM) | 逐级回退：小区→街道/镇→城市；**带省份校验**（拒绝「恒大/碧桂园」这类全国重名的跨省误配）；`geo_label` 记录定位精度。 |
 | 气候 | Open-Meteo Archive (ERA5) | 2014–2023 日值聚合成 12 个月 normals（均温/高/低 + 降水）。 |
-| 周边 | Overpass (OSM) | 最近 地铁 / 火车·高铁 / 医院 / 商场。OSM 小城覆盖差，**搜不到属正常**。 |
-| 机场·海边 | OurAirports + Natural Earth（离线 `data/ref/`） | 离线算最近 CN 机场 / 海岸线距离，不打 API。 |
+| 周边 | 国铁 GTFS、台铁、高铁、台北市公开资料、OSM | 见[核查方式](../data/access-sources.md)。铁路客站与高铁分别计算，未定位的记录不推算距离。 |
+| 机场·海边 | OurAirports + Natural Earth | 使用有定期航班标记的机场，以及概化海岸折线上的近点。 |
 | 风险 | 派生 | 距海距离 + 省级地震动概念带（GB18306）+ 台风暴露启发式。**粗略近似，非工程依据**。 |
 | PM2.5 | [ChinaHighPM2.5](https://doi.org/10.5281/zenodo.6398971) (CHAP) | 1 km WGS-84 网格；年均 + 采暖季（Nov(Y−1)–Mar(Y)）最近格点采样；离线缓存于 `data/chinahighpm25/`（gitignore）。 |
 

@@ -76,8 +76,8 @@
       zh: "房价与宜居度",
     },
     cardHousingDesc: {
-      en: "Compare local prices and rents alongside climate, transport and access to hospitals.",
-      zh: "按地区比较房价、租金、气候、交通与医疗配套。",
+      en: "Compare local prices, rents, climate and access to services. Track new and resale prices in 70 cities.",
+      zh: "比较各地房价、租金、气候和生活配套，查看 70 城新房与二手房走势。",
     },
     cardAutoTitle: {
       en: "China’s auto cities",

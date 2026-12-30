@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Offline snapshot checks for the housing atlas, including the generated JS.
+
+Run after a completed build. This checks internal consistency and source
+coverage. Availability, actual sale prices and legal eligibility cannot be
+established by this test. Review thresholds when adding a new snapshot.
+"""
+from __future__ import annotations
+
+import csv
+import math
+import sqlite3
+from datetime import date
+from urllib.parse import urlsplit
+
+import enrich
+import manage
+
+REVIEWED = date(2026, 12, 30)
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def web_link(value):
+    url = urlsplit(value or "")
+    return (url.scheme in ("https", "http") and bool(url.hostname)
+            and (bool(url.query) or url.path.rstrip("/") not in ("", "/index.html", "/index.htm")))
+
+
+def same(path, generated):
+    require(path.read_text(encoding="utf-8") == generated,
+            f"{path.name} is stale. Rebuild from housing.db and the regional CSV.")
+
+
+def audit(db):
+    require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity")
+    require(not db.execute("PRAGMA foreign_key_check").fetchall(), "orphaned foreign keys")
+    rows = manage.fetch_all(db)
+    indexed = {row["id"]: row for row in rows}
+    require(len(rows) == len(indexed) == 392, "Unexpected primary snapshot size")
+    with manage.CSV_PATH.open(encoding="utf-8-sig", newline="") as source:
+        mirror = [manage.coerce_row(row) for row in csv.DictReader(source)]
+    require(rows == mirror, "CSV differs from SQLite")
+    same(manage.JS_PATH, manage.render_js(rows))
+    enriched = enrich.emit_enriched(db)
+    require({int(k) for k in enriched} == set(indexed), "Enrichment ID mismatch")
+    same(manage.ENR_PATH, manage.render_enriched(enriched))
+    for row in rows:
+        for field in ("area", "priceWan", "rent"):
+            val = row[field]
+            require(math.isfinite(val) and (val > 0 or (field == "rent" and val == 0)),
+                    f"Nonpositive price/area or negative rent {row['id']}")
+        require(date.fromisoformat(row['updated'] + '-01') <= REVIEWED, "Unexpected record month")
+    visible = [r for r in rows if not manage.is_default_hidden(r)]
+    require((len(visible), len({r["prov"] for r in visible})) == (249, 26), "Visible totals")
+    lo, hi = min(r["updated"] for r in visible), max(r["updated"] for r in visible)
+    require(f"{lo} ~ {hi}" in manage.HTML_PATH.read_text(encoding="utf-8"), "Hero date range")
+    withheld = {r[0] for r in db.execute("SELECT listing_id FROM withheld_rents")}
+    require(withheld == {335, 336, 344, 345, 347}, "Check the withheld-rent register")
+    require({r["id"] for r in rows if not r["rent"]} == withheld | {397}, "Check missing rents")
+    require(all(indexed[i]["updated"] == "2024-06" for i in (322, 323, 324)), "Report month")
+    require(db.execute("SELECT xiaochanquan FROM listings WHERE id=322").fetchone()[0],
+            "Missing no-title flag")
+    print(f"{len(rows)} rows • {len(visible)} in default view ({lo} to {hi}) • "
+          f"{len(withheld)} rents quarantined, one missing")
+
+    offers = enrich.emit_offers(db)
+    same(manage.OFFERS_PATH, manage.render_offers(offers))
+    dated, seen = [], set()
+    for key, records in offers.items():
+        require(int(key) in indexed, f"Unmatched offer {key}")
+        for o in records:
+            url = o["sourceUrl"]
+            require(web_link(url), f"Non-web source for {key}")
+            require(o["area"] > 0 and o["priceWan"] > 0 and
+                    o["unitPrice"] == round(o["priceWan"] * 10000 / o["area"]),
+                    f"Inconsistent unit price {key}")
+            if o.get("checked") or o.get("published"):
+                day, checked = date.fromisoformat(o["published"]), date.fromisoformat(o["checked"])
+                require(day <= checked <= REVIEWED, f"Publication date or review date for {key}")
+                require(url not in seen, f"Duplicate individual quote {url}")
+                seen.add(url)
+                dated.append((key, day))
+    total = sum(map(len, offers.values()))
+    require((total, len(offers), len(dated), len({k for k, _ in dated})) == (113, 31, 65, 25),
+            "Quote coverage changed")
+    print(f"{total} supplemental asks • {len(dated)} dated, {total - len(dated)} archived • "
+          f"latest post {max(d for _, d in dated)}")
+
+    city, national = enrich.emit_city_policy(db), enrich.emit_national_policy(db)
+    same(manage.POLICY_PATH, manage.render_policy(city, national))
+    require(len(national) == 12, "National topic coverage")
+    for topic, data in national.items():
+        require(len(data["key_facts"]) == len(data["facts_en"]) and
+                data.get("as_of") and web_link(data.get("source_url")) and
+                date.fromisoformat(data["checked"]) <= REVIEWED, f"National topic {topic}")
+    require(national["LPR"]["value_struct"]["fiveYearPlus"] == 3.5, "LPR")
+    require(national["首付"]["value_struct"]["minimumPct"] == 15, "National minimum")
+    require(national["契税"]["value_struct"]["areaLimit"] == 140, "Deed tax bracket")
+    require(not city.get("_unresolved"), "Mainland city mappings")
+    mainland = [r for r in rows if r["prov"] not in {"香港", "台湾", "California", "澳洲"}]
+    for row in mainland:
+        lookup = f"{row['prov']}|{row['city']}"
+        entry = city["byPref"][city["locIndex"][lookup]]
+        require(entry["loan_policy"]["checked"], f"Missing first-home source for {lookup}")
+    fields = 0
+    for key, entry in city["byPref"].items():
+        for field, val in entry.items():
+            if not isinstance(val, dict):
+                continue
+            require(web_link(val.get("source_url")) and val.get("as_of") and
+                    val.get("confidence") in {"med", "high"} and
+                    (val.get("_verify") or {}).get("verdict")
+                    not in {"contradicted", "unverifiable", "unsupported"}, f"{key} {field}")
+            if field == "population" and all(val.get(k) is not None for k in ("pop_2010", "pop_2020", "change_pct")):
+                change = (val["pop_2020"] / val["pop_2010"] - 1) * 100
+                # Older releases round to a single decimal, newer entries use two.
+                tolerance = .01 if val.get("checked") else .11
+                require(abs(change - val["change_pct"]) < tolerance, f"Population denominator {key}")
+            fields += 1
+    print(f"{len(national)} national topics • {len(city['byPref'])} local areas • "
+          f"{len(mainland)} mainland samples • {fields} dated, linked fields")
+
+
+if __name__ == "__main__":
+    uri = manage.DB_PATH.resolve().as_uri() + "?mode=ro&immutable=1"
+    with sqlite3.connect(uri, uri=True) as db:
+        db.row_factory = sqlite3.Row
+        audit(db)

@@ -29,6 +29,7 @@ callable; manage.py owns the connection and the CLI.
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 import sqlite3
@@ -77,6 +78,8 @@ def _poi_should_replace(cur, floor, *, new_dist=None):
         dist, src = cur[0], cur[1]
     else:
         dist, src = cur["dist_km"], cur["source"]
+    if (src or "").startswith("access:"):
+        return False   # refreshed only with the dated local reference tables
     if src == "research":
         if dist is None:
             return True   # name-only research → allow geocoded upgrade
@@ -262,6 +265,10 @@ def migrate(con):
       );
       CREATE INDEX IF NOT EXISTS idx_listing_offers_lid ON listing_offers(listing_id);
     """)
+    offer_cols = {r[1] for r in con.execute("PRAGMA table_info(listing_offers)")}
+    for field in ("published", "checked"):
+        if field not in offer_cols:
+            con.execute(f"ALTER TABLE listing_offers ADD COLUMN {field} TEXT")
     poicols = {r[1] for r in con.execute("PRAGMA table_info(poi)")}
     if "source" not in poicols:  # 'osm' | 'research'
         con.execute("ALTER TABLE poi ADD COLUMN source TEXT")
@@ -1007,7 +1014,7 @@ def _classify(el):
 
 
 def _train_subtype(tags):
-    """高铁 vs 普铁 from OSM tags (highspeed=yes / railway:highspeed / name 高铁 / CN 方位站名)."""
+    """高铁 vs 普铁 from OSM tags (highspeed=yes / railway:highspeed / name 高铁)."""
     if not tags:
         return None
     for key in ("highspeed", "railway:highspeed"):
@@ -1022,10 +1029,6 @@ def _train_subtype(tags):
     nm = tags.get("name") or tags.get("name:zh") or ""
     if "高铁" in nm and "普速" not in nm:
         return "highspeed"
-    # CN HSR hubs often 城市+南/北/东/西(站); e.g. 北京南, 凯里南站, 常州北
-    for suffix in ("南站", "北站", "东站", "西站", "南", "北", "东", "西"):
-        if nm.endswith(suffix) and len(nm) > len(suffix):
-            return "highspeed"
     if tags.get("railway") == "station" and tags.get("station") != "subway":
         return "regular"
     return None
@@ -1125,6 +1128,8 @@ def _pois_for_listing(con, r, log, overwrite=(), airports=None, coast=None):
     for cat in overwrite:
         cur = con.execute("SELECT source, dist_km FROM poi WHERE listing_id=? AND category=?",
                           (r["id"], cat)).fetchone()
+        if cur and (cur["source"] or "").startswith("access:"):
+            continue
         if cur and cur["source"] == "research":
             floor = _POI_REFIX_KM.get(cat, 0)
             if cur["dist_km"] is not None and cur["dist_km"] >= floor:
@@ -1331,7 +1336,7 @@ def pois_overpass_refresh(con, log, categories=("train",)):
                 continue
             cur = con.execute("SELECT source FROM poi WHERE listing_id=? AND category=?",
                               (r["id"], cat)).fetchone()
-            if cur and cur[0] == "research":
+            if cur and (cur[0] == "research" or (cur[0] or "").startswith("access:")):
                 continue
             _store_pois(con, r["id"], {cat: found[cat]})
         done += 1
@@ -1413,12 +1418,14 @@ SEISMIC = {
 }
 
 
-def risk_all(con, log):
+def risk_all(con, log, *, commit=True):
     rows = con.execute("SELECT id, prov, lat, lng FROM listings WHERE lat IS NOT NULL ORDER BY id").fetchall()
     log(f"risk: computing for {len(rows)} located listing(s)…")
     for r in rows:
-        coast = _load_coast(r["prov"])
-        ckm = round(coast_km(r["lat"], r["lng"], coast), 1)
+        # Keep the displayed POI and the risk summary on the same shoreline.
+        shore = con.execute("SELECT dist_km FROM poi WHERE listing_id=? AND category='coast' "
+                            "AND source LIKE 'access:%'", (r["id"],)).fetchone()
+        ckm = shore[0] if shore else round(coast_km(r["lat"], r["lng"], _load_coast(r["prov"])), 1)
         band = SEISMIC.get(r["prov"], "中")
         # typhoon exposure: southern + coastal heuristic (CN); US Pacific coast ≈ no typhoon
         if r["prov"] in _OVERSEAS_PROV:
@@ -1445,7 +1452,8 @@ def risk_all(con, log):
             "INSERT OR REPLACE INTO risk (listing_id, coast_km, seismic_band, typhoon, summary) "
             "VALUES (?,?,?,?,?)",
             (r["id"], ckm, band, typh, " · ".join(bits)))
-    con.commit()
+    if commit:
+        con.commit()
     log("risk done")
 
 
@@ -2129,13 +2137,14 @@ def merge_offers(con, findings, log, *, dry_run=False):
         if not dry_run:
             con.execute(
                 "INSERT INTO listing_offers (listing_id, area, priceWan, rent, layout, "
-                "orientation, floor_note, updated, source_url, note) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "orientation, floor_note, updated, source_url, note, published, checked) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (lid, round(area, 2), round(price, 2), rent,
                  (f.get("layout") or "").strip() or None,
                  (f.get("orientation") or "").strip() or None,
                  (f.get("floor_note") or "").strip() or None,
                  (f.get("updated") or "").strip() or None,
-                 src, (f.get("note") or "").strip() or None))
+                 src, (f.get("note") or "").strip() or None,
+                 f.get("published") or None, f.get("checked") or None))
         rep["inserted"] += 1
     rep["listings"] = len(seen_listings)
     if not dry_run:
@@ -2150,7 +2159,7 @@ def emit_offers(con):
     try:
         rows = con.execute(
             "SELECT listing_id, area, priceWan, rent, layout, orientation, floor_note, "
-            "updated, source_url, note FROM listing_offers").fetchall()
+            "updated, source_url, note, published, checked FROM listing_offers").fetchall()
     except sqlite3.OperationalError:
         return {}   # table not migrated yet
     by_listing = {}
@@ -2162,6 +2171,8 @@ def emit_offers(con):
             "layout": r["layout"], "orientation": r["orientation"],
             "floorNote": r["floor_note"], "updated": r["updated"],
             "sourceUrl": r["source_url"], "note": r["note"],
+            **({"published": r["published"]} if r["published"] else {}),
+            **({"checked": r["checked"]} if r["checked"] else {}),
         })
     for offers in by_listing.values():
         offers.sort(key=lambda o: (o["unitPrice"] is None, o["unitPrice"] or 0))
@@ -2628,6 +2639,50 @@ def _resolve_pref_key(prov: str, city: str, cand: dict):
     return None
 
 
+def publish_policy_field(field, value):
+    """Never promote unresolved, inferred, undated or source-free claims to facts.
+
+    SQLite retains the archived inputs for review. Historical national mortgage
+    floors copied into local rows cannot establish city-specific loan terms.
+    """
+    if not isinstance(value, dict) or value.get("confidence") not in {"high", "med"}:
+        return False
+    if (value.get("_verify") or {}).get("verdict") in {
+            "contradicted", "unsupported", "unverifiable"}:
+        return False
+    if not value.get("as_of"):
+        return False
+    url = urllib.parse.urlsplit(value.get("source_url") or "")
+    if url.scheme not in ("http", "https") or not url.hostname:
+        return False
+    # A department homepage does not establish a specific policy or its absence.
+    if not url.query and url.path.rstrip("/") in ("", "/index.html", "/index.htm"):
+        return False
+    if field == "loan_policy" and not value.get("checked"):
+        return False
+    return True
+
+
+def regional_loan_floors():
+    """Dated, cited regional floors. A city-specific review always wins."""
+    path = ROOT / "data" / "province-loan-floors.csv"
+    out = {}
+    with path.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            prov = row["province"]
+            second = row["second_down_pct"]
+            record = {
+                "as_of": row["as_of"], "checked": row["checked"], "confidence": "med",
+                "source_url": row["source_url"], "scope": prov,
+                "first_down_pct": float(row["first_down_pct"]),
+                "second_down_pct": float(second) if second else None,
+            }
+            if prov in out or not publish_policy_field("loan_policy", record):
+                raise ValueError(f"Invalid or duplicate provincial loan floor for {prov}")
+            out[prov] = (record, row["exclude"].split("|"))
+    return out
+
+
 def emit_city_policy(con):
     """Return {asOf, byPref, locIndex} for build to serialize as window.CITY_POLICY.
 
@@ -2635,6 +2690,7 @@ def emit_city_policy(con):
     locIndex: {"<prov>|<rawCityString>": "<prov>|<prefecture>"} so the frontend can
               resolve an exact listing.city first, falling back to city.split('-')[0].
     """
+    floors = regional_loan_floors()
     by_pref, loc_index, as_of_max = {}, {}, None
     for r in con.execute("SELECT prov, prefecture, loc_names, data, as_of FROM city_policy"):
         key = f"{r['prov']}|{r['prefecture']}"
@@ -2650,7 +2706,14 @@ def emit_city_policy(con):
         if r["as_of"]:
             entry["asOf"] = r["as_of"]
             as_of_max = max(as_of_max, r["as_of"]) if as_of_max else r["as_of"]
-        entry.update(data)
+        entry.update({field: value for field, value in data.items()
+                      if publish_policy_field(field, value)})
+        if prov_floor := floors.get(r["prov"]):
+            loan, excluded = prov_floor
+            if r["prefecture"] not in excluded:
+                existing = entry.get("loan_policy")
+                if not existing or existing.get("source_url") == loan["source_url"]:
+                    entry["loan_policy"] = loan
         by_pref[key] = entry
         for ln in loc_names:
             loc_index[f"{r['prov']}|{ln}"] = key
@@ -2670,6 +2733,15 @@ def emit_city_policy(con):
         hit = _resolve_pref_key(prov, city, cand_by_prov.get(prov, {}))
         if hit:
             loc_index[k] = hit
+        elif prov in floors and city.split("-")[0] not in floors[prov][1]:
+            # Only the provincial floor applies. Do not infer purchase restrictions,
+            # census, grants or other city-specific facts from nearby districts.
+            pref = city.split("-")[0]
+            key = f"{prov}|{pref}"
+            entry = by_pref.setdefault(key, {"prefecture": pref, "locNames": [],
+                                             "loan_policy": floors[prov][0]})
+            entry["locNames"].append(city)
+            loc_index[k] = key
         elif prov in cand_by_prov:  # mainland prov we researched, but this city didn't map
             unresolved.append(k)
     out = {"byPref": by_pref, "locIndex": loc_index}

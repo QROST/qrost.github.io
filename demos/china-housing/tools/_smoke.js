@@ -112,7 +112,7 @@ rankChart.style = {};
 ids['rank-chart'] = rankChart;
 run('assets/js/touch-gate.js');
 sandbox.QrostTouchGate = sandbox.window.QrostTouchGate;
-['assets/data/listings.js', 'assets/data/china-geo.js', 'assets/data/enriched.js', 'assets/data/hazards.js', 'assets/data/field.js', 'assets/data/loc-pinyin.js', 'assets/data/geo-en.js', 'assets/js/i18n.js', 'assets/js/app.js'].forEach(run);
+['assets/data/listings.js', 'assets/data/offers.js', 'assets/data/policy.js', 'assets/data/china-geo.js', 'assets/data/enriched.js', 'assets/data/hazards.js', 'assets/data/field.js', 'assets/data/loc-pinyin.js', 'assets/data/geo-en.js', 'assets/js/i18n.js', 'assets/js/app.js'].forEach(run);
 const zhRe = /[\u4e00-\u9fff]/;
 
 function clickListingRow(id) {
@@ -190,6 +190,8 @@ setTimeout(() => {
         if (!row) return false;
         if (!(raw.rent > 0)) return row[rentCol] === '';
         const expected = raw.rent * (factors[raw.prov] || 1);
+        // Rent-derived price already assumes a yield. Don't export it as an observation.
+        if (raw.id === 284) return Math.abs(+row[rentCol] - expected) < 1e-8 && row[yieldCol] === '';
         return Math.abs(+row[rentCol] - expected) < 1e-8
           && Math.abs(+row[yieldCol] - (+row[rentCol] * 12 / (+row[priceCol] * 10000) * 100)) <= 0.051;
       }));
@@ -245,7 +247,7 @@ setTimeout(() => {
     return hi && hi.step === 0.25 && n >= 80;
   })());
   T('geo-en districts CJK-free', Object.values((w.HOUSING_GEO_EN || {}).district || {}).every((v) => !zhRe.test(v)));
-  T('kpi', /房源样本/.test(ids['kpi-grid']._html));
+  T('kpi', /当前样本/.test(ids['kpi-grid']._html));
   // comfort-max day count drifts with ERA5 re-bakes (boundary-sensitive at mild
   // climates), so assert a sane floor not an exact number that needs re-syncing.
   T('kpi comfort max listing', (() => {
@@ -335,7 +337,7 @@ setTimeout(() => {
     T('map tempRange legend en', vmEn[0] === 'large swing' && vmEn[1] === 'steady');
     selCache['[data-dim]'].find((b) => b.dataset.dim === 'unitPrice').fire('click');
     const vmPriceEn = (lastMapVm && lastMapVm[0] && lastMapVm[0].text) || [];
-    T('map unitPrice legend en', vmPriceEn[0] === 'dear' && vmPriceEn[1] === 'cheap');
+    T('map unitPrice legend en', vmPriceEn[0] === 'higher' && vmPriceEn[1] === 'lower');
     w.__setLang('zh');
     selCache['[data-dim]'].find((b) => b.dataset.dim === 'unitPrice').fire('click');
     const vmPrice = (lastMapVm && lastMapVm[0] && lastMapVm[0].text) || [];
@@ -580,7 +582,7 @@ setTimeout(() => {
     T('lang en', w.__getLang() === 'en');
     T('housing-lang persisted', localStorage.getItem('housing-lang') === 'en');
     T('en table count', /Showing \d+ \/ \d+/.test(ids['table-count'].textContent));
-    T('en kpi listings', /Listings/.test(ids['kpi-grid']._html));
+    T('en kpi listings', /Samples/.test(ids['kpi-grid']._html));
     T('en hero no CJK', !zhRe.test(ids['hero-title'].textContent + ids['hero-body'].innerHTML));
     T('en pinyin community', /Jun De Xiao Qu|Dong Rong Xiao Qu/.test(ids['table-body']._html));
     T('en unit sqft', /\$.*\/sqft/.test(ids['table-body']._html));

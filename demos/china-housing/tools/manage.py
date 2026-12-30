@@ -177,21 +177,19 @@ JS_HEADER = '''/**
  * GENERATED FILE — do not edit by hand. Source of truth is data/housing.db;
  * regenerate with:  python3 tools/manage.py build
  *
- * One row = one second-hand listing observed in a small / lower-tier Chinese
- * city, transcribed from a community-sourced "便宜房" (cheap-home) table. This
- * is NOT a market index: every row is a single asking-price observation, often
- * the cheapest unit someone could find in that town, so treat the numbers as
- * illustrative anecdotes rather than appraisals.
+ * Historical housing samples. Entries include observations, price estimates
+ * and broad comparables. Dates and coverage vary. See the per-row evidence in
+ * the app. Supplementary asks are separate from this series.
  *
  * Fields (all raw — derived metrics are computed in app.js):
- *   id        original 序号 from the source table (54 is absent in the source)
+ *   id        stable record id (non-contiguous)
  *   prov      省份      province / municipality (short form)
  *   city      城市      city
  *   dist      区/乡/镇/村 district / town
  *   loc       具体位置  community (小区) or building name
- *   priceWan  二手房总价, unit 万元 (10,000 RMB) per unit — "约X万元/套房"
+ *   priceWan  total price in 10,000 local currency units (CNY, HKD, TWD, USD or AUD)
  *   area      面积, unit 平米 (m²)
- *   rent      租房价格, unit 元/月 (RMB per month)
+ *   rent      monthly rent in the same local currency, 0 = unknown or unverified
  *   updated   更新日期, normalised to "YYYY-MM"
  *
  * Embedded as a global (not fetched) so the page works identically over
@@ -275,7 +273,7 @@ OFFERS_HEADER = '''/**
  * stays the canonical/representative offer; these show in the detail modal. Every
  * offer carries sourceUrl (cite-or-omit). unitPrice is derived (priceWan*1e4/area).
  *   window.HOUSING_OFFERS = {"<listing_id>": [{area, priceWan, unitPrice, rent,
- *     layout, orientation, floorNote, updated, sourceUrl, note}, …]}  // sorted by 单价 asc
+ *     layout, orientation, floorNote, updated, sourceUrl, note, published?, checked?}, …]}
  */
 '''
 
@@ -388,8 +386,11 @@ TIER1_MAX_UNIT_YUAN = 5000  # 元/㎡
 
 
 def is_default_hidden(row: dict) -> bool:
-    unit = row["priceWan"] * 10000 / row["area"]
-    return row["priceWan"] > TIER1_MAX_PRICE_WAN or unit > TIER1_MAX_UNIT_YUAN
+    # Match the static CNY view, using the bundled rates from assets/js/i18n.js.
+    rate = {"California": 6.67, "香港": 6.67 / 7.82,
+            "台湾": 6.67 / 31, "澳洲": 6.67 / 1.45}.get(row["prov"], 1)
+    cny_wan = row["priceWan"] * rate
+    return cny_wan > TIER1_MAX_PRICE_WAN or cny_wan * 10000 / row["area"] > TIER1_MAX_UNIT_YUAN
 
 
 def sync_html(rows: list[dict]) -> list[str]:
@@ -400,7 +401,7 @@ def sync_html(rows: list[dict]) -> list[str]:
     visible = [r for r in rows if not is_default_hidden(r)]
     n = len(visible)
     provs = len({r["prov"] for r in visible})
-    months = sorted({r["updated"] for r in rows})
+    months = sorted({r["updated"] for r in visible})
     lo, hi = (months[0], months[-1]) if months else ("", "")
     log = []
 
@@ -424,7 +425,7 @@ def sync_html(rows: list[dict]) -> list[str]:
     apply("覆盖N省 (provinces)", r"(覆盖\s*)\d+(\s*省)",
           lambda m: f"{m.group(1)}{provs}{m.group(2)}", expect=3)
     if lo and hi:
-        apply("date range", r"\d{4}-\d{2}(\s*~\s*)\d{4}-\d{2}",
+        apply("date range", r'(?<=id="hero-disclaimer">主样本记录于 )\d{4}-\d{2}(\s*~\s*)\d{4}-\d{2}',
               lambda m: f"{lo}{m.group(1)}{hi}")
 
     # Cache-bust ALL local <script src="assets/…js"> tags with a content hash, so

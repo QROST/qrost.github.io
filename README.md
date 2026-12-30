@@ -4,7 +4,7 @@
 
 - `demos/architecture-history/` — 建筑谱系 · Architecture Lineages. A source-first bilingual browser for 17,078 revision-pinned works, 11,418 people, 247 practices and 135 places — searchable map, field-level evidence, raw relation review and a 9 × 8 coverage ledger, with 2,681 verified entity/relationship records.
 - `demos/wfoe-china/` contains the China WFOE + hiring costs interactive page.
-- `demos/china-housing/` — small-city housing & rent data visualization.
+- `demos/china-housing/` — dated housing examples, comparable asking prices, 70-city NBS price indices and local services. See the [review](demos/china-housing/docs/specs/REVIEW-2026-12.md) and [geographic sources](demos/china-housing/data/access-sources.md).
 - `demos/china-auto/` — China auto city atlas: 28 cities (17 core + 11 specialist), 168 organizations, 128 facility records, and 56 auto media titles (including national review-video KOLs) grouped by beat; every org has a headquarters city, explicit founded/ownership/listing/headcount/sales/plant states, pinyin/initials search, HQ vs plant vs battery/software roles, clusters and sourced 2025 local output figures.
 - `demos/pebble-beach-2027/` — Bilingual day-by-day calendar, admission, featured classes, auctions and travel notes for the August 15 Concours. [Main event tickets](https://www.pebblebeachconcours.net/plan-your-visit/tickets/) are on sale. Transport details still pointing to 2026 are identified separately.
 - `demos/pebble-beach-2026/` — Pebble Beach 2026 · frozen historical archive of the complete public guide. Its itinerary, prices, Tour route, parking diagrams, brand programs, and travel judgments apply to that edition only and are not carried into 2027.
