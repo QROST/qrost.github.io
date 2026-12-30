@@ -13,6 +13,7 @@ const element = () => ({
 });
 const nodes = {
   'lang-toggle': element(), 'lm-offers': element(), 'lm-provenance': element(), 'lm-sub': element(),
+  'lm-title': element(), 'lm-share': element(),
 };
 const sample = (id, prov, priceWan, area, rent) => ({
   id, prov, priceWan, area, rent, loc: 'Example', dist: '', city: 'City', updated: '2026-06',
@@ -83,6 +84,9 @@ function checkExport() {
   show(row(285));
   await refreshExchangeRate();
   assert.match(nodes['lm-offers'].innerHTML, /49,044元\/㎡/);
+  assert.match(nodes['lm-title'].textContent, /Example/);
+  assert.equal(nodes['lm-share'].textContent, fx.t('lmShare'));
+  const initialShareLabel = nodes['lm-share'].textContent;
   assert.match(lmFactsHtml(row(1)), /房龄 \d+年/);
   assert.doesNotMatch(lmFactsHtml(row(285)) + lmFactsHtml(row(1)), /70年土地/);
   assert.equal(row(284).yieldPct, null);
@@ -94,6 +98,8 @@ function checkExport() {
   assert.equal(calls, 2);
   await refreshExchangeRate(); // shares the request already triggered by the toggle
   assert.equal(calls, 2);
+  assert.equal(nodes['lm-share'].textContent, fx.t('lmShare'));
+  assert.notEqual(nodes['lm-share'].textContent, initialShareLabel);
   assert.equal(row(285).priceYuan, 3575000);
   assert.equal(row(285).rentCny, 20735);
   assert.equal(row(285).yieldPct.toFixed(2), '6.96');
