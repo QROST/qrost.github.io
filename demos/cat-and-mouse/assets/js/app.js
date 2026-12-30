@@ -1004,11 +1004,15 @@
     const rect = canvas.getBoundingClientRect();
     const oldWidth = viewport.width || rect.width;
     const oldHeight = viewport.height || rect.height;
-    viewport.width = Math.max(1, rect.width);
-    viewport.height = Math.max(1, rect.height);
+    const width = Math.max(1, rect.width);
+    const height = Math.max(1, rect.height);
     const nativeDpr = Math.min(window.devicePixelRatio || 1, 2);
-    const areaCappedDpr = Math.sqrt(8_400_000 / Math.max(1, viewport.width * viewport.height));
-    viewport.dpr = Math.max(0.75, Math.min(nativeDpr, areaCappedDpr));
+    const areaCappedDpr = Math.sqrt(8_400_000 / (width * height));
+    const dpr = Math.max(0.75, Math.min(nativeDpr, areaCappedDpr));
+    // The first observer notification often repeats the initial layout. Do
+    // not clear the backing store or reset a moving rig when nothing changed.
+    if (initialized && width === oldWidth && height === oldHeight && dpr === viewport.dpr) return;
+    Object.assign(viewport, { width, height, dpr });
     canvas.width = Math.round(viewport.width * viewport.dpr);
     canvas.height = Math.round(viewport.height * viewport.dpr);
     ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
@@ -5158,7 +5162,7 @@
     }
     if (themeMeta) themeMeta.content = dark ? '#171914' : '#e8dfcf';
     refreshDynamicUi();
-    draw();
+    if (initialized) draw();
   }
 
   function frame(timestamp) {
@@ -5331,10 +5335,10 @@
   }
 
   document.body.dataset.behavior = cat.state;
-  resizeCanvas();
-  // Resolve the preference again when the interactive scene takes over.
+  // Resolve the preference before painting the first frame.
   const initialTheme = readStoredTheme();
   applyTheme(initialTheme === 'dark' || (!initialTheme && darkQuery.matches), false);
+  resizeCanvas();
   if (caption) caption.hidden = false;
   rafId = requestAnimationFrame(frame);
 

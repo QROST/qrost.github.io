@@ -11,6 +11,11 @@ const state = page => page.evaluate(() => {
 test('cat and mouse starts with arrows or touch, freezes and restarts with the chosen coat', async ({ page }, info) => {
   await offline(page);
   const touch = info.project.name === 'touch';
+  // Advance the scene deliberately. Recording a continuously drawn canvas can
+  // starve input on software renderers before the first assertion completes.
+  const start = new Date('2026-06-01T12:00:00Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 5000));
   await page.goto('/');
   const root = page.locator('html');
   await expect(root).toHaveAttribute('lang', 'zh-CN');
@@ -25,6 +30,7 @@ test('cat and mouse starts with arrows or touch, freezes and restarts with the c
   await expect(page.locator('.home-link')).toHaveAttribute('href', '../../index.html#demos');
   if (touch) await page.touchscreen.tap(175, 300);
   else await page.keyboard.press('ArrowRight');
+  await page.clock.runFor(64);
   await expect(page.locator('#world')).toBeFocused();
   expect((await state(page)).active).toBe(true);
 
@@ -36,6 +42,7 @@ test('cat and mouse starts with arrows or touch, freezes and restarts with the c
   if (touch) await page.touchscreen.tap(255, 350);
   else await page.mouse.move(580, 345);
   await page.keyboard.press('ArrowLeft');
+  await page.clock.runFor(160);
   expect(await state(page)).toEqual(frozen);
   await expect(page.locator('.resume-cue')).toBeVisible();
 
@@ -58,6 +65,7 @@ test('cat and mouse starts with arrows or touch, freezes and restarts with the c
   await page.keyboard.press('Space');
   expect((await state(page)).paused).toBe(false);
   await page.keyboard.press('ArrowUp');
+  await page.clock.runFor(48);
   expect((await state(page)).active).toBe(true);
   await page.keyboard.press('Escape');
   expect((await state(page)).active).toBe(false);
