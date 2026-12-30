@@ -432,3 +432,60 @@ html[lang="en"] .hero h1 { max-width: 10em; font-size: clamp(2.9rem, 4.6vw, 4.4r
   .mobile-nav a { font-size: clamp(.75rem, 3.5vw, .875rem); }
   .guide-person-label { flex-wrap: wrap; gap: .15rem .65rem; }
 }
+
+/* A credit stays readable as a name, a role or phase and a separate action. */
+#detail-title {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  line-height: 1.14;
+  padding-inline-end: 2.55rem;
+}
+.credit-directory li {
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,1fr) max-content;
+  align-items: center;
+  gap: .14rem .9rem;
+  padding: .72rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.credit-directory .credit-identity,
+.credit-directory .credit-explore {
+  min-height: 2.2rem;
+  justify-self: start;
+  line-height: 1.4;
+}
+.credit-directory .credit-identity {
+  color: var(--ink);
+  font-size: .92rem;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+.credit-role {
+  font-size: .77rem;
+  line-height: 1.52;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.credit-role a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: .25em;
+}
+.credit-directory .credit-explore {
+  font-size: .75rem;
+  color: var(--cobalt-dark);
+  justify-self: end;
+  text-align: right;
+  font-weight: 560;
+}
+.credit-directory :is(a,button):hover { color: var(--terracotta); }
+.credit-directory :is(a,button):focus-visible { outline: 2px solid var(--cobalt); outline-offset: .18rem; }
+@media (max-width: 36rem) {
+  .detail-panel #detail-title { font-size: clamp(1.65rem,7.4vw,2.12rem); }
+  .credit-directory li { grid-template-columns: minmax(0,1fr) auto; gap: .18rem .6rem; }
+  .credit-directory .credit-identity { min-height: 1.7rem; }
+  .credit-directory .credit-role { grid-area: 2 / 1; }
+  .credit-directory .credit-explore { grid-area: 1 / 2 / 3; min-height: 2.75rem; }
+  .credit-role a { display: inline-block; padding-bottom: .2rem; }
+}

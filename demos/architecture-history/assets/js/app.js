@@ -1000,8 +1000,10 @@
       content = '<button class="guide-jump" type="button" data-guide-person="' + escapeHtml(entity.id) +
         '">' + escapeHtml(i18n.t('guideJump')) + ' ↗</button>';
     } else if (reading) {
-      const note = [reading.year, i18n.pick(reading.cityZh, reading.cityEn),
-        i18n.pick(reading.zh, reading.en)].filter(Boolean).join(' · ');
+      const years = new Set([reading.year]);
+      for (const phase of Object.values(reading.phases || {})) years.add(phase.year);
+      const note = [i18n.pick(reading.cityZh, reading.cityEn),
+        [...years].filter(Boolean).sort((a, b) => a - b).join(' / ')].filter(Boolean).join(' · ');
       content = '<p>' + escapeHtml(note) + '</p>';
     }
     if (entity.correction) {
@@ -1055,24 +1057,32 @@
   function creditsHtml(work) {
     if (!(work.credits || []).length && !(work.unresolved_credits || []).length) return '';
     let html = '<section class="detail-section" data-guide-work="' + escapeHtml(work.id) +
-      '"><h3>' + escapeHtml(i18n.t('detailCredits')) + '</h3>';
+      '"><h3>' + escapeHtml(i18n.t(work.reading ? 'creditDirectory' : 'detailCredits')) + '</h3>';
     if (work.credits.some(row => row.source)) {
       html += '<p class="guide-empty">' + escapeHtml(i18n.t('guideCreditScope')) + '</p>';
     }
     if (work.credits.length) {
-      html += '<ul class="detail-list">' + work.credits.map(function (credit) {
+      html += '<ul class="detail-list credit-directory">' + work.credits.map(function (credit) {
         const contributor = state.entitiesById[credit.entity_id] || { name_en: credit.entity_id };
         const phase = work.reading?.phases?.[credit.entity_id];
-        return '<li><button type="button" data-open-entity="' + escapeHtml(credit.entity_id) + '">' +
-          escapeHtml(i18n.name(contributor)) + '</button> · ' +
-          (phase ? escapeHtml(i18n.pick(phase.zh, phase.en)) + ' · ' : '') +
-          (phase?.ref ? sourceLink(credit.source || window.ARCH_READING.sources[phase.ref]) :
-           credit.source ? escapeHtml(i18n.t('candidate')) :
-            escapeHtml(i18n.enumLabel('role', credit.role)) + ' · ' +
-            escapeHtml(i18n.enumLabel('verification_status', credit.credit_status))) +
-          (contributor.entity_type === 'person' ? ' · <button type="button" data-guide-person="' +
-            escapeHtml(contributor.id) + '">' + escapeHtml(i18n.t('guideJump')) + '</button>' : '') +
-        '</li>';
+        const source = phase?.ref && window.ARCH_READING.sources[phase.ref];
+        const ref = source && safeUrl(source.url);
+        const selected = work.reading?.authors.includes(credit.entity_id);
+        const role = phase ? i18n.pick(phase.zh, phase.en) :
+          selected ? i18n.t('guideCreditSource') : credit.source ? i18n.t('guideCreditCandidate') :
+            [i18n.enumLabel('role', credit.role), i18n.enumLabel('verification_status', credit.credit_status)].join(' · ');
+        const name = escapeHtml(i18n.name(contributor));
+        const action = contributor.entity_type === 'person'
+          ? '<button type="button" class="credit-explore" data-guide-person="' + escapeHtml(contributor.id) +
+            '" aria-label="' + name + ' · ' + escapeHtml(i18n.t('guideJump')) + '">' +
+            escapeHtml(i18n.t('creditExplore')) + ' <span aria-hidden="true">↗</span></button>'
+          : '';
+        return '<li><button type="button" class="credit-identity" data-open-entity="' +
+          escapeHtml(credit.entity_id) + '">' + name + '</button>' +
+          '<span class="credit-role">' + (ref
+            ? '<a target="_blank" rel="noopener noreferrer" href="' + escapeHtml(ref) +
+              '" title="' + escapeHtml(i18n.pick(source.zh, source.en)) + '">' + escapeHtml(role) + ' ↗</a>'
+            : escapeHtml(role)) + '</span>' + action + '</li>';
       }).join('') + '</ul>';
     }
     if ((work.unresolved_credits || []).length) {
@@ -1116,7 +1126,9 @@
 
   function detailHtml(entity) {
     const type = i18n.enumLabel('entity_type', entity.entity_type);
-    const secondary = i18n.secondaryName(entity);
+    const label = entity.reading;
+    const primary = label ? i18n.pick(label.zh, label.en) : i18n.name(entity);
+    const secondary = label ? i18n.pick(label.en, label.zh) : i18n.secondaryName(entity);
     const external = entity.external_ids && Object.entries(entity.external_ids)[0];
     const facts = [
       detailFact(i18n.t('detailRegion'), i18n.enumLabel('region', entity.region)),
@@ -1124,6 +1136,11 @@
       detailFact(i18n.t('detailConfidence'), Math.round((entity.confidence || 0) * 100) + '%'),
       detailFact(i18n.t('detailExternalId'), external ? external[0] + ': ' + external[1] : i18n.t('noData')),
     ];
+    if (label && !entity.supplement) {
+      const names = [i18n.name(entity), i18n.secondaryName(entity)].filter(value =>
+        value && value !== primary && value !== secondary);
+      if (names.length) facts.push(detailFact(i18n.t('creditOriginalTitle'), names.join(' · ')));
+    }
     if (entity.supplement) {
       facts.splice(2, 2);
       if (external) facts.push(detailFact(i18n.t('detailExternalId'), external[1]));
@@ -1157,13 +1174,14 @@
     return '<p class="detail-eyebrow">' +
         escapeHtml(i18n.t('detailsFor', { type: type })) +
       '</p>' +
-      '<h2 id="detail-title">' + escapeHtml(i18n.name(entity)) + '</h2>' +
+      '<h2 id="detail-title">' + escapeHtml(primary) + '</h2>' +
       (secondary ? '<p class="detail-secondary-name">' + escapeHtml(secondary) + '</p>' : '') +
       '<div class="detail-chips">' +
-        '<span class="type-chip">' + escapeHtml(typeLabel(entity)) + '</span>' +
+        (label && (!entity.work_type || entity.work_type === 'unknown') ? '' :
+          '<span class="type-chip">' + escapeHtml(typeLabel(entity)) + '</span>') +
         statusChip(entity) +
         state.focus.linkFor(entity) +
-        (entity.entity_type === 'work' && !entity.supplement
+        (entity.entity_type === 'work' && !entity.supplement && !label
           ? '<span class="mapping-chip type-chip">' +
             escapeHtml(i18n.enumLabel('work_type_mapping_status', entity.work_type_mapping_status)) +
             '</span>'
