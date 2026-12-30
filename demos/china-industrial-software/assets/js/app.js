@@ -32,6 +32,7 @@
 
   const state = {
     filterOrigin: '',
+    filterDomain: '',
     filterL2: '',
     filterVendor: '',
     filterKernel: '',
@@ -52,8 +53,8 @@
   const dialogReturnFocus = new Map();
 
   const POLICY_TYPE_LABELS = {
-    zh: { fyp: '五年规划', 'two-sessions': '两会', ministry: '部委文件', program: '国家专项', standard: '标准规范', fund: '产业基金', statistic: '统计实测' },
-    en: { fyp: 'Five-Year Plan', 'two-sessions': 'Two Sessions', ministry: 'Ministry doc', program: 'National program', standard: 'Standard', fund: 'Industry fund', statistic: 'Statistic' },
+    zh: { fyp: '五年规划', 'two-sessions': '两会', ministry: '部委文件', program: '国家专项', standard: '标准规范', fund: '产业基金', statistic: '统计与研究' },
+    en: { fyp: 'Five-Year Plan', 'two-sessions': 'Two Sessions', ministry: 'Ministry doc', program: 'National program', standard: 'Standard', fund: 'Industry fund', statistic: 'Statistics & research' },
   };
   function policyTypeLabel(tp) {
     if (!tp) return '';
@@ -153,7 +154,6 @@
 
   function chartL1(raw) {
     if (CHARTS().sunburstChartL1) return CHARTS().sunburstChartL1(raw);
-    if (raw === '基础平台') return '生产制造';
     return raw;
   }
 
@@ -191,23 +191,22 @@
   }
 
   function matchesCategoryFilter(p, filterL2) {
-    if (!filterL2) return true;
-    if (p.category_l2 === filterL2 || p.category_l1 === filterL2) return true;
-    const canonicalPt = L2_CANONICAL_PRODUCT_TYPE[filterL2];
-    return !!(canonicalPt && p.product_type === canonicalPt);
+    return !filterL2 || p.category_l2 === filterL2 || p.category_l1 === filterL2;
   }
 
   function applyFilters() {
     let list = CAT().allProducts || [];
     if (state.filterOrigin) list = list.filter((p) => p.origin === state.filterOrigin);
+    if (state.filterDomain) list = list.filter(p => p.category_l1 === state.filterDomain);
     if (state.filterL2) list = list.filter((p) => matchesCategoryFilter(p, state.filterL2));
     if (state.filterVendor) list = list.filter((p) => p.vendor_id === state.filterVendor);
     if (state.filterKernel) list = list.filter((p) => p.kernel_id === state.filterKernel);
     if (state.search) {
-      const q = state.search.toLowerCase();
+      const q = state.search.trim().toLowerCase();
       list = list.filter((p) => {
         const v = CAT().getVendor(p.vendor_id);
-        return (p.name_zh + p.name_en + p.id + (v ? v.name_zh + v.name_en : '')).toLowerCase().includes(q);
+        return [p.name_zh, p.name_en, p.id, v?.name_zh, v?.name_en, p.category_l2,
+          I18N().categoryLabel(p.category_l2), CAT().productKernelLabel(p)].join(' ').toLowerCase().includes(q);
       });
     }
     const key = state.sortKey;
@@ -229,28 +228,11 @@
   }
 
   function renderKpis(manifest) {
-    const el = (id) => document.getElementById(id);
     const prods = CAT().allProducts || [];
     const liveL1 = computeLiveL1Counts(prods);
     if (manifest) manifest.live_l1_counts = liveL1;
 
-    if (el('kpi-products')) el('kpi-products').textContent = prods.length || manifest?.total_products || 0;
-    const dom = prods.filter((p) => p.origin === 'domestic').length;
-    const jv = prods.filter((p) => p.origin === 'joint_venture').length;
-    const oss = prods.filter((p) => p.origin === 'open_source').length;
-    if (el('kpi-domestic')) el('kpi-domestic').textContent = dom + jv + oss;
-    const l1Keys = Object.keys(liveL1).filter((k) => liveL1[k] > 0).length;
-    if (el('kpi-categories')) el('kpi-categories').textContent = l1Keys || (manifest?.categories || []).length;
-    const l1Sub = el('kpi-categories')?.nextElementSibling;
-    if (l1Sub && l1Keys) {
-      const parts = ['研发设计', '生产制造', '经营管理', '运维服务']
-        .filter((k) => liveL1[k])
-        .map((k) => `${k} ${liveL1[k]}`);
-      l1Sub.textContent = parts.join(' · ') || t('kpiCategoriesSub');
-      l1Sub.title = parts.join(' | ');
-    }
-    const hc = document.getElementById('hero-product-count');
-    if (hc) hc.textContent = String(prods.length || manifest?.total_products || 0);
+    window.INDUSTRIAL_OVERVIEW.render();
     const built = document.getElementById('footer-built-at');
     if (built && manifest?.data_version) built.textContent = manifest.data_version;
   }
@@ -273,7 +255,7 @@
 
   // Whether any catalog filter (beyond default) is active — drives the clear button.
   function catalogFiltersActive() {
-    return !!(state.filterOrigin || state.filterL2 || state.filterKernel || state.search);
+    return !!(state.filterOrigin || state.filterDomain || state.filterL2 || state.filterKernel || state.search);
   }
 
   function updateCatalogClearBtn() {
@@ -283,6 +265,7 @@
 
   function clearCatalogFilters() {
     state.filterOrigin = '';
+    state.filterDomain = '';
     state.filterL2 = '';
     state.filterVendor = '';
     state.filterKernel = '';
@@ -320,7 +303,7 @@
         </td>
         <td class="px-3 py-2.5 border-b border-slate-100 text-slate-600">${I18N().vendorName(v) || p.vendor_id}</td>
         <td class="px-3 py-2.5 border-b border-slate-100">
-          <span class="text-xs px-2 py-0.5 rounded ${l1BadgeClass(p.category_l1)}">${p.category_l2}</span>
+          <span class="text-xs px-2 py-0.5 rounded ${l1BadgeClass(p.category_l1)}">${I18N().categoryLabel(p.category_l2)}</span>
         </td>
         <td class="px-3 py-2.5 border-b border-slate-100">
           <span class="badge-origin ${originBadgeClass(p.origin)}">${I18N().originLabel(p.origin)}</span>
@@ -400,15 +383,23 @@
   }
 
   function scrollToMilestone(milestoneId) {
-    const node = document.querySelector(`[data-milestone-id="${milestoneId}"]`);
-    if (node) {
-      node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      node.classList.add('milestone-highlight');
-      const details = node.querySelector('.timeline-node-details');
-      if (details) details.open = true;
-      setTimeout(() => node.classList.remove('milestone-highlight'), 2200);
+    const item = window.__breakthroughs.milestones.find(m => m.id === milestoneId);
+    if (!item) return;
+    if (timelineCategoryFilter && timelineCategoryFilter !== item.category_l2) {
+      timelineCategoryFilter = '';
+      document.getElementById('timeline-filter-category').value = '';
     }
-    document.getElementById('timeline')?.scrollIntoView({ behavior: 'smooth' });
+    if (item.evidence_level === 'candidate') document.getElementById('timeline-candidates').checked = true;
+    renderMilestoneCards(window.__breakthroughs);
+    const node = document.getElementById('milestone-' + milestoneId);
+    node.querySelector('details').open = true;
+    node.querySelector('summary').focus({ preventScroll: true });
+    node.scrollIntoView({ block: 'center' });
+  }
+
+  function evidenceSubset(items, key, pending) {
+    document.getElementById(key + '-pending').textContent = '(' + items.filter(pending).length + ')';
+    return document.getElementById(key + '-candidates').checked ? items : items.filter(r => !pending(r));
   }
 
   function renderMilestoneCards(breakthroughData) {
@@ -418,10 +409,14 @@
     if (timelineCategoryFilter) {
       items = items.filter((m) => m.category_l2 === timelineCategoryFilter);
     }
-    items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    items = evidenceSubset(items, 'timeline', m => m.evidence_level === 'candidate');
+    items.sort((a, b) => b.date.localeCompare(a.date));
     const countEl = document.getElementById('milestone-count');
     if (countEl) countEl.textContent = String(items.length);
-
+    if (!items.length) {
+      el.innerHTML = `<p class="atlas-note">${t('nothingFound')}</p>`;
+      return;
+    }
     el.innerHTML = items.map((m) => {
       const v = CAT().getVendor(m.vendor_id);
       const vendorLabel = I18N().vendorName(v) || m.vendor_id;
@@ -461,9 +456,9 @@
           <details class="timeline-node-details">
             <summary class="timeline-row">
               <time class="timeline-row-date" datetime="${m.date}">${displayDate}</time>
-              <span class="timeline-category-badge">${m.category_l2}</span>
+              <span class="timeline-category-badge">${I18N().categoryLabel(m.category_l2)}</span>
               ${capChip}
-              <span class="ms-row-headline">${headline}</span>
+              <span class="ms-row-headline">${m.evidence_level === 'candidate' ? evidenceBadge('candidate') + ' ' : ''}${headline}</span>
               <span class="ms-row-caret" aria-hidden="true">▸</span>
             </summary>
             <div class="timeline-node-detailbody">
@@ -505,15 +500,15 @@
     });
   }
 
-  function parsePolicyYm(ym) {
+  function parsePolicyYm(ym, deadline = false) {
     if (!ym) return null;
     const [y, m] = ym.split('-').map(Number);
-    return y * 12 + (m || 1) - 1;
+    return y * 12 + (m || (deadline ? 12 : 1)) - 1;
   }
 
   function policyBarState(targetDeadline, nowMonths) {
     if (!targetDeadline) return 'ongoing';
-    const end = parsePolicyYm(targetDeadline);
+    const end = parsePolicyYm(targetDeadline, true);
     if (end == null) return 'ongoing';
     if (end < nowMonths) return 'past';
     if (end - nowMonths <= 12) return 'nearing';
@@ -529,8 +524,16 @@
     const unit = I18N().isEn() ? p.target_unit_en : p.target_unit_zh;
     const note = I18N().isEn() ? p.actual_note_en : p.actual_note_zh;
     const summary = I18N().isEn() ? p.summary_en : p.summary_zh;
-    const targetStr = p.target_value != null ? `${p.target_value.toLocaleString()} ${unit || ''}` : '—';
-    const actualStr = p.actual_value != null ? `${p.actual_value.toLocaleString()} ${unit || ''}` : '—';
+    // Values are stored in the Chinese unit. 亿元 and 亿美元 are tenths of a billion.
+    const scaled = (p.target_unit_zh === '亿元' && unit === 'CNY bn') ||
+                   (p.target_unit_zh === '亿美元' && unit === 'USD bn');
+    function metricText(value) {
+      if (value == null) return '—';
+      return (scaled ? value / 10 : value).toLocaleString(I18N().isEn() ? 'en-US' : 'zh-CN',
+        { maximumFractionDigits: 5 }) + ' ' + (unit || '');
+    }
+    const targetStr = metricText(p.target_value);
+    const actualStr = metricText(p.actual_value);
     const deadlineLabel = p.target_deadline
       ? `${t('policyGanttDeadline')}: ${p.target_deadline}`
       : t('policyGanttOngoing');
@@ -551,11 +554,12 @@
       <dl class="policy-modal-metrics text-sm grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
         <div><dt class="text-slate-500 text-xs">${t('policyMetric')}</dt><dd class="text-slate-800">${metric}</dd></div>
         <div><dt class="text-slate-500 text-xs">${t('policyTarget')}</dt><dd class="text-slate-800 font-medium">${targetStr}</dd></div>
-        <div><dt class="text-slate-500 text-xs">${t('policyActual')} (${p.actual_as_of || '—'})</dt><dd class="text-slate-800">${actualStr}</dd></div>
+        <div><dt class="text-slate-500 text-xs">${t('policyActual')}${p.actual_as_of ? ' (' + p.actual_as_of + ')' : ''}</dt><dd class="text-slate-800">${actualStr}</dd></div>
       </dl>
       ${note ? `<p class="text-xs text-slate-500 mt-3">${note}</p>` : ''}
       ${renderPolicyDetail(p)}
-      ${(!p.detail || !(p.detail.sources || []).length) && p.source_url ? `<div class="text-xs mt-3">${sourceUrlLink(p, `${t('policySource')} ↗`)}</div>` : ''}`;
+      ${(p.sources || []).map(s => `<div class="text-xs mt-3">${sourceLink(s, t('policySource'))}</div>`).join('')}
+      ${p.source_url && !(p.detail?.sources || []).some(s => s.url === p.source_url) ? `<div class="text-xs mt-3">${sourceUrlLink(p, `${t('policySource')} ↗`)}</div>` : ''}`;
   }
 
   // Rich directional block (additive): only renders when a node carries `detail`.
@@ -635,10 +639,11 @@
     if (!el || !policies) return;
     let items = (policies.policies || []).slice().sort((a, b) => a.date.localeCompare(b.date));
     if (policyTypeFilter) items = items.filter((p) => (p.policy_type || '') === policyTypeFilter);
+    items = evidenceSubset(items, 'policy', p => p.verification_status === 'candidate');
     const countEl = document.getElementById('policy-count');
     if (countEl) countEl.textContent = String(items.length);
     if (!items.length) {
-      el.innerHTML = '';
+      el.innerHTML = `<p class="atlas-note">${t('nothingFound')}</p>`;
       return;
     }
 
@@ -649,7 +654,7 @@
     items.forEach((p) => {
       const start = parsePolicyYm(p.date);
       if (start != null) monthValues.push(start);
-      const end = p.target_deadline ? parsePolicyYm(p.target_deadline) : start;
+      const end = p.target_deadline ? parsePolicyYm(p.target_deadline, true) : start;
       if (end != null) monthValues.push(end);
     });
     const rangeMin = Math.min(...monthValues) - 3;
@@ -677,7 +682,7 @@
       const candidate = p.verification_status === 'candidate';
       const candidateBadge = candidate ? evidenceBadge('candidate') : '';
       const startMonths = parsePolicyYm(p.date);
-      const endMonths = p.target_deadline ? parsePolicyYm(p.target_deadline) : null;
+      const endMonths = p.target_deadline ? parsePolicyYm(p.target_deadline, true) : null;
       const state = policyBarState(p.target_deadline, nowMonths);
       const leftPct = toPct(startMonths);
       let barHtml;
@@ -734,7 +739,7 @@
     cats.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c;
-      opt.textContent = c;
+      opt.textContent = I18N().categoryLabel(c);
       sel.appendChild(opt);
     });
     sel.value = prev;
@@ -832,7 +837,7 @@
       <ul class="list-disc pl-5 text-sm text-slate-600">${limits.map((s) => `<li>${s}</li>`).join('')}</ul>
       <h4 class="font-medium mt-4 text-slate-800">${t('industries')}</h4>
       <p class="text-sm text-slate-600">${(p.industries || []).join(', ') || '—'}</p>
-      <h4 class="font-medium mt-4 text-slate-800">${t('sources')}</h4>
+      <h4 class="font-medium mt-4 text-slate-800">${t('sources')}${p.last_verified ? ' · ' + t('catalogAsOf') + ' ' + p.last_verified : ''}</h4>
       <ul class="list-disc pl-5 text-sm">${srcs || '<li class="text-slate-400">—</li>'}</ul>`;
   }
 
@@ -844,7 +849,8 @@
     let fullCount = 0;
     let partialCount = 0;
     caps.forEach((c) => { const s = MATRIX.evaluateCapability(p, c.key); if (s === 'full') fullCount++; else if (s === 'partial') partialCount++; });
-    let html = `<div class="flex items-center gap-4 mb-4 text-xs">
+    let html = `<p class="atlas-note">${t(p.capabilities ? 'capRecorded' : 'capInference')}</p>
+      <div class="flex flex-wrap items-center gap-4 mb-4 text-xs">
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ${t('capStatusFull')}: <strong>${fullCount}</strong></span>
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span> ${t('capStatusPartial')}: <strong>${partialCount}</strong></span>
       <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-200"></span> ${t('capStatusNone')}: <strong>${caps.length - fullCount - partialCount}</strong></span>
@@ -954,7 +960,8 @@
     const fullPct = (cov.full / total * 100).toFixed(1);
     const partPct = (cov.partial / total * 100).toFixed(1);
 
-    let html = `<div class="gap-section">
+    let html = `<p class="atlas-note">${t('capCompareNote')}</p>
+      <div class="gap-section">
       <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
         <span>${isEn ? 'Capability coverage' : '能力覆盖'}: <strong class="text-emerald-600">${cov.full}</strong>✔ / <strong class="text-amber-500">${cov.partial}</strong>◌ / ${total}</span>
         <span>${isEn ? 'Category avg' : '同品类均值'}: ${avgFull}✔ · ${peers.length} ${isEn ? 'peers' : '家竞品'}</span>
@@ -968,19 +975,19 @@
     if (gaps.length) {
       const rows = gaps.map((g) => {
         const chips = g.peerFull.slice(0, 8).map((x) =>
-          `<span class="gap-peer-chip modal-product-link" data-product-id="${x.id}">${nameOf(x)}</span>`).join('');
+          `<button type="button" class="gap-peer-chip modal-product-link" data-product-id="${x.id}">${nameOf(x)}</button>`).join('');
         const more = g.peerFull.length > 8 ? `<span class="text-slate-400 text-[11px]">+${g.peerFull.length - 8}</span>` : '';
         const stateTag = g.pScore === 'partial' ? '<span class="text-amber-500" title="' + t('capStatusPartial') + '">◌</span>' : '<span class="text-slate-300">—</span>';
         return `<div class="gap-row">
           <span class="gap-cap-label">${stateTag} ${capLabel(g.key)}</span>
-          <span class="gap-cap-peers"><span class="text-slate-400 text-[11px] mr-1">${g.peerFull.length} ${isEn ? 'lead' : '家具备'}:</span>${chips}${more}</span>
+          <span class="gap-cap-peers"><span class="text-slate-400 text-[11px] mr-1">${g.peerFull.length} ${isEn ? 'matches' : '项匹配'}:</span>${chips}${more}</span>
         </div>`;
       }).join('');
       html += `<div class="gap-section">
         <h4 class="font-medium text-amber-800 mb-1">${t('gapShortfall')} <span class="text-xs font-normal text-slate-400">(${gaps.length})</span></h4>
         <p class="text-xs text-slate-400 mb-2">${t('gapShortfallHint')}</p>${rows}</div>`;
     } else {
-      html += `<div class="gap-section"><h4 class="font-medium text-amber-800 mb-1">${t('gapShortfall')}</h4><p class="text-sm text-slate-400 italic">${isEn ? 'No capability gaps vs. category peers.' : '相对同品类竞品无明显能力短板。'}</p></div>`;
+      html += `<div class="gap-section"><h4 class="font-medium text-amber-800 mb-1">${t('gapShortfall')}</h4><p class="text-sm text-slate-400 italic">${isEn ? 'No differences identified in this dataset.' : '现有记录没有显示这类差异。'}</p></div>`;
     }
 
     if (leads.length) {
@@ -1011,7 +1018,7 @@
       }).join(' / ');
       const border = kind === 'reverse' ? 'border-amber-300' : 'border-emerald-300';
       const lead = kind === 'reverse'
-        ? `<span class="text-xs text-amber-700">${isEn ? 'Monopoly broken' : '被突破'}${breakers ? ` · ${breakers}` : ''}</span>`
+        ? `<span class="text-xs text-amber-700">${isEn ? 'Reference product' : '对照产品'}${breakers ? ` · ${breakers}` : ''}</span>`
         : '';
       return `<div class="border-l-4 ${border} pl-4 py-2 mb-3" data-candidate="${m.evidence_level === 'candidate'}">
         <p class="text-sm font-medium text-slate-800">${displayDate}${cap ? ` · <span class="ms-cap-chip">${cap}</span>` : ''} · ${headline}</p>
@@ -1022,11 +1029,11 @@
     };
     let html = '';
     if (forward.length) {
-      html += `<h4 class="font-medium text-emerald-800 mb-2">${isEn ? 'Breakthroughs & candidate leads' : '突破与候选线索'}</h4>`;
+      html += `<h4 class="font-medium text-emerald-800 mb-2">${isEn ? 'Product developments and leads' : '产品进展与线索'}</h4>`;
       html += forward.map((m) => card(m, 'forward')).join('');
     }
     if (reverse.length) {
-      html += `<h4 class="font-medium text-amber-800 mb-2 ${forward.length ? 'mt-4' : ''}">${isEn ? 'Reported catch-up links & candidate leads' : '被突破关联与候选线索'}</h4>`;
+      html += `<h4 class="font-medium text-amber-800 mb-2 ${forward.length ? 'mt-4' : ''}">${isEn ? 'Related comparisons and leads' : '相关比较与线索'}</h4>`;
       html += reverse.map((m) => card(m, 'reverse')).join('');
     }
     return html;
@@ -1046,7 +1053,7 @@
     titleEl.textContent = title;
 
     // Subtitle
-    const subtitle = `<p class="text-sm text-slate-500">${I18N().vendorName(v)} · ${p.category_l2} · ${I18N().originLabel(p.origin)}</p>`;
+    const subtitle = `<p class="text-sm text-slate-500">${I18N().vendorName(v)} · ${I18N().categoryLabel(p.category_l2)} · ${I18N().originLabel(p.origin)}</p>`;
 
     // Tab definitions
     const tabs = [
@@ -1058,20 +1065,30 @@
     ];
 
     const tabBar = `<div class="modal-tabs" role="tablist">${tabs.map((tb, i) =>
-      `<button type="button" role="tab" class="modal-tab-btn${i === 0 ? ' active' : ''}" data-tab="${tb.id}" aria-selected="${i === 0}">${tb.label}</button>`
+      `<button type="button" role="tab" id="open-${tb.id}" aria-controls="${tb.id}" tabindex="${i === 0 ? 0 : -1}" class="modal-tab-btn${i === 0 ? ' active' : ''}" data-tab="${tb.id}" aria-selected="${i === 0}">${tb.label}</button>`
     ).join('')}</div>`;
 
     const tabPanels = tabs.map((tb, i) =>
-      `<div id="${tb.id}" class="modal-tab-panel${i === 0 ? '' : ' hidden'}" role="tabpanel">${tb.content}</div>`
+      `<div id="${tb.id}" aria-labelledby="open-${tb.id}" class="modal-tab-panel${i === 0 ? '' : ' hidden'}" role="tabpanel">${tb.content}</div>`
     ).join('');
 
     bodyEl.innerHTML = subtitle + tabBar + tabPanels;
 
     // Tab switching
-    bodyEl.querySelectorAll('.modal-tab-btn').forEach((btn) => {
+    const tabButtons = [...bodyEl.querySelectorAll('.modal-tab-btn')];
+    tabButtons.forEach((btn, index) => {
+      btn.addEventListener('keydown', e => {
+        const n = tabButtons.length;
+        const target = ({ ArrowLeft: (index - 1 + n) % n, ArrowRight: (index + 1) % n, Home: 0, End: n - 1 })[e.key];
+        if (target == null) return;
+        e.preventDefault();
+        tabButtons[target].click();
+        tabButtons[target].focus();
+      });
       btn.addEventListener('click', () => {
-        bodyEl.querySelectorAll('.modal-tab-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        bodyEl.querySelectorAll('.modal-tab-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1; });
         bodyEl.querySelectorAll('.modal-tab-panel').forEach((panel) => panel.classList.add('hidden'));
+        btn.tabIndex = 0;
         btn.classList.add('active');
         btn.setAttribute('aria-selected', 'true');
         const target = document.getElementById(btn.dataset.tab);
@@ -1174,11 +1191,7 @@
     tbody.querySelectorAll('.catalog-filter-kernel-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        state.filterKernel = btn.dataset.id;
-        state.filterVendor = '';
-        syncFilterUI();
-        renderCatalogTable();
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+        browseCatalog('', '', '', btn.dataset.id);
       });
     });
     const countEl = document.getElementById('kernels-count');
@@ -1249,6 +1262,7 @@
 
   function syncFilterUI() {
     const oSel = document.getElementById('filter-origin');
+    document.getElementById('filter-domain').value = state.filterDomain;
     const cSel = document.getElementById('filter-category');
     const kSel = document.getElementById('filter-kernel');
     if (oSel) oSel.value = state.filterOrigin;
@@ -1306,19 +1320,24 @@
     const prods = CAT().allProducts || [];
     const counts = {};
     prods.forEach((p) => { counts[p.category_l2] = (counts[p.category_l2] || 0) + 1; });
+    const domains = document.getElementById('filter-domain');
+    domains.replaceChildren(new Option(I18N().isEn() ? 'All workflows' : '全部业务域', ''));
+    Object.entries(computeLiveL1Counts(prods)).forEach(([name, count]) => {
+      domains.add(new Option(`${I18N().categoryLabel(name)} (${count})`, name));
+    });
     sel.innerHTML = `<option value="">${t('filterAllCategory')} (${prods.length})</option>`;
     Object.keys(counts).sort().forEach((l2) => {
       const opt = document.createElement('option');
       opt.value = l2;
-      opt.textContent = `${l2} (${counts[l2]})`;
+      opt.textContent = `${I18N().categoryLabel(l2)} (${counts[l2]})`;
       sel.appendChild(opt);
     });
   }
 
   function sunburstChartOpts() {
     return {
-      activeFilter: state.filterL2,
-      onSectorClick: (name) => applySunburstCategoryFilter(name),
+      activeFilter: state.filterL2 || state.filterDomain,
+      onSectorClick: (name, domain) => browseCatalog(domain || name, domain ? name : ''),
       onReset: () => clearSunburstCategoryFilter(),
     };
   }
@@ -1331,19 +1350,23 @@
   }
 
   function clearSunburstCategoryFilter() {
+    state.filterDomain = '';
     state.filterL2 = '';
     syncFilterUI();
     renderCatalogTable();
     renderSunburstChart();
   }
 
-  function applySunburstCategoryFilter(name) {
-    state.filterL2 = name;
-    state.filterVendor = '';
+  function browseCatalog(domain = '', category = '', origin = '', kernel = '') {
+    Object.assign(state, { filterDomain: domain, filterL2: category, filterOrigin: origin,
+      filterVendor: '', filterKernel: kernel, search: '' });
     syncFilterUI();
     renderCatalogTable();
-    CHARTS().setSunburstHighlight(name);
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    CHARTS().setSunburstHighlight(category || domain);
+    const section = document.getElementById('catalog');
+    section.querySelector('.sticky-scroll').scrollTop = 0;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start' });
   }
 
   function refreshCompare() {
@@ -1430,6 +1453,21 @@
       else if (dialog.id === 'kernel-modal') closeKernelModal();
       else if (dialog.id === 'product-modal') closeModal();
     });
+    ['overview', 'taxonomy-index'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        const button = e.target.closest('button[data-origin],button[data-domain],button[data-category]');
+        if (button) browseCatalog(button.dataset.domain, button.dataset.category, button.dataset.origin);
+      });
+    });
+    document.getElementById('release-index').addEventListener('click', e => {
+      const id = e.target.closest('[data-release]')?.dataset.release;
+      if (id) scrollToMilestone(id);
+    });
+    document.getElementById('filter-domain').addEventListener('change', e => {
+      state.filterDomain = e.target.value;
+      renderCatalogTable();
+      CHARTS().setSunburstHighlight(state.filterL2 || state.filterDomain);
+    });
     document.getElementById('filter-origin')?.addEventListener('change', (e) => {
       state.filterOrigin = e.target.value;
       renderCatalogTable();
@@ -1475,6 +1513,8 @@
         renderCatalogTable();
       });
     });
+    document.getElementById('timeline-candidates').addEventListener('change', () => renderMilestoneCards(window.__breakthroughs));
+    document.getElementById('policy-candidates').addEventListener('change', () => renderPolicyNodes(window.__policies));
     document.getElementById('timeline-filter-category')?.addEventListener('change', (e) => {
       timelineCategoryFilter = e.target.value;
       renderMilestoneCards(window.__breakthroughs);
@@ -1524,6 +1564,7 @@
   function applyTheme() {
     // Re-render the sunburst that reads CSS-var colors at render time.
     renderSunburstChart();
+    window.INDUSTRIAL_OVERVIEW.render();
     refreshCompare();
   }
   function setTheme(dark) {
@@ -1572,7 +1613,7 @@
     try {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
       mq.addEventListener('change', (e) => {
-        if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+        if (!localStorage.getItem(THEME_STORAGE_KEY) && !localStorage.getItem('qrost-home-theme')) {
           document.documentElement.classList.toggle('dark', e.matches);
           applyTheme();
         }
@@ -1602,6 +1643,10 @@
     };
 
     // The catalog and deep links are ready before the optional CDN request.
+    void CAT().loadMarketStats().then(stats => {
+      if (stats) window.INDUSTRIAL_OVERVIEW.renderRevenue(stats);
+      else document.getElementById('revenue-view').textContent = t('marketOffline');
+    });
     void initTaxonomyChart();
   }
 
@@ -1626,7 +1671,7 @@
       console.error('Industrial software app init failed:', err);
       const note = document.getElementById('init-error');
       if (note) {
-        note.textContent = 'Data load failed — use a local HTTP server (not file://).';
+        note.textContent = I18N().isEn() ? 'Could not load the catalog. Open the online page or refresh.' : '目录载入失败，请使用网站链接打开或刷新重试。';
         note.classList.remove('hidden');
       }
     });

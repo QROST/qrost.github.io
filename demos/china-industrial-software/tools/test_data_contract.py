@@ -29,6 +29,27 @@ def main() -> int:
     milestones = load(DATA / "breakthroughs.json")["milestones"]
     policies = load(DATA / "policies.json")["policies"]
 
+    reports = load(DATA / "market-stats.json")
+    assert not contract.validate_revenue(reports)
+    assert contract.validate_revenue({**reports, "unit": "CNY_bn"})
+    assert contract.validate_revenue({**reports, "reports": reports["reports"][:-1]})
+    for key, value in (
+        ("revenue", 0),
+        ("yoy_pct", None),
+        ("software_products_yoy_pct", False),
+        ("published", "2026-02-31"),
+        ("source_url", "https://example.org/art/test"),
+    ):
+        changed = copy.deepcopy(reports)
+        changed["reports"][-1][key] = value
+        assert contract.validate_revenue(changed), key
+    # A release can quote rates without disclosing the cumulative amount.
+    changed = copy.deepcopy(reports)
+    changed["reports"][-1]["revenue"] = None
+    assert not contract.validate_revenue(changed)
+    del changed["reports"][-1]["revenue"]
+    assert contract.validate_revenue(changed)
+
     for definition, rows in (
         ("product", products),
         ("kernel", kernels),

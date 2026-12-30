@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from provenance import registry_contract_issues, source_contract_issues, source_url_contract_issues
@@ -465,6 +467,45 @@ def validate_auxiliary_provenance(path: Path) -> list[str]:
     return issues
 
 
+def validate_revenue(data: dict) -> list[str]:
+    """The chart uses cumulative reports, paired rates and a separate prior full year."""
+    if not isinstance(data, dict) or data.get('series') != 'industrial_software_product_revenue' or data.get('unit') != 'CNY_100m':
+        return ['market-stats: unexpected series or unit']
+    end = data.get('data_as_of')
+    if not isinstance(end, str) or not re.fullmatch(r'\d{4}-(0[2-9]|1[012])', end):
+        return ['market-stats: bad period end']
+    year, last = map(int, end.split('-'))
+    expected = [f'{year-1}-12'] + [f'{year}-{m:02}' for m in range(2, last+1)]
+    rows = data.get('reports', [])
+    if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows) or [r.get('period_end') for r in rows] != expected:
+        return ['market-stats: missing or duplicate cumulative report']
+    issues = []
+    latest_amount = 0
+    for i, row in enumerate(rows):
+        for field in ('yoy_pct', 'software_products_yoy_pct'):
+            v = row.get(field)
+            if type(v) not in (int, float) or not math.isfinite(v):
+                issues.append(f'market-stats: {expected[i]} missing {field}')
+        if 'revenue' not in row:
+            issues.append(f'market-stats: {expected[i]} must explicitly record a number or null')
+        amount = row.get('revenue')
+        if amount is not None or not i:
+            if type(amount) not in (int, float) or not math.isfinite(amount) or amount <= 0 or amount < latest_amount:
+                issues.append(f'market-stats: {expected[i]} invalid cumulative revenue')
+            elif i:
+                latest_amount = amount
+        published = row.get('published', '')
+        try:
+            if date.fromisoformat(published).isoformat() != published or published[:7] <= expected[i]:
+                raise ValueError
+        except (TypeError, ValueError):
+            issues.append(f'market-stats: {expected[i]} invalid release date')
+        url = str(row.get('source_url', ''))
+        if row.get('source_publisher_domain') != 'www.miit.gov.cn' or not url.startswith('https://www.miit.gov.cn/') or '/art/' not in url:
+            issues.append(f'market-stats: {expected[i]} needs a specific MIIT release')
+    return issues
+
+
 def main() -> int:
     issues: list[str] = []
     if not SCHEMA_PATH.exists():
@@ -526,6 +567,7 @@ def main() -> int:
         issues.extend(validate_breakthroughs(breakthroughs_path, product_ids, vendor_ids, policy_ids))
 
     issues.extend(validate_benchmark_pairs(product_ids))
+    issues.extend(validate_revenue(load_json(ROOT / "assets/data/market-stats.json")))
 
     for auxiliary_name in ("policies.json", "market-stats.json"):
         auxiliary_path = ROOT / "assets" / "data" / auxiliary_name

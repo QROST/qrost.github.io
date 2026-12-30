@@ -29,7 +29,7 @@ test('CIS: missing ECharts leaves both deep links and comparison usable', async 
   await page.keyboard.press('Escape');
   await expect(page.locator('#catalog-tbody tr[data-product-id="solidworks"]')).toBeAttached();
   const notice = page.locator('#taxonomy-chart-unavailable');
-  await expect(notice).toHaveText('品类图暂不可用。仍可在产品目录中按品类筛选。');
+  await expect(notice).toHaveText('交互圆图暂不可用，仍可用下方分类索引。');
   await expect(notice).toBeVisible();
   await expect(page.locator('#taxonomy-chart-panel')).toBeHidden();
   await expect(page.locator('#init-error')).toBeHidden();
@@ -41,13 +41,13 @@ test('CIS: missing ECharts leaves both deep links and comparison usable', async 
     await expect(overview).not.toContainText(/3[,.]?197|3[,.]?541/);
     await expect(overview.locator('#kpi-market')).toHaveCount(0);
   };
-  await checkOverview('市场规模估算的统计口径尚未核实');
+  await checkOverview('开源项目单列');
   const productCount = await overview.locator('#kpi-products').textContent();
   expect(Number(productCount)).toBeGreaterThan(0);
   await page.locator('#lang-toggle').click();
-  await checkOverview('Market size estimates are omitted because their reporting basis has not been verified.');
+  await checkOverview('Open source has its own group.');
   await expect(overview.locator('#kpi-products')).toHaveText(productCount);
-  await expect(notice).toHaveText('The category chart is unavailable. You can still filter by category in the product catalog.');
+  await expect(notice).toHaveText('The radial chart is unavailable. Use the category index below.');
   await page.locator('#catalog-compare-btn').click();
   await page.locator('#compare-search').selectOption('revit');
   await expect(selectedHeaders(page)).toHaveText(['SOLIDWORKS', 'Revit']);
@@ -238,4 +238,100 @@ test('CIS: keyboard sorts catalog, kernels and capability matrix without losing 
   await expect(kernels.getByRole('button', { name: 'Domestic products', exact: true })).toBeVisible();
   await page.locator('#catalog-compare-btn').click();
   await expect(page.locator('#compare-modal-close')).toBeFocused();
+});
+
+test('CIS: catalog counts reconcile across locations and revenue periods', async ({ page }) => {
+  await offline(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('qrost-home-lang', 'en');
+    localStorage.setItem('qrost-home-theme', 'dark');
+  });
+  await page.goto('/demos/china-industrial-software/');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#kpi-products')).toHaveText('325');
+  await expect(page.locator('#kpi-domestic')).toHaveText('135');
+  await expect(page.locator('#kpi-open_source')).toHaveText('22');
+  await expect(page.locator('#kpi-international')).toHaveText('168');
+  const bars = page.locator('#atlas-bars button');
+  await expect(bars).toHaveCount(18);
+  expect(await bars.evaluateAll(nodes => nodes.reduce((sum, node) => sum + Number(node.querySelector('b').textContent), 0))).toBe(325);
+  const revenue = page.locator('#revenue-view');
+  await expect(revenue).toContainText('7.4%');
+  await expect(revenue).toContainText('4.8%');
+  await expect(page.locator('#revenue-report')).toContainText('Growth rates only');
+  await expect(page.locator('#revenue-report a')).toHaveAttribute('href', /www\.miit\.gov\.cn.+art_dcd9decf2ded4937a402ac49bc07fa5d/);
+  await expect(page.locator('#revenue-baseline')).toContainText('CNY 333 bn');
+  await page.locator('#revenue-chart button[aria-pressed=true]').press('Home');
+  await expect(revenue).toContainText('9.4%');
+  await expect(page.locator('#revenue-report')).toContainText('CNY 47.9 bn');
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('#revenue-report')).toContainText('479 亿元');
+  await page.locator('#atlas-origins [data-origin=domestic]').click();
+  await expect(page.locator('#catalog-count')).toHaveText('135');
+  await page.locator('#taxonomy-index [data-domain="基础平台"][data-category="工业互联网"]').click();
+  await expect(page.locator('#catalog-count')).toHaveText('3');
+  await expect(page.locator('#filter-domain')).toHaveValue('基础平台');
+  await expect(page.locator('#filter-origin')).toHaveValue('');
+  await page.locator('#atlas-bars [data-category="工业互联网"]').click();
+  await expect(page.locator('#catalog-count')).toHaveText('25');
+  await page.locator('#matrix-recorded').check();
+  await expect(page.locator('#matrix-count')).toHaveText('16');
+  await expect(page.locator('#matrix-tbody [data-basis=inferred]')).toHaveCount(0);
+  // Short substrings previously turned "simulation" into a signal-integrity
+  // claim and spatial frame analysis into GIS. Explicit product data wins.
+  const inferred = await page.evaluate(() => {
+    const products = window.INDUSTRIAL_CATALOG.allProducts;
+    const m = window.INDUSTRIAL_MATRIX;
+    const check = (id, key) => m.evaluateCapability(products.find(p => p.id === id), key);
+    return [
+      check('doctor-bridge', 'gis_spatial'), check('3d3s-design', 'electromagnetics'),
+      check('ansys-hfss', 'electromagnetics'), check('jlceda', 'pcb_layout_design'),
+      check('keyshot', 'assembly_design'), check('powermill', 'cam_milling_cnc'),
+      m.evaluateCapability({ category_l2: 'GIS', capabilities: { full: [], partial: [] } }, 'gis_spatial')
+    ];
+  });
+  expect(inferred).toEqual(['none', 'none', 'full', 'full', 'none', 'full', 'none']);
+  await page.locator('#matrix-focus').selectOption('gis_spatial');
+  await expect(page.locator('.matrix-table th[data-matrix-sort=gis_spatial]')).toHaveAttribute('aria-sort', 'descending');
+  await expect(page.locator('.matrix-table .matrix-cap-sort')).toHaveCount(1);
+  await expect(page.locator('.matrix-table tbody tr').first().locator('td')).toHaveCount(4);
+  await page.locator('#matrix-clear-filters').click();
+  await expect(page.locator('#matrix-focus')).toHaveValue('');
+  await expect(page.locator('.matrix-table .matrix-cap-sort')).toHaveCount(66);
+  await expect(page.locator('#matrix-tbody [data-basis=inferred]')).toHaveCount(309);
+  await page.locator('#timeline-filter-category').selectOption('CAD');
+  await page.locator('#release-index [data-release="revit-2027-4-forma-selection"]').click();
+  await expect(page.locator('#milestone-revit-2027-4-forma-selection details[open]')).toHaveCount(1);
+  await expect(page.locator('#timeline-filter-category')).toHaveValue('');
+  await expect(page.locator('#milestone-count')).toHaveText('21');
+  await page.locator('#timeline-candidates').check();
+  await expect(page.locator('#milestone-count')).toHaveText('273');
+  await expect(page.locator('#milestone-list [data-candidate=true] summary .badge-evidence-candidate')).toHaveCount(252);
+  await expect(page.locator('#policy-count')).toHaveText('27');
+  await page.locator('#policy-candidates').check();
+  await expect(page.locator('#policy-count')).toHaveText('123');
+  await page.locator('#policy-candidates').uncheck();
+  await page.locator('#lang-toggle').click();
+  await page.locator('.policy-gantt-label[data-policy-id="miit-software-revenue-14tn"]').click();
+  await expect(page.locator('#policy-modal')).toContainText('14,000 CNY bn');
+  await expect(page.locator('#policy-modal')).toContainText('15,483.1 CNY bn');
+  await expect(page.locator('#policy-modal-body a')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('CIS: revenue request failure keeps products and keyboard tab navigation available', async ({ page }) => {
+  await prepare(page);
+  await page.route('**/assets/data/market-stats.json?*', route => route.abort('internetdisconnected'));
+  await page.goto('/demos/china-industrial-software/#product=revit');
+  await expect(page.locator('#revenue-view')).toContainText('统计暂未载入');
+  await expect(page.locator('#modal-title')).toHaveText('Revit');
+  await page.locator('#open-tab-overview').press('ArrowRight');
+  await expect(page.locator('#open-tab-capabilities')).toBeFocused();
+  await expect(page.locator('#tab-capabilities')).toContainText('按品类和关键词推断');
+  await page.keyboard.press('End');
+  await expect(page.locator('#tab-milestones')).toContainText('Revit 2027.4');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#init-error')).toBeHidden();
 });

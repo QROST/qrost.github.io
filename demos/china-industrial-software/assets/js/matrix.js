@@ -101,6 +101,8 @@
   const state = {
     filterOrigin: '',
     filterCategory: '',
+    recordedOnly: false,
+    focusKey: '',
     search: '',
     sortKey: '',   // '' | 'name' | 'coverage' | capability key
     sortDir: 1,    // 1 asc, -1 desc
@@ -126,6 +128,39 @@
     return 0;
   }
 
+  // Match named tasks only. Short Latin abbreviations must be whole words
+  // (for example "SI" must not turn every "simulation" into an EM solver).
+  const TASK_CUES = {
+    reverse_engineering: /逆向工程|扫描重建|扫描逆向|reverse engineering|scan reconstruction/,
+    cad_as_code: /程序化.{0,8}建模|脚本.{0,6}(?:建模|cad)|cad[ -]as[ -]code|scripted cad|programmatic (?:cad|modeling)|\bopenscad\b/,
+    product_rendering_viz: /渲染|设计评审|虚拟样机评审|rendering|design review/,
+    polygon_mesh_dcc: /多边形建模|网格建模|\bdcc\b|polygon(?:al)? modeling|mesh modeling/,
+    generative_topo_opt: /拓扑优化|创成式设计|topology optimi[sz]ation|generative design/,
+    multibody_dynamics: /多体动力学|多刚体动力学|multi[ -]?body dynamics/,
+    simulation_vv: /验模|验证与确认|\bv&v\b|verification and validation/,
+    codegen_hil: /硬件在环|硬件在回路|嵌入式代码生成|\bhil\b|hardware.in.the.loop|embedded code generation/,
+    pcb_layout_design: /pcb.{0,12}(?:设计|布局|布线)|原理图|pcb (?:layout|design|routing)|schematic capture/,
+    rtl_simulation: /(?:rtl|数字|功能).{0,4}仿真|(?:rtl|logic|functional) simulation/,
+    ic_physical_signoff: /物理验证|签核|physical verification|\b(?:drc|lvs|signoff)\b/,
+    supply_chain_procurement: /供应链|采购|supply chain|procurement|\bscm\b/,
+    group_consolidation_mgmt: /集团管控|合并报表|financial consolidation|consolidated (?:financial|reporting)/,
+    change_config_mgmt: /工程(?:更改|变更)|engineering change|\b(?:eco|ecn)\b/,
+    lims_lab_data: /实验室信息管理|实验室数据|\blims\b|laboratory information/,
+    quality_spc_traceability: /质量(?:管理|追溯|控制)|统计过程控制|\bspc\b|quality (?:control|management|traceability)/,
+    metrology_cmm_inspection: /三坐标|工业计量|坐标测量|\bcmm\b|metrology/,
+    enterprise_asset_mgmt: /企业资产管理|设备资产管理|\beam\b|enterprise asset management/,
+    predictive_maintenance_apm: /预测性维护|预测性维修|设备健康管理|predictive maintenance|asset performance management/,
+    iiot_historian: /时序数据库|实时历史数据库|\bhistorian\b|time.series database/,
+    ot_protocol_gateway: /协议网关|工业网关|协议转换|industrial gateway|protocol gateway/,
+    sheet_nesting_2d: /套料|排样|套裁|\bnesting\b/,
+    am_support_gen: /支撑生成|支撑编辑|树状支撑|自动支撑|support generation|tree supports/,
+    bim_quantity_takeoff: /算量|造价|quantity take.off|quantity takeoff|cost estimati(?:on|ng)/,
+    construction_4d_sim: /施工模拟|4d施工|施工进度模拟|4d simulation|construction simulation/,
+    gnss_survey_processing: /测绘内业|基线解算|平差计算|gnss.{0,10}(?:处理|processing)/,
+    digital_twin: /数字孪生|digital twin/,
+    industrial_ar_xr: /工业(?:ar|xr)|增强现实|混合现实|augmented reality|mixed reality|industrial (?:ar|xr)\b/,
+  };
+
   function evaluateCapability(p, capKey) {
     // Explicit curated override takes precedence over heuristic inference.
     // Authored per-product in assets/data/categories/*.json as
@@ -133,7 +168,7 @@
     // When a product is curated (carries a `capabilities` object) the override
     // is AUTHORITATIVE: any capability not listed as full/partial is treated as
     // 'none' — including the case where both lists are empty (curator asserts the
-    // product matches none of the 38 keys). The heuristic below applies only to
+    // product matches none of the keys). The heuristic below applies only to
     // un-curated products, which have no `capabilities` object at all.
     const ov = p.capabilities;
     if (ov && (Array.isArray(ov.full) || Array.isArray(ov.partial))) {
@@ -150,26 +185,24 @@
     const limitations = ((p.limitations_zh || []).concat(p.limitations_en || [])).join(' ').toLowerCase();
 
     const hasTerm = (str, term) => str.includes(term.toLowerCase());
+    if (Object.prototype.hasOwnProperty.call(TASK_CUES, capKey)) {
+      if (['pcb_layout_design', 'rtl_simulation', 'ic_physical_signoff'].includes(capKey) && category !== 'EDA') return 'none';
+      if (capKey === 'am_support_gen' && category !== '切片软件') return 'none';
+      if (capKey === 'change_config_mgmt' && category === 'PLM' && /变更管理|change mgmt/.test(strengths)) return 'partial';
+      if (capKey === 'ot_protocol_gateway' && /工业协议连接|边缘网关|opc ua stack/.test(strengths)) return 'partial';
+      return TASK_CUES[capKey].test(strengths) ? 'full' : 'none';
+    }
 
     switch (capKey) {
       case 'drafting_2d':
-        if (category === 'CAD' && type !== 'mcad') return 'full';
-        if (category === 'CAD' || type === 'mcad' || type === '2d_cad') {
-          if (hasTerm(limitations, '二维') || hasTerm(limitations, '2d')) return 'partial';
-          return 'full';
-        }
-        if (category === 'BIM' || category === 'GIS') return 'full';
-        if (category === '切片软件' || category === 'CAM') return 'partial';
-        if (hasTerm(strengths, '二维') || hasTerm(strengths, '2d')) return 'full';
+        if (type === '2d_cad' || /二维图|二维设计|2d (?:cad|drafting|drawing)|2d\/3d|出图|\bdwg\b/.test(strengths)) return 'full';
+        if (type === 'mcad' || category === 'BIM') return 'partial';
         return 'none';
 
       case 'solid_modeling_3d':
-        if (category === 'CAD' && type !== '2d_cad') return 'full';
-        if (category === 'BIM' || category === '切片软件' || type === 'mcad') return 'full';
-        if (category === 'CAD' && type === '2d_cad') return 'partial';
-        if (category === 'GIS' || category === 'CAM') return 'partial';
-        if (hasTerm(strengths, '三维') || hasTerm(strengths, '3d')) return 'full';
-        return 'none';
+        if (type === '2d_cad' || /非 b.rep|non.b.rep|not (?:a )?b.rep/.test(strengths)) return 'none';
+        if (/实体建模|机械三维|三维机械|三维 ?(?:m?cad|装配)|solid modeling|\bb.rep\b|\bmcad\b/.test(strengths)) return 'full';
+        return type === 'mcad' || category === 'BIM' ? 'partial' : 'none';
 
       case 'surface_modeling':
         if (category === 'CAD' && (hasTerm(strengths, '曲面') || hasTerm(strengths, '造型') || hasTerm(name, 'alias') || hasTerm(name, 'rhino') || hasTerm(name, 'surfmill'))) return 'full';
@@ -178,16 +211,14 @@
         return 'none';
 
       case 'assembly_design':
-        if (category === 'CAD' && (p.maturity === 'high' || p.maturity === 'mission_critical')) return 'full';
-        if (category === 'CAD' && type !== '2d_cad') return 'partial';
-        if (category === 'BIM') return 'partial';
+        if (category !== 'CAD' || type === '2d_cad') return 'none';
+        if (/大型装配|large assembl/.test(strengths)) return 'full';
+        if (type === 'mcad' || /装配设计|三维装配|assembly (?:design|modeling)/.test(strengths)) return 'partial';
         return 'none';
 
       case 'parametric_design':
         if (hasTerm(strengths, '参数化') || hasTerm(strengths, '约束求解') || hasTerm(strengths, 'constraint') || hasTerm(strengths, 'parametric') || hasTerm(name, 'featurescript') || hasTerm(name, 'mworks') || hasTerm(name, 'generativecomponents') || hasTerm(name, 'ladybug') || hasTerm(name, 'dynamo') || hasTerm(name, 'grasshopper')) return 'full';
-        if (category === 'CAD' && type !== '2d_cad') return 'full';
-        if (category === 'BIM') return 'full';
-        if (type === 'cad_automation') return 'full';
+        if (category === 'BIM' || type === 'mcad') return 'partial';
         return 'none';
 
       case 'visual_programming':
@@ -208,7 +239,9 @@
         return 'none';
 
       case 'electromagnetics':
-        if ((category === 'CAE' || category === 'EDA') && (hasTerm(strengths, '电磁') || hasTerm(strengths, 'hfss') || hasTerm(strengths, '信号完整性') || hasTerm(strengths, 'si') || hasTerm(name, 'electromagnetic') || hasTerm(name, 'virtuoso') || hasTerm(name, 'alextool') || hasTerm(name, 'empyrean'))) return 'full';
+        if (category !== 'CAE' && category !== 'EDA') return 'none';
+        if (/电磁|electromagnetic|\bhfss\b/.test(strengths)) return 'full';
+        if (/信号完整性|信号\/电源完整性|\bsi\/pi\b|signal integrity/.test(strengths)) return 'partial';
         return 'none';
 
       case 'multi_physics':
@@ -217,8 +250,7 @@
         return 'none';
 
       case 'material_injection':
-        if (hasTerm(strengths, '注塑') || hasTerm(strengths, '模流') || hasTerm(strengths, '材料') || hasTerm(strengths, 'injection') || hasTerm(strengths, 'moldflow') || hasTerm(strengths, 'materials') || hasTerm(strengths, 'polymer') || hasTerm(name, 'biovia') || hasTerm(name, 'mold') || hasTerm(name, 'moldflow') || hasTerm(name, 'mold3d')) return 'full';
-        return 'none';
+        return category === 'CAE' && /注塑|模流|injection mold|moldflow/.test(strengths) ? 'full' : 'none';
 
       case 'code_compliance':
         if (hasTerm(strengths, '规范') || hasTerm(strengths, '验算') || hasTerm(strengths, '出图') || hasTerm(strengths, '合规') || hasTerm(strengths, '国标') || hasTerm(name, 'pkpm') || hasTerm(name, 'yjk') || hasTerm(name, 'doctor-bridge')) return 'full';
@@ -239,9 +271,7 @@
         return 'none';
 
       case 'formal_verification':
-        if (hasTerm(strengths, '形式验证') || hasTerm(strengths, '等价性') || hasTerm(strengths, '验证') || hasTerm(strengths, 'formal') || hasTerm(strengths, 'equivalence') || hasTerm(strengths, 'verification') || hasTerm(name, 'smit eda') || hasTerm(name, 'orca') || hasTerm(name, 'guowei') || hasTerm(name, 'haps')) return 'full';
-        if (category === 'EDA' && hasTerm(strengths, '验证')) return 'full';
-        return 'none';
+        return category === 'EDA' && /形式验证|功能验证|等价性验证|等价性检查|(?:formal|functional) verification|equivalence checking/.test(strengths) ? 'full' : 'none';
 
       case 'physical_prototyping':
         if (hasTerm(strengths, '原型验证') || hasTerm(strengths, '硬件仿真') || hasTerm(name, 'haps') || hasTerm(name, 'protium') || hasTerm(name, 'zeebu') || hasTerm(strengths, 'prototyping') || hasTerm(strengths, 'emulation')) return 'full';
@@ -282,8 +312,8 @@
         return 'none';
 
       case 'cam_milling_cnc':
-        if (category === 'CAM' || hasTerm(strengths, '数控') || hasTerm(strengths, '加工') || hasTerm(strengths, '铣') || hasTerm(strengths, '车削') || hasTerm(strengths, '雕刻') || hasTerm(strengths, 'cam') || hasTerm(strengths, 'cnc') || hasTerm(strengths, 'milling') || hasTerm(name, 'powermill') || hasTerm(name, 'mastercam') || hasTerm(name, 'surfmill') || hasTerm(name, 'cypcut') || hasTerm(name, 'weihong')) return 'full';
-        return 'none';
+        if (/数控|刀路|五轴|型腔加工|车铣|铣削|milling|toolpath/.test(strengths)) return 'full';
+        return /\b(?:cam|cnc)\b/.test(strengths) && !/套料|套裁|排样|nesting/.test(strengths) ? 'partial' : 'none';
 
       case 'scheduling_ops':
         if (category === 'MES' && (hasTerm(strengths, '排程') || hasTerm(strengths, 'aps') || hasTerm(strengths, 'scheduling'))) return 'full';
@@ -305,8 +335,7 @@
         return 'none';
 
       case 'gis_spatial':
-        if (category === 'GIS' || hasTerm(strengths, '地理') || hasTerm(strengths, '空间') || hasTerm(strengths, '地图') || hasTerm(strengths, 'gis') || hasTerm(name, 'arcgis') || hasTerm(name, 'supermap')) return 'full';
-        return 'none';
+        return category === 'GIS' || /地理信息|地理空间|geospatial|\bgis\b/.test(strengths) ? 'full' : 'none';
 
       case 'slicing_algorithm':
         if (category === '切片软件' || tags.includes('am_slicing') || hasTerm(strengths, '切片') || hasTerm(strengths, 'slicing') || hasTerm(strengths, 'slicer') || hasTerm(name, 'cura') || hasTerm(name, 'bambu') || hasTerm(name, 'orca-slicer') || hasTerm(name, 'prusaslicer') || hasTerm(name, 'chitubox') || hasTerm(name, 'flashprint')) return 'full';
@@ -341,6 +370,7 @@
 
   function applyFilters() {
     let list = CAT().allProducts || [];
+    if (state.recordedOnly) list = list.filter(p => p.capabilities);
     if (state.filterOrigin) list = list.filter((p) => p.origin === state.filterOrigin);
     if (state.filterCategory) list = list.filter((p) => p.category_l2 === state.filterCategory);
     if (state.search) {
@@ -402,14 +432,17 @@
     const countEl = document.getElementById('matrix-count');
     if (countEl) countEl.textContent = list.length;
     const clearBtn = document.getElementById('matrix-clear-filters');
-    if (clearBtn) clearBtn.hidden = !(state.filterOrigin || state.filterCategory || state.search);
+    if (clearBtn) clearBtn.hidden = !(state.filterOrigin || state.filterCategory || state.search || state.recordedOnly || state.focusKey);
 
     // Resolve each domain's column span against the live capability order.
     const keyToCap = {};
     CAPABILITIES.forEach((c) => { keyToCap[c.key] = c; });
 
     // Row 1 — domain group headers (3 fixed columns span both header rows).
-    const domainCells = CAP_DOMAINS.map((dom, i) => {
+    const domains = state.focusKey
+      ? CAP_DOMAINS.filter(dom => dom.keys.includes(state.focusKey)).map(dom => ({ ...dom, keys: [state.focusKey] }))
+      : CAP_DOMAINS;
+    const domainCells = domains.map((dom, i) => {
       const label = isEn ? dom.en : dom.zh;
       const tone = i % 2 === 0 ? 'bg-slate-100/80' : 'bg-slate-50';
       return `<th colspan="${dom.keys.length}" class="px-2 py-2 text-center text-[11px] font-semibold uppercase tracking-wide text-slate-500 border-b border-l border-slate-200 ${tone}">${label}</th>`;
@@ -420,7 +453,7 @@
       ? ` aria-sort="${state.sortDir < 0 ? 'descending' : 'ascending'}"` : '';
     const sortButton = (label, title = '') => `<button type="button" class="sort-header-btn"${title ? ` title="${title}"` : ''}>${label}<span class="sort-indicator" aria-hidden="true"></span></button>`;
     const capSortHint = t('matrixSortCapTitle');
-    const capHeaders = CAP_DOMAINS.map((dom) => dom.keys.map((key) => {
+    const capHeaders = domains.map((dom) => dom.keys.map((key) => {
       const cap = keyToCap[key];
       if (!cap) return '';
       const label = isEn ? cap.en : cap.zh;
@@ -430,7 +463,7 @@
     thead.innerHTML = `
       <tr>
         <th scope="col" rowspan="2" data-matrix-sort="name"${sortState('name')} class="matrix-sticky-col th-sort text-left w-[150px] min-w-[150px] border-b border-r border-slate-200 align-bottom">${sortButton(isEn ? 'Product' : '产品')}</th>
-        <th scope="col" rowspan="2" class="px-2 py-2 text-center w-[72px] min-w-[72px] border-b border-r border-slate-200 align-bottom">${isEn ? 'Category' : '品类'}</th>
+        <th scope="col" rowspan="2" class="matrix-cat px-2 py-2 text-center w-[72px] min-w-[72px] border-b border-r border-slate-200 align-bottom">${isEn ? 'Category' : '品类'}</th>
         <th scope="col" rowspan="2" data-matrix-sort="coverage"${sortState('coverage')} class="th-sort text-center w-[64px] min-w-[64px] border-b border-r border-slate-200 align-bottom">${sortButton(isEn ? 'Cov.' : '覆盖', t('matrixSortCoverageTitle'))}</th>
         ${domainCells}
       </tr>
@@ -443,7 +476,7 @@
     // Rows
     tbody.innerHTML = '';
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="${CAPABILITIES.length + 3}" class="text-center py-8 text-slate-500">${isEn ? 'No products match filters' : '没有匹配的产品'}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${state.focusKey ? 4 : CAPABILITIES.length + 3}" class="text-center py-8 text-slate-500">${isEn ? 'No products match filters' : '没有匹配的产品'}</td></tr>`;
       return;
     }
 
@@ -452,26 +485,30 @@
       tr.className = 'border-b border-slate-100 hover:bg-slate-50/80';
 
       const prodName = isEn ? p.name_en : p.name_zh;
-      const catLabel = p.category_l2;
+      const catLabel = I18N().categoryLabel(p.category_l2);
+      tr.dataset.basis = p.capabilities ? 'recorded' : 'inferred';
       const cov = coverage(p);
+      const basis = I18N().t(p.capabilities ? 'matrixRecorded' : 'matrixInferred');
+      const totals = `${t('capStatusFull')} ${cov.full} · ${t('capStatusPartial')} ${cov.partial}`;
 
       let cells = `
         <td class="matrix-sticky-col px-3 py-2 text-left font-medium text-slate-900 border-r border-slate-100" title="${prodName}">
           <a href="#product=${p.id}" class="text-slate-900 hover:text-emerald-700 hover:underline transition-colors">${prodName}</a>
+          <small class="matrix-basis matrix-cat-short">${catLabel} · ${basis}</small>
         </td>
-        <td class="px-2 py-2 text-center text-slate-500 border-r border-slate-100 whitespace-nowrap">${catLabel}</td>
-        <td class="px-2 py-2 text-center border-r border-slate-100 whitespace-nowrap" title="${isEn ? 'Supported' : '支持'} ${cov.full} · ${isEn ? 'Partial' : '半支持'} ${cov.partial}">
-          <span class="text-emerald-600 font-semibold">${cov.full}</span><span class="text-slate-300">/</span><span class="text-amber-500 font-medium">${cov.partial}</span>
+        <td class="matrix-cat px-2 py-2 text-center text-slate-500 border-r border-slate-100 whitespace-nowrap">${catLabel}<small class="matrix-basis">${basis}</small></td>
+        <td class="matrix-totals px-2 py-2 text-center border-r border-slate-100 whitespace-nowrap" title="${totals}" aria-label="${totals}">
+          <span class="matrix-check">✔${cov.full}</span> <span class="matrix-partial">◐${cov.partial}</span>
         </td>
       `;
 
-      CAP_DOMAINS.forEach((dom) => dom.keys.forEach((key) => {
+      domains.forEach((dom) => dom.keys.forEach((key) => {
         const score = evaluateCapability(p, key);
         let cellContent = '';
         if (score === 'full') {
-          cellContent = `<span class="matrix-check text-emerald-600 font-bold text-sm" title="${isEn ? 'Supported' : '支持'}">✔</span>`;
+          cellContent = `<span class="matrix-check text-emerald-600 font-bold text-sm" title="${I18N().t('capStatusFull')}">✔</span>`;
         } else if (score === 'partial') {
-          cellContent = `<span class="matrix-partial text-amber-500 font-medium text-base" style="line-height: 1" title="${isEn ? 'Partial/Developing' : '半支持/正在发展'}">◌</span>`;
+          cellContent = `<span class="matrix-partial text-amber-500 font-medium text-base" style="line-height: 1" title="${I18N().t('capStatusPartial')}">◐</span>`;
         } else {
           cellContent = `<span class="matrix-none text-slate-200 select-none">—</span>`;
         }
@@ -491,18 +528,42 @@
     prods.forEach((p) => { counts[p.category_l2] = (counts[p.category_l2] || 0) + 1; });
     const isEn = I18N().isEn && I18N().isEn();
     const allLabel = isEn ? 'All categories' : '全部品类';
-    catSel.innerHTML = `<option value="">${allLabel} (${prods.length})</option>`;
+    catSel.innerHTML = `<option value="">${allLabel}</option>`;
     Object.keys(counts).sort().forEach((l2) => {
       const opt = document.createElement('option');
       opt.value = l2;
-      opt.textContent = `${l2} (${counts[l2]})`;
+      opt.textContent = `${I18N().categoryLabel(l2)} (${counts[l2]})`;
       catSel.appendChild(opt);
     });
     // Preserve the active selection across re-population (e.g. language switch).
     catSel.value = state.filterCategory || '';
+    const focus = document.getElementById('matrix-focus');
+    if (focus) {
+      const caps = new Map(CAPABILITIES.map(cap => [cap.key, cap]));
+      const lang = isEn ? 'en' : 'zh';
+      focus.replaceChildren(new Option(`${isEn ? 'All capabilities' : '全部能力'} (${caps.size})`, ''));
+      for (const domain of CAP_DOMAINS) {
+        const group = document.createElement('optgroup');
+        group.label = domain[lang];
+        for (const key of domain.keys) group.append(new Option(caps.get(key)[lang], key));
+        focus.append(group);
+      }
+      focus.value = state.focusKey;
+    }
   }
 
   function bindEvents() {
+    document.getElementById('matrix-focus')?.addEventListener('change', e => {
+      state.focusKey = e.target.value;
+      state.sortKey = state.focusKey;
+      state.sortDir = state.focusKey ? -1 : 1;
+      renderTable();
+      document.querySelector('.matrix-container')?.scrollTo(0, 0);
+    });
+    document.getElementById('matrix-recorded')?.addEventListener('change', e => {
+      state.recordedOnly = e.target.checked;
+      renderTable();
+    });
     document.getElementById('matrix-filter-origin')?.addEventListener('change', (e) => {
       state.filterOrigin = e.target.value;
       renderTable();
@@ -530,6 +591,14 @@
     });
     document.getElementById('matrix-clear-filters')?.addEventListener('click', () => {
       state.filterOrigin = '';
+      state.recordedOnly = false;
+      if (state.focusKey) {
+        state.focusKey = '';
+        state.sortKey = '';
+        state.sortDir = 1;
+        document.getElementById('matrix-focus').value = '';
+      }
+      document.getElementById('matrix-recorded').checked = false;
       state.filterCategory = '';
       state.search = '';
       const o = document.getElementById('matrix-filter-origin');

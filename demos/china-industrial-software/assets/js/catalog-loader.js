@@ -7,11 +7,12 @@
   const BASE = 'assets/data/';
   // Cache-bust the data shards (manifest, vendors, category JSON, etc.) so that
   // returning visitors pick up data changes. Bump on any data-file edit.
-  const DATA_VERSION = '298f3a4d3f47';
+  const DATA_VERSION = '3d4c4f3ba8ee';
   let manifest = null;
   let vendors = null;
   let kernels = null;
   let marketStats = null;
+  let marketUnavailable = false;
   let policies = null;
   let benchmarkPairs = null;
   let breakthroughs = null;
@@ -51,7 +52,14 @@
 
   async function loadMarketStats() {
     if (marketStats) return marketStats;
-    marketStats = await fetchJson(BASE + 'market-stats.json');
+    try {
+      marketStats = await fetchJson(BASE + 'market-stats.json');
+      if (!marketStats?.reports?.length) throw new Error('Missing revenue series');
+      marketUnavailable = false;
+    } catch (_) {
+      marketUnavailable = true;
+      marketStats = null;
+    }
     return marketStats;
   }
 
@@ -136,7 +144,7 @@
     // UI consumer yet (see loadBenchmarkPairs below). Call it lazily if/when a
     // feature needs it, to avoid an unconditional extra 12KB round-trip on every load.
     await Promise.all([
-      loadManifest(), loadVendors(), loadKernels(), loadMarketStats(), loadPolicies(),
+      loadManifest(), loadVendors(), loadKernels(), loadPolicies(),
     ]);
     await loadAllProducts();
   }
@@ -159,6 +167,8 @@
     countDomesticProductsForKernel,
     kernelDisplayName,
     productKernelLabel,
+    get marketStats() { return marketStats; },
+    get marketUnavailable() { return marketUnavailable; },
     get vendorMap() { return vendorMap; },
     get kernelMap() { return kernelMap; },
     get manifest() { return manifest; },

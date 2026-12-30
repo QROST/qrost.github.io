@@ -56,11 +56,10 @@
   /** L2 labels excluded from sunburst — kernel/meta/deprecated slices, not software categories. */
   const SUNBURST_EXCLUDE_L2 = new Set(['数字孪生', 'CAD内核', '三维建模']);
 
-  /** Canonical L1 ring order; legacy 基础平台 rolls into 生产制造 for display. */
-  const SUNBURST_L1_ORDER = ['研发设计', '生产制造', '经营管理', '运维服务'];
+  /** Keep the domain selected in the index, chart and catalog identical. */
+  const SUNBURST_L1_ORDER = ['研发设计', '生产制造', '经营管理', '基础平台'];
 
   function sunburstChartL1(raw) {
-    if (raw === '基础平台') return '生产制造';
     return raw;
   }
 
@@ -68,7 +67,7 @@
     '研发设计': '--color-taxonomy-rd',
     '生产制造': '--color-taxonomy-mfg',
     '经营管理': '--color-taxonomy-biz',
-    '运维服务': '--color-taxonomy-ops',
+    '基础平台': '--color-taxonomy-ops',
   };
 
   function categoryL1Color(l1) {
@@ -105,7 +104,7 @@
         const baseColor = categoryL1Color(l1);
         const children = Object.entries(l1L2[l1] || {})
           .map(([l2, value]) => ({
-            name: l2,
+            name: l2, domain: l1, id: `${l1}:${l2}`,
             value,
             itemStyle: { color: baseColor },
           }))
@@ -198,11 +197,13 @@
 
     inst.setOption({
       color: chartPalette(),
+      animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      animationDuration: 360,
       tooltip: {
         trigger: 'item',
         formatter(params) {
           const path = (params.treePathInfo || [])
-            .map((n) => n.name)
+            .map((n) => I18N().categoryLabel(n.name))
             .filter((n) => n && n !== 'root')
             .join(' › ');
           return `${path}<br/><strong>${params.value}</strong> ${countLabel}`;
@@ -210,11 +211,17 @@
       },
       series: [{
         type: 'sunburst',
+        nodeClick: false,
         radius: ['15%', '90%'],
         data: l1Children,
         sort: 'desc',
         emphasis: { focus: 'ancestor' },
         label: {
+          formatter: ({ name }) => {
+            const compact = { '研发设计': 'R&D', '生产制造': 'Mfg', '经营管理': 'Mgmt', '基础平台': 'Platform', '工业互联网': 'IIoT', 'CAD 自动化': 'CAD API', '切片软件': 'Slicers' };
+            return isEn() ? compact[name] || I18N().categoryLabel(name) : name;
+          },
+          color: '#101a1a',
           fontSize: 11,
           minAngle: 6,
           rotate: 'radial',
@@ -227,12 +234,12 @@
           {
             r0: '15%',
             r: '48%',
-            label: { fontSize: 12, minAngle: 4 },
+            label: { fontSize: 12, minAngle: 4, width: 62 },
           },
           {
             r0: '48%',
             r: '90%',
-            label: { fontSize: 10, minAngle: 10, width: 64 },
+            label: { fontSize: 11, minAngle: 10, width: 62 },
           },
         ],
         itemStyle: { borderRadius: 4, borderWidth: 1, borderColor },
@@ -249,7 +256,7 @@
         onReset();
         return;
       }
-      onSectorClick(params.name, params);
+      onSectorClick(params.name, params.data.domain);
       setTimeout(() => { clickedSeries = false; }, 50);
     });
 

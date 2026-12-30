@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>中国工业软件现状综述 | China Industrial Software Survey | CuriousArc</title>
+    <title>中国工业软件图谱 | China Industrial Software Survey | CuriousArc</title>
     <meta name="description" content="可追溯的中国工业软件调研：EDA、CAD、CAE、PLM、DCS/MES、ERP、BIM/GIS、3D 切片软件与工业互联网平台 300+ 款附外部来源的产品条目。区分审阅证据与候选线索。Bilingual 中文/EN。">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="apple-touch-icon" href="../../favicon.svg">
     <link rel="canonical" href="https://qrost.github.io/demos/china-industrial-software/">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="中国工业软件现状综述 — China Industrial Software Survey">
+    <meta property="og:title" content="中国工业软件图谱 — China Industrial Software Survey">
     <meta property="og:description" content="300+ externally sourced product entries across EDA, CAD, CAE, PLM, DCS/MES, ERP, BIM/GIS, 3D slicers and IIoT, with reviewed evidence separated from candidate leads.">
     <meta property="og:url" content="https://qrost.github.io/demos/china-industrial-software/">
     <meta property="og:site_name" content="CuriousArc">
@@ -20,7 +20,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="CuriousArc — China Industrial Software Survey, 300+ externally sourced product entries across EDA/CAD/CAE/PLM/MES/ERP/BIM-GIS">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="中国工业软件现状综述 — China Industrial Software Survey">
+    <meta name="twitter:title" content="中国工业软件图谱 — China Industrial Software Survey">
     <meta name="twitter:description" content="300+ externally sourced product entries across EDA, CAD, CAE, PLM, DCS/MES, ERP, BIM/GIS, 3D slicers and IIoT, with candidate leads labeled.">
     <meta name="twitter:image" content="https://qrost.github.io/demos/china-industrial-software/assets/img/china-industrial-software-og.png">
 
@@ -28,27 +28,26 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('industrial-software-theme');
+          var t = localStorage.getItem('industrial-software-theme') || localStorage.getItem('qrost-home-theme');
           var dark = t ? t === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (dark) document.documentElement.classList.add('dark');
         } catch (e) {}
       })();
     </script>
 
-    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=298f3a4d3f47">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/industrial-software.css?v=298f3a4d3f47">
+    <link rel="stylesheet" href="assets/css/tailwind-built.css?v=3d4c4f3ba8ee">
+    <link rel="stylesheet" href="assets/css/industrial-software.css?v=3d4c4f3ba8ee">
 </head>
 
 <body class="antialiased scroll-smooth">
 
     <a href="#overview" class="skip-to-content sr-only focus:not-sr-only" data-i18n="skipLink">跳到内容</a>
-    <p id="init-error" class="hidden max-w-[90rem] mx-auto px-4 py-2 text-sm banner-warning"></p>
+    <p id="init-error" class="hidden atlas-error" role="alert"></p>
 
     <nav class="site-nav fixed top-0 w-full z-50 border-b border-slate-200/90 bg-white/85 backdrop-blur-md">
         <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-14 items-center gap-4">
-                <a href="../../index.html" class="text-[0.65rem] font-semibold tracking-tight text-slate-900">CuriousArc</a>
+                <a href="../../index.html" class="atlas-brand">CuriousArc</a>
                 <div class="flex items-center gap-4 md:gap-8">
                     <div class="hidden md:flex items-center gap-8 text-sm">
                         <a href="#overview" class="text-slate-500 hover:text-slate-900" data-i18n="navOverview">概览</a>
@@ -90,43 +89,51 @@
         </div>
     </nav>
 
-    <header class="pt-28 pb-16 border-b border-slate-100 bg-white">
+    <header class="atlas-header">
         <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
-                <h1 class="text-4xl md:text-[2.75rem] font-semibold tracking-tight text-slate-900 leading-[1.15]" data-i18n="heroH1">中国工业软件现状综述</h1>
-                <p class="mt-6 text-lg text-slate-600 leading-relaxed" data-i18n="heroLead"></p>
-                <p class="mt-4 text-sm text-slate-500">
-                    <span data-i18n="heroDataAsOf"></span>
-                    <span data-i18n="heroLastReviewed"></span>
-                    <span data-i18n="heroMethodLink"></span>
-                </p>
+            <div>
+                <h1 data-i18n="heroH1">中国工业软件图谱</h1>
+                <p data-i18n="heroLead">从设计、制造到经营管理，查找产品、几何内核和应用案例。</p>
+            </div>
+            <div class="atlas-edition">
+                <span data-i18n="heroDataAsOf">目录 2026.06</span>
+                <span data-i18n="heroLastReviewed">专题更新 2026.12</span>
+                <a href="#methodology" class="text-link" data-i18n="heroMethodLink">资料口径 ↘</a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
+    <main class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <noscript><p>交互目录和图表需要启用 JavaScript。可直接查看 <a class="text-link" href="assets/data/manifest.json">产品索引</a> 和 <a class="text-link" href="assets/data/market-stats.json">工信部统计资料</a>。</p></noscript>
         <!-- #overview -->
-        <section id="overview" class="mb-20">
-            <h2 class="text-3xl font-bold text-slate-800 mb-2" data-i18n="secOverview">市场概览</h2>
-            <p class="text-slate-500 mb-8 max-w-3xl" data-i18n="secOverviewDesc"></p>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div class="kpi-card">
-                    <div class="text-xs text-slate-500 uppercase tracking-wide" data-i18n="kpiProducts">调研产品</div>
-                    <div id="kpi-products" class="text-3xl font-semibold text-semantic-pass mt-1">—</div>
-                    <div class="text-xs text-slate-400 mt-1" data-i18n="kpiProductsSub">已核验深度条目</div>
+        <section id="overview" class="atlas-overview">
+            <div class="atlas-catalog">
+                <div class="atlas-heading">
+                    <h2 data-i18n="secOverview">产品分布</h2>
+                    <a class="text-link" href="#catalog" data-i18n="catalogLink">打开目录 ↘</a>
                 </div>
-                <div class="kpi-card">
-                    <div class="text-xs text-slate-500 uppercase tracking-wide" data-i18n="kpiDomestic">国产条目</div>
-                    <div id="kpi-domestic" class="text-3xl font-semibold text-slate-900 mt-1">—</div>
-                    <div class="text-xs text-slate-400 mt-1" data-i18n="kpiDomesticSub">含合资/开源</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="text-xs text-slate-500 uppercase tracking-wide" data-i18n="kpiCategories">品类分片</div>
-                    <div id="kpi-categories" class="text-3xl font-semibold text-slate-900 mt-1">—</div>
-                    <div class="text-xs text-slate-400 mt-1" data-i18n="kpiCategoriesSub">JSON 懒加载</div>
-                </div>
+                <div id="atlas-origins" class="atlas-origins"></div>
+                <div id="atlas-bars" class="atlas-bars"></div>
+                <p class="atlas-note" data-i18n="secOverviewDesc"></p>
             </div>
+            <div class="atlas-industry">
+                <div class="atlas-heading">
+                    <h2 data-i18n="revenueTitle">软件产品收入</h2>
+                    <span id="revenue-period-label"></span>
+                </div>
+                <div id="revenue-view" aria-live="polite"></div>
+                <div id="revenue-chart"></div>
+                <div id="revenue-report"></div>
+                <div id="revenue-baseline"></div>
+            </div>
+        </section>
+
+        <section id="updates">
+            <div class="atlas-heading">
+                <h2 data-i18n="recentTitle">产品更新</h2>
+                <a href="#timeline" class="text-link" data-i18n="seeTimeline">全部进展 ↘</a>
+            </div>
+            <div id="release-index"></div>
         </section>
 
         <!-- #taxonomy -->
@@ -134,18 +141,12 @@
             <h2 class="text-3xl font-bold text-slate-800 mb-2" data-i18n="secTaxonomy">品类结构</h2>
             <p class="text-slate-500 mb-8" data-i18n="secTaxonomyDesc"></p>
             <p id="taxonomy-chart-unavailable" role="status" class="hidden text-sm banner-warning rounded p-4" data-i18n="taxonomyChartUnavailable"></p>
-            <div id="taxonomy-chart-panel" class="bg-white rounded-xl border border-slate-100 p-4 chart-box-tall">
-                <div class="flex justify-end mb-1">
-                    <button type="button" id="sunburst-reset" class="text-xs px-2.5 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors" data-i18n="sunburstReset">重置</button>
+            <div class="taxonomy-pair">
+                <div id="taxonomy-chart-panel">
+                    <button type="button" id="sunburst-reset" class="text-link" data-i18n="sunburstReset">重置</button>
+                    <div id="taxonomy-sunburst"></div>
                 </div>
-                <div id="taxonomy-sunburst" class="w-full h-full" style="min-height:360px"></div>
-                <ul class="taxonomy-color-legend" aria-label="Category color legend">
-                    <li><span class="taxonomy-legend-swatch taxonomy-legend-swatch--rd" aria-hidden="true"></span><span data-i18n="taxonomyLegendRd">青 · 研发设计</span></li>
-                    <li><span class="taxonomy-legend-swatch taxonomy-legend-swatch--mfg" aria-hidden="true"></span><span data-i18n="taxonomyLegendMfg">橙 · 生产制造</span></li>
-                    <li><span class="taxonomy-legend-swatch taxonomy-legend-swatch--biz" aria-hidden="true"></span><span data-i18n="taxonomyLegendBiz">品红 · 经营管理</span></li>
-                    <li><span class="taxonomy-legend-swatch taxonomy-legend-swatch--ops" aria-hidden="true"></span><span data-i18n="taxonomyLegendOps">灰 · 运维服务</span></li>
-                </ul>
-                <p class="text-xs text-slate-400 mt-2 text-center" data-i18n="sunburstHint">点击扇区筛选；点击空白或重置恢复全部</p>
+                <div id="taxonomy-index"></div>
             </div>
         </section>
 
@@ -172,7 +173,7 @@
         </section>
 
         <!-- #catalog -->
-        <section id="catalog" class="mb-20">
+        <section id="catalog" tabindex="-1" class="mb-20">
             <h2 class="text-3xl font-bold text-slate-800 mb-2" data-i18n="secCatalog">产品列表</h2>
             <p class="text-slate-500 mb-6 max-w-3xl" data-i18n="secCatalogDesc"></p>
             <div class="flex flex-wrap gap-3 mb-4 no-print items-center">
@@ -184,6 +185,7 @@
                     <option value="joint_venture" data-i18n="originJV">合资</option>
                     <option value="open_source" data-i18n="originOSS">开源</option>
                 </select>
+                <select id="filter-domain" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white" aria-label="业务域 / Workflow"></select>
                 <select id="filter-category" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white" aria-label="Filter by category"></select>
                 <select id="filter-kernel" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white min-w-[10rem]" aria-label="Filter by geometry kernel"></select>
                 <input type="search" id="catalog-search" class="text-sm border border-slate-200 rounded px-3 py-2 flex-1 min-w-[12rem]" data-i18n-placeholder="searchPlaceholder" aria-label="搜索产品 / Search products">
@@ -221,24 +223,26 @@
                     <option value="open_source" data-i18n="originOSS">开源</option>
                 </select>
                 <select id="matrix-filter-category" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white" aria-label="Filter by category"></select>
+                <select id="matrix-focus" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white" aria-label="选择要对比的能力 / Compare a capability"></select>
                 <input type="search" id="matrix-search" class="text-sm border border-slate-200 rounded px-3 py-2 flex-1 min-w-[12rem]" data-i18n-placeholder="searchPlaceholder" aria-label="搜索能力矩阵 / Search capability matrix">
+                <label class="atlas-check"><input type="checkbox" id="matrix-recorded"> <span data-i18n="matrixRecordedOnly">只看逐项记录</span></label>
                 <button type="button" id="matrix-clear-filters" class="clear-filters-btn" data-i18n="clearFilters" hidden>清除筛选</button>
                 <span class="filter-result-count"><span id="matrix-count">0</span> <span data-i18n="matrixRowsUnit">款产品</span></span>
             </div>
 
             <!-- Legend for matrix -->
-            <div class="flex items-center gap-6 mb-3 text-xs text-slate-500 select-none">
+            <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-slate-500 select-none">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-emerald-600 font-bold">✔</span>
-                    <span data-i18n="matrixLegendFull">支持</span>
+                    <span class="matrix-check">✔</span>
+                    <span data-i18n="matrixLegendFull">匹配</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="text-amber-500 font-medium">◌</span>
-                    <span data-i18n="matrixLegendPartial">半支持/正在发展</span>
+                    <span class="matrix-partial">◐</span>
+                    <span data-i18n="matrixLegendPartial">部分匹配</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="text-slate-200">—</span>
-                    <span data-i18n="matrixLegendNone">不支持/无关</span>
+                    <span class="matrix-none">—</span>
+                    <span data-i18n="matrixLegendNone">未记录或无关</span>
                 </div>
             </div>
 
@@ -262,6 +266,7 @@
             <div class="flex flex-wrap items-center gap-3 mb-2">
                 <label for="timeline-filter-category" class="text-sm text-slate-600" data-i18n="milestoneFilter">品类筛选</label>
                 <select id="timeline-filter-category" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white min-w-[10rem]"></select>
+                <label class="atlas-check"><input type="checkbox" id="timeline-candidates"> <span data-i18n="includeLeads">显示待核线索</span> <span id="timeline-pending"></span></label>
                 <span class="text-xs text-slate-400"><span data-i18n="milestoneShowing">显示</span> <strong id="milestone-count" class="text-slate-600">—</strong> <span data-i18n="milestoneCards">条里程碑</span></span>
             </div>
             <p class="text-xs text-slate-400 mb-3" data-i18n="timelineFlowHint">时间自上而下推进（由早到晚）</p>
@@ -277,6 +282,7 @@
                 <div class="flex flex-wrap items-center gap-2 mb-4">
                     <label for="policy-filter-type" class="text-sm text-slate-600" data-i18n="policyFilterType">类型筛选</label>
                     <select id="policy-filter-type" class="text-sm border border-slate-200 rounded px-3 py-2 bg-white min-w-[10rem]"></select>
+                    <label class="atlas-check"><input type="checkbox" id="policy-candidates"> <span data-i18n="includeLeads">显示待核线索</span> <span id="policy-pending"></span></label>
                     <span class="text-xs text-slate-400"><span id="policy-count">0</span> <span data-i18n="policyNodesUnit">个节点</span></span>
                 </div>
                 <div class="policy-gantt-scroll">
@@ -394,11 +400,12 @@
         </div>
     </div>
 
-    <script src="assets/js/i18n.js?v=298f3a4d3f47"></script>
-    <script src="assets/js/catalog-loader.js?v=298f3a4d3f47"></script>
-    <script src="assets/js/charts.js?v=298f3a4d3f47"></script>
-    <script src="assets/js/compare.js?v=298f3a4d3f47"></script>
-    <script src="assets/js/matrix.js?v=298f3a4d3f47"></script>
-    <script src="assets/js/app.js?v=298f3a4d3f47"></script>
+    <script src="assets/js/i18n.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/catalog-loader.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/charts.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/compare.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/matrix.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/overview.js?v=3d4c4f3ba8ee"></script>
+    <script src="assets/js/app.js?v=3d4c4f3ba8ee"></script>
 </body>
 </html>

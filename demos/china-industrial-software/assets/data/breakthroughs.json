@@ -13229,53 +13229,38 @@
     },
     {
       "id": "yonyou-iip-digital-twin-2022",
-      "date": "2022-01",
+      "date": "2022-02",
       "category_l2": "工业互联网",
       "vendor_id": "yonyou",
       "product_ids": [
         "yonyou-iip"
       ],
       "capability_key": "digital_twin",
-      "incumbent_product_ids": [
-        "honeywell-experion",
-        "mindsphere",
-        "sap-s4hana"
-      ],
-      "incumbent_examples": [
-        "SAP S/4HANA Manufacturing",
-        "Honeywell Experion PKS",
-        "Siemens MindSphere",
-        "AspenTech Aspen One"
-      ],
-      "headline_zh": "万华化学 MDI 智能工厂入选工信部标杆，精智平台承担数智底座",
-      "headline_en": "Wanhua Chemical MDI smart factory named MIIT benchmark on YonAIIP digital base",
-      "before_gap_zh": "大型精细化工智能工厂的数字孪生、全流程工艺优化与经营制造一体化长期依赖 SAP/Oracle ERP + Honeywell/Emerson 自动化 + 外资工业互联网平台的多厂商拼装",
-      "before_gap_en": "Large fine-chemical smart factories relied on multi-vendor stacks of SAP/Oracle ERP, Honeywell/Emerson automation, and foreign IIoT platforms for digital twin, process optimization, and business–operations integration",
-      "achievement_zh": "工信部公布 2021 年度智能制造示范工厂揭榜名单，万华化学 MDI 生产智能工厂上榜；用友公开案例显示其基于精智工业互联网平台与 YonBIP 为万华构建生产运营数字孪生与制造经营一体化底座",
-      "achievement_en": "MIIT's 2021 smart-manufacturing benchmark factory list included Wanhua Chemical's MDI plant; Yonyou's published case shows YonAIIP plus YonBIP providing the production digital-twin and manufacturing–business integration base for Wanhua",
-      "still_missing_zh": "底层 DCS/SIS、高端在线分析仪与全球多基地复制仍依赖霍尼韦尔/横河等外资工控生态；精智在化工实时优化算法深度上未完全替代外资全栈",
-      "still_missing_en": "Underlying DCS/SIS, high-end analyzers, and global multi-site replication still lean on Honeywell/Yokogawa OT ecosystems; YonAIIP has not fully replaced foreign full-stack real-time optimization in chemicals",
-      "metrics": [
-        {
-          "label_zh": "标杆类型",
-          "label_en": "Benchmark type",
-          "value": "MIIT 2021 Smart Manufacturing Demonstration Factory"
-        }
-      ],
+      "incumbent_product_ids": [],
+      "incumbent_examples": [],
+      "headline_zh": "万华化学的生产数字孪生是否采用用友平台？",
+      "headline_en": "Did Wanhua use Yonyou in its production digital twin?",
+      "before_gap_zh": "候选线索涉及 MDI 工厂、工艺模拟和生产运营。",
+      "before_gap_en": "The lead concerns an MDI plant, process simulation and operations.",
+      "achievement_zh": "四部门公布了示范工厂名单。另有用友发布的万华招聘系统案例。",
+      "achievement_en": "Four ministries published a list of demonstration factories. Yonyou also describes a recruiting system at Wanhua.",
+      "still_missing_zh": "两份资料均不足以确认用友参与了生产数字孪生的实施。",
+      "still_missing_en": "Neither document establishes deployment of Yonyou software for a production digital twin.",
+      "metrics": [],
       "sources": [
         {
-          "title": "工业和信息化部办公厅关于公布2021年度智能制造示范工厂揭榜单位和优秀场景名单的通知",
-          "url": "https://www.miit.gov.cn/zwgk/zcfg/wjfb/tz/art/2022/art_0a8f8f8f8f8f.html",
-          "publisher": "www.miit.gov.cn",
+          "url": "https://www.miit.gov.cn/jgsj/zbys/gzdt/art/2022/art_5ee96b8941bf4b4aa7476f724250bdea.html",
+          "title": "2021 年度智能制造示范工厂揭榜单位和优秀场景名单",
+          "publisher": "工业和信息化部",
           "publisher_domain": "www.miit.gov.cn",
           "publisher_ownership": "external",
           "support_scope": "candidate_lead"
         },
         {
-          "title": "用友助力万华化学打造精细化工智能制造标杆（客户案例）",
-          "url": "https://www.yonyou.com/success/show?id=1000001",
-          "publisher": "www.yonyou.com",
-          "publisher_domain": "www.yonyou.com",
+          "url": "https://yonyou.com/news/6198",
+          "title": "万华化学与用友的招聘平台项目",
+          "publisher": "用友",
+          "publisher_domain": "yonyou.com",
           "publisher_ownership": "external",
           "support_scope": "candidate_lead"
         }
@@ -13907,6 +13892,144 @@
       "evidence_level": "candidate",
       "related_policy_ids": [],
       "date_precision": "year"
+    },
+    {
+      "id": "zw3d-wukong-2027-launch",
+      "date": "2026-04-16",
+      "vendor_id": "zwcad",
+      "product_ids": [
+        "zw3d"
+      ],
+      "category_l2": "CAD",
+      "headline_zh": "中望 3D 悟空 2027 · 自动圆角与工程图标注",
+      "headline_en": "ZW3D 2027 · Fillets and drawing annotations",
+      "before_gap_zh": "零件设计变更后，工程图尺寸标注也要更新。",
+      "before_gap_en": "A design revision can require new dimensions on a part drawing.",
+      "achievement_zh": "中望在上海发布会上展示自动圆角、智能出图和保留参数的跨格式转换。",
+      "achievement_en": "ZWSOFT demonstrated automated fillets, drawing generation and transfer of parameters across formats at its Shanghai launch.",
+      "still_missing_zh": "异构模型能否保留完整约束，取决于源格式和模型。",
+      "still_missing_en": "Constraint transfer depends on the source format and the model.",
+      "metrics": [],
+      "evidence_level": "vendor_claim",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "url": "https://www.zwsoft.cn/news/291-15822.html",
+          "title": "中望软件 2026 年度产品发布会",
+          "accessed": "2026-12",
+          "publisher": "www.zwsoft.cn",
+          "publisher_domain": "www.zwsoft.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence"
+        }
+      ],
+      "related_policy_ids": []
+    },
+    {
+      "id": "zworld-cax-agent-platform-2026",
+      "date": "2026-09-16",
+      "vendor_id": "zwcad",
+      "product_ids": [
+        "zwcad",
+        "zw3d"
+      ],
+      "category_l2": "CAD",
+      "headline_zh": "中望展示 CAx 智能体平台与图纸识别",
+      "headline_en": "ZWSOFT demonstrates its CAx agent platform and drawing recognition",
+      "before_gap_zh": "扫描图纸里的线条、文字和表格需要先转换为可编辑对象。",
+      "before_gap_en": "Scanned lines, text and tables need conversion into editable objects.",
+      "achievement_zh": "厂商演示识图模型恢复 CAD 对象，并介绍设计建议、几何修改与仿真验证的流程。",
+      "achievement_en": "The vendor described converting scanned content to CAD objects and connecting design suggestions with geometry edits and simulation checks.",
+      "still_missing_zh": "发布会未给出所有产品版本的交付范围。",
+      "still_missing_en": "The announcement does not establish availability in every product edition.",
+      "metrics": [],
+      "evidence_level": "vendor_claim",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "url": "https://www.zwsoft.cn/news/291-16317.html",
+          "title": "ZWORLD 2026 · AI 与 CAD",
+          "accessed": "2026-12",
+          "publisher": "中望软件",
+          "publisher_domain": "www.zwsoft.cn",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence"
+        }
+      ],
+      "related_policy_ids": []
+    },
+    {
+      "id": "gstarcad-2027-block-constraints",
+      "date": "2026-10-29",
+      "vendor_id": "gstarcad",
+      "product_ids": [
+        "gstarcad"
+      ],
+      "category_l2": "CAD",
+      "headline_zh": "浩辰 CAD 2027 · 动态块参数化约束",
+      "headline_en": "GstarCAD 2027 · Parametric constraints in dynamic blocks",
+      "before_gap_zh": "修改动态块的一个尺寸时，其他线段和位置也要保持几何关系。",
+      "before_gap_en": "An edit to one dimension can require coordinated changes to the rest of a block.",
+      "achievement_zh": "厂商示例把标注转为参数约束，一次修改可同步关联图元。",
+      "achievement_en": "The example turns dimensions into constraints so one edit can update related drawing entities.",
+      "still_missing_zh": "跨软件往返编辑时需要复核约束。",
+      "still_missing_en": "Check constraint behavior after round trips across applications.",
+      "metrics": [],
+      "evidence_level": "vendor_claim",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "url": "https://www.gstarcad.com/news/545/",
+          "title": "浩辰 CAD 2027 动态块参数化约束",
+          "accessed": "2026-12",
+          "publisher": "浩辰软件",
+          "publisher_domain": "www.gstarcad.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence"
+        }
+      ],
+      "related_policy_ids": []
+    },
+    {
+      "id": "revit-2027-4-forma-selection",
+      "date": "2026-11-10",
+      "vendor_id": "autodesk",
+      "product_ids": [
+        "revit"
+      ],
+      "category_l2": "BIM",
+      "headline_zh": "Revit 2027.4 · 局部转换 Forma 场地与立面采光分析",
+      "headline_en": "Revit 2027.4 · Selective Forma conversion and façade daylight analysis",
+      "before_gap_zh": "场地深化时，设计师往往只需要编辑地块周围的一部分建筑。",
+      "before_gap_en": "Site work often needs editable geometry for just a few surrounding buildings.",
+      "achievement_zh": "可以框选或点选场地对象转为 Revit 原生构件，其余保留为参照。建筑外表面可显示 Forma 采光潜力分析结果。",
+      "achievement_en": "Selected areas or items become native Revit elements while other context stays available as a reference. Exterior faces can display Forma daylight potential.",
+      "still_missing_zh": "采光潜力用于方案比较，详细照度仍需专项分析。",
+      "still_missing_en": "Daylight potential supports design comparison. Detailed illuminance requires a separate study.",
+      "metrics": [],
+      "evidence_level": "vendor_claim",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitReleaseNotes/files/2027updates/RevitReleaseNotes_2027updates_2027_4_html.html",
+          "title": "Revit 2027.4 update",
+          "accessed": "2026-12",
+          "publisher": "Autodesk",
+          "publisher_domain": "help.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence"
+        },
+        {
+          "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitReleaseNotes/files/2027updates/2027_4/RevitReleaseNotes_2027updates_2027_4_Enhancements_2027_4_html.html",
+          "title": "Revit 2027.4 enhancements",
+          "accessed": "2026-12",
+          "publisher": "Autodesk",
+          "publisher_domain": "help.autodesk.com",
+          "publisher_ownership": "external",
+          "support_scope": "claim_evidence"
+        }
+      ],
+      "related_policy_ids": []
     }
   ]
 }

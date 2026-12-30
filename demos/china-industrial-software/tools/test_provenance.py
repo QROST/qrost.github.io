@@ -179,7 +179,7 @@ def main() -> int:
     assert len(candidate_rows) == 252, len(candidate_rows)
     assert all(float(m["confidence"]) <= 0.5 for m in candidate_rows)
     assert policy_candidates == 96, policy_candidates
-    assert checked == 1100, checked
+    assert checked == 1107, checked
     print(
         f"test_provenance: OK ({checked} scoped exact-URL links, "
         f"{len(authority_registry)} authority decisions; "

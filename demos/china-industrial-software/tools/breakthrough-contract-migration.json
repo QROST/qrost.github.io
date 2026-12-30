@@ -12,12 +12,12 @@
     "id_mappings": 244,
     "date_mappings": 124,
     "evidence_mappings": 252,
-    "inline_sources_scoped": 961,
-    "source_urls_scoped": 139,
-    "total_external_links_scoped": 1100,
+    "inline_sources_scoped": 967,
+    "source_urls_scoped": 140,
+    "total_external_links_scoped": 1107,
     "policy_candidates": 96
   },
-  "breakthroughs_sha256": "c8a3d5168dc23c68befc3bded46c0b0b1d35a06104b565b9a0f58226b82f116b",
+  "breakthroughs_sha256": "482e0438bc508bb4120dbd1bb816de1e989449759acf403192019dd66a4be07a",
   "id_map": [
     {
       "old_id": "3d3s-design-code_compliance-2003",

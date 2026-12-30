@@ -1,78 +1,35 @@
-# SOP: Add a Product to China Industrial Software Survey
+# Updating the industrial software catalog
 
-## 1. Research
+## Catalog entries
 
-1. Confirm product name (zh/en), vendor, category L1/L2.
-2. Collect ≥1 authoritative `source.url` (annual report, official site, MIIT/信通院, listed company disclosure).
-3. Set `confidence` 0.0–1.0 (editorial metadata: how sure the catalog entry is given `sources[]`; **not shown on the public page**); use ≤0.3 for skeleton entries without verification.
-4. Distinguish `localization_depth`: `pilot` (POC) vs `core` (production-critical).
+Edit the appropriate bundle in `assets/data/categories/`. Use a recent entry in that file and `tools/schema.json` as references. The category bundles feed the published manifest. Older research shards may lack manual corrections. The optional `--merge-research` and `--force-merge` modes can overwrite the bundles.
 
-## 2. Author JSON
+- Give each product a stable ID and check its vendor, kernel and benchmark references. Each entry has one primary workflow and category. The same category can occur in multiple workflows.
+- Check both Chinese and English names. Preserve the vendor prefix on generic names and short acronyms such as ERP, MES or PLM. Unique names such as Revit, NX and CATIA can stand alone. Resolve duplicate-name warnings across vendors.
+- Keep open source as a separate origin in the current classification. Country totals exclude products assigned to that group.
+- Record the review month in `last_verified` only after checking the product. Cite the exact URL and access month. Keep `confidence` as internal editorial metadata. A pilot deployment and core production use have different `localization_depth` values.
+- Only add a `capabilities` object after checking individual functions. Its `full` and `partial` arrays override all keyword rules, including for capabilities omitted from both arrays. Omitted capabilities display as unknown. Other products are marked as inferred.
 
-**Naming rule:** Vendor is shown in a separate column (`vendor_id` → `vendors.json`), but product `name_zh` / `name_en` must remain **disambiguated** when the name alone is generic or duplicated:
+## Source checks
 
-- **Keep vendor/company prefix** when: name is a known acronym (ERP, DCS, MES, PLM, BIM, BIP, …), ≤4 chars, or a generic phrase (e.g. 3D实体设计, 制造执行系统).
-- **Domestic products** with generic names: prefer 公司简称 + product (用友 BIP, 中控 SUPOS, 金蝶云·苍穹).
-- **Strip prefix only** for globally unique brands (NX, CATIA, Revit, SolidWorks, Teamcenter, …).
-- Run `python3 tools/validate.py` — duplicate `name_zh` / `name_en` across different `vendor_id` emits **WARN**.
+For each new URL check the publisher and page content. Match the exact URL and publisher metadata in `tools/source-authority-registry.json` and declare its support scope on the record. An identity page establishes that a product exists. Cite a dated release or specification when describing a feature. Identify vendor claims. Keep leads that still need evidence as candidates.
 
-**Source of truth:** `tmp/research/*.json` — `build.py` union-merges shards into `assets/data/categories/`.  
-Edits to `categories/` alone are **wiped** on the next `--force-merge`. Always edit research shards first.
+For release notes and policies update `assets/data/breakthroughs.json` and `assets/data/policies.json`. Check the generated migration diff. The default timeline hides candidate records. Verify changes to expected counts against the added evidence before adjusting any test fixtures.
 
-Primary shards: `a2-cad.json`, `a3-cae-cam.json`, `a4-plm-mbse.json`, `a8-bim-gis.json`, …  
-After bulk fixes run `python3 tools/sync_research_sources.py` (P0 + prefix-restore sync).
+## Revenue series
 
-Create or edit `tmp/research/<agent-id>.json`:
+Use the industrial software product line and the overall software product line in the same [MIIT software industry report](https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_dcd9decf2ded4937a402ac49bc07fa5d.html). In `assets/data/market-stats.json` keep the preceding full year as the first reference row, then one cumulative January–February report followed by each successive year-to-date release.
 
-```json
-{
-  "products": [
-    {
-      "id": "zwcad-2024",
-      "name_zh": "中望CAD",
-      "name_en": "ZWCAD",
-      "vendor_id": "zwcad",
-      "category_l1": "研发设计",
-      "category_l2": "CAD",
-      "origin": "domestic",
-      "kernel": "自主",
-      "maturity": "high",
-      "localization_depth": "partial",
-      "strengths_zh": ["..."],
-      "strengths_en": ["..."],
-      "limitations_zh": ["..."],
-      "limitations_en": ["..."],
-      "industries": ["机械", "建筑"],
-      "pricing": "mid",
-      "confidence": 0.85,
-      "last_verified": "2026-06",
-      "sources": [{ "url": "https://...", "title": "...", "accessed": "2026-06" }]
-    }
-  ]
-}
+Record both year-on-year rates in percent. Enter the industrial software amount in 亿元 when published and `null` otherwise. Keep the observation period and publication date separate. Set `data_as_of` to the last reporting month. The English chart divides amounts by ten to display CNY billions.
+
+## Build and review
+
+From the repository root, run the catalog build to refresh the manifest, the frontend cache token and validation reports. Inspect generated changes alongside the source edits.
+
+```sh
+python3 -B demos/china-industrial-software/tools/build.py --manifest-only
+python3 -B demos/china-industrial-software/tools/test_build_idempotence.py
+node node_modules/@playwright/test/cli.js test demos/china-industrial-software/tools/compare.spec.cjs --workers=1
 ```
 
-## 3. Validate & Build
-
-```bash
-cd demos/china-industrial-software
-python3 tools/sync_research_sources.py   # optional: P0 / prefix-restore batch
-python3 tools/build.py --force-merge     # research → categories (required after shard edits)
-python3 tools/validate.py                # also checks benchmark-pairs orphan ids
-```
-
-`validate.py` fails if `benchmark-pairs.json` references a `domestic_id` or `international_id` missing from the catalog — add the product to the matching research shard before merge.
-
-Default `python3 tools/build.py` (no flags) skips merge when `categories/` is newer than `tmp/research/`; use `--force-merge` after editing research shards.
-
-## 4. Frontend smoke
-
-```bash
-python3 -m http.server 8765   # from demos/china-industrial-software
-node tmp/verify-smoke.mjs http://127.0.0.1:8765
-```
-
-## 5. Audit
-
-- Add gaps to `tmp/accuracy-audit-findings.md` if fields unverified.
-- Bump `last_verified` when re-checking sources.
+The page tests exercise desktop and touch layouts, catalog navigation, matrix filters, product comparison, revenue periods and unavailable data. They verify source metadata locally. Reopen the linked reports separately to confirm figures and publication dates.

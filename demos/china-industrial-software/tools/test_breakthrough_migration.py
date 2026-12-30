@@ -20,7 +20,7 @@ def main() -> int:
     milestones = data["milestones"]
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
 
-    assert len(milestones) == 269, len(milestones)
+    assert len(milestones) == 273, len(milestones)
     assert len({m["id"] for m in milestones}) == len(milestones)
     assert all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", m["id"]) for m in milestones)
     assert all(re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", m["date"]) for m in milestones)
@@ -30,9 +30,9 @@ def main() -> int:
     assert ledger["counts"]["id_mappings"] == 244
     assert ledger["counts"]["date_mappings"] == 124
     assert ledger["counts"]["evidence_mappings"] == 252
-    assert ledger["counts"]["inline_sources_scoped"] == 961
-    assert ledger["counts"]["source_urls_scoped"] == 139
-    assert ledger["counts"]["total_external_links_scoped"] == 1100
+    assert ledger["counts"]["inline_sources_scoped"] == 967
+    assert ledger["counts"]["source_urls_scoped"] == 140
+    assert ledger["counts"]["total_external_links_scoped"] == 1107
     assert ledger["counts"]["policy_candidates"] == 96
     assert len(ledger["policy_candidate_ids"]) == 96
     assert len(ledger["id_map"]) == 244

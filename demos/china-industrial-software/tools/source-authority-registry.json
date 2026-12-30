@@ -624,15 +624,6 @@
       "reviewed_at": "2026-08-24"
     },
     {
-      "url": "http://www.news.cn/tech/2001-07/20/content_1234567.htm",
-      "publisher": "www.news.cn",
-      "publisher_domain": "www.news.cn",
-      "publisher_ownership": "external",
-      "review_status": "screened_independent_external",
-      "review_basis": "exact_url_and_publisher_identity_screen",
-      "reviewed_at": "2026-08-24"
-    },
-    {
       "url": "http://www.pcitc.com/",
       "publisher": "www.pcitc.com",
       "publisher_domain": "www.pcitc.com",
@@ -1803,6 +1794,24 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitReleaseNotes/files/2027updates/2027_4/RevitReleaseNotes_2027updates_2027_4_Enhancements_2027_4_html.html",
+      "publisher": "Autodesk",
+      "publisher_domain": "help.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Dated vendor article or release notes for the specified capability.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitReleaseNotes/files/2027updates/RevitReleaseNotes_2027updates_2027_4_html.html",
+      "publisher": "Autodesk",
+      "publisher_domain": "help.autodesk.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Dated vendor article or release notes for the specified capability.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://help.autodesk.com/view/CIV3D/2025/ENU/?guid=CIV3D-REF-API-DesignScript",
       "publisher": "help.autodesk.com",
       "publisher_domain": "help.autodesk.com",
@@ -2409,6 +2418,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://sdca.miit.gov.cn/zwgk/zcwj/wjfb/art/2026/art_173015d0e80b43e49b785e7e35c4ce1c.html",
+      "publisher": "山东省通信管理局",
+      "publisher_domain": "sdca.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Official text of the eight-ministry AI + manufacturing action, 2027 goals.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://silvaco.com/",
       "publisher": "silvaco.com",
       "publisher_domain": "silvaco.com",
@@ -2481,6 +2499,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://tech.sina.com.cn/it/e/2001-09-07/83806.shtml",
+      "publisher": "新浪科技",
+      "publisher_domain": "tech.sina.com.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Full text of the 10th plan, part 5, section 3 on 2005 targets.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://topics.caixin.com/2024-03-05/102171992.html",
       "publisher": "财新网",
       "publisher_domain": "topics.caixin.com",
@@ -2506,6 +2533,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://wap.miit.gov.cn/xbymdz/xwfb/xwfbh/bxwfbh/art/2021/art_5c0073093dc74526b4ea276ede645933.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "wap.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "MIIT 14th Five-Year Plan briefing, above-scale software company revenue target.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://wiki.bambulab.com/en/software/bambu-studio",
@@ -4575,6 +4611,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.gstarcad.com/news/545/",
+      "publisher": "浩辰软件",
+      "publisher_domain": "www.gstarcad.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Dated vendor article or release notes for the specified capability.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.gstarcad.com/sdk_doc/",
       "publisher": "www.gstarcad.com",
       "publisher_domain": "www.gstarcad.com",
@@ -5142,17 +5187,44 @@
       "reviewed_at": "2026-08-24"
     },
     {
-      "url": "https://www.miit.gov.cn/jgsj/ghs/wjfb/art/2024/art_9532b8a4a0fa4dfabedde39e0883a338.html",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/rjy/art/2026/art_3bcd054de8664ab1b143a60c65e824da.html",
       "publisher": "工业和信息化部",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
       "review_status": "screened_independent_external",
-      "review_basis": "exact_url_and_publisher_identity_screen",
-      "reviewed_at": "2026-08-24"
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
     },
     {
-      "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2016/art_00000000000000000000000000000000.html",
-      "publisher": "www.miit.gov.cn",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/rjy/art/2026/art_5bdd093223544d7081506dd76386514c.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/rjy/art/2026/art_65a12a560865432bb1548fdddc74f19c.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/rjy/art/2026/art_f045c3cf6c244799b11e6d3973b3d10f.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/ghs/wjfb/art/2024/art_9532b8a4a0fa4dfabedde39e0883a338.html",
+      "publisher": "工业和信息化部",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
       "review_status": "screened_independent_external",
@@ -5172,7 +5244,7 @@
       ]
     },
     {
-      "url": "https://www.miit.gov.cn/jgsj/xxh/xxh/art/2016/art_7f8b3c1e2d3f4a5b6c7d8e9f0a1b2c3d.html",
+      "url": "https://www.miit.gov.cn/jgsj/xxjsfzs/sjfb/index.html",
       "publisher": "www.miit.gov.cn",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
@@ -5181,13 +5253,13 @@
       "reviewed_at": "2026-08-24"
     },
     {
-      "url": "https://www.miit.gov.cn/jgsj/xxjsfzs/sjfb/index.html",
-      "publisher": "www.miit.gov.cn",
+      "url": "https://www.miit.gov.cn/jgsj/xxjsfzs/wjfb/art/2020/art_4f3d18f92dc346989b9276bf745e4a90.html",
+      "publisher": "工业和信息化部",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
       "review_status": "screened_independent_external",
-      "review_basis": "exact_url_and_publisher_identity_screen",
-      "reviewed_at": "2026-08-24"
+      "review_basis": "2016–20 integration plan, development goals.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.miit.gov.cn/jgsj/xxjsfzs/zlgh/art/2021/art_049186d493524ff6a52971dd9a9d043e.html",
@@ -5199,16 +5271,70 @@
       "reviewed_at": "2026-08-24"
     },
     {
-      "url": "https://www.miit.gov.cn/jgsw/wjs/art/2020/art_088de62b5f3c11ea959f0130f4f5a404.html",
-      "publisher": "www.miit.gov.cn",
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_7ecee3ca8eaa489685c7162a18a92fef.html",
+      "publisher": "工业和信息化部",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
       "review_status": "screened_independent_external",
-      "review_basis": "exact_url_and_publisher_identity_screen",
-      "reviewed_at": "2026-08-24"
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
     },
     {
-      "url": "https://www.miit.gov.cn/zwgk/zcfg/wjfb/tz/art/2022/art_0a8f8f8f8f8f.html",
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_a8dab695db3244a0b48a832e0c3fd906.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_be42334d0a2548398327143b347f6d06.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_dcd9decf2ded4937a402ac49bc07fa5d.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_e38fe37431bc40e8a6bad0c75d06b45b.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2026/art_f77c0fabc2f34461b8ce96892998419d.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Software industry operating release, section 2. Separate product and industrial software revenue growth.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsj/zbys/gzdt/art/2022/art_5ee96b8941bf4b4aa7476f724250bdea.html",
+      "publisher": "工业和信息化部",
+      "publisher_domain": "www.miit.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "2022 joint announcement 5. Context only, no vendor attribution.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "url": "https://www.miit.gov.cn/jgsw/wjs/art/2020/art_088de62b5f3c11ea959f0130f4f5a404.html",
       "publisher": "www.miit.gov.cn",
       "publisher_domain": "www.miit.gov.cn",
       "publisher_ownership": "external",
@@ -5224,6 +5350,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://www.mof.gov.cn/gp/xxgkml/jjjss/201612/t20161208_2512227.htm",
+      "publisher": "财政部",
+      "publisher_domain": "www.mof.gov.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Original joint plan, part on the national standards system.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://www.mogulinker.com/iem.html",
@@ -6687,15 +6822,6 @@
       "reviewed_at": "2026-08-24"
     },
     {
-      "url": "https://www.yonyou.com/success/show?id=1000001",
-      "publisher": "www.yonyou.com",
-      "publisher_domain": "www.yonyou.com",
-      "publisher_ownership": "external",
-      "review_status": "screened_independent_external",
-      "review_basis": "exact_url_and_publisher_identity_screen",
-      "reviewed_at": "2026-08-24"
-    },
-    {
       "url": "https://www.yzw.cn/",
       "publisher": "www.yzw.cn",
       "publisher_domain": "www.yzw.cn",
@@ -6741,6 +6867,15 @@
       "reviewed_at": "2026-08-24"
     },
     {
+      "url": "https://www.zwsoft.cn/news/291-16317.html",
+      "publisher": "中望软件",
+      "publisher_domain": "www.zwsoft.cn",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Dated vendor article or release notes for the specified capability.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "url": "https://www.zwsoft.cn/product/zw3d",
       "publisher": "www.zwsoft.cn",
       "publisher_domain": "www.zwsoft.cn",
@@ -6775,6 +6910,15 @@
       "review_status": "screened_independent_external",
       "review_basis": "exact_url_and_publisher_identity_screen",
       "reviewed_at": "2026-08-24"
+    },
+    {
+      "url": "https://yonyou.com/news/6198",
+      "publisher": "用友",
+      "publisher_domain": "yonyou.com",
+      "publisher_ownership": "external",
+      "review_status": "screened_independent_external",
+      "review_basis": "Vendor publication on Wanhua recruitment. Supports recruiting cooperation only.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "url": "https://zfcj.gz.gov.cn/attachment/7/7943/7943479/10589336.pdf",
