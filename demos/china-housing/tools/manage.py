@@ -49,6 +49,7 @@ ENR_PATH = ROOT / "assets" / "data" / "enriched.js"
 HAZ_PATH = ROOT / "assets" / "data" / "hazards.js"
 POLICY_PATH = ROOT / "assets" / "data" / "policy.js"
 OFFERS_PATH = ROOT / "assets" / "data" / "offers.js"
+DATED_OFFERS_PATH = ROOT / "data" / "dated-offers.csv"
 FIELD_PATH = ROOT / "assets" / "data" / "field.js"
 FIELD_HI_PATH = ROOT / "assets" / "data" / "field_hi.js"
 FIELD_HI_DIR = ROOT / "assets" / "data"
@@ -110,6 +111,10 @@ def coerce_row(d: dict) -> dict:
         if not v:
             raise ValueError(f"missing required field {f!r} in row {d!r}")
         out[f] = v
+    if (out["prov"].startswith(("澳门", "澳門"))
+            or out["prov"].casefold() in {"macao", "macau", "mop"}
+            or str(d.get("currency", "")).strip().upper() == "MOP"):
+        raise ValueError("Macau (MOP) requires a supported exchange rate before import")
     out["dist"] = str(d.get("dist", "") or "").strip()
     out["priceWan"] = float(d["priceWan"])
     out["area"] = float(d["area"])
@@ -273,9 +278,24 @@ OFFERS_HEADER = '''/**
  * stays the canonical/representative offer; these show in the detail modal. Every
  * offer carries sourceUrl (cite-or-omit). unitPrice is derived (priceWan*1e4/area).
  *   window.HOUSING_OFFERS = {"<listing_id>": [{area, priceWan, unitPrice, rent,
- *     layout, orientation, floorNote, updated, sourceUrl, note, published?, checked?}, …]}
+ *     layout, orientation, floorNote, updated, sourceUrl, note, published?, checked?, evidence?}, …]}
  */
 '''
+
+
+def render_dated_offers(offers: dict) -> str:
+    """Flat public evidence ledger without agent notes or contact details."""
+    import io
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(("listing_id", "published", "area", "priceWan", "source_url", "checked", "evidence"))
+    for lid, group in sorted(offers.items(), key=lambda pair: int(pair[0])):
+        for record in sorted(group, key=lambda o: (o.get("published", ""), o["sourceUrl"])):
+            if not record.get("published"):
+                continue
+            writer.writerow((lid, record["published"], record["area"], record["priceWan"],
+                             record["sourceUrl"], record["checked"], record["evidence"]))
+    return out.getvalue()
 
 
 def render_offers(d: dict) -> str:
@@ -385,12 +405,17 @@ TIER1_MAX_PRICE_WAN = 20   # 万元
 TIER1_MAX_UNIT_YUAN = 5000  # 元/㎡
 
 
-def is_default_hidden(row: dict) -> bool:
+def tier1_prices(row: dict) -> tuple[float, float]:
     # Match the static CNY view, using the bundled rates from assets/js/i18n.js.
     rate = {"California": 6.67, "香港": 6.67 / 7.82,
             "台湾": 6.67 / 31, "澳洲": 6.67 / 1.45}.get(row["prov"], 1)
-    cny_wan = row["priceWan"] * rate
-    return cny_wan > TIER1_MAX_PRICE_WAN or cny_wan * 10000 / row["area"] > TIER1_MAX_UNIT_YUAN
+    yuan = row["priceWan"] * 10000 * rate
+    return yuan / 10000, yuan / row["area"]
+
+
+def is_default_hidden(row: dict) -> bool:
+    cny_wan, unit = tier1_prices(row)
+    return cny_wan > TIER1_MAX_PRICE_WAN or unit > TIER1_MAX_UNIT_YUAN
 
 
 def sync_html(rows: list[dict]) -> list[str]:
@@ -556,6 +581,7 @@ def cmd_build(args):
     # emit multiple price offers per listing (一楼盘多价格; cite-or-omit provenance)
     offers = enrich.emit_offers(con)
     OFFERS_PATH.write_text(render_offers(offers), encoding="utf-8")
+    DATED_OFFERS_PATH.write_text(render_dated_offers(offers), encoding="utf-8")
     print(f"✓ offers: {sum(len(v) for v in offers.values())} price point(s) across "
           f"{len(offers)} listing(s) → {OFFERS_PATH.relative_to(ROOT)}")
     # emit gridded climate/elevation fields — coarse (1°) + fine (0.25° zoom LOD)
@@ -604,10 +630,10 @@ def cmd_tier1_check(args):
     print(f"default visible: {len(visible)} / {len(rows)}")
     print(f"filtered (>{TIER1_MAX_PRICE_WAN}万 or >{TIER1_MAX_UNIT_YUAN}元/㎡): {len(hidden)}")
     for r in sorted(hidden, key=lambda x: x["id"]):
-        unit = r["priceWan"] * 10000 / r["area"]
+        cny_wan, unit = tier1_prices(r)
         why = []
-        if r["priceWan"] > TIER1_MAX_PRICE_WAN:
-            why.append(f"总价{_numfmt(r['priceWan'])}万")
+        if cny_wan > TIER1_MAX_PRICE_WAN:
+            why.append(f"总价{_numfmt(cny_wan)}万元人民币")
         if unit > TIER1_MAX_UNIT_YUAN:
             why.append(f"单价{unit:.0f}元/㎡")
         print(f"  #{r['id']} {r['loc']} ({', '.join(why)})")

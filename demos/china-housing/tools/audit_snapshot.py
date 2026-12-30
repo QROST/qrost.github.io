@@ -93,7 +93,7 @@ def audit(db):
     lo, hi = min(r["updated"] for r in visible), max(r["updated"] for r in visible)
     require(f"{lo} ~ {hi}" in manage.HTML_PATH.read_text(encoding="utf-8"), "Hero date range")
     withheld = {r[0] for r in db.execute("SELECT listing_id FROM withheld_rents")}
-    require(withheld == {335, 336, 344, 345, 347}, "Check the withheld-rent register")
+    require(withheld == {1, 2, 24, 29, 57, 214, 221, 258, 270, 334, 335, 336, 344, 345, 347, 349, 354, 359}, "Check the withheld-rent register")
     require({r["id"] for r in rows if not r["rent"]} == withheld | {397}, "Check missing rents")
     require(all(indexed[i]["updated"] == "2024-06" for i in (322, 323, 324)), "Report month")
     require(db.execute("SELECT xiaochanquan FROM listings WHERE id=322").fetchone()[0],
@@ -103,7 +103,13 @@ def audit(db):
 
     offers = enrich.emit_offers(db)
     same(manage.OFFERS_PATH, manage.render_offers(offers))
+    same(manage.DATED_OFFERS_PATH, manage.render_dated_offers(offers))
+    reviewed = {int(k): v["priceReview"] for k, v in enriched.items() if "priceReview" in v}
+    require(set(reviewed) == withheld | {403, 404}, "Review coverage changed")
+    for k, review in reviewed.items():
+        require(web_link(review["url"]) and review["zh"] and review["en"], f"Missing source for {k}")
     dated, seen = [], set()
+    evidence = {"page": 0, "index": 0}
     for key, records in offers.items():
         require(int(key) in indexed, f"Unmatched offer {key}")
         for o in records:
@@ -117,9 +123,13 @@ def audit(db):
                 require(day <= checked <= REVIEWED, f"Publication date or review date for {key}")
                 require(url not in seen, f"Duplicate individual quote {url}")
                 seen.add(url)
+                evidence[o['evidence']] += 1
                 dated.append((key, day))
+            else:
+                require(not o.get("evidence"), "Undated record cannot be a checked offer")
+    require(evidence == {"page": 234, "index": 186}, "Evidence coverage changed")
     total = sum(map(len, offers.values()))
-    require((total, len(offers), len(dated), len({k for k, _ in dated})) == (113, 31, 65, 25),
+    require((total, len(offers), len(dated), len({k for k, _ in dated})) == (468, 195, 420, 193),
             "Quote coverage changed")
     print(f"{total} supplemental asks • {len(dated)} dated, {total - len(dated)} archived • "
           f"latest post {max(d for _, d in dated)}")

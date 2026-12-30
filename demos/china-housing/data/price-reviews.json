@@ -1,0 +1,122 @@
+{
+  "1": {
+    "category": "rent",
+    "zh": "原记录换算的年租售比超过 20%，未能把售价、月租和面积对应到同一套房。",
+    "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "2": {
+    "category": "rent",
+    "zh": "原记录换算的年租售比超过 20%，未能把售价、月租和面积对应到同一套房。",
+    "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "24": {
+    "category": "rent",
+    "zh": "原记录换算的年租售比超过 20%，未能把售价、月租和面积对应到同一套房。",
+    "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "29": {
+    "category": "rent",
+    "zh": "原记录换算的年租售比超过 20%，未能把售价、月租和面积对应到同一套房。",
+    "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "57": {
+    "category": "rent",
+    "zh": "原记录换算的年租售比超过 20%，未能把售价、月租和面积对应到同一套房。",
+    "en": "The archived rent implies an annual rent-to-price ratio above 20%. The rent, price and area could not be matched to one home.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "214": {
+    "category": "area",
+    "zh": "原表面积与早期导入的 60 ㎡ 默认值相同。实际面积与月租均待核，单价按旧面积估算。",
+    "en": "The 60 m² area matches an old import default. Area and rent remain unverified. Unit price uses the recorded area.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "221": {
+    "category": "area",
+    "zh": "原表面积与早期导入的 60 ㎡ 默认值相同。实际面积与月租均待核，单价按旧面积估算。",
+    "en": "The 60 m² area matches an old import default. Area and rent remain unverified. Unit price uses the recorded area.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "258": {
+    "category": "area",
+    "zh": "原表面积与早期导入的 60 ㎡ 默认值相同。实际面积与月租均待核，单价按旧面积估算。",
+    "en": "The 60 m² area matches an old import default. Area and rent remain unverified. Unit price uses the recorded area.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "270": {
+    "category": "area",
+    "zh": "原表面积与早期导入的 60 ㎡ 默认值相同。实际面积与月租均待核，单价按旧面积估算。",
+    "en": "The 60 m² area matches an old import default. Area and rent remain unverified. Unit price uses the recorded area.",
+    "url": "https://github.com/QROST/qrost.github.io/blob/master/demos/china-housing/docs/specs/RENT-CHECK-2026-12.md"
+  },
+  "334": {
+    "category": "presale",
+    "zh": "瑞安房地产 2026 年中报预计，翠湖天地六和自 2027 年第四季度起交付。",
+    "en": "Shui On Land’s 2026 interim results put the start of Lakeville VI handovers in Q4 2027.",
+    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700243_c.pdf#page=7"
+  },
+  "335": {
+    "category": "presale",
+    "zh": "各批次和房型的预计交付时间不同。原表没有标出批次。",
+    "en": "Expected handover varies by phase and property type. This record identifies no phase.",
+    "url": "https://www.fang.com/xinfang/sh-1210202116/"
+  },
+  "336": {
+    "category": "presale",
+    "zh": "高福云境的年份为预售期预计时间，尚无这套住宅的交付依据。",
+    "en": "The year is a presale estimate. Handover of this unit is unconfirmed.",
+    "url": "https://www.fang.com/xinfang/sh-1210202008/"
+  },
+  "344": {
+    "category": "presale",
+    "zh": "信悦湾一期住宅预计 2029 年 6 月交付。原表 2027 年为建设预估，实际批次待核。",
+    "en": "Phase 1 handover is expected in June 2029. The 2027 date is an earlier construction estimate. The unit’s phase is unknown.",
+    "url": "https://m.fang.com/xf/sz/2810211960/housedetail.html"
+  },
+  "345": {
+    "category": "presale",
+    "zh": "平台预计 2028 年 12 月交付。项目分期，原记录未确认住宅或商务公寓。",
+    "en": "The platform estimates December 2028 for handover. The phase and residential or commercial use remain uncertain.",
+    "url": "https://m.fang.com/xf/sz/2810210248/housedetail.html"
+  },
+  "347": {
+    "category": "ask",
+    "zh": "社区销售资料中有相近的总价和面积，原月租没有独立租约支持。",
+    "en": "An advertised sale in the development has similar figures. The recorded rent could not be corroborated.",
+    "url": "https://www.sinyi.com.tw/communitylist/communityinfo/0006800"
+  },
+  "349": {
+    "category": "rent",
+    "zh": "旧月租与按初期总价、年率 1% 的估算值相同，缺少对应租约。",
+    "en": "The recorded rent matches a 1% annual assumption on the earlier price. No corresponding lease was found.",
+    "url": "https://market.591.com.tw/35838"
+  },
+  "354": {
+    "category": "rent",
+    "zh": "能查到的租赁实价面积不同，无法证实原月租对应这条出售记录。",
+    "en": "The registered leases found have different areas. They cannot confirm the monthly rent for this sale record.",
+    "url": "https://rent.591.com.tw/market/realprice?community_id=34248&region_id=15&section_id=210&title=%E9%BE%8D%E9%A8%B0%E9%A0%98%E8%A2%96%E7%89%B9%E5%8D%80"
+  },
+  "359": {
+    "category": "resale",
+    "zh": "与 2025 年 4 月 9 日高层全层的登记成交总价、面积吻合，仍缺唯一交易标识。相同金额的月租公告来自 2012 年的花园复式。",
+    "en": "The amount and area match a whole-floor sale recorded on 9 April 2025. A unique match is unconfirmed. The matching rent announcement concerns a garden duplex in 2012.",
+    "url": "https://hk.centanet.com/estate/en/Opus-Hong-Kong/2-SYPPWWPHWK"
+  },
+  "403": {
+    "category": "regional",
+    "zh": "原记录月租接近 4006 邮区两卧公寓的区域中位数，缺少对应租约和卧室数，只作区域参考。",
+    "en": "The monthly amount is close to the two-bedroom unit median for postcode 4006. No bedroom count or lease was found for this sample.",
+    "url": "https://www.rta.qld.gov.au/forms-resources/rta-data-releases/median-rents-quarterly-data"
+  },
+  "404": {
+    "category": "regional",
+    "zh": "原记录月租接近 4006 邮区两卧公寓的区域中位数，缺少对应租约和卧室数，只作区域参考。",
+    "en": "The monthly amount is close to the two-bedroom unit median for postcode 4006. No bedroom count or lease was found for this sample.",
+    "url": "https://www.rta.qld.gov.au/forms-resources/rta-data-releases/median-rents-quarterly-data"
+  }
+}

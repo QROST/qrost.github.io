@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 test('NBS resale and new-home series keep city, period, area and sources independent', async ({ page }) => {
   await offline(page);
   await page.goto('/demos/china-housing/#nbs-index');

@@ -397,8 +397,10 @@
       d.unitPrice = priceYuan / d.area;
       d.rentCny = rentCny;
       d.rentYear = rentYear;
-      d.yieldPct = rentYear != null && d.id !== 284 ? (rentYear / priceYuan) * 100 : null;
-      d.payback = rentYear != null && d.id !== 284 ? priceYuan / rentYear : null;
+      // Rent-derived estimates and postal-area medians cannot be paired as individual homes.
+      const comparableRent = rentYear > 0 && ![284, 356, 403, 404].includes(d.id);
+      d.yieldPct = comparableRent ? (rentYear / priceYuan) * 100 : null;
+      d.payback = comparableRent ? priceYuan / rentYear : null;
     });
   }
   rebuildPriceFields();
@@ -556,11 +558,6 @@
   }
 
   // ---- money metrics over existing data ------------------------------------
-  // 70-year land-use estimate anchored on built year (出让时间通常更早 — labeled 估算).
-  function leaseLeftOf(d) {
-    if (d.builtYear == null) return null;
-    return Math.max(0, d.builtYear + 70 - NOW_YEAR);
-  }
   // unit-price standing within the ±7-year built cohort of visible listings.
   function cohortCheaperPct(d) {
     if (d.builtYear == null) return null;
@@ -2049,14 +2046,28 @@
     323: 'https://news.qq.com/rain/a/20240609A03AY400',
     324: 'https://news.qq.com/rain/a/20240609A03AY400',
   };
-  const estimatedArea = new Set([175, 184, 210, 223, 261, 271, 309]);
-  const presaleRecords = new Set([335, 336, 344, 345]);
+  const estimatedArea = new Set([175, 184, 210, 214, 221, 223, 258, 261, 270, 271, 309]);
+  const presaleRecords = new Set([334, 335, 336, 344, 345]);
   const offersFor = d => (window.HOUSING_OFFERS || {})[d.id] || [];
-  const directOffers = d => offersFor(d).filter(o => o.checked && o.published)
+  const datedOffers = d => offersFor(d).filter(o => o.checked && o.published)
     .sort((a, b) => b.published.localeCompare(a.published));
+  function quoteSource(o, en = isEn()) {
+    if (o.evidence === 'page') return en ? 'Original page' : '原页';
+    if (o.evidence === 'index') return en ? 'Public index' : '公开索引';
+    return en ? 'Archive' : '归档';
+  }
+  const reviewLabels = {
+    rent: ['租金待核', 'Rent unverified'], area: ['面积待核', 'Size unverified'],
+    presale: ['预售资料', 'Presale'], regional: ['邮区对照', 'Postal area'],
+    ask: ['同盘挂牌', 'Comparable ask'], resale: ['历史成交线索', 'Past sale record'],
+  };
   function priceEvidence(d, en = isEn()) {
+    const review = d.enr?.priceReview;
+    if (review && reviewLabels[review.category]) {
+      return { name: reviewLabels[review.category][en ? 1 : 0], reason: review[en ? 'en' : 'zh'], url: review.url };
+    }
     const label = (zh, english) => en ? english : zh;
-    const offers = offersFor(d);
+    const offers = [...datedOffers(d), ...offersFor(d).filter(o => !o.checked)];
     const matching = offers.find(o => o.area === d.area && o.priceWan === d.priceWan);
     let name = label('历史样本', 'Archive');
     let reason = label('暂缺单套报价原文。', 'No individual asking-price source is on file.');
@@ -2083,7 +2094,8 @@
       name = label('面积估算', 'Est. size');
       reason = label('面积来自约数、户型参照或单价反推，单价仅供比较。', 'The floor area is approximate or inferred. Treat the unit price accordingly.');
     } else if (matching) {
-      name = matching.checked ? label('同价同面积', 'Price and area match') : label('附历史出处', 'Archive link');
+      name = matching.evidence === 'index' ? label('索引同价同面积', 'Index match')
+        : matching.checked ? label('同价同面积', 'Price and area match') : label('附历史出处', 'Archive link');
       url = matching.sourceUrl;
       reason = matching.checked
         ? label('来源中有相同总价、面积的报价，未确认同一房号。', 'A dated asking price matches this area and price. Unit identity is unconfirmed.')
@@ -2100,9 +2112,9 @@
     const origin = url
       ? `<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${t('polSource')} ↗</a>`
       : '';
-    const listing = directOffers(d)[0];
+    const listing = datedOffers(d)[0];
     const summary = listing && sourceURL(listing.sourceUrl)
-      ? `<a href="${escapeText(sourceURL(listing.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label('同项目挂牌', 'Comparable ask')} · ${escapeText(listing.published)} · ${fmtArea(listing.area)} · ${fmtWan(listing.priceWan, d.prov)} ↗</a>`
+      ? `<a href="${escapeText(sourceURL(listing.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label('同项目挂牌', 'Comparable ask')} · ${quoteSource(listing)} · ${escapeText(listing.published)} · ${fmtArea(listing.area)} · ${fmtWan(listing.priceWan, d.prov)} ↗</a>`
       : '';
     const rent = d.rent == null
       ? label('月租缺失或未经证实，未计租售比。', 'Monthly rent is missing or unverified. No ratio shown.')
@@ -2110,7 +2122,7 @@
     const fx = I18N().getFxInfo?.(d.prov);
     const fxText = fx && fx.currency !== 'CNY'
       ? `<span>${fx.currency} ${(d.priceWan * 10000).toLocaleString('en-US')} · 1 ${fx.currency} ≈ ${fx.rate.toFixed(4)} CNY · ${escapeText(fx.date || '—')} · ${escapeText(fx.source)}</span>` : '';
-    box.innerHTML = `<p><b>${escapeText(d.updated)} · ${basis.name}</b> ${origin} ${basis.reason} ${rent}</p>${summary}${fxText}`;
+    box.innerHTML = `<p><b>${escapeText(d.updated)} · ${basis.name}</b> ${origin} ${escapeText(basis.reason)} ${rent}</p>${summary}${fxText}`;
   }
 
   function listingNameControl(d, layout = '') {
@@ -2169,8 +2181,8 @@
     { key: 'seismic', label: '地震带', group: 'risk', get: (d) => SEISMIC_ORD[d.seismic] || 0, cell: (d) => bandCell(d.seismic, 'seismic') },
     { key: 'typhoon', label: '台风', group: 'risk', get: (d) => TYPH_ORD[d.typhoon] || 0, cell: (d) => bandCell(d.typhoon, 'typhoon') },
     { key: 'hazard', label: '当地灾种·常见度', group: 'risk', get: (d) => d.hazard ? d.hazard.hazards[0].freq * 10 + d.hazard.hazards.length : 0, cell: (d) => hazardCell(d) },
-    { key: 'yieldPct', label: '毛回报', group: 'invest', num: true, get: (d) => d.yieldPct, cell: (d) => yieldCell(d) },
-    { key: 'payback', label: '回本年', group: 'invest', num: true, get: (d) => d.payback, cell: (d) => fmtYrs(d.payback) },
+    { key: 'yieldPct', label: '年租售比', group: 'invest', num: true, get: (d) => d.yieldPct, cell: (d) => yieldCell(d) },
+    { key: 'payback', label: '售价÷年租', group: 'invest', num: true, get: (d) => d.payback, cell: (d) => fmtYrs(d.payback) },
   ];
   // Threshold-transparent quick filters (AND-combined). Each label carries its
   // literal threshold so the filter is reproducible from the published data —
@@ -2178,7 +2190,7 @@
   // when that chip is on) except lowHazard, where no hazard data = no known
   // annual hazard.
   const FILTERS = {
-    hasSource: { labelKey: 'fcSource', pass: d => !!reportedAsks[d.id] || directOffers(d).length > 0 },
+    hasSource: { labelKey: 'fcSource', pass: d => !!reportedAsks[d.id] || datedOffers(d).some(o => o.evidence === 'page') },
     budget30: { labelKey: 'fcBudget30', pass: (d) => d.priceYuan <= 300000 },
     unit5000: { labelKey: 'fcUnit5000', pass: (d) => d.unitPrice != null && d.unitPrice <= 5000 },
     age20: { labelKey: 'fcAge20', pass: (d) => d.builtYear != null && (new Date().getFullYear() - d.builtYear) <= 20 },
@@ -2543,18 +2555,21 @@
       ['敏感地点(km)', (d) => d.sensitiveKm],
       ['地震带(省级)', (d) => d.seismic], ['台风暴露', (d) => d.typhoon],
       ['主要灾害(频率)', (d) => d.hazard ? d.hazard.hazards.map((h) => `${h.type}(${h.freqLabel})`).join('、') : ''],
-      ['毛回报(%)', (d) => d.yieldPct == null ? '' : d.yieldPct.toFixed(1)], ['回本(年)', (d) => d.payback == null ? '' : d.payback.toFixed(1)],
+      ['年租售比(%)', (d) => d.yieldPct == null ? '' : d.yieldPct.toFixed(1)], ['售价÷年租(年)', (d) => d.payback == null ? '' : d.payback.toFixed(1)],
       ['主样本记录月', (d) => d.updated],
       ['价格口径', d => priceEvidence(d, false).name],
       ['价格说明', d => priceEvidence(d, false).reason],
       ['价格出处', d => priceEvidence(d, false).url],
       ['定位精度', d => d.enr?.geoLabel || ''],
-      ['带日期补充报价数', d => directOffers(d).length],
-      ['最新补充报价发布日期', d => directOffers(d)[0]?.published || ''],
-      ['最新补充报价原文', d => directOffers(d)[0]?.sourceUrl || ''],
-      ['最新补充报价总价(万原币)', d => directOffers(d)[0]?.priceWan ?? ''],
-      ['最新补充报价面积(㎡)', d => directOffers(d)[0]?.area ?? ''],
-      ['最新补充报价核查日', d => directOffers(d)[0]?.checked || ''],
+      ['带日期补充报价数', d => datedOffers(d).length],
+      ['最新补充报价发布日期', d => datedOffers(d)[0]?.published || ''],
+      ['原页核查数', d => datedOffers(d).filter(o => o.evidence === 'page').length],
+      ['公开索引核查数', d => datedOffers(d).filter(o => o.evidence === 'index').length],
+      ['最新补充报价证据', d => datedOffers(d)[0] ? quoteSource(datedOffers(d)[0], false) : ''],
+      ['最新补充报价链接', d => datedOffers(d)[0]?.sourceUrl || ''],
+      ['最新补充报价总价(万原币)', d => datedOffers(d)[0]?.priceWan ?? ''],
+      ['最新补充报价面积(㎡)', d => datedOffers(d)[0]?.area ?? ''],
+      ['最新补充报价核查日', d => datedOffers(d)[0]?.checked || ''],
     ];
     const esc = (s) => { const v = s == null ? '' : String(s); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
     const lines = [cols.map((c) => c[0]).join(',')];
@@ -2984,11 +2999,15 @@
     renderProvenance(d);
     const box = document.getElementById('lm-offers');
     if (!box) return;
-    const offers = [...directOffers(d), ...offersFor(d).filter(o => !o.checked || !o.published)];
+    const offers = [...datedOffers(d), ...offersFor(d).filter(o => !o.checked || !o.published)];
     if (!offers.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
     const tc = tcx();
     const rows = offers.map((o) => {
-      const info = offerDescription(o);
+      const info = [quoteSource(o), offerDescription(o)].filter(Boolean).join(' · ');
+      const checked = o.checked ? `<br><small>${isEn() ? 'Checked' : '核查'} ${escapeText(o.checked)}</small>` : '';
+      // The snapshot's unitPrice is rounded in local currency. Use the same FX
+      // snapshot as the listing and round only after choosing display units.
+      const unitCny = o.area > 0 && o.priceWan > 0 ? cnyYuanOf(o.priceWan, d.prov) / o.area : null;
       const url = sourceURL(o.sourceUrl);
       const date = escapeText(o.published || o.updated);
       const src = url
@@ -2997,9 +3016,9 @@
       return `<tr class="border-t border-slate-100 dark:border-slate-700/60">`
         + `<td class="py-1 pr-3 ${tc.strong} whitespace-nowrap font-medium">${fmtWan(o.priceWan, d.prov)}</td>`
         + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtArea(o.area)}</td>`
-        + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtUnit(o.unitPrice)}</td>`
+        + `<td class="py-1 pr-3 ${tc.body} whitespace-nowrap">${fmtUnit(unitCny)}</td>`
         + `<td class="py-1 pr-3 ${tc.muted}">${escapeText(info) || '—'}</td>`
-        + `<td class="py-1 ${tc.muted} whitespace-nowrap text-right">${src}</td></tr>`;
+        + `<td class="py-1 ${tc.muted} whitespace-nowrap text-right">${src}${checked}</td></tr>`;
     }).join('');
     box.classList.remove('hidden');
     box.innerHTML = `<details class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">`
@@ -3223,8 +3242,10 @@
     const money = [`${t('lmUnit')} ${fmtUnit(d.unitPrice)}`];
     const pct = cohortCheaperPct(d);
     if (pct != null) money.push(t('lmCohort', { p: pct }));
-    const lease = leaseLeftOf(d);
-    if (lease != null) money.push(t('lmLease', { n: lease }) + (d.builtYearApprox ? t('lmLeaseApprox') : ''));
+    const age = builtAgeOf(d);
+    if (age != null && age >= 0) {
+      money.push(t('col_builtAge') + ' ' + (d.builtYearApprox ? t('builtApprox') : '') + fmtBuiltAgeLabel(age));
+    }
     rows.push(`<div class="${tc.muted} text-xs">${money.join(' · ')}</div>`);
     // environment line: PM2.5 (1km satellite bake) + extended daily-climate counts
     const eo = d.enr || {};
@@ -3753,10 +3774,14 @@
     if (note) note.innerHTML = `${escapeText(months[0])} – ${escapeText(months.at(-1))} · ${t('heroDisclaimer')}`;
     const dates = document.getElementById('source-rollup');
     if (dates) {
-      const asks = sc.flatMap(d => directOffers(d));
+      const asks = sc.flatMap(d => datedOffers(d));
       const latest = asks.map(o => o.published).sort().at(-1);
       const prefix = isEn() ? 'Dated comparable asks' : '附发布日期的补充报价';
-      dates.textContent = latest ? `${prefix} · ${asks.length} · ${isEn() ? 'through' : '最新'} ${latest}` : '';
+      const direct = asks.filter(o => o.evidence === 'page').length;
+      const counts = isEn() ? `${direct} original pages · ${asks.length - direct} indexed`
+        : `原页 ${direct} · 公开索引 ${asks.length - direct}`;
+      dates.innerHTML = latest ? `${prefix} · ${asks.length} · ${isEn() ? 'through' : '最新'} ${escapeText(latest)} · ${counts}`
+        + ` · <a class="policy-source" href="data/dated-offers.csv" download>${isEn() ? 'All dated asks (CSV)' : '全部有日期报价 CSV'} ↓</a>` : '';
     }
   }
 
@@ -3814,14 +3839,29 @@
     safeRun('refreshPolicySection', refreshPolicySection);
   }
 
+  let rateUpdate = null;
+  function refreshExchangeRate() {
+    if (!I18N().fetchExchangeRate) return;
+    if (rateUpdate) return rateUpdate;
+    // Live, cached and bundled rates all finish here. Reprice before painting
+    // any view, including an open listing or comparison drawer.
+    rateUpdate = I18N().fetchExchangeRate().then(() => {
+      rebuildPriceFields();
+      tableDomains = null;
+      safeRun('syncHeroCounts', syncHeroCounts);
+      safeRun('updateProvFilter', updateProvFilter);
+      applyThemeToCharts();
+    }).finally(() => { rateUpdate = null; });
+    return rateUpdate;
+  }
+
   function wireLangToggle() {
     const btn = document.getElementById('lang-toggle');
     if (!btn || !I18N().toggleLang) return;
-    I18N().onLangChange(() => { applyLangToUI(); });
     btn.addEventListener('click', () => {
-      const toEn = !isEn();
       I18N().toggleLang();
-      if (toEn) I18N().fetchExchangeRate().then(() => applyThemeToCharts());
+      applyLangToUI();
+      if (isEn()) refreshExchangeRate();
     });
   }
 
@@ -3849,9 +3889,7 @@
     chartBase();
     if (I18N().applyStaticI18n) I18N().applyStaticI18n();
     if (I18N().fetchPageBuiltAt) I18N().fetchPageBuiltAt();
-    if (I18N().fetchExchangeRate) {
-      I18N().fetchExchangeRate().then(() => { rebuildPriceFields(); refreshViews(); });
-    }
+    refreshExchangeRate();
     safeRun('syncHeroCounts', syncHeroCounts);
     // table + interaction wiring first — must survive chart/map failures
     safeRun('wireTable', wireTable);

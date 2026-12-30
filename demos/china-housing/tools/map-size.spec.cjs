@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 async function points(page) {
   return page.locator('#china-map').evaluate(node => {
     const chart = window.echarts && window.echarts.getInstanceByDom(node);

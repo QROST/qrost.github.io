@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 // Deterministic tiles keep this a layout test. Real Leaflet CSS/JS and the
 // production integrity attributes still pass through the browser unchanged.
 const tile = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#d4e4d4"/><path d="M0 0H256V256H0Z M0 128H256 M128 0V256" fill="none" stroke="#809880"/></svg>';

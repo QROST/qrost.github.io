@@ -167,7 +167,7 @@ setTimeout(() => {
     const [head, ...rows] = parseCSV(exportedCsv);
     const rentCol = head.indexOf('月租(人民币 CNY/月)');
     const priceCol = head.indexOf('总价(万元人民币 CNY)');
-    const yieldCol = head.indexOf('毛回报(%)');
+    const yieldCol = head.indexOf('年租售比(%)');
     const byId = Object.fromEntries(rows.map(row => [row[0], row]));
     T('CSV explicitly labels every money column in CNY', rentCol >= 0 && priceCol >= 0 && head.includes('单价(人民币 CNY/㎡)'));
     T('CSV exports all visible listings', rows.length === w.HOUSING_LISTINGS.length);
@@ -191,11 +191,16 @@ setTimeout(() => {
         if (!(raw.rent > 0)) return row[rentCol] === '';
         const expected = raw.rent * (factors[raw.prov] || 1);
         // Rent-derived price already assumes a yield. Don't export it as an observation.
-        if (raw.id === 284) return Math.abs(+row[rentCol] - expected) < 1e-8 && row[yieldCol] === '';
+        if ([284, 356, 403, 404].includes(raw.id)) return Math.abs(+row[rentCol] - expected) < 1e-8 && row[yieldCol] === '';
         return Math.abs(+row[rentCol] - expected) < 1e-8
           && Math.abs(+row[yieldCol] - (+row[rentCol] * 12 / (+row[priceCol] * 10000) * 100)) <= 0.051;
       }));
     }
+    T('CSV hides ratios on unmatched and rent-derived estimates', [1, 2, 24, 284, 334, 356, 403, 404].every(id =>
+      byId[id][yieldCol] === '' && byId[id][head.indexOf('售价÷年租(年)')] === ''));
+    T('CSV separates original and index-only prices', byId[4][head.indexOf('最新补充报价证据')] === '公开索引'
+      && byId[379][head.indexOf('最新补充报价证据')] === '原页'
+      && rows.reduce((n, row) => n + Number(row[head.indexOf('带日期补充报价数')]), 0) === 420);
     const zhCsv = exportedCsv;
     w.__setLang('en');
     ids['csv-export'].fire('click');

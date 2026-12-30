@@ -56,6 +56,7 @@ GATES = (
     Gate("china-housing", "map and CSV smoke", ("node", "demos/china-housing/tools/_smoke.js")),
     Gate("china-housing", "touch map and CSV smoke", ("env", "QROST_SMOKE_COARSE=1", "node", "demos/china-housing/tools/_smoke.js")),
     Gate("china-housing", "per-currency FX provenance", ("node", "demos/china-housing/tools/test_fx_metadata.js")),
+    Gate("china-housing", "refresh derived values on FX change", ("node", "demos/china-housing/tools/test_fx_reprice.js")),
     Gate("pharm-companies", "manifest/cache/data check", (sys.executable, "demos/pharm-companies/tools/build.py", "--check")),
     Gate("pharm-companies", "atomic lazy product loader", ("node", "demos/pharm-companies/tools/test_data_loader.js")),
     Gate("pharm-companies", "lazy UI contract", ("node", "demos/pharm-companies/tools/test_lazy_ui_contract.js")),

@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { offline } = require('../../../tools/browser/offline.cjs');
 
+test.use({ locale: 'zh-CN' });
+
 // Verify the user-visible calculations and evidence. The independent SQLite
 // checks in audit_snapshot.py cover the complete archive, including the CSV.
 test('housing evidence keeps historical prices separate from dated quotes and estimates', async ({ page }, testInfo) => {
@@ -16,10 +18,11 @@ test('housing evidence keeps historical prices separate from dated quotes and es
   await expect(page.locator('#hero-count')).toHaveText('249 / 392 套');
   await expect(page.locator('#hero-disclaimer')).toContainText('2024-06 – 2026-06');
   await page.locator('[data-filter="hasSource"]').click();
-  await expect(page.locator('#table-count')).toContainText('12 / 249');
+  await expect(page.locator('#table-count')).toContainText('59 / 249');
   await page.locator('#tier1-toggle').check();
   await expect(page.locator('#hero-count')).toHaveText('392 / 392 套');
-  await expect(page.locator('#source-rollup')).toContainText('65 · 最新 2026-12-30');
+  await expect(page.locator('#source-rollup')).toContainText('420 · 最新 2026-12-30 · 原页 234 · 公开索引 186');
+  await expect(page.locator('#source-rollup a')).toHaveAttribute('href', 'data/dated-offers.csv');
   await pick(379);
   await expect(page.locator('#lm-sub')).toContainText('65万');
   await expect(page.locator('#lm-provenance a')).toContainText('27.6万');
@@ -28,6 +31,18 @@ test('housing evidence keeps historical prices separate from dated quotes and es
   await expect(first).toContainText('2026-12-30');
   await expect(first.locator('a')).toHaveAttribute('href', 'https://m.fang.com/esf/guilin/16_5495976.html');
   expect(await first.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await close();
+  // Index-only quotes deliberately stay out of the original-page filter.
+  await page.locator('#table-search').fill('#4');
+  await expect(page.locator('[data-listing-detail="4"]')).toHaveCount(0);
+  await page.locator('[data-filter="hasSource"]').click();
+  await pick(4);
+  await page.locator('#lm-offers summary').click();
+  await expect(page.locator('#lm-offers tbody tr').first()).toContainText('公开索引');
+  await expect(page.locator('#lm-offers tbody tr').first()).toContainText('核查 2026-12-30');
+  await close();
+  await pick(1);
+  await expect(page.locator('#lm-provenance')).toContainText('租金待核');
   await close();
   await pick(322);
   await page.locator('[data-lm-tab="policy"]').click();

@@ -266,7 +266,7 @@ def migrate(con):
       CREATE INDEX IF NOT EXISTS idx_listing_offers_lid ON listing_offers(listing_id);
     """)
     offer_cols = {r[1] for r in con.execute("PRAGMA table_info(listing_offers)")}
-    for field in ("published", "checked"):
+    for field in ("published", "checked", "evidence"):
         if field not in offer_cols:
             con.execute(f"ALTER TABLE listing_offers ADD COLUMN {field} TEXT")
     poicols = {r[1] for r in con.execute("PRAGMA table_info(poi)")}
@@ -2137,14 +2137,14 @@ def merge_offers(con, findings, log, *, dry_run=False):
         if not dry_run:
             con.execute(
                 "INSERT INTO listing_offers (listing_id, area, priceWan, rent, layout, "
-                "orientation, floor_note, updated, source_url, note, published, checked) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                "orientation, floor_note, updated, source_url, note, published, checked, evidence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (lid, round(area, 2), round(price, 2), rent,
                  (f.get("layout") or "").strip() or None,
                  (f.get("orientation") or "").strip() or None,
                  (f.get("floor_note") or "").strip() or None,
                  (f.get("updated") or "").strip() or None,
                  src, (f.get("note") or "").strip() or None,
-                 f.get("published") or None, f.get("checked") or None))
+                 f.get("published") or None, f.get("checked") or None, f.get("evidence") or None))
         rep["inserted"] += 1
     rep["listings"] = len(seen_listings)
     if not dry_run:
@@ -2159,9 +2159,11 @@ def emit_offers(con):
     try:
         rows = con.execute(
             "SELECT listing_id, area, priceWan, rent, layout, orientation, floor_note, "
-            "updated, source_url, note, published, checked FROM listing_offers").fetchall()
-    except sqlite3.OperationalError:
-        return {}   # table not migrated yet
+            "updated, source_url, note, published, checked, evidence FROM listing_offers").fetchall()
+    except sqlite3.OperationalError as exc:
+        if "no such table" in str(exc):
+            return {}
+        raise
     by_listing = {}
     for r in rows:
         area, price = r["area"], r["priceWan"]
@@ -2171,6 +2173,7 @@ def emit_offers(con):
             "layout": r["layout"], "orientation": r["orientation"],
             "floorNote": r["floor_note"], "updated": r["updated"],
             "sourceUrl": r["source_url"], "note": r["note"],
+            **({"evidence": r["evidence"]} if r["evidence"] else {}),
             **({"published": r["published"]} if r["published"] else {}),
             **({"checked": r["checked"]} if r["checked"] else {}),
         })
@@ -2501,6 +2504,7 @@ def temperature_scope(note, level):
 def emit_enriched(con):
     """Return {id: {...}} dict of all baked enrichment for build to serialize."""
     out = {}
+    reviews = json.loads((Path(__file__).resolve().parents[1] / "data/price-reviews.json").read_text(encoding="utf-8"))
     for r in con.execute("""SELECT id, prov, lat, lng, geo_level, geo_label, geo_source, elevation, daily_climate,
                                    built_year, built_year_src, built_year_approx, hazards_local,
                                    hist_temp_max, hist_temp_min, hist_temp_max_date, hist_temp_min_date,
@@ -2512,6 +2516,9 @@ def emit_enriched(con):
         e = {"lat": r["lat"], "lng": r["lng"],
              "geoLevel": r["geo_level"], "geoLabel": r["geo_label"],
              "geoSource": r["geo_source"] or "nominatim"}
+        review = reviews.get(str(r["id"]))
+        if review:
+            e["priceReview"] = review
         if r["elevation"] is not None:
             e["elevation"] = r["elevation"]
         if r["hazards_local"]:

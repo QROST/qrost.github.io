@@ -749,8 +749,8 @@
                         <li><strong class="text-slate-700 dark:text-slate-300">连续底图</strong>（等温线/降水/海拔）：在中国陆地上按 ERA5 <strong>2014–2023</strong> 采样——全国视图 <strong>1° 网格</strong>（含等值线），放大到省内懒加载 <strong>0.25°（≈25 km）</strong> 格点填色，与小区圆点气候互补；<strong
                                 class="text-slate-700 dark:text-slate-300">粗略定向用</strong>，非精细气候图。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">单价</strong> = 总价 ÷ 面积；<strong
-                                class="text-slate-700 dark:text-slate-300">毛回报</strong> = 月租×12 ÷ 总价、<strong
-                                class="text-slate-700 dark:text-slate-300">回本年限</strong> = 总价 ÷ 年租金（毛口径，作参考保留）。</li>
+                                class="text-slate-700 dark:text-slate-300">年租售比</strong> = 月租×12 ÷ 总价、<strong
+                                class="text-slate-700 dark:text-slate-300">售价÷年租</strong> = 总价 ÷ 年租金。租金与挂牌未逐套匹配，未计空置和税费。租金倒推和邮区参照不计算比值。</li>
                         <li><strong class="text-slate-700 dark:text-slate-300">美国样本（加州）</strong>：挂牌价来自 Compass / Realtor 等公开页面；<strong
                                 class="text-slate-700 dark:text-slate-300">纯租赁公寓</strong>（如 90293）无二手房成交价时，总价按 <strong
                                 class="text-slate-700 dark:text-slate-300">月租×12 ÷ 4.5% 资本化率</strong> 折算隐含资产价值。按租金推算总价的记录不计算回报率。</li>
@@ -931,21 +931,21 @@
     </footer>
 
     <!-- data + libs + app (load order matters) -->
-    <script src="assets/data/listings.js?v=146208fdef"></script>
+    <script src="assets/data/listings.js?v=e1a2f888ff"></script>
     <!-- China province boundaries, vendored locally (no runtime third-party fetch) -->
     <script src="assets/data/china-geo.js?v=605e636e92"></script>
     <!-- Baked enrichment: geocode / climate / POIs / risk / elevation (tools/manage.py enrich → build) -->
-    <script src="assets/data/enriched.js?v=c221772db0"></script>
+    <script src="assets/data/enriched.js?v=16728fa05c"></script>
     <!-- Curated province natural-hazard profile (tools/manage.py build) -->
     <script src="assets/data/hazards.js?v=d012a847f1"></script>
     <script src="assets/data/policy.js?v=9c9b36d22c"></script>
     <!-- Multiple price offers per listing (补充报价) — tools/manage.py import-offers → build -->
-    <script src="assets/data/offers.js?v=96bb91f5d4"></script>
+    <script src="assets/data/offers.js?v=961a4d1967"></script>
     <!-- Gridded climate/elevation basemap field — isotherms / rainfall / DEM (tools/manage.py field → build) -->
     <script src="assets/data/field.js?v=9616ef1a3e"></script>
     <script src="assets/data/loc-pinyin.js?v=d3540637d7"></script>
     <script src="assets/data/geo-en.js?v=c3d6af0e5e"></script>
-    <script src="assets/js/i18n.js?v=397362025f"></script>
+    <script src="assets/js/i18n.js?v=705573e267"></script>
     <script src="assets/js/touch-gate.js?v=90324415cc"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"
@@ -958,7 +958,7 @@
         onerror="window.HOUSING_LEAFLET_FAILED=true"></script>
     <script src="assets/data/nbs-index.js?v=d2f7637f6d"></script>
     <script src="assets/js/nbs-index.js?v=72daf1f3b8"></script>
-    <script src="assets/js/app.js?v=a10c58e737"></script>
+    <script src="assets/js/app.js?v=361abae83c"></script>
 
 </body>
 
