@@ -61,7 +61,7 @@ function rig(demo, gateConfirmed = true) {
   const sonifier = { muted: false, start() {}, setMuted(b) { this.muted = b; }, enableFeltPianoSamples() {}, setPageHidden() {} };
   const sandbox = vm.createContext({
     document, window: {}, addEventListener: page.addEventListener,
-    audioCtx, musicDNA: {}, sonifier, gateConfirmed,
+    audioCtx, musicDNA: {}, sonifier, gateConfirmed, reduceMotion: false,
     navigator: { platform: '', audioSession, mediaDevices: { getUserMedia() {
       return new Promise((resolve, reject) => requests.push({ resolve, reject }));
     } } },

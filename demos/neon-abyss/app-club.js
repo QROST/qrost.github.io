@@ -1957,9 +1957,9 @@ sceneControl.addEventListener('keydown', (e) => {
   }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   e.preventDefault();
-  if (!e.repeat) pickStar(0, 0);
+  if (!e.repeat) pickStar(0, 0, true);
 });
-function pickStar(x, y) {
+function pickStar(x, y, keyboard = false) {
   if (!pointsObj) return;
   ndc.set(x, y);
   raycaster.setFromCamera(ndc, camera);
@@ -1971,6 +1971,19 @@ function pickStar(x, y) {
   for (const h of hits) {
     if (h.index === focusIdx || !D.meta[h.index] || !groupVis[grp[h.index]]) continue;
     if (!hit || h.distanceToRay < hit.distanceToRay) hit = h;
+  }
+  // Keyboard users cannot aim a pointer. In sparse layers, fall back to the
+  // visible star closest to the screen center, without widening pointer hits.
+  if (!hit && keyboard && groupVis.some(Boolean)) {
+    const point = new THREE.Vector3();
+    let nearest = Infinity;
+    for (let i = 0; i < D.meta.length; i++) {
+      if (!D.meta[i] || !visArr[i] || i === focusIdx || !groupVis[grp[i]]) continue;
+      point.fromArray(posArr, i * 3).project(camera);
+      if (Math.abs(point.x) > 1 || Math.abs(point.y) > 1 || Math.abs(point.z) > 1) continue;
+      const distance = (point.x * innerWidth) ** 2 + (point.y * innerHeight) ** 2;
+      if (distance < nearest) { nearest = distance; hit = { index: i }; }
+    }
   }
   if (hit) {
     beginFocusTransition();                                                                // 记录起点位姿 → smoothstep 缓入（引导式推镜，不突兀）

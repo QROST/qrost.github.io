@@ -99,6 +99,24 @@ test('the presentation opens in slides, ignores old notes and prints both langua
   }
 });
 
+test('the slide index keeps focus on the active page and takes only one tab stop',async ({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  const dots=page.locator('#slide-dots .dot-btn');
+  const current=page.locator('#slide-dots [aria-current="step"]');
+  await expect(current).toBeVisible();
+  await expect(page.locator('#slide-dots [tabindex="0"]')).toHaveCount(1);
+  await dots.nth(1).press('Enter');
+  await expect(page).toHaveURL(/#s2$/);
+  await expect(current).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/#s3$/);
+  await expect(dots.nth(2)).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(dots.nth(1)).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(()=>document.activeElement.closest('#slide-dots')===null)).toBe(true);
+});
+
 test('the chapter menu and page turns connect optical flow, 3D reconstruction and diffusion',async ({page})=>{
   await page.locator('.cover-act-btn').nth(3).click();
   await expect(page.locator('#slide-photogrammetry-limit')).toBeVisible();

@@ -21,17 +21,18 @@ if (window.__abyssMarkModuleReady) window.__abyssMarkModuleReady();
 const sonifier = new Sonifier();   // 由「Motion & sound」按钮在用户手势内 start()
 
 const IS_MOBILE = matchMedia('(any-pointer: coarse)').matches || matchMedia('(pointer: coarse)').matches || innerWidth < 820;
-const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let reduceMotion = motionPreference.matches;
+const motionScale = () => reduceMotion ? 0.05 : 0.5;
 const DEBUG = new URLSearchParams(location.search).has('debug');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const IND = '../china-industrial-software/assets/data/';
 const PHARM = '../pharm-companies/assets/data/';   // 第三个数据源：全球医药公司图谱
 const CATS_DATA = '../shelter-cats/assets/data/';  // 第四个数据源：全球收容所猫领养平台
-const TRAIL = IS_MOBILE ? 30 : 72;   // 轨迹历史采样数=最长尾上限（每点实际尾长由数据 tlen 决定，公式按 TRAIL 自动缩放）。加长：44→72（补偿 MOTION/呼吸半速后变短的世界尾长）
+const TRAIL = IS_MOBILE ? 30 : 72;   // 轨迹历史采样数=最长尾上限（每点实际尾长由数据 tlen 决定，公式按 TRAIL 自动缩放）。加长：44→72（补偿运动/呼吸半速后变短的世界尾长）
 const STRIDE = 20;                    // 每 STRIDE 帧采样一次 → 路径覆盖帧数 = TRAIL×STRIDE。10→20：免内存翻倍覆盖；因运动已半速，每段位移(snap=motion×STRIDE)≈原值 → 平滑度不降。合计最长尾世界距离 ≈ 原来的 1.6×
 const TR_GRACE = 3;                   // 拖尾重入迟滞：离屏 < TR_GRACE 个采样(掠过屏幕边缘) → 桥接续画不闪；≥ 则整 ring 重置防长拖影
-const MOTION = REDUCED_MOTION ? 0.05 : 0.5;  // 系统减少动态效果时降至常规运动的 10%
 const CENTER = [0, 42, 0];           // 所有吸引子共用中心 → 重叠共舞（呼吸吸气态）
 const FEAT_DIM = 28;                 // SOM 特征维度：字段 0..19 + 类型 one-hot 20..27（8 类：含医药 + 收容所猫）
 const SOM_L = [9, 7, 5];             // Kohonen 晶格维度 → 315 神经元
@@ -55,7 +56,7 @@ scene.fog = new THREE.FogExp2(0x05060e, 0.0019);
 const camera = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.1, 4000);
 camera.position.set(0, 44, 150);
 // 开场镜头：SOM 计算/呼气揭示期间，焦距从开场值缓慢 zoom out 到 100（ease-in-out → 起步柔、到点平缓停住）；用户手动缩放即取消
-let introZoom = !REDUCED_MOTION, introProg = 0;
+let introZoom = !reduceMotion, introProg = 0;
 const INTRO_DUR = 10, INTRO_FOV_START = camera.fov, INTRO_FOV_END = 100;
 
 let renderer;
@@ -1357,10 +1358,10 @@ let focusOnset = -1;                                                     // ≥0
 const TRANS = 0.62;                                                      // 缓入时长：smoothstep ease-in-out → 有参与感的引导式推镜、不突兀
 const smoothstep01 = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 // 由 pick handler 调用：记录本次切换的起点位姿并起跳缓入过渡（进焦/换焦/退焦通用）。
-function beginFocusTransition() { _camFrom.copy(camera.position); _lookFrom.copy(_lookCur); focusOnset = 0; }
+function beginFocusTransition() { _camFrom.copy(camera.position); _lookFrom.copy(_lookCur); focusOnset = reduceMotion ? -1 : 0; }
 function applyLook(dt) {
   fwd.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw));
-  const k = 1 - Math.exp(-dt / 0.20);   // 稳态临界阻尼跟随：时间常数 ~200ms（较旧 110ms 更柔）→ 跟踪连贯、不甩镜
+  const k = reduceMotion ? 1 : 1 - Math.exp(-dt / 0.20);   // 稳态临界阻尼跟随：时间常数 ~200ms（较旧 110ms 更柔）→ 跟踪连贯、不甩镜
   const trans = focusOnset >= 0 && focusOnset < TRANS;
   const s = trans ? smoothstep01(focusOnset / TRANS) : 1;               // ease-in-out：起步慢(引导)→中段快→收尾稳(不过冲)
   if (focusActive && focusIdx >= 0 && posArr) {
@@ -1427,8 +1428,22 @@ const GYRO_SMOOTH = 4.5;                                      // 速度低通强
 const GYRO_MAX_STEP = 0.018;                                  // 单帧最大转角（弧度）限幅：快速转头或手抖也不会让镜头骤然翻转/跳跃
 const gyroGate = (d) => { const a = Math.abs(d); return a < 1e-9 ? 0 : d * (a * a / (a * a + GYRO_DZ * GYRO_DZ)); };   // (a²)/(a²+t²)：噪声平方级衰减、大幅运动几乎不损
 let gyroPrevA = null, gyroPrevB = null, gyroDYaw = 0, gyroDPitch = 0, gyroSmYaw = 0, gyroSmPitch = 0;
+function syncMotionPreference() {
+  reduceMotion = motionPreference.matches;
+  // Start with a fresh sensor frame on resume, even if the device rotated while paused.
+  gyroOn = false;
+  gyroPrevA = gyroPrevB = null;
+  gyroSmYaw = gyroSmPitch = gyroDYaw = gyroDPitch = 0;
+  if (reduceMotion) {
+    introZoom = false;
+    focusOnset = -1;
+  }
+}
+if (motionPreference.addEventListener) motionPreference.addEventListener('change', syncMotionPreference);
+else motionPreference.addListener(syncMotionPreference);
 addEventListener('deviceorientation', (e) => {
-  if (e.alpha == null) return; gyroOn = true;
+  if (reduceMotion || e.alpha == null) return;
+  gyroOn = true;
   const A = e.alpha, B = e.beta == null ? 90 : e.beta;
   if (gyroPrevA !== null) {
     let dA = A - gyroPrevA; if (dA > 180) dA -= 360; else if (dA < -180) dA += 360;   // 罗盘 360° 环绕
@@ -1538,7 +1553,8 @@ function startMusic() {                                   // 提升会话 → �
 }
 
 async function requestGyro() {                           // 陀螺仪权限（iOS 13+ 需在用户手势内显式授权）
-  if (gyroAsked) return; gyroAsked = true;
+  if (gyroAsked || reduceMotion) return;
+  gyroAsked = true;
   try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (_) {}
 }
 
@@ -1805,7 +1821,7 @@ function updateInspector() {   // 逐帧：实时 trajectory 点 (x,y,z) + 当�
   if (!_ins || !focusActive || focusIdx !== _ins.i || !state) return;
   const i = _ins.i, o = i * 3;
   _ins.x.textContent = state[o].toFixed(2); _ins.y.textContent = state[o + 1].toFixed(2); _ins.z.textContent = state[o + 2].toFixed(2);
-  const pulse = U.uPulse.value || 0, hmul = (0.5 + pulse * 1.3) * MOTION, slow = 1 - (szCurve ? szCurve[i] : 0) * 0.84;
+  const hmul = (0.5 + pulse * 1.3) * motionScale(), slow = 1 - (szCurve ? szCurve[i] : 0) * 0.84;
   _ins.h.textContent = Math.min(bh[i] * spd[i] * hmul * slow, capOf(sys[i])).toExponential(1);
 }
 
@@ -2000,7 +2016,7 @@ function computeSpatialCue() {
 
 // ---------- loop ----------
 const clock = new THREE.Clock();
-let pulse = 0, tElapsed = 0, spinTime = 0, frameCount = 0;
+let pulse = 0, tElapsed = 0, visualTime = 0, spinTime = 0, frameCount = 0;
 // 磁带翻面视觉挂钩：audio.js 翻到 B/C… 面时派发 abyss-tapeflip → 做一次缓慢的色相/曝光漂移（微弱、几秒内回落，绝不重建/丢弃任何几何或材质）。
 let _flipDrift = 0, _flipHueDir = 0;   // 漂移包络 0..1（衰减回 0 即恢复原色）/ 逐面交替的漂移方向（纯视觉，可用 Math.random 但这里由 side 奇偶决定，稳定可复现）
 addEventListener('abyss-tapeflip', (e) => { _flipDrift = 1; _flipHueDir = (((e.detail && e.detail.side) || 0) % 2 === 0) ? 1 : -1; _narr.fire('flip', tElapsed); });   // 翻面=天然低语时刻：从「翻面」主题组固定取一句梦呓（节流内部处理）
@@ -2152,8 +2168,10 @@ function animate() {
     let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i];
     pulse = lerp(pulse, clamp(sum / buf.length / 110, 0, 1), 0.2);   // 律动模式：环境声驱动脉冲
   } else pulse *= 0.95;                                              // 未采集时自然衰减
-  const visualTime = REDUCED_MOTION ? tElapsed * 0.05 : tElapsed;
-  const visualPulse = REDUCED_MOTION ? 0 : pulse;
+  // Keep visual phase continuous when the OS setting changes. Mic input only
+  // affects the slow trajectory in reduced mode, never the light or zoom pulses.
+  visualTime += dt * (reduceMotion ? 0.05 : 1);
+  const visualPulse = reduceMotion ? 0 : pulse;
   U.uTime.value = visualTime; U.uPulse.value = visualPulse;
   bgMat.uniforms.uTime.value = visualTime; bgMat.uniforms.uPulse.value = visualPulse;
   if (_flipDrift > 0.0005) {   // 翻面漂移：曝光轻微起伏 + 背景色相暖度微移，~4s 内平滑回落（不触碰任何 mesh/geometry）
@@ -2174,17 +2192,17 @@ function animate() {
 
   // 呼吸式自组织：CENTER(重叠混沌) ⇄ SOM 神经地图；mic 出声提速呼吸；smootherstep 在两端停留
   // SOM 就绪前不推进呼吸(breathT=0、bAmp=0 → 纯重叠混沌运动)；就绪后 bAmp 从 0 平滑 ramp → 从随机运动态连续呼气展开成神经地图，无瞬变
-  if (somReady) { breathT += dt * ((REDUCED_MOTION ? 0.008 : 0.065) + visualPulse * 0.15); bProg = Math.min(1, bProg + dt / BREATH_RAMP); bAmp = bProg * bProg * (3 - 2 * bProg); }   // reduced-motion keeps only a very slow drift
+  if (somReady) { breathT += dt * ((reduceMotion ? 0.008 : 0.065) + visualPulse * 0.15); bProg = Math.min(1, bProg + dt / BREATH_RAMP); bAmp = bProg * bProg * (3 - 2 * bProg); }   // reduced-motion keeps only a very slow drift
   const oRaw = 0.5 - 0.5 * Math.cos(breathT);
   gOrg = oRaw * oRaw * (3 - 2 * oRaw) * bAmp;   // × bAmp：晶格随展开平滑显形（就绪前 = 0，不显）
   if (latticeObj) latticeMat.uniforms.uOrg.value = gOrg;   // 呼气时神经晶格显形
 
   // 每系统各绕自己的轴自转（始终开启）
-  spinTime += dt * (0.00024 + pulse * 0.0006) * MOTION;   // 随全局降速一并放慢
+  spinTime += dt * (0.00024 + pulse * 0.0006) * motionScale();   // 随全局降速一并放慢
   for (let s = 0; s < SYSN; s++) { const a = SYS_SPIN[s] * spinTime; sysCos[s] = Math.cos(a); sysSin[s] = Math.sin(a); }
 
   if (N) {
-    const hmul = (0.5 + pulse * 1.3) * MOTION;   // 全局速度 × MOTION（用户「降速 2×」：基线 0.5→0.25，mic 提速也等比放慢）
+    const hmul = (0.5 + pulse * 1.3) * motionScale();
     for (let i = 0; i < N; i++) {
       const slow = 1 - szCurve[i] * 0.84;     // 越大(数据越超群)→越慢：日月大行星沉缓、群星颗粒灵动 → 速度差更广
       const h = Math.min(bh[i] * spd[i] * hmul * slow, capOf(sys[i]));
@@ -2342,7 +2360,7 @@ function animate() {
     const dPitch = clamp(gyroSmPitch * GYRO_GAIN, -GYRO_MAX_STEP, GYRO_MAX_STEP);
     yaw += dYaw; pitch = clamp(pitch + dPitch, -1.45, 1.45);   // 低增益 + 限幅 → 松散、温和、不突跳的指向性导航
   }
-  else if (!REDUCED_MOTION && !dragging && focusIdx < 0) yaw += 0.00016;    // 极缓自动巡游（仅自由模式）
+  else if (!reduceMotion && !dragging && focusIdx < 0) yaw += 0.00016;    // 极缓自动巡游（仅自由模式）
   applyLook(dt);   // 焦点切换/退出由 applyLook 内的临界阻尼跟随处理（连贯不跳）
   if (focusActive) updateInspector();   // 详情面板逐帧刷新 trajectory 点 (x,y,z) + 有效步长 Δt
 

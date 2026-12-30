@@ -48,8 +48,13 @@ for (const [name, root, appFile, controls, heading] of [
         const _narr = {nowPlaying: () => ''}, nowPlayingLine = () => '';
         const renderer = {domElement: document.createElement('canvas')};
         document.getElementById('scene').append(renderer.domElement);
-        const THREE = {Vector2: class {set() {}}, Raycaster: class {
-          params = {Points:{}}; setFromCamera() {} intersectObject() {return [{index:0,distanceToRay:0}];}
+        let centerHit = true;
+        const visArr = [1];
+        const THREE = {Vector2: class {set() {}}, Vector3: class {
+          fromArray(data, i) { this.x = data[i]; this.y = data[i+1]; this.z = data[i+2]; return this; }
+          project() { return this; }
+        }, Raycaster: class {
+          params = {Points:{}}; setFromCamera() {} intersectObject() {return centerHit ? [{index:0,distanceToRay:0}] : [];}
         }};
         let focusIdx = -1, focusActive = false;
         const grp = [0], groupVis = [true];
@@ -101,6 +106,11 @@ for (const [name, root, appFile, controls, heading] of [
       await page.keyboard.press('Escape');
       assert.equal(await focused(), 'scene');
       assert.equal(await page.locator('#card').getAttribute('inert'), '');
+      await page.evaluate(() => { centerHit = false; posArr[0] = 2; });
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(), 'scene', 'off-screen stars cannot be inspected');
+      await page.evaluate(() => { posArr[0] = .4; pickStar(0, 0); });
+      assert.equal(await focused(), 'scene', 'a pointer miss still clears focus');
       await page.keyboard.press('Enter');
       assert.equal(await focused(), 'ins-close');
       await page.keyboard.press('Enter');

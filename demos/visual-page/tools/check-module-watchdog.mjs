@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -107,10 +108,29 @@ for (const demo of demos) {
 const visualRoot = demos[0].root;
 const visualApp = fs.readFileSync(path.join(visualRoot, 'app.js'), 'utf8');
 const visualCss = fs.readFileSync(path.join(visualRoot, 'style.css'), 'utf8');
-if (!/REDUCED_MOTION[\s\S]*prefers-reduced-motion/.test(visualApp)
-    || !/visualTime = REDUCED_MOTION \? tElapsed \* 0\.05/.test(visualApp)
-    || !/!REDUCED_MOTION && !dragging/.test(visualApp)
+if (!/visualTime \+= dt \* \(reduceMotion \? 0\.05 : 1\)/.test(visualApp)
+    || !/!reduceMotion && !dragging/.test(visualApp)
     || !/@media \(prefers-reduced-motion: reduce\)[\s\S]*#grain[\s\S]*animation: none/.test(visualCss)) {
   throw new Error('visual-page: reduced-motion does not suppress continuous movement layers');
 }
-console.log('OK: visual-page reduced-motion slows 3D time/drift and disables grain animation');
+// Exercise the shipped listener with synthetic sensor samples, without WebGL.
+const handlers = {};
+const media = { matches: false, addEventListener: (key, fn) => { handlers[key] = fn; } };
+const motion = vm.createContext({
+  matchMedia: query => { assert.equal(query, '(prefers-reduced-motion: reduce)'); return media; },
+  addEventListener: (key, fn) => { handlers[key] = fn; },
+  gyroOn: false, introZoom: true, focusOnset: .3,
+});
+const read = code => vm.runInContext(code, motion);
+read(visualApp.slice(visualApp.indexOf('const motionPreference ='), visualApp.indexOf('const DEBUG =')));
+read(visualApp.slice(visualApp.indexOf('const GYRO_DZ ='), visualApp.indexOf('// ---------- 声音 / 律动')));
+const turn = alpha => handlers.deviceorientation({ alpha, beta: 0 });
+turn(10); turn(20);
+assert.ok(read('gyroOn && gyroDYaw > 0'));
+media.matches = true; handlers.change(); turn(120); turn(160);
+assert.ok(read('!gyroOn && gyroDYaw === 0 && !introZoom && focusOnset === -1 && motionScale() === .05'));
+media.matches = false; handlers.change(); turn(230);
+assert.ok(read('gyroOn && gyroDYaw === 0 && !introZoom && motionScale() === .5'));
+turn(240);
+assert.ok(read('gyroDYaw > 0'));
+console.log('OK: visual-page live reduced motion, no gyro drift or stale motion on resume');

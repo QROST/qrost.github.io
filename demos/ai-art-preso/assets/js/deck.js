@@ -2723,6 +2723,7 @@
     if (prevBtn) prevBtn.disabled = state.index <= 0;
     if (nextBtn) nextBtn.disabled = state.index >= total - 1;
     if (dotsEl) {
+      var focusInDots = dotsEl.contains(document.activeElement);
       dotsEl.replaceChildren();
       deckData.slides.forEach(function (slide, idx) {
         var prev = idx > 0 ? deckData.slides[idx - 1] : null;
@@ -2732,10 +2733,13 @@
         var title = slide[state.lang].title;
         btn.setAttribute('aria-label', (idx + 1) + '. ' + title);
         btn.setAttribute('title', (idx + 1) + '. ' + title);
+        // Arrow keys navigate the deck. Tab should leave this control in one step.
+        btn.tabIndex = idx === state.index ? 0 : -1;
         if (idx === state.index) btn.setAttribute('aria-current', 'step');
         btn.addEventListener('click', function () { goToSlide(idx); });
         dotsEl.appendChild(btn);
       });
+      if (focusInDots) dotsEl.children[state.index]?.focus({ preventScroll: true });
     }
   }
 
