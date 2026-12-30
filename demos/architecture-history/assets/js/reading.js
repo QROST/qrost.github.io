@@ -251,7 +251,6 @@ window.ARCH_READING = (function () {
   link('ito', 'kikutake', 'office', 'ito', '伊东丰雄 1965 年毕业后进入菊竹清训事务所工作。', 'Ito entered Kikutake’s office after graduation in 1965.');
   link('sanaa', 'ito', 'office', 'sejima', '妹岛和世在独立开业前曾在伊东丰雄事务所任职。', 'Sejima worked in Ito’s office before starting her own practice.');
   link('sanaa', 'sejima', 'founders', 'nishi', '1995 年，两人在东京共同创立 SANAA。', 'They founded SANAA together in Tokyo in 1995.');
-  work(117048885, 'ito', 2002, eu, '蛇形画廊展亭', 'Serpentine Pavilion', '伦敦', 'London', 'ito');
   work(3242206, 'sanaa', 2004, east, '金泽 21 世纪美术馆', '21st Century Museum of Contemporary Art', '金泽', 'Kanazawa', 'sejima', 'nishi');
   work('zollverein', 'sanaa', 2006, eu, '关税同盟管理与设计学院', 'Zollverein School of Management and Design', '埃森', 'Essen', 'sejima', 'nishi');
   work(117348202, 'sanaa', 2006, us, '托莱多美术馆玻璃馆', 'Toledo Museum of Art · Glass Pavilion', '托莱多', 'Toledo', 'sejima', 'nishi');
@@ -605,6 +604,239 @@ window.ARCH_READING = (function () {
   phase('zhuang', '主持改造设计', 'Renovation design lead', 'zhuang');
   work('beijing-hotel-west', 'nianci', null, east, '北京饭店西楼', 'Beijing Hotel · West Wing', '北京', 'Beijing', 'nianci');
   work('queli', 'nianci', null, east, '阙里宾舍', 'Queli Hotel', '曲阜', 'Qufu', 'nianci');
+
+  // DS+R credits are project-specific. The founding pair, later partners
+  // and design leads held different roles at different points in time.
+  person('diller', 1225543, '伊丽莎白·迪勒', 'Elizabeth Diller', '莉兹·迪勒 Liz Diller Diller Scofidio + Renfro DS+R DSR');
+  person('renfro', null, '查尔斯·伦弗罗', 'Charles Renfro', '查尔斯·伦弗洛 Diller Scofidio + Renfro DS+R DSR');
+  person('gilmartin', null, '本杰明·吉尔马丁', 'Benjamin Gilmartin', 'Ben Gilmartin Diller Scofidio + Renfro DS+R DSR');
+  person('oudolf', null, '皮特·奥多夫', 'Piet Oudolf', '皮特·奥多尔夫');
+  person('jamesCorner', null, '詹姆斯·科纳', 'James Corner', '詹姆斯·柯纳 Field Operations');
+  source('cornerPenn', '宾夕法尼亚大学 · 詹姆斯·科纳', 'University of Pennsylvania · James Corner', 'https://www.design.upenn.edu/people/james-corner');
+  source('dsrCooper', '库珀联盟学院 · 斯科菲迪奥', 'Cooper Union · Ricardo Scofidio', 'https://archweb.cooper.edu/faculty/faculty/scofidio.html');
+  source('dsrBlur', 'DS+R · 雾馆', 'DS+R · Blur Building', 'https://dsrny.com/project/blur-building');
+  source('dsrIca', 'DS+R · 波士顿当代艺术协会', 'DS+R · ICA Boston', 'https://dsrny.com/project/institute-of-contemporary-art');
+  source('dsrLine', 'DS+R · 高线公园', 'DS+R · High Line', 'https://dsrny.com/project/the-high-line');
+  source('dsrBroad', 'DS+R · 布洛德美术馆', 'DS+R · The Broad', 'https://dsrny.com/project/the-broad');
+  source('dsrShed', 'DS+R · The Shed', 'DS+R · The Shed', 'https://dsrny.com/project/the-shed');
+  source('dsrMoma', 'DS+R · 纽约现代艺术博物馆', 'DS+R · MoMA', 'https://dsrny.com/project/the-museum-of-modern-art');
+  source('dsrZaryadye', 'DS+R · 扎里亚季耶公园', 'DS+R · Zaryadye Park', 'https://dsrny.com/project/zaryadye-park');
+  source('dsrJuilliard', 'DS+R · 天津茱莉亚学院', 'DS+R · The Tianjin Juilliard School', 'https://dsrny.com/project/tianjin-juilliard');
+  link('dsrCooper', 'diller', 'founders', 'scofidio', '迪勒与斯科菲迪奥于 1979 年共同创办 Diller + Scofidio。', 'Diller and Scofidio started Diller + Scofidio together in 1979.');
+  work('blur-building', 'dsrBlur', 2002, eu, '瑞士世博会雾馆', 'Blur Building · Swiss Expo', '伊韦尔东', 'Yverdon-les-Bains', 'diller', 'scofidio', 'renfro');
+  phase('diller', '合伙人', 'Partner');
+  phase('scofidio', '合伙人', 'Partner');
+  phase('renfro', '项目负责人之一', 'One of the project leaders');
+  work('ica-boston', 'dsrIca', 2006, us, '波士顿当代艺术协会新馆', 'Institute of Contemporary Art · Boston', '波士顿', 'Boston', 'diller', 'scofidio', 'renfro');
+  work(843869, 'dsrLine', 2009, us, '纽约高线公园', 'High Line', '纽约', 'New York', 'diller', 'scofidio', 'renfro', 'jamesCorner', 'oudolf');
+  for (const id of ['diller', 'scofidio', 'renfro']) phase(id, 'DS+R 合伙人 · 2009 年首段开放', 'DS+R partner · First section opened in 2009');
+  phase('jamesCorner', 'Field Operations · 景观与城市设计', 'Field Operations · Landscape and urban design', 'cornerPenn');
+  phase('oudolf', '植物配置设计', 'Planting design');
+  work('la-broad', 'dsrBroad', 2015, us, '布洛德美术馆', 'The Broad', '洛杉矶', 'Los Angeles', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  phase('gilmartin', '设计团队成员', 'Design team member');
+  work('zaryadye', 'dsrZaryadye', 2017, eu, '扎里亚季耶公园', 'Zaryadye Park', '莫斯科', 'Moscow', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  for (const id of ['diller', 'scofidio', 'renfro', 'gilmartin']) phase(id, 'DS+R 项目合伙人', 'DS+R project partner');
+  work('ny-the-shed', 'dsrShed', 2019, us, 'The Shed 艺术中心', 'The Shed · Bloomberg Building', '纽约', 'New York', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  work(188740, 'dsrMoma', 2019, us, '纽约现代艺术博物馆 · 2019 年扩建', 'MoMA · 2019 Renovation and Expansion', '纽约', 'New York', 'diller', 'scofidio', 'renfro', 'gilmartin');
+  for (const id of ['diller', 'scofidio', 'renfro', 'gilmartin']) {
+    phase(id, '2019 年改扩建 · DS+R 合伙人', '2019 renovation and expansion · DS+R partner');
+  }
+
+  work('tianjin-juilliard', 'dsrJuilliard', 2020, east, '天津茱莉亚学院', 'The Tianjin Juilliard School', '天津', 'Tianjin', 'diller', 'renfro', 'gilmartin');
+  for (const id of ['diller', 'renfro', 'gilmartin']) phase(id, 'DS+R 项目合伙人', 'DS+R project partner');
+
+  // Gehry's Paris employment is recorded separately from the buildings he
+  // later designed on his own or with named collaborators.
+  person('gehry', 180374, '弗兰克·盖里', 'Frank Gehry', '弗兰克·盖瑞 弗兰克·格里 法蘭克·蓋瑞 Frank O. Gehry Frank Owen Gehry Gehry Partners');
+  person('remondet', 2848512, '安德烈·勒蒙代', 'André Remondet');
+  person('milunic', 521787, '弗拉多·米卢尼奇', 'Vlado Milunić', 'Vlado Milunic');
+  prize('gehry', '1989', 1989);
+  source('pragueDance', '布拉格市旅游局 · 跳舞的房子', 'Prague City Tourism · Dancing House', 'https://prague.eu/en/objevujte/dancing-house-tancici-dum/');
+  source('bilbaoGuggenheim', '毕尔巴鄂古根海姆博物馆', 'Guggenheim Museum Bilbao', 'https://www.guggenheim-bilbao.eus/el-edificio/la-construccion');
+  source('laPhil', '洛杉矶爱乐乐团 · 音乐厅开幕', 'LA Phil · Opening of Walt Disney Concert Hall',
+    'https://www.laphil.com/posts/countdown-to-october-2003-opening-of-walt-disney-concert-hall-home-of-the-los-angeles-philharmonic');
+  link('gehry', 'remondet', 'office', 'gehry', '1961 年盖里移居巴黎，在安德烈·勒蒙代的事务所工作。', 'Gehry joined André Remondet’s office when he moved to Paris in 1961.');
+  link('pragueDance', 'gehry', 'project', 'milunic', '盖里与米卢尼奇共同设计了布拉格伏尔塔瓦河畔的跳舞的房子。', 'Gehry and Milunić designed the Dancing House together on Prague’s Vltava riverfront.');
+  work(2655243, 'gehry', 1978, us, '盖里自宅 · 圣莫尼卡', 'Gehry Residence', '圣莫尼卡', 'Santa Monica', 'gehry');
+  work(244816, 'pragueDance', 1996, eu, '跳舞的房子', 'Dancing House', '布拉格', 'Prague', 'milunic', 'gehry');
+  work(179199, 'bilbaoGuggenheim', 1997, eu, '毕尔巴鄂古根海姆博物馆', 'Guggenheim Museum Bilbao', '毕尔巴鄂', 'Bilbao', 'gehry');
+  work(474326, 'laPhil', 2003, us, '华特·迪士尼音乐厅', 'Walt Disney Concert Hall', '洛杉矶', 'Los Angeles', 'gehry');
+
+  // Naoshima: keep exhibition and architectural contributions separate.
+  person('ando', 208220, '安藤忠雄', 'Tadao Ando', 'Tadao Andō');
+  person('ufan', 399775, '李禹焕', 'Lee Ufan', '李禹煥 Lee U-fan 이우환');
+  prize('ando', '1995', 1995);
+  source('naoshima', '倍乐生艺术场直岛 · 馆舍资料', 'Benesse Art Site Naoshima · Media kit',
+    'https://benesse-artsite.jp/en/contact/press/BASN_MediaKit_Jan2016_GenegalPress_eng.pdf');
+  source('leeMuseum', '倍乐生艺术场直岛 · 李禹焕美术馆', 'Benesse Art Site Naoshima · Lee Ufan Museum',
+    'https://www.benesse-artsite.jp/en/art/lee-ufan.html');
+  source('naoshimaNew', '倍乐生艺术场直岛 · 新馆开幕', 'Benesse Art Site Naoshima · New museum opening',
+    'https://benesse-artsite.jp/en/contact/press/20250530_pressrelease_en.pdf#page=1');
+  link('ando', 'corb', 'influence', 'ando', '安藤自学时反复研读勒·柯布西耶的作品，后来到访马赛公寓，特别留意混凝土的用法。', 'Ando studied Le Corbusier’s publications on his own and later visited the Marseille Unité to examine its use of concrete.');
+  link('leeMuseum', 'ando', 'project', 'ufan', '安藤忠雄与艺术家李禹焕合作建馆。安藤设计建筑，李禹焕以雕塑和绘画回应场地。', 'Ando designed the museum in collaboration with artist Lee Ufan. Lee’s sculpture and paintings respond to the site.');
+  work(11548172, 'ando', 1988, east, '水之教堂', 'Church on the Water', '北海道占冠村', 'Tomamu, Hokkaido', 'ando');
+  work(1655766, 'ando', 1989, east, '光之教堂', 'Church of the Light', '大阪府茨木市', 'Ibaraki, Osaka', 'ando');
+  work(11337013, 'naoshima', 1992, east, '倍乐生之家 · 美术馆', 'Benesse House · Museum', '直岛', 'Naoshima', 'ando');
+  phase('ando', '1992 年开放的美术馆本馆', 'Museum building opened in 1992');
+  work('rokko-ii', 'ando', 1993, east, '六甲集合住宅 · 二期', 'Rokko Housing II', '神户', 'Kobe', 'ando');
+  work(4556499, 'naoshima', 2004, east, '地中美术馆', 'Chichu Art Museum', '直岛', 'Naoshima', 'ando');
+  work(11522528, 'naoshima', 2010, east, '李禹焕美术馆', 'Lee Ufan Museum', '直岛', 'Naoshima', 'ando', 'ufan');
+  phase('ando', '建筑设计', 'Architect');
+  phase('ufan', '艺术家 · 雕塑与绘画', 'Artist · Sculpture and painting', 'leeMuseum');
+  work('naoshima-new', 'naoshimaNew', 2025, east, '直岛新美术馆', 'Naoshima New Museum of Art', '直岛', 'Naoshima', 'ando');
+
+  // Toyo Ito's collaborators and the four offices at Rikuzentakata.
+  person('breuer', 57588, '马塞尔·布鲁尔', 'Marcel Breuer', '马塞尔·布罗伊尔');
+  person('ashihara', 3572675, '芦原义信', 'Yoshinobu Ashihara', '芦原義信');
+  person('sou', 3133614, '藤本壮介', 'Sou Fujimoto', '藤本壯介');
+  person('inui', null, '乾久美子', 'Kumiko Inui');
+  person('hirata', null, '平田晃久', 'Akihisa Hirata');
+  person('balmond', null, '塞西尔·巴尔蒙德', 'Cecil Balmond', '塞西尔·巴蒙德');
+  source('sendaiCity', '仙台市 · 仙台媒体中心', 'City of Sendai · Sendai Mediatheque',
+    'https://www.city.sendai.jp/kekan/jigyosha/taisaku/kenchiku/toshikekan/toshikekan/viewpoint/documents/a027.pdf#page=1');
+  source('itoPavilion', '蛇形画廊 · 2002 年夏季展亭', 'Serpentine · 2002 Pavilion',
+    'https://www.serpentinegalleries.org/whats-on/serpentine-gallery-pavilion-2002-toyo-ito-and-cecil-balmond-arup/');
+  source('rikuzentakata', '大家的家 · 陆前高田', 'Home-for-All · Rikuzentakata', 'https://www.home-for-all.org/rikuzentakata');
+  source('jpVenice', '日本国际交流基金会 · 2012 年威尼斯建筑双年展日本馆', 'Japan Foundation · Japan Pavilion, Venice 2012',
+    'https://venezia-biennale-japan.jpf.go.jp/e/architecture/2012');
+  link('ito', 'breuer', 'office', 'ashihara', '芦原义信曾在布鲁尔的美国事务所工作，回国后为伊东丰雄一家设计东京住宅。', 'Ashihara worked in Breuer’s US office before returning to Japan and designing a Tokyo home for Ito’s family.');
+  work(117048885, 'itoPavilion', 2002, eu, '蛇形画廊展亭', 'Serpentine Pavilion', '伦敦', 'London', 'ito', 'balmond');
+  phase('balmond', '与伊东共同设计 · 奥雅纳', 'Co-design with Ito · Arup');
+  link('itoPavilion', 'ito', 'project', 'balmond', '伊东丰雄与奥雅纳的巴尔蒙德合作设计了 2002 年蛇形画廊展亭，以旋转并扩大的立方体推导结构。', 'Ito and Arup’s Cecil Balmond designed the 2002 Serpentine Pavilion together, deriving its structure from a cube that expands as it rotates.');
+  link('jpVenice', 'ito', 'project', 'inui', '乾久美子与伊东丰雄参与陆前高田“大家的家”设计，与当地居民共同研究重建方案。', 'Inui joined Ito and local residents in developing the Home-for-All project in Rikuzentakata.');
+  link('jpVenice', 'ito', 'project', 'sou', '藤本壮介参与伊东丰雄发起的陆前高田“大家的家”，设计过程在 2012 年威尼斯建筑双年展展出。', 'Fujimoto worked with Ito on Home-for-All in Rikuzentakata. The 2012 Venice Architecture Biennale presented their design process.');
+  link('jpVenice', 'ito', 'project', 'hirata', '平田晃久与伊东丰雄共同参与陆前高田“大家的家”，为灾后居民设计聚会空间。', 'Hirata collaborated with Ito on a gathering space for residents in Rikuzentakata after the tsunami.');
+  work(12769041, 'ito', 1986, east, '风之塔', 'Tower of Winds', '横滨', 'Yokohama', 'ito');
+  work(988508, 'sendaiCity', 2001, east, '仙台媒体中心', 'Sendai Mediatheque', '仙台', 'Sendai', 'ito');
+  phase('ito', '2001 年对外开放', 'Opened to the public in 2001');
+  work('ito-tods', 'ito', 2004, east, '表参道 TOD’S 大楼', 'TOD’S Omotesando Building', '东京', 'Tokyo', 'ito');
+  work(28154423, 'ito', 2007, east, '多摩美术大学图书馆 · 八王子校区', 'Tama Art University Library · Hachioji Campus', '八王子', 'Hachioji', 'ito');
+  work(713442, 'ito', 2009, east, '高雄世运主场馆', 'World Games Main Stadium', '高雄', 'Kaohsiung', 'ito');
+  work(11377188, 'ito', 2011, east, '今治市伊东丰雄建筑博物馆', 'Toyo Ito Museum of Architecture', '今治', 'Imabari', 'ito');
+  work('home-for-all-rikuzentakata', 'rikuzentakata', 2012, east, '陆前高田 · 大家的家', 'Home-for-All · Rikuzentakata', '陆前高田', 'Rikuzentakata', 'ito', 'inui', 'sou', 'hirata');
+
+  // The dated refuge is a design. Marseille distinguishes Perriand's kitchen
+  // proposal from the authorship of the housing block and the fitted kitchen.
+  person('gray', 438129, '艾琳·格雷', 'Eileen Gray', '艾琳·葛瑞 爱琳·格雷');
+  person('badovici', 1543673, '让·巴多维奇', 'Jean Badovici');
+  person('perriand', 446451, '夏洛特·佩里昂', 'Charlotte Perriand', '夏洛特·贝里安');
+  person('reyMillet', null, '居伊·雷-米耶', 'Guy Rey-Millet');
+  source('arcs1600', '蓬皮杜中心 · 佩里昂与阿尔克滑雪区', 'Centre Pompidou · Charlotte Perriand at Les Arcs',
+    'https://mediation.centrepompidou.fr/education/ressources/ENS-perriand/ENS-perriand.htm');
+  source('e1027', '摩登海岸 · E-1027 修复资料', 'Cap Moderne · E-1027 restoration',
+    'https://capmoderne.com/media/2021/E-1027_Press_Release_17_June_2021.pdf#page=2');
+  source('perriand', '蓬皮杜中心 · 夏洛特·佩里昂年表', 'Centre Pompidou · Charlotte Perriand chronology',
+    'https://www.centrepompidou.fr/fileadmin/user_upload/dossier-ressources_charlotte-perriand_chronologie2.pdf.pdf#page=8');
+  source('marseilleUnite', '勒·柯布西耶基金会 · 马赛公寓', 'Fondation Le Corbusier · Unité d’habitation, Marseille',
+    'https://www.fondationlecorbusier.fr/oeuvre-architecture/realisations-unite-dhabitation-marseille-france-1945-1952/');
+  link('e1027', 'gray', 'project', 'badovici', '1926 至 1929 年，格雷与巴多维奇合作建造了地中海岸的 E-1027 别墅。', 'Gray collaborated with Badovici on the seaside Villa E-1027 from 1926 to 1929.');
+  link('perriand', 'perriand', 'project', 'pierre', '佩里昂与皮埃尔·让纳雷在 1938 年提出可拆装的桶形山屋方案。', 'Perriand and Pierre Jeanneret designed a demountable mountain refuge together in 1938.');
+  link('perriand', 'corb', 'project', 'perriand', '佩里昂在勒·柯布西耶与皮埃尔·让纳雷的工作室负责家具与室内设备设计，合作持续十年。', 'Perriand collaborated with Le Corbusier and Pierre Jeanneret on furniture and interior equipment in their studio for ten years.');
+  link('arcs1600', 'perriand', 'project', 'reyMillet', '佩里昂与雷-米耶共同设计了法国阿尔克 1600 滑雪区依山就势的瀑布公寓。', 'Perriand and Rey-Millet designed the slope-hugging La Cascade residential building at Arc 1600 in the French Alps.');
+  work(627266, 'e1027', 1929, eu, 'E-1027 海滨别墅', 'Villa E-1027', '罗克布吕讷-卡普马丹', 'Roquebrune-Cap-Martin', 'gray', 'badovici');
+  phase('gray', '建筑与室内设计', 'Architecture and interiors');
+  phase('badovici', '建筑合作', 'Architectural collaboration');
+  work('refuge-tonneau', 'perriand', 1938, eu, '桶形山屋 · 设计方案', 'Refuge Tonneau · Design proposal', '法国', 'France', 'perriand', 'pierre');
+  work(2587975, 'marseilleUnite', 1952, eu, '马赛公寓', 'Unité d’habitation · Marseille', '马赛', 'Marseille', 'corb', 'perriand');
+  phase('corb', '建筑设计 · 1952 年落成', 'Architecture · Inaugurated in 1952');
+  phase('perriand', '一体式厨房原案', 'Initial proposal for the fitted kitchen');
+
+  work('arcs-cascade', 'arcs1600', 1969, eu, '阿尔克 1600 · 瀑布公寓', 'Résidence La Cascade · Arc 1600', '莱萨尔克', 'Les Arcs', 'perriand', 'reyMillet');
+
+  person('lina', 272400, '莉娜·博·巴尔迪', 'Lina Bo Bardi', '莉娜·博巴尔迪 丽娜·博·巴迪');
+  person('ferraz', null, '马塞洛·费拉兹', 'Marcelo Ferraz');
+  person('vainer', null, '安德烈·瓦伊纳', 'André Vainer', 'Andre Vainer');
+  person('elito', null, '埃德松·埃利托', 'Edson Elito');
+  source('institutoBardi', '巴尔迪研究所 · 莉娜·博·巴尔迪年表', 'Instituto Bardi · Lina Bo Bardi',
+    'https://institutobardi.org.br/en/grupo_the-founders/04_lina-bo-bardi_en/');
+  source('pompeia', '圣保罗 Sesc · 庞培亚中心', 'Sesc São Paulo · Pompeia',
+    'https://portal.sescsp.org.br/pt/sobre-o-sesc/unidades/11_POMPEIA');
+  source('oficina', '巴尔迪研究所 · 奥菲西纳剧院改造', 'Instituto Bardi · Teatro Oficina renovation',
+    'https://institutobardi.org.br/revista/3863/');
+  link('pompeia', 'lina', 'project', 'ferraz', '费拉兹与巴尔迪合作，将圣保罗庞培亚区的工厂改成 Sesc 社区文体中心。', 'Ferraz collaborated with Bo Bardi on the conversion of a former factory into Sesc Pompeia in São Paulo.');
+  link('pompeia', 'lina', 'project', 'vainer', '瓦伊纳与巴尔迪、费拉兹共同参与 Sesc 庞培亚中心的改造设计。', 'Vainer worked with Bo Bardi and Ferraz on the Sesc Pompeia conversion.');
+  link('oficina', 'lina', 'project', 'elito', '巴尔迪与埃利托共同署名圣保罗奥菲西纳剧院的改造设计。', 'Bo Bardi and Elito jointly designed the renovation of São Paulo’s Teatro Oficina.');
+  work(28105029, 'institutoBardi', 1951, latin, '玻璃之家 · 巴尔迪自宅', 'Casa de Vidro · Glass House', '圣保罗', 'São Paulo', 'lina');
+  work(127603419, 'institutoBardi', 1968, latin, '圣保罗艺术博物馆 · 保利斯塔大道馆', 'MASP · Avenida Paulista Building', '圣保罗', 'São Paulo', 'lina');
+  work(645190, 'pompeia', 1982, latin, '庞培亚文体中心', 'Sesc Pompeia', '圣保罗', 'São Paulo', 'lina', 'vainer', 'ferraz');
+  for (const id of ['lina', 'vainer', 'ferraz']) phase(id, '旧厂改造 · 1982 年首期开放', 'Factory conversion · First phase opened in 1982');
+  work(7691937, 'institutoBardi', 1994, latin, '奥菲西纳剧院 · 改造', 'Teatro Oficina · Renovation', '圣保罗', 'São Paulo', 'lina', 'elito');
+  for (const id of ['lina', 'elito']) phase(id, '剧院改造设计', 'Theatre renovation design', 'oficina');
+
+  // Professional training and partnerships in Dhaka and Sri Lanka.
+  person('tabassum', 27451427, '玛丽娜·塔巴苏姆', 'Marina Tabassum', '玛丽娜·塔巴瑟姆 MTA URBANA');
+  person('chowdhury', 6374223, '卡谢夫·马布布·乔杜里', 'Kashef Mahboob Chowdhury', 'Kashef Chowdhury URBANA');
+  person('shaha', null, '乌塔姆·库马尔·沙哈', 'Uttam Kumar Shaha', 'Nandan Architects');
+  person('lari', 8049815, '亚丝明·拉里', 'Yasmeen Lari', '雅斯敏·拉里');
+  person('bawa', 3610582, '杰弗里·巴瓦', 'Geoffrey Bawa', '杰弗里·包瓦 乔佛瑞·包瓦');
+  person('plesner', 2902277, '乌尔里克·普莱斯纳', 'Ulrik Plesner');
+  source('tabassumYale', '耶鲁大学建筑学院 · 塔巴苏姆', 'Yale School of Architecture · Marina Tabassum',
+    'https://www.architecture.yale.edu/calendar/628-the-work-of-marina-tabassum-architects');
+  source('dhakaIndependence', 'MTA · 达卡独立博物馆与纪念塔', 'MTA · Museum of Independence',
+    'https://marinatabassumarchitects.com/museum-of-independence/');
+  source('baitRouf', 'Archnet · 拜特·乌尔·鲁夫清真寺', 'Archnet · Bait Ur Rouf Mosque', 'https://www.archnet.org/sites/15120');
+  source('friendship', 'Archnet · 友谊中心', 'Archnet · Friendship Centre', 'https://www.archnet.org/sites/15121');
+  source('khudiBari', 'MTA · Khudi Bari 模块住宅', 'MTA · Khudi Bari', 'https://marinatabassumarchitects.com/khudi-bari/');
+  source('lariAzw', '维也纳建筑中心 · 亚丝明·拉里年表', 'Architekturzentrum Wien · Yasmeen Lari chronology',
+    'https://www.azw.at/wp-content/uploads/2023/03/Biography-Yasmeen-Lari.pdf#page=1');
+  source('deSilva', 'Archnet · 德席尔瓦住宅', 'Archnet · A.S.H. De Silva House', 'https://www.archnet.org/sites/2995');
+  source('polontalawa', 'Archnet · 波隆塔拉瓦庄园住宅', 'Archnet · Polontalawa Estate Bungalow', 'https://www.archnet.org/sites/3006');
+  source('bawaSpace', '杰弗里·巴瓦基金会 · 巴瓦空间', 'Geoffrey Bawa Trust · The Bawa Space', 'https://geoffreybawa.com/bawa-space');
+  source('lankaParliament', '斯里兰卡议会 · 议会建筑群', 'Parliament of Sri Lanka · The Parliamentary Complex',
+    'https://www.parliament.lk/files/pdf/cpc/nb_20120908.pdf#page=2');
+  link('tabassumYale', 'shaha', 'mentor', 'tabassum', '塔巴苏姆在 Nandan Architects 接受沙哈的建筑实践指导，随后与乔杜里创办 URBANA。', 'Shaha trained Tabassum in architectural practice at Nandan Architects before she co-founded URBANA with Chowdhury.');
+  link('tabassumYale', 'tabassum', 'founders', 'chowdhury', '塔巴苏姆与乔杜里共同创办 URBANA，1997 年赢得达卡独立纪念塔及博物馆竞赛。', 'Tabassum and Chowdhury co-founded URBANA. In 1997 they won the Dhaka Independence Monument and Museum competition.');
+  link('polontalawa', 'bawa', 'project', 'plesner', '普莱斯纳提议把庄园住宅移到巨石间。巴瓦与他一同勘察现场，用木棍和绳子放样。', 'Plesner proposed moving the plantation house into a field of boulders. He and Bawa surveyed the site and laid out the plan with sticks and string.');
+  work('friendship-gaibandha', 'friendship', 2011, south, '盖班达友谊中心', 'Friendship Centre', '盖班达', 'Gaibandha', 'chowdhury');
+  work('bait-ur-rouf', 'baitRouf', 2012, south, '拜特·乌尔·鲁夫清真寺', 'Bait Ur Rouf Mosque', '达卡', 'Dhaka', 'tabassum');
+  work(25587621, 'dhakaIndependence', 2013, south, '达卡独立纪念塔', 'Swadhinata Stambha · Independence Monument', '达卡', 'Dhaka', 'tabassum', 'chowdhury');
+  for (const id of ['tabassum', 'chowdhury']) phase(id, '1997 年竞赛 · 2013 年立塔', 'Competition in 1997 · Tower erected in 2013');
+  work('khudi-bari', 'khudiBari', 2020, south, 'Khudi Bari 模块住宅', 'Khudi Bari', '孟加拉国多地', 'Various sites in Bangladesh', 'tabassum');
+  phase('tabassum', '2020 年起研发的模块化原型', 'Modular prototype in development since 2020');
+  work('lari-house', 'lariAzw', 1973, south, '拉里自宅', 'Lari House', '卡拉奇', 'Karachi', 'lari');
+  work('angoori-bagh', 'lariAzw', 1975, south, '安古里花园住宅区', 'Angoori Bagh Housing', '拉合尔', 'Lahore', 'lari');
+  work('karachi-ftc', 'lariAzw', 1989, south, '卡拉奇金融贸易中心', 'Finance and Trade Centre · FTC', '卡拉奇', 'Karachi', 'lari');
+  phase('lari', '1982 至 1989 年', '1982–1989');
+  work('karachi-pso', 'lariAzw', 1991, south, '巴基斯坦国家石油公司总部', 'PSO House', '卡拉奇', 'Karachi', 'lari');
+  phase('lari', '1984 至 1991 年', '1984–1991');
+  work('de-silva-galle', 'deSilva', 1960, south, '德席尔瓦住宅与诊所', 'A.S.H. De Silva House', '加勒', 'Galle', 'bawa', 'plesner');
+  work('kannangara', 'bawaSpace', 1961, south, '坎南加拉住宅 · 今巴瓦空间', 'Kannangara House · The Bawa Space', '科伦坡', 'Colombo', 'bawa');
+  phase('bawa', '1959 至 1961 年原住宅设计', 'Original house · 1959–1961');
+  work('polontalawa', 'polontalawa', 1965, south, '波隆塔拉瓦庄园住宅', 'Polontalawa Estate Bungalow', '尼卡拉韦蒂耶', 'Nikarawetiya', 'plesner', 'bawa');
+  work(7586041, 'lankaParliament', 1982, south, '斯里兰卡议会大厦', 'Parliament of Sri Lanka', '斯里贾亚瓦德纳普拉科特', 'Sri Jayewardenepura Kotte', 'bawa');
+  phase('bawa', '总建筑师', 'Chief architect');
+
+  // New Gourna is already indexed as Hassan Fathy Village. Harraniya refers
+  // to the archival scheme and not the later built campus at Shabramant.
+  person('fathy', 560101, '哈桑·法西', 'Hassan Fathy', '哈桑·法帝 哈桑·法赛 Hassan Fathi');
+  person('wassef', 3418644, '拉美西斯·维萨·瓦塞夫', 'Ramses Wissa Wassef');
+  person('wakil', 4664731, '阿卜杜勒·瓦希德·瓦基勒', 'Abdel-Wahed El-Wakil', 'Abdel Wahed El Wakil');
+  person('adeyemi', 6444872, '昆勒·阿德耶米', 'Kunlé Adeyemi', 'Kunle Adeyemi NLÉ NLE');
+  person('strijland', null, '贝伦德·斯特赖兰德', 'Berend Strijland', 'Bart Strijland NLÉ NLE');
+  source('gourna', '联合国教科文组织 · 新古尔纳村', 'UNESCO · New Gourna Village', 'https://whc.unesco.org/en/activities/637/');
+  source('harraniya', 'Archnet · 哈拉尼亚织造村方案', 'Archnet · Harraniya Weaving Village', 'https://www.archnet.org/sites/2609');
+  source('wakilProfile', 'Archnet · 瓦基勒', 'Archnet · Abdel-Wahed El-Wakil', 'https://www.archnet.org/authorities/344');
+  source('halawa', 'Archnet · 哈拉瓦住宅', 'Archnet · Halawa House', 'https://www.archnet.org/sites/56');
+  source('makoko', 'NLÉ · 马科科漂浮学校', 'NLÉ · Makoko Floating School', 'https://nleworks.com/case/makoko-floating-school-2/');
+  source('mindelo', 'NLÉ · 明德卢漂浮音乐中心', 'NLÉ · Mansa Floating Hub', 'https://nleworks.com/case/floating-music-hub/');
+  source('laongoClinic', '凯雷建筑事务所 · 拉翁戈医疗与社会福利中心', 'Kéré Architecture · Centre for Health and Social Welfare',
+    'https://www.kerearchitecture.com/work/building/centre-for-health-and-social-welfare');
+  source('schorge', '凯雷建筑事务所 · 绍尔格中学', 'Kéré Architecture · Lycée Schorge', 'https://www.kerearchitecture.com/work/building/lycee-schorge');
+  link('harraniya', 'fathy', 'project', 'wassef', '法西与瓦塞夫合作设计了哈拉尼亚织造村。1957 年方案没有按图建成。', 'Fathy and Wassef collaborated on the Harraniya Weaving Village proposal. The 1957 plan was never built in this form.');
+  link('wakilProfile', 'fathy', 'influence', 'wakil', '瓦基勒谈及设计方法的形成时，特意提到哈桑·法西对自己的影响。', 'El-Wakil acknowledged the influence of Fathy on the development of his own design practice.');
+  link('makoko', 'adeyemi', 'project', 'strijland', '阿德耶米与斯特赖兰德同属 NLÉ 的拉各斯马科科漂浮学校项目团队。', 'Adeyemi and Strijland worked together on NLÉ’s Makoko Floating School in Lagos.');
+  work(14218502, 'gourna', 1952, africa, '新古尔纳村', 'New Gourna Village', '卢克索', 'Luxor', 'fathy');
+  phase('fathy', '1946 至 1952 年设计与营建', 'Design and construction · 1946–1952');
+  work('harraniya-proposal', 'harraniya', 1957, africa, '哈拉尼亚织造村 · 未实施方案', 'Harraniya Weaving Village · Unbuilt scheme', '吉萨', 'Giza', 'fathy', 'wassef');
+  work(5641113, 'halawa', 1975, africa, '哈拉瓦住宅', 'Halawa House', '阿加米', 'Agamy', 'wakil');
+  work(25054129, 'makoko', 2013, africa, '马科科漂浮学校', 'Makoko Floating School', '拉各斯', 'Lagos', 'adeyemi', 'strijland');
+  for (const id of ['adeyemi', 'strijland']) phase(id, 'NLÉ 设计团队 · 学校原型', 'NLÉ design team · School prototype');
+  work('laongo-clinic', 'laongoClinic', 2014, africa, '拉翁戈医疗与社会福利中心', 'Centre for Health and Social Welfare', '拉翁戈', 'Laongo', 'kere');
+  phase('kere', '凯雷建筑事务所 · 歌剧村医疗设施', 'Kéré Architecture · Opera Village health facilities', 'kere');
+  work('lycee-schorge', 'schorge', 2016, africa, '绍尔格中学', 'Lycée Schorge Secondary School', '库杜古', 'Koudougou', 'kere');
+  phase('kere', '凯雷建筑事务所 · 中学校舍', 'Kéré Architecture · Secondary school', 'kere');
+  work('mansa-floating', 'mindelo', 2021, africa, '明德卢漂浮音乐中心', 'Mansa Floating Hub · MFS IV', '明德卢', 'Mindelo', 'adeyemi', 'strijland');
+  for (const id of ['adeyemi', 'strijland']) phase(id, 'NLÉ 设计团队 · 第四代漂浮结构', 'NLÉ design team · Makoko Floating System IV');
 
   return { people, sources, works, relations };
 })();
